@@ -30,7 +30,7 @@ def load(path):
     return json.loads(path.read_text())
 
 
-def inputs():
+def inputs(*, include_solver_sources=True):
     original = SOURCE / "completed/original-inputs.json"
     revised = SOURCE / "completed/revised-inputs.json"
     frozen = load(original)["problems"]
@@ -44,22 +44,42 @@ def inputs():
     if (names != sorted(set(names)) or len(names) != 43
             or load(published)["problems_with_no_proof_in_original_or_merge_retry"] != names):
         raise ValueError("The archived audit must select exactly 43 unique unproved cases")
-    cfg = load(CONFIG)
-    rule_cfg = load(RULES)
-    if (cfg["search"]["max_depth"] != 0 or cfg["proposer_order"]
-            or {key for key, tool in cfg["tools"].items() if tool["enabled"]} != {"ddar"}
-            or cfg["tools"]["ddar"]["options"] != {"seed": 0, "config": str(RULES.relative_to(ROOT))}
-            or rule_cfg["engine"] != "yuclid" or rule_cfg["enabled_rules"] != "default" or not rule_cfg["ar"]):
-        raise ValueError("Expected stock Yuclid deduction with algebraic reasoning and no proposals")
-    source_files = [CONFIG, RULES, original, revised, published, SOURCE / "completed/retries.jsonl"]
+    source_files = [original, revised, published, SOURCE / "completed/retries.jsonl"]
     source_files.extend(sorted((SOURCE / "completed").glob("*-*.jsonl")))
-    source_files.extend(sorted((ROOT / "pipeline").glob("*.py")))
-    source_files.extend(sorted((ROOT / "ddar").glob("*.py")))
+    if include_solver_sources:
+        cfg = load(CONFIG)
+        rule_cfg = load(RULES)
+        if (cfg["search"]["max_depth"] != 0 or cfg["proposer_order"]
+                or {key for key, tool in cfg["tools"].items() if tool["enabled"]} != {"ddar"}
+                or cfg["tools"]["ddar"]["options"] != {"seed": 0, "config": str(RULES.relative_to(ROOT))}
+                or rule_cfg["engine"] != "yuclid" or rule_cfg["enabled_rules"] != "default" or not rule_cfg["ar"]):
+            raise ValueError("Expected stock Yuclid deduction with algebraic reasoning and no proposals")
+        source_files.extend((CONFIG, RULES))
+        source_files.extend(sorted((ROOT / "pipeline").glob("*.py")))
+        source_files.extend(sorted((ROOT / "ddar").glob("*.py")))
     plan = {"backend": "Yuclid native executable with stock rules and algebraic reasoning",
             "seed": 0, "python_hash_seed": 0, "budget": asdict(BUDGET),
             "cases": {name: hashes[name] for name in names},
             "file_sha256": {str(path.relative_to(ROOT)): sha256(path) for path in source_files}}
     return {name: cases[name] for name in names}, plan
+
+
+def solver_file(path):
+    return path.startswith(("pipeline/", "ddar/"))
+
+
+def matches_archive_inputs(plan, reference):
+    """Compare corpus and evidence hashes without depending on a live solver checkout."""
+    if any(plan.get(key) != value for key, value in reference.items() if key != "file_sha256"):
+        return False
+    archived = {name: digest for name, digest in plan.get("file_sha256", {}).items() if not solver_file(name)}
+    return archived == reference.get("file_sha256", {})
+
+
+def require_solver_sources(plan, root=ROOT):
+    for name, expected in plan.get("file_sha256", {}).items():
+        if solver_file(name) and (not (root / name).is_file() or sha256(root / name) != expected):
+            raise ValueError(f"Live solver source differs from the recorded profile: {name}")
 
 
 def runtime():
@@ -135,8 +155,8 @@ def run(output, stop_at):
 
 def check(output, *, validate_replays=True):
     plan = load(output / "inputs.json")
-    _, reference = inputs()
-    if any(plan.get(k) != v for k, v in reference.items()):
+    _, reference = inputs(include_solver_sources=False)
+    if not matches_archive_inputs(plan, reference):
         raise ValueError("The stored diagnostic inputs do not match the current frozen archives")
     summary = summarize(output, plan)
     if summary != load(output / "summary.json"):
@@ -168,7 +188,9 @@ def replay_two(output):
     if not summary["complete"]:
         raise ValueError("Complete the planned cohort before selecting the first two proof replays")
     cases, _ = inputs()
-    if runtime() != load(output / "inputs.json")["runtime"]:
+    plan = load(output / "inputs.json")
+    require_solver_sources(plan)
+    if runtime() != plan["runtime"]:
         raise ValueError("Replay requires the same binary, software and CPU allocation")
     selected = [row for row in summary["rows"] if row["outcome"] == "proved"][:2]
     replays = []

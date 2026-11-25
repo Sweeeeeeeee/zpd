@@ -37,6 +37,30 @@ python kaggle/make_remote_notebook.py
 python kaggle/make_remote_notebook.py --check
 ```
 
+### Unattended comparison
+
+The [cloud benchmark plan](cloud_benchmark_plan.json) defines the 60-case,
+three-domain comparison of Geo-LM mid and revision-pinned SmolLM2-135M-Instruct.
+It starts deduction on the CPU and evaluates both CUDA proposers on each
+unproved baseline case. To generate the unattended notebook, run:
+
+```sh
+python kaggle/make_cloud_benchmark.py /tmp/zpd-proposer-benchmark.ipynb
+```
+
+Submit it to a private Internet-enabled Kaggle GPU session with a six-hour
+limit. The notebook runs batches automatically, records completed measurements
+after each cell, and exits with time reserved to save complete and partial
+reports as `zpd-results-cuda.zip`. The ZIP includes a manifest that lists how
+many cells were measured for each policy. [Kaggle notebook metadata](https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels_metadata.md)
+
+The [external-model pilot plan](cloud_external_pilot_plan.json) uses the
+preselected four-case JGEX sample from the light comparison. It repeats
+deduction in each domain and compares the pinned SmolLM2-360M, Qwen3-0.6B
+Base, Qwen2.5-1.5B Instruct, and GenesisGeo proposals in FP16. Generate that
+separate notebook with `--plan kaggle/cloud_external_pilot_plan.json` and
+use a four-hour cap. Its sample and model set differ from the 60-case run.
+
 ## Set up the solver
 
 From the root of either a checkout or the extracted benchmark bundle, use
@@ -174,3 +198,21 @@ python kaggle/pack_comparison.py --verify /tmp/zpd-kaggle-comparison.tar.gz
 tar -xzf /tmp/zpd-kaggle-comparison.tar.gz -C /path/to/workspace
 cd /path/to/workspace/zpd-kaggle-comparison
 ```
+
+## Recover a hosted benchmark after reboot
+
+The hosted Kaggle notebook runs independently of the local client. From this repository, use the ignored `.kaggle/jobs.json` receipt to check its exact saved version and retrieve its benchmark output.
+
+```sh
+.kaggle/sdk/bin/python kaggle/recover_job.py
+.kaggle/sdk/bin/python kaggle/recover_job.py --download
+```
+
+If the local SDK environment needs to be recreated, install the pinned [official Kaggle SDK](https://pypi.org/project/kagglesdk/0.1.38/) with Python 3.11 or newer.
+
+```sh
+python -m venv .kaggle/sdk
+.kaggle/sdk/bin/python -m pip install 'kagglesdk==0.1.38'
+```
+
+The receipt has the fields `job` (an `owner/notebook` slug), `version` (a positive integer) and `archive` (`zpd-results-cuda.zip`). To supply the reference on the command line, pass `owner/notebook --version 1`. The utility reads authentication from this repository's ignored `.kaggle/access_token` file. Once the version is complete, `--download` saves the ZIP under `.kaggle/outputs/<owner>/<notebook>/v<version>/`. The utility verifies each member's checksum and reconciles the manifest with the completed or partial measurements before saving the ZIP.

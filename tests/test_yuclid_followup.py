@@ -6,6 +6,7 @@ import pytest
 from bench.latvia import yuclid_followup
 from bench.latvia.yuclid_followup import SOURCE, check_replays, inputs, record_path, summarize
 from bench.latvia.scan import write_json
+from bench.latvia.scan_plan import sha256
 from pipeline.solve import SolveResult
 
 
@@ -60,7 +61,7 @@ def test_retry_replaces_a_failed_replay_after_validating_source_records(tmp_path
                {"name": name, "formalization_sha256": "fingerprint", "result": asdict(solved)})
     write_json(tmp_path / "summary.json", summarize(tmp_path, plan))
     write_json(tmp_path / "replays.json", [])
-    monkeypatch.setattr(yuclid_followup, "inputs", lambda: ({name: "problem"}, plan))
+    monkeypatch.setattr(yuclid_followup, "inputs", lambda **_: ({name: "problem"}, plan))
     monkeypatch.setattr(yuclid_followup, "runtime", lambda: runtime)
     monkeypatch.setattr(yuclid_followup, "solve", lambda *_: solved)
 
@@ -68,3 +69,16 @@ def test_retry_replaces_a_failed_replay_after_validating_source_records(tmp_path
         yuclid_followup.check(tmp_path)
     yuclid_followup.replay_two(tmp_path)
     assert yuclid_followup.check(tmp_path)["complete"]
+
+
+def test_archive_check_is_independent_of_live_sources_but_execution_rejects_changes(tmp_path):
+    engine = tmp_path / "ddar/engine.py"
+    engine.parent.mkdir()
+    engine.write_text("archived implementation")
+    static = {"cases": {"case": "frozen-text"}, "file_sha256": {"results/archive.json": "frozen-data"}}
+    plan = {**static, "file_sha256": {**static["file_sha256"], "ddar/engine.py": sha256(engine)}}
+    yuclid_followup.require_solver_sources(plan, tmp_path)
+    engine.write_text("revised implementation")
+    assert yuclid_followup.matches_archive_inputs(plan, static)
+    with pytest.raises(ValueError, match="Live solver source differs"):
+        yuclid_followup.require_solver_sources(plan, tmp_path)

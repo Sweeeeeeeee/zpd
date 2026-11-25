@@ -4,7 +4,11 @@ The completed scan ran 65 contest entries in 18 configurations. The original sol
 
 All 43 entries without a solver transcript built at the original drawing seed. A separate exact-coordinate method established 32 goal occurrences on 22 of them. The case audit also gives hand arguments, branch restrictions and source corrections. [Exact analysis](exact-coordinates/) · [Drawing-seed experiment](followup_drawing_seeds/)
 
-In a separate 8-second deduction-only run on those 43 entries, stock Yuclid returned proofs on 30 entries (29 distinct texts) and saturated on 13. It used its own rule set and algebraic reasoning. Two repeated runs reproduced the saved transcripts. [Native solver records, settings and replays](yuclid-followup/)
+In a separate 8-second deduction-only run on those 43 entries, stock Yuclid returned proofs on 30 entries (29 distinct texts) and saturated on 13. It used its own rule set and algebraic reasoning. Two repeated runs reproduced the saved transcripts. [Native solver records, settings and replays](yuclid-followup/) · [Limits of two printed proofs](yuclid-followup/proof-audit.md)
+
+Two of the 13 saturated cases yielded proofs when a single human-chosen point was supplied. Supplying the midpoint of AC and completing a parallelogram were tested on separate problems. Each unchanged input saturated again under the same stock Yuclid settings. [National grade 8 midpoint experiment](yuclid-saturation-control/) · [Baltic Way parallelogram experiment](yuclid-saturation-control/bw2022/)
+
+A third study tried all eight subsets of three midpoints for the 2008–09 open grade 11 problem. All seven proper subsets exhausted deduction. The three-midpoint run proved the same goal and cited all three supplied midpoints. [Statements, method and results](yuclid-saturation-control/open2009/)
 
 With algebraic reasoning enabled, the three circle-rule policies proved 10, 11 and 12 problems. The heuristic introduced the circumcenter of BCE on the 2002–03 open grade 7 problem. Geo-LM mid proposed the midpoint of AB on the 1999–2000 school grade 10 problem. Both also have proofs with no new point under the full rules. Supplying each recorded point to frozen circle-rule deduction reproduced its complete original transcript. The circumcenter was used by both search policies. Each replay made one deduction call with both proposers disabled. [Two replays with their proofs](circle-replays.json)
 
