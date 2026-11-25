@@ -4,6 +4,12 @@ What was done in each working session with Claude Code, why, and what was
 verified. Newest first. Times are UTC. The current state and next steps are in
 [STATE.md](STATE.md); this file is history.
 
+## 2026-11-25 · Review and extend the hardware-independent geometry study
+
+Started from commit `678137a`. Reconstructed the frozen scan and its paired repairs, indexed all successful proof records and classified all original failures. Checked pilot proposals directly, indexed the sources and scores of the frozen corpus, and prepared evidence for the ten outstanding translation decisions. Matched rule restorations, geometric hypothesis checks and contextual algebra reconstructions are supplementary evidence. The Latvian methods, results, paper and slides now report the evidence and its limits. [Roadmap](../docs/tasks.md) · [Scan and follow-up records](../results/latvia-domains/) · [Translation and score audits](../results/latvia-audit/)
+
+An interruption stopped several timed jobs before they published full records. The follow-up runners now checkpoint individual cases and retain separately measured runs. The study added 95 archived CPU solver runs across the four-problem JGEX comparison, rule restorations, translation rechecks and depth comparisons. Final validation passed 184 tests and eight subtests, reproduced the historical archives and verified the browser page, 16-page paper and eight-slide deck. Six of the 39 roadmap milestones remain open.
+
 ---
 
 ## 2026-11-16

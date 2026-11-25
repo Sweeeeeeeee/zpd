@@ -2,11 +2,12 @@
 
 This tool scans a folder of olympiad geometry problems and finds the ones with
 an easy solution in a chosen geometry domain. A domain is a set of theorems,
-with or without algebraic reasoning. An easy solution uses only those theorems
-and at most one auxiliary point, within a small time and memory budget. For
-each problem, the tool stores the proof, the key auxiliary point, the rules
-used, and the resources used. The project description is in
-[apraksts.md](apraksts.md).
+with or without algebraic reasoning. The frozen Latvian scan searched within
+the selected rules and allowed one auxiliary construction within its time and
+memory limits. A construction can declare multiple points. Every successful
+path in the frozen scan added at most one point. For each problem, the tool
+stores the proof, auxiliary constructions, rules and resources. See the
+[project description](apraksts.md).
 
 The [results page](results/index.html) and [replication records](../results/local-cpu/README.md) cover the November 2026 local CPU evaluation. The [research paper](../zpd_darbs/preliminary/template_preliminary.pdf) presents the methods and findings in Latvian.
 
@@ -31,27 +32,90 @@ deduction rules.
 | `bench/`, `results/` | problem store and sweeps, with every stored `solve()` result kept in git | 4, 9 |
 | `zpd_darbs/` | the written ZPD paper: LaTeX template after the guidelines, preliminary version, figure scripts ([README](../zpd_darbs/README.md)) | 12 |
 
-## Installation (CPU only, Linux, Python ≥ 3.11)
+## Installation (CPU only, Linux, Python 3.11–3.13)
 
-In a new Codespace this happens automatically (`.devcontainer/` runs
-`setup.sh`); elsewhere run `bash setup.sh` once. It does the steps below,
-unpacks the training split from `data/genesisgeo/*.txt.gz`, installs TeX Live
-and runs the tests. By hand:
-
-```bash
-PYTHON=python3.13 ddar/setup_newclid.sh       # .venv-newclid with newclid[yuclid] 3.0.1 + pyyaml,
-                                              # and the Newclid repo in third_party/ (example problems)
-.venv-newclid/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
-.venv-newclid/bin/pip install -e geo-lm pyarrow pytest
-source .venv-newclid/bin/activate             # every command below runs from the repo root
-```
-
-Nothing is compiled: yuclid, Newclid's C++ engine, comes as a prebuilt wheel. A
-GPU is optional and only used for training.
+The Codespace runs `setup.sh` automatically. The script installs the Python
+dependencies, unpacks the training split from `data/genesisgeo/*.txt.gz` and
+runs the tests. On Debian or Ubuntu, omit `--no-tex` to install TeX Live for
+the paper and slides. From the repository root:
 
 ```bash
-python -m pytest -q          # 86 tests (project + model), about 30 s
+PYTHON=python3.13 bash setup.sh --no-tex
+source .venv-newclid/bin/activate
 ```
+
+The default setup uses prebuilt wheels for Newclid and yuclid. The solver and
+the published geometry scans run on CPU. If `.venv-newclid` was copied from
+another machine and its Python path no longer resolves, install into a new
+location and activate it.
+
+```bash
+PYTHON=python3.12 ZPD_VENV=/path/to/solver-venv bash setup.sh --no-tex
+source /path/to/solver-venv/bin/activate
+```
+
+The launchers `bench/run_benchmarks.sh` and `bench/run_eval_proposers.sh` use
+`.venv-newclid`. To build the paper with an alternative environment, pass its
+interpreter as `make -C zpd_darbs PY=/path/to/solver-venv/bin/python`.
+
+Run the tests and a quick check of the published archive from the repository
+root with the new environment active.
+
+```bash
+python -m pytest -q
+python -m bench show problems/examples/varignon
+python -m pipeline.check_figure -f problems/examples/varignon.txt
+```
+
+## Reproduce the Latvian domain scan
+
+The frozen scan used Python 3.12.1, Newclid 3.0.1, PyTorch 2.15.0+cpu,
+NumPy 2.5.4, SymPy 1.14.0 and Pydantic 2.14.3. The following commands assume
+a solver environment with those versions. They check the 65 formalizations
+and 18 configurations against the archived [original inputs](../results/latvia-domains/completed/original-inputs.json)
+and [revised inputs](../results/latvia-domains/completed/revised-inputs.json).
+
+```bash
+export PYTHONHASHSEED=0 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+ZPD_PYTHON=$(command -v python)
+ZPD_OUTPUT=$(mktemp -d /path/to/persistent-storage/latvia-scan.XXXXXXXX)
+git worktree add --detach "$ZPD_OUTPUT/original-source" c5ae501
+git worktree add --detach "$ZPD_OUTPUT/revised-source" e2cf28f
+
+(
+  cd "$ZPD_OUTPUT/original-source"
+  PYTHONPATH=geo-lm "$ZPD_PYTHON" -m bench.latvia.scan "$ZPD_OUTPUT/original" --prepare-only
+)
+cmp "$ZPD_OUTPUT/original/inputs.json" results/latvia-domains/completed/original-inputs.json
+(
+  cd "$ZPD_OUTPUT/revised-source"
+  PYTHONPATH=geo-lm "$ZPD_PYTHON" -m bench.latvia.scan "$ZPD_OUTPUT/revised" --prepare-only
+)
+cmp "$ZPD_OUTPUT/revised/inputs.json" results/latvia-domains/completed/revised-inputs.json
+```
+
+After both preflight comparisons pass, run the original scan without
+`--prepare-only`, then run the affected cases with the revised solver. Each
+runner resumes from its existing output directory. Package the results from
+the reporting checkout.
+
+```bash
+(
+  cd "$ZPD_OUTPUT/original-source"
+  PYTHONPATH=geo-lm "$ZPD_PYTHON" -m bench.latvia.scan "$ZPD_OUTPUT/original"
+)
+(
+  cd "$ZPD_OUTPUT/revised-source"
+  PYTHONPATH=geo-lm "$ZPD_PYTHON" -m bench.latvia.retry_merges "$ZPD_OUTPUT/original" "$ZPD_OUTPUT/revised"
+)
+"$ZPD_PYTHON" -m bench.latvia.finalize "$ZPD_OUTPUT/original" "$ZPD_OUTPUT/revised" "$ZPD_OUTPUT/completed"
+```
+
+Wall times and outcomes near the search limit can vary with CPU and load.
+To regenerate the existing HTML and paper inserts using the published
+measurements, keep the checked-in scan files and run `python -m bench.publish`
+from the repository root. [Domain settings and budgets](domains.md) ·
+[Published scan and replay evidence](../results/latvia-domains/README.md)
 
 ## Solve a problem
 
@@ -125,7 +189,9 @@ Provided configs:
 * `default.json`: heuristics + `mini_long`
 * `mini_model.json`, `mini_long_model.json`, `mid_model.json`: one model without
   heuristics (`runs/mini`, 2.1M params, 1600 steps; `runs/mini_long`, 2.1M, 9000
-  steps; `runs/mid`, 5.1M, 9000 steps, the strongest so far), all in git
+  steps; `runs/mid`, 5.1M, 9000 steps), all in git
+* `small_6300_model.json` and `small_final_model.json`: the 6,300-step and
+  selected 20,000-step checkpoints for the 11.2M-parameter model, both in git
 * `compare/<domain>/<proposer>.json`: the proposer comparison ([models.md](models.md)),
   written by `bench/compare_configs.py`
 * `quick_model.json`, `tiny_model.json`: need `runs/quick` (200 steps) or the
@@ -198,9 +264,10 @@ python -m geo_lm.train --config configs/train_small.json --max_steps 5000 --batc
 * On the 2-core CPU used here, the small model runs at about 2.6 s per step,
   so 20k steps take about 14 h. A modest GPU does it in well under an hour.
 * `pipeline/configs/default.json` uses `geo-lm/runs/mini_long/best.pt` (2.1M,
-  9000 steps). `runs/mid` (5.1M, 9000 steps, ~3.4 h) is better on every offline
-  measure and on IMO ([rezultati.md](rezultati.md)); `mid_model.json` uses it.
-  The planned `small` run (11M) was never trained.
+  9000 steps). The frozen Latvian scan uses `runs/mid/best.pt` (5.1M,
+  9000 steps). The separate `small` (11.2M) CPU run completed 20,000 steps on
+  98,008 training examples and selected the last checkpoint by validation
+  loss. [Training log and evaluation](../results/local-cpu/README.md)
 
 ## Known limitations
 
@@ -211,10 +278,6 @@ python -m geo_lm.train --config configs/train_small.json --max_steps 5000 --batc
   * Its outputs are converted to Newclid constructions for `coll`, `perp`,
     `para`, `cong` and `cyclic`.
   * Proposals that use `eqangle` or `aconst` are dropped.
-* Only small models are trained (CPU). The checkpoints `runs/mini` (1600 steps),
-  `runs/mini_long` (9000 steps, val loss 0.27) and `runs/mid` (5.1M, 9000 steps,
-  val loss 0.235) are in git (force-added past `geo-lm/.gitignore`); other runs,
-  such as the 134 MB `runs/quick`, are not.
 * Downloaded models (GenesisGeo, SmolLM2, Qwen, AlphaGeometry) are not in git
   (`models/hf/`, `models/ag1/`); `models/registry.json` lists where each comes
   from. AlphaGeometry needs its own environment and does not fit this Codespace

@@ -15,7 +15,7 @@ publication:          ## HTML rezultāti un CPU pārbaudes teksts no saglabātaj
 	PYTHONPATH=.. $(PY) -m bench.publish
 
 preliminary: figures publication ## priekšvariants ar projekta saturu
-	cd preliminary && $(LATEXMK) template_preliminary.tex
+	cd preliminary && latexmk -lualatex -interaction=nonstopmode -halt-on-error template_preliminary.tex
 
 presentation: publication  ## 8 slaidi no saglabātajiem pētījuma rezultātiem
 	$(PY) scripts/presentation_data.py

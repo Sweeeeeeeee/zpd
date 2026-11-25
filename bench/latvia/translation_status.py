@@ -7,7 +7,7 @@ Layout (all under problems/latvia/geometry_translated/):
     _work/checks/<rel>.<V>.json            check_figure + dof result (cached by file hash)
     _work/solve/<rel>.<V>.json             solver result in the full domain (cached by hash)
     status.csv                             one row per working-set problem
-    <rel>.txt                              the accepted translation (version A)
+    <rel>.txt                              the accepted translation (A by default, or the selected version)
 
     python -m bench.latvia.translation_status checks   # run check_figure and dof where stale
     python -m bench.latvia.translation_status solve    # full domain, 60 s, where stale
@@ -25,8 +25,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import fcntl
 import hashlib
 import json
+import os
 import re
 import shutil
 import stat
@@ -169,6 +171,16 @@ def verdict(rel: str, v: str) -> str:
 
 def write_status(rows: list[dict], config: str = DEFAULT_CONFIG, time_s: float = 60,
                  *, partial: bool = False) -> None:
+    # Parallel reviewers can update disjoint IDs through --only.
+    directory = os.open(GT, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(directory, fcntl.LOCK_EX)
+        _write_status(rows, config, time_s, partial)
+    finally:
+        os.close(directory)
+
+
+def _write_status(rows, config, time_s, partial):
     out = GT / "status.csv"
     old = {}
     if out.exists():
@@ -183,6 +195,8 @@ def write_status(rows: list[dict], config: str = DEFAULT_CONFIG, time_s: float =
     fields = ["id", "pilot", "stage", "auto", "flags", "dof_A", "dof_B", "solved_A", "solved_B",
               "D_A", "D_B", "reviewer", "decision"]
     table = []
+    copies = []
+    withdrawals = []
     for r in rows:
         rel, row = r["rel"], {"id": r["id"], "pilot": r["pilot"]}
         flags, have = [], dict(versions(rel))
@@ -217,19 +231,41 @@ def write_status(rows: list[dict], config: str = DEFAULT_CONFIG, time_s: float =
         d = dec.get(r["id"], prev)
         row["reviewer"], row["decision"] = d.get("reviewer", ""), d.get("decision", "")
         decision = row["decision"].strip().lower()
-        if decision.startswith("accept") or (not decision and row["auto"] == "accept"):
+        if decision in ("accept", "accept a", "accept b") or (not decision and row["auto"] == "accept"):
             v = "B" if decision == "accept b" else "A"
-            if v in have:
-                (GT / f"{rel}.txt").parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(have[v], GT / f"{rel}.txt")
+            source = have.get(v)
+            if source is None or untranslatable(source) is not None or problem_line(source) is None:
+                raise ValueError(f"{r['id']}: cannot accept {v} without a construction")
+            target = GT / f"{rel}.txt"
+            previous_version = "B" if prev.get("decision", "").strip().lower() == "accept b" else "A"
+            # The published file can have later source-audit notes than the A/B response.
+            if (prev.get("stage") != "accepted" or previous_version != v or not target.exists()
+                    or problem_line(target) != problem_line(source)):
+                copies.append((source, target))
             row["stage"] = "accepted"
-        elif decision.startswith("reject"):
+        elif decision == "reject" or decision.startswith("reject:"):
             row["stage"] = "rejected"
-        elif not have:
-            row["stage"] = "to translate"
+        elif decision == "fix" or decision.startswith("fix:"):
+            row["stage"] = "review"
+        elif decision:
+            raise ValueError(f"{r['id']}: unknown translation decision {decision!r}")
         else:
-            row["stage"] = "review" if row["auto"] == "review" else "accepted"
+            row["stage"] = "review" if have else "to translate"
+        target = GT / f"{rel}.txt"
+        if row["stage"] != "accepted" and target.is_file() and r["id"] in old:
+            withdrawals.append((rel, target))
         table.append(row)
+    # Validate all decisions before replacing accepted copies or the register.
+    for source, target in copies:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as temp:
+            staged = Path(temp.name)
+        try:
+            shutil.copyfile(source, staged)
+            staged.chmod(stat.S_IMODE((target if target.exists() else source).stat().st_mode))
+            staged.replace(target)
+        finally:
+            staged.unlink(missing_ok=True)
     if partial:
         old.update((r["id"], r) for r in table)
         table = list(old.values())
@@ -245,6 +281,13 @@ def write_status(rows: list[dict], config: str = DEFAULT_CONFIG, time_s: float =
             temp_path.replace(out)
         finally:
             temp_path.unlink(missing_ok=True)
+    # Keep annotated former acceptances recoverable, outside folders used for solving.
+    # The register already excludes them. An interrupted withdrawal is retried on the next run.
+    for rel, target in withdrawals:
+        fingerprint = hashlib.sha256(target.read_bytes()).hexdigest()
+        archive = WORK / "withdrawn" / fingerprint / f"{rel}.txt"
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        target.replace(archive)
     n = {}
     for row in table:
         n[row["stage"]] = n.get(row["stage"], 0) + 1

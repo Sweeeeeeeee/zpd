@@ -44,3 +44,25 @@ for rid,d in [('HuggingFaceTB/SmolLM2-135M-Instruct','SmolLM2-135M-Instruct'),('
 2026-11-12 19:11:24 START stream-a pid=168547 cwd=/workspaces/zpd cmd=timeout -s TERM 5616 claude/jobs/stream_a.sh
 2026-11-12 20:31:52 END stream-a exit=0 dur=80min
 2026-11-12 20:45:00 END stream-b exit=124 dur=93min
+2026-11-25 11:12:07 START circle-depth-followup pid=2 cwd=. cmd=taskset -c 2 python -m bench.latvia.depth_followup results/latvia-domains/depth-followup.json
+2026-11-25 11:14:53 START acceptance-followup pid=2 cwd=. cmd=taskset -c 0 python -m bench.latvia.acceptance_followup results/latvia-audit/acceptance-followup.json
+2026-11-25 11:17:44 START light-full pid=2 cwd=. cmd=taskset -c 6 python -m bench.compare_light full results/compare-light/full.json
+2026-11-25 11:17:52 START light-circles pid=2 cwd=. cmd=taskset -c 7 python -m bench.compare_light circles results/compare-light/circles.json
+2026-11-25 11:17:52 START light-no_similarity pid=2 cwd=. cmd=taskset -c 8 python -m bench.compare_light no_similarity results/compare-light/no_similarity.json
+2026-11-25 11:27:06 START circle-depth-followup pid=2 cwd=. cmd=taskset -c 2 python -m bench.latvia.depth_followup results/latvia-domains/depth-followup.json
+2026-11-25 11:27:06 START light-full pid=2 cwd=. cmd=taskset -c 6 python -m bench.compare_light full results/compare-light/full.json
+2026-11-25 11:27:06 START acceptance-followup pid=2 cwd=. cmd=taskset -c 0 python -m bench.latvia.acceptance_followup results/latvia-audit/acceptance-followup.json
+2026-11-25 11:27:06 START light-circles pid=2 cwd=. cmd=taskset -c 7 python -m bench.compare_light circles results/compare-light/circles.json
+2026-11-25 11:27:06 START light-no_similarity pid=2 cwd=. cmd=taskset -c 8 python -m bench.compare_light no_similarity results/compare-light/no_similarity.json
+2026-11-25 11:27:40 START similarity-rule-addback pid=2 cwd=. cmd=taskset -c 9 python -m bench.latvia.rule_addback
+2026-11-25 11:32:33 START circle-depth-followup pid=5 cwd=. cmd=taskset -c 2 python -m bench.latvia.depth_followup results/latvia-domains/depth-followup.json
+2026-11-25 11:32:33 START light-full pid=3 cwd=. cmd=taskset -c 6 python -m bench.compare_light full results/compare-light/full.json
+2026-11-25 11:32:33 START light-circles pid=4 cwd=. cmd=taskset -c 7 python -m bench.compare_light circles results/compare-light/circles.json
+2026-11-25 11:34:34 END similarity-rule-addback exit=0 dur=6min
+2026-11-25 11:37:43 END acceptance-followup exit=0 dur=10min
+2026-11-25 11:42:00 END circle-depth-followup exit=0 dur=9min
+2026-11-25 11:48:13 END light-no_similarity exit=0 dur=21min
+2026-11-25 11:49:25 END light-circles exit=0 dur=16min
+2026-11-25 11:53:56 END light-full exit=0 dur=21min
+2026-11-25 11:54:30 START circle-depth-180 pid=2 cwd=. cmd=taskset -c 2 python -m bench.latvia.depth_followup results/latvia-domains/depth-followup-180.json --extend results/latvia-domains/depth-followup.json
+2026-11-25 11:56:06 END circle-depth-180 exit=0 dur=1min

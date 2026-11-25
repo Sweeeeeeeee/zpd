@@ -10,11 +10,11 @@
 | Qwen3-0.6B-Base | 0,6B | vispārīgs, few-shot | 5 | 10% | 0% | 0% (0%–43.4%) | 89.0 | 10 |
 | Qwen2.5-1.5B | 1,5B | vispārīgs, few-shot | 3 | 66.7% | 0% | 0% (0%–56.2%) | 463.9 | 11 |
 | GenesisGeo | 0,6B | ģeometrijas, gatavs | 15 | 81.7% | 53.3% | 73.3% (48%–89.1%) | 28.5 | 18 |
-| AlphaGeometry | 152M | ģeometrijas, gatavs | 0 | – | – | – | – | killed 3 of 3 attempts (rc 1), 0 problems done |
+| AlphaGeometry | 152M | ģeometrijas, gatavs | 0 | – | – | – | – | killed by SIGTERM (server exit -15) in 3 of 3 attempts during the first call after loading, next to the comparison run; 0 problems done |
 
 ### Comparison (DDAR failures per domain, one auxiliary point, 60 s after loading)
 
-| Domain | Proposer | Solved | Of | Median s | Median load s | Peak MB | Timeouts |
+| Domain | Proposer | Proofs | Measured / eligible | Median wall s | Median load s | Peak MB | Timeouts |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| full | DDAR alone | 5 | 60 | 62.7 | – | – | 32 |
-| full | heuristics | 0 | 55 (run on 31) | 61.7 | 4.0 | 289 | 26 |
+| full | DDAR alone | 5 | 60 / 60 | 62.7 | – | – | 32 |
+| full | heuristics | 0 | 31 / 55 | 61.7 | 4.0 | 289 | 26 |

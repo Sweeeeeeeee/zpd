@@ -69,6 +69,10 @@ a b c = triangle a b c; h = orthocenter h a b c; d = reflect d h b c ? cyclic a 
   containing A", AC > BC, acute when not built in): leave them out and write
   them in `# notes:`. That is fine only if the goal still holds in every drawing;
   if it fails in some, choose the construction that gives the right branch.
+* **Acute triangles.** Newclid 3.0.1's `acute_triangle` can draw an obtuse
+  triangle. Given a source that requires acuteness, check the three angle
+  cosines separately on goal-blind drawings. A passing goal alone does not
+  check that hypothesis. [Reproduction and source cases](../results/latvia-audit/acute-drawings/)
 * **Tangent circles as a goal.** There is no predicate. Build the touching point X
   on the line of centres and prove it is on both circles (two `cong` goals).
 * **Hypotheses that fix the shape with no point to build** ("TB is tangent to ω

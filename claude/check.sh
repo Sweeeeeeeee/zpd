@@ -13,7 +13,7 @@ echo "== claude/check.sh  $(date -u '+%Y-%m-%d %H:%M UTC')"
 
 # --- machine -------------------------------------------------------------
 boot=$(uptime -s 2>/dev/null)
-echo "machine: up since $boot UTC, $(nproc) cores, $(free -g | awk '/Mem/{print $2" GB RAM, "$7" GB free"}'), disk $(df -h /workspaces | awk 'NR==2{print $4" free"}')"
+echo "machine: up since $boot UTC, $(nproc) cores, $(free -g | awk '/Mem/{print $2" GB RAM, "$7" GB free"}'), disk $(df -h "$ROOT" | awk 'NR==2{print $4" free"}')"
 if [ -n "$CODESPACE_NAME" ]; then
   cs=$(timeout 10 gh api "/user/codespaces/$CODESPACE_NAME" \
         --jq '"\(.idle_timeout_minutes) \(.state) \(.created_at)"' 2>/dev/null)
