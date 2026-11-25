@@ -1,84 +1,49 @@
-Tēma: Olimpiāžu ģeometrijas uzdevumu skeneris vieglu risinājumu atrašanai vienā ģeometrijas jomā
+# Olimpiāžu ģeometrijas uzdevumu skeneris
 
-Anotācija:
-Darbā tiek izstrādāts rīks, kas automātiski pārskata olimpiāžu ģeometrijas uzdevumu kopu un katram uzdevumam meklē pierādījumu ar izvēlētās jomas likumiem un noteiktu resursu budžetu. Joma tiek definēta kā izvēlēta teorēmu (deduktīvo likumu) un konstrukciju kopa, piemēram, "trijstūri un riņķa līnijas bez līdzību teorēmām". Rīka pamatā ir AlphaGeometry pieeja: DD-AR dzinējs (Newclid) atvasina un reģistrē faktus no formalizācijas, bet, ja tas apstājas, palīgpunktus piedāvā cilvēka heiristikas (viduspunkti, apvilktās riņķa līnijas centri, augstumu pamati) un paša apmācīts mazs transformeris. Risinājums tiek uzskatīts par vieglu, ja tas atrodams ar jomas likumiem, ne vairāk kā vienu palīgkonstrukciju un nelieliem resursiem. Rezultāts ir tabula, kurā katram uzdevumam norādīts, vai viegls risinājums atrasts, kāds tas ir, kuri likumi tajā izmantoti un cik daudz laika, atmiņas un deduktīvo soļu tas prasīja.
+Darbā pārbaudīts, vai ģeometrijas risinātājs ar izvēlētu likumu kopu var pierādīt olimpiādes uzdevumu no sākotnējiem punktiem vai pēc palīgkonstrukcijas pievienošanas. Skeneris saglabā pierādījuma izdruku, izmantotās palīgkonstrukcijas un likumus, meklēšanas dziļumu un resursu patēriņu. Vienu un to pašu formalizāciju pārbauda ar atšķirīgām likumu kopām un meklēšanas stratēģijām. [Rezultāti](rezultati.md)
 
-Ievads:
-Olimpiāžu ģeometrijas uzdevumu krājumos grūtība parasti ir norādīta subjektīvi (pēc autora vai žūrijas vērtējuma), un nav redzams, kuri uzdevumi patiesībā atrisināmi ar vienas tēmas zināšanām. Skolotājiem un skolēniem būtu noderīgi zināt:
-	- kuri uzdevumi atrisināmi tikai ar konkrētas jomas teorēmām (piemēram, tikai ar ievilktajiem leņķiem);
-	- kuriem uzdevumiem nepieciešama viena "atslēgas" palīgkonstrukcija un kura tieši;
-	- kuri uzdevumi šajā jomā nav viegli risināmi un prasa plašākas zināšanas.
-Ar roku šādu analīzi veikt simtiem uzdevumu ir lēni un neprecīzi. AlphaGeometry tipa sistēmas ļauj to automatizēt, jo tās reģistrē izmantotos likumus un pierādījuma soļus un katra rīka (likumi, algebriskā spriešana, palīgpunktu ģenerators) ieguldījumu var kontrolēt atsevišķi.
+## Pētījuma mērķis
 
-Mērķis:
-Izveidot un pārbaudīt rīku, kas olimpiāžu ģeometrijas uzdevumu kopā izvēlētai ģeometrijas jomai atrod uzdevumus ar vieglu risinājumu, parāda šos risinājumus un izmērāmi raksturo to vieglumu.
+Izveidot un pārbaudīt rīku, kas atrod olimpiāžu uzdevumus ar vieglu risinājumu izvēlētā ģeometrijas jomā. Ar šādu atlasi skolotājs var atrast piemērus noteiktai tēmai un parādīt, kādu lomu pierādījumā spēlē teorēma vai palīgkonstrukcija.
 
-Uzdevumi (tā pati numerācija kā failā docs/tasks.md):
-Izstrāde (izpildīts):
-	1. DD-AR dzinējs un jomas: Newclid DD-AR darbojas uz CPU; joma ir JSON konfigurācija ar ieslēgtajiem likumiem un AR slēdzi, ar brīdinājumiem, ja likumu kopa nevar izmantot vai pierādīt kādu predikātu.
-	2. Palīgpunktu avoti: cilvēka heiristikas (viduspunkti, apvilktās riņķa līnijas centri, augstumu pamati) un mazs, no nulles uzrakstīts transformeris ar apmācības skriptu un 100 000 GenesisGeo piemēriem.
-	3. Risinātājs: meklēšana "DD-AR, tad palīgpunkts, tad atkal DD-AR" ar dziļuma un zarošanās ierobežojumiem; funkcija solve(uzdevums, konfigurācija, resursi) atsevišķā procesā ar laika, atmiņas un CPU ierobežojumiem.
-	4. Tulkošanas vadlīnijas un uzdevumu krātuve: olimpiāžu uzdevumu tulkošana Newclid sintaksē ar skaitlisku zīmējuma pārbaudi; krātuve ar katra uzdevuma rezultātiem dažādās jomās un ar dažādiem resursiem.
-	5. Dokumentācija, testi un prezentācija.
-Pētījuma sagatavošana:
-	6. Jomas (izpildīts): full, circles (riņķa līnijas un ievilktie leņķi) un no_similarity (bez līdzīgajiem trijstūriem), katra ar AR un bez tā, un "viegluma" iestatījums: dziļums ne vairāk kā 1, resursi 60 s un 2 GB.
-	7. Uzdevumu kopa:
-		7.1. Savākt Latvijas olimpiāžu uzdevumus no NMS arhīva (izpildīts: 6333 uzdevumi, no tiem 1499 ģeometrijā).
-		7.2. Sašķirot ģeometrijas uzdevumus: kurus Newclid var izteikt un kurus ne (telpiskā ģeometrija, aprēķini, nevienādības, konstrukcijas), ar iemeslu.
-		7.3. Izvēlēties darba kopu (50–100 uzdevumu no dažādām olimpiādēm, klasēm un gadiem).
-		7.4. Pārtulkot izmēģinājuma partiju (~10 uzdevumu), noskenēt to un uzlabot vadlīnijas.
-		7.5. Pārtulkot pārējo darba kopu; katram uzdevumam jāiztur skaitliskā pārbaude.
-		7.6. Metadati: avots, gads, klase, tēma, oficiālā grūtība, oficiālā risinājuma esamība.
-	8. Transformeris (var darīt paralēli 7. uzdevumam):
-		8.1. Pilna apmācība uz 100 000 piemēriem (apmēram 14 h uz CPU).
-		8.2. Pārbaude bez risinātāja: validācijas zudumi un cik bieži piedāvājumi ir derīgas Newclid konstrukcijas.
-		8.3. Konfigurācijas ar ieslēgtu transformeri; cik bieži tā palīgpunkti ir izmantojami un palīdz atrisināt uzdevumus.
-Pētījums:
-	9. Skenēšana:
-		9.1. Nofiksēt konfigurācijas (6 jomas × palīgpunktu avoti), resursus un dzinēja versiju.
-		9.2. Noskenēt visus darba kopas uzdevumus visās konfigurācijās un saglabāt rezultātus.
-		9.3. Atkārtot avārijas un laika pārsniegumus; klasificēt atlikušās kļūmes.
-	10. Analīze:
-		10.1. Katrā jomā: uzdevumi ar vieglu risinājumu, atslēgas palīgkonstrukcija, viegluma rādītāji.
-		10.2. Jomu salīdzinājums: kura teorēma vai AR padara kurus uzdevumus vieglus.
-		10.3. Palīgpunktu avotu salīdzinājums: bez tiem, heiristikas, transformeris.
-		10.4. Salīdzinājums ar oficiālo grūtību un oficiālajiem risinājumiem.
-		10.5. Uzdevumi bez atrasta viegla risinājuma: kāpēc.
-	11. Noformējums:
-		11.1. Metodes un rezultātu apraksts darbā.
-		11.2. Prezentācijas atjaunināšana ar reāliem skaitļiem.
-		11.3. Gala pārbaude: testi, atkārtojamība, rezultāti repozitorijā.
+Par **vieglu risinājumu** šajā darbā uzskata pierādījumu, ko skeneris atrod ar attiecīgajiem likumiem 60 sekundēs pēc rīku ielādes, 2 048 MiB atmiņas budžetā un ar ne vairāk kā vienu meklēšanā pievienotu punktu. Skenēšanas dziļuma ierobežojums attiecas uz priekšlikumiem. Katrā zarā var pievienot vienu konstrukcijas priekšlikumu, kas var definēt vairākus punktus. Neviens sekmīgs skenēšanas mēģinājums nepievienoja vairāk par vienu punktu. Jau sākuma formalizācijā var būt palīgpunkts, kura nav olimpiādes tekstā. Pierādījuma soļu skaits, meklēšanas laiks un atmiņa raksturo risinātāja darbu. Skolēnu uzdevuma grūtību vērtē pēc pieejamajiem sacensību datiem. [Budžets un jomas](domains.md#frozen-latvian-scan-design) · [Pierādījumos izmantotās konstrukcijas](../results/latvia-domains/domain-proofs/) · [Priekšlikumu zīmējumu pārbaude](../results/latvia-domains/pilot/) · [Dalībnieku punktu salīdzinājums](../results/local-cpu/imo/score-comparison.md)
 
-"Viegla risinājuma" definīcija:
-Risinājums ir viegls izvēlētajā jomā, ja:
-	- tas izmanto tikai jomas likumus (un AR, ja joma to atļauj);
-	- tam vajag ne vairāk kā vienu palīgkonstrukciju (meklēšanas dziļums 0 vai 1);
-	- tas atrasts dotajos resursos (piemēram, 60 s, 2 GB atmiņas).
-Vieglumu raksturo arī pierādījuma soļu skaits, izmantoto likumu skaits un patērētie resursi. Jo mazāk, jo vieglāk.
+## Uzdevumu atlase un formalizācija
 
-Metode:
-Uzdevumi tiek ar roku pārtulkoti Newclid sintaksē un pārbaudīti skaitliski: zīmējums tiek uzzīmēts vairākas reizes, un apgalvojumam jābūt patiesam katrā zīmējumā. Katram uzdevumam rīks:
-	1. palaiž DD-AR tikai ar jomas likumiem; ja mērķis pierādīts, risinājumam nevajag palīgkonstrukcijas;
-	2. ja DD-AR apstājas, lūdz palīgpunktus heiristikām un transformerim, katru pievieno un palaiž DD-AR vēlreiz;
-	3. saglabā rezultātu: atrisināts vai nē, pierādījumu, palīgkonstrukciju, izmantotos likumus, meklēšanas dziļumu un patērēto laiku, atmiņu un CPU.
-To pašu uzdevumu kopu var skenēt dažādās jomās (likumu kopās) un ar dažādiem resursiem. Visi rezultāti glabājas GitHub repozitorijā un ir atkārtojami.
-Pierādījumu pareizību garantē DD-AR: tas lieto tikai zināmas teorēmas, un katrs solis ir pārbaudāms. Transformeris un heiristikas tikai piedāvā punktus, bet neko nepierāda.
+No Latvijas Universitātes A. Liepas Neklātienes matemātikas skolas arhīva apkopoja 6 333 uzdevumus. Pēc avotu pārbaudes 1 498 ir atzīmēti kā ģeometrijas uzdevumi. Darba kopā atlasīja 80 kandidātus no valsts, novada, skolas un Atklātās matemātikas olimpiādes, kā arī no starptautisko sacensību atlases. Atlasē pārstāvētas dažādas klases un gadi. Izlaida tobrīd zināmos dublikātus, nepilnīgi iegūtus tekstus un gadījumus ar neskaidru sākotnējo klasifikāciju. Newclid eksperimentā aplūko formalizējamus plaknes ģeometrijas pierādījumus. [Arhīva pārskats](../problems/latvia/README.md) · [Atlases saraksts](../problems/latvia/geometry_translated/working_set.csv) · [Atlases kārtība](tasks.md#7-problem-set)
 
-Sagaidāmie rezultāti:
-	- Atvērta pirmkoda rīks (Python, darbojas uz CPU), kas skenē uzdevumu mapi izvēlētā jomā un izdod rezultātu tabulu.
-	- Katram uzdevumam: vai eksistē viegls risinājums, pats risinājums (soli pa solim), atslēgas palīgkonstrukcija un vieglumu raksturojošie skaitļi.
-	- Jomu salīdzinājums: kuri uzdevumi kļūst atrisināmi, pievienojot konkrētu teorēmu vai algebrisko spriešanu.
+Katram kandidātam divi aģenti neatkarīgi mēģināja pierakstīt dotos punktus, konstrukcijas un pierādāmo sakarību Newclid sintaksē. Trešais aģents atveidoja pieejamās formalizācijas parastā valodā, un ceturtais tās salīdzināja ar olimpiādes tekstu. Automātiskai pieņemšanai abām versijām bija jāiztur zīmējumu un brīvības pakāpju pārbaudes. Abiem atveidojumiem bija jāatbilst uzdevumam. Salīdzinājumā abas versijas saņēma vienādu atzīmi arī tad, ja abi skenera mēģinājumi beidzās bez pierādījuma, ieskaitot taimautus un agrāk reģistrētās taisņu apvienošanas kļūdas. No 80 kandidātiem 57 pieņēma automātiski. No atzīmētajiem gadījumiem Claude pieņēma astoņus un noraidīja piecus. Desmit gaida lēmumu. Tādējādi eksperimentā nonāca 65 formalizācijas, tostarp deviņas no desmit izmēģinājuma kopas formalizācijām. [Pārbaudes kods](../bench/latvia/translation_status.py) · [Lēmumu reģistrs](../problems/latvia/geometry_translated/status.csv)
 
-Novērtēšana:
-	- Pārbaudes kopa: 10 ar roku pārtulkoti olimpiāžu uzdevumi un Newclid uzdevumu kopas.
-	- Mēri: atrasto vieglo risinājumu skaits, pierādījumu garums, patērētie resursi, palīgkonstrukciju avots (heiristika vai transformeris).
-	- Salīdzinājums starp jomām un starp palīgkonstrukciju avotiem (bez palīgpunktiem, tikai heiristikas, heiristikas un transformeris).
+Avotu pārbaudē visiem 80 kandidātiem sasaistīja sacensību datus, uzdevuma tekstu un vietu oficiālajā publikācijā. Valsts olimpiādē 1977./78. gadā 11. klasē un 2021./22. gadā 10. klasē atkārtots viens uzdevums ar identisku Newclid pierakstu. Tāpēc 65 pieņemtajiem sacensību ierakstiem ir 64 atšķirīgi formalizācijas teksti. Skenēšanā saglabāja abus sacensību identifikatorus. [Avotu metadati, precizētās klases un atkārtotais uzdevums](../problems/latvia/geometry_translated/metadata/)
 
-Ierobežojumi:
-	- Uzdevumi jātulko ar roku; rīks aptver tikai to, ko var izteikt ar Newclid konstrukcijām (plaknes ģeometrija: punkti, taisnes, riņķa līnijas, leņķi, attiecības).
-	- Ja viegls risinājums netiek atrasts, tas nenozīmē, ka tāda nav: rīks meklē tikai ierobežotā telpā.
-	- Mazais transformeris uz CPU apmācāms ilgi (apmēram 14 h); bez tā palīgpunktus piedāvā tikai heiristikas.
-	- Likumu izslēgšana iespējama tikai Newclid Python dzinējā, kas ir lēnāks par C++ dzinēju (yuclid).
+Skaitliskajā pārbaudē figūras veidotājs saņem tikai konstrukciju. Pēc zīmējuma izveides pārbaudītājs novērtē mērķi un attālumus starp punktiem. Pieņemšanas pārbaude prasa vismaz četrus sekmīgi uzbūvētus zīmējumus, kuros izpildās mērķis. Atsevišķi pārbaudīja visas 65 konstrukcijas ar 64 jaunām nejaušības sēklām katrai un salīdzināja sešu automātiski pieņemtu gadījumu izlasi ar oficiālajiem uzdevumiem. Zīmējumi pārbauda konkrētas konfigurācijas. Atbilstības pārbaudei jāsalīdzina arī sākotnējie nosacījumi, piemēram, nogriežņa iekšpuse, loka izvēle un punktu atšķirība. Sešu gadījumu salīdzinājumā izmantoja MI. Neatkarīga cilvēka pārbaude vēl ir atvērta. [Formalizācijas vadlīnijas](translation_guide.md) · [Sešu pieņemto uzdevumu avotu pārbaude](../problems/latvia/geometry_translated/REVIEW.md#findings-for-the-six-selected-translations) · [Atvērto desmit gadījumu avotu pārbaude](../problems/latvia/geometry_translated/pending-source-review.md) · [Jauno zīmējumu dati](../results/latvia-audit/)
 
-Pielietojums:
-Skolotājiem un olimpiāžu sagatavotājiem: atlasīt uzdevumus konkrētai tēmai, atrast "vienas idejas" uzdevumus un parādīt, kura palīgkonstrukcija ir atslēga. Ilgtermiņā tas pats rīks var salīdzināt mācību programmas pēc tā, cik uzdevumu atrisināmi ar programmā apgūtajām teorēmām.
+## Risinātājs un eksperimenta uzbūve
+
+Risinātāja pamatā ir AlphaGeometry pieeja. Newclid deduktīvais dzinējs (DD) atvasina ģeometriskas sakarības no konstrukcijas. Ja ieslēgta algebriskā spriešana (AR), dzinējs secinājumos var savienot arī vienādojumus par virzītiem leņķiem un pozitīvu nogriežņu garumu attiecībām. Heiristikas piedāvā viduspunktus, trijstūru apvilkto riņķa līniju centrus un perpendikulu pamatus. Geo-LM transformeris piedāvā formalizējamas punktu konstrukcijas no risinātāja stāvokļa. Katru izvēlēto konstrukciju pārbauda ar konfigurācijā dotajiem likumiem un AR iestatījumu. [AlphaGeometry pirmavots](https://github.com/google-deepmind/alphageometry) · [Risinātāja uzbūve](pipeline.md)
+
+Latvijas eksperimentā katru formalizāciju pārbaudīja šādās **18 konfigurācijās**.
+
+| Mainīgais | Vērtības |
+| --- | --- |
+| Ģeometrijas likumi | Pilnā kopa (`full`, 70 likumi), pilnā kopa bez 11 ar trijstūru līdzību saistītiem likumiem (`no_similarity`, 59) un riņķa līniju kopa (`circles`, 29) |
+| Algebriskā spriešana | Ieslēgta vai izslēgta katrai likumu kopai |
+| Meklēšanas stratēģija | Dedukcija ar sākotnējiem punktiem, dedukcija ar heiristikām, dedukcija ar `mid` modeli un heiristikām |
+
+59 likumu kopā joprojām ir, piemēram, `r77` un `r78`, kas no trijstūru vienādības secina līdzību. [Likumu kopu sastāvs](domains.md)
+
+Vispirms dzinējs mēģina pierādīt mērķi ar sākotnējiem punktiem. Ja dedukcija apstājas bez pierādījuma un konfigurācija atļauj palīgpunktus, risinātājs izmēģina ne vairāk kā astoņus atsevišķus meklēšanas zarus. Katrā zarā tas pievieno vienu kandidātkonstrukciju un vēlreiz palaiž dedukciju. Kombinētajā stratēģijā modeļa priekšlikumi kandidātu sarakstā ir pirms heiristiku priekšlikumiem. Salīdzinājums tādējādi attiecas uz trīs konkrētām stratēģijām. Atrastajā pierādījumā ir norādīts izmantotā palīgpunkta avots. [Skenēšanas konfigurāciju manifests](../results/latvia-domain-plan.json) · [Meklēšanas kods](../pipeline/search.py)
+
+Sākotnējā skenēšanā izmantoja Newclid 3.0.1 Python dzinēju ar projekta revīziju `c5ae501`, skaitlisko sēklu 0 un `PYTHONHASHSEED=0`. Python dzinējs ļauj mainīt likumu kopu. Skenēšanas ievades manifesti fiksē arī 65 formalizācijas, likumu failu, konfigurāciju un `mid` kontrolpunkta kontrolsummas. No 1 170 sākotnējiem ierakstiem atlasīja 190 mēģinājumus, kuros bija taisņu apvienošanas kļūda, un atkārtoja tos ar laboto dzinēju. Katrs atkārtojums saglabā atbilstošā sākotnējā ieraksta SHA-256 kontrolsummu. [Sākotnējās ievades manifests](../results/latvia-domains/completed/original-inputs.json) · [Atkārtojumu ieraksti](../results/latvia-domains/completed/retries.jsonl) · [Atkārtošanas instrukcijas](domains.md#scan-the-accepted-latvian-translations)
+
+## Mērījumi un interpretācija
+
+- **Pierādījumu skaits.** Vienas konfigurācijas saucējs ir 65 sacensību ieraksti. Apvienojot konfigurāciju rezultātus, katru pierādīto identifikatoru skaita vienreiz un papildus norāda pārklājumu pēc identisku formalizācijas tekstu apvienošanas. Skeneris atšķir pierādītu mērķi, izsmeltu meklēšanu, sasniegtu resursu budžetu un dzinēja kļūdu. Neveiksmīga mēģinājuma iznākums attiecas uz konkrēto formalizāciju un meklēšanas iestatījumiem. [Pierādījumu reģistrs](../results/latvia-domains/domain-proofs/) · [Meklēšanas iznākumu analīze](../results/latvia-domains/failure-audit/)
+- **Pierādījuma izdruka.** Numurētie soļi norāda izmantotos likumus un atsauces uz iepriekšējiem faktiem. Atsevišķa pārbaude nosaka, vai izdrukātie vienādojumi pamato AR soli. Pārbaudē ar 20 pilnās likumu kopas pierādījumiem 14 no 48 AR soļiem izrietēja no norādītajiem vienādojumiem. Vēl desmit izdevās pamatot ar tiešiem vienādojumiem no sākuma konstrukcijas. Pārējiem 24 vajadzīga papildu informācija. [Soļu pārbaude](../results/latvia-domains/paired-ar/#how-much-of-each-transcript-can-be-checked)
+- **Resursi.** Laika budžetu sāk skaitīt pēc rīku ielādes. Ierakstā pieejams arī kopējais pagājušais laiks un maksimālais novērotais atmiņas patēriņš. Paralēli uzdevumi mērījuma datorā var ietekmēt kopējo laiku un to, kuri mēģinājumi sasniedz limitu. Pēc taimauta saglabātie tukšie izsaukumu skaitītāji neļauj spriest, cik priekšlikumu dzinējs izmēģināja. [Izpildes pieraksti](../results/latvia-domains/execution/) · [Resursu uzskaite](../pipeline/solve.py)
+- **Modeļa novērtēšana.** Atliktajos GenesisGeo piemēros vērtē precīzu pirmā palīgpunkta sakritību ar atsauci. JGEX un IMO etalonos vērtē, vai atrastā konstrukcija sniedz pierādījumu meklēšanā ar ne vairāk kā diviem palīgkonstrukcijas līmeņiem. Papildu izmēģinājumā uzbūvējamību pārbauda atsevišķi no dedukcijas, izsaucot abus piedāvātājus uz sākuma formalizācijas un skaitliski pārbaudot paplašinātās konstrukcijas ar piecām sēklām. [Lokālie etaloni](../results/local-cpu/) · [Izmēģinājuma uzbūvējamības dati](../results/latvia-domains/pilot/)
+- **Dalībnieku grūtība.** Sezona, sacensību nosaukums un posms, klase un uzdevuma numurs sasaista uzdevumu ar oficiālajiem punktiem. Vidējos vērtējumus vislabāk salīdzināt vienā dalībnieku grupā. Latvijas datos katram atbilstošajam skenētajam uzdevumam norāda arī vietu pēc vidējā vērtējuma savas grupas piecu uzdevumu vidū. [Latvijas punktu dati](../results/latvia-audit/official-scores/) · [Seši IMO pāri vienas olimpiādes ietvaros](../results/local-cpu/imo/score-comparison.md)
+
+## Rezultātu pieejamība
+
+Latvijas jomu pārbaudes un standarta etalonu rezultāti ir apkopoti [rezultātu aprakstā](rezultati.md). [Skenera lapu](results/index.html) var atvērt lokāli un izsekot pierādījumu soļiem. Datu un izpildes instrukcijas ir pieejamas [dokumentācijā](README.md) un [jomu aprakstā](domains.md#frozen-latvian-scan-design). Darba uzdevumu un atvērto pārbaudes jautājumu saraksts ir [tasks.md](tasks.md).

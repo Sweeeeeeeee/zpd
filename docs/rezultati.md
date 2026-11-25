@@ -1,426 +1,152 @@
-# ZPD ģeometrijas risinātājs: rezultāti
-
-**Latvijas pilnā pārbaude, 2026. gada 23. novembris.** Sākotnējais dzinējs 18 konfigurācijās pierādīja 21 no 65 uzdevumiem. Labotais dzinējs 190 atlasītajos atkārtojumos trīsreiz pierādīja vienu un to pašu jaunu uzdevumu. Abu versiju rezultātos kopā ir 22 dažādi pierādīti uzdevumi. Ar riņķa līniju likumiem dedukcija pierādīja 10 uzdevumus, ar heiristikām – 11, ar modeli un heiristikām – 12. Vienā uzdevumā heiristika atrada trijstūra apvilktās riņķa līnijas centru, otrā modelis piedāvāja nogriežņa viduspunktu. Abus pierādījumus atkārtoja ar dedukciju, jau sākumā ievadot atrasto punktu. [Visi mērījumi](../results/latvia-domains/completed/) · [Abu konstrukciju pārbaude](../results/latvia-domains/circle-replays.json)
-
-**Latvijas olimpiāžu uzdevumi.** Ar 70 likumiem un algebrisko spriešanu sākotnējā dedukcija 60 sekundēs pierādīja 20 no 65 uzdevumiem. Bez algebriskās spriešanas tā šajā budžetā nepierādīja nevienu. No 48 izdrukātajiem algebriskajiem soļiem 14 seko no pašā solī norādītajiem vienādojumiem. Vēl 10 pamatojami, pievienojot vienādojumus no sākotnējās konstrukcijas. [Mērījumi un piecu oficiālo risinājumu salīdzinājums](../results/latvia-domains/paired-ar/)
-
-Atstājot algebrisko spriešanu un noņemot 11 ar trijstūru līdzību saistītus likumus, dedukcija pierādīja 15 no 65 uzdevumiem. Trijos gadījumos pilnajā pierādījumā bija izmantots izņemts likums, un sašaurinātajā jomā dzinējs atrada citu pierādījumu. [65 pāru dati un alternatīvo pierādījumu piemēri](../results/latvia-domains/#removing-similarity-rules)
-
-Sešās starptautiskās olimpiādes pārbaudēs salīdzināti divi vienas un tās pašas olimpiādes uzdevumi. No 12 uzdevumiem trijos pāros dedukcija pierādīja vienu no abiem. Visos trijos skolēniem augstāks vidējais vērtējums bija pierādītajam uzdevumam. [Visi pāri un oficiālās punktu tabulas](../results/local-cpu/imo/score-comparison.md)
-
-Tālāk sniegti 2026. gada 12. novembra eksperimentu rezultāti. Visi skaitļi ņemti no repozitorija
-failiem (`results/`, `geo-lm/runs/`); avots norādīts katras sadaļas beigās.
-
-## Galvenais īsumā
-
-| | Rezultāts |
-| --- | --- |
-| **JGEX-AG-231** | DD-AR viens 205 / 231; ar heiristikām un modeļiem kopā **217 / 231 (94%)** (heiristikas +8, `mid` +5, `mini_long` +5); AG1: DD+AR 198, AlphaGeometry 228 |
-| **IMO-AG-30** (29 no 30) | DD-AR viens **15**; `mini_long` nepievieno neko, `mid` (9000 soļi) **16** (+2015 P3); AG1: DD+AR 14, AlphaGeometry 25 |
-| **IMO, kam vajag palīgpunktu** | `mid` atrisina **6 / 101** (`mini_long` 3; DD-AR viens 0) |
-| **Modeļi** | `mid`: 5,1 milj. parametru, 9000 soļi (~3,4 h uz 2 CPU kodoliem), validācijas zudums 0,235; `mini_long`: 2,1 milj., 9000 soļi (~1,5 h), 0,27 |
-| **Modeļu salīdzinājums** | uz 200 neredzētiem uzdevumiem `mid` trāpa pirmo palīgpunktu 51,5% (0,7 s); vispārīgi modeļi līdz 1,5 mljrd. parametru 0-2% (13-460 s); GenesisGeo ~53% uz 15 (28 s, var būt redzējis datus); AG1 šeit nedarbojas (atmiņa) |
-| **Piedāvājumu kvalitāte** | 200 neredzētos uzdevumos precīzs palīgpunkts ar 1. piedāvājumu: `mid` 39%, `mini_long` 33%; ar kādu no 4: 53,5% un 49,5% |
-| **Resursi** | viens uzdevums: mediāna ~2 s ar DD-AR, ~5 s ar modeli; 60 s un 2 GB budžets netika sasniegts |
-
-**Secinājums vienā teikumā:** Newclid DD-AR viens jau pārspēj AG1 DD+AR, un
-mazais modelis palīdz tikai dažos uzdevumos; to ierobežo piedāvājumu
-kvalitāte, nevis laiks: 2,5 reizes lielāks modelis (`mid`) uzlabo visus
-rādītājus nedaudz un pirmo reizi pievieno IMO-AG-30 uzdevumu.
-
-```mermaid
-xychart-beta
-    title "JGEX-AG-231: atrisināti uzdevumi"
-    x-axis ["DD-AR (šeit)", "DD-AR + modelis (šeit)", "AG1 DD+AR", "AlphaGeometry"]
-    y-axis "Atrisināti" 150 --> 231
-    bar [205, 210, 198, 228]
-```
-
-```mermaid
-xychart-beta
-    title "IMO-AG-30: atrisināti uzdevumi"
-    x-axis ["DD-AR (šeit, no 29)", "DD-AR + mid (šeit, no 29)", "AG1 DD+AR", "AlphaGeometry"]
-    y-axis "Atrisināti" 0 --> 30
-    bar [15, 16, 14, 25]
-```
-
-## Ko skeneris dara
-
-Skeneris meklē olimpiāžu ģeometrijas uzdevumus, kuriem ir viegls risinājums
-vienā izvēlētā jomā: ar fiksētu likumu kopu, ne vairāk kā vienu palīgpunktu un
-nelieliem laika un atmiņas resursiem. DD-AR pierāda, ko var; kad tas apstājas,
-palīgpunktus piedāvā transformeris vai vienkāršas heiristikas.
-
-### Konveijers
-
-```mermaid
-flowchart LR
-    P[Uzdevuma teksts] --> F[Zīmējuma izveide]
-    F --> D["DD-AR<br/><small>yuclid, izvēlētie likumi</small>"]
-    D --> Q{Pierādīts?}
-    Q -- jā --> S["<b>Saglabā rezultātu</b><br/><small>pierādījums, palīgpunkts,<br/>likumi, resursi</small>"]
-    Q -- nē --> A["<b>Piedāvā palīgpunktu</b><br/><small>transformeris, heiristikas</small>"]
-    A -- "pievieno punktu, mēģina vēlreiz" --> D
-    F -- "zīmējums neizdodas" --> U["Saglabā neatrisinātu rezultātu<br/><small>ar neveiksmes iemeslu</small>"]
-    A -- "resursi beigušies" --> U
-```
-
-DD-AR pierāda, ko var; piedāvāts palīgpunkts dod tam vēl vienu iespēju. Viss
-`solve()` izsaukums notiek viena laika un atmiņas budžeta ietvaros. Noklusētā
-konfigurācija (`pipeline/configs/default.json`) atļauj 2 palīgpunktu līmeņus
-un 80 DD-AR izsaukumus; uzraugs aptur darbu, kad beidzas laiks vai atmiņa.
-
-## 1. Standarta kopas: JGEX-231 un IMO, salīdzinājums ar AG1
-
-Divas konfigurācijas uz trim Newclid kopām
-(`third_party/Newclid/newclid/problems_datasets/`), budžets 60 s un 2 GB uz
-uzdevumu, 2 CPU kodoli:
-
-1. Tikai DD-AR (`ddar_only`) uz visiem uzdevumiem.
-2. DD-AR + `mini_long` (9000 soļi, `mini_long_model.json`: līdz 2 palīgpunktu
-   līmeņiem, 80 DD-AR izsaukumi) tikai uz tiem uzdevumiem, ko DD-AR viens
-   neatrisināja. Ja DD-AR uzdevumu atrisina, otrā konfigurācija dod to pašu
-   rezultātu (tā vispirms palaiž DD-AR), tāpēc to atkārtoti nepalaida.
-
-Kopas: `jgex_ag_231` (231 vieglāks uzdevums no AG1 raksta), `imo` (34 IMO
-uzdevumi, no tiem 29 no AG1 etalona IMO-AG-30; trūkst `2000_p1`) un
-`imo_102_requires_aux` (101 IMO un IMO shortlist uzdevums, ko Newclid DD-AR
-viens neatrisina; kopa veidota palīgpunktu modeļu pārbaudei). Viss skrējiens
-ilga 23 minūtes.
-
-| Kopa | Uzdevumi | Tikai DD-AR | + heiristikas | + `mini_long` | + `mid` | Kopā (jebkurš avots) | AG1: DD+AR | AG1: AlphaGeometry |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| JGEX-AG-231 | 231 | 205 (89%) | +8 no 26 | +5 no 26 | +5 no 26 | **217 (94%)** | 198 | 228 |
-| IMO-AG-30 (29 no 30) | 29 | 15 | +0 no 14 | +0 no 14 | +1 no 14 | **16** | 14 | 25 |
-| `imo` pārējie (1975_p3, 1983_p2, 1995_p1, 2024_p4, 2025_p2) | 5 | 2 | +0 no 3 | +0 no 3 | +0 no 3 | 2 | – | – |
-| `imo_102_requires_aux` | 101 | 0 | nav palaists | +3 no 101 | +6 no 101 | **7** | – | – |
-
-Heiristikas (`heuristics_only`, tie paši meklēšanas iestatījumi) palaistas
-2026-11-12. Uz JGEX tās atrisina 8 no 26 (5 ar vienu palīgpunktu), vairāk nekā
-katrs modelis, bet citus uzdevumus: kopā ar modeļiem 12 no 26. Uz IMO tās
-nepalīdz nevienā (0 no 17); `imo_102` uz tām laika dēļ vēl nav palaists.
-
-`mid` (5,1 milj. parametru, `mid_model.json`, tie paši iestatījumi) palaists
-2026-11-12 uz tām pašām DD-AR neveiksmēm; sīkāk 2. sadaļā "Lielāks modelis".
-
-AG1 skaitļi ņemti no Trinh et al., *Nature* 625 (2024): IMO-AG-30 tabulā arī
-DD+AR ar cilvēku heiristikām 18. AG1 izmantoja simtiem reižu lielāku modeli un
-daudz plašāku meklēšanu uz jaudīgas aparatūras; šeit ir 2,1 milj. parametru
-modelis un 60 s uz 2 CPU kodoliem. Skaitļi 198 / 228 (JGEX) un 14 / 25 (IMO-AG-30)
-sakrīt ar rezultātu tabulu oficiālajā AG1 repozitorijā
-(<https://github.com/google-deepmind/alphageometry>, README); pārbaudīts 2026-11-10.
-
-**Ko tas rāda.**
-
-- **Newclid DD-AR ir spēcīgāks par AG1 DD+AR**: 205 pret 198 uz JGEX un 15
-  pret 14 uz IMO-AG-30 (pat bez `2000_p1`). Tā mediāna ir 1,8 s; lēnākais
-  JGEX uzdevums 27 s, lēnākais IMO uzdevums 3 s. Daļa IMO formulējumu Newclid
-  kopā jau satur cilvēku ieteiktus palīgpunktus (piem., `2008_p1b`), tāpēc
-  salīdzinājums nav pilnīgi godīgs.
-- **Modelis palīdz maz, bet palīdz.** Tas atrisina 5 no 26 JGEX uzdevumiem un
-  3 no 101 IMO uzdevumiem, kur DD-AR iestrēgst, katru apmēram 4-5 s. Uz
-  IMO-AG-30 tas nepievieno neko; AG1 modelis pievieno 11.
-- **"Viegls risinājums" (viens palīgpunkts)** ir tikai daļai: JGEX `L058-9`
-  un `E061-61`, IMO `imo_sl_2015_g3_variant` un `imo_sl_2016_g4`. Pārējiem
-  četriem vajadzēja divus palīgpunktus. Gandrīz visi modeļa palīgpunkti ir
-  nogriežņa viduspunkti.
-- **Kāpēc ne vairāk:** no 101 IMO uzdevuma 61 meklēšana izsmēla 2 līmeņus bez
-  pierādījuma un 36 modelis nedeva nevienu derīgu konstrukciju. Laika limits
-  netika sasniegts nevienam uzdevumam (mediāna 6,7 s), tātad ierobežo modeļa
-  piedāvājumu kvalitāte, nevis laiks.
-- `L053-1` arī šoreiz netika atrisināts (1600 soļu modelis to atrisināja).
-- Divus uzdevumus Newclid nevar uzbūvēt (`yuclid` kļūda vienam JGEX,
-  `ValueError` vienam IMO); tie skaitīti kā neatrisināti.
-
-Avoti: `results/jgex_ag_231/`, `results/imo/`, `results/imo_102_requires_aux/`
-(`ddar_only.jsonl`, `ddar_unsolved.txt`, `mini_long_model.jsonl`), skripts
-`bench/run_benchmarks.sh`. Pirmie 73 JGEX `ddar_only` rezultāti ir no
-agrāka skrējiena ar 30 s budžetu; neviens no tiem nepārsniedza 27 s.
-
-## 2. Transformeris
-
-### Apmācība
-
-Abi modeļi ir viens un tas pats transformeris; `mini_long` ir tikai ilgāk
-apmācīts. Tas ir pašreizējais modelis (`pipeline/configs/default.json`).
-
-```mermaid
-xychart-beta
-    title "mini_long: validācijas zudums"
-    x-axis "Apmācības solis" [1500, 3000, 4500, 6000, 7500, 9000]
-    y-axis "Zudums" 0 --> 0.8
-    line [0.758, 0.493, 0.406, 0.342, 0.292, 0.271]
-```
-
-**Pirmais skrējiens (`mini`).** Transformeris ar 2,1 milj. parametru (4 slāņi, 4 galvas, 192
-dimensijas; `geo-lm/configs/model_mini.json`), 98 008 GenesisGeo piemēri,
-1600 soļi pa 32 piemēriem (apmēram puse epohas), 14 minūtes uz 2 CPU kodoliem.
-Lielais modelis (11 milj. parametru) 20 minūtēs paspētu tikai apmēram 550
-soļus, tāpēc īsai apmācībai izvēlēts mazāks.
-
-```mermaid
-xychart-beta
-    title "Apmācības zudums (vidējais pa 25 soļiem)"
-    x-axis "Apmācības solis" [200, 400, 600, 800, 1000, 1200, 1400, 1600]
-    y-axis "Zudums" 0 --> 1.6
-    line [1.46, 1.15, 0.89, 0.82, 0.74, 0.64, 0.57, 0.56]
-```
-
-| Solis | Validācijas zudums | Precīzā sakritība (100 uzdevumi, alkatīgā dekodēšana) |
-| --- | --- | --- |
-| 400 | 1,17 | 0% |
-| 800 | 0,85 | 2% |
-| 1200 | 0,66 | 8% |
-| 1600 | 0,57 | 6% |
-
-Zudums vēl krītas, tātad ilgāka apmācība (pilnā, apmēram 14 h) vēl uzlabotu
-modeli. Iepriekšējais 200 soļu skrējiens ar lielo modeli sasniedza
-validācijas zudumu 1,67 un 0% sakritību. Avots: `geo-lm/runs/mini/log.jsonl`.
-
-**Ilgāks skrējiens (`mini_long`).** Tas pats modelis, 9000 soļi (apmēram
-3 epohas, `geo-lm/configs/train_mini_long.json`), apmācīts trijos posmos
-(līdz 3200., 5000. un 9000. solim, katru reizi turpinot no `last.pt`), kopā
-apmēram 1,5 h uz 2 CPU kodoliem. Labākais kontrolpunkts ir pēdējais.
-
-| Solis | Validācijas zudums | Precīzā sakritība |
-| --- | --- | --- |
-| 1500 | 0,76 | 3% |
-| 3000 | 0,49 | 11% |
-| 4500 | 0,41 | 16% |
-| 6000 | 0,34 | 31% |
-| 7500 | 0,29 | 32% |
-| 9000 | 0,27 | 28% |
-
-Validācijas zudums krītas līdz beigām, bet lēnāk (mācīšanās ātrums
-kosinusa grafikā nonāk līdz minimumam). Sakritība uz 100 piemēriem ir
-trokšņaina (±5 punkti). Avots: `results/transformer/mini_long_train_log.jsonl`;
-kontrolpunkti `geo-lm/runs/mini/` un `geo-lm/runs/mini_long/` ir gitā.
-
-### Modeļa piedāvājumu pārbaude
-
-200 neredzēti GenesisGeo uzdevumi, staru meklēšana ar 4 hipotēzēm, 50 s uz CPU
-(skripts `geo-lm/scripts/eval_aux.py`):
-
-| Rādītājs | `mini` (1600 soļi) | `mini_long` (3000 soļi) | `mini_long` (9000 soļi) |
-| --- | --- | --- | --- |
-| Pabeigtas hipotēzes (ar `<eos>`) | 100% | 100% | 100% |
-| Hipotēzes, kas pārvēršamas Newclid konstrukcijās | 91,6% | 94,3% | 90,6% |
-| Uzdevumi ar vismaz vienu pārvēršamu piedāvājumu | 96% | 98% | 94,5% |
-| Pirmais piedāvājums precīzi sakrīt ar atsauci | 6% | 11,5% | **33%** |
-| Kāds no 4 piedāvājumiem precīzi sakrīt ar atsauci | 21% | 32% | **49,5%** |
-
-`mini` noraidīto 67 hipotēžu iemesli: atsauce uz neesošu punktu (35), predikāts
-bez Newclid konstrukcijas, piemēram `eqangle` (25), pārējie (7). `mini_long`
-noraidīja 46: neesošs punkts (36), nav konstrukcijas (7), pārējie (3); tātad
-ilgāka apmācība gandrīz novērš predikātus bez konstrukcijas. Precīza sakritība
-ir stingrs mērs: arī atšķirīgs palīgpunkts var derēt, kā rāda `L058-9`.
-Avoti: `results/transformer/eval_mini_val200.json`,
-`results/transformer/eval_mini_long_val200.json`,
-`results/transformer/eval_mini_long_9000_val200.json`.
-
-Pēc 9000 soļiem precīzā sakritība gandrīz trīskāršojas, bet pārvēršamo
-hipotēžu daļa nedaudz krīt: no 75 noraidītajām 37 atsaucas uz neesošu punktu
-un 33 ir "bez predikātiem" (modelis nosauc punktu, bet neuzraksta tam
-nosacījumu). Tātad ilgāk apmācīts modelis biežāk trāpa precīzi, bet pārējos
-staros vairāk riskē.
-
-**`mini_long` (9000 soļi) uz iestrēgušajiem JGEX uzdevumiem** (60 s budžets):
-`L058-9` atrisināts 3,8 s ar vienu palīgpunktu (hordas `ad` viduspunkts,
-17 likumi pierādījumā); `L053-1` nav atrisināts: 21 DD-AR izsaukums un
-5 modeļa izsaukumi izsmēla meklēšanu līdz dziļumam 2 (4,8 s), un neviens
-piedāvājums nebija derīgs. 1600 soļu modelis atrisināja abus. Labāka
-sakritība ar atsauci uz GenesisGeo nenozīmē labāku palīdzību uz cita
-avota uzdevumiem; ar 2 uzdevumiem to nevar izmērīt. Avots:
-`results/jgex_ag_231/mini_long_model.jsonl`.
-
-### Lielāks modelis: `mid` (5,1 milj. parametru)
-
-6 slāņi, 4 galvas, n_embd 256 (`geo-lm/configs/model_mid.json`), apmācīts
-2026-11-10 bez uzraudzības (~2,9 h uz 2 CPU kodoliem) līdz 7700. solim
-(termiņš), 2026-11-12 turpināts no `last.pt` līdz 9000 (31 min). Validācijas
-zudums pie tiem pašiem soļiem ir zemāks nekā `mini_long`: 0,613 pret 0,758 pie
-1500, 0,252 pie 7500, **0,235 pie 9000** (`mini_long` pie 9000: 0,27).
-
-| Rādītājs | `mini_long` (9000 soļi) | `mid` (7500 soļi) | `mid` (9000 soļi) |
-| --- | --- | --- | --- |
-| Pārvēršamas hipotēzes | 90,6% | 91,4% | 90,4% |
-| Pirmais piedāvājums precīzi sakrīt | 33% | 37,5% | **39%** |
-| Kāds no 4 precīzi sakrīt | 49,5% | 52% | **53,5%** |
-| JGEX: atrisināti no 26 DD-AR neveiksmēm | 5 | **6** | 5 |
-| IMO kopa: no 17 DD-AR neveiksmēm (14 no tām IMO-AG-30) | 0 | 0 | **1** (2015 P3) |
-| `imo_102_requires_aux`: no 101 | 3 | 5 | **6** |
-| Mediānas laiks uz uzdevumu (JGEX / IMO-aux) | 4,7 / 6,7 s | 5,3 / 8,3 s | 9,5 / 11,4 s* |
-| Maks. atmiņa | 975 MB | 916 MB | 928 MB |
-
-\* 9000. soļa etalons gāja paralēli citam darbam (AG1 instalācija un testi),
-tāpēc laiki nav salīdzināmi. Abi zaudētie JGEX uzdevumi (`ye_aux_think2`,
-`yL157-1`) beidzās ātri (21 s, 8 s) ar "not solved within depth 2", nevis
-laika limitā: tā ir modeļa atšķirība, nevis noslodze. Jauns ir
-`ye_aux_think`; IMO kopā `2015_p3`, `imo_102` kopā `imo_sl_2015_g6`.
-
-`mid` atrisina visus `mini_long` JGEX uzdevumus, izņemot `ye_aux_y1`, un
-papildus `GDD_FULL_41-60_42` un `ye_aux_think2`; uz IMO-aux kopas jauni ir
-`imo_sl_2015_g3`, `imo_sl_2017_g3`, `imo_sl_2022_g3_variant`
-(`imo_sl_2016_g4_variant` vairs nav). Uzlabojums ir neliels, bet vienā virzienā
-visos rādītājos, un laiks un atmiņa paliek tālu zem 60 s / 2 GB budžeta.
-Avoti: `results/transformer/eval_mid_val200.json` (9000),
-`eval_mid_7500_val200.json`, `mid_train_log.jsonl`, `mid_7700_train_log.jsonl`,
-`results/*/mid_model.jsonl` (9000), `results/*/mid_7500_model.jsonl`;
-kontrolpunkts `geo-lm/runs/mid/best.pt` (59 MB, gitā).
-
-## 3. Agrīnie eksperimenti
-
-### Pirmie 73 JGEX uzdevumi: heiristikas pret modeļiem
-
-Salīdzinātas konfigurācijas uz pirmajiem 73 no 231 JGEX uzdevuma
-(`jgex_ag_231` no Newclid). Pilns skrējiens tika apturēts laika dēļ; visu
-231 uzdevumu rezultāti ir 1. sadaļā "Standarta kopas" augstāk.
-
-1. Tikai DD-AR (`ddar_only`) uz visiem 73 uzdevumiem, budžets 30 s.
-2. Uz tiem 2 uzdevumiem, kur DD-AR iestrēga: DD-AR + heiristikas
-   (`heuristics_only`, 15 s), DD-AR + vecais 200 soļu modelis un heiristikas
-   (`quick_model`, 15 s) un DD-AR + jaunais modelis bez heiristikām
-   (`mini_model`, 60 s).
-
-**Tikai DD-AR:** atrisināti 71 no 73 (97%), mediāna 1,9 s, 180 MB un 17 likumu
-pielietojumi pierādījumā. Palīgpunkts nevienam no tiem nebija vajadzīgs.
-
-**Uzdevumi, kur DD-AR iestrēga:**
-
-| Uzdevums | Tikai DD-AR | DD-AR + heiristikas | DD-AR + vecais modelis (200 soļi) | DD-AR + jaunais modelis (1600 soļi) |
-| --- | --- | --- | --- | --- |
-| `L053-1` | nē, iestrēga | **jā**, 3,3 s, 1 palīgpunkts (`foot`), 5 DD-AR izsaukumi | nē, 15 s limits | **jā**, 8,3 s, 1 palīgpunkts (viduspunkts), 5 DD-AR izsaukumi |
-| `L058-9` | nē, iestrēga | **jā**, 2,8 s, 2 palīgpunkti (`circle`, `circle`), 19 DD-AR izsaukumi | nē, 15 s limits | **jā**, 8,6 s, 1 palīgpunkts (viduspunkts), 2 DD-AR izsaukumi |
-
-Jaunais modelis abos uzdevumos atrada palīgpunktu ar pirmo piedāvājumu, tātad
-abi risinājumi atbilst "vieglā risinājuma" definīcijai (viens palīgpunkts).
-Ar heiristikām tā ir tikai `L053-1`. Modeļa piedāvājums `L058-9` ir hordas
-`ab` viduspunkts (`f : coll a b f, cong a f b f`), un ar to pierādījumā
-pietiek ar 8 likumu pielietojumiem. Modelis ir lēnāks: apmēram 5 s aiziet
-uz tā ielādi un staru meklēšanu, un atmiņas patēriņš ir 410 MB pret 180 MB.
-
-Divi uzdevumi ir pārāk maz secinājumiem; tas rāda, ka modelis strādā, bet
-neļauj teikt, ka tas ir labāks par heiristikām.
-
-Avots: `results/jgex_ag_231/*.jsonl`, skripts `bench/sweep.py`, konfigurācija
-`pipeline/configs/mini_model.json`.
-
-### Parauga uzdevumi caur `solve()`
-
-Katrs uzdevums tika palaists ar trim konfigurācijām un budžetu 60 s, 2 GB.
-`heuristics_only` rezultāti sakrita ar `ddar_only` 0,2 s robežās, tāpēc tabulā
-tie nav parādīti.
-
-| Uzdevums | Atrisināts | Likumi pierādījumā | Laiks, tikai DD-AR (s) | Laiks, ar modeli (s) | Maks. atmiņa, tikai DD-AR (MB) | Maks. atmiņa, ar modeli (MB) |
-| --- | --- | --- | --- | --- | --- | --- |
-| Varinjona teorēma | jā | 24 | 2,24 | 4,31 | 180 | 536 |
-| Pieskares un hordas leņķis | jā | 9 | 2,19 | 4,17 | 178 | 536 |
-| Ortocentra atspoguļojums | jā | 8 | 2,03 | 4,22 | 178 | 536 |
-| Taisnleņķa trijstūra mediāna | jā | 1 | 2,15 | 4,36 | 178 | 536 |
-| Nepareizs tulkojums | nē, zīmējums noraidīts | 0 | 2,19 | 4,26 | 176 | 536 |
-
-Avots: `results/examples/*.json`. Visi atrisinātie pierādījumi ir ar dziļumu 0:
-palīgpunkts nevienam nebija vajadzīgs.
-
-## 4. Palīgpunktu modeļu salīdzinājums (2026-11-12, 2 h skrējiens)
-
-Divi jautājumi: (1) cik labi katrs modelis piedāvā palīgpunktu, ja visiem
-uzdod vienu un to pašu uzdevumu, un (2) cik ātri tas atrod vienu palīgpunktu
-jomā, kur DD-AR iestrēgst. Metode: [models.md](models.md) ("Evaluation on
-held-out problems"); skripti `bench/eval_proposers.py`,
-`bench/run_eval_proposers.sh`, `bench/run_compare.sh`, tabula
-`python bench/proposer_table.py`.
-
-### Held-out problems (GenesisGeo val, first auxiliary point, beam 4)
-
-| Model | Size | Kind | Problems | Translatable beams | Exact@1 | Exact@4 (95% CI) | s / problem | Load s |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| mini | 2,1M | mūsu | 200 | 91.6% | 7.5% | 28.5% (22.7%–35.1%) | 0.3 | 6 |
-| mini_long | 2,1M | mūsu | 200 | 90.6% | 42% | 65% (58.2%–71.3%) | 0.3 | 5 |
-| mid | 5,1M | mūsu | 200 | 90.8% | 51.5% | 68% (61.2%–74.1%) | 0.7 | 3 |
-| SmolLM2-135M | 135M | vispārīgs, few-shot | 50 | 0% | 0% | 0% (0%–7.1%) | 12.9 | 10 |
-| SmolLM2-360M | 360M | vispārīgs, few-shot | 50 | 55% | 2% | 12% (5.6%–23.8%) | 25.2 | 14 |
-| Qwen3-0.6B-Base | 0,6B | vispārīgs, few-shot | 5 | 10% | 0% | 0% (0%–43.4%) | 89.0 | 10 |
-| Qwen2.5-1.5B | 1,5B | vispārīgs, few-shot | 3 | 66.7% | 0% | 0% (0%–56.2%) | 463.9 | 11 |
-| GenesisGeo | 0,6B | ģeometrijas, gatavs | 15 | 81.7% | 53.3% | 73.3% (48%–89.1%) | 28.5 | 18 |
-| AlphaGeometry | 152M | ģeometrijas, gatavs | 0 | – | – | – | – | killed 3 of 3 attempts (rc 1), 0 problems done |
-
-### Comparison (DDAR failures per domain, one auxiliary point, 60 s after loading)
-
-| Domain | Proposer | Solved | Of | Median s | Median load s | Peak MB | Timeouts |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| full | DDAR alone | 5 | 60 | 62.7 | – | – | 32 |
-| full | heuristics | 0 | 55 (run on 31) | 61.7 | 4.0 | 289 | 26 |
-
-Mūsu modeļu skaitļi šeit ir citi nekā 2. sadaļā, jo mērs ir cits: tikai pirmais
-palīgpunkts un predikātu secība netiek ņemta vērā (2. sadaļā salīdzināja visu
-palīgpunktu virkni precīzi). Lielajiem modeļiem laika dēļ izmantota mazāka
-izlase, tāpēc to intervāli ir plati.
-
-**Ko tas rāda.**
-
-- **Mazie specializētie modeļi uzvar.** `mid` (5,1 milj.) pirmajā piedāvājumā
-  trāpa 51,5% uzdevumu 0,7 s laikā; `mini_long` 42%. Vispārīgi modeļi ar 4
-  piemēriem uzvednē trāpa 0-2% un prasa 13 s (SmolLM2-135M) līdz 464 s
-  (Qwen2.5-1.5B) uz uzdevumu: uzvedne ir ~590 tokenu, un staru meklēšana to
-  apstrādā katram staram.
-- **GenesisGeo** (Qwen3-0.6B, apmācīts uz tiem pašiem datiem) ir līdzīgi
-  precīzs kā `mid` (53% uz 15 uzdevumiem), bet 40 reizes lēnāks; tas var būt
-  redzējis šos uzdevumus apmācībā, tātad tas ir augšējais novērtējums. Tā
-  neapmācītā bāze Qwen3-0.6B-Base trāpa 0 no 5.
-- **AlphaGeometry** neizdevās palaist: serveri apturēja ārējs SIGTERM visos 3
-  mēģinājumos pirmajā izsaukumā pēc ielādes (~2,7 GB, blakus otram skrējienam),
-  tāpēc pēc lietotāja noteikuma (>60% nogalināti) tas izlaists. Tam vajag
-  lielāku datoru (Kaggle).
-- **Ātrums uz šī CPU:** 2 vCPU ir 1 fizisks kodols; bfloat16 ir ~2x lēnāks
-  nekā float32, otrs pavediens nepalīdz. Modeļi no 0,6 mljrd. ir bfloat16, jo
-  float32 pārsniegtu ~2,5-3 GB, pie kā procesi šeit tiek apturēti.
-- **Jomas salīdzinājums ir par lēnu ar 60 s:** `full` jomā DD-AR (Newclid
-  Python dzinējs, jo jomas likumi nav yuclid) 60 s laikā atrisina tikai 5 no
-  60 JGEX izlases uzdevumiem un 32 reizes sasniedz laika limitu; heiristikas uz
-  31 no 55 neveiksmēm neatrisina nevienu (26 laika limitā). Divi skrējieni
-  dalīja CPU, tātad laiki ir nedaudz pesimistiski, bet secinājums paliek:
-  jomu skenēšanai vajag lielāku laika budžetu vai ātrāku dzinēju. Pārējās
-  jomas un modeļi salīdzinājumā vēl nav palaisti.
-- **8.3, jomas ar `mid` uz parauga uzdevumiem:** atrisināti tie paši uzdevumi
-  kā bez modeļa (palīgpunkts nevienam nav vajadzīgs), katrs ~5 s lēnāk modeļa
-  ielādes dēļ.
-
-Avoti: `results/proposers/val200/*.jsonl` (rindas), `results/proposers/table.md`,
-`results/compare/full/`, `results/jgex_ag_231/heuristics_only.jsonl`,
-`results/imo/heuristics_only.jsonl`, `results/examples/*.json`.
+# ZPD ģeometrijas risinātāja rezultāti
+
+Sākotnējā Latvijas olimpiāžu skenēšanā 18 konfigurācijas pierādīja 21 uzdevumu no 65 sacensību ierakstiem. Labotais dzinējs 190 mērķētos atkārtojumos ieguva trīs pierādījumus vienam papildu uzdevumam. Abu dzinēja versiju ierakstos kopā ir 22 pierādīti uzdevumi. Riņķa līniju jomā heiristikas atrada vienu pierādījumu papildus dedukcijas rezultātiem, un modelis kopā ar heiristikām atrada vēl vienu. [Metode](apraksts.md) · [Ieraksti un pierādījumi](../results/latvia-domains/) · [Skenera lapa](results/index.html)
+
+## Latvijas olimpiāžu uzdevumi
+
+### Likumu un meklēšanas stratēģiju salīdzinājums
+
+Katras rindas un stratēģijas saucējs ir tie paši 65 sacensību ieraksti. Sākotnējā skenēšana ar Newclid 3.0.1 Python dzinēju (`c5ae501`) aptver visas 1 170 ierakstu un konfigurāciju kombinācijas. Katrā mēģinājumā atvēlēja 60 s pēc rīku ielādes, 2 048 MiB atmiņas un ne vairāk kā vienu palīgkonstrukcijas priekšlikumu katrā meklēšanas zarā. Visi atrastie pierādījumi izmantoja ne vairāk kā vienu meklēšanā pievienotu punktu. Divu nepierādīto dažādu gadu uzdevumu formalizācijas teksti sakrīt. Skaitot identiskos pierakstus vienreiz, sākotnējā skenēšana pierādīja 21 no 64, un kopā ar labotā dzinēja atkārtojumiem pierādīja 22 no 64. [Konfigurāciju manifests](../results/latvia-domain-plan.json) · [Sākotnējie ieraksti un kopsavilkums](../results/latvia-domains/completed/) · [Atkārtotā uzdevuma avoti](../problems/latvia/geometry_translated/metadata/#source-identity-and-repeated-items)
+
+| Likumu kopa | Algebriskā spriešana | Dedukcija | Ar heiristikām | Ar `mid` un heiristikām | Dažādi uzdevumi kopā |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Pilnā (70) | Ieslēgta | 20 | 20 | 20 | 20 |
+| Bez 11 līdzības likumiem (59) | Ieslēgta | 15 | 14 | 14 | 15 |
+| Riņķa līniju (29) | Ieslēgta | 10 | 11 | 12 | 12 |
+| Pilnā (70) | Izslēgta | 0 | 0 | 0 | 0 |
+| Bez 11 līdzības likumiem (59) | Izslēgta | 0 | 0 | 0 | 0 |
+| Riņķa līniju (29) | Izslēgta | 0 | 0 | 0 | 0 |
+
+Pilnajā kopā visas trīs stratēģijas pierādīja tos pašus 20 uzdevumus no sākotnējiem punktiem. Bez līdzības likumiem abām palīgpunktu stratēģijām bija 14 kopīgi pierādīti uzdevumi, kas visi bija arī starp 15 dedukcijas pierādījumiem. Riņķa līniju kopā 10 dedukcijas pierādījumi saglabājās abās palīgpunktu stratēģijās. Riņķa līniju dedukcija pierādīja arī vienu uzdevumu, kam pilnā dedukcija sasniedza laika limitu. Šis 2021. gada Baltic Way atlases 9. uzdevums dod divdesmit pirmo atšķirīgo pierādīto uzdevumu. Visas trīs riņķa līniju stratēģijas izdrukāja tos pašus 16 soļus. Formalizācijā izlaisti uzdevuma izliektības un punktu secības nosacījumi. [Iznākumi un pierādījumu rādītāji pa uzdevumiem](../results/latvia-domains/domain-proofs/) · [Baltic Way formalizācija](../problems/latvia/geometry_translated/tst/2021_bw/p9.txt)
+
+Sekmīgo dedukcijas mēģinājumu soļu skaita mediāna bija 7 pilnajā kopā, 6 bez līdzības likumiem un 6,5 ar riņķa līniju likumiem. Kopējā ilguma mediāna, ieskaitot ielādi, bija attiecīgi 7,11, 7,85 un 1,89 s. Katras mediānas pamatā ir attiecīgās konfigurācijas sekmīgie mēģinājumi. Katrā likumu kopā atrada atšķirīgu uzdevumu izlasi. [Katras konfigurācijas resursi un salīdzinājumi vienam uzdevumam](../results/latvia-domains/domain-proofs/)
+
+No 1 170 sākotnējiem ierakstiem 136 satur pierādījumu. 569 sasniedza 60 s limitu, 190 beidzās ar taisņu apvienošanas kļūdu, 151 izsmēla dedukciju bez palīgpunktiem un 124 pabeidza viena līmeņa meklēšanu bez pierādījuma. Labotais dzinējs atkārtoja visus 190 kļūdas gadījumus. Tajos bija 125 taimauti, 28 izsmeltas dedukcijas, 34 pabeigtas viena līmeņa meklēšanas bez pierādījuma un trīs pierādījumi vienam uzdevumam. Labotā dzinēja pārklājums visās 18 konfigurācijās paliek atvērts, jo atkārtojumiem atlasīja tikai kļūdas gadījumus. Izsmeltā meklēšana un taimauts raksturo konkrēto mēģinājumu. Visiem 43 sacensību ierakstiem, kas palika bez pierādījuma, vismaz viens mēģinājums sasniedza laika limitu. [Mēģinājumu iznākumu analīze](../results/latvia-domains/failure-audit/) · [Sākotnējie un labotie ieraksti](../results/latvia-domains/completed/)
+
+Pieciem ierakstiem bez pierādījuma sākotnējā riņķa līniju heiristiku meklēšana bija pabeigta viena līmeņa dziļumā. Ar laboto dzinēju katru no tiem atkārtoja pie dziļuma ierobežojuma 1 un 2, saglabājot to pašu 60 s laika un 2 048 MiB atmiņas budžetu. Ar 1. līmeņa ierobežojumu vienu meklēšanu pabeidza bez pierādījuma, un četras sasniedza laika limitu. Ar divu līmeņu ierobežojumu visas piecas sasniedza laika limitu. Taimautu ieraksti neuzrāda izpētīto dziļumu. [Atlases kritērijs un desmit mēģinājumu ieraksti](../results/latvia-domains/depth-followup.json)
+
+1988./89. gada valsts olimpiādes 8. klases 3. uzdevuma atkārtojumā abiem dziļumiem atvēlēja 180 s pēc ielādes un ne vairāk kā 20 DD-AR izsaukumus. Viena līmeņa meklēšana beidzās bez pierādījuma pēc 9 izsaukumiem un 20,938 s meklēšanas, savukārt divu līmeņu meklēšana sasniedza otro līmeni un apstājās bez pierādījuma pie 20 izsaukumu ierobežojuma pēc 70,808 s meklēšanas. [Abu pagarināto mēģinājumu ieraksti](../results/latvia-domains/depth-followup-180.json)
+
+### Ko deva viens palīgpunkts
+
+Abos riņķa līniju jomas ieguvumos atrasto punktu pievienoja sākuma konstrukcijai un palaida dedukciju ar izslēgtiem palīgpunktu rīkiem. Abi atkārtojumi deva to pašu pierādījuma izdruku. Sākotnējā skenēšanā pilnā likumu kopa pierādīja abus uzdevumus arī ar sākotnējiem punktiem. Tabulā ir sākotnējo sekmīgo meklēšanu mērījumi. Kopējais laiks ietver rīku ielādi. [Punktu konstrukcijas un dedukcijas atkārtojumi](../results/latvia-domains/circle-replays.json)
+
+| Uzdevums | Atrastais punkts | Stratēģija | Soļi | Kopējais laiks, s | Maks. atmiņa, MiB |
+| --- | --- | --- | ---: | ---: | ---: |
+| 2002./03. g. atklātā olimpiāde, 7. kl., 4. uzd. | Trijstūra BCE apvilktās riņķa līnijas centrs | Heiristikas | 11 | 2,213 | 191,2 |
+| Tas pats uzdevums | Tas pats centrs | Modelis un heiristikas | 11 | 6,591 | 470,5 |
+| 1999./2000. g. skolas olimpiāde, 10. kl., 4. uzd. (00.29) | Nogriežņa AB viduspunkts | Modelis un heiristikas | 16 | 7,441 | 476,7 |
+
+Abos 7. klases pierādījumos centra avots bija heiristika. Dzinējs izmantoja centru, lai sasaistītu ievilktos un centra leņķus un iegūtu EE₁ ⟂ BC. Šī uzdevuma sākotnējie nosacījumi dod arī tiešu pamatojumu. Četri dotie vidusperpendikuli dod AC = AD = DB = BE un AC = CE. No BE = CE seko, ka E atrodas uz BC vidusperpendikula, kas iet caur E₁. [Uzdevuma teksts](../problems/latvia/geometry/open/2002-03_30/grade07/p4.md) · [Centra pierādījuma izdruka](../results/latvia-domains/circle-replays.json)
+
+10. klases uzdevumā punktu piedāvāja `mid` modelis. Izmantojot viduspunktu, dzinējs secina, ka tas un abi riņķa līniju centri atrodas uz vienas taisnes. Tad ar leņķu vienādojumiem iegūst vienādus leņķus pie pamata trijstūrī, ko veido A un abi centri. Vienādās malas ir abu riņķa līniju rādiusi. [Sākotnējās sekmīgās meklēšanas](../results/latvia-domains/completed/circles-combined.jsonl) · [Viduspunkta pierādījums](../results/latvia-domains/circle-replays.json)
+
+No desmit iepriekš izraudzītiem izmēģinājuma uzdevumiem deviņus iekļāva pilnajā skenēšanā, kopā 162 mēģinājumos. Ar ieslēgtu AR dedukcija, heiristikas un kombinētā stratēģija pierādīja attiecīgi 3, 3 un 3 uzdevumus ar pilnajiem likumiem, 3, 2 un 2 bez līdzības likumiem un 1, 1 un 1 ar riņķa līniju likumiem. Nevienā izmēģinājuma uzdevuma pierādījumā meklēšana nepievienoja punktu. Abas tabulā parādītās konstrukcijas atrada ārpus šīs apakškopas. Kombinētajā stratēģijā modeļa izsaukumu apstiprina 10 no 54 ierakstiem. Desmit ieraksti uzrāda nulli izsaukumu, bet 34 taimautiem skaitītāji nav pieejami. [Izmēģinājuma uzdevumu iznākumi](../results/latvia-domains/pilot/)
+
+Atsevišķā skaitliskā pārbaudē priekšlikumu rīkus izsauca tieši uz astoņām izmēģinājuma sākuma konstrukcijām, ko izdevās uzbūvēt ar sēklu 0. Ar šo sēklu izdevās uzbūvēt 27 no 32 modeļa priekšlikumiem un 62 no 64 heiristiku priekšlikumiem. Viens modeļa priekšlikums definēja divus punktus. Piecās pārbaudītajās sēklās 27 modeļa un 52 heiristiku priekšlikumus izdevās uzbūvēt ikreiz, kad izdevās uzbūvēt attiecīgā uzdevuma sākuma konstrukciju. Visos sekmīgajos paplašinātajos zīmējumos izpildījās sākotnēji formalizētais mērķis. Četros derīgajos parauga uzdevumos uzbūvēja visus desmit modeļa un visus 32 heiristiku priekšlikumus katrā sēklā. Šis izmēģinājums mēra priekšlikumu uzbūvējamību, izsaucot rīkus neatkarīgi no dedukcijas iznākuma. [Zīmējumu pārbaudes dati](../results/latvia-domains/pilot/root-probe.json)
+
+### Ko mainīja līdzības likumi un algebriskā spriešana
+
+No 20 pilnās dedukcijas pierādījumiem septiņos lietoja kādu no 11 izņemtajiem likumiem. Trijos no šiem septiņiem sašaurinātā kopa atrada citu ceļu. Piemēram, 2021./22. gada Atklātās matemātikas olimpiādes 9. klases 3. uzdevumā pilnā konfigurācija izmantoja trijstūru līdzību un attiecības septiņos soļos. Sašaurinātā konfigurācija piecos soļos ieguva vajadzīgās malu vienādības, izmantojot AE = BD un divas leņķu vienādības, lai pierādītu trijstūru vienādību pēc pazīmes leņķis–mala–leņķis. To pašu izvēlas oficiālais risinājums. Triju alternatīvo pierādījumu pārbaudē uz divām papildu zīmējumu sēklām visi seši atkārtojumi atkārtoja numurētos secinājumus. [Salīdzinājums pa uzdevumiem](../results/latvia-domains/#removing-similarity-rules) · [Oficiālais risinājums, 8. lpp.](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/AMO/2020-2030/2022_AMO_uzd_atr.pdf#page=8)
+
+No pieciem uzdevumiem, ko pilnā konfigurācija pierādīja, bet sašaurinātā nepierādīja, trijos sašaurinātā dedukcija izsmēla likumus un divos sasniedza limitu. Abus taimautus atkārtoja ar sākotnējo dzinēju un 180 s budžetu. Atklātās olimpiādes 2001./02. gada 10. klases 4. uzdevumā izdevās iegūt pilnās konfigurācijas 21 soļa pierādījumu. Otrajā, 2002./03. gada 7. klases 4. uzdevumā, dedukcija izsmēla likumus. Pagarinātā budžeta rezultāti ir atsevišķi no 60 s mērījumiem. [Abu atkārtojumu ieraksti](../results/latvia-domains/restricted-budget-180.json)
+
+Trīs gadījumos, kuros sākotnējā 59 likumu dedukcija izsmēla likumus, labotajā dzinējā pārbaudīja abas likumu pamatkopas un visas sākotnējā pilnajā pierādījumā citēto izņemto likumu apakškopas. Kopā veica 13 mēģinājumus ar AR un 60 s budžetu. 2015./16. gada novada olimpiādes 11. klases 3. uzdevumā pietika atjaunot līdzības pazīmi pēc diviem leņķiem (`r34`). Iegūtā izdruka sakrita ar sākotnējo pilnās dedukcijas izdruku. 1987./88. gada sagatavošanās olimpiādes 7. klases uzdevumā 88.17 pietika ar pretējas orientācijas līdzīgo trijstūru īpašību likumu `r53`. Šajā alternatīvajā pierādījumā saglabātais likums `r78` izsecināja līdzību no trijstūru vienādības. 2015./16. gada valsts olimpiādes 9. klases 2. uzdevums visos piecos jaunajos mēģinājumos sasniedza laika limitu, arī ar 70 likumiem. Rezultāti parāda, ar kuriem atjaunotajiem likumiem šajos mēģinājumos pietika pierādījumam. [Likumu atjaunošanas mērījumi, nosacījumi un pierādījumi](../results/latvia-domains/rule-addback/)
+
+Visos 136 sākotnējos pierādījumu ierakstos izmantota algebriskā spriešana (AR). Ar izslēgtu AR deviņas konfigurācijas 585 mēģinājumos neieguva pierādījumu. No 20 pilnās dedukcijas uzdevumiem, kas bija pierādīti ar AR, bez AR 16 izsmēla likumus un četri sasniedza laika limitu. No tiem pašiem 20 uzdevumiem labotais dzinējs ar AR sākotnējā budžetā atkārtoja 19 izdrukas burtiski. Vienam uzdevumam beidzās laiks. Atkārtojumā ar 180 s budžetu tam ar AR ieguva alternatīvu 17 soļu pierādījumu, savukārt bez AR dzinējs izsmēla likumus. [Pāru salīdzinājums un atkārtojumi](../results/latvia-domains/paired-ar/) · [Pierādījumu rādītāji visās konfigurācijās](../results/latvia-domains/domain-proofs/)
+
+Divdesmit sākotnējos pilnās dedukcijas pierādījumos bija 161 numurēts solis. Pierādījumu garums bija no 3 līdz 21 solim, mediāna 7. Katru numurēto soli var sasniegt, sekojot izdrukātajām atsaucēm atpakaļ no mērķa. Algebriskā pielikuma pārbaudē 14 no 48 soļiem izrietēja no pašā solī uzskaitītajiem vienādojumiem. Vēl desmit izdevās pamatot, pievienojot tiešus vienādojumus no sākuma konstrukcijas. Atlikušajos 24 soļos ar šiem vienādojumiem nepietika. [Pierādījumu uzskaite](../results/latvia-domains/#read-a-numbered-proof) · [Algebras soļu pārbaude](../results/latvia-domains/paired-ar/#how-much-of-each-transcript-can-be-checked)
+
+Papildu pārbaudē no šiem 24 soļiem četrus varēja pamatot, izmantojot arī agrāk izdrukātos vienādojumus. Vēl diviem vajadzēja vienādojumus, kas izriet no iepriekš minētas punktu piederības vienai taisnei vai riņķa līnijai. Četri no sešiem pamatojumiem ir atkarīgi no agrākiem AR soļiem, kuru atvasinājumu no izdrukātās informācijas joprojām nevarēja atjaunot. Atlikušie 18 soļi prasa vairāk konteksta. [Vienādojumi, premisu atsauces un pārbaudes kods](../results/latvia-domains/paired-ar/context-followup/)
+
+### Piemērs pēc dzinēja labojuma
+
+2024./25. gada valsts olimpiādes 9. klases 2. uzdevumā punkts D dala trijstūra ABC malu AB attiecībā AD : DB = 2 : 1. Mediāna BE krusto CD punktā F. Jāpierāda BF = FE. Apzīmēsim AD viduspunktu ar T. Tad AT = TD = DB, tātad D ir BT viduspunkts. Trijstūrī ADC nogrieznis TE savieno malu viduspunktus, tāpēc TE ∥ DC. Trijstūrī BTE taisne caur BT viduspunktu D ir paralēla TE, un tā krusto BE viduspunktā F. Tātad BF = FE.
+
+Formalizācijā sākotnējās malas trīsdaļīgais dalījums jau dod T. Pēc taisņu apvienošanas labojuma visas trīs pilnās likumu kopas stratēģijas ieguva pierādījumu bez jauna punkta. Oficiālajā pirmajā atrisinājumā izmanto CD viduspunktu un divus vienādus trijstūrus. Otrais atrisinājums izmanto laukumu attiecības. Kopā ar šo uzdevumu pētījumā salīdzinātas piecu uzdevumu izdrukas ar oficiālajiem atrisinājumiem. [Piemērs un forma, ko saņem dzinējs](../results/latvia-domains/#recovered-grade-9-proof) · [Pieci salīdzinājumi](../results/latvia-domains/paired-ar/#comparison-with-official-solutions) · [Oficiālie atrisinājumi, 1.–2. lpp.](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/2020-2030/VOL_75_uzd_ATR_9_12_klase.pdf#page=1)
+
+### Formalizāciju kvalitāte un dalībnieku vērtējumi
+
+No 4 160 zīmēšanas mēģinājumiem ar 64 jaunām sēklām katrai no 65 formalizācijām izdevās uzbūvēt 3 940 figūras. Visās uzbūvētajās figūrās izpildījās visi formalizētie mērķi. Atlikušajās 220 konstruktoram neizdevās izveidot figūru. Sešus automātiski pieņemtus uzdevumus pārbaudīja arī pret oficiālo tekstu, reģistrējot atšķirības ģeometrisko nosacījumu pierakstā. Avotu izlasi pārbaudīja ar MI palīdzību. [Zīmējumu dati](../results/latvia-audit/) · [Avotu salīdzinājums](../problems/latvia/geometry_translated/REVIEW.md#findings-for-the-six-selected-translations)
+
+No 57 automātiski pieņemtajiem gadījumiem četros vismaz vienai sākotnējā pieraksta versijai bija tikai četri sekmīgi zīmējumi. Paplašinot pārbaudi līdz 16 sēklām, katrai no astoņām šo gadījumu versijām izdevās uzbūvēt 10 līdz 14 figūras, no tām vismaz sešas ar sēklām 6–15. Visās uzbūvētajās figūrās izpildījās formalizētie mērķi. Vēl piecos automātiski pieņemtajos gadījumos vismaz vienai versijai sākotnēji bija taisņu apvienošanas kļūda. Ar laboto dzinēju pilnajā konfigurācijā abas versijas visos piecos gadījumos sasniedza 60 s laika limitu. Formālā pieraksta atbilstību uzdevuma tekstam joprojām vērtē avotu pārbaudē. [Atlase un abu versiju mērījumi](../results/latvia-audit/acceptance-followup.json)
+
+1998./99. gada valsts olimpiādes 12. klases 2. uzdevumā punktam M jāatrodas nogriežņa AB iekšpusē. Formalizācija sākotnēji izvietoja M uz visas taisnes AB. Abos pārbaudes sēklu blokos punktu ārpus nogriežņa nevarēja izmantot vajadzīgo hordu konstrukcijai. Pievienojot nogriežņa iekšpuses nosacījumu, turpmākajā blokā sekmīgo zīmējumu skaits pieauga no 32 līdz 62 no 64. Abas versijas labotajā pilnajā dedukcijā sasniedza 60 s limitu. [Konstrukciju pāru pārbaude](../results/latvia-audit/#why-the-two-circle-construction-failed-most-often)
+
+Oficiālos punktus sasaistīja ar trim skenētajiem 9. klases uzdevumiem. Katra ranga pamatā ir attiecīgās dalībnieku grupas pieci uzdevumi. Vidējos vērtējumos iekļāva visus publicētos dalībniekus. 2024./25. gada failā 2. uzdevumam ir 359 punkti 73 rindās, tostarp 29 pilni vērtējumi. Četrās rindās norādītais kods `n` kopvērtējumam deva nulli. [Oficiālās 2015./16. gada tabulas, 147.–148. lpp.](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Gramatas/Uzd_krajumi/Mat_Sac_4-9_15-16_2016.pdf#page=147) · [Oficiālie 2024./25. gada rezultāti](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Dazadi/VOL_2025_rezultati_publicet_atlase.xlsx) · [Punktu sadalījums un uzdevuma avots](../results/latvia-audit/official-scores/national-2025-grade09.json)
+
+| Sacensības un uzdevums | Dalībnieki | Vidēji no 10 | Vieta grupā | Pilnās dedukcijas iznākums |
+| --- | ---: | ---: | ---: | --- |
+| 2015./16. g. valsts olimpiādes fināls, 2. uzd. | 81 | 3,92 | 2. | Sākotnējais un labotais dzinējs ieguva pierādījumu |
+| 2015./16. g. Atklātā olimpiāde, 3. uzd. | 395 | 5,69 | 1. | Sākotnējam dzinējam radās kļūda, labotais sasniedza laika limitu |
+| 2024./25. g. valsts olimpiādes fināls, 2. uzd. | 73 | 4,92 | 4. | Sākotnējam dzinējam radās kļūda, labotais ieguva pierādījumu |
+
+Trīs uzdevumi pārstāv atšķirīgas dalībnieku grupas. Šie dati ļauj aprakstīt katru gadījumu, un tie neatbalsta vispārīgu secinājumu par saistību starp skolēnu punktiem un skenera rezultātu Latvijā. [Punkti un salīdzinātie risinātāja iznākumi](../results/latvia-audit/official-scores/) · [Skenēšanas un atkārtojumu ieraksti](../results/latvia-domains/completed/)
+
+Starptautiskajā matemātikas olimpiādē (IMO) bija seši gadi ar diviem dažādiem oficiālajiem uzdevumiem vietējā etalonā. Katra gada pārī abus uzdevumus risināja viena dalībnieku grupa. Trijos pāros dedukcija pierādīja vienu no abiem uzdevumiem. Šajos trijos pāros augstāks vidējais vērtējums bija pierādītajam uzdevumam. Pārējos trijos pāros dedukcijas iznākumi sakrita. Šis salīdzinājums raksturo sešus etalonā pārstāvētos pārus. [Pāru dati un oficiālās punktu tabulas](../results/local-cpu/imo/score-comparison.md)
+
+## 1. Standarta kopas un salīdzinājums ar AlphaGeometry
+
+Newclid standarta kopām lietoja Yuclid ar 60 s un 2 048 MiB budžetu. Papildu konfigurācijas palaida uz tiem etalona ierakstiem, kuros sākotnējā dedukcija neieguva pierādījumu. Meklēšanā atļāva līdz diviem palīgkonstrukcijas līmeņiem. Konfigurāciju kopējais rezultāts skaita katru etalona identifikatoru vienreiz. [Vēsturisko etalonu ieraksti](../results/) · [CPU pārbaudes konfigurācijas un pierādījumi](../results/local-cpu/)
+
+| Sākotnējais etalons | Dedukcija | Papildu ar heiristikām | Papildu ar `mini_long` | Papildu ar `mid` | Pierādīti etalona ieraksti kopā |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| JGEX-AG-231 | 205/231 | 8/26 | 5/26 | 5/26 | 217/231 |
+| IMO-AG-30 (29 pieejamas formalizācijas) | 15/29 | 0/14 | 0/14 | 1/14 | 16/29 |
+| `imo_102_requires_aux` | 0/101 | — | 3/101 | 6/101 | 7/101 |
+
+AlphaGeometry autori publicēja DD+AR un pilnās sistēmas rezultātus attiecīgi 198 un 228 JGEX uzdevumiem, kā arī 14 un 25 IMO-AG-30 uzdevumiem. Vietējā IMO komplektā trūkst 2000. gada 1. uzdevuma. Diviem oficiālajiem uzdevumiem ir divas formalizācijas. Atsevišķās formalizācijās jau ir cilvēku izraudzīti konstrukcijas punkti. Atšķiras arī dzinēji, palīgpunktu meklēšana un eksperimenta iestatījumi. Skaitļi raksturo katra publicētā etalona iznākumu. [AlphaGeometry autoru tabula](https://github.com/google-deepmind/alphageometry#results) · [Vietējās IMO formalizācijas](../results/local-cpu/imo/problems.txt)
+
+2026. gada 22. novembra CPU pārbaudē `imo_102_requires_aux` kopā heiristikas pierādīja 4 no 101 etalona ieraksta, `mini_long` un `mid` katrs piecus. Visas trīs metodes kopā pierādīja 11 ierakstus, ieskaitot divus uzdevumus ar diviem pieraksta variantiem katram. Ar fiksētu ģeometrijas sēklu Python jaukšanas sēklas maiņa izmainīja nogriežņu vienādību pieraksta secību modeļa ievadē. Vienam 2022. gada IMO uzdevumu īsā saraksta piemēram `mini_long` ieguva pierādījumu ar divām no trim pārbaudītajām jaukšanas sēklām. [Lokālie uzdevumu ieraksti](../results/local-cpu/imo_102_requires_aux/) · [Jaukšanas sēklu pārbaude](../results/local-cpu/#python-hash-seed-sensitivity)
+
+## 2. Transformera apmācība un precizitāte
+
+`mini` un `mini_long` izmanto to pašu 2,1 miljonu parametru arhitektūru. `mini` apmācīja 1 600 soļus, bet `mini_long` 9 000 soļus. `mid` (5,1 miljoni parametru) apmācīja 9 000 soļus. Pie 9 000 soļiem validācijas zudums bija 0,271 modelim `mini_long` un 0,235 modelim `mid`. Lielāko `small` modeli (11 211 648 parametri) apmācīja ar 98 008 GenesisGeo apmācības piemēriem līdz 20 000 soļiem. Mazākais validācijas zudums 0,1524 tika sasniegts 20 000. solī. Agrīnie skrējieni uz diviem CPU kodoliem ilga apmēram 14 min (`mini`), 1,5 h (`mini_long`) un 3,4 h (`mid`). [Apmācības un modeļu konfigurācijas](geo-lm.md) · [Apmācības reģistrs](../results/local-cpu/small-training.jsonl) · [Precīzs gala kontrolpunkta mērījums](../results/local-cpu/small-final.json)
+
+Uz tiem pašiem 200 atliktajiem GenesisGeo piemēriem vērtēja pirmā palīgpunkta sakritību. Stingrais mērs salīdzina punkta identifikatoru un predikātus, saglabājot argumentu secību un atkārtojumus. Atsauce bez predikātiem skaitās nesakritība. Citādi pierakstīta ģeometriski līdzvērtīga konstrukcija var sekmīgi palīdzēt pierādījumā arī tad, ja tā nesakrīt ar atsauci. [Mēra definīcija un katra piedāvājuma dati](../results/local-cpu/#first-point-prediction)
+
+| Kontrolpunkts | Pirmais piedāvājums sakrīt | Kāds no četriem sakrīt |
+| --- | ---: | ---: |
+| `mini` (1 600) | 15/200 | 57/200 |
+| `mini_long` (9 000) | 81/200 | 125/200 |
+| `mid` (9 000) | 99/200 | 129/200 |
+| `small` (6 300) | 92/200 | 137/200 |
+| `small` (20 000) | 113/200 | 143/200 |
+
+Pie 6 300 soļiem `small` pierādīja 6 no 26 JGEX un 1 no 14 IMO gadījumiem, kuros dedukcija viena pati nebija ieguvusi pierādījumu. Visās septiņās sekmīgajās meklēšanās dedukcija atkārtoja pierādījumu pēc atrasto punktu pievienošanas sākuma konstrukcijai. Šos pašus septiņus uzdevumus bija pierādījusi kāda iepriekšējā konfigurācija. Pēc 20 000 soļiem modelis pierādīja 6 no 26 JGEX un 0 no 14 IMO. Lielāka sakritība ar pirmajiem palīgpunktiem GenesisGeo validācijā šajā pārbaudē nepalielināja pierādīto JGEX vai IMO uzdevumu skaitu. [Starpposma mērījumi](../results/local-cpu/#frozen-geo-lm-small-checkpoint) · [Pabeigtās apmācības mērījumi](../results/local-cpu/#completed-training-run)
+
+## 3. Agrīnie CPU izmēģinājumi
+
+Agrīnajā JGEX pārbaudē dedukcija ar 30 s budžetu pierādīja 71 no pirmajiem 73 uzdevumiem. Heiristikas ar 15 s budžetu ieguva abus atlikušos pierādījumus, pievienojot attiecīgi vienu un divus palīgpunktus. `mini` modelis ar 1 600 apmācības soļiem un 60 s budžetu abos uzdevumos atrada derīgu nogriežņa viduspunktu. `mini_long` kontrolpunkts ar 9 000 soļiem pierādīja vienu no abiem. Šie atšķirīgie budžeti un divi uzdevumi ierobežo modeļu salīdzinājumu. [Abu sākotnējo uzdevumu ieraksti](../results/jgex_ag_231/mini_model.jsonl) · [Heiristiku ieraksti](../results/jgex_ag_231/heuristics_only.jsonl) · [Ilgāk apmācītā modeļa ieraksti](../results/jgex_ag_231/mini_long_model.jsonl)
+
+Komplektā ar pieciem paraugiem pilnā dedukcija pierādīja Varinjona teorēmu, pieskares un hordas leņķi, ortocentra atspoguļojumu un taisnleņķa trijstūra mediānas īpašību. Dzinējs noraidīja sacerēto kļūdaino formalizāciju. Jomu salīdzinājumā ar `mid` un bez tā pierādīja tās pašas 17 no 30 parauga un likumu iestatījuma kombinācijām. Visos šajos pierādījumos meklēšanas dziļums bija nulle. [Paraugu ieraksti](../results/examples/) · [Jomu paraugu salīdzinājums](../results/latvia-domains/pilot/)
+
+## 4. Piedāvātāju salīdzinājums
+
+Vietējā CPU pārbaudē salīdzināja piecu Geo-LM kontrolpunktu un divu ārējo modeļu prognozes vieniem un tiem pašiem 50 GenesisGeo validācijas piemēriem. Tabulā norādīts stingro sakritību skaits un mediānais priekšlikumu ģenerēšanas laiks uz piemēru. Ģenerēšanas tokenu ierobežojums bija 64 Geo-LM modeļiem un 20 ārējiem modeļiem. GenesisGeo modeļa apmācības datu iespējamā pārklāšanās ar pārbaudes piemēriem ierobežo neatkarīgu salīdzinājumu. [Kopīgo 50 piemēru dati un iestatījumi](../results/local-cpu/#first-point-prediction) · [Publicētā datu tabula](../results/local-cpu/summary.json)
+
+| Modelis | Pirmais sakrīt | Kāds no četriem sakrīt | Mediāna, s |
+| --- | ---: | ---: | ---: |
+| `mini` | 3/50 | 12/50 | 0,08 |
+| `mini_long` | 17/50 | 33/50 | 0,12 |
+| `mid` | 23/50 | 32/50 | 0,84 |
+| `small` (6 300) | 19/50 | 34/50 | 1,15 |
+| `small` (20 000) | 28/50 | 35/50 | 0,62 |
+| GenesisGeo | 28/50 | 33/50 | 9,88 |
+| SmolLM2-360M-Instruct | 1/50 | 4/50 | 13,64 |
+
+2026. gada 12. novembra salīdzinājumā izmantoja atšķirīgu sakritības mēru un dažāda lieluma izlases. `mid` pirmais piedāvājums sakrita 103 no 200 piemēriem, SmolLM2-360M vienā no 50 un GenesisGeo astoņos no 15. Qwen modeļiem pārbaudīja trīs līdz piecus piemērus katram. Vēlākā AlphaGeometry saderības pārbaudē pabeidza trīs piemērus. Šie mērījumi raksturo atsevišķu piedāvātāju darbību. [Sākotnējā salīdzinājuma pilnā tabula](../results/proposers/table.md) · [AlphaGeometry saderības pārbaude](../results/local-cpu/#first-point-prediction)
+
+Atsevišķajā viena līmeņa JGEX eksperimentā pilnā Python dedukcija pierādīja 5 no 60 atlasītajiem uzdevumiem un 32 reizes sasniedza laika limitu. Heiristikas pārbaudīja 31 no 55 atlikušajiem uzdevumiem. No tiem 26 sasniedza limitu, un pierādījumu nebija. Pilns visu piedāvātāju salīdzinājums JGEX uzdevumos visās trijās likumu kopās vēl ir atvērts. [Pabeigto un plānoto mērījumu pārklājums](../results/compare/table.md)
+
+2026. gada 25. novembra papildpārbaudē no šiem 60 ierakstiem reproducējami atlasīja četrus, divus no vēsturiski pierādītās un divus no nepierādītās Yuclid grupas. Visās trijās likumu kopās dedukcija ar 60 s budžetu šiem četriem uzdevumiem neieguva pierādījumu. Tāpēc katrā kopā tos pārbaudīja arī ar heiristikām un modeļiem `mini`, `mini_long` un `mid`. No 60 mēģinājumiem 51 sasniedza laika limitu, pieci izsmēla dedukciju, un četri pabeidza viena līmeņa meklēšanu bez pierādījuma. Šīs mazās izlases iznākumi neļauj salīdzināt piedāvātājus pēc iegūto pierādījumu skaita. [Atlase, iestatījumi un mērījumu tabula](../results/compare-light/)
 
 ## Secinājumi
 
-- **DD-AR viens ir spēcīgs:** 205 no 231 JGEX un 15 no 29 IMO-AG-30, vairāk
-  nekā AG1 DD+AR (198 un 14).
-- **Mazais modelis palīdz maz, bet palīdz:** `mini_long` +5 JGEX un +3 no 101 IMO
-  uzdevumiem, kam vajag palīgpunktu; uz IMO-AG-30 neko (AG1 modelis pievieno 11).
-- **Heiristikas ir spēcīgākas, nekā šķita:** uz JGEX +8 (modeļi +5), kopā 217;
-  uz IMO tās nepalīdz nevienā, modelis `mid` pievieno 1 IMO-AG-30 un 6 IMO-aux.
-- **Mazs specializēts modelis pārspēj vispārīgus:** 51,5% pret 0-2% precīzi
-  pirmajā piedāvājumā, simtiem reižu ātrāk.
-- **Lielāks modelis palīdz nedaudz vairāk:** `mid` (5,1 milj.) +5 JGEX, +6 no
-  101 IMO-aux un +1 IMO-AG-30 (2015 P3, kopā 16); precīzā sakritība 39% / 53,5%
-  pret 33% / 49,5%.
-- **Ierobežo piedāvājumu kvalitāte, nevis laiks:** neviens uzdevums nesasniedza
-  60 s limitu; meklēšana beidzas, jo piedāvājumi neved pie pierādījuma.
-- **Ilgāka apmācība uzlabo precizitāti, bet ne vienmēr palīdzību:** 9000 soļu
-  modelis trāpa precīzi 3 reizes biežāk nekā 1600 soļu modelis, bet `L053-1`
-  atrisināja tikai vecais. Uz 2 uzdevumiem to nevar izmērīt.
-- **Heiristikas ir ātras** (< 4 s abos iestrēgušajos JGEX uzdevumos), modelis
-  prasa vairāk laika (~5-8 s) un atmiņas (410-536 MB pret 180 MB), bet
-  iekļaujas 60 s un 2 GB budžetā.
+1. Skeneris lieto izvēlēto likumu kopu un resursu budžetu, glabā pierādījuma gaitu un uzrāda meklēšanā pievienoto punktu. Latvijas darba kopā sākotnējais dzinējs pierādīja 21 no 65 sacensību ierakstiem. Labotais dzinējs atlasītos atkārtojumos pievienoja vienu uzdevumu. Apvienojot vienādos formalizācijas tekstus, kopā pierādīja 22 no 64.
+2. Sākotnējā 60 s pārbaudē pierādījumi parādījās visās trijās likumu kopās ar ieslēgtu AR. Noņemot ar līdzību saistītos likumus, 15 uzdevumus pierādīja dedukcija. Trijos gadījumos dzinējs atrada atšķirīgu pamatojumu.
+3. Ar riņķa līniju likumiem pierādījumu skaits pieauga no 10 līdz 11 ar heiristikām un līdz 12 ar kombinēto stratēģiju. Katras sekmīgās papildu konstrukcijas ieguldījumu pārbaudīja ar dedukciju un jau pievienotu punktu.
+4. Zīmējumu pārbaudē visi 3 940 uzbūvētie zīmējumi atbilda formalizētajiem mērķiem. Algebras pārbaudē 24 no 48 soļiem izrietēja no solī un sākotnējā konstrukcijā tieši uzrakstītajiem vienādojumiem. Sešiem papildu soļiem atrada lokālus pamatojumus, pieņemot agrāk izdrukātos faktus.
+5. Trijos IMO pāros ar atšķirīgiem dedukcijas iznākumiem dalībnieku vidējais vērtējums bija augstāks pierādītajam uzdevumam. Latvijas dati aptver trīs uzdevumus no dažādām dalībnieku grupām, tāpēc šo sakarību Latvijas izlasei vēl nevar novērtēt.
 
-Nākamie soļi:
-
-- [x] Lielāks modelis: `mid` (5,1 milj.), 9000 soļi (8.1)
-- [x] Modeļa `small` (11,2 milj. parametru) apmācība pabeigta uz CPU pēc 20 000 soļiem. Mazākais validācijas zudums (0.1524) iegūts 20000. solī. Izvēlētais modelis sakrita ar atsauces pirmo palīgpunktu 113 no 200 piemēriem ar pirmo piedāvājumu un 143 no 200 ar kādu no četriem piedāvājumiem. [Mērījumi](../results/local-cpu/small-final.json)
-- [ ] Palīgpunktu modeļu salīdzinājums: mūsu modeļi, heiristikas, GenesisGeo,
-      AlphaGeometry, SmolLM2, Qwen (8.4, [models.md](models.md))
-- [ ] Tas pats etalons ar `heuristics_only` un `mini_model` (1600 soļi), lai salīdzinātu
-- [ ] Jomu konfigurācijas ar transformeri palaist uz parauga un izmēģinājuma
-      uzdevumiem (8.3)
-- [ ] Latvijas uzdevumu kopa (7.2-7.6) un skenēšana (9-11)
-- [x] `mini_long` uz abiem iestrēgušajiem JGEX uzdevumiem (atrisina 1 no 2)
-- [x] Visi 231 JGEX, IMO un `imo_102_requires_aux` ar `ddar_only`, `mini_long` un `mid`
+Skenēšanas un publicēto tabulu atjaunošanas komandas ir [jomu dokumentācijā](domains.md#scan-the-accepted-latvian-translations) un [rezultātu arhīvā](../results/latvia-domains/#complete-scan).

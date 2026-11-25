@@ -13,7 +13,8 @@
 # Then: python bench/compare_table.py
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY=.venv-newclid/bin/python
+PY=${PYTHON:-${VIRTUAL_ENV:+$VIRTUAL_ENV/bin/python}}
+PY=${PY:-.venv-newclid/bin/python}
 DATA=${DATA:-bench/compare_problems.txt}
 OUT=${OUT:-results/compare}
 DOMAINS=${DOMAINS:-"full no_similarity circles"}
@@ -21,12 +22,12 @@ PROPOSERS=${*:-"heuristics mini mini_long mid"}
 for d in $DOMAINS; do
   out=$OUT/$d; mkdir -p "$out"
   echo "== $d: ddar on all $(date -u +%H:%M:%S)"
-  $PY bench/sweep.py "$DATA" "pipeline/configs/compare/$d/ddar.json" "$out/ddar.jsonl"
-  $PY -c "import json,sys; [print(r['name']) for r in map(json.loads, open(sys.argv[1])) if not r['solved']]" \
+  "$PY" bench/sweep.py "$DATA" "pipeline/configs/compare/$d/ddar.json" "$out/ddar.jsonl"
+  "$PY" -c "import json,sys; [print(r['name']) for r in map(json.loads, open(sys.argv[1])) if not r['solved']]" \
     "$out/ddar.jsonl" > "$out/ddar_unsolved.txt"
   for p in $PROPOSERS; do
     echo "== $d: $p on $(wc -l < "$out/ddar_unsolved.txt") DDAR failures $(date -u +%H:%M:%S)"
-    $PY bench/sweep.py "$DATA" "pipeline/configs/compare/$d/$p.json" "$out/$p.jsonl" --only "$out/ddar_unsolved.txt"
+    "$PY" bench/sweep.py "$DATA" "pipeline/configs/compare/$d/$p.json" "$out/$p.jsonl" --only "$out/ddar_unsolved.txt"
   done
 done
 echo "== done $(date -u +%H:%M:%S)"

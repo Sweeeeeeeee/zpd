@@ -10,6 +10,11 @@ To reproduce the two replays, use the original `c5ae501` checkout and environmen
 PYTHONPATH="$PWD:$PWD/geo-lm" PYTHONHASHSEED=0 python "$ZPD_REPORT/bench/latvia/replay_circle_gains.py" "$ZPD_REPORT/results/latvia-domains/completed" /tmp/circle-replays.json
 ```
 
+
+The [13 selected rule-restoration runs](rule-addback/) isolate two individual rules that recovered proofs under the tested settings. [Earlier transcript equations](paired-ar/context-followup/) supply six additional conditional local derivations in the algebra audit.
+
+The [all-domain catalog](domain-proofs/) lists each successful transcript, its numbered steps, cited rules, search-added constructions, elapsed time and peak memory. The [failure audit](failure-audit/) classifies the measurements for every contest entry, including the paired retries. The [pilot comparison](pilot/) reports outcomes for the nine accepted pilot entries and a separate numerical test of proposed constructions.
+
 ## Full rule set
 
 The 22 November 2026 baseline used revision `c5ae501`, Newclid 3.0.1, numerical seed 0 and Python hash seed 0 on the local Intel Core i7-1355U. The 65 accepted translations are drawn from an 80-problem working set. Ten still await a review decision and five were rejected.
@@ -99,3 +104,20 @@ Once both jobs finish, run `python -m bench.latvia.finalize ORIGINAL_SCAN MERGE_
 For the completed package, the publisher also joins all 18 original configurations by case. For each rule set and AR setting it reports the common winners, union, gains beyond deduction, gains with an added point in the winning transcript, and cases won only by the combined policy. These ID lists are stored in the compiled research summary. Targeted revised-solver retries are reported separately.
 
 The [execution record](execution/) identifies which cases overlapped on the two performance cores and which ran before the scheduler changed.
+
+
+## Does a second auxiliary level recover an unproved case?
+
+We selected every contest entry that finished the original circle-rule heuristic search at depth one and had no proof anywhere in the 1,170 original runs or the 190 targeted retries. This gave five entries. On the revised solver, each entry was tested sequentially at maximum depth one and two, with the first configuration alternating by sorted problem ID. The only configuration change was maximum depth. Both arms kept eight branches, up to 20 deduction calls, the same geometry seed, a 60-second post-load search limit and 2,048 MiB of memory. [Selection and ten full measurements](depth-followup.json)
+
+Neither arm proved an entry. The 1988–89 national grade 8 problem 3 finished depth one after nine deduction calls. The other four depth-one runs and all five depth-two runs timed out. Timed-out children return no final search counters, so the records cannot tell whether the second level was reached. Four entries had finished the original depth-one run but hit the time limit in the current control. The two solver revisions and their execution contexts differ. These results leave open whether additional search could prove those cases.
+
+Only the 1988–89 national case met both conditions for a longer retest: depth one completed at 60 seconds and depth two timed out. At 180 seconds the depth-one search again finished unproved after nine deduction calls. Depth two reached the second level and stopped at its separate 20-call cap. This identifies the binding limit for that run. [Paired 180-second records](depth-followup-180.json)
+
+To reproduce from the environment in the [revised manifest](completed/revised-inputs.json), choose a fresh output path. The ten logged measurements here used logical CPU 2 on a shared host.
+
+```sh
+export PYTHONHASHSEED=0 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m bench.latvia.depth_followup /tmp/circle-depth-repeat.json
+python -m bench.latvia.depth_followup /tmp/circle-depth-180.json --extend results/latvia-domains/depth-followup.json
+```

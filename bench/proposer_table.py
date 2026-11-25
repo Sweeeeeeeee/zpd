@@ -14,9 +14,13 @@ from __future__ import annotations
 import json
 import math
 import statistics
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from bench.compare_table import rows as comparison_rows
+from bench.dataset import read_problems
 VAL = ROOT / "results/proposers/val200"
 CMP = ROOT / "results/compare"
 
@@ -73,16 +77,25 @@ def val_summaries() -> list[dict]:
 def compare_summaries() -> list[dict]:
     out = []
     for d in sorted(p for p in CMP.iterdir() if p.is_dir()) if CMP.exists() else []:
-        dd = load(d / "ddar.jsonl")
+        if not (d / "ddar.jsonl").exists():
+            continue
+        baseline = comparison_rows(d / "ddar.jsonl")
+        eligible = set(read_problems(ROOT / "bench/compare_problems.txt"))
+        if baseline.keys() - eligible:
+            raise ValueError(f"Unexpected baseline IDs in {d}")
+        dd = list(baseline.values())
         if not dd:
             continue
         fails = {r["name"] for r in dd if not r["solved"]}
-        out.append({"domain": d.name, "proposer": "ddar", "n": len(dd), "solved": sum(r["solved"] for r in dd),
+        out.append({"domain": d.name, "proposer": "ddar", "n": len(dd), "of": len(eligible), "solved": sum(r["solved"] for r in dd),
                     "sec": statistics.median([r["wall"] for r in dd]), "timeouts": sum("time" in (r.get("reason") or "") for r in dd)})
         for f in sorted(d.glob("*.jsonl")):
             if f.stem in ("ddar", "ag1_trial"):
                 continue
-            rs = [r for r in load(f) if r["name"] in fails]
+            measured = comparison_rows(f)
+            if measured.keys() - fails:
+                raise ValueError(f"Proposer rows outside the measured deduction failures in {f}")
+            rs = list(measured.values())
             if not rs:
                 continue
             out.append({"domain": d.name, "proposer": f.stem, "n": len(rs), "of": len(fails),
@@ -110,14 +123,13 @@ def markdown() -> str:
         L.append(f"| {s['name']} | {s['size']} | {s['kind']} | {s['n']} | {pct(s['translatable'])} | {pct(s['exact1'])} | "
                  f"{pct(s['exact4'])} ({pct(lo)}–{pct(hi)}) | {s['sec']:.1f} | {s['load'] or 0:.0f} |")
     L += ["", "### Comparison (DDAR failures per domain, one auxiliary point, 60 s after loading)", "",
-          "| Domain | Proposer | Solved | Of | Median s | Median load s | Peak MB | Timeouts |",
+          "| Domain | Proposer | Proofs | Measured / eligible | Median wall s | Median load s | Peak MB | Timeouts |",
           "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for c in compare_summaries():
         if c["proposer"] == "ddar":
-            L.append(f"| {c['domain']} | DDAR alone | {c['solved']} | {c['n']} | {c['sec']:.1f} | – | – | {c['timeouts']} |")
+            L.append(f"| {c['domain']} | DDAR alone | {c['solved']} | {c['n']} / {c['of']} | {c['sec']:.1f} | – | – | {c['timeouts']} |")
         else:
-            part = "" if c["n"] == c["of"] else f" (run on {c['n']})"
-            L.append(f"| {c['domain']} | {c['proposer']} | {c['solved']} | {c['of']}{part} | {c['sec']:.1f} | "
+            L.append(f"| {c['domain']} | {c['proposer']} | {c['solved']} | {c['n']} / {c['of']} | {c['sec']:.1f} | "
                      f"{c['load']:.1f} | {c['mem']:.0f} | {c['timeouts']} |")
     return "\n".join(L) + "\n"
 

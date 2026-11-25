@@ -200,7 +200,9 @@ def main():
     segment_evidence = json.loads((RESULTS / "latvia-audit/segment-study.json").read_text())
     segment_case = next(row for row in fresh_evidence["records"] if row["name"] == SEGMENT_CASE)
     segment_blocks = summarize_segment(segment_evidence, segment_case)
-    score_comparisons = student_scores.compare(ROOT)
+    score_comparisons = student_scores.publication_scores(ROOT)
+    acute_rows = json.loads(
+        (RESULTS / "latvia-audit/acute-drawings/drawings.json").read_text())["records"]
     policy_study = policy_comparison.compare(RESULTS / "latvia-domains")
     restricted = restricted_deduction.compare(ROOT)
     restricted_folder = RESULTS / "latvia-domains"
@@ -255,7 +257,10 @@ def main():
         data[label + "_lost"] = len(pair["interim_only"])
         data[label + "_gained"] = len(pair["final_only"])
     data.update(latvia_cases=latvia["cases"], latvia_common=latvia["proved_by_all"],
-                latvia_any=latvia["proved_by_any"])
+                latvia_any=latvia["proved_by_any"],
+                distinct_texts=len(set(frozen_hashes().values())), score_cases=len(score_comparisons),
+                acute_cases=len(acute_rows), acute_built=sum(row["all_goals_hold"] for row in acute_rows),
+                acute_obtuse=sum(len(row["violations"]) for row in acute_rows))
     data.update(long_budget=extra_budget["time_s"], timed_repeats=extra_budget["cases"],
                 long_on=extra_budget["outcomes"]["full-deduction"].get("proved", 0),
                 long_off=extra_budget["outcomes"]["full_no_ar-deduction"].get("proved", 0))
@@ -431,8 +436,8 @@ def main():
         "Šī pārbaude raksturo tulkojumu skaitlisko saderību ar mērķiem. "
         "Atbilstība olimpiādes uzdevuma nosacījumiem jāpārbauda pēc pirmavota."
     )
-    national, open_contest = score_comparisons
-    if [(r["original"], r["revised"]) for r in score_comparisons] != [("proved", "proved"), ("errors", "timeouts")]:
+    national, open_contest = student_scores.compare(ROOT)
+    if [(r["original"], r["revised"]) for r in (national, open_contest)] != [("proved", "proved"), ("errors", "timeouts")]:
         raise ValueError("The solver outcomes no longer match the text of the score comparison")
     national_mean = f"{national['mean']:.2f}".replace(".", ",")
     open_mean = f"{open_contest['mean']:.2f}".replace(".", ",")

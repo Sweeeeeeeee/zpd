@@ -12,6 +12,21 @@ All 65 accepted translations were drawn on 64 fresh seeds each (32–95). The fi
 
 Every problem produced at least 34 passing drawings. The 220 construction failures occurred across 38 problems. Each record gives the frozen translation hash and the seeds for each exception. The six-problem source review used seeds 0–31 and separately checked the original hypotheses and goals. Finite drawings test sampled configurations. Translation fidelity also depends on the match to the source, including its segment, arc and nondegeneracy conditions. [All 65 records](fresh-drawings.json) · [Six-problem source review](../../problems/latvia/geometry_translated/REVIEW.md#findings-for-the-six-selected-translations)
 
+The [acute-triangle audit](acute-drawings/) checked a source hypothesis directly on the same seeds. Six original statements required an acute triangle. In 20 of their 372 successful drawings the starting triangle was obtuse even though every encoded goal held. A [separate conditioned-sampling test](acute-drawings/conditioned.md) drew 384 fresh matched case-seeds. The original sampler built 366 drawings, including ten obtuse starts. The conditioned sampler built 368 with no nonacute starts. All built figures passed the encoded goals.
+
+## Rechecking automatic translation acceptance
+
+The frozen register accepted 57 entries automatically. Four of these had fewer than five successful drawings for at least one historical version, meeting the implemented four-drawing threshold. We checked both versions of all four entries on seeds 0–15. All eight built between 10 and 14 nondegenerate drawings and satisfied their encoded goals in every built drawing. Seeds 0–5 overlap with the initial checks. [Version-level drawing outcomes](acceptance-followup.json)
+
+Five other automatically accepted entries had a line-merge exception in at least one of their original A/B solver records. Across those ten records there were nine exceptions and one timeout. The original acceptance rule compared the Boolean “proved within budget”, so two unsuccessful searches could match despite an exception. Under the revised engine all ten runs reached the 60-second limit. This removed the observed exception on these reruns. It supplied no new evidence that A and B express the same theorem. All five retain their original study IDs and archived outcomes. [Archived alternatives and checks](../../problems/latvia/geometry_translated/_work/) · [Revised measurements](acceptance-followup.json)
+
+To reproduce both checks in the environment of the revised scan, run from the repository root. Choose a fresh output file for an independent repeat. The recorded solvers ran sequentially on logical CPU 0 while other host jobs were active.
+
+```sh
+export PYTHONHASHSEED=0 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m bench.latvia.acceptance_followup /tmp/acceptance-repeat.json
+```
+
 ## Why the two-circle construction failed most often
 
 In national problem 49.17 (1998–99, grade 12), two circles meet at A and B. M must lie inside segment AB and differ from its midpoint. The two chords through M perpendicular to the lines O₁M and O₂M form the diagonals of a rectangle. The official proof uses intersecting chords to show that each of the four half-chords has length √(MA × MB). The two diagonals are distinct diameters of a common circle. [Official statement, p. 3](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/1990-2000/49repol_uzd.pdf#page=3) · [Official solution, pp. 6–7](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/1990-2000/49repol_atr.pdf#page=6)
@@ -39,6 +54,8 @@ Maruta Avotiņa and Agnese Šuste published the aggregate grade 9 scores for the
 | Open olympiad, problem 3 | 395 | 5.69 | 16% | 5% | Highest |
 
 The original solver proved the national final problem and encountered a line-merge error on the open problem. The revised solver proved the national problem again. Its separate 60-second retest of the open problem timed out. These two contests drew different student populations. Two problems cannot establish a relationship between contestant scores and solver difficulty. [Transcribed aggregate scores](official-scores.json) · [Matched national run](../latvia-domains/paired-ar/revised-full-deduction.jsonl) · [Open problem retest](grade9-open-retest.json)
+
+The [expanded official-score comparison](official-scores/) includes the 2024–25 grade 9 national final. Three accepted study entries now have item means from three distinct cohorts.
 
 ## Reproduce
 

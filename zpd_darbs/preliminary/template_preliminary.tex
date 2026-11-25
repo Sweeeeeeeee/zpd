@@ -1,5 +1,7 @@
+\RequirePackage{fix-cm}
 \documentclass[nolabels]{../template/zpd}
 \usepackage{tikz}
+\hypersetup{pdftitle={Vieglu ģeometrijas risinājumu skeneris}}
 \input{../figures/median-diagram}
 \graphicspath{{../template/}{../figures/}}
 \input{../tables/bench_meta.tex}
@@ -21,13 +23,17 @@
 % ==================================================================== anotācijas
 \anotacijulapa
 \begin{anotacija}{Anotācija}
-Ģeometrijas skeneris pārbauda, kurus olimpiāžu uzdevumus ar noteiktu laika budžetu var pierādīt, izmantojot dotās konstrukcijas. JGEX kopā Newclid dedukcija pierādīja \jgexSolved{} no \jgexTotal{} uzdevumiem. Pievienojot heiristiku un divu transformera modeļu meklējumos atrastos pierādījumus, kopā pierādīti \jgexBest{} uzdevumi. Latvijas izlasē 1170 mēģinājumos sākotnējais dzinējs pierādīja 21 no 65 uzdevumiem. Pēc dzinēja labojuma 190 atkārtojumos izdevās pierādīt vēl vienu uzdevumu. Bez algebriskās spriešanas 60 sekunžu limitā pierādījumu nebija. Ar riņķa līniju likumiem dedukcija pierādīja 10 uzdevumus, ar heiristikām – 11, ar modeli un heiristikām – 12. Sešos vienas olimpiādes uzdevumu pāros salīdzināti dalībnieku vidējie punkti un dedukcijas iznākums. Trijos pāros dedukcija pierādīja tieši vienu uzdevumu. Katrreiz par to dalībnieki vidēji ieguva vairāk punktu.
+\noindent\textit{Vieglu ģeometrijas risinājumu skeneris}
+
+Izveidots rīks, kas olimpiāžu uzdevumu formalizācijās meklē pierādījumus ar noteiktu likumu kopu, resursu limitu un palīgpunktu skaitu. Etalonkopā JGEX dedukcija pierādīja \jgexSolved{} no \jgexTotal{} uzdevumiem. Apvienojot arī heiristiku un divu transformera modeļu meklējumu rezultātus, pierādīti \jgexBest{} uzdevumi. Sākotnējā Latvijas izlasē 1170 mēģinājumos pierādīts 21 no 65 uzdevumiem. Dzinēja labojums un 190 mērķēti atkārtojumi deva vienu papildu uzdevumu. Ar riņķa līniju likumiem un algebrisko spriešanu dedukcija pierādīja 10 uzdevumus, heiristiku meklēšana 11 un modeļa un heiristiku meklēšana 12. Bez algebriskās spriešanas sākotnējā skenējumā pierādījumu nebija. Trijos Starptautiskās matemātikas olimpiādes uzdevumu pāros, kuros dedukcija pierādīja tieši vienu uzdevumu, tā vidējais dalībnieku vērtējums bija augstāks. Šie novērojumi vēl neļauj prognozēt skolēnu rezultātus.
 
 \atslegvardi{automātiskā teorēmu pierādīšana, deduktīvā datubāze, palīgkonstrukcija, transformeris, olimpiāžu matemātika}
 \end{anotacija}
 
 \begin{anotacija}{Abstract}
-This study tests which olympiad geometry problems a solver can prove from the supplied construction within a fixed search budget. Newclid deduction proved \jgexSolved{} of \jgexTotal{} JGEX problems. Adding proofs found by heuristics and two transformer models brought coverage to \jgexBest{}. In 1,170 runs, the original solver proved 21 of 65 Latvian problems. A further 190 targeted runs after an engine repair added one distinct problem. With algebraic reasoning disabled, no configuration produced a proof within 60 seconds. With circle rules and algebraic reasoning, deduction proved 10 problems, heuristics proved 11, and the model with heuristics proved 12. We also compared contestant scores on six within-edition IMO problem pairs. In the three pairs where deduction proved exactly one problem, contestants scored higher on the proved problem.
+\noindent\textit{Scanner for Easy Geometry Proofs}
+
+We built a tool that searches formalizations of olympiad problems for proofs under fixed rules, resource limits and a limited number of auxiliary points. In the JGEX benchmark, deduction proved \jgexSolved{} of \jgexTotal{} problems. Combining the results of searches with heuristics and two transformer models brought coverage to \jgexBest{}. The original Latvian scan proved 21 of 65 problems in 1,170 runs. An engine repair and 190 targeted reruns added one problem. With circle rules and algebraic reasoning, deduction proved 10 problems, search with heuristics 11, and search with the model and heuristics 12. The original scan found no proofs with algebraic reasoning disabled. In the three International Mathematical Olympiad problem pairs where deduction proved exactly one problem, its mean contestant score was higher. These observations are insufficient to predict student scores.
 
 \atslegvardi[Keywords]{automated theorem proving, deductive database, auxiliary construction, transformer, olympiad mathematics}
 \end{anotacija}
@@ -37,10 +43,7 @@ This study tests which olympiad geometry problems a solver can prove from the su
 % ==================================================================== ievads
 \pamatteksts
 \nenumuretanodala{Ievads}
-\zpdlabel{Temata izvēles pamatojums}Olimpiāžu ģeometrijas uzdevumu krājumos grūtība parasti ir norādīta
-subjektīvi, pēc autora vai žūrijas vērtējuma, un nav redzams, kuri uzdevumi patiesībā atrisināmi ar
-vienas tēmas zināšanām. Skolotājiem un skolēniem būtu noderīgi zināt, kuri uzdevumi atrisināmi tikai
-ar konkrētas jomas teorēmām, kuriem nepieciešama viena ,,atslēgas`` palīgkonstrukcija un kura tieši.
+\zpdlabel{Temata izvēles pamatojums}Olimpiāžu uzdevumus var grupēt pēc tā, kādas teorēmas un palīgkonstrukcijas izmantotas to risinājumos. Šāds grupējums palīdz izvēlēties uzdevumus par konkrētu tēmu, piemēram, riņķa līnijām un ievilktajiem leņķiem. Ja publicēti dalībnieku punkti par katru uzdevumu, tos var salīdzināt ar automātiskās meklēšanas rezultātiem.
 
 \zpdlabel{Problēma un aktualitāte}Lai salīdzinātu risinājumus simtiem uzdevumu, katram solim jāzina izmantotais likums un pieņēmumi. AlphaGeometry tipa sistēmas \atsauce{Trinh u.c., 2024} ļauj reģistrēt atrasto konstrukciju un dedukcijas gaitu. Šajā darbā papildus pārbauda, vai secinājumu var atjaunot no izdrukā minētajiem faktiem, un kā rezultātu maina pieejamie likumi un palīgpunkti.
 
@@ -56,72 +59,65 @@ to vieglumu.
   \item Apmācīt transformeri palīgpunktu piedāvāšanai un novērtēt tā piedāvājumu derīgumu.
   \item Savākt un pārtulkot Newclid sintaksē Latvijas olimpiāžu ģeometrijas uzdevumus un
         noskenēt tos visās jomās.
-  \item Salīdzināt jomas un palīgpunktu avotus un atrastos vieglos risinājumus ar oficiālo grūtību.
+  \item Salīdzināt jomas un palīgpunktu avotus un pārbaudīt, kā atrastie risinājumi saistīti ar dalībnieku rezultātiem.
 \end{enumerate}
 
-\zpdlabel{Hipotēze}Daļai olimpiāžu ģeometrijas uzdevumu eksistē viegls risinājums vienā šaurā jomā
-(piemēram, tikai ar riņķa līnijām un ievilktajiem leņķiem), un šādi uzdevumi biežāk ir zemākas
-oficiālās grūtības uzdevumi.
+\zpdlabel{Hipotēze}Daļai olimpiāžu ģeometrijas uzdevumu var atrast vieglu risinājumu šaurā jomā. Pārbaudīta arī hipotēze, ka dalībnieku vidējais vērtējums par šādiem uzdevumiem ir augstāks, salīdzinot vienas olimpiādes uzdevumus.
 
 \zpdlabel{Pētījuma metodes}Modelēšana (DD-AR deduktīvā spriešana un transformera modelis),
 eksperiments (uzdevumu skenēšana dažādās jomās un ar dažādiem palīgpunktu avotiem), salīdzināšana
 un statistiskā analīze.
+
+Claude Code un Codex izmantoti programmēšanas atbalstam, avotu salīdzināšanai un teksta rediģēšanai \atsauce{Anthropic, 2026} \atsauce{OpenAI, 2026}. Claude izmantots arī uzdevumu šķirošanā, formalizēšanā un domstarpību izskatīšanā. Skaitļi iegūti no arhivētajiem eksperimentu ierakstiem un dalībnieku vērtējumu tabulām. Secinājumu formulējumi šajā publiskajā versijā ir redakcionāls priekšlikums darba autora pārbaudei.
 
 % ==================================================================== 1. nodaļa
 \section{Ģeometrijas uzdevumu automātiskā risināšana}
 \zpdnote{Literatūras apskats: ne vairāk kā 1/3 no darba teksta.}
 \subsection{Deduktīvās datubāzes metode}
 Deduktīvās datubāzes (DD) metode \atsauce{Chou u.c., 2000} no uzdevuma pieņēmumiem atkārtoti
-pielieto ģeometrijas likumus (piemēram, ,,ja četri punkti atrodas uz vienas riņķa līnijas, tad
-ievilktie leņķi ir vienādi``), līdz jauni fakti vairs nerodas. Algebriskā spriešana (AR) to papildina
+pielieto ģeometrijas likumus, piemēram, riņķa līnijā vienu un to pašu loku balstošo ievilkto leņķu vienādību, līdz jauni fakti vairs nerodas. Algebriskā spriešana (AR) to papildina
 ar leņķu un attiecību vienādojumu risināšanu. Kopā tās veido DD-AR, kas izvada faktus no formalizētajiem pieņēmumiem,
 bet nevar ieviest jaunus punktus. Darbā izmantota atvērtā pirmkoda Newclid realizācija
 \atsauce{Sicca u.c., 2024}.
 
 Algebriskās metodes -- Wu metode \atsauce{Wu, 1986} un Gröbnera bāzes \atsauce{Kapur, 1986} --
 pārvērš pieņēmumus un mērķi polinomu vienādojumos un pierāda ļoti plašu teorēmu klasi. Šo metožu
-rezultāts parasti izteikts ar algebriskām darbībām. Lai noteiktu, kuras skolas ģeometrijas teorēmas atbilst šīm darbībām, nepieciešama papildu interpretācija. Šim darbam jautājums ir tieši par izmantoto teorēmu kopu, tāpēc
-izvēlēta sintētiska metode, kurā katrs solis ir nosaukts likums. DD-AR tāda ir, un tās likumus var
-ieslēgt un izslēgt atsevišķi; tās trūkums ir, ka tā neatrisina uzdevumus, kuriem vajag jaunu punktu.
+rezultāts parasti izteikts ar algebriskām darbībām. Lai noteiktu, kuras skolas ģeometrijas teorēmas atbilst šīm darbībām, nepieciešama papildu interpretācija. Izmantotais DD-AR pieraksts norāda ģeometriskā soļa likumu vai algebriskās spriešanas veidu. Atsevišķus likumus var atslēgt un salīdzināt atrastos pierādījumus.
 
 \subsection{Valodas modeļi palīgkonstrukcijām}
 AlphaGeometry apmācīja transformeri uz sintētiskiem piemēriem, lai pēc nesekmīgas dedukcijas
 tas piedāvātu palīgkonstrukciju. IMO-AG-30 kopā šī sistēma pierādīja 25 no 30 uzdevumiem,
 bet tās pašas publikācijas DD-AR variants ar heiristikām -- 18 no 30
 \atsauce{Trinh u.c., 2024}. TongGeometry ar vadītu meklēšanu kokā vēlāk pierādīja visus
-30 šīs kopas uzdevumus \atsauce{Zhang u.c., 2026}. AlphaGeometry2 autoru ziņotajiem
-84\,\% ir cits saucējs -- visi 2000.--2024. gada IMO ģeometrijas uzdevumi.
-Viņi paplašināja arī formalizācijas valodu, palielinot tajā izsakāmo uzdevumu īpatsvaru
-no 66\,\% līdz 88\,\% \atsauce{Chervonyi u.c., 2025}.
+30 šīs kopas uzdevumus \atsauce{Zhang u.c., 2026}. AlphaGeometry2 pierādīja 42 no 50 gadījumiem (84\,\%) kopā IMO-AG-50, ko autori veidoja no 45 oficiāliem 2000.--2024. gada uzdevumiem, dažus sadalot atsevišķos gadījumos. Autori ziņoja, ka valodas paplašinājumi palielināja formalizējamo uzdevumu īpatsvaru no 66\,\% līdz 88\,\% \atsauce{Chervonyi u.c., 2025, 2., 7.~nod.}.
 
-GenesisGeo sākotnējā versijā ar vienu 0,6 miljardu parametru modeli tika pierādīti
+GenesisGeo pirmpublikācijā ar vienu 0,6 miljardu parametru modeli tika pierādīti
 24 no 30 IMO-AG-30 uzdevumiem, bet ar divu modeļu kombināciju -- 26
-\atsauce{Zhu u.c., 2025}. Šajā darbā tās pašas modeļu saimes prognozi vērtē arī
+\atsauce{Zhu u.c., 2025, 5.~nod.}. Šajā darbā tās pašas modeļu saimes prognozi vērtē arī
 atsevišķi no pierādījuma: vai starp četriem piedāvājumiem ir etalonā dotā pirmā konstrukcija?
 Vienam uzdevumam var būt vairāki derīgi palīgpunkti, tāpēc tikai dedukcijas pārbaude parāda,
 vai konkrētais piedāvājums ļauj sasniegt mērķi.
 
 \zpdlabel{Nodaļas kopsavilkums}Salīdzinot rezultātus, jānorāda gan pieejamo formalizāciju skaits,
 gan atļautie likumi, meklēšanas dziļums un laika budžets. Vietējā IMO eksperimentā ir pieejamas
-29 no 30 formalizācijām. Ierobežotas jomas eksperimentā papildus pārbaudām, vai pietiek ar
-attiecīgās jomas teorēmām un vienu palīgpunktu.
+29 no 30 formalizācijām. Ierobežotas jomas eksperimentā papildus pārbauda, vai pietiek ar attiecīgās jomas likumiem, tajā atļauto spriešanu un ne vairāk kā vienu palīgpunktu.
 
 % ==================================================================== 2. nodaļa
 \section{Metodes}
 \subsection{Risinātājs}
-Risinātājs vispirms palaiž DD-AR uz uzdevuma; ja mērķis netiek pierādīts, palīgpunktu avoti piedāvā
-punktus, katrs tiek pievienots un DD-AR tiek palaists vēlreiz. Viss izsaukums notiek atsevišķā
-procesā ar laika, atmiņas un CPU ierobežojumiem, un rezultātā tiek saglabāts pierādījums,
-palīgkonstrukcija, izmantotie likumi un patērētie resursi.
+Risinātājs vispirms izmēģina dedukciju ar dotajiem punktiem. Ja mērķis paliek nepierādīts un ir pieejami palīgpunktu avoti, risinātājs pārbauda piedāvājumus, katram atkārtojot dedukciju ar paplašināto konstrukciju. Katru mērījumu veic atsevišķā procesā un saglabā pierādījumu, palīgkonstrukciju, izmantotos likumus, patērētos resursus un neveiksmes iemeslu. Nošķir sasniegtu laika limitu, izsmeltu dedukciju vai palīgpunktu meklēšanu un dzinēja kļūdu.
 
 \subsection{Jomas un viegla risinājuma definīcija}
 Joma ir DD-AR likumu kopa ar AR vai bez tā. Definētas trīs jomas: \texttt{full} (70 likumi),
-\texttt{circles} (29 likumi: riņķa līnijas un ievilktie leņķi) un \texttt{no\_similarity}
-(59 likumi: \texttt{full} bez līdzīgajiem trijstūriem). Risinājums ir viegls jomā $J$, ja
+\texttt{circles} (29 likumi par riņķa līnijām un ievilktajiem leņķiem) un \texttt{no\_similarity}
+(59 likumi pēc 11 ar trijstūru līdzību saistītu likumu izslēgšanas). Risinājums ir viegls jomā $J$, ja
 \begin{equation}
-  \text{likumi} \subseteq J, \qquad \text{dziļums} \le 1, \qquad t \le 60~\text{s}, \qquad m \le 2048~\text{MiB}.
+  \text{likumi} \subseteq J, \qquad n \le 1, \qquad t \le 60~\text{s}, \qquad m \le 2048~\text{MiB}.
   \label{eq:viegls}
 \end{equation}
+Izteiksmē~\eqref{eq:viegls} $n$ ir pierādījumam pievienoto punktu skaits pēc sākotnējās formalizācijas, $t$ ir meklēšanas laiks pēc rīku ielādes un $m$ ir novērotais procesa un bērnprocesu kopējās rezidentās atmiņas maksimums. Skenējumā meklēšanas dziļums bija viens piedāvājuma līmenis. Viens piedāvājums var saturēt vairākus punktus. Sākotnējā skenējuma pierādījumos katrā atrastajā palīgkonstrukcijā bija viens jauns punkts.
+
+Latvijas pamatmērījumos ar Newclid~3.0.1 Python dzinēju un fiksētu zīmējuma sākumvērtību salīdzināja trīs likumu kopas, katru ar un bez AR. Katrā jomā uz tās pašas formalizāciju izlases pārbaudīja dedukciju, dedukciju ar heiristikām un dedukciju ar modeli \texttt{mid} un heiristikām. Pāru salīdzinājumos sasaistīja viena uzdevuma ierakstus. Sākotnējo skenējumu un mērķētos atkārtojumus glabāja atsevišķi. Dalībnieku rezultātus salīdzināja vienas olimpiādes ietvaros, ja bija pieejami vismaz divi oficiāli uzdevumi ar spēkā esošu formalizāciju un publicētiem punktiem.
 
 \subsection{Transformeris un dati}
 No nulles uzrakstīts transformeris \atsauce{Vaswani u.c., 2017} (GPT tipa dekoderis, PyTorch
@@ -138,8 +134,7 @@ valodas modelis \atsauce{Trinh u.c., 2024} un mazi vispārīgi valodas modeļi.
 Palīgpunkta ģenerēšana un pierādīšana vērtētas atsevišķi. Pirmajā gadījumā modelim ir zināma uzdevuma formalizācija, un vērtē pirmo punktu. Otrajā dzinējam pēc punkta pievienošanas jāpierāda mērķis.
 
 \subsection{Uzdevumu kopa}
-Sākotnējā 6333 uzdevumu katalogā par ģeometrijas uzdevumiem atzīti 1499. Pēc klašu un uzdevumu avotu pārbaudes labotajā katalogā ir 1498 ģeometrijas ieraksti. Ne katru no tiem var uzrakstīt Newclid valodā: tai vajag plaknes zīmējumu, ko var
-uzbūvēt punktu pa punktam, un pierādāmu apgalvojumu, kas ir viens no tās predikātiem (\ref{tab:sorting}~tabula).
+Sākotnējā 6333 uzdevumu katalogā no LU Neklātienes matemātikas skolas arhīva par ģeometrijas uzdevumiem atzīti 1499 \atsauce{LU NMS, Olimpiāžu uzdevumu arhīvs}. Pēc klašu un uzdevumu avotu pārbaudes labotajā katalogā ir 1498 ģeometrijas ieraksti. Pētījumam atlasīja plaknes ģeometrijas uzdevumus ar secīgi konstruējamu zīmējumu un Newclid predikātos izsakāmu mērķi (\ref{tab:sorting}~tabula).
 Uzdevumus sašķiroja valodas modeļa aģenti pēc vienotas instrukcijas; pārbaudē 60 uzdevumus izlasīja
 pilnībā: 19 no 20 nejauši izvēlētiem bija sašķiroti pareizi, un starp 20 ,,citādi pierādāmajiem''
 netika atrasts neviens, ko var uzrakstīt. Šī pārbaude ir par mazu, lai noteiktu kopējo kļūdu biežumu. Daļa par tulkojamiem atzīto uzdevumu vēlāk jāatmet, ja zīmējumu nevar uzbūvēt.
@@ -156,18 +151,18 @@ netika atrasts neviens, ko var uzrakstīt. Šī pārbaude ir par mazu, lai notei
   \end{tabular}
 \end{table}
 
-No 80 kandidātiem 57 tulkojumi atbilda automātiskās pieņemšanas kritērijiem. Atsevišķā lēmumu reģistrā Claude pēc tulkojumu salīdzināšanas pieņēma vēl astoņus un noraidīja piecus. Kopā pieņemti 65 tulkojumi. Desmit gadījumiem lēmums vēl jāpieņem. Automātiski pieņemta formalizācija vēl jāapstiprina, salīdzinot to ar sākotnējo uzdevumu. Meklēšanas dziļums skaita tikai tos punktus, kurus pievieno risinātājs. Piemēram, 2021./22. gada valsts olimpiādes 11. klases otrā uzdevuma formalizācijā jau ir punkti $E$ un $F$. Tie palīdz uzkonstruēt viduspunktu nosacījumu, bet oriģinālajā tekstā nav nosaukti. Pirms grūtības salīdzinājuma šādi punkti jāreģistrē atsevišķi. Tāpēc šajā darbā nav izdarīti secinājumi par visas Latvijas izlases grūtību.
+Pēc dublikātu un problemātisku avotu atzīmēšanas izvēlējās 80 kandidātus no vairākām sacensībām, desmitgadēm un klašu grupām. Aģenti sagatavoja divus neatkarīgus pierakstus. Skaitliskajā pārbaudē mēģināja uzbūvēt figūru un pārbaudīja mērķa izpildi. Automātiski pieņēma 57 formalizācijas. Atsevišķā lēmumu reģistrā Claude pēc pierakstu salīdzināšanas pieņēma vēl astoņas un noraidīja piecas. Desmit gadījumi palika izskatīšanā. Diviem dažādu gadu ierakstiem sakrita gan uzdevums, gan formalizācija. Skenējuma skaitļos 65 sacensību uzdevumu ierakstiem atbilst 64 dažādi formalizāciju teksti.
+
+Sešas iepriekš atlasītas formalizācijas ar Codex atbalstu salīdzināja ar oficiālajiem tekstiem. Konstatēja papildu punktus un izlaistus nosacījumus par izliekumu vai punkta atrašanos uz nogriežņa. Atsevišķā sešu uzdevumu pārbaudē ar \texttt{acute\_triangle} no 384 mēģinājumiem izdevās uzbūvēt 372 figūras. Visos avotos prasīts šaurleņķa trijstūris. Divdesmit figūrās trijstūris bija platleņķa un izpildījās visi formalizētie mērķi. Neatkarīga cilvēka pārbaude formalizāciju kļūdu biežuma novērtēšanai vēl nav veikta.
 
 % ==================================================================== 3. nodaļa
 \section{Rezultāti un analīze}
 \zpdnote{Parauga uzdevumi, JGEX un Latvijas uzdevumu pārbaude visās 18 konfigurācijās.}
 \subsection{Jomas uz parauga uzdevumiem}
-Uz pieciem parauga uzdevumiem jomas atšķir uzdevumus, kā gaidīts (\ref{tab:domains}~tabula,
-\ref{fig:domains}~attēls): Varinjona teorēmai vajag viduslīnijas teorēmu, kas nav riņķa līniju
-teorēma, un bez AR izkrīt uzdevumi, kuros vajag leņķu skaitīšanu.
+Parauga uzdevumi palīdz pārbaudīt konfigurācijas (\ref{tab:domains}~tabula). Varinjona teorēmu ar pilno likumu kopu pierādīja, bet ar riņķa līniju likumiem meklējums beidzās bez pierādījuma. Taisnleņķa trijstūra mediānas īpašību pierādīja visās sešās jomās.
 
 \begin{table}[H]
-  \caption{Parauga uzdevumu atrisināšana sešās jomās (60~s, 2~GB, dziļums $\le 1$)}\label{tab:domains}
+  \caption{Parauga uzdevumu atrisināšana sešās jomās (60~s, 2048~MiB, dziļums $\le 1$)}\label{tab:domains}
   \centering\small
   \begin{tabular}{@{}l*{6}{c}@{}}
     \toprule
@@ -176,26 +171,44 @@ teorēma, un bez AR izkrīt uzdevumi, kuros vajag leņķu skaitīšanu.
     \csname @@input\endcsname ../tables/domains_examples.tex 
     \bottomrule
   \end{tabular}\\[3pt]
-  {\footnotesize nē (laiks) -- 60~s limits; nē (dziļ.) -- nav atrisināts ar $\le 1$ palīgpunktu; nē (zīm.) -- zīmējumu nevar izveidot (nepareizs tulkojums).}
+  {\footnotesize nē (laiks) -- 60~s limits, nē (dziļ.) -- meklēšana beidzās bez pierādījuma, nē (zīm.) -- zīmējumu nevar izveidot.}
 \end{table}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.8\textwidth]{domains_examples.pdf}
-  \caption{Atrisināto parauga uzdevumu skaits katrā jomā ar AR un bez tā}\label{fig:domains}
-\end{figure}
-
 \subsection{Latvijas uzdevumi trīs likumu kopās}
+Sākotnējā skenējuma \ref{tab:latvia-coverage}~tabulā katra šūna rāda pierādīto uzdevumu skaitu no 65 sacensību ierakstiem. Visus 190 mēģinājumus ar taisņu apvienošanas kļūdu atkārtoja ar laboto dzinēju. \href{https://github.com/Sweeeeeeeee/zpd/tree/678137a/results/latvia-domains/completed}{Arhīvā} saglabāti visu konfigurāciju iznākumi, izmantotie likumi un pierādījumu izdrukas.
+
+\begin{table}[H]
+  \caption{Pierādījumi sākotnējā Latvijas uzdevumu skenējumā pēc likumu kopas un meklēšanas stratēģijas}\label{tab:latvia-coverage}
+  \centering\small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Likumu kopa & AR & Dedukcija & Ar heiristikām & Ar modeli un heiristikām \\
+    \midrule
+    Pilnā (70 likumi)        & jā & 20 & 20 & 20 \\
+    Pilnā (70 likumi)        & nē &  0 &  0 &  0 \\
+    Bez līdzības (59 likumi) & jā & 15 & 14 & 14 \\
+    Bez līdzības (59 likumi) & nē &  0 &  0 &  0 \\
+    Riņķa līniju (29 likumi) & jā & 10 & 11 & 12 \\
+    Riņķa līniju (29 likumi) & nē &  0 &  0 &  0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \input{../tables/latvia_full.tex}
+
+Deviņus uzdevumus pierādīja gan riņķa līniju, gan pilnā likumu kopa. Ar 29 likumiem un AR 2021.~gada Baltic Way atlases 9.~uzdevuma pierādījumam vajadzēja 16 soļus un 12,2~s pēc ielādes. Ar abām plašākajām kopām beidzās laiks. Formalizācijā izlaists nosacījums par četrstūra izliekumu un punktu secību. Riņķa līniju jomā 2002./03.~gada atklātās olimpiādes 7.~klases 4.~uzdevumam heiristika atrada trijstūra $BCE$ apvilktās riņķa līnijas centru (11 soļi). Savukārt 1999./2000.~gada skolas olimpiādes 10.~klases 4.~uzdevumam par diviem vienādiem rādiusiem modelis piedāvāja malas $AB$ viduspunktu (16 soļi).
+
+No 1170 sākotnējiem mēģinājumiem 136 beidzās ar pierādījumu, 569 ar sasniegtu laika limitu, 190 ar dzinēja kļūdu un 275 ar izsmeltu dedukciju vai meklēšanu. Atkārtojot visus kļūdas gadījumus, 125 sasniedza laika limitu, 62 izsmēla dedukciju vai meklēšanu un trīs deva viena uzdevuma pierādījumu dažādās stratēģijās.
+
+No trim atlasītajiem uzdevumiem, kuros 59 likumu dedukcija sākotnēji izsmēla likumus, divus atkārtotā pārbaudē pierādīja, atjaunojot vienu likumu (attiecīgi \texttt{r34} vai \texttt{r53}). Trešajā uzdevumā laiks beidzās visās pārbaudītajās konfigurācijās, ieskaitot pilno likumu kopu.
 
 \subsection{Standarta uzdevumu kopas}
 Risinātājs pārbaudīts uz trim Newclid publicētām kopām ar 60~s meklēšanas laiku un 2048~MiB atmiņas ierobežojumu
 (\ref{tab:bench}~tabula). DD-AR vienatnē atrisina \jgexSolved{} no \jgexTotal{} JGEX uzdevumiem
-(mediāna \jgexMedian~s) un \imoSolved{} no \imoTotal{} IMO-AG-30 uzdevumiem. Tabulā atsevišķi sniegti publicētie AlphaGeometry rezultāti \atsauce{Trinh u.c., 2024}. Modeļi palaisti tikai uzdevumos, kuros DD-AR
-iestrēgst (ar līdz diviem palīgpunktu līmeņiem).
+(mediāna \jgexMedian~s) un \imoSolved{} no \imoTotal{} IMO-AG-30 uzdevumiem. Tabulā atsevišķi sniegti publicētie AlphaGeometry rezultāti \atsauce{Trinh u.c., 2024}. Papildu meklējumus veica uz uzdevumiem, kurus sākotnējā dedukcija nepierādīja. Atļāva līdz diviem papildu palīgpunktu līmeņiem.
 
 \begin{table}[H]
-  \caption{Atrisināto uzdevumu skaits standarta kopās; AlphaGeometry etalonu rezultāti no autoru koda repozitorija}\label{tab:bench}
+  \caption{Atrisināto uzdevumu skaits standarta kopās; AlphaGeometry autoru etalonrezultāti}\label{tab:bench}
   \centering\small\setlength{\tabcolsep}{3.5pt}
   \begin{tabular}{@{}lcccccccc@{}}
     \toprule
@@ -207,7 +220,7 @@ iestrēgst (ar līdz diviem palīgpunktu līmeņiem).
     \bottomrule
   \end{tabular}\\[3pt]
   {\footnotesize Kopā: uzdevumi, ko atrisina DD-AR vai kāds no avotiem; -- nav palaists.
-  AlphaGeometry: \url{https://github.com/google-deepmind/alphageometry#results}. IMO-AG-30: 29 no 30 uzdevumiem (Newclid kopā trūkst \texttt{2000\_p1}).
+  AlphaGeometry: \url{https://github.com/google-deepmind/alphageometry#results}. IMO-AG-30: vietējā kopā ir 29 no 30 formalizācijām (trūkst \texttt{2000\_p1}).
   IMO, vajag palīgpunktu: uzdevumi, ko Newclid DD-AR vienatnē neatrisina.}
 \end{table}
 
@@ -215,13 +228,12 @@ Heiristikas un modeļi kopā atrisina \stuckSolved{} uzdevumus, kuros DD-AR iest
 (\ref{tab:solved}~tabula). Uz JGEX heiristikas (viduspunkti, apvilktās riņķa līnijas centri,
 augstumu pamati) atrisina 8 no 26, vairāk nekā katrs modelis (5), bet tās atrisina citus uzdevumus,
 tāpēc kopā 12. IMO uzdevumos heiristikas nepalīdz nevienā; \texttt{mid} pirmo reizi pievieno IMO-AG-30
-uzdevumu (2015.~gada 3.~uzdevums). Vieglā risinājuma
-definīcijai (viens palīgpunkts) atbilst \midOneAux{} no \texttt{mid} risinājumiem. Šie skaitļi rāda atrastos pierādījumus. Neveiksme noteiktajā budžetā neizslēdz cita pierādījuma esamību.
+uzdevumu (2015.~gada 3.~uzdevums). Tabulā palīgkonstrukciju skaits ir piedāvājuma līmeņu skaits. Šie skaitļi rāda atrastos pierādījumus attiecīgajā meklēšanas budžetā.
 
-Piemēram, JGEX uzdevumā \texttt{L058-9} jāpierāda $EC=CD$. Modelis \texttt{mini\_long} ieviesa $F$ uz taisnes $AB$ tā, ka $AF=BF$. Punkti $F$ un $C$ atrodas uz nogriežņa $AB$ vidusperpendikula. Paralēlās taisnes $AE$, $FC$ un $BD$ uz vienas šķērsenes atšķeļ vienādus nogriežņus $AF$ un $FB$, tātad arī uz otras šķērsenes $EC=CD$. Šeit pietiek ar vienu palīgpunktu.
+Atkārtotajā CPU eksperimentā \texttt{mini\_long} JGEX uzdevumam \texttt{L058-9} ieviesa $AB$ viduspunktu $F$. Punkti $F$ un $C$ atrodas uz nogriežņa $AB$ vidusperpendikula. Paralēlās taisnes $AE$, $FC$ un $BD$ uz vienas šķērsenes atšķeļ vienādus nogriežņus $AF$ un $FB$, tātad uz otras šķērsenes $EC=CD$. \href{https://github.com/Sweeeeeeeee/zpd/blob/678137a/results/local-cpu/jgex_ag_231/mini_long_model.jsonl}{Atkārtotā mērījuma ieraksti}.
 
 \begin{table}[H]
-  \caption{Uzdevumi, kuros DD-AR vienatnē iestrēgst, bet modelis atrod pierādījumu: palīgpunktu skaits (p.) un laiks}\label{tab:solved}
+  \caption{Papildu meklējumos pierādītie uzdevumi, piedāvājumu līmeņi (p.) un laiks}\label{tab:solved}
   \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
   \begin{tabular}{@{}llccc@{}}
     \toprule
@@ -233,14 +245,12 @@ Piemēram, JGEX uzdevumā \texttt{L058-9} jāpierāda $EC=CD$. Modelis \texttt{m
 \end{table}
 
 \subsection{Transformera novērtējums}
-Uz \evalProblems{} neredzētiem GenesisGeo uzdevumiem (\ref{tab:models}~tabula) ap 90~\% piedāvājumu
+Uz \evalProblems{} GenesisGeo validācijas piemēriem (\ref{tab:models}~tabula) ap 90~\% piedāvājumu
 ir pārvēršami Newclid konstrukcijās visiem trim pašu apmācītajiem modeļiem, bet precīza sakritība ar atsauces palīgpunktu
-aug ar apmācības ilgumu un modeļa izmēru: no 21~\% līdz 53,5~\%, ja skaita jebkuru no četriem
-piedāvājumiem. Validācijas zudums lielākajam modelim ir zemāks katrā apmācības solī
-(\ref{fig:training}~attēls).
+pieauga no 21~\% līdz 53,5~\%, ja skaita jebkuru no četriem piedāvājumiem. Lielākais no trim modeļiem sasniedza zemāko validācijas zudumu (\ref{fig:training}~attēls). Šie piemēri ietilpst validācijas kopā, ko izmantoja arī kontrolpunktu izvēlei. Pirmajās 200 rindās ir 192 dažādi sākotnējās figūras pieraksti.
 
 \begin{table}[H]
-  \caption{Apmācītie modeļi un to piedāvājumi uz \evalProblems{} neredzētiem uzdevumiem (staru meklēšana, 4 stari)}\label{tab:models}
+  \caption{Apmācītie modeļi un to piedāvājumi uz \evalProblems{} validācijas piemēriem (staru meklēšana, 4 stari)}\label{tab:models}
   \centering\small
   \begin{tabular}{@{}lccccccc@{}}
     \toprule
@@ -259,15 +269,15 @@ piedāvājumiem. Validācijas zudums lielākajam modelim ir zemāks katrā apmā
 
 \subsection{Palīgpunktu modeļu salīdzinājums}
 Lai salīdzinātu palīgpunktu avotus vienādos apstākļos, katram modelim uzdots viens un tas pats
-uzdevums: piedāvāt pirmo palīgpunktu neredzētiem GenesisGeo uzdevumiem (\ref{tab:proposers}~tabula).
+uzdevums piedāvāt pirmo palīgpunktu GenesisGeo validācijas piemēriem (\ref{tab:proposers}~tabula).
 Vēsturiskajā eksperimentā \texttt{mid} pirmais piedāvājums sakrita ar paraugu 103 no 200 gadījumiem pēc vērtētāja normalizācijas. Tas katrā predikātā sakārto argumentus, tādēļ divas atšķirīgas punktu atbilstības var saņemt vienādu vērtējumu. Apmācības tabulā prasīta pilnas ģenerētās konstrukcijas teksta sakritība. Šajā eksperimentā vērtēts tikai pirmais punkts ar normalizētiem predikātiem. Lielajiem modeļiem izlašu apjomi atšķiras, un nav zināms, vai GenesisGeo apmācībā izmantoti tie paši piemēri.
 
 \input{../tables/local_eval.tex}
 
-Atsevišķā 60 JGEX uzdevumu izlasē Newclid Python dzinējs ar pilno likumu kopu pierādīja piecus uzdevumus un 32 reizes sasniedza 60~s meklēšanas limitu. No 55 sākotnējām neveiksmēm 31 pārbaudīja ar heiristikām. Papildu pierādījumu nebija, un 26 mēģinājumos beidzās laiks. Kopējā ilguma mediāna bija 62,7~s dedukcijai un 61,7~s meklēšanai ar heiristikām. Laika mērījumā ietilpst dzinēja ielāde.
+Sākotnēji skenēja deviņus no desmit izmēģinājuma uzdevumiem. 162 mēģinājumu vidū nebija neviena pierādījuma, kas izmantotu meklēšanā pievienotu punktu. Atsevišķā pārbaudē ar sākumvērtību~0 astoņiem uzdevumiem izdevās uzbūvēt sākotnējo figūru. Tām varēja pievienot 27 no 32 modeļa piedāvātajām un 62 no 64 heiristiku piedāvātajām konstrukcijām. Pārbaudīja, vai figūru var uzbūvēt un vai skaitliski izpildās mērķis. Ieraksti pieejami projekta mapē \texttt{results/latvia-domains/pilot}.
 
 \begin{table}[H]
-  \caption{Modeļu pirmais palīgpunkts uz neredzētiem GenesisGeo uzdevumiem (4 stari, vēsturiskais normalizētais kritērijs); iekavās 95\,\% ticamības intervāls}\label{tab:proposers}
+  \caption{Modeļu palīgpunkti GenesisGeo validācijas piemēros (vēsturiskais normalizētais kritērijs). Iekavās norādīti aprakstoši 95\,\% Vilsona intervāli rindu īpatsvaram}\label{tab:proposers}
   \centering\small
   \begin{tabular}{@{}lcccccc@{}}
     \toprule
@@ -280,34 +290,46 @@ Atsevišķā 60 JGEX uzdevumu izlasē Newclid Python dzinējs ar pilno likumu ko
 
 
 
+\subsection{Rezultātu interpretācijas robežas}
+No 48 algebriskajiem soļiem 24 pamatoja ar izdrukā norādītajām premisām un sākotnējā pieraksta vienādojumiem. Papildu auditā vēl četrus soļus atvasināja no agrākiem vienādojumiem un divus pēc ģeometrisko faktu izteikšanas vienādojumos. Četri no sešiem balstījās uz agrākiem AR soļiem, kurus auditā vēl neizdevās pamatot.
+
+2024./25.~gada valsts olimpiādes 9.~klases 2.~uzdevumā 73 dalībnieki kopā ieguva 359 punktus jeb vidēji 4,92 no 10. Tas bija ceturtais augstākais vidējais starp klases pieciem uzdevumiem \atsauce{LU NMS, 2025, Rezultāti}. Pēc taisņu apvienošanas labojuma uzdevumu pierādīja ar pilno likumu kopu. Trīs ar publicētiem punktiem salāgotie Latvijas uzdevumi ir no atšķirīgām dalībnieku grupām.
+
+Starptautiskās matemātikas olimpiādes (IMO) etalonā 29 vietējās formalizācijas apzīmē 27 dažādus uzdevumus. Salīdzinājumā vienu oficiālo uzdevumu skaita vienreiz, un par pierādītu to uzskata, ja dedukcija pabeidz visus pieejamos tā pierakstus. Seši pāri ļauj salīdzināt dalībnieku punktus un dedukcijas iznākumu vienas dalībnieku grupas ietvaros. Grūtības saistības pārbaudei tieši ar šauras jomas risinājumiem vajadzīgi plašāki salāgoti dati.
+
 \nenumuretanodala{Secinājumi}
 \begin{secinajumi}
-  \item Sākotnējā JGEX etalonpārbaudē dedukcija ar dotajiem punktiem pierādīja \jgexSolved{} no \jgexTotal{} uzdevumiem. Ar heiristikām un diviem apmācītiem modeļiem vismaz vienā meklējumā atrasti pierādījumi vēl 12 uzdevumiem.
-  \item Latvijas izlasē ar 70 likumiem un algebrisko spriešanu visas trīs stratēģijas 60~s limitā pierādīja vienus un tos pašus 20 no 65 uzdevumiem. Bez algebriskās spriešanas visās trīs likumu kopās pierādījumu skaits bija nulle.
-  \item Atslēdzot 11 ar trijstūru līdzību saistītus likumus, ar dedukciju joprojām pierādīti 15 uzdevumi. Trijos gadījumos risinātājs atrada citu likumu secību. Ar riņķa līniju likumiem palīgpunkti deva divus papildu pierādījumus. Vienā palīdzēja heiristikas atrasts apvilktās riņķa līnijas centrs, otrā – modeļa piedāvāts nogriežņa viduspunkts.
-  \item Pēc 20~000 apmācības soļiem modeļa \texttt{small} pirmajos četros piedāvājumos atsauces konstrukcija bija 143 no 200 piemēriem. Ar tā piedāvājumiem izdevās pierādīt 6 no 26 atlikušajiem JGEX un 0 no 14 atlikušajiem IMO uzdevumiem.
-  \item Sešos IMO uzdevumu pāros no vienām un tām pašām sacensībām dedukcijas iznākums atšķīrās trīs reizes. Visos trijos pāros skolēniem augstāks vidējais bija pierādītajā uzdevumā. Izlase ir par mazu, lai pēc risinātāja iznākuma prognozētu skolēnu rezultātus citos uzdevumos. Latvijas uzdevumos interpretāciju ietekmē arī formalizācijā iepriekš pievienotie punkti.
+  \item Risinātājs reģistrē pierādījumus, palīgpunktus un resursu patēriņu. Sākotnējā JGEX etalonpārbaudē dedukcija pierādīja \jgexSolved{} no \jgexTotal{} uzdevumiem. Heiristiku un divu transformera modeļu meklējumi kopā deva vēl 12 uzdevumu pierādījumus.
+  \item Ar riņķa līniju likumiem un AR atrada 12 uzdevumu pierādījumus laika un atmiņas budžetā. Katram pierādījumam vajadzēja ne vairāk kā vienu meklēšanā pievienotu punktu. Vienu uzdevumu šajā jomā pierādīja, bet ar plašākajām likumu kopām beidzās laiks. Bez AR 60~s skenējumā pierādījumu nebija.
+  \item Modelim \texttt{small} pēc 20~000 soļiem validācijas izlasē etalona konstrukcija bija starp četriem piedāvājumiem 143 no 200 gadījumiem. Ar šā kontrolpunkta piedāvājumiem pierādīja 6 no 26 sākotnēji nepierādītajiem JGEX uzdevumiem un 0 no 14 IMO uzdevumiem. Etalona atbilstība un iegūtie pierādījumi mēra atšķirīgus palīgpunkta derīguma aspektus.
+  \item No 80 Latvijas kandidātiem skenējumā iekļāva 65. Sākotnēji pierādīts 21 uzdevums. Taisņu apvienošanas labojums mērķētos atkārtojumos deva vēl viena uzdevuma pierādījumu. Desmit formalizācijas vēl jāizskata, un neatkarīga cilvēka pārbaude pieņemto formalizāciju kļūdu biežuma noteikšanai nav veikta.
+  \item Bez līdzības likumiem atrasti trīs alternatīvi pierādījumi. Riņķa līniju kopā divus papildu pierādījumus deva heiristikas atrasts riņķa līnijas centrs un modeļa piedāvāts viduspunkts. Visos trijos IMO pāros ar atšķirīgu dedukcijas iznākumu dalībnieku vidējais bija augstāks pierādītajā uzdevumā. Latvijas dati un nelielais IMO pāru skaits sakarību ar skolēnu grūtībām vēl neļauj vispārināt.
 \end{secinajumi}
 
 \begin{avoti}
+  \setlength{\itemsep}{2pt}
+  \avots Anthropic. (2026. gada novembris). \href{https://claude.com/product/claude-code}{\textit{Claude Code}} [tiešsaiste]. Versija nav fiksēta.
   \avots Avotiņa, M., Šuste, A. (2016). \textit{Matemātikas sacensības 4.--9. klasēm 2015./2016. mācību gadā}. Rīga: Latvijas Universitāte, 147.--148.~lpp.
-  \avots Chervonyi, Y., Trinh, T. H., Olšák, M. u.c. (2025). \textit{Gold-medalist Performance in Solving Olympiad Geometry with AlphaGeometry2} [tiešsaiste]. arXiv:2502.03544 [skatīts 2026. gada 5. novembrī]. Pieejams: \url{https://arxiv.org/abs/2502.03544}
+  \avots Chervonyi, Y., Trinh, T. H., Olšák, M. u.c. (2025). \href{https://www.jmlr.org/papers/v26/25-1654.html}{Gold-Medalist Performance in Solving Olympiad Geometry with AlphaGeometry2}. \textit{Journal of Machine Learning Research}, Vol. 26, No. 241, pp. 1--39.
   \avots Chou, S.-C., Gao, X.-S., Zhang, J.-Z. (2000). A Deductive Database Approach to Automated Geometry Theorem Proving and Discovering. \textit{Journal of Automated Reasoning}, Vol. 25, pp. 219--246.
-  \avots International Mathematical Olympiad. \textit{Official results by edition and problem} [tiešsaiste]. 2004, 2008, 2010, 2012, 2015, 2019 [skatīts 2026. gada 22. novembrī]. \url{https://www.imo-official.org/results/}
+  \avots Ģeometrijas skeneris. (2026). \href{https://github.com/Sweeeeeeeee/zpd}{\textit{Pētījuma dati un pirmkods}} [tiešsaiste]. Dzinēja versija \texttt{c5ae501}, rezultātu arhīvs \texttt{678137a}.
+  \avots International Mathematical Olympiad. \href{https://www.imo-official.org/results/}{\textit{Official results by edition and problem}} [tiešsaiste]. 2004, 2008, 2010, 2012, 2015, 2019 [skatīts 2026. gada 22. novembrī].
   \avots Kapur, D. (1986). Using Gröbner Bases to Reason About Geometry Problems. \textit{Journal of Symbolic Computation}, Vol. 2, No. 4, pp. 399--408.
+  \avots LU NMS. (2022). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/AMO/2020-2030/2022_AMO_uzd_atr.pdf}{\textit{47. atklātās matemātikas olimpiādes uzdevumi un atrisinājumi}}, 9.~klase, 3.~uzdevums, PDF 8.~lpp.
+  \avots LU NMS. (2025). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/2020-2030/VOL_75_uzd_ATR_9_12_klase.pdf}{\textit{75. matemātikas olimpiādes valsts posma uzdevumi un atrisinājumi}}, 9.~klase, 2.~uzdevums, PDF 1.--2.~lpp.
+  \avots LU NMS. (2025). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Dazadi/VOL_2025_rezultati_publicet_atlase.xlsx}{\textit{75. matemātikas olimpiādes valsts posma rezultāti}}, 9.~klases darblapa [skatīts 2026. gada 25. novembrī].
+  \avots LU NMS. \href{https://www.nms.lu.lv/arhivs-un-materali/uzdevumu-arhivs/}{\textit{Olimpiāžu uzdevumu arhīvs}} [tiešsaiste] [skatīts 2026. gada 4. novembrī].
+  \avots OpenAI. (2026. gada 22. un 25. novembris). \href{https://openai.com/codex/}{\textit{Codex, avotu audits un darba redakcija}} [tiešsaiste]. 25.~novembra redakcijā GPT-6.2 Sol.
   \avots Paszke, A. u.c. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. \textit{Advances in Neural Information Processing Systems 32 (NeurIPS 2019)}, pp. 8024--8035.
-  \avots Sicca, V. u.c. (2024). \textit{Newclid: A User-Friendly Replacement for AlphaGeometry} [tiešsaiste]. arXiv:2411.11938 [skatīts 2026. gada 5. novembrī]. Pieejams: \url{https://arxiv.org/abs/2411.11938}
-  \avots Trinh, T. H., Wu, Y., Le, Q. V., He, H., Luong, T. (2024). Solving olympiad geometry without human demonstrations. \textit{Nature}, Vol. 625, pp. 476--482.
+  \avots Sicca, V. u.c. (2024). \textit{Newclid: A User-Friendly Replacement for AlphaGeometry}. \href{https://arxiv.org/abs/2411.11938}{arXiv:2411.11938} [skatīts 2026. gada 5. novembrī].
+  \avots Trinh, T. H., Wu, Y., Le, Q. V., He, H., Luong, T. (2024). \href{https://doi.org/10.1038/s41586-023-06747-5}{Solving olympiad geometry without human demonstrations}. \textit{Nature}, Vol. 625, pp. 476--482.
   \avots Vaswani, A., Shazeer, N., Parmar, N. u.c. (2017). Attention Is All You Need. \textit{Advances in Neural Information Processing Systems 30 (NIPS 2017)}, pp. 5998--6008.
   \avots Wu, W.-T. (1986). Basic Principles of Mechanical Theorem Proving in Elementary Geometries. \textit{Journal of Automated Reasoning}, Vol. 2, pp. 221--252.
-  \avots Zhang, C., Song, J., Li, S. u.c. (2026). Proposing and solving olympiad geometry with guided tree search. \textit{Nature Machine Intelligence}, Vol. 8, pp. 84--95. \url{https://doi.org/10.1038/s42256-025-01164-x}
-  \avots Zhu, M., Wang, Z. u.c. (2025). \textit{GenesisGeo: Technical Report} [tiešsaiste]. arXiv:2509.21896v1 [skatīts 2026. gada 22. novembrī]. Pieejams: \url{https://arxiv.org/abs/2509.21896v1}
-  \avots \textit{Olimpiāžu uzdevumu arhīvs} [tiešsaiste]. LU Neklātienes matemātikas skola [skatīts 2026. gada 4. novembrī]. Pieejams: \url{https://www.nms.lu.lv/arhivs-un-materali/uzdevumu-arhivs/}
+  \avots Zhang, C., Song, J., Li, S. u.c. (2026). \href{https://doi.org/10.1038/s42256-025-01164-x}{Proposing and solving olympiad geometry with guided tree search}. \textit{Nature Machine Intelligence}, Vol. 8, pp. 84--95.
+  \avots Zhu, M., Wang, Z. u.c. (2025). \textit{GenesisGeo: Technical Report}. \href{https://arxiv.org/abs/2509.21896v1}{arXiv:2509.21896v1} [skatīts 2026. gada 22. novembrī].
 \end{avoti}
 
 % ==================================================================== pielikumi
-\noindent\textbf{Mākslīgā intelekta rīku izmantošana.} Claude Code un Codex izmantoti programmēšanas, eksperimentu dokumentēšanas un rediģēšanas darbā. Uzdevumu šķirošanā un tulkošanā izmantoti valodas modeļi. Automātiskie vērtējumi apzīmēti atsevišķi no cilvēka pārbaudes.
-
 \pielikums{Uzdevuma pieraksts Newclid sintaksē}
 \zpdnote{Piemērs, kā olimpiāžu uzdevums tiek pārtulkots (sk. docs/translation\_guide.md).}
 {\footnotesize\begin{verbatim}

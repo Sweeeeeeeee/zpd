@@ -33,6 +33,8 @@ The first link opens the original Latvian statement. A and B are the two propose
 
 The 2024 Baltic Way selection problem 9 remains in review. Version A built only two of twelve goal-blind drawings. The translation guide requires four. The previous six-seed check had recorded a pass based on one drawing. All 65 accepted translations already met the minimum in their archived checks. [Twelve-seed result](_work/checks/tst/2024_bw/day2/p9.A.json)
 
+The [source-review packets for all ten pending entries](pending-source-review.md) compare the official wording and solutions with the alternatives and record the outstanding judgment in each case.
+
 ## Audit sample
 
 Six of the 57 translations accepted directly by the automated checks were selected before reviewing their content. The sampling order is the ascending SHA-256 digest of the UTF-8 string `zpd-20261122-audit/` followed by the full problem ID from status.csv. The first six IDs form this audit. The eight acceptances with recorded Claude decisions fall outside this sampling pool. The source comparisons and numerical replays below were completed with Codex on 22 November 2026. Independent human review remains open. For each pair, record any constructor points absent from the original, any omitted nondegeneracy or segment condition, and whether both directions of the claim are represented. Search depth starts after the formalization has supplied its points. For example, the 2021–22 national grade 11 problem 2 translation supplies E and F to encode a midpoint constraint before the solver starts.

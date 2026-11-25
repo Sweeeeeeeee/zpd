@@ -1,57 +1,74 @@
-"""Summarise results/compare/ into one Markdown table (docs/models.md).
-
-Per domain and proposer: problems solved with one auxiliary point among the
-DDAR failures, median solve time (after loading), median load time, peak memory.
-Rows whose problems crashed or never loaded the model are flagged.
-
-    python bench/compare_table.py            # prints, and writes results/compare/table.md
-"""
-
-from __future__ import annotations
-
+"""Summarize an interrupted or completed one-point JGEX proposer comparison."""
+import argparse
 import json
-import statistics
+import sys
 from pathlib import Path
+from statistics import median
 
 ROOT = Path(__file__).resolve().parents[1]
-import sys
-RES = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results/compare"
+sys.path.insert(0, str(ROOT))
+from bench.dataset import read_problems
 
 
-def rows(path: Path) -> list[dict]:
-    return [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
+def rows(path):
+    records = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    index = {r["name"]: r for r in records}
+    if len(index) != len(records):
+        raise ValueError(f"Duplicate problem ID in {path}")
+    return index
 
 
-def med(xs: list[float]) -> str:
-    return f"{statistics.median(xs):.1f}" if xs else "–"
+def result_line(domain, label, measured, eligible):
+    if not measured:
+        return f"| {domain} | {label} | 0 / {eligible} | — | — | — | — | — | — | — |"
+    reasons = [row["reason"] or "" for row in measured]
+    timeouts = sum(reason.startswith("time limit") for reason in reasons)
+    errors = sum(reason.startswith(("problem could not be built", "deduction engine failed",
+                                    "crashed", "load limit")) for reason in reasons)
+    proved = sum(row["solved"] for row in measured)
+    other = len(measured) - proved - timeouts - errors
+    wall = median(row["wall"] for row in measured)
+    loaded = [row["load"] for row in measured if row.get("load") is not None]
+    load = f"{median(loaded):.1f}" if len(loaded) == len(measured) else "—"
+    return (f"| {domain} | {label} | {len(measured)} / {eligible} | "
+            f"{proved} | {timeouts} | {errors} | {other} | "
+            f"{wall:.1f} | {load} | {max(row['mem'] for row in measured):.0f} |")
 
 
-def main() -> None:
-    lines = ["| Domain | Proposer | Solved / DDAR failures | Median solve s | Median load s | Peak MB | Note |",
-             "| --- | --- | --- | --- | --- | --- | --- |"]
-    for d in sorted(p for p in RES.iterdir() if p.is_dir()):
-        ddar = rows(d / "ddar.jsonl") if (d / "ddar.jsonl").exists() else []
-        fails = (d / "ddar_unsolved.txt").read_text().split() if (d / "ddar_unsolved.txt").exists() else []
-        solved = sum(r["solved"] for r in ddar)
-        lines.append(f"| {d.name} | DDAR alone | {solved} / {len(ddar)} (all) | "
-                     f"{med([r['wall'] - r.get('load', 0) for r in ddar])} | {med([r.get('load', 0) for r in ddar])} | "
-                     f"{max((r['mem'] for r in ddar), default=0):.0f} | |")
-        for f in sorted(d.glob("*.jsonl")):
-            if f.stem == "ddar":
+def render(folder, problem_ids):
+    lines = ["# Single-level proposer comparison on JGEX", "",
+             "Deduction was scheduled on the fixed sample in each domain. Each proposer was then "
+             "scheduled on that domain’s measured deduction failures. Each outcome column counts recorded cases. "
+             "Other unproved outcomes include deduction exhaustion and depth limits. Median wall time includes loading.", "",
+             "| Domain | Policy | Measured / eligible | Proofs | Search timeouts | Engine or load errors | Other unproved | "
+             "Median wall s | Median load s | Peak MiB |",
+             "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for domain in sorted(p for p in folder.iterdir() if p.is_dir()):
+        baseline_file = domain / "ddar.jsonl"
+        if not baseline_file.exists():
+            if any(domain.glob("*.jsonl")):
+                raise ValueError(f"Missing deduction baseline in {domain}")
+            continue
+        baseline = rows(baseline_file)
+        if baseline.keys() - problem_ids:
+            raise ValueError(f"Unexpected baseline IDs in {domain}")
+        lines.append(result_line(domain.name, "Deduction", baseline.values(), len(problem_ids)))
+        failures = {name for name, row in baseline.items() if not row["solved"]}
+        for path in sorted(domain.glob("*.jsonl")):
+            if path.stem in ("ddar", "ag1_trial"):
                 continue
-            rs = rows(f)
-            ok = [r for r in rs if r["solved"]]
-            crashed = sum(1 for r in rs if (r.get("reason") or "").startswith(("crashed", "load limit")))
-            idle = sum(1 for r in rs if "no proposer tools" in (r.get("reason") or ""))
-            note = "; ".join(x for x in (f"{crashed} crashed" if crashed else "", f"{idle} without model" if idle else "",
-                                         f"{len(rs)} of {len(fails)} run" if len(rs) < len(fails) else "") if x)
-            lines.append(f"| {d.name} | {f.stem} | **{len(ok)}** / {len(fails)} | "
-                         f"{med([r['wall'] - r.get('load', 0) for r in rs])} | {med([r.get('load', 0) for r in rs])} | "
-                         f"{max((r['mem'] for r in rs), default=0):.0f} | {note} |")
-    table = "\n".join(lines) + "\n"
-    print(table)
-    (RES / "table.md").write_text(table)
+            measured = rows(path)
+            if measured.keys() - failures:
+                raise ValueError(f"Proposer rows outside the measured deduction failures in {path}")
+            lines.append(result_line(domain.name, path.stem, measured.values(), len(failures)))
+    return "\n".join(lines) + "\n"
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", nargs="?", type=Path, default=ROOT / "results/compare")
+    parser.add_argument("--dataset", type=Path, default=ROOT / "bench/compare_problems.txt")
+    args = parser.parse_args()
+    table = render(args.folder, set(read_problems(args.dataset)))
+    (args.folder / "table.md").write_text(table)
+    print(table, end="")

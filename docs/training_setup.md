@@ -1,15 +1,15 @@
 # Local PC and Kaggle training setup
 
-This note captures the training setup that is safe to run on a stronger machine without restarting the pending translation workflow.
+These commands reproduce training and model evaluation on a local computer or on Kaggle.
 
 ## Current status
 
-The translation workflow is intentionally paused at 7.4 pending user verification. The repo is ready for training and comparison work, but the pilot / translation batch in 7.5 must not be started until the user explicitly approves it.
+The small model completed 20,000 steps on CPU. The frozen scan covers 65 accepted contest entries in 18 configurations. The joint pilot review, ten flagged translation decisions and independent human audit are still open. [Training evidence](../results/local-cpu/) · [Translation status](../problems/latvia/geometry_translated/REVIEW.md)
 
 The training assets already in the repo are:
 
 - `geo-lm/configs/train_mid.json` — 5.1M model trained for 9,000 steps.
-- `geo-lm/configs/train_small.json` — 11.2M model with a 20,000-step schedule. The [step-6,300 inference checkpoint](../geo-lm/runs/small/step-6300.pt) was trained on a CPU.
+- `geo-lm/configs/train_small.json` — 11.2M model with a 20,000-step schedule. The [interim](../geo-lm/runs/small/step-6300.pt) and [selected final weights](../geo-lm/runs/small/final-best.pt) are archived.
 - `geo-lm/runs/mid/best.pt` — committed checkpoint from the completed run.
 - `geo-lm/runs/mini_long/best.pt` — the default model used by the pipeline.
 
@@ -149,14 +149,3 @@ The repo has already been checked for the following:
   Kaggle runner additionally requires CUDA and verifies it before training.
 - `kaggle/train_and_test.sh` checks CUDA before doing any long work and copies
   final checkpoints and evaluation output into the Kaggle notebook output area.
-
-## Do not start yet
-
-The following remain intentionally deferred until the user explicitly approves the next phase:
-
-- task 7.4 pilot
-- task 7.5 translation batch run
-- full Latvian scan / problem translation pipeline
-- additional AG1 and large-model comparison work on Kaggle
-
-This note is meant to make the training setup portable and reproducible on a better machine without reopening the translation workflow.

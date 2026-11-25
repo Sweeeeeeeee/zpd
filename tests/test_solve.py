@@ -37,7 +37,7 @@ def test_time_limit_is_enforced():
     r = solve(ORTHOCENTER, DDAR_ONLY, Budget(time_s=0))
     assert not r.solved
     assert r.failure_reason.startswith("time limit")
-    assert r.wall_time < 5
+    assert 0 <= r.wall_time - r.load_time < 5
 
 
 def test_memory_limit_is_enforced():

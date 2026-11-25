@@ -1,14 +1,16 @@
 # Proposer models: comparison plan
 
 Status 2026-11-12 (after the 2-hour evaluation run; results in [rezultati.md](rezultati.md), section 4). The scanner looks for **fast solutions in one domain**:
-DDAR with that domain's rules, at most **one** auxiliary point, a small time
+DDAR with that domain's rules, one auxiliary search level, a small time
 and memory budget. A proposer model is only useful if it finds that one point
 quickly. So models are compared on that task, not on IMO-level search.
 
+The [historical JGEX table](../results/compare/table.md) reports measured coverage and failures. The [matched CPU follow-up](../results/compare-light/) covers four of those 60 cases under all three rule sets and four light proposer policies. The [local replication](../results/local-cpu/) adds the finished small model, a strict first-point comparison on a common sample, and a three-problem AlphaGeometry smoke test. The [Latvian scan](../results/latvia-domains/) covers all six settings under three policies.
+
 ## What is compared
 
-Everything except the proposer stays fixed: DDAR (yuclid), the domain's rules,
-search depth 1 (one aux point), beam 4, the same problems, the same budget.
+Everything except the proposer stays fixed: Newclid's Python DD-AR engine, the domain's rules,
+search depth 1 (one proposed construction per branch), beam 4, the same problems, the same budget.
 
 | Group | Model | Size | Source | Status |
 |---|---|---|---|---|
@@ -131,9 +133,9 @@ Not IMO. In order:
    (full, no_similarity, circles), DDAR alone first, then each proposer only
    on that domain's DDAR failures.
 2. `problems/examples/`.
-3. The Latvian pilot batch (task 7.4), when translated: the real target.
+3. The accepted Latvian pilot entries, identifiable in the frozen [working set](../problems/latvia/geometry_translated/working_set.csv).
 
-Output: one table, model x domain: solved with one aux point, median solve
+Output: one table, model x domain: solved at one auxiliary level, median solve
 time, median load time, peak memory (`results/compare/table.md`).
 
 ```bash
