@@ -1,0 +1,36 @@
+{
+  "name": "latvia/regional/1997-98_48/grade11/p3",
+  "formalization_sha256": "96dfb72981135fd3ead8897d78542d0337bf9a084c7616a36af31eee65892952",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(-0.9181, -0.9669)\n- B(0.1237, -0.8327)\n- C(0.2739, -0.4604)\n- M(-0.0688, -1.3097)\n- N(0.0127, -0.5714)\n- S(-0.3972, -0.8998)\n\n## Assumptions:\n\n[C0] : S is the midpoint of AB\n[C1] : A, C, N are collinear\n[C2] : AC ⟂ BN\n[C3] : B, C, M are collinear\n[C4] : AM ⟂ BC\n[C5] : ∠(AC,BC) = 1pi/4\n\n## Numerical checks\n\n[N0] : A ≠ C\n[N1] : A ≠ N\n[N2] : C ≠ N\n[N3] : B ≠ C\n[N4] : B ≠ M\n[N5] : C ≠ M\n\n\n# Goals\n\nMS = NS : Proved [6]\nMS ⟂ NS : Proved [9]\n\n\n# Proof:\n\n000. | A, C, N are collinear [C1], A ≠ C [N0], A ≠ N [N1], C ≠ N [N2] =(r82 Parallel from collinear)> AN ∥ AC [0]\n001. | AN ∥ AC [0], AC ⟂ BN [C2] =(AR Deduction)> AN ⟂ BN [1]\n002. | S is the midpoint of AB [C0], AN ⟂ BN [1] =(r19 Hypotenuse is diameter)> AS = NS [2]\n003. | B, C, M are collinear [C3], B ≠ C [N3], B ≠ M [N4], C ≠ M [N5] =(r82 Parallel from collinear)> BM ∥ BC [3]\n004. | BM ∥ BC [3], AM ⟂ BC [C4] =(AR Deduction)> AM ⟂ BM [4]\n005. | S is the midpoint of AB [C0], AM ⟂ BM [4] =(r19 Hypotenuse is diameter)> MS = AS [5]\n006. | AS = NS [2], MS = AS [5] =(AR Deduction)> MS = NS [6]\n007. | MS = AS [5] =(r13 Isosceles triangle equal angles)> ∠(AM,AS) = ∠(MS,AM) [7]\n008. | AS = NS [2] =(r13 Isosceles triangle equal angles)> ∠(AN,AS) = ∠(NS,AN) [8]\n009. | ∠(AC,BC) = 1pi/4 [C5], ∠(AM,AS) = ∠(MS,AM) [7], ∠(AN,AS) = ∠(NS,AN) [8], AN ∥ AC [0], AM ⟂ BC [C4] =(AR Deduction)> MS ⟂ NS [9]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Angle Chasing to prove AN ⟂ BN:\n| Premise AN ∥ AC gives a linear equation with coefficients {AC: 1, AN: -1}\n| Premise AC ⟂ BN gives a linear equation with coefficients {AC: 1, BN: -1}\n| Then {AC: -1, AN: 1} + 1 x {AC: 1, BN: -1}\n|    = {AN: 1, BN: -1}\nWe are left with a linear equation with coefficients {AN: 1, BN: -1} that gives AN ⟂ BN\n\n\n\n004. | Angle Chasing to prove AM ⟂ BM:\n| Premise BM ∥ BC gives a linear equation with coefficients {BC: 1, BM: -1}\n| Premise AM ⟂ BC gives a linear equation with coefficients {AM: 1, BC: -1}\n| Then {BC: 1, BM: -1} + 1 x {AM: 1, BC: -1}\n|    = {BM: -1, AM: 1}\nWe are left with a linear equation with coefficients {BM: -1, AM: 1} that gives AM ⟂ BM\n\n\n\n006. | Ratio Chasing to prove MS = NS:\n| Premise AS = NS gives a linear equation with coefficients {AS²: 1, NS²: -1}\n| Premise MS = AS gives a linear equation with coefficients {AS²: 1, MS²: -1}\n| Then {AS²: 1, NS²: -1} + -1 x {AS²: 1, MS²: -1}\n|    = {NS²: -1, MS²: 1}\nWe are left with a linear equation with coefficients {NS²: -1, MS²: 1} that gives MS = NS\n\n\n\n009. | Angle Chasing to prove MS ⟂ NS:\n| Premise ∠(AC,BC) = 1pi/4 gives a linear equation with coefficients {AC: -1, BC: 1}\n| Premise ∠(AM,AS) = ∠(MS,AM) gives a linear equation with coefficients {AM: -2, AS: 1, MS: 1}\n| Then {AC: -2, BC: 2} + 1 x {AM: -2, AS: 1, MS: 1}\n|    = {AC: -2, BC: 2, AM: -2, AS: 1, MS: 1}\n| Premise ∠(AN,AS) = ∠(NS,AN) gives a linear equation with coefficients {AN: -2, AS: 1, NS: 1}\n| Then {AC: -2, BC: 2, AM: -2, AS: 1, MS: 1} + -1 x {AN: -2, AS: 1, NS: 1}\n|    = {AC: -2, BC: 2, AM: -2, MS: 1, AN: 2, NS: -1}\n| Premise AN ∥ AC gives a linear equation with coefficients {AC: 1, AN: -1}\n| Then {AC: -2, BC: 2, AM: -2, MS: 1, AN: 2, NS: -1} + 2 x {AC: 1, AN: -1}\n|    = {BC: 2, AM: -2, MS: 1, NS: -1}\n| Premise AM ⟂ BC gives a linear equation with coefficients {AM: 1, BC: -1}\n| Then {BC: 2, AM: -2, MS: 1, NS: -1} + 2 x {AM: 1, BC: -1}\n|    = {MS: 1, NS: -1}\nWe are left with a linear equation with coefficients {MS: 1, NS: -1} that gives MS ⟂ NS\n\nEnd of proof.",
+    "wall_time": 2.178,
+    "peak_memory_mb": 183.0,
+    "cpu_time": 2.06,
+    "depth": 0,
+    "rules_fired": {
+      "r82": 2,
+      "AR:angle": 3,
+      "r19": 2,
+      "AR:ratio": 1,
+      "r13": 2
+    },
+    "rules_in_proof": {
+      "r82": 2,
+      "AR:angle": 3,
+      "r19": 2,
+      "AR:ratio": 1,
+      "r13": 2
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 1.782
+  }
+}

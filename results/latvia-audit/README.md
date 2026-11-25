@@ -70,3 +70,7 @@ cmp /tmp/latvia-segment.json results/latvia-audit/segment-study.json
 python -m bench.latvia.scan_plan /tmp/latvia-configs
 python -m bench.latvia.segment_study /tmp/latvia-segment-proofs.json --deduction-config /tmp/latvia-configs/full-deduction.json
 ```
+
+## Source and geometry follow-ups
+
+A directed line-angle translation admits a 120° ray angle that falsifies two goals in a successful frozen entry. A separate 1978 translator note incorrectly rejected a generalization that the organizer proves by homothety. Both corrections preserve the historical run inputs. [Ray-angle counterexample](../latvia-domains/paired-ar/context-followup/construction-audit/) · [1978 midpoint generalization](national-1978-midpoints.md) · [Matched student-score studies](official-scores/)

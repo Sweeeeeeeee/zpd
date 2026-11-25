@@ -4,6 +4,10 @@ What was done in each working session with Claude Code, why, and what was
 verified. Newest first. Times are UTC. The current state and next steps are in
 [STATE.md](STATE.md); this file is history.
 
+## 2026-11-25 · Matched student scores, native solver and submission copy
+
+Starting from `ed7cc88`, matched two published domestic score cohorts to solver outcomes, indexed all 43 previously unsuccessful contest entries, and documented an exact counterexample to a successful translation. Stock Yuclid returned 30 proofs among those 43 under a separate rule set and budget. The local submission build contains the confirmed title details and embeds Times New Roman. The hardware comparison now has a private accelerator smoke-test notebook and a resumable 60-task runner. The repository suite passed 240 tests and eight subtests. Four of 39 roadmap milestones remain open. [Experiment and replays](../results/latvia-domains/yuclid-followup/) · [Matched scores](../results/latvia-audit/official-scores/) · [Roadmap](../docs/tasks.md)
+
 ## 2026-11-25 · Review and extend the hardware-independent geometry study
 
 Started from commit `678137a`. Reconstructed the frozen scan and its paired repairs, indexed all successful proof records and classified all original failures. Checked pilot proposals directly, indexed the sources and scores of the frozen corpus, and prepared evidence for the ten outstanding translation decisions. Matched rule restorations, geometric hypothesis checks and contextual algebra reconstructions are supplementary evidence. The Latvian methods, results, paper and slides now report the evidence and its limits. [Roadmap](../docs/tasks.md) · [Scan and follow-up records](../results/latvia-domains/) · [Translation and score audits](../results/latvia-audit/)

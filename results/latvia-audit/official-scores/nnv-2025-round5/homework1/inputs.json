@@ -1,0 +1,97 @@
+{
+  "homework": 1,
+  "protocol_sha256": "fb477793c78932f9a300a269154bfd503c8af3ca61202eca41bf12a309ccc305",
+  "source": "https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_md_1.pdf",
+  "statement_sha256": "97c698589105594c75b279e6b3a53396e625cbc5496913992ef3e3eff1b4b43c",
+  "environment": {
+    "python": "3.12.1",
+    "python_hash_seed": 0,
+    "packages": {
+      "newclid": "3.0.1",
+      "numpy": "2.5.4",
+      "sympy": "1.14.0",
+      "pydantic": "2.14.3"
+    },
+    "solver_sources": {
+      "ddar/__init__.py": "54a273116089d1dd4e474f94217262e16c8c99a6d649ecc723b85a82228f7910",
+      "ddar/compare_rules.py": "1e99f6283a382bcbcf9fde5868159c9c345ff6a535320bd9c7da2c4dc92c34d8",
+      "ddar/engine.py": "646057aea0bcd11a67facd684bd483bef448145202c794ba5d32c06dfe9b70f0",
+      "ddar/incidence.py": "f93f6f8a39b824a0c4e54e590dc0a9284c20a8d056cd37e353fd324213c5fdfa",
+      "ddar/list_rules.py": "b445b82d92c96a542441d5abf9cd1f85e9e41f239207a62f100693b425e505e4",
+      "ddar/rule_config.py": "63f057d0aeb998cbcb95cb998f3a1ff319e3b4e3e6c3a137c182c9309d132f7d",
+      "ddar/run_examples.py": "3312931931e78c8decc6e1980952d0346598ebd5b4f131b0fe28be5cb5b98456",
+      "ddar/runner.py": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988",
+      "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pipeline/ag1_server.py": "bcd2a126e1399d1f07b33cd7b7f4a6a5109d50b8682ccfabd0dcf70b1d59ef1d",
+      "pipeline/ag1_slim_ckpt.py": "7e367a7552c9d63952b233ba09e195afcbd48791c839655077809e9454912a99",
+      "pipeline/ag1_tool.py": "8ef2238575a6327842d6fc1f54fee07b831a25c5b6ae35f32adb3119201036bf",
+      "pipeline/check_figure.py": "4420581652295f8651e84fc6b0d01ff62b1be6e80458c55c65a690d1d2ee622b",
+      "pipeline/dof.py": "093308cdbe8a3c5801f0ce09ab00296db2a26010eda8a745cefe53a4ccf21464",
+      "pipeline/hf_tool.py": "07f2e637659e40ad3b587b39ab43a714ce7212e8a107717f7363f3b5dc47f63b",
+      "pipeline/run_folder.py": "28ba5c9c070a0a404f28294c3c826291e58d5fad1f1b3dbedbe071404f9fb78e",
+      "pipeline/search.py": "4dbbad9e1dd82b78019726426b41cf5a593d335fbd0d2550341303670abfb746",
+      "pipeline/solve.py": "ff1eabb935ace7597aabafb3615a9a9e4ab34b6d37ae92717df03ebe07d22380",
+      "pipeline/tools.py": "07bf2c39d0b0b169b85bd5c3aa3a979a84fafa1f0a92277d77d784e238492baa",
+      "pipeline/transformer_tool.py": "18e7b6bc149d6f0ea8ef2b6fe5c49d82f4e08e794327063472b4328a39f02351",
+      "pipeline/translate.py": "329593988d2413aa245c87f83b7231107c3c7405e9f3d42711c04c9b081626ed"
+    },
+    "domain_plan_sha256": "7045c8d6e5f744232015dea4af4896fbee0166c1e7f1f5a6e418bbc07d807e48"
+  },
+  "cases": [
+    {
+      "item": 1,
+      "formalization": "a b c = triangle a b c; d = angle_bisector d b a c, on_line d b c; o = circle o a d b; e = intersection_lc e c o a; w = circle w a d c; f = intersection_lc f b w a ? cong c e b f",
+      "formalization_sha256": "8ed9e2310319fdcabb840161e454a8d1151ab51cc6066bdf50d098b099d4b152",
+      "seed": 0,
+      "geometry_sha256": "e4585c539f39fd2a843155e6df649d1555dd47d19f1d7b51f76fa002b84364ea",
+      "rejected": {
+        "unbuilt": [],
+        "degenerate": [],
+        "source_condition": []
+      },
+      "status": "ready"
+    },
+    {
+      "item": 2,
+      "formalization": "a b c = triangle a b c; i = incenter i a b c; m = on_tline m i a i, on_line m b c; d = foot d i a m ? cyclic a b c d",
+      "formalization_sha256": "72229cda4fe2aa0aaadbedb7ae15b36235a33ac898663c00efa80bedd2bbbc91",
+      "seed": 0,
+      "geometry_sha256": "091f38dc24867d6b6dfa8d0e86aa9dae1b2bc353219f5b62b7448c678d2e5fbc",
+      "rejected": {
+        "unbuilt": [],
+        "degenerate": [],
+        "source_condition": []
+      },
+      "status": "ready"
+    },
+    {
+      "item": 3,
+      "formalization": "a b c = triangle a b c; m = midpoint m b c; o = on_tline o m b c, on_bline o a m; d = intersection_lc d b o a; e = intersection_lc e c o a; x = midpoint x b e; y = midpoint y c d; w = circle w m x y ? coll m o w",
+      "formalization_sha256": "8d9c45c81d801a74fe7fca0d18cdb00ded0631ee688b125f6de4bed8d1543114",
+      "seed": 0,
+      "geometry_sha256": "25b7a8f6a1e53326da5645b6658e37cb6575f638633af06b597f40fa3c2749f5",
+      "rejected": {
+        "unbuilt": [],
+        "degenerate": [],
+        "source_condition": []
+      },
+      "status": "ready"
+    },
+    {
+      "item": 4,
+      "formalization": "a b c = triangle a b c; m = midpoint m b c; o = circle o a b c; k = on_bline k b c, on_circle k o a; l = intersection_lc l m o k; w = on_bline w l m; p = on_line p a k, on_circle p w l; q = intersection_lc q a w p; v = circle v k m q; r = intersection_lc r l v q ? cyclic b p c r",
+      "formalization_sha256": "13d31b5c39e4c8408f3f84fa7ce4dff13b63c61a321420f00ae26e5358256551",
+      "seed": 2,
+      "geometry_sha256": "462be8d1d91dfcae6f9c08e6bc9acc1dc3920943b7ec2ffaf23ba8c47051b8ff",
+      "rejected": {
+        "unbuilt": [
+          0,
+          1
+        ],
+        "degenerate": [],
+        "source_condition": []
+      },
+      "status": "ready"
+    }
+  ]
+}

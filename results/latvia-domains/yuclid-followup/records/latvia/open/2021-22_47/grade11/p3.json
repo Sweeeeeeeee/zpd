@@ -1,0 +1,50 @@
+{
+  "name": "latvia/open/2021-22_47/grade11/p3",
+  "formalization_sha256": "1287a0a8643d89f544e80faa718241b8581b474a492fd7651f0115de43e65195",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.8255, 0.2133)\n- B(0.6881, -0.0380)\n- C(0.4590, 0.0872)\n- D(1.1813, 0.0595)\n- E(1.0115, 0.5533)\n- H(1.0964, 0.3064)\n- M(0.8201, 0.0734)\n\n## Assumptions:\n\n[C0] : AD = AE\n[C1] : CD = CE\n[C2] : M is the midpoint of CD\n[C3] : AC = AD\n[C4] : A, B, E are collinear\n[C5] : AE ⟂ BC\n[C6] : A, C, H are collinear\n[C7] : AC ⟂ DH\n\n## Numerical checks\n\n[N0] : ▲ACD has the same orientation as ▲AEC\n[N1] : ▲ACM has the same orientation as ▲AMD\n[N2] : A, C, D are not collinear\n[N3] : A ≠ B\n[N4] : A ≠ E\n[N5] : B ≠ E\n[N6] : C ≠ D\n[N7] : C ≠ M\n[N8] : D ≠ M\n[N9] : A, B, M are not collinear\n[N10] : A ≠ C\n[N11] : A ≠ H\n[N12] : C ≠ H\n[N13] : A, H, M are not collinear\n\n\n# Goals\n\nB, H, M are collinear : Proved [22]\n\n\n# Proof:\n\n000. | AD = AE [C0] =(AR Deduction)> AC:AC = AE:AD [0]\n001. | CD = CE [C1] =(AR Deduction)> AC:AC = CE:CD [1]\n002. | AC:AC = AE:AD [0], AC:AC = CE:CD [1], ▲ACD has the same orientation as ▲AEC [N0] =(r61 SSS Similarity of triangles (Reverse))> ▲ACD ≅ ▲ACE [2]\n003. | ▲ACD has the same orientation as ▲AEC [N0], ▲ACD ≅ ▲ACE [2] =(r53 Properties of similar triangles (Reverse))> ∠(AC,AD) = ∠(AE,AC) [3]\n004. | M is the midpoint of CD [C2] =(r56 Properties of midpoint (coll))> C, D, M are collinear [4]\n005. | M is the midpoint of CD [C2] =(r51 Midpoint splits in two)> CD:CM = 2/1 [5]\n006. | M is the midpoint of CD [C2] =(r51 Midpoint splits in two)> CD:DM = 2/1 [6]\n007. | AC = AD [C3], CD:CM = 2/1 [5], CD:DM = 2/1 [6] =(AR Deduction)> AC:AD = CM:DM [7]\n008. | C, D, M are collinear [4], AC:AD = CM:DM [7], A, C, D are not collinear [N2] =(r11 Bisector theorem I)> ∠(AC,AM) = ∠(AM,AD) [8]\n009. | AC = AD [C3] =(AR Deduction)> AC:AD = AM:AM [9]\n010. | ∠(AC,AM) = ∠(AM,AD) [8], AC:AD = AM:AM [9], ▲ACM has the same orientation as ▲AMD [N1] =(r63 SAS Similarity of triangles (Reverse))> ▲ACM ≅ ▲ADM [10]\n011. | ▲ACM has the same orientation as ▲AMD [N1], ▲ACM ≅ ▲ADM [10] =(r53 Properties of similar triangles (Reverse))> ∠(AM,CM) = ∠(DM,AM) [11]\n012. | A, B, E are collinear [C4], A ≠ B [N3], A ≠ E [N4], B ≠ E [N5] =(r82 Parallel from collinear)> AB ∥ AE [12]\n013. | C, D, M are collinear [4], C ≠ D [N6], C ≠ M [N7], D ≠ M [N8] =(r82 Parallel from collinear)> CM ∥ DM [13]\n014. | ∠(AM,CM) = ∠(DM,AM) [11], AB ∥ AE [12], CM ∥ DM [13], AE ⟂ BC [C5] =(AR Deduction)> ∠(AB,AM) = ∠(BC,CM) [14]\n015. | ∠(AB,AM) = ∠(BC,CM) [14], A, B, M are not collinear [N9] =(r04 Congruent angles are in a cyclic)> ABCM are cyclic [15]\n016. | ABCM are cyclic [15] =(r03 Arc determines internal angles)> ∠(AC,AM) = ∠(BC,BM) [16]\n017. | A, C, H are collinear [C6], A ≠ C [N10], A ≠ H [N11], C ≠ H [N12] =(r82 Parallel from collinear)> AC ∥ AH [17]\n018. | ∠(AM,CM) = ∠(DM,AM) [11], AC ∥ AH [17], CM ∥ DM [13], AC ⟂ DH [C7] =(AR Deduction)> ∠(AH,AM) = ∠(DH,DM) [18]\n019. | ∠(AH,AM) = ∠(DH,DM) [18], A, H, M are not collinear [N13] =(r04 Congruent angles are in a cyclic)> ADHM are cyclic [19]\n020. | ADHM are cyclic [19] =(r03 Arc determines internal angles)> ∠(AD,AM) = ∠(DH,HM) [20]\n021. | ∠(AC,AD) = ∠(AE,AC) [3], ∠(AC,AM) = ∠(BC,BM) [16], ∠(AD,AM) = ∠(DH,HM) [20], AC ⟂ DH [C7], AE ⟂ BC [C5] =(AR Deduction)> HM ∥ BM [21]\n022. | HM ∥ BM [21] =(r28 Overlapping parallels)> B, H, M are collinear [22]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove AC:AC = AE:AD:\n| Premise AD = AE gives a linear equation with coefficients {AD²: 1, AE²: -1}\nWe are left with a linear equation with coefficients {AD²: 1, AE²: -1} that gives AC:AC = AE:AD\n\n\n\n001. | Ratio Chasing to prove AC:AC = CE:CD:\n| Premise CD = CE gives a linear equation with coefficients {CD²: 1, CE²: -1}\nWe are left with a linear equation with coefficients {CD²: 1, CE²: -1} that gives AC:AC = CE:CD\n\n\n\n007. | Ratio Chasing to prove AC:AD = CM:DM:\n| Premise AC = AD gives a linear equation with coefficients {AC²: 1, AD²: -1}\n| Premise CD:CM = 2/1 gives a linear equation with coefficients {CD²: 1, CM²: -1}\n| Then {AC²: 1, AD²: -1} + 1 x {CD²: 1, CM²: -1}\n|    = {AC²: 1, AD²: -1, CD²: 1, CM²: -1}\n| Premise CD:DM = 2/1 gives a linear equation with coefficients {CD²: 1, DM²: -1}\n| Then {AC²: 1, AD²: -1, CD²: 1, CM²: -1} + -1 x {CD²: 1, DM²: -1}\n|    = {AC²: 1, AD²: -1, CM²: -1, DM²: 1}\nWe are left with a linear equation with coefficients {AC²: 1, AD²: -1, CM²: -1, DM²: 1} that gives AC:AD = CM:DM\n\n\n\n009. | Ratio Chasing to prove AC:AD = AM:AM:\n| Premise AC = AD gives a linear equation with coefficients {AC²: 1, AD²: -1}\nWe are left with a linear equation with coefficients {AC²: 1, AD²: -1} that gives AC:AD = AM:AM\n\n\n\n014. | Angle Chasing to prove ∠(AB,AM) = ∠(BC,CM):\n| Premise ∠(AM,CM) = ∠(DM,AM) gives a linear equation with coefficients {AM: -2, CM: 1, DM: 1}\n| Premise AB ∥ AE gives a linear equation with coefficients {AB: 1, AE: -1}\n| Then {AM: 1, CM: -1/2, DM: -1/2} + -1 x {AB: 1, AE: -1}\n|    = {AM: 1, CM: -1/2, DM: -1/2, AB: -1, AE: 1}\n| Premise CM ∥ DM gives a linear equation with coefficients {CM: 1, DM: -1}\n| Then {AM: 1, CM: -1/2, DM: -1/2, AB: -1, AE: 1} + -1/2 x {CM: 1, DM: -1}\n|    = {AM: 1, CM: -1, AB: -1, AE: 1}\n| Premise AE ⟂ BC gives a linear equation with coefficients {AE: 1, BC: -1}\n| Then {AM: 1, CM: -1, AB: -1, AE: 1} + -1 x {AE: 1, BC: -1}\n|    = {AM: 1, CM: -1, AB: -1, BC: 1}\nWe are left with a linear equation with coefficients {AM: 1, CM: -1, AB: -1, BC: 1} that gives ∠(AB,AM) = ∠(BC,CM)\n\n\n\n018. | Angle Chasing to prove ∠(AH,AM) = ∠(DH,DM):\n| Premise ∠(AM,CM) = ∠(DM,AM) gives a linear equation with coefficients {AM: -2, CM: 1, DM: 1}\n| Premise AC ∥ AH gives a linear equation with coefficients {AC: 1, AH: -1}\n| Then {AM: 1, CM: -1/2, DM: -1/2} + 1 x {AC: 1, AH: -1}\n|    = {AM: 1, CM: -1/2, DM: -1/2, AC: 1, AH: -1}\n| Premise CM ∥ DM gives a linear equation with coefficients {CM: 1, DM: -1}\n| Then {AM: 1, CM: -1/2, DM: -1/2, AC: 1, AH: -1} + 1/2 x {CM: 1, DM: -1}\n|    = {AM: 1, DM: -1, AC: 1, AH: -1}\n| Premise AC ⟂ DH gives a linear equation with coefficients {AC: 1, DH: -1}\n| Then {AM: 1, DM: -1, AC: 1, AH: -1} + -1 x {AC: 1, DH: -1}\n|    = {AM: 1, DM: -1, AH: -1, DH: 1}\nWe are left with a linear equation with coefficients {AM: 1, DM: -1, AH: -1, DH: 1} that gives ∠(AH,AM) = ∠(DH,DM)\n\n\n\n021. | Angle Chasing to prove HM ∥ BM:\n| Premise ∠(AC,AD) = ∠(AE,AC) gives a linear equation with coefficients {AC: -2, AD: 1, AE: 1}\n| Premise ∠(AC,AM) = ∠(BC,BM) gives a linear equation with coefficients {AC: -1, AM: 1, BC: 1, BM: -1}\n| Then {AC: -2, AD: 1, AE: 1} + -1 x {AC: -1, AM: 1, BC: 1, BM: -1}\n|    = {AC: -1, AD: 1, AE: 1, AM: -1, BC: -1, BM: 1}\n| Premise ∠(AD,AM) = ∠(DH,HM) gives a linear equation with coefficients {AD: -1, AM: 1, DH: 1, HM: -1}\n| Then {AC: -1, AD: 1, AE: 1, AM: -1, BC: -1, BM: 1} + 1 x {AD: -1, AM: 1, DH: 1, HM: -1}\n|    = {AC: -1, AE: 1, BC: -1, BM: 1, DH: 1, HM: -1}\n| Premise AC ⟂ DH gives a linear equation with coefficients {AC: 1, DH: -1}\n| Then {AC: -1, AE: 1, BC: -1, BM: 1, DH: 1, HM: -1} + 1 x {AC: 1, DH: -1}\n|    = {AE: 1, BC: -1, BM: 1, HM: -1}\n| Premise AE ⟂ BC gives a linear equation with coefficients {AE: 1, BC: -1}\n| Then {AE: 1, BC: -1, BM: 1, HM: -1} + -1 x {AE: 1, BC: -1}\n|    = {BM: 1, HM: -1}\nWe are left with a linear equation with coefficients {BM: 1, HM: -1} that gives HM ∥ BM\n\nEnd of proof.",
+    "wall_time": 2.227,
+    "peak_memory_mb": 185.7,
+    "cpu_time": 2.06,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 4,
+      "r61": 1,
+      "r53": 2,
+      "r51": 2,
+      "r56": 1,
+      "r82": 3,
+      "r11": 1,
+      "r63": 1,
+      "AR:angle": 3,
+      "r04": 2,
+      "r03": 2,
+      "r28": 1
+    },
+    "rules_in_proof": {
+      "AR:ratio": 4,
+      "r61": 1,
+      "r53": 2,
+      "r56": 1,
+      "r51": 2,
+      "r11": 1,
+      "r63": 1,
+      "r82": 3,
+      "AR:angle": 3,
+      "r04": 2,
+      "r03": 2,
+      "r28": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 1.672
+  }
+}

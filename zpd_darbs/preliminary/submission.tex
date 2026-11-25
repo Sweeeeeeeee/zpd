@@ -1,0 +1,43 @@
+\ExplSyntaxOn
+\msg_new:nnn { zpd-submission } { no-title-file }
+  { Copy~tituldati.example.tex~to~tituldati.local.tex~and~fill~in~the~title~details. }
+\msg_new:nnn { zpd-submission } { blank-title-field }
+  { Fill~in~#1~in~tituldati.local.tex. }
+\msg_new:nnn { zpd-submission } { invalid-year }
+  { Use~four~digits~for~ZpdYear~in~tituldati.local.tex. }
+\cs_new_protected:Npn \ZpdMissingTitleFile
+  {\msg_fatal:nn {zpd-submission} {no-title-file}}
+\ExplSyntaxOff
+\InputIfFileExists{tituldati.local.tex}{}{\ZpdMissingTitleFile}
+\ExplSyntaxOn
+\clist_map_inline:nn { ZpdInstitution, ZpdField, ZpdAuthor, ZpdSupervisor, ZpdCity, ZpdYear }
+  {
+    \cs_if_exist:cTF {#1}
+      {\tl_if_blank:eT {\use:c {#1}} {\msg_fatal:nnn {zpd-submission} {blank-title-field} {#1}}}
+      {\msg_fatal:nnn {zpd-submission} {blank-title-field} {#1}}
+  }
+\exp_args:NnV \regex_match:nnF { \A [0-9]{4} \Z } \ZpdYear
+  {\msg_fatal:nn {zpd-submission} {invalid-year}}
+\cs_if_exist:NT \ZpdConsultant
+  {\tl_if_blank:eT {\ZpdConsultant} {\cs_undefine:N \ZpdConsultant}}
+\ExplSyntaxOff
+
+\providecommand{\ZpdAuthorLabel}{Darba autors}
+\providecommand{\ZpdSupervisorLabel}{Darba vadītājs}
+\providecommand{\ZpdConsultantLabel}{Darba konsultants}
+\newcommand{\ZpdSetSubmissionTitle}{%
+  \skola{\ZpdInstitution}%
+  \nozaru{\ZpdField}%
+  \autors[\ZpdAuthorLabel]{\ZpdAuthor}%
+  \vaditajs[\ZpdSupervisorLabel]{\ZpdSupervisor}%
+  \ifdefined\ZpdConsultant\konsultants[\ZpdConsultantLabel]{\ZpdConsultant}\fi
+  \pilseta{\ZpdCity}%
+  \gads{\ZpdYear}%
+  \hypersetup{pdfauthor={\ZpdAuthor},pdflang={lv-LV}}}
+
+\ifdefined\ZpdTitlePreviewNotice
+  \PassOptionsToClass{nologo}{../template/zpd}
+\else
+  \PassOptionsToClass{submission,nologo}{../template/zpd}
+\fi
+\input{template_preliminary.tex}

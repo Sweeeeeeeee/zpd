@@ -2,15 +2,15 @@
 
 Updated: 2026-11-25
 
-Six of 39 top-level milestones remain open (15.4%). The active research roadmap is [docs/tasks.md](../docs/tasks.md). Historical work in the November 16 Codespace is recorded in [the log](LOG.md). The trained small checkpoint and both versions of the Latvian scan are already archived.
+Four of 39 top-level milestones remain open (10.3%). The active research roadmap is [docs/tasks.md](../docs/tasks.md). Historical work in the November 16 Codespace is recorded in [the log](LOG.md). The trained small checkpoint and both versions of the Latvian scan are already archived.
 
 ## Frozen study
 
 - Training of the 11.2M-parameter small model finished at step 20,000. The selected checkpoint and local replication cover first-point scoring, benchmarks and proof replays. [Training and benchmark evidence](../results/local-cpu/)
-- The scan covers 65 accepted contest entries in 18 configurations. One repeated theorem gives 64 distinct formalization texts. The original engine proved 21 contest entries. Targeted reruns after the line-merge repair added one. [Scan](../results/latvia-domains/) · [Corpus metadata](../problems/latvia/geometry_translated/metadata/)
+- The scan covers 65 accepted contest entries in 18 configurations. One repeated theorem gives 64 distinct formalization texts. The original engine proved 21 contest entries. Targeted reruns after the line-merge repair added one. A subsequent angle counterexample limits the combined result to 21 of the 64 remaining contest IDs. Stock Yuclid later produced transcripts for 30 of the 43 historical nonwins in a different setting. [Scan](../results/latvia-domains/) · [Corpus metadata](../problems/latvia/geometry_translated/metadata/)
 - The pending-source packets cover all ten unresolved candidates. The joint pilot review and independent human audit are open. The historical scan intentionally keeps the accepted inputs and original decision record. [Review packets](../problems/latvia/geometry_translated/pending-source-review.md)
-- The [Latvian manuscript](../zpd_darbs/preliminary/template_preliminary.tex) and [presentation](../zpd_darbs/prezentacija/) use the local LaTeX build. Before submission the author needs to confirm the school and city, supply author/supervisor details and check the prescribed typeface. The public paper uses TeX Gyre Termes.
-- The constrained model comparison, broader Latvian score matching, and explanations for proofless cases remain partial. Local analysis distinguishes actual proofs and recorded termination reasons from hypotheses about why a theorem resists a solver. [Failure audit](../results/latvia-domains/failure-audit/) · [Score coverage](../results/latvia-audit/official-scores/)
+- The [Latvian manuscript](../zpd_darbs/preliminary/template_preliminary.tex) and [presentation](../zpd_darbs/prezentacija/) use the local LaTeX build. The identified local submission build embeds genuine Times New Roman and contains the confirmed title-page details. The anonymous public paper uses TeX Gyre Termes.
+- The score study joins 12 domestic selection participants to two tasks and 15 homework participants to eight tasks, with a separate international delegation comparison. The constrained model grid and experimentally isolating the cause of every failed deduction remain incomplete. Local analysis distinguishes actual proofs and recorded termination reasons from hypotheses about why a theorem resists a solver. [Failure audit](../results/latvia-domains/failure-audit/) · [Score coverage](../results/latvia-audit/official-scores/)
 
 ## Reproduction
 

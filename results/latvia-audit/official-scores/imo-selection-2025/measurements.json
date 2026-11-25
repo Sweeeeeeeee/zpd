@@ -1,0 +1,255 @@
+{
+  "design_sha256": "96b6bea9d70b0217458bf122bec6c3f16ccc1ae2d2d0cc893a837e18b2d130ad",
+  "revised_manifest_sha256": "0614211e6be01253f71e3e7b4da44a8aec0a2e3d89cf05a0ac617416da007ad9",
+  "full_deduction_config_sha256": "6b9c1e2754a9c200f2191bcae043010ff907d18c3f8f898728aa39dcd510d9b8",
+  "cpu_affinity": [
+    5
+  ],
+  "seeds_checked": [
+    0,
+    256
+  ],
+  "unsigned_counterexample": {
+    "a": [
+      "-1/4",
+      "0"
+    ],
+    "b": [
+      "1/4",
+      "0"
+    ],
+    "c": [
+      "3/5",
+      "1/5"
+    ],
+    "d": [
+      "0",
+      "5/4"
+    ],
+    "e": [
+      "-3/5",
+      "1/5"
+    ],
+    "m": [
+      "0",
+      "0"
+    ],
+    "o": [
+      "0",
+      "1"
+    ],
+    "p": [
+      "1743/1280",
+      "1/5"
+    ],
+    "q": [
+      "-21/160",
+      "1/5"
+    ],
+    "k": [
+      "-15/64",
+      "5/64"
+    ],
+    "l": [
+      "15/64",
+      "5/64"
+    ],
+    "w": [
+      "875/5952",
+      "1915/17856"
+    ]
+  },
+  "preflight": {
+    "day1-p4-directed": {
+      "formalization": "a b = segment a b; m = midpoint m a b; u = mirror u a b; o = on_tline o m a u; c = on_circle c o m; e = on_circle e o m; d = on_circum d a m e, on_circum d b m c; k = on_line k a d, on_line k m e; l = on_line l b d, on_line l m c; p = on_aline p d c a d b, on_line p e c; q = on_aline q d e b d a, on_line q e c; w = on_line w k p, on_line w l q ? coll w m d",
+      "formalization_sha256": "1b5475d2c6baa147922de24a4982039c58f1c9edaa35110eb64402fd52288743",
+      "counts": {
+        "unbuilt": 56,
+        "outside_source_conditions": 170,
+        "goal_holds": 30
+      },
+      "source_valid_seeds": [
+        7,
+        13,
+        21,
+        25,
+        28,
+        40,
+        50,
+        60,
+        65,
+        71,
+        75,
+        88,
+        101,
+        117,
+        118,
+        137,
+        139,
+        145,
+        149,
+        157,
+        159,
+        174,
+        194,
+        199,
+        204,
+        207,
+        218,
+        234,
+        240,
+        250
+      ],
+      "chosen_seed": 7,
+      "chosen_coordinates": {
+        "a": [
+          0.25019093320933394,
+          0.794427601939151
+        ],
+        "b": [
+          0.551371380490387,
+          -0.5495856200188163
+        ],
+        "c": [
+          -2.597496444192907,
+          0.09396968931550145
+        ],
+        "d": [
+          -1.9772559499367794,
+          0.8196185983155297
+        ],
+        "e": [
+          -1.5967901026104996,
+          1.2360264011170026
+        ],
+        "k": [
+          -0.8264981216707727,
+          0.8066042649541911
+        ],
+        "l": [
+          -0.6709003563315579,
+          0.11225157436314105
+        ],
+        "m": [
+          0.4007811568498605,
+          0.12242099096016734
+        ],
+        "o": [
+          -1.0953112802068743,
+          -0.2128389469667231
+        ],
+        "p": [
+          -1.9826767469771684,
+          0.795633037069133
+        ],
+        "q": [
+          -1.9544749567495205,
+          0.8278183470606466
+        ],
+        "u": [
+          0.8525518277714401,
+          -1.8935988419767835
+        ],
+        "w": [
+          -1.8981796348521922,
+          0.7964348483571655
+        ]
+      }
+    },
+    "day3-p3": {
+      "formalization": "a b d = triangle a b d; c = on_circum c a b d; e = on_pline e d a b, eqdistance e d a c; f = on_pline f a c d, eqdistance f a b d; t = on_bline t b c, on_bline t e f ? cyclic a b c t",
+      "formalization_sha256": "dfbd22514cee03ce93fb496017cf6d5d6d2a829e6200450ffe44a2a48e054a3e",
+      "counts": {
+        "outside_source_conditions": 249,
+        "unbuilt": 4,
+        "goal_holds": 3
+      },
+      "source_valid_seeds": [
+        137,
+        224,
+        236
+      ],
+      "chosen_seed": 137,
+      "chosen_coordinates": {
+        "a": [
+          1.0264375513925321,
+          0.2825852188706367
+        ],
+        "b": [
+          -0.2627171518932038,
+          0.9196685009787376
+        ],
+        "c": [
+          -0.8335901828452666,
+          0.7029504024600075
+        ],
+        "d": [
+          -0.9593421429396448,
+          -1.3489568732095214
+        ],
+        "e": [
+          0.7502311582219882,
+          -2.1938054914028884
+        ],
+        "f": [
+          0.8812690900554095,
+          -2.0861430442263114
+        ],
+        "t": [
+          0.3630681681588681,
+          -1.5890067870864606
+        ]
+      }
+    }
+  },
+  "runs": {
+    "day1-p4-directed": {
+      "solved": false,
+      "proof": null,
+      "wall_time": 62.817,
+      "peak_memory_mb": 191.0,
+      "cpu_time": 57.73,
+      "depth": 0,
+      "rules_fired": {},
+      "rules_in_proof": {},
+      "tools_used": [],
+      "tool_calls": {},
+      "aux": [],
+      "ddar_calls": 0,
+      "failure_reason": "time limit (60s)",
+      "load_time": 2.744
+    },
+    "day3-p3": {
+      "solved": false,
+      "proof": null,
+      "wall_time": 61.726,
+      "peak_memory_mb": 191.5,
+      "cpu_time": 61.24,
+      "depth": 0,
+      "rules_fired": {},
+      "rules_in_proof": {},
+      "tools_used": [],
+      "tool_calls": {},
+      "aux": [],
+      "ddar_calls": 0,
+      "failure_reason": "time limit (60s)",
+      "load_time": 1.638
+    }
+  },
+  "run_execution": {
+    "day3-p3": {
+      "cpu_affinity": [
+        9
+      ],
+      "diagram_seed": 137,
+      "deduction_setup_sha256": "081bedd2c1037c505564fb6602660a7ed329d72c5c2b9417332f294310dcb16a"
+    }
+  },
+  "posthoc_deduction_setup_checks": {
+    "day1-p4-directed": {
+      "diagram_seed": 7,
+      "deduction_setup_sha256": "814c91a50e0a01b8c66141770c69ab7bf51e1c981bad14a67d3a66b6fa6ddcb4",
+      "reproduced_saved_goal_blind_coordinates": true
+    }
+  }
+}

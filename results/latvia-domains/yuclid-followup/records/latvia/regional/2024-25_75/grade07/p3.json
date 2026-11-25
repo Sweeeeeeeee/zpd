@@ -1,0 +1,36 @@
+{
+  "name": "latvia/regional/2024-25_75/grade07/p3",
+  "formalization_sha256": "30cbe37f66746c58163e757758fd8bb1aca221fe54ca86a6fe5e4913f2f81c75",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(-0.1782, -1.0521)\n- B(0.2739, -0.4604)\n- C(-0.9181, -0.9669)\n- M(0.3686, -1.1151)\n- N(-0.6326, -1.6467)\n- U(-0.4166, -2.1611)\n- V(-0.2705, -1.8012)\n- W(-1.4926, -1.7188)\n- T₁(0.0210, -1.0832)\n- V₁(-1.0692, 0.0783)\n- T₂(-0.1637, -1.5383)\n\n## Assumptions:\n\n[C0] : ∠(BC,CT₁) = ∠(CT₁,CT₂)\n[C1] : ∠(BC,CV) = ∠(CM,BM)\n[C2] : ∠(CT₁,CT₂) = ∠(CT₂,CU)\n[C3] : CT₁ = CW\n[C4] : ∠(CT₂,CV) = ∠(CV,CU)\n[C5] : CV₁ = CV\n[C6] : A, B, N are collinear\n[C7] : A, C, M are collinear\n[C8] : BN ∥ CW\n[C9] : CV₁ ∥ BM\n[C10] : BC ⟂ VV₁\n[C11] : CU ⟂ T₁W\n\n## Numerical checks\n\n[N0] : ▲CT₁W has the same orientation as ▲CT₁W\n[N1] : ▲CVV₁ has the same orientation as ▲CVV₁\n[N2] : A ≠ B\n[N3] : A ≠ N\n[N4] : B ≠ N\n[N5] : A ≠ C\n[N6] : A ≠ M\n[N7] : C ≠ M\n\n\n# Goals\n\n∠(AB,BC) = ∠(BC,AC) : Proved [8]\n\n\n# Proof:\n\n000. | CT₁ = CW [C3] =(AR Deduction)> CT₁:CW = CW:CT₁ [0]\n001. | ∠(CT₁,CW) = ∠(CT₁,CW) [T0], CT₁:CW = CW:CT₁ [0], ▲CT₁W has the same orientation as ▲CT₁W [N0] =(r63 SAS Similarity of triangles (Reverse))> ▲CT₁W ≅ ▲CWT₁ [1]\n002. | ▲CT₁W has the same orientation as ▲CT₁W [N0], ▲CT₁W ≅ ▲CWT₁ [1] =(r53 Properties of similar triangles (Reverse))> ∠(CT₁,T₁W) = ∠(T₁W,CW) [2]\n003. | CV₁ = CV [C5] =(AR Deduction)> CV:CV₁ = CV₁:CV [3]\n004. | ∠(CV,CV₁) = ∠(CV,CV₁) [T1], CV:CV₁ = CV₁:CV [3], ▲CVV₁ has the same orientation as ▲CVV₁ [N1] =(r63 SAS Similarity of triangles (Reverse))> ▲CVV₁ ≅ ▲CV₁V [4]\n005. | ▲CVV₁ has the same orientation as ▲CVV₁ [N1], ▲CVV₁ ≅ ▲CV₁V [4] =(r53 Properties of similar triangles (Reverse))> ∠(CV,VV₁) = ∠(VV₁,CV₁) [5]\n006. | A, B, N are collinear [C6], A ≠ B [N2], A ≠ N [N3], B ≠ N [N4] =(r82 Parallel from collinear)> AB ∥ BN [6]\n007. | A, C, M are collinear [C7], A ≠ C [N5], A ≠ M [N6], C ≠ M [N7] =(r82 Parallel from collinear)> AC ∥ CM [7]\n008. | ∠(BC,CT₁) = ∠(CT₁,CT₂) [C0], ∠(BC,CV) = ∠(CM,BM) [C1], ∠(CT₁,CT₂) = ∠(CT₂,CU) [C2], ∠(CT₁,T₁W) = ∠(T₁W,CW) [2], ∠(CT₂,CV) = ∠(CV,CU) [C4], ∠(CV,VV₁) = ∠(VV₁,CV₁) [5], AB ∥ BN [6], AC ∥ CM [7], BN ∥ CW [C8], CV₁ ∥ BM [C9], BC ⟂ VV₁ [C10], CU ⟂ T₁W [C11] =(AR Deduction)> ∠(AB,BC) = ∠(BC,AC) [8]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove CT₁:CW = CW:CT₁:\n| Premise CT₁ = CW gives a linear equation with coefficients {CW²: 1, CT1²: -1}\nWe are left with a linear equation with coefficients {CW²: 2, CT1²: -2} that gives CT₁:CW = CW:CT₁\n\n\n\n003. | Ratio Chasing to prove CV:CV₁ = CV₁:CV:\n| Premise CV₁ = CV gives a linear equation with coefficients {CV²: 1, CV1²: -1}\nWe are left with a linear equation with coefficients {CV²: 2, CV1²: -2} that gives CV:CV₁ = CV₁:CV\n\n\n\n008. | Angle Chasing to prove ∠(AB,BC) = ∠(BC,AC):\n| Premise ∠(BC,CT₁) = ∠(CT₁,CT₂) gives a linear equation with coefficients {BC: -1, CT1: 2, CT2: -1}\n| Premise ∠(BC,CV) = ∠(CM,BM) gives a linear equation with coefficients {BC: -1, BM: -1, CM: 1, CV: 1}\n| Then {BC: -1, CT1: 2, CT2: -1} + -1 x {BC: -1, BM: -1, CM: 1, CV: 1}\n|    = {CT1: 2, CT2: -1, BM: 1, CM: -1, CV: -1}\n| Premise ∠(CT₁,CT₂) = ∠(CT₂,CU) gives a linear equation with coefficients {CU: -1, CT1: -1, CT2: 2}\n| Then {CT1: 2, CT2: -1, BM: 1, CM: -1, CV: -1} + 1 x {CU: -1, CT1: -1, CT2: 2}\n|    = {CT1: 1, CT2: 1, BM: 1, CM: -1, CV: -1, CU: -1}\n| Premise ∠(CT₁,T₁W) = ∠(T₁W,CW) gives a linear equation with coefficients {CW: -1, CT1: -1, WT1: 2}\n| Then {CT1: 1, CT2: 1, BM: 1, CM: -1, CV: -1, CU: -1} + 1 x {CW: -1, CT1: -1, WT1: 2}\n|    = {CT2: 1, BM: 1, CM: -1, CV: -1, CU: -1, CW: -1, WT1: 2}\n| Premise ∠(CT₂,CV) = ∠(CV,CU) gives a linear equation with coefficients {CU: -1, CV: 2, CT2: -1}\n| Then {CT2: 1, BM: 1, CM: -1, CV: -1, CU: -1, CW: -1, WT1: 2} + 1 x {CU: -1, CV: 2, CT2: -1}\n|    = {BM: 1, CM: -1, CV: 1, CU: -2, CW: -1, WT1: 2}\n| Premise ∠(CV,VV₁) = ∠(VV₁,CV₁) gives a linear equation with coefficients {CV: -1, CV1: -1, VV1: 2}\n| Then {BM: 1, CM: -1, CV: 1, CU: -2, CW: -1, WT1: 2} + 1 x {CV: -1, CV1: -1, VV1: 2}\n|    = {BM: 1, CM: -1, CU: -2, CW: -1, WT1: 2, CV1: -1, VV1: 2}\n| Premise AB ∥ BN gives a linear equation with coefficients {AB: 1, BN: -1}\n| Then {BM: 1, CM: -1, CU: -2, CW: -1, WT1: 2, CV1: -1, VV1: 2} + -1 x {AB: 1, BN: -1}\n|    = {BM: 1, CM: -1, CU: -2, CW: -1, WT1: 2, CV1: -1, VV1: 2, AB: -1, BN: 1}\n| Premise AC ∥ CM gives a linear equation with coefficients {AC: 1, CM: -1}\n| Then {BM: 1, CM: -1, CU: -2, CW: -1, WT1: 2, CV1: -1, VV1: 2, AB: -1, BN: 1} + -1 x {AC: 1, CM: -1}\n|    = {BM: 1, CU: -2, CW: -1, WT1: 2, CV1: -1, VV1: 2, AB: -1, BN: 1, AC: -1}\n| Premise BN ∥ CW gives a linear equation with coefficients {BN: 1, CW: -1}\n| Then {BM: 1, CU: -2, CW: -1, WT1: 2, CV1: -1, VV1: 2, AB: -1, BN: 1, AC: -1} + -1 x {BN: 1, CW: -1}\n|    = {BM: 1, CU: -2, WT1: 2, CV1: -1, VV1: 2, AB: -1, AC: -1}\n| Premise CV₁ ∥ BM gives a linear equation with coefficients {BM: 1, CV1: -1}\n| Then {BM: 1, CU: -2, WT1: 2, CV1: -1, VV1: 2, AB: -1, AC: -1} + -1 x {BM: 1, CV1: -1}\n|    = {CU: -2, WT1: 2, VV1: 2, AB: -1, AC: -1}\n| Premise BC ⟂ VV₁ gives a linear equation with coefficients {BC: 1, VV1: -1}\n| Then {CU: -2, WT1: 2, VV1: 2, AB: -1, AC: -1} + 2 x {BC: 1, VV1: -1}\n|    = {BC: 2, CU: -2, WT1: 2, AB: -1, AC: -1}\n| Premise CU ⟂ T₁W gives a linear equation with coefficients {CU: 1, WT1: -1}\n| Then {BC: 2, CU: -2, WT1: 2, AB: -1, AC: -1} + 2 x {CU: 1, WT1: -1}\n|    = {BC: 2, AB: -1, AC: -1}\nWe are left with a linear equation with coefficients {BC: 2, AB: -1, AC: -1} that gives ∠(AB,BC) = ∠(BC,AC)\n\nEnd of proof.",
+    "wall_time": 1.973,
+    "peak_memory_mb": 184.0,
+    "cpu_time": 1.87,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 2,
+      "r63": 2,
+      "r53": 2,
+      "r82": 2,
+      "AR:angle": 1
+    },
+    "rules_in_proof": {
+      "AR:ratio": 2,
+      "r63": 2,
+      "r53": 2,
+      "r82": 2,
+      "AR:angle": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 1.57
+  }
+}

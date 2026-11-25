@@ -30,6 +30,10 @@ The organizer’s current IMO selection rules use scores from days 1 and 2 and b
 
 The archived 2021–22 national-final organizer page links a results PDF. The linked file could not be retrieved for this audit. Its two accepted study entries come from grades 10 and 11, so that file would be a source for additional descriptive comparisons. The organizer’s open-olympiad page currently states that its results are available for one month after publication. [Archived national-final organizer page](https://web.archive.org/web/20220516180358/https://www.nms.lu.lv/olimpiades/valsts-olimpiade/) · [Open-olympiad organizer](https://www.nms.lu.lv/olimpiades/atklata-olimpiade/)
 
+### Additional 2025 team-selection cohort
+
+The 2025 Latvian IMO selection organizer published coded item-level results across three rounds. Twelve records contain marks from all three days. Their mean scores were 0.33/7 on day 1 P4 and 1.17/7 on day 3 P3. This evidence extends the score comparison outside the original 65-item sample. The day 1 statement admits an exact counterexample under ordinary unsigned angles. Both solver runs reached the 60-second limit, using the published solution’s directed interpretation for day 1. [Matched scores and formalization audit](imo-selection-2025/) · [Organizer’s results](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Dazadi/IMO_atlase_2025_rezultati_publicet.pdf)
+
 ## Reproduce
 
 Run from the repository root with the project Python environment. The command verifies the original and repaired solver records and recomputes the join.

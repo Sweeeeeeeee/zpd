@@ -1,0 +1,243 @@
+{
+  "format": "first_aux_offline",
+  "sample": [
+    {
+      "index": 0,
+      "problem_sha256": "00e24aa3bb4be6c7ac4f31312f63c75dc9047bb6a5317543ee180298ba773499",
+      "reference": "n : coll e f n"
+    },
+    {
+      "index": 1,
+      "problem_sha256": "3c13f306da26dd20c92ae471585ba7133b97efd5385e000d47b1c4c5977da97a",
+      "reference": "j : coll a b j, perp a b j d"
+    },
+    {
+      "index": 2,
+      "problem_sha256": "f0d719a21f495c43a392a31cdc74993e8ad9bb5dcba84bd78579d811517fd922",
+      "reference": "g : "
+    },
+    {
+      "index": 3,
+      "problem_sha256": "132ee054856edea52da51217615df5b055c5e1afd5c4c7546870a6f0e0caa4c6",
+      "reference": "f : coll a c f, perp a c f e"
+    }
+  ],
+  "beam": 4,
+  "call_s": 180,
+  "load_s": 120,
+  "minimum_host_reserve_mib": 768,
+  "specs": {
+    "smollm2_135m": {
+      "dtype": "float32",
+      "rss_limit_mib": 2048
+    },
+    "smollm2_360m": {
+      "dtype": "float32",
+      "rss_limit_mib": 2560
+    },
+    "qwen3_0_6b_base": {
+      "dtype": "bfloat16",
+      "rss_limit_mib": 2560
+    },
+    "genesisgeo": {
+      "dtype": "bfloat16",
+      "rss_limit_mib": 3072
+    },
+    "qwen25_1_5b": {
+      "dtype": "bfloat16",
+      "rss_limit_mib": 3584
+    },
+    "ag1": {
+      "dtype": null,
+      "rss_limit_mib": 4096
+    }
+  },
+  "runtime": {
+    "python": "3.12.1",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "affinity": [
+      2
+    ],
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "transformers": "4.52.4",
+      "safetensors": "0.8.0",
+      "numpy": "2.5.4",
+      "newclid": "3.0.1",
+      "huggingface_hub": "0.36.2"
+    },
+    "ag1": {
+      "status": "package_metadata_available",
+      "python": "3.10.9",
+      "versions": {
+        "jax": "0.4.6",
+        "jaxlib": "0.4.6",
+        "tensorflow": "2.13.0",
+        "numpy": "1.23.5",
+        "flax": "0.5.3",
+        "sentencepiece": "0.1.99"
+      }
+    }
+  },
+  "files_sha256": {
+    "models/registry.json": "6b8547df43b78a348fc5f9282f6151aff03f7f1735a6e68a16b5061dad35b4e0",
+    "data/genesisgeo/val.txt": "cec70419113e8af86572aeb92d05a239af7a932a260c417310f7997b17ad773a",
+    "data/genesisgeo/train.txt": "1b889cc1eda322f7521624ad9f8a050e296460de82f03ed819c88b67a8f43e03",
+    "bench/eval_proposers.py": "6a99b47dc292747f00945977c34cacf869fa893bd3f5bd42033d23aa219987ac",
+    "pipeline/hf_tool.py": "07f2e637659e40ad3b587b39ab43a714ce7212e8a107717f7363f3b5dc47f63b",
+    "models/hf/SmolLM2-135M-Instruct/model.safetensors": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+    "models/hf/SmolLM2-135M-Instruct/config.json": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+    "models/hf/SmolLM2-135M-Instruct/tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "models/hf/SmolLM2-135M-Instruct/tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+    "models/hf/SmolLM2-360M-Instruct/model.safetensors": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
+    "models/hf/SmolLM2-360M-Instruct/config.json": "224f72354f10d617a359cc82ad15a3c96e866b9b2ffadb81997eeea9e88e22ee",
+    "models/hf/SmolLM2-360M-Instruct/tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "models/hf/SmolLM2-360M-Instruct/tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+    "models/hf/Qwen3-0.6B-Base/model.safetensors": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
+    "models/hf/Qwen3-0.6B-Base/config.json": "504a6b58c4271583724e66584b6b7698aea18450209df6b2f7582df0e89cee59",
+    "models/hf/Qwen3-0.6B-Base/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "models/hf/Qwen3-0.6B-Base/tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5",
+    "models/hf/GenesisGeo/model.safetensors": "77406d21e84699b3d0d123653e40b7f48f3642beae10c0b608f58249223b8099",
+    "models/hf/GenesisGeo/config.json": "652a8ed3ccf114594c97cfacf7234a138bafee231a4e1bd173373838d77ad90a",
+    "models/hf/GenesisGeo/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "models/hf/GenesisGeo/tokenizer_config.json": "67e5a0a11cd35f9c00ee52e0af4cdc0baa75fea0cb5fce7d1beb251b4621d15c",
+    "models/hf/Qwen2.5-1.5B-Instruct/model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "models/hf/Qwen2.5-1.5B-Instruct/config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "models/hf/Qwen2.5-1.5B-Instruct/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "models/hf/Qwen2.5-1.5B-Instruct/tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "models/ag1/ag_ckpt_vocab/params_only.npz": "74721ade6f8dd2c7402cbb6073a75381a230eb89389d5c19cc555cf48594058c",
+    "models/ag1/ag_ckpt_vocab/geometry.757.model": "a219a8cf71d57c2e71e345bf1777fedec81452086ec39446c804fb7fd07fbedb",
+    ".venv-ag1/bin/python": "9ec5848f45d937588014d785d78baedb490315172ad9a106e618559b027f164c",
+    "third_party/alphageometry/defs.txt": "fbe184abc18448a2e0de498ea90be5f31215759df176c3699fbbf4bfc16b9d42",
+    "third_party/alphageometry/rules.txt": "e53ad983b45973e3fa27abac59350dc4be3aad27260910542a725cdf9831fe16",
+    "third_party/alphageometry/meliad_lib/meliad/transformer/configs/base_htrans.gin": "6a9130d819e05719112bd7fd76bbe21d520daa28d1edeee8d120b42b746a56b7"
+  },
+  "complete": false,
+  "interruption": "User requested to stop local compute",
+  "checkpoint_sha256": "4e88218fed04044ab9272a92b94f05596c0ea23d650c8d2059a8d75f6f4846fd",
+  "results": {
+    "smollm2_135m": {
+      "memory_available_at_start_mib": 3939.6,
+      "peak_tree_rss_mib": 1250.2,
+      "stop_reason": null,
+      "stop_phase": "finished",
+      "worker_exit_code": 0,
+      "load_s": 12.684,
+      "rows": [
+        {
+          "index": 0,
+          "status": "measured",
+          "beams": [
+            "n : perp a b c d, cong a b c d, cong a d c d, cong",
+            "n : perp a b c d, cong a b c d",
+            "n : perp a b c d, cong a b c d, cong b c d e, cong",
+            "n : perp a b c d, cong a d c d, cong b c d e, cong"
+          ],
+          "newclid_clauses": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 33.188
+        },
+        {
+          "index": 1,
+          "status": "measured",
+          "beams": [
+            "j : perp a b d h, cong b d h b h",
+            "j : perp a b d h, cong a d h b d h",
+            "j : perp a b d h, cong a b d h",
+            "j : perp a b d h, cong a d h b d h b"
+          ],
+          "newclid_clauses": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 32.999
+        },
+        {
+          "index": 2,
+          "status": "measured",
+          "beams": [
+            "g : perp a b c d, cong a b c d",
+            "g : perp a b c d, cong a b c d f, cong b d f c f",
+            "g : perp a b c d, cong a b c d f",
+            "g : perp a b c d, cong a b c d, cong b d c f, cong"
+          ],
+          "newclid_clauses": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 30.242
+        },
+        {
+          "index": 3,
+          "status": "measured",
+          "beams": [
+            "f : perp a b c d, cong a b c d",
+            "f : perp a b c d, cong a b c d, cong a c b c e b",
+            "f : perp a b c d, cong a d b c b, cong a d c d b",
+            "f : perp a b c d, cong a d b c b e c e b c ?, cong"
+          ],
+          "newclid_clauses": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 10.174
+        }
+      ],
+      "wall_s": 125.45
+    },
+    "smollm2_360m": {
+      "stop_reason": "interrupted_without_saved_measurements",
+      "rows": []
+    },
+    "qwen3_0_6b_base": {
+      "stop_reason": "interrupted_without_saved_measurements",
+      "rows": []
+    },
+    "genesisgeo": {
+      "stop_reason": "interrupted_without_saved_measurements",
+      "rows": []
+    },
+    "qwen25_1_5b": {
+      "stop_reason": "interrupted_without_saved_measurements",
+      "rows": []
+    },
+    "ag1": {
+      "stop_reason": "interrupted_without_saved_measurements",
+      "rows": []
+    }
+  }
+}

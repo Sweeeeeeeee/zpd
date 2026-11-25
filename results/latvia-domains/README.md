@@ -1,6 +1,10 @@
 # Latvian geometry benchmark
 
-The completed scan ran 65 problems in 18 configurations. The original solver proved 21 distinct problems. The revised solver retried 190 failed runs and proved one additional problem in three configurations. Together the records contain proofs of 22 distinct problems. [1,170 original runs and 190 paired retries](completed/)
+The completed scan ran 65 contest entries in 18 configurations. The original solver returned transcripts for 21 entries. Retrying 190 failed runs added one entry in three configurations, bringing recorded coverage to 22/65. One originally successful formalization allows a 120° ray angle at which both goals fail. Excluding this entry gives 20/64 original and 21/64 combined successes by contest ID. [Original runs and retries](completed/) · [Exact counterexample](paired-ar/context-followup/construction-audit/)
+
+All 43 entries without a solver transcript built at the original drawing seed. A separate exact-coordinate method established 32 goal occurrences on 22 of them. The case audit also gives hand arguments, branch restrictions and source corrections. [Exact analysis](exact-coordinates/) · [Drawing-seed experiment](followup_drawing_seeds/)
+
+In a separate 8-second deduction-only run on those 43 entries, stock Yuclid returned proofs on 30 entries (29 distinct texts) and saturated on 13. It used its own rule set and algebraic reasoning. Two repeated runs reproduced the saved transcripts. [Native solver records, settings and replays](yuclid-followup/)
 
 With algebraic reasoning enabled, the three circle-rule policies proved 10, 11 and 12 problems. The heuristic introduced the circumcenter of BCE on the 2002–03 open grade 7 problem. Geo-LM mid proposed the midpoint of AB on the 1999–2000 school grade 10 problem. Both also have proofs with no new point under the full rules. Supplying each recorded point to frozen circle-rule deduction reproduced its complete original transcript. The circumcenter was used by both search policies. Each replay made one deduction call with both proposers disabled. [Two replays with their proofs](circle-replays.json)
 

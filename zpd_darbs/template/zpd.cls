@@ -9,16 +9,19 @@
 %% Klases opcijas:
 %%   labels   / nolabels  -- rādīt / slēpt sarkanās piezīmes \zpdlabel{...} (noklusēti: labels)
 %%   logo     / nologo    -- rādīt / slēpt skolas logotipu titullapā (noklusēti: logo; fails \logotips{...})
+%%   submission           -- pārbaudīt iesnieguma fontu un lappušu skaitu
 %%   draft                -- nodod tālāk article klasei
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{zpd}[2026/11/05 ZPD darba klase pec 2026. gada vadlinijam]
 
 \newif\ifzpd@labels \zpd@labelstrue
 \newif\ifzpd@logo   \zpd@logotrue
+\newif\ifzpd@submission
 \DeclareOption{labels}{\zpd@labelstrue}
 \DeclareOption{nolabels}{\zpd@labelsfalse}
 \DeclareOption{logo}{\zpd@logotrue}
 \DeclareOption{nologo}{\zpd@logofalse}
+\DeclareOption{submission}{\zpd@submissiontrue}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
 \LoadClass[a4paper,12pt]{article}
@@ -26,6 +29,9 @@
 %% ---------------------------------------------------------------- lapa
 \RequirePackage[a4paper,margin=2.5cm,includefoot=false,footskip=1.2cm]{geometry}
 \RequirePackage{iftex}
+\ifzpd@submission
+  \RequireLuaTeX
+\fi
 
 %% ---------------------------------------------------------------- fonts un valoda
 \ifPDFTeX
@@ -36,9 +42,21 @@
     \IfFileExists{tgtermes.sty}{\RequirePackage{tgtermes}}{\RequirePackage{mathptmx}}}
 \else
   \RequirePackage{fontspec}
-  \IfFontExistsTF{Times New Roman}
-    {\setmainfont{Times New Roman}}
-    {\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Liberation Serif}}}
+  \ifzpd@submission
+    \@for\zpd@face:=Times New Roman,Times New Roman Bold,Times New Roman Italic,Times New Roman Bold Italic\do{%
+      \IfFontExistsTF{\zpd@face}{}{%
+        \ClassError{zpd}{Missing font face: \zpd@face}{Install licensed Times New Roman faces accessible to LuaLaTeX.}}}
+    \setmainfont{Times New Roman}[
+      BoldFont={Times New Roman Bold},
+      ItalicFont={Times New Roman Italic},
+      BoldItalicFont={Times New Roman Bold Italic}]
+  \else
+    \IfFontExistsTF{Times New Roman}
+      {\setmainfont{Times New Roman}}
+      {\IfFontExistsTF{TeX Gyre Termes}
+        {\setmainfont{TeX Gyre Termes}\def\zpd@fontsubstitute{TeX Gyre Termes}}
+        {\setmainfont{Liberation Serif}\def\zpd@fontsubstitute{Liberation Serif}}}
+  \fi
 \fi
 \RequirePackage[latvian]{babel}
 \ifPDFTeX\RequirePackage[scaled=0.92]{helvet}\fi
@@ -93,6 +111,11 @@
   {\contentslabel{2.2em}}{}{\titlerule*[0.6pc]{.}\contentspage}
 \newcommand{\saturs}{%
   \clearpage
+  \ifzpd@submission
+    \ifnum\value{page}=3\else
+      \ClassError{zpd}{The two abstracts must fit on page 2}{Check the title page and shorten the abstracts if they overflow.}%
+    \fi
+  \fi
   \section*{\contentsname}
   \@starttoc{toc}
   \clearpage}
@@ -149,6 +172,10 @@
 \logotips{logo_rtu_izv.png}
 
 %% Izkārtojums kā RTU IZV paraugā (zpd_darbs/vadlinijas/example_rtu_izv.pdf) un vadlīniju 3. pielikumā.
+\newcommand{\zpd@titleperson}[2]{%
+  \textbf{#1:}%
+  \ifdefined\ZpdSetSubmissionTitle\space\else\\\fi
+  #2\par}
 \newcommand{\titullapa}{%
   \begin{titlepage}
     \centering
@@ -160,14 +187,23 @@
     \zpdlabel{Darba nosaukums}\par
     {\fontsize{16}{19}\selectfont\bfseries\zpd@nosaukums\par}
     \vspace{1.0cm}
-    \zpdlabel{Zinātnes nozaru grupa / nozare}Zinātniskās pētniecības darbs \zpd@nozaru\par
+    \zpdlabel{Zinātnes nozaru grupa / nozare}Zinātniskās pētniecības darbs%
+    \ifdefined\ZpdSetSubmissionTitle\par\else\space\fi
+    \zpd@nozaru\par
     \vspace{1.0cm}
     \begin{flushright}
-      \textbf{\zpd@autorsl:}\\ \zpd@autors\par\vspace{0.5cm}
-      \textbf{\zpd@vaditajsl:}\\ \zpd@vaditajs\par
-      \ifx\zpd@konsultants\relax\else\vspace{0.5cm}\textbf{\zpd@konsultantsl:}\\ \zpd@konsultants\par\fi
+      \zpd@titleperson{\zpd@autorsl}{\zpd@autors}\vspace{0.5cm}
+      \zpd@titleperson{\zpd@vaditajsl}{\zpd@vaditajs}
+      \ifx\zpd@konsultants\relax\else
+        \vspace{0.5cm}\zpd@titleperson{\zpd@konsultantsl}{\zpd@konsultants}%
+      \fi
     \end{flushright}
     \vfill
+    \ifdefined\ZpdTitlePreviewNotice
+      {\itshape\ZpdTitlePreviewNotice
+        \ifdefined\zpd@fontsubstitute\space Izmantots fonta aizstājējs \zpd@fontsubstitute.\fi
+        \par}\vspace{1cm}
+    \fi
     \zpdlabel{Pilsēta un gads}\zpd@pilseta{} \zpd@gads\par
   \end{titlepage}
   \setcounter{page}{2}}
@@ -199,9 +235,29 @@
 
 %% ---------------------------------------------------------------- pielikumi
 \newcounter{pielikums}
+\newcount\zpd@mainpages
 \newcommand{\pielikums}[1]{%
-  \clearpage\refstepcounter{pielikums}\phantomsection
+  \clearpage
+  \ifnum\value{pielikums}=0
+    \global\zpd@mainpages=\numexpr\value{page}-1\relax
+  \fi
+  \refstepcounter{pielikums}\phantomsection
   \addcontentsline{toc}{section}{\thepielikums.~pielikums. #1}
   \begin{flushright}\thepielikums.~pielikums\\\relax #1\end{flushright}\vspace{6pt}}
+
+\ifzpd@submission
+  \AtEndDocument{%
+    \clearpage
+    \ifnum\value{pielikums}=0
+      \zpd@mainpages=\numexpr\value{page}-1\relax
+    \fi
+    \ifnum\zpd@mainpages>16
+      \ClassError{zpd}{The submission uses \the\zpd@mainpages\space counted pages}{Shorten the paper to at most 16 pages before the appendices.}%
+    \fi
+    \ifnum\numexpr 3*(\value{page}-1-\zpd@mainpages)\relax>\numexpr\value{page}-1\relax
+      \ClassError{zpd}{The appendices exceed one third of the paper}{Shorten the appendices.}%
+    \fi
+    \typeout{ZPD: \the\zpd@mainpages\space counted pages, \the\numexpr\value{page}-1-\zpd@mainpages\relax\space appendix pages.}}
+\fi
 
 \endinput

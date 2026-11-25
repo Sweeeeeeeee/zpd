@@ -1,0 +1,34 @@
+{
+  "name": "latvia/school/1993-94_44/grade11/p1",
+  "formalization_sha256": "479d4a073ad369e5c6d89f24397a38fd16bb0a08f9385941e9d4393dec357176",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- D(0.9660, 1.0178)\n- U(0.8527, 0.1435)\n\n## Assumptions:\n\n[C0] : ∠(AB,BU) = ∠(AC,CD)\n[C1] : B, D, U are collinear\n\n## Numerical checks\n\n[N0] : B ≠ D\n[N1] : B ≠ U\n[N2] : D ≠ U\n[N3] : A, B, D are not collinear\n\n\n# Goals\n\n∠(AC,BC) = ∠(AD,BD) : Proved [4]\n\n\n# Proof:\n\n000. | B, D, U are collinear [C1], B ≠ D [N0], B ≠ U [N1], D ≠ U [N2] =(r82 Parallel from collinear)> BU ∥ BD [0]\n001. | ∠(AB,BU) = ∠(AC,CD) [C0], BU ∥ BD [0] =(AR Deduction)> ∠(AB,BD) = ∠(AC,CD) [1]\n002. | ∠(AB,BD) = ∠(AC,CD) [1], A, B, D are not collinear [N3] =(r04 Congruent angles are in a cyclic)> ABCD are cyclic [2]\n003. | ABCD are cyclic [2] =(r03 Arc determines internal angles)> ∠(AC,AD) = ∠(BC,BD) [3]\n004. | ∠(AC,AD) = ∠(BC,BD) [3] =(AR Deduction)> ∠(AC,BC) = ∠(AD,BD) [4]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Angle Chasing to prove ∠(AB,BD) = ∠(AC,CD):\n| Premise ∠(AB,BU) = ∠(AC,CD) gives a linear equation with coefficients {AB: -1, AC: 1, BU: 1, CD: -1}\n| Premise BU ∥ BD gives a linear equation with coefficients {BD: 1, BU: -1}\n| Then {AB: -1, AC: 1, BU: 1, CD: -1} + 1 x {BD: 1, BU: -1}\n|    = {AB: -1, AC: 1, CD: -1, BD: 1}\nWe are left with a linear equation with coefficients {AB: -1, AC: 1, CD: -1, BD: 1} that gives ∠(AB,BD) = ∠(AC,CD)\n\n\n\n004. | Angle Chasing to prove ∠(AC,BC) = ∠(AD,BD):\n| Premise ∠(AC,AD) = ∠(BC,BD) gives a linear equation with coefficients {AC: -1, AD: 1, BC: 1, BD: -1}\nWe are left with a linear equation with coefficients {AC: -1, AD: 1, BC: 1, BD: -1} that gives ∠(AC,BC) = ∠(AD,BD)\n\nEnd of proof.",
+    "wall_time": 1.973,
+    "peak_memory_mb": 181.8,
+    "cpu_time": 1.83,
+    "depth": 0,
+    "rules_fired": {
+      "r82": 1,
+      "AR:angle": 2,
+      "r04": 1,
+      "r03": 1
+    },
+    "rules_in_proof": {
+      "r82": 1,
+      "AR:angle": 2,
+      "r04": 1,
+      "r03": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 1.551
+  }
+}

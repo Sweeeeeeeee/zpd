@@ -1,0 +1,32 @@
+{
+  "edition": "2025 Latvian IMO team selection",
+  "scores_source": "https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Dazadi/IMO_atlase_2025_rezultati_publicet.pdf",
+  "scores_page": 1,
+  "tasks_source": "https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/IMO/IMO_TST_2025_solutions__1_.pdf",
+  "recruitment": "Availability-selected extension after the 2024–25 national workbook and 2015–16 official book supplied no grade-specific contest with two planar point-geometry proof items.",
+  "item_selection": "Screen all 12 items in the official selection booklet for a planar point-geometry assertion with an identifiable fixed congruence, incidence, parallelism, perpendicularity or cyclicity goal. Do not use solver outcomes or item scores to choose eligible items.",
+  "participant_selection": "Use every published row with numeric scores for all 12 items and verified daily and overall totals. The same rows enter both item means. Preserve only aggregate data.",
+  "items": [
+    {"day": 1, "item": 1, "status": "exclude", "reason": "Real equation system"},
+    {"day": 1, "item": 2, "status": "exclude", "reason": "Grid movement"},
+    {"day": 1, "item": 3, "status": "exclude", "reason": "Number theory sequence"},
+    {"day": 1, "item": 4, "status": "eligible_statement", "statement_page": 6, "score_index": 4, "goal": "Concurrency of three lines"},
+    {"day": 2, "item": 1, "status": "exclude", "reason": "Moving-point fixed-point existence and exceptional real parameter"},
+    {"day": 2, "item": 2, "status": "exclude", "reason": "Coprimality"},
+    {"day": 2, "item": 3, "status": "exclude", "reason": "Seating permutation optimization"},
+    {"day": 2, "item": 4, "status": "exclude", "reason": "Real sequence inequalities"},
+    {"day": 3, "item": 1, "status": "exclude", "reason": "Functional inequality"},
+    {"day": 3, "item": 2, "status": "exclude", "reason": "Grid number arrangement"},
+    {"day": 3, "item": 3, "status": "eligible_statement", "statement_page": 18, "score_index": 11, "goal": "Intersection of two perpendicular bisectors lies on the circumcircle"},
+    {"day": 3, "item": 4, "status": "exclude", "reason": "Divisor characterization"}
+  ],
+  "formalization_check": "Audit the construction and admissible branches independently against the source. Inspect 256 seeds with goals removed before checking the goals. Record construction failures, violations of original hypotheses, and any failed goals separately. If the source-valid construction cannot be checked or its goal must be altered, keep it outside the complete solver comparison.",
+  "solver": {
+    "configuration": "full-deduction",
+    "config_basis": "Revised frozen Latvian engine and full-deduction config. Use the lowest construction seed satisfying the independent source guard and retain the same drawing in proof search.",
+    "seconds": 60,
+    "memory_mib": 2048,
+    "single_cpu_and_threads": true,
+    "python_hash_seed": 0
+  }
+}
