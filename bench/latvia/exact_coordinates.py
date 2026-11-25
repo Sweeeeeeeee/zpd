@@ -1,0 +1,297 @@
+"""Check generic Euclidean identities on the frozen Latvian entries without a DD-AR proof.
+
+This is an independent exact calculation for a restricted construction language.
+It parameterizes all free choices in supported clauses. A zero residual is
+conditional on the named points, lines, and intersections being well defined.
+"""
+import argparse
+import hashlib
+import itertools
+import json
+from pathlib import Path
+
+import sympy as sp
+
+from bench.latvia.translation_status import GT, ROOT, problem_line
+
+OUTCOMES = ROOT / "results/latvia-domains/failure-audit/problem-outcomes.jsonl"
+INITIAL = {"segment", "triangle", "acute_triangle", "r_triangle", "iso_triangle",
+           "ieq_triangle", "iso_trapezoid", "quadrangle"}
+LINES = {"on_line", "on_pline", "on_tline", "on_bline", "s_angle"}
+DIRECT = {"free", "midpoint", "trisegment", "mirror", "reflect", "foot", "circle",
+          "orthocenter", "parallelogram", "eq_triangle", "psquare", "intersection_lc",
+          "on_circle", "between_bound"}
+GOALS = {"coll", "para", "perp", "midp", "cong", "cyclic", "eqratio", "eqangle"}
+
+
+class Unsupported(ValueError):
+    """A construction, intersection, or predicate is outside the audited language."""
+
+
+class Degenerate(ValueError):
+    """A required nonzero geometric quantity vanishes identically."""
+
+
+def point(x, y):
+    return sp.ImmutableMatrix([x, y])
+
+
+def normal(vector):
+    return point(-vector[1], vector[0])
+
+
+def det(a, b):
+    return a[0] * b[1] - a[1] * b[0]
+
+
+def reduced(expr):
+    value = sp.factor(expr)
+    return sp.S.Zero if value.is_zero is True else value
+
+
+def clean(vector):
+    return vector.applyfunc(reduced)
+
+
+def divide(numerator, denominator):
+    denominator = reduced(denominator)
+    if denominator == 0:
+        raise Degenerate("zero construction denominator")
+    return reduced(numerator / denominator)
+
+
+def projection(p, a, direction):
+    return clean(a + direction * divide((p - a).dot(direction), direction.dot(direction)))
+
+
+def meet(first, second):
+    a, u = first
+    b, v = second
+    return clean(a + u * divide(det(b - a, v), det(u, v)))
+
+
+def bisector(a, b):
+    return (a + b) / 2, normal(b - a)
+
+
+def parse(text):
+    setup, goals = text.split("?")
+    clauses = []
+    for clause in setup.strip().split(";"):
+        lhs, rhs = clause.split("=")
+        clauses.append((lhs.split(), [part.split() for part in rhs.split(",")]))
+    return clauses, [goal.split() for goal in goals.strip().split(";")]
+
+
+class Diagram:
+    def __init__(self, signs):
+        self.points = {}
+        self.signs = iter(signs)
+        self.parameters = []
+        self.construction = ""
+
+    def parameter(self):
+        t = sp.Symbol(f"t{len(self.parameters) + 1}", real=True)
+        self.parameters.append(t)
+        return t
+
+    def initial(self, kind):
+        origin, unit = point(0, 0), point(1, 0)
+        if kind == "segment":
+            return [origin, unit]
+        if kind in ("triangle", "acute_triangle", "quadrangle"):
+            pts = [origin, unit, point(self.parameter(), self.parameter())]
+            if kind == "quadrangle":
+                pts.append(point(self.parameter(), self.parameter()))
+            return pts
+        if kind == "r_triangle":
+            return [origin, unit, point(0, self.parameter())]
+        if kind == "iso_triangle":
+            return [point(0, self.parameter()), point(-1, 0), unit]
+        if kind == "ieq_triangle":
+            return [origin, unit, point(sp.S.Half, next(self.signs) * sp.sqrt(3) / 2)]
+        if kind == "iso_trapezoid":
+            t, h = self.parameter(), self.parameter()
+            return [point(-1, 0), unit, point(t, h), point(-t, h)]
+        raise Unsupported(kind)
+
+    def line(self, op, pts, angle=None):
+        if op == "on_bline":
+            return bisector(*pts)
+        if op == "on_line":
+            a, b = pts
+            return a, b - a
+        if op == "s_angle":
+            a, b = pts
+            theta = sp.Rational(angle.removesuffix("o")) * sp.pi / 180
+            return b, (a - b) * sp.cos(theta) + normal(a - b) * sp.sin(theta)
+        p, a, b = pts
+        return p, b - a if op == "on_pline" else normal(b - a)
+
+    def construct(self, op, pts):
+        if op == "free":
+            # Translate the first free point to the origin and use the second
+            # as the unit x-axis, only while the diagram contains just that origin.
+            if not self.points:
+                return [point(0, 0)]
+            if len(self.points) == 1:
+                return [point(1, 0)]
+            return [point(self.parameter(), self.parameter())]
+        if op in {"midpoint", "trisegment", "psquare", "eq_triangle", "on_circle", "between_bound"}:
+            a, b = pts
+            v = b - a
+            if op == "midpoint":
+                return [(a + b) / 2]
+            if op == "trisegment":
+                return [a + v / 3, a + 2 * v / 3]
+            if op == "psquare":
+                return [a + normal(v)]
+            if op == "eq_triangle":
+                return [(a + b + next(self.signs) * sp.sqrt(3) * normal(v)) / 2]
+            t = self.parameter()
+            if op == "between_bound":
+                return [a + t * v]
+            return [a + ((1 - t**2) * v + 2 * t * normal(v)) / (1 + t**2)]
+        if op == "mirror":
+            a, center = pts
+            return [2 * center - a]
+        a, b, c = pts
+        if op in ("reflect", "foot"):
+            h = projection(a, b, c - b)
+            return [h if op == "foot" else 2 * h - a]
+        if op == "parallelogram":
+            return [a - b + c]
+        if op == "circle":
+            return [meet(bisector(a, b), bisector(a, c))]
+        if op == "orthocenter":
+            return [meet((a, normal(c - b)), (b, normal(c - a)))]
+        if op == "intersection_lc":
+            # c is already on the circle centred at b. Its second intersection
+            # with line ac is its reflection in the chord midpoint.
+            return [2 * projection(b, a, c - a) - c]
+        raise Unsupported(op)
+
+    def clause(self, names, calls):
+        if len(set(names)) != len(names) or set(names) & self.points.keys():
+            raise ValueError(f"Repeated point name in {names}")
+        self.construction = ", ".join(" ".join(call) for call in calls)
+        if len(calls) == 1 and calls[0][0] in INITIAL:
+            if self.points or calls[0][1:] != names:
+                raise Unsupported(f"noninitial figure {calls[0][0]}")
+            values = self.initial(calls[0][0])
+        else:
+            lines = []
+            values = None
+            for op, *args in calls:
+                if op == "s_angle":
+                    a, b, x, degree = args
+                    if [x] != names:
+                        raise Unsupported("noncanonical s_angle outputs")
+                    lines.append(self.line(op, [self.points[a], self.points[b]], degree))
+                    continue
+                if args[:len(names)] != names:
+                    raise Unsupported(f"noncanonical {op} outputs")
+                pts = [self.points[n] for n in args[len(names):]]
+                if op in LINES:
+                    lines.append(self.line(op, pts))
+                elif len(calls) == 1:
+                    values = self.construct(op, pts)
+                else:
+                    raise Unsupported(f"joint construction containing {op}")
+            if lines:
+                if len(lines) == 2:
+                    values = [meet(*lines)]
+                elif len(lines) == 1:
+                    a, v = lines[0]
+                    values = [a + self.parameter() * v]
+                else:
+                    raise Unsupported("intersection of more than two lines")
+        self.points.update((n, clean(v)) for n, v in zip(names, values, strict=True))
+
+    def residuals(self, goal):
+        op, *names = goal
+        pts = [self.points[n] for n in names]
+        if op == "coll":
+            a, b, c = pts
+            return [det(b - a, c - a)]
+        if op == "midp":
+            m, a, b = pts
+            return list(2 * m - a - b)
+        if op == "cyclic":
+            a, b, c, d = pts
+            if reduced(det(b - a, c - a)) == 0:
+                raise Degenerate("circle through collinear points")
+            # Translate a to the origin and expand the circle determinant.
+            u, v, w = b - a, c - a, d - a
+            return [u.dot(u) * det(v, w) - v.dot(v) * det(u, w) + w.dot(w) * det(u, v)]
+        dirs = [b - a for a, b in zip(pts[::2], pts[1::2], strict=True)]
+        if any(all(reduced(component) == 0 for component in v) for v in dirs):
+            raise Degenerate(f"zero segment in {op}")
+        if op == "eqangle":
+            u, v, w, z = dirs
+            return [det(u, v) * w.dot(z) - det(w, z) * u.dot(v)]
+        if op == "eqratio":
+            u, v, w, z = [d.dot(d) for d in dirs]
+            return [u * z - v * w]
+        u, v = dirs
+        if op == "para":
+            return [det(u, v)]
+        if op == "perp":
+            return [u.dot(v)]
+        if op == "cong":
+            return [u.dot(u) - v.dot(v)]
+        raise Unsupported(op)
+
+
+def check(text):
+    clauses, goals = parse(text)
+    ops = [c[0] for _, calls in clauses for c in calls]
+    unsupported = (set(ops) - INITIAL - DIRECT - LINES) | ({g[0] for g in goals} - GOALS)
+    if unsupported:
+        return {"outcome": "outside language", "unsupported": sorted(unsupported)}
+    branches = []
+    identity = True
+    count = sum(op in ("eq_triangle", "ieq_triangle") for op in ops)
+    for signs in itertools.product((-1, 1), repeat=count):
+        diagram = Diagram(signs)
+        try:
+            for names, calls in clauses:
+                diagram.clause(names, calls)
+            checked = []
+            for goal in goals:
+                diagram.construction = " ".join(goal)
+                residuals = [reduced(e) for e in diagram.residuals(goal)]
+                identity = identity and all(value == sp.S.Zero for value in residuals)
+                checked.append({"goal": " ".join(goal), "residuals": list(map(str, residuals))})
+        except (Unsupported, Degenerate) as exc:
+            return {"outcome": "unsupported intersection" if isinstance(exc, Unsupported) else "degenerate",
+                    "clause": diagram.construction, "reason": str(exc)}
+        branches.append({"equilateral_signs": list(signs), "parameters": len(diagram.parameters),
+                         "goals": checked})
+    return {"outcome": "identity" if identity else "nonzero residual", "branches": branches}
+
+
+def audit():
+    results = []
+    for line in OUTCOMES.read_text().splitlines():
+        source = json.loads(line)
+        if "proved" in (*source["original"].values(), *source["merge_retry"].values()):
+            continue
+        path = GT / (str(Path(source["name"]).relative_to("latvia")) + ".txt")
+        text = problem_line(path)
+        if not text or hashlib.sha256(text.encode()).hexdigest() != source["formalization_sha256"]:
+            raise ValueError(f"Frozen formalization changed: {path}")
+        print(source["name"], flush=True)
+        results.append({"name": source["name"], "formalization_sha256": source["formalization_sha256"],
+                        **check(text)})
+    return {"source_outcomes_sha256": hashlib.sha256(OUTCOMES.read_bytes()).hexdigest(),
+            "sympy_version": sp.__version__, "cases": results}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    result = audit()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")

@@ -1,0 +1,36 @@
+{
+  "name": "latvia/regional/2016-17_67/grade07/p4",
+  "formalization_sha256": "522cd27d4e7a6656bed496bd55d6bbfafd5cce0cc562c08bfa732d036b2cb77c",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- D(0.4691, 0.8467)\n- E(0.6489, 1.1132)\n- F(0.5925, 0.7968)\n- X(0.5308, 0.8218)\n\n## Assumptions:\n\n[C0] : ∠(AB,BD) = ∠(BD,BC)\n[C1] : B, D, X are collinear\n[C2] : D, F, X are collinear\n[C3] : AX ⟂ BD\n[C4] : DX = FX\n[C5] : A, C, D are collinear\n[C6] : AC ∥ EF\n[C7] : B, C, E are collinear\n\n## Numerical checks\n\n[N0] : ▲ADX has the same orientation as ▲AXF\n[N1] : B ≠ D\n[N2] : B ≠ X\n[N3] : D ≠ X\n[N4] : D ≠ F\n[N5] : F ≠ X\n[N6] : A ≠ C\n[N7] : A ≠ D\n[N8] : C ≠ D\n[N9] : B ≠ C\n[N10] : B ≠ E\n[N11] : C ≠ E\n\n\n# Goals\n\n∠(AB,AF) = ∠(EF,BE) : Proved [9]\n\n\n# Proof:\n\n000. | B, D, X are collinear [C1], B ≠ D [N1], B ≠ X [N2], D ≠ X [N3] =(r82 Parallel from collinear)> BX ∥ BD [0]\n001. | B, D, X are collinear [C1], B ≠ D [N1], B ≠ X [N2], D ≠ X [N3] =(r82 Parallel from collinear)> BX ∥ DX [1]\n002. | D, F, X are collinear [C2], D ≠ F [N4], D ≠ X [N3], F ≠ X [N5] =(r82 Parallel from collinear)> DX ∥ FX [2]\n003. | BX ∥ BD [0], BX ∥ DX [1], DX ∥ FX [2], AX ⟂ BD [C3] =(AR Deduction)> ∠(AX,DX) = ∠(FX,AX) [3]\n004. | DX = FX [C4] =(AR Deduction)> AX:AX = FX:DX [4]\n005. | ∠(AX,DX) = ∠(FX,AX) [3], AX:AX = FX:DX [4], ▲ADX has the same orientation as ▲AXF [N0] =(r63 SAS Similarity of triangles (Reverse))> ▲ADX ≅ ▲AFX [5]\n006. | ▲ADX has the same orientation as ▲AXF [N0], ▲ADX ≅ ▲AFX [5] =(r53 Properties of similar triangles (Reverse))> ∠(AD,AX) = ∠(AX,AF) [6]\n007. | A, C, D are collinear [C5], A ≠ C [N6], A ≠ D [N7], C ≠ D [N8] =(r82 Parallel from collinear)> AC ∥ AD [7]\n008. | B, C, E are collinear [C7], B ≠ C [N9], B ≠ E [N10], C ≠ E [N11] =(r82 Parallel from collinear)> BC ∥ BE [8]\n009. | ∠(AB,BD) = ∠(BD,BC) [C0], ∠(AD,AX) = ∠(AX,AF) [6], AC ∥ AD [7], AC ∥ EF [C6], BC ∥ BE [8], AX ⟂ BD [C3] =(AR Deduction)> ∠(AB,AF) = ∠(EF,BE) [9]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Angle Chasing to prove ∠(AX,DX) = ∠(FX,AX):\n| Premise BX ∥ BD gives a linear equation with coefficients {BD: 1, BX: -1}\n| Premise BX ∥ DX gives a linear equation with coefficients {BX: 1, DX: -1}\n| Then {BD: -2, BX: 2} + -2 x {BX: 1, DX: -1}\n|    = {BD: -2, DX: 2}\n| Premise DX ∥ FX gives a linear equation with coefficients {DX: 1, FX: -1}\n| Then {BD: -2, DX: 2} + -1 x {DX: 1, FX: -1}\n|    = {BD: -2, DX: 1, FX: 1}\n| Premise AX ⟂ BD gives a linear equation with coefficients {AX: 1, BD: -1}\n| Then {BD: -2, DX: 1, FX: 1} + -2 x {AX: 1, BD: -1}\n|    = {DX: 1, FX: 1, AX: -2}\nWe are left with a linear equation with coefficients {DX: 1, FX: 1, AX: -2} that gives ∠(AX,DX) = ∠(FX,AX)\n\n\n\n004. | Ratio Chasing to prove AX:AX = FX:DX:\n| Premise DX = FX gives a linear equation with coefficients {DX²: 1, FX²: -1}\nWe are left with a linear equation with coefficients {DX²: 1, FX²: -1} that gives AX:AX = FX:DX\n\n\n\n009. | Angle Chasing to prove ∠(AB,AF) = ∠(EF,BE):\n| Premise ∠(AB,BD) = ∠(BD,BC) gives a linear equation with coefficients {AB: -1, BC: -1, BD: 2}\n| Premise ∠(AD,AX) = ∠(AX,AF) gives a linear equation with coefficients {AD: -1, AF: -1, AX: 2}\n| Then {AB: -1, BC: -1, BD: 2} + -1 x {AD: -1, AF: -1, AX: 2}\n|    = {AB: -1, BC: -1, BD: 2, AD: 1, AF: 1, AX: -2}\n| Premise AC ∥ AD gives a linear equation with coefficients {AC: 1, AD: -1}\n| Then {AB: -1, BC: -1, BD: 2, AD: 1, AF: 1, AX: -2} + 1 x {AC: 1, AD: -1}\n|    = {AB: -1, BC: -1, BD: 2, AF: 1, AX: -2, AC: 1}\n| Premise AC ∥ EF gives a linear equation with coefficients {AC: 1, EF: -1}\n| Then {AB: -1, BC: -1, BD: 2, AF: 1, AX: -2, AC: 1} + -1 x {AC: 1, EF: -1}\n|    = {AB: -1, BC: -1, BD: 2, AF: 1, AX: -2, EF: 1}\n| Premise BC ∥ BE gives a linear equation with coefficients {BC: 1, BE: -1}\n| Then {AB: -1, BC: -1, BD: 2, AF: 1, AX: -2, EF: 1} + 1 x {BC: 1, BE: -1}\n|    = {AB: -1, BD: 2, AF: 1, AX: -2, EF: 1, BE: -1}\n| Premise AX ⟂ BD gives a linear equation with coefficients {AX: 1, BD: -1}\n| Then {AB: -1, BD: 2, AF: 1, AX: -2, EF: 1, BE: -1} + 2 x {AX: 1, BD: -1}\n|    = {AB: -1, AF: 1, EF: 1, BE: -1}\nWe are left with a linear equation with coefficients {AB: -1, AF: 1, EF: 1, BE: -1} that gives ∠(AB,AF) = ∠(EF,BE)\n\nEnd of proof.",
+    "wall_time": 2.075,
+    "peak_memory_mb": 183.4,
+    "cpu_time": 1.95,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 1,
+      "r82": 5,
+      "AR:angle": 2,
+      "r63": 1,
+      "r53": 1
+    },
+    "rules_in_proof": {
+      "r82": 5,
+      "AR:angle": 2,
+      "AR:ratio": 1,
+      "r63": 1,
+      "r53": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 1.661
+  }
+}

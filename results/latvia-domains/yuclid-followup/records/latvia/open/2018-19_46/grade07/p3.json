@@ -1,0 +1,36 @@
+{
+  "name": "latvia/open/2018-19_46/grade07/p3",
+  "formalization_sha256": "c9c10b094803d46a7e0d0db6468fac6a6741069bd894df53126ac335396bb0ee",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(1.1729, -1.0093)\n- C(-1.1076, -1.1171)\n- D(-0.9181, -0.9669)\n- I(0.2534, -0.7407)\n- J(-0.9041, -0.9904)\n- M(0.1099, -2.6978)\n- P(-0.6955, -0.8724)\n\n## Assumptions:\n\n[C0] : AP = AB\n[C1] : CD = DP\n[C2] : ∠(AB,AI) = ∠(AI,AD)\n[C3] : A, I, M are collinear\n[C4] : A, D, P are collinear\n[C5] : ∠(AD,DJ) = ∠(DJ,CD)\n[C6] : D, J, M are collinear\n\n## Numerical checks\n\n[N0] : ▲ABM has the same orientation as ▲AMP\n[N1] : A ≠ I\n[N2] : A ≠ M\n[N3] : I ≠ M\n[N4] : A ≠ D\n[N5] : A ≠ P\n[N6] : D ≠ P\n[N7] : ▲CDM has the same orientation as ▲DPM\n[N8] : D ≠ J\n[N9] : D ≠ M\n[N10] : J ≠ M\n\n\n# Goals\n\nCM = BM : Proved [12]\n\n\n# Proof:\n\n000. | A, I, M are collinear [C3], A ≠ I [N1], A ≠ M [N2], I ≠ M [N3] =(r82 Parallel from collinear)> AI ∥ AM [0]\n001. | A, D, P are collinear [C4], A ≠ D [N4], A ≠ P [N5], D ≠ P [N6] =(r82 Parallel from collinear)> AP ∥ AD [1]\n002. | ∠(AB,AI) = ∠(AI,AD) [C2], AI ∥ AM [0], AP ∥ AD [1] =(AR Deduction)> ∠(AB,AM) = ∠(AM,AP) [2]\n003. | AP = AB [C0] =(AR Deduction)> AB:AM = AP:AM [3]\n004. | ∠(AB,AM) = ∠(AM,AP) [2], AB:AM = AP:AM [3], ▲ABM has the same orientation as ▲AMP [N0] =(r63 SAS Similarity of triangles (Reverse))> ▲ABM ≅ ▲APM [4]\n005. | ▲ABM has the same orientation as ▲AMP [N0], ▲ABM ≅ ▲APM [4] =(r53 Properties of similar triangles (Reverse))> AB:AP = BM:MP [5]\n006. | A, D, P are collinear [C4], A ≠ D [N4], A ≠ P [N5], D ≠ P [N6] =(r82 Parallel from collinear)> AP ∥ DP [6]\n007. | D, J, M are collinear [C6], D ≠ J [N8], D ≠ M [N9], J ≠ M [N10] =(r82 Parallel from collinear)> DJ ∥ DM [7]\n008. | ∠(AD,DJ) = ∠(DJ,CD) [C5], AP ∥ AD [1], AP ∥ DP [6], DJ ∥ DM [7] =(AR Deduction)> ∠(CD,DM) = ∠(DM,DP) [8]\n009. | CD = DP [C1] =(AR Deduction)> CD:DM = DP:DM [9]\n010. | ∠(CD,DM) = ∠(DM,DP) [8], CD:DM = DP:DM [9], ▲CDM has the same orientation as ▲DPM [N7] =(r63 SAS Similarity of triangles (Reverse))> ▲CDM ≅ ▲PDM [10]\n011. | ▲CDM has the same orientation as ▲DPM [N7], ▲CDM ≅ ▲PDM [10] =(r53 Properties of similar triangles (Reverse))> CD:CM = DP:MP [11]\n012. | AP = AB [C0], CD = DP [C1], AB:AP = BM:MP [5], CD:CM = DP:MP [11] =(AR Deduction)> CM = BM [12]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove ∠(AB,AM) = ∠(AM,AP):\n| Premise ∠(AB,AI) = ∠(AI,AD) gives a linear equation with coefficients {AB: -1, AD: -1, AI: 2}\n| Premise AI ∥ AM gives a linear equation with coefficients {AI: 1, AM: -1}\n| Then {AB: -1, AD: -1, AI: 2} + -2 x {AI: 1, AM: -1}\n|    = {AB: -1, AD: -1, AM: 2}\n| Premise AP ∥ AD gives a linear equation with coefficients {AD: 1, AP: -1}\n| Then {AB: -1, AD: -1, AM: 2} + 1 x {AD: 1, AP: -1}\n|    = {AB: -1, AM: 2, AP: -1}\nWe are left with a linear equation with coefficients {AB: -1, AM: 2, AP: -1} that gives ∠(AB,AM) = ∠(AM,AP)\n\n\n\n003. | Ratio Chasing to prove AB:AM = AP:AM:\n| Premise AP = AB gives a linear equation with coefficients {AB²: 1, AP²: -1}\nWe are left with a linear equation with coefficients {AB²: 1, AP²: -1} that gives AB:AM = AP:AM\n\n\n\n008. | Angle Chasing to prove ∠(CD,DM) = ∠(DM,DP):\n| Premise ∠(AD,DJ) = ∠(DJ,CD) gives a linear equation with coefficients {AD: -1, CD: -1, DJ: 2}\n| Premise AP ∥ AD gives a linear equation with coefficients {AD: 1, AP: -1}\n| Then {AD: -1, CD: -1, DJ: 2} + 1 x {AD: 1, AP: -1}\n|    = {CD: -1, DJ: 2, AP: -1}\n| Premise AP ∥ DP gives a linear equation with coefficients {AP: 1, DP: -1}\n| Then {CD: -1, DJ: 2, AP: -1} + 1 x {AP: 1, DP: -1}\n|    = {CD: -1, DJ: 2, DP: -1}\n| Premise DJ ∥ DM gives a linear equation with coefficients {DJ: 1, DM: -1}\n| Then {CD: -1, DJ: 2, DP: -1} + -2 x {DJ: 1, DM: -1}\n|    = {CD: -1, DP: -1, DM: 2}\nWe are left with a linear equation with coefficients {CD: -1, DP: -1, DM: 2} that gives ∠(CD,DM) = ∠(DM,DP)\n\n\n\n009. | Ratio Chasing to prove CD:DM = DP:DM:\n| Premise CD = DP gives a linear equation with coefficients {CD²: 1, DP²: -1}\nWe are left with a linear equation with coefficients {CD²: 1, DP²: -1} that gives CD:DM = DP:DM\n\n\n\n012. | Ratio Chasing to prove CM = BM:\n| Premise AP = AB gives a linear equation with coefficients {AB²: 1, AP²: -1}\n| Premise CD = DP gives a linear equation with coefficients {CD²: 1, DP²: -1}\n| Then {AB²: 1, AP²: -1} + -1 x {CD²: 1, DP²: -1}\n|    = {AB²: 1, AP²: -1, CD²: -1, DP²: 1}\n| Premise AB:AP = BM:MP gives a linear equation with coefficients {AB²: 1, AP²: -1, BM²: -1, MP²: 1}\n| Then {AB²: 1, AP²: -1, CD²: -1, DP²: 1} + -1 x {AB²: 1, AP²: -1, BM²: -1, MP²: 1}\n|    = {CD²: -1, DP²: 1, BM²: 1, MP²: -1}\n| Premise CD:CM = DP:MP gives a linear equation with coefficients {CD²: 1, CM²: -1, DP²: -1, MP²: 1}\n| Then {CD²: -1, DP²: 1, BM²: 1, MP²: -1} + 1 x {CD²: 1, CM²: -1, DP²: -1, MP²: 1}\n|    = {BM²: 1, CM²: -1}\nWe are left with a linear equation with coefficients {BM²: 1, CM²: -1} that gives CM = BM\n\nEnd of proof.",
+    "wall_time": 2.07,
+    "peak_memory_mb": 183.4,
+    "cpu_time": 2.04,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 3,
+      "r82": 4,
+      "AR:angle": 2,
+      "r63": 2,
+      "r53": 2
+    },
+    "rules_in_proof": {
+      "r82": 4,
+      "AR:angle": 2,
+      "AR:ratio": 3,
+      "r63": 2,
+      "r53": 2
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 1.682
+  }
+}

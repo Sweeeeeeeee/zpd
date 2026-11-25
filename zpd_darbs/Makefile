@@ -2,7 +2,7 @@
 PY ?= ../.venv-newclid/bin/python
 LATEXMK = latexmk -pdf -interaction=nonstopmode -halt-on-error
 
-.PHONY: all figures publication template preliminary presentation clean
+.PHONY: all figures publication template preliminary submission submission-preview presentation clean
 all: figures template preliminary
 
 figures:            ## attēli un tabulas no ../results/
@@ -16,6 +16,12 @@ publication:          ## HTML rezultāti un CPU pārbaudes teksts no saglabātaj
 
 preliminary: figures publication ## priekšvariants ar projekta saturu
 	cd preliminary && latexmk -lualatex -interaction=nonstopmode -halt-on-error template_preliminary.tex
+
+submission:         ## PDF iesniegšanai ar vietējiem tituldatiem un Times New Roman
+	bash scripts/build_submission.sh
+
+submission-preview: ## privāts titullapas priekšskatījums ar fonta aizstājēju
+	bash scripts/build_submission.sh preview
 
 presentation: publication  ## 8 slaidi no saglabātajiem pētījuma rezultātiem
 	$(PY) scripts/presentation_data.py

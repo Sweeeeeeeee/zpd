@@ -1,0 +1,42 @@
+{
+  "domain": "circles",
+  "policy": "ddar",
+  "name": "examples/complete2/006/complete_014_7_Book_00EE_07_E059-53.gex",
+  "cpu": 6,
+  "started_utc": "2026-11-25T13:06:44.936476+00:00",
+  "finished_utc": "2026-11-25T13:07:00.116302+00:00",
+  "baseline_record_sha256": null,
+  "solved": true,
+  "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- D(0.5902, 0.8866)\n- E(0.9954, 1.1313)\n- F(1.2911, 0.7616)\n- G(0.5222, 1.1447)\n\n## Assumptions:\n\n[C0] : D is the circumcenter of the circle ●ABC\n[C1] : E is the circumcenter of the circle ●BCD\n[C2] : A, B, F are collinear\n\n## Numerical checks\n\n[N0] : A, C, D are not collinear\n[N1] : B, C, E are not collinear\n[N2] : C, D, E are not collinear\n[N3] : A, B, G are not collinear\n\n\n# Goals\n\nBG = AG : Proved [9]\n\n\n# Proof:\n\n000. | D is the circumcenter of the circle ●ABC [C0] =(r72 Disassembling a circle)> AD = CD [0]\n001. | AD = CD [0], A, C, D are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(AC,AD) = ∠(CD,AC) [1]\n002. | E is the circumcenter of the circle ●BCD [C1] =(r72 Disassembling a circle)> CE = BE [2]\n003. | CE = BE [2], B, C, E are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(BC,BE) = ∠(CE,BC) [3]\n004. | E is the circumcenter of the circle ●BCD [C1] =(r72 Disassembling a circle)> DE = CE [4]\n005. | DE = CE [4], C, D, E are not collinear [N2] =(r13 Isosceles triangle equal angles)> ∠(CD,CE) = ∠(DE,CD) [5]\n006. | A, B, F are collinear [C2] =(r82 Parallel from collinear)> AB ∥ AF [6]\n007. | A, B, F are collinear [C2] =(r82 Parallel from collinear)> BF ∥ AF [7]\n008. | ∠(AC,AD) = ∠(CD,AC) [1], ∠(BC,BE) = ∠(CE,BC) [3], ∠(CD,CE) = ∠(DE,CD) [5], AB ∥ AF [6], BF ∥ AF [7] =(AR Deduction)> ∠(AB,AG) = ∠(BG,AB) [8]\n009. | ∠(AB,AG) = ∠(BG,AB) [8], A, B, G are not collinear [N3] =(r14 Equal base angles imply isosceles)> BG = AG [9]\n\n\n# Appendix: AR deductions:\n\n\n\n008. | Angle Chasing to prove ∠(AB,AG) = ∠(BG,AB):\n| Premise ∠(AC,AD) = ∠(CD,AC) gives a linear equation with coefficients {}\n| Premise ∠(BC,BE) = ∠(CE,BC) gives a linear equation with coefficients {}\n| Premise ∠(CD,CE) = ∠(DE,CD) gives a linear equation with coefficients {}\n| Premise AB ∥ AF gives a linear equation with coefficients {}\n| Premise BF ∥ AF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AG) = ∠(BG,AB)\n\nEnd of proof.",
+  "wall_time": 15.177,
+  "peak_memory_mb": 200.0,
+  "cpu_time": 14.8,
+  "depth": 0,
+  "rules_fired": {
+    "AR:ratio": 230,
+    "r13": 13,
+    "r72": 6,
+    "r73": 9,
+    "r82": 6,
+    "AR:angle": 1036,
+    "r04": 5,
+    "r14": 2
+  },
+  "rules_in_proof": {
+    "r72": 3,
+    "r13": 3,
+    "r82": 2,
+    "AR:angle": 1,
+    "r14": 1
+  },
+  "tools_used": [
+    "ddar"
+  ],
+  "tool_calls": {
+    "ddar": 1
+  },
+  "aux": [],
+  "ddar_calls": 1,
+  "failure_reason": null,
+  "load_time": 4.99
+}

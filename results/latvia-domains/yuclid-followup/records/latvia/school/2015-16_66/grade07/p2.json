@@ -1,0 +1,30 @@
+{
+  "name": "latvia/school/2015-16_66/grade07/p2",
+  "formalization_sha256": "4b594f14dd136611a3d06bb69683a68cf9112f3f38c9186daac2819cac182bc2",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(-0.9181, -0.9669)\n- B(0.7753, -1.6546)\n- C(1.4659, 0.0461)\n- O(0.2739, -0.4604)\n- X(-0.0714, -1.3108)\n- Y(1.1206, -0.8042)\n\n## Assumptions:\n\n[C0] : ∠(AO,OX) = ∠(OX,BO)\n[C1] : ∠(BO,OY) = ∠(OY,CO)\n[C2] : A, C, O are collinear\n\n## Numerical checks\n\n[N0] : A ≠ C\n[N1] : A ≠ O\n[N2] : C ≠ O\n\n\n# Goals\n\nOX ⟂ OY : Proved [1]\n\n\n# Proof:\n\n000. | A, C, O are collinear [C2], A ≠ C [N0], A ≠ O [N1], C ≠ O [N2] =(r82 Parallel from collinear)> CO ∥ AO [0]\n001. | ∠(AO,OX) = ∠(OX,BO) [C0], ∠(BO,OY) = ∠(OY,CO) [C1], CO ∥ AO [0] =(AR Deduction)> OX ⟂ OY [1]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Angle Chasing to prove OX ⟂ OY:\n| Premise ∠(AO,OX) = ∠(OX,BO) gives a linear equation with coefficients {AO: -1, BO: -1, OX: 2}\n| Premise ∠(BO,OY) = ∠(OY,CO) gives a linear equation with coefficients {BO: -1, CO: -1, OY: 2}\n| Then {AO: -1/2, BO: -1/2, OX: 1} + -1/2 x {BO: -1, CO: -1, OY: 2}\n|    = {AO: -1/2, OX: 1, CO: 1/2, OY: -1}\n| Premise CO ∥ AO gives a linear equation with coefficients {AO: 1, CO: -1}\n| Then {AO: -1/2, OX: 1, CO: 1/2, OY: -1} + 1/2 x {AO: 1, CO: -1}\n|    = {OX: 1, OY: -1}\nWe are left with a linear equation with coefficients {OX: 1, OY: -1} that gives OX ⟂ OY\n\nEnd of proof.",
+    "wall_time": 1.92,
+    "peak_memory_mb": 183.4,
+    "cpu_time": 1.8,
+    "depth": 0,
+    "rules_fired": {
+      "r82": 1,
+      "AR:angle": 1
+    },
+    "rules_in_proof": {
+      "r82": 1,
+      "AR:angle": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 1.55
+  }
+}

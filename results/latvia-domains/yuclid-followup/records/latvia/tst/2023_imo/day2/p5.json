@@ -1,0 +1,46 @@
+{
+  "name": "latvia/tst/2023_imo/day2/p5",
+  "formalization_sha256": "2e72c54d76ee596c8a6c9aac724bb68ad86e3cedf59c3f140064596b03cfea96",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.1968, 0.9578)\n- B(0.4332, 0.5291)\n- C(0.9407, 0.6628)\n- D(0.9354, 1.1523)\n- E(0.3083, 0.3741)\n- F(0.9443, 0.3372)\n- I(0.8023, 0.7683)\n- J(0.5018, 0.6892)\n- X(0.6259, 0.5799)\n\n## Assumptions:\n\n[C0] : AB = CD\n[C1] : AD ∥ BC\n[C2] : B, D, E are collinear\n[C3] : C, D, F are collinear\n[C4] : ∠(BC,BI) = ∠(BI,BD)\n[C5] : BI ∥ EX\n[C6] : B, C, X are collinear\n[C7] : ∠(BC,CI) = ∠(CI,CD)\n[C8] : CI ∥ FX\n[C9] : ∠(AB,AJ) = ∠(AJ,AC)\n[C10] : A, J, X are collinear\n\n## Numerical checks\n\n[N0] : ▲ABE has the same orientation as ▲ACF\n[N1] : AB ∦ CD\n[N2] : B, C, D are not collinear\n[N3] : B ≠ D\n[N4] : B ≠ E\n[N5] : D ≠ E\n[N6] : C ≠ D\n[N7] : C ≠ F\n[N8] : D ≠ F\n[N9] : B ≠ C\n[N10] : B ≠ X\n[N11] : C ≠ X\n[N12] : B, E, X are not collinear\n[N13] : C, F, X are not collinear\n[N14] : A ≠ J\n[N15] : A ≠ X\n[N16] : J ≠ X\n[N17] : A, B, C are not collinear\n[N18] : A, E, F are not collinear\n\n\n# Goals\n\nADEF are cyclic : Proved [22]\n\n\n# Proof:\n\n000. | AB = CD [C0], AB ∦ CD [N1], AD ∥ BC [C1] =(r91 Equal angles in an isosceles trapezoid)> ∠(AC,BC) = ∠(BC,BD) [0]\n001. | ∠(AC,BC) = ∠(BC,BD) [0], AD ∥ BC [C1] =(AR Deduction)> ∠(AC,AD) = ∠(BC,BD) [1]\n002. | ∠(AC,AD) = ∠(BC,BD) [1], B, C, D are not collinear [N2] =(r04 Congruent angles are in a cyclic)> ABCD are cyclic [2]\n003. | ABCD are cyclic [2] =(r03 Arc determines internal angles)> ∠(AB,BD) = ∠(AC,CD) [3]\n004. | B, D, E are collinear [C2], B ≠ D [N3], B ≠ E [N4], D ≠ E [N5] =(r82 Parallel from collinear)> BE ∥ BD [4]\n005. | C, D, F are collinear [C3], C ≠ D [N6], C ≠ F [N7], D ≠ F [N8] =(r82 Parallel from collinear)> CD ∥ CF [5]\n006. | ∠(AB,BD) = ∠(AC,CD) [3], BE ∥ BD [4], CD ∥ CF [5] =(AR Deduction)> ∠(AB,BE) = ∠(AC,CF) [6]\n007. | B, C, X are collinear [C6], B ≠ C [N9], B ≠ X [N10], C ≠ X [N11] =(r82 Parallel from collinear)> BX ∥ BC [7]\n008. | ∠(BC,BI) = ∠(BI,BD) [C4], BE ∥ BD [4], BI ∥ EX [C5], BX ∥ BC [7] =(AR Deduction)> ∠(BE,EX) = ∠(EX,BX) [8]\n009. | ∠(BE,EX) = ∠(EX,BX) [8], B, E, X are not collinear [N12] =(r14 Equal base angles imply isosceles)> BX = BE [9]\n010. | B, C, X are collinear [C6], B ≠ C [N9], B ≠ X [N10], C ≠ X [N11] =(r82 Parallel from collinear)> BX ∥ CX [10]\n011. | ∠(BC,CI) = ∠(CI,CD) [C7], BX ∥ BC [7], BX ∥ CX [10], CD ∥ CF [5], CI ∥ FX [C8] =(AR Deduction)> ∠(CF,FX) = ∠(FX,CX) [11]\n012. | ∠(CF,FX) = ∠(FX,CX) [11], C, F, X are not collinear [N13] =(r14 Equal base angles imply isosceles)> CX = CF [12]\n013. | A, J, X are collinear [C10], A ≠ J [N14], A ≠ X [N15], J ≠ X [N16] =(r82 Parallel from collinear)> AJ ∥ AX [13]\n014. | ∠(AB,AJ) = ∠(AJ,AC) [C9], AJ ∥ AX [13] =(AR Deduction)> ∠(AB,AX) = ∠(AX,AC) [14]\n015. | B, C, X are collinear [C6], ∠(AB,AX) = ∠(AX,AC) [14], A, B, C are not collinear [N17] =(r12 Bisector theorem II)> AB:AC = BX:CX [15]\n016. | BX = BE [9], CX = CF [12], AB:AC = BX:CX [15] =(AR Deduction)> AB:AC = BE:CF [16]\n017. | ∠(AB,BE) = ∠(AC,CF) [6], AB:AC = BE:CF [16], ▲ABE has the same orientation as ▲ACF [N0] =(r62 SAS Similarity of triangles (Direct))> ▲ABE ≅ ▲ACF [17]\n018. | ▲ABE has the same orientation as ▲ACF [N0], ▲ABE ≅ ▲ACF [17] =(r52 Properties of similar triangles (Direct))> ∠(AB,AE) = ∠(AC,AF) [18]\n019. | B, D, E are collinear [C2], B ≠ D [N3], B ≠ E [N4], D ≠ E [N5] =(r82 Parallel from collinear)> DE ∥ BD [19]\n020. | C, D, F are collinear [C3], C ≠ D [N6], C ≠ F [N7], D ≠ F [N8] =(r82 Parallel from collinear)> DF ∥ CD [20]\n021. | ∠(AB,AE) = ∠(AC,AF) [18], ∠(AB,BD) = ∠(AC,CD) [3], DE ∥ BD [19], DF ∥ CD [20] =(AR Deduction)> ∠(AE,AF) = ∠(DE,DF) [21]\n022. | ∠(AE,AF) = ∠(DE,DF) [21], A, E, F are not collinear [N18] =(r04 Congruent angles are in a cyclic)> ADEF are cyclic [22]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Angle Chasing to prove ∠(AC,AD) = ∠(BC,BD):\n| Premise ∠(AC,BC) = ∠(BC,BD) gives a linear equation with coefficients {AC: -1, BC: 2, BD: -1}\n| Premise AD ∥ BC gives a linear equation with coefficients {AD: 1, BC: -1}\n| Then {AC: -1, BC: 2, BD: -1} + 1 x {AD: 1, BC: -1}\n|    = {AC: -1, BC: 1, BD: -1, AD: 1}\nWe are left with a linear equation with coefficients {AC: -1, BC: 1, BD: -1, AD: 1} that gives ∠(AC,AD) = ∠(BC,BD)\n\n\n\n006. | Angle Chasing to prove ∠(AB,BE) = ∠(AC,CF):\n| Premise ∠(AB,BD) = ∠(AC,CD) gives a linear equation with coefficients {AB: -1, AC: 1, BD: 1, CD: -1}\n| Premise BE ∥ BD gives a linear equation with coefficients {BD: 1, BE: -1}\n| Then {AB: -1, AC: 1, BD: 1, CD: -1} + -1 x {BD: 1, BE: -1}\n|    = {AB: -1, AC: 1, CD: -1, BE: 1}\n| Premise CD ∥ CF gives a linear equation with coefficients {CD: 1, CF: -1}\n| Then {AB: -1, AC: 1, CD: -1, BE: 1} + 1 x {CD: 1, CF: -1}\n|    = {AB: -1, AC: 1, BE: 1, CF: -1}\nWe are left with a linear equation with coefficients {AB: -1, AC: 1, BE: 1, CF: -1} that gives ∠(AB,BE) = ∠(AC,CF)\n\n\n\n008. | Angle Chasing to prove ∠(BE,EX) = ∠(EX,BX):\n| Premise ∠(BC,BI) = ∠(BI,BD) gives a linear equation with coefficients {BC: -1, BD: -1, BI: 2}\n| Premise BE ∥ BD gives a linear equation with coefficients {BD: 1, BE: -1}\n| Then {BC: -1, BD: -1, BI: 2} + 1 x {BD: 1, BE: -1}\n|    = {BC: -1, BI: 2, BE: -1}\n| Premise BI ∥ EX gives a linear equation with coefficients {BI: 1, EX: -1}\n| Then {BC: -1, BI: 2, BE: -1} + -2 x {BI: 1, EX: -1}\n|    = {BC: -1, BE: -1, EX: 2}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {BC: -1, BE: -1, EX: 2} + 1 x {BC: 1, BX: -1}\n|    = {BE: -1, EX: 2, BX: -1}\nWe are left with a linear equation with coefficients {BE: -1, EX: 2, BX: -1} that gives ∠(BE,EX) = ∠(EX,BX)\n\n\n\n011. | Angle Chasing to prove ∠(CF,FX) = ∠(FX,CX):\n| Premise ∠(BC,CI) = ∠(CI,CD) gives a linear equation with coefficients {BC: -1, CD: -1, CI: 2}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {BC: -1, CD: -1, CI: 2} + 1 x {BC: 1, BX: -1}\n|    = {CD: -1, CI: 2, BX: -1}\n| Premise BX ∥ CX gives a linear equation with coefficients {BX: 1, CX: -1}\n| Then {CD: -1, CI: 2, BX: -1} + 1 x {BX: 1, CX: -1}\n|    = {CD: -1, CI: 2, CX: -1}\n| Premise CD ∥ CF gives a linear equation with coefficients {CD: 1, CF: -1}\n| Then {CD: -1, CI: 2, CX: -1} + 1 x {CD: 1, CF: -1}\n|    = {CI: 2, CX: -1, CF: -1}\n| Premise CI ∥ FX gives a linear equation with coefficients {CI: 1, FX: -1}\n| Then {CI: 2, CX: -1, CF: -1} + -2 x {CI: 1, FX: -1}\n|    = {CX: -1, CF: -1, FX: 2}\nWe are left with a linear equation with coefficients {CX: -1, CF: -1, FX: 2} that gives ∠(CF,FX) = ∠(FX,CX)\n\n\n\n014. | Angle Chasing to prove ∠(AB,AX) = ∠(AX,AC):\n| Premise ∠(AB,AJ) = ∠(AJ,AC) gives a linear equation with coefficients {AB: -1, AC: -1, AJ: 2}\n| Premise AJ ∥ AX gives a linear equation with coefficients {AJ: 1, AX: -1}\n| Then {AB: -1, AC: -1, AJ: 2} + -2 x {AJ: 1, AX: -1}\n|    = {AB: -1, AC: -1, AX: 2}\nWe are left with a linear equation with coefficients {AB: -1, AC: -1, AX: 2} that gives ∠(AB,AX) = ∠(AX,AC)\n\n\n\n016. | Ratio Chasing to prove AB:AC = BE:CF:\n| Premise BX = BE gives a linear equation with coefficients {BE²: 1, BX²: -1}\n| Premise CX = CF gives a linear equation with coefficients {CF²: 1, CX²: -1}\n| Then {BE²: -1, BX²: 1} + 1 x {CF²: 1, CX²: -1}\n|    = {BE²: -1, BX²: 1, CF²: 1, CX²: -1}\n| Premise AB:AC = BX:CX gives a linear equation with coefficients {AB²: 1, AC²: -1, BX²: -1, CX²: 1}\n| Then {BE²: -1, BX²: 1, CF²: 1, CX²: -1} + 1 x {AB²: 1, AC²: -1, BX²: -1, CX²: 1}\n|    = {BE²: -1, CF²: 1, AB²: 1, AC²: -1}\nWe are left with a linear equation with coefficients {BE²: -1, CF²: 1, AB²: 1, AC²: -1} that gives AB:AC = BE:CF\n\n\n\n021. | Angle Chasing to prove ∠(AE,AF) = ∠(DE,DF):\n| Premise ∠(AB,AE) = ∠(AC,AF) gives a linear equation with coefficients {AB: -1, AC: 1, AE: 1, AF: -1}\n| Premise ∠(AB,BD) = ∠(AC,CD) gives a linear equation with coefficients {AB: -1, AC: 1, BD: 1, CD: -1}\n| Then {AB: 1, AC: -1, AE: -1, AF: 1} + 1 x {AB: -1, AC: 1, BD: 1, CD: -1}\n|    = {AE: -1, AF: 1, BD: 1, CD: -1}\n| Premise DE ∥ BD gives a linear equation with coefficients {BD: 1, DE: -1}\n| Then {AE: -1, AF: 1, BD: 1, CD: -1} + -1 x {BD: 1, DE: -1}\n|    = {AE: -1, AF: 1, CD: -1, DE: 1}\n| Premise DF ∥ CD gives a linear equation with coefficients {CD: 1, DF: -1}\n| Then {AE: -1, AF: 1, CD: -1, DE: 1} + 1 x {CD: 1, DF: -1}\n|    = {AE: -1, AF: 1, DE: 1, DF: -1}\nWe are left with a linear equation with coefficients {AE: -1, AF: 1, DE: 1, DF: -1} that gives ∠(AE,AF) = ∠(DE,DF)\n\nEnd of proof.",
+    "wall_time": 1.973,
+    "peak_memory_mb": 183.8,
+    "cpu_time": 1.83,
+    "depth": 0,
+    "rules_fired": {
+      "r82": 7,
+      "AR:angle": 6,
+      "r12": 1,
+      "r91": 1,
+      "r14": 2,
+      "AR:ratio": 1,
+      "r04": 2,
+      "r03": 1,
+      "r62": 1,
+      "r52": 1
+    },
+    "rules_in_proof": {
+      "r91": 1,
+      "AR:angle": 6,
+      "r04": 2,
+      "r03": 1,
+      "r82": 7,
+      "r14": 2,
+      "r12": 1,
+      "AR:ratio": 1,
+      "r62": 1,
+      "r52": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 1.526
+  }
+}

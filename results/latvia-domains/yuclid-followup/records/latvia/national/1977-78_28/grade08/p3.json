@@ -1,0 +1,38 @@
+{
+  "name": "latvia/national/1977-78_28/grade08/p3",
+  "formalization_sha256": "594253074cdf8d41789c12a89378b7fe384cc8ea813274f21ca89e9bf2081a91",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- O(0.5383, 0.5390)\n- A₁(0.3439, 1.2776)\n- B₁(0.9974, 0.6599)\n- M₁(0.6706, 0.9688)\n- A₂(0.4617, 0.8302)\n- B₂(0.7193, 0.5867)\n- M₂(0.5905, 0.7084)\n\n## Assumptions:\n\n[C0] : M₁ is the midpoint of A₁B₁\n[C1] : A₁O ⟂ B₁O\n[C2] : M₂ is the midpoint of A₂B₂\n[C3] : A₁, A₂, O are collinear\n[C4] : B₁, B₂, O are collinear\n[C5] : A₁B₁ ∥ A₂B₂\n\n## Numerical checks\n\n[N0] : A₁ ≠ A₂\n[N1] : A₁ ≠ O\n[N2] : A₂ ≠ O\n[N3] : B₁ ≠ B₂\n[N4] : B₁ ≠ O\n[N5] : B₂ ≠ O\n[N6] : A₁ ≠ B₁\n[N7] : A₁ ≠ M₁\n[N8] : B₁ ≠ M₁\n[N9] : A₂ ≠ B₂\n[N10] : A₂ ≠ M₂\n[N11] : B₂ ≠ M₂\n\n\n# Goals\n\nM₁, M₂, O are collinear : Proved [12]\n\n\n# Proof:\n\n000. | M₁ is the midpoint of A₁B₁ [C0], A₁O ⟂ B₁O [C1] =(r19 Hypotenuse is diameter)> A₁M₁ = M₁O [0]\n001. | A₁M₁ = M₁O [0] =(r13 Isosceles triangle equal angles)> ∠(A₁M₁,A₁O) = ∠(A₁O,M₁O) [1]\n002. | A₁, A₂, O are collinear [C3], A₁ ≠ A₂ [N0], A₁ ≠ O [N1], A₂ ≠ O [N2] =(r82 Parallel from collinear)> A₁O ∥ A₂O [2]\n003. | B₁, B₂, O are collinear [C4], B₁ ≠ B₂ [N3], B₁ ≠ O [N4], B₂ ≠ O [N5] =(r82 Parallel from collinear)> B₂O ∥ B₁O [3]\n004. | A₁O ∥ A₂O [2], B₂O ∥ B₁O [3], A₁O ⟂ B₁O [C1] =(AR Deduction)> A₂O ⟂ B₂O [4]\n005. | M₂ is the midpoint of A₂B₂ [C2], A₂O ⟂ B₂O [4] =(r19 Hypotenuse is diameter)> M₂O = A₂M₂ [5]\n006. | M₂O = A₂M₂ [5] =(r13 Isosceles triangle equal angles)> ∠(A₂M₂,A₂O) = ∠(A₂O,M₂O) [6]\n007. | M₁ is the midpoint of A₁B₁ [C0] =(r56 Properties of midpoint (coll))> A₁, B₁, M₁ are collinear [7]\n008. | A₁, B₁, M₁ are collinear [7], A₁ ≠ B₁ [N6], A₁ ≠ M₁ [N7], B₁ ≠ M₁ [N8] =(r82 Parallel from collinear)> A₁B₁ ∥ A₁M₁ [8]\n009. | M₂ is the midpoint of A₂B₂ [C2] =(r56 Properties of midpoint (coll))> A₂, B₂, M₂ are collinear [9]\n010. | A₂, B₂, M₂ are collinear [9], A₂ ≠ B₂ [N9], A₂ ≠ M₂ [N10], B₂ ≠ M₂ [N11] =(r82 Parallel from collinear)> A₂B₂ ∥ A₂M₂ [10]\n011. | ∠(A₁M₁,A₁O) = ∠(A₁O,M₁O) [1], ∠(A₂M₂,A₂O) = ∠(A₂O,M₂O) [6], A₁B₁ ∥ A₁M₁ [8], A₁B₁ ∥ A₂B₂ [C5], A₁O ∥ A₂O [2], A₂B₂ ∥ A₂M₂ [10] =(AR Deduction)> M₂O ∥ M₁O [11]\n012. | M₂O ∥ M₁O [11] =(r28 Overlapping parallels)> M₁, M₂, O are collinear [12]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove A₂O ⟂ B₂O:\n| Premise A₁O ∥ A₂O gives a linear equation with coefficients {OA1: 1, OA2: -1}\n| Premise B₂O ∥ B₁O gives a linear equation with coefficients {OB1: 1, OB2: -1}\n| Then {OA1: -1, OA2: 1} + 1 x {OB1: 1, OB2: -1}\n|    = {OA1: -1, OA2: 1, OB1: 1, OB2: -1}\n| Premise A₁O ⟂ B₁O gives a linear equation with coefficients {OA1: 1, OB1: -1}\n| Then {OA1: -1, OA2: 1, OB1: 1, OB2: -1} + 1 x {OA1: 1, OB1: -1}\n|    = {OA2: 1, OB2: -1}\nWe are left with a linear equation with coefficients {OA2: 1, OB2: -1} that gives A₂O ⟂ B₂O\n\n\n\n011. | Angle Chasing to prove M₂O ∥ M₁O:\n| Premise ∠(A₁M₁,A₁O) = ∠(A₁O,M₁O) gives a linear equation with coefficients {OA1: -2, OM1: 1, A1M1: 1}\n| Premise ∠(A₂M₂,A₂O) = ∠(A₂O,M₂O) gives a linear equation with coefficients {OA2: -2, OM2: 1, A2M2: 1}\n| Then {OA1: -2, OM1: 1, A1M1: 1} + -1 x {OA2: -2, OM2: 1, A2M2: 1}\n|    = {OA1: -2, OM1: 1, A1M1: 1, OA2: 2, OM2: -1, A2M2: -1}\n| Premise A₁B₁ ∥ A₁M₁ gives a linear equation with coefficients {A1B1: 1, A1M1: -1}\n| Then {OA1: -2, OM1: 1, A1M1: 1, OA2: 2, OM2: -1, A2M2: -1} + 1 x {A1B1: 1, A1M1: -1}\n|    = {OA1: -2, OM1: 1, OA2: 2, OM2: -1, A2M2: -1, A1B1: 1}\n| Premise A₁B₁ ∥ A₂B₂ gives a linear equation with coefficients {A1B1: 1, A2B2: -1}\n| Then {OA1: -2, OM1: 1, OA2: 2, OM2: -1, A2M2: -1, A1B1: 1} + -1 x {A1B1: 1, A2B2: -1}\n|    = {OA1: -2, OM1: 1, OA2: 2, OM2: -1, A2M2: -1, A2B2: 1}\n| Premise A₁O ∥ A₂O gives a linear equation with coefficients {OA1: 1, OA2: -1}\n| Then {OA1: -2, OM1: 1, OA2: 2, OM2: -1, A2M2: -1, A2B2: 1} + 2 x {OA1: 1, OA2: -1}\n|    = {OM1: 1, OM2: -1, A2M2: -1, A2B2: 1}\n| Premise A₂B₂ ∥ A₂M₂ gives a linear equation with coefficients {A2B2: 1, A2M2: -1}\n| Then {OM1: 1, OM2: -1, A2M2: -1, A2B2: 1} + -1 x {A2B2: 1, A2M2: -1}\n|    = {OM1: 1, OM2: -1}\nWe are left with a linear equation with coefficients {OM1: 1, OM2: -1} that gives M₂O ∥ M₁O\n\nEnd of proof.",
+    "wall_time": 2.173,
+    "peak_memory_mb": 184.2,
+    "cpu_time": 2.12,
+    "depth": 0,
+    "rules_fired": {
+      "r82": 4,
+      "r19": 2,
+      "r56": 2,
+      "AR:angle": 2,
+      "r13": 2,
+      "r28": 1
+    },
+    "rules_in_proof": {
+      "r19": 2,
+      "r13": 2,
+      "r82": 4,
+      "AR:angle": 2,
+      "r56": 2,
+      "r28": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 1.733
+  }
+}
