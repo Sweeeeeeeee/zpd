@@ -1,0 +1,165 @@
+import importlib.util
+import json
+from pathlib import Path
+from types import SimpleNamespace
+from zipfile import ZipFile
+
+import pytest
+
+path = Path(__file__).resolve().parents[1] / "kaggle/recover_job.py"
+spec = importlib.util.spec_from_file_location("zpd_recover_job", path)
+recovery = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(recovery)
+
+
+def test_versioned_receipt_and_rejects_slugs_with_url_components(tmp_path):
+    receipt = tmp_path / "jobs.json"
+    receipt.write_text(json.dumps({"job": "owner/notebook", "version": 2, "archive": recovery.ARCHIVE}))
+    assert recovery.job_reference(None, None, receipt) == ("owner", "notebook", 2)
+    request = recovery.bind(SimpleNamespace(), recovery.job_reference(None, None, receipt))
+    assert (request.user_name, request.kernel_slug, request.version_label) == ("owner", "notebook", "v2")
+    for invalid in ("https://kaggle.com/code/owner/notebook", "owner/..", "owner/x?secret"):
+        with pytest.raises(recovery.RecoveryError):
+            recovery.job_reference(invalid, None, receipt)
+    receipt.write_text(json.dumps({"job": "owner/notebook"}))
+    with pytest.raises(recovery.RecoveryError, match="exact notebook version"):
+        recovery.job_reference(None, None, receipt)
+
+
+def test_authenticated_transport_rejects_redirect_and_foreign_host():
+    calls = []
+    response = SimpleNamespace(status_code=302, close=lambda: calls.append("closed"))
+    session = SimpleNamespace(trust_env=True, send=lambda request, **kwargs: (calls.append(kwargs), response)[1])
+    recovery.prevent_redirects(session)
+    with pytest.raises(recovery.RecoveryError, match="unexpected authentication endpoint"):
+        session.send(SimpleNamespace(url="https://api.kaggle.com.attacker.example/"))
+    assert calls == []
+    with pytest.raises(recovery.RecoveryError, match="redirected"):
+        session.send(SimpleNamespace(url="https://api.kaggle.com/v1/get"), allow_redirects=True)
+    assert calls == [{"allow_redirects": False, "timeout": (10, 45), "verify": True}, "closed"]
+    assert session.trust_env is False
+
+
+def test_paged_listing_ignores_unexpected_output_names():
+    archive = "https://storage.googleapis.com/bench?signature=fixture"
+    pages = [
+        SimpleNamespace(files=[SimpleNamespace(file_name="shadow/" + recovery.ARCHIVE, url="bad")],
+                        next_page_token="next"),
+        SimpleNamespace(files=[SimpleNamespace(file_name=recovery.ARCHIVE, url=archive)], next_page_token=""),
+    ]
+    service = SimpleNamespace(list_kernel_session_output=lambda request: pages.pop(0))
+    request = SimpleNamespace(page_token="")
+    assert recovery.archive_url(service, request) == archive
+    assert request.page_token == "next"
+
+
+@pytest.fixture
+def benchmark_output():
+    plan = json.loads((recovery.ROOT / "kaggle/cloud_benchmark_plan.json").read_text())
+    problems = [f"case-{index}" for index in range(plan["expected_problem_ids"])]
+    measured = {"solved": False, "proof": None, "failure_reason": "time limit (60s)"}
+    manifest = {"plan": plan, "status": "time_limit_paused", "completed_domains": [],
+                "measured_cells": {"deduction": 1, "mid": 0, "smollm2_135m": 0}}
+    report = {"inputs": {"domain": "circles", "problem_ids": problems},
+              "rows": {json.dumps([problems[0], "ddar"]): measured}}
+    return manifest, report
+
+
+def write_benchmark(archive_path, manifest, report=None):
+    with ZipFile(archive_path, "w") as archive:
+        archive.writestr("zpd-results-cuda/benchmark-manifest.json", manifest)
+        if report is not None:
+            archive.writestr("zpd-results-cuda/comparison/circles.partial.json", json.dumps(report))
+
+
+def test_known_archive_layout_and_extra_member_rejection(tmp_path, benchmark_output):
+    archive_path = tmp_path / recovery.ARCHIVE
+    manifest, report = benchmark_output
+    write_benchmark(archive_path, json.dumps(manifest), report)
+    recovery.validate_archive(archive_path)
+    with ZipFile(archive_path, "a") as archive:
+        archive.writestr("zpd-results-cuda/../../unexpected", "{}")
+    with pytest.raises(recovery.RecoveryError, match="output layout"):
+        recovery.validate_archive(archive_path)
+
+
+@pytest.mark.parametrize("defect", ["damaged_manifest", "incorrect_count", "no_measurements", "bad_crc"])
+def test_rejects_benchmark_without_verified_measurements(tmp_path, benchmark_output, defect):
+    archive_path = tmp_path / recovery.ARCHIVE
+    manifest, report = benchmark_output
+    if defect == "incorrect_count":
+        manifest["measured_cells"]["deduction"] = 2
+    elif defect == "no_measurements":
+        manifest["measured_cells"]["deduction"] = 0
+        report = None
+    manifest_text = "plain damaged text" if defect == "damaged_manifest" else json.dumps(manifest)
+    write_benchmark(archive_path, manifest_text, report)
+    if defect == "bad_crc":
+        raw_zip = archive_path.read_bytes()
+        archive_path.write_bytes(raw_zip.replace(b"time limit (60s)", b"time limit (61s)"))
+    with pytest.raises(recovery.RecoveryError, match="invalid JSON or inconsistent measurement counts"):
+        recovery.validate_archive(archive_path)
+
+
+def test_complete_domain_matches_all_eligible_rows(tmp_path, benchmark_output):
+    archive_path = tmp_path / recovery.ARCHIVE
+    manifest, report = benchmark_output
+    problems = report["inputs"]["problem_ids"]
+    manifest["completed_domains"] = ["circles"]
+    manifest["measured_cells"]["deduction"] = len(problems)
+    report["measurements"] = [
+        {"name": case, "policy": "ddar", "solved": True, "proof": "proof", "failure_reason": None}
+        for case in problems
+    ]
+    with ZipFile(archive_path, "w") as archive:
+        archive.writestr("zpd-results-cuda/benchmark-manifest.json", json.dumps(manifest))
+        archive.writestr("zpd-results-cuda/comparison/circles.json", json.dumps(report))
+    recovery.validate_archive(archive_path)
+
+
+def test_download_only_publishes_valid_signed_output(tmp_path, benchmark_output, monkeypatch):
+    import requests
+
+    source = tmp_path / "fixture.zip"
+    destination = tmp_path / "outputs" / recovery.ARCHIVE
+    manifest, report = benchmark_output
+    write_benchmark(source, json.dumps(manifest), report)
+    location = "https://storage.googleapis.com/benchmark.zip?signature=fixture"
+    blob = source.read_bytes()
+
+    class FakeResponse:
+        status_code = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def iter_content(self, chunk_size):
+            yield blob
+
+    class FakeSession:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def get(self, url, *, stream, allow_redirects, timeout):
+            assert url == location
+            assert not self.trust_env and not allow_redirects and stream
+            return FakeResponse()
+
+    monkeypatch.setattr(requests, "Session", FakeSession)
+    with pytest.raises(recovery.RecoveryError, match="unexpected archive download endpoint"):
+        recovery.download("https://storage.googleapis.com.untrusted.example/benchmark.zip", destination)
+    assert not destination.exists()
+    raw, blob = blob, b"invalid zip"
+    with pytest.raises(recovery.BadZipFile):
+        recovery.download(location, destination)
+    assert not list(destination.parent.iterdir())
+    blob = raw
+    assert recovery.download(location, destination) == "saved"
+    assert destination.read_bytes() == raw
+    assert recovery.download(location, destination) == "already_saved"

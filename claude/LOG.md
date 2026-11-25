@@ -4,6 +4,10 @@ What was done in each working session with Claude Code, why, and what was
 verified. Newest first. Times are UTC. The current state and next steps are in
 [STATE.md](STATE.md); this file is history.
 
+## 2026-11-25 · Hosted benchmark and controlled deduction tests
+
+After `32c6b53`, the local JGEX study reached 107 of 180 deduction controls and the private six-hour benchmark was accepted for remote execution. Two supplied constructions recovered proofs in separately selected stock Yuclid saturations. All eight subsets of three source-suggested midpoints were also tested on a third problem. Only the full set yielded a proof. A matched Python test recovered missing midpoint consequences after fixing literal rule arguments. The integrated suite passed 267 tests and eight subtests. The public and private papers capture the earlier manuscript cutoff; the new controlled cases and mapper repair are documented in the linked research records. [Cloud plan and recovery](../kaggle/README.md) · [Local comparison](../results/compare-full/) · [Supplied constructions](../results/latvia-domains/yuclid-saturation-control/) · [Python midpoint-rule study](../results/latvia-domains/python-proof-requirements/)
+
 ## 2026-11-25 · Matched student scores, native solver and submission copy
 
 Starting from `ed7cc88`, matched two published domestic score cohorts to solver outcomes, indexed all 43 previously unsuccessful contest entries, and documented an exact counterexample to a successful translation. Stock Yuclid returned 30 proofs among those 43 under a separate rule set and budget. The local submission build contains the confirmed title details and embeds Times New Roman. The hardware comparison now has a private accelerator smoke-test notebook and a resumable 60-task runner. The repository suite passed 240 tests and eight subtests. Four of 39 roadmap milestones remain open. [Experiment and replays](../results/latvia-domains/yuclid-followup/) · [Matched scores](../results/latvia-audit/official-scores/) · [Roadmap](../docs/tasks.md)

@@ -53,6 +53,14 @@ def prepare_rule(rule: Rule) -> Rule:
 
 
 _TRIANGLE_FACTS = {"contri", "contrir"}
+_CONSTANT_PREDICATES = {
+    PredicateType.CONSTANT_ANGLE,
+    PredicateType.CONSTANT_LENGTH,
+    PredicateType.CONSTANT_RATIO,
+    PredicateType.SQUARED_CONSTANT_LENGTH,
+    PredicateType.SQUARED_CONSTANT_RATIO,
+}
+_NATIVE_EQUATIONS = {PredicateType.ANGLE_EQUATION, PredicateType.LENGTH_EQUATION}
 
 
 class SkipDegenerateMapper(FilterMapper):
@@ -65,14 +73,29 @@ class SkipDegenerateMapper(FilterMapper):
     """
 
     def mappings(self, rule, points, proof):
-        names = [p.name for p in rule.premises]
-        if any(n in _TRIANGLE_FACTS for n in names):
+        premises = rule.premises
+        parts = premises + rule.conclusions
+        if any(part.name in _NATIVE_EQUATIONS for part in parts):
+            return  # Newclid's Python predicate factory cannot build these equations.
+        literals = {}
+        for part in parts:
+            for index, arg in enumerate(part.variables):
+                if arg[0].isalpha():  # Same classification as Newclid's Rule.variables.
+                    continue
+                if part.name not in _CONSTANT_PREDICATES or index != len(part.variables) - 1:
+                    return
+                literals[arg] = PredicateArgument(arg)
+        if any(part.name in _TRIANGLE_FACTS for part in premises):
             candidates = self._triangle_mappings(rule, proof)
         else:
             candidates = super().mappings(rule, points, proof)
         for mapping in candidates:
+            if literals:
+                if any(key in mapping and mapping[key] != value for key, value in literals.items()):
+                    continue
+                mapping = mapping | literals
             try:
-                for part in rule.premises + rule.conclusions:
+                for part in parts:
                     PredicateConstruction.from_predicate_type_and_args(
                         PredicateType(part.name), tuple(mapping[v] for v in part.variables)
                     )

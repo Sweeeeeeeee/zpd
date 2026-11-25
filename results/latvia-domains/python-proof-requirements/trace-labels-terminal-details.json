@@ -1,0 +1,178 @@
+{
+  "name": "latvia/national/2017-18_68/grade11/p2",
+  "text": "a b c = iso_triangle a b c; h = midpoint h b c; e = foot e h a c; o = midpoint o h e ? perp a o b e",
+  "archived_jsonl_sha256": "8504db27c94eef512ac2c7dca050d9f6388e9550b4eeb146d7dcc432bbbb1f0d",
+  "archived_domain": "full",
+  "archived_outcome": "DDAR saturated and no proposer tools are enabled",
+  "archived_wall_time_s": 25.566,
+  "runtime": {
+    "python": "3.12.1",
+    "newclid": "3.0.1",
+    "numpy": "2.5.4",
+    "sympy": "1.14.0",
+    "cpu_affinity": [
+      10
+    ],
+    "nice": 10,
+    "solver_sha256": {
+      "ddar/engine.py": "646057aea0bcd11a67facd684bd483bef448145202c794ba5d32c06dfe9b70f0",
+      "ddar/incidence.py": "f93f6f8a39b824a0c4e54e590dc0a9284c20a8d056cd37e353fd324213c5fdfa"
+    }
+  },
+  "solver_measurement": {
+    "domain": "trace_labels",
+    "source_rule_config_sha256": "78080052fd7b1354f13f49f29f72544765941458d68bba6f3f6b4b0d20a3d492",
+    "seed": 0,
+    "enabled_rule_ids": [
+      "r11",
+      "r34",
+      "r51",
+      "r52",
+      "r53",
+      "r56",
+      "r62",
+      "r63",
+      "r82"
+    ],
+    "ar": true,
+    "engine": "python",
+    "added_assumption": null,
+    "solved": false,
+    "outcome": "deduction_finished",
+    "runtime_s": 3.247,
+    "points": {
+      "a": [
+        0.5579693779030466,
+        1.085953786671767
+      ],
+      "b": [
+        0.37232407495853975,
+        0.6193310897336863
+      ],
+      "c": [
+        0.9493279823400482,
+        0.771248587260877
+      ],
+      "e": [
+        0.8112153518366239,
+        0.8823098043414876
+      ],
+      "h": [
+        0.660826028649294,
+        0.6952898384972817
+      ],
+      "o": [
+        0.7360206902429589,
+        0.7887998214193847
+      ]
+    },
+    "graph_size": 298,
+    "rules_fired": {
+      "AR:angle": 280,
+      "AR:ratio": 1,
+      "r56": 2,
+      "r82": 6
+    },
+    "facts": [
+      {
+        "input": "rconst h b b c 1/2",
+        "printed": "BC:BH = 2/1",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": false
+      },
+      {
+        "input": "rconst h c b c 1/2",
+        "printed": "BC:CH = 2/1",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": false
+      },
+      {
+        "input": "rconst h o e h 1/2",
+        "printed": "EH:HO = 2/1",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": false
+      },
+      {
+        "input": "cong b h h c",
+        "printed": "CH = BH",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": false
+      },
+      {
+        "input": "eqratio a b a c b h c h",
+        "printed": "AB:AC = BH:CH",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": false
+      },
+      {
+        "input": "eqratio a b a c a h a h",
+        "printed": "AB:AC = AH:AH",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": true
+      },
+      {
+        "input": "perp a h b c",
+        "printed": "AH ⟂ BC",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": false
+      },
+      {
+        "input": "eqangle a b a h a h a c",
+        "printed": "∠(AB,AH) = ∠(AH,AC)",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": false
+      },
+      {
+        "input": "eqangle a h h o b c c e",
+        "printed": "∠(AH,HO) = ∠(BC,CE)",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": false
+      },
+      {
+        "input": "eqratio a h b h e h c e",
+        "printed": "AH:BH = EH:CE",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": false
+      },
+      {
+        "input": "eqratio a h b c h o c e",
+        "printed": "AH:BC = HO:CE",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": false
+      },
+      {
+        "input": "simtri a h o b c e",
+        "printed": "▲AHO ≅ ▲BCE",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": false
+      },
+      {
+        "input": "eqangle a o h o b e c e",
+        "printed": "∠(AO,HO) = ∠(BE,CE)",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": false
+      },
+      {
+        "input": "perp a o b e",
+        "printed": "AO ⟂ BE",
+        "numerically_true": true,
+        "stored": false,
+        "available_on_demand": false
+      }
+    ],
+    "proof": null
+  }
+}

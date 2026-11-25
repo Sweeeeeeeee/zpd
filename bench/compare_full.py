@@ -199,9 +199,14 @@ def run(output, cpus, stop_at, *, full_grid=False):
     try:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         path = output / "inputs.json"
-        if path.exists() and read_json(path) != plan:
-            raise ValueError("The input, runtime or CPU allocation changed. Choose a new output directory.")
-        write_json(path, plan)
+        if path.exists():
+            archived = read_json(path)
+            eligible = archived["runtime"]["eligible_cpus"]
+            plan["runtime"]["eligible_cpus"] = eligible
+            if archived != plan or not cpus <= set(eligible):
+                raise ValueError("The input, runtime or eligible CPU pool changed. Choose a new output directory.")
+        else:
+            write_json(path, plan)
         (output / "records").mkdir(exist_ok=True)
         rows = read_records(output, plan)
         free_cpus = Queue()
@@ -378,7 +383,7 @@ def report(plan, summary):
         "",
         "The search budget is 60 seconds after loading, with a 120-second load cap and a 2,048 MiB "
         "memory limit per solve. Median wall time includes loading. Geometry and Python hash seeds "
-        f"are both zero. The recorded run used CPUs {cpus}, one logical CPU and one computational "
+        f"are both zero. The archived eligible CPU pool is {cpus}, with one logical CPU and one computational "
         "thread per active solve. Hash-ranked historical Yuclid strata were interleaved, with domain "
         "and proposer order rotated across cases. Other workloads and host performance can affect "
         "wall-clock outcomes.",
@@ -388,9 +393,11 @@ def report(plan, summary):
         "",
         "## Reproduce or resume",
         "",
-        "Activate the project environment from the repository root. Choose an output directory and "
-        "a comma-separated set of available logical CPUs. Reuse the same allocation and directory "
-        "to resume. The optional cutoff stops launching jobs while completed cells are saved. "
+        "Activate the project environment from a checkout matching the source fingerprints in "
+        "inputs.json. Choose an output directory and "
+        "a comma-separated set of available logical CPUs. Reuse the same directory and choose CPUs "
+        "within its archived eligible pool to resume. Each row records its actual CPU. "
+        "The optional cutoff stops launching jobs while completed cells are saved. "
         "Add `--full-grid` to also measure the four policies on baseline winners after completing "
         "the failure-focused protocol.",
         "",

@@ -1,0 +1,149 @@
+{
+  "name": "latvia/national/2017-18_68/grade11/p2",
+  "text": "a b c = iso_triangle a b c; h = midpoint h b c; e = foot e h a c; o = midpoint o h e ? perp a o b e",
+  "archived_jsonl_sha256": "0ca48641253b2b10f9cf3a6e9e3374efff540490439a0dff9b6b209c1ffaabdf",
+  "archived_domain": "circles",
+  "archived_outcome": "DDAR saturated and no proposer tools are enabled",
+  "archived_wall_time_s": 3.371,
+  "runtime": {
+    "python": "3.12.1",
+    "newclid": "3.0.1",
+    "numpy": "2.5.4",
+    "sympy": "1.14.0",
+    "cpu_affinity": [
+      9
+    ],
+    "nice": 10,
+    "solver_sha256": {
+      "ddar/engine.py": "646057aea0bcd11a67facd684bd483bef448145202c794ba5d32c06dfe9b70f0",
+      "ddar/incidence.py": "f93f6f8a39b824a0c4e54e590dc0a9284c20a8d056cd37e353fd324213c5fdfa"
+    }
+  },
+  "solver_measurement": {
+    "domain": "circles",
+    "source_rule_config_sha256": "be3c10e3677e5514faba62ac532473b3a9dfb906e6a13b1a3ea23d8c2abaec39",
+    "seed": 0,
+    "enabled_rule_ids": [
+      "r03",
+      "r04",
+      "r13",
+      "r14",
+      "r15",
+      "r16",
+      "r17",
+      "r18",
+      "r19",
+      "r20",
+      "r21",
+      "r24",
+      "r28",
+      "r49",
+      "r50",
+      "r51",
+      "r54",
+      "r55",
+      "r56",
+      "r58",
+      "r59",
+      "r72",
+      "r73",
+      "r74",
+      "r80",
+      "r81",
+      "r82",
+      "r91",
+      "r92"
+    ],
+    "ar": true,
+    "engine": "python",
+    "added_assumption": null,
+    "solved": false,
+    "outcome": "deduction_finished",
+    "runtime_s": 8.23,
+    "points": {
+      "a": [
+        0.5579693779030466,
+        1.085953786671767
+      ],
+      "b": [
+        0.37232407495853975,
+        0.6193310897336863
+      ],
+      "c": [
+        0.9493279823400482,
+        0.771248587260877
+      ],
+      "e": [
+        0.8112153518366239,
+        0.8823098043414876
+      ],
+      "h": [
+        0.660826028649294,
+        0.6952898384972817
+      ],
+      "o": [
+        0.7360206902429589,
+        0.7887998214193847
+      ]
+    },
+    "graph_size": 320,
+    "rules_fired": {
+      "AR:angle": 280,
+      "AR:ratio": 21,
+      "r55": 2,
+      "r56": 2,
+      "r82": 6
+    },
+    "facts": [
+      {
+        "input": "perp a h b c",
+        "printed": "AH ⟂ BC",
+        "numerically_true": true,
+        "stored": false
+      },
+      {
+        "input": "eqangle a b a h a h a c",
+        "printed": "∠(AB,AH) = ∠(AH,AC)",
+        "numerically_true": true,
+        "stored": false
+      },
+      {
+        "input": "eqangle a h h o b c c e",
+        "printed": "∠(AH,HO) = ∠(BC,CE)",
+        "numerically_true": true,
+        "stored": false
+      },
+      {
+        "input": "eqratio a h b h e h c e",
+        "printed": "AH:BH = EH:CE",
+        "numerically_true": true,
+        "stored": false
+      },
+      {
+        "input": "eqratio a h b c h o c e",
+        "printed": "AH:BC = HO:CE",
+        "numerically_true": true,
+        "stored": false
+      },
+      {
+        "input": "simtri a h o b c e",
+        "printed": "▲AHO ≅ ▲BCE",
+        "numerically_true": true,
+        "stored": false
+      },
+      {
+        "input": "eqangle a o h o b e c e",
+        "printed": "∠(AO,HO) = ∠(BE,CE)",
+        "numerically_true": true,
+        "stored": false
+      },
+      {
+        "input": "perp a o b e",
+        "printed": "AO ⟂ BE",
+        "numerically_true": true,
+        "stored": false
+      }
+    ],
+    "proof": null
+  }
+}
