@@ -1,0 +1,276 @@
+{
+  "inputs": {
+    "name": "latvia/national/2024-25_75/grade09/p2",
+    "arm": "root",
+    "formalization_sha256": "3c001dee5d73095644c061c58028d23d9bb0a31421cbcf63d64ece5bcb5ac364",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- D(0.7510, 0.6194)\n- E(0.5818, 0.5749)\n- F(0.6999, 0.7851)\n- M(0.4797, 0.9063)\n\n## Assumptions:\n\n[C0] : DE = AE\n[C1] : DE = BD\n[C2] : A, B, E are collinear\n[C3] : A, B, D are collinear\n[C4] : B, F, M are collinear\n[C5] : M is the midpoint of AC\n[C6] : C, D, F are collinear\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ E\n[N2] : B ≠ E\n[N3] : A ≠ D\n[N4] : B ≠ D\n[N5] : A is to the same side of B->E as B is to A->D\n[N6] : ▲BDF has the same orientation as ▲BEM\n[N7] : B ≠ F\n[N8] : B ≠ M\n[N9] : F ≠ M\n[N10] : ▲ACD has the same orientation as ▲AME\n[N11] : A ≠ C\n[N12] : A ≠ M\n[N13] : C ≠ M\n[N14] : E is to the same side of A->D as M is to A->C\n[N15] : C ≠ D\n[N16] : C ≠ F\n[N17] : D ≠ F\n[N18] : B is to the same side of F->M as D is to A->E\n\n\n# Goals\n\nBF = FM : Proved [28]\n\n\n# Proof:\n\n000. | A, B, E are collinear [C2], A ≠ B [N0], A ≠ E [N1], B ≠ E [N2] =(r82 Parallel from collinear)> AB ∥ AE [0]\n001. | A, B, D are collinear [C3], A ≠ B [N0], A ≠ D [N3], B ≠ D [N4] =(r82 Parallel from collinear)> AD ∥ AB [1]\n002. | AB ∥ AE [0], AD ∥ AB [1] =(AR Deduction)> AD ∥ AE [2]\n003. | AD ∥ AE [2] =(r28 Overlapping parallels)> A, D, E are collinear [3]\n004. | DE = AE [C0], DE = BD [C1] =(AR Deduction)> AB:AB = BD:AE [4]\n005. | A, B, D are collinear [C3], A, B, E are collinear [C2], AB:AB = BD:AE [4], A is to the same side of B->E as B is to A->D [N5] =(r71 Resolution of ratios)> AD:BD = BE:AE [5]\n006. | A, B, D are collinear [C3], A ≠ B [N0], A ≠ D [N3], B ≠ D [N4] =(r82 Parallel from collinear)> AD ∥ BD [6]\n007. | A, B, E are collinear [C2], A ≠ B [N0], A ≠ E [N1], B ≠ E [N2] =(r82 Parallel from collinear)> AE ∥ BE [7]\n008. | B, F, M are collinear [C4], B ≠ F [N7], B ≠ M [N8], F ≠ M [N9] =(r82 Parallel from collinear)> BF ∥ BM [8]\n009. | AB ∥ AE [0], AD ∥ AB [1], AD ∥ BD [6], AE ∥ BE [7], BF ∥ BM [8] =(AR Deduction)> ∠(BD,BF) = ∠(BE,BM) [9]\n010. | M is the midpoint of AC [C5] =(r56 Properties of midpoint (coll))> A, C, M are collinear [10]\n011. | A, C, M are collinear [10], A ≠ C [N11], A ≠ M [N12], C ≠ M [N13] =(r82 Parallel from collinear)> AM ∥ AC [11]\n012. | AB ∥ AE [0], AD ∥ AB [1], AM ∥ AC [11] =(AR Deduction)> ∠(AC,AD) = ∠(AM,AE) [12]\n013. | M is the midpoint of AC [C5] =(r51 Midpoint splits in two)> AC:AM = 2/1 [13]\n014. | M is the midpoint of AC [C5] =(r51 Midpoint splits in two)> AC:CM = 2/1 [14]\n015. | DE = AE [C0], AC:AM = 2/1 [13], AC:CM = 2/1 [14] =(AR Deduction)> AE:AM = DE:CM [15]\n016. | A, C, M are collinear [10], A, D, E are collinear [3], AE:AM = DE:CM [15], E is to the same side of A->D as M is to A->C [N14] =(r71 Resolution of ratios)> AC:AD = CM:DE [16]\n017. | DE = AE [C0], AC:AD = CM:DE [16], AC:AM = 2/1 [13], AC:CM = 2/1 [14] =(AR Deduction)> AC:AD = AM:AE [17]\n018. | ∠(AC,AD) = ∠(AM,AE) [12], AC:AD = AM:AE [17], ▲ACD has the same orientation as ▲AME [N10] =(r62 SAS Similarity of triangles (Direct))> ▲ACD ≅ ▲AME [18]\n019. | ▲ACD has the same orientation as ▲AME [N10], ▲ACD ≅ ▲AME [18] =(r52 Properties of similar triangles (Direct))> ∠(AD,CD) = ∠(AE,EM) [19]\n020. | C, D, F are collinear [C6], C ≠ D [N15], C ≠ F [N16], D ≠ F [N17] =(r82 Parallel from collinear)> CD ∥ CF [20]\n021. | C, D, F are collinear [C6], C ≠ D [N15], C ≠ F [N16], D ≠ F [N17] =(r82 Parallel from collinear)> DF ∥ CF [21]\n022. | ∠(AD,CD) = ∠(AE,EM) [19], AD ∥ BD [6], AE ∥ BE [7], CD ∥ CF [20], DF ∥ CF [21] =(AR Deduction)> ∠(BD,DF) = ∠(BE,EM) [22]\n023. | ∠(BD,BF) = ∠(BE,BM) [9], ∠(BD,DF) = ∠(BE,EM) [22], ▲BDF has the same orientation as ▲BEM [N6] =(r34 AA Similarity of triangles (Direct))> ▲BDF ≅ ▲BEM [23]\n024. | ▲BDF has the same orientation as ▲BEM [N6], ▲BDF ≅ ▲BEM [23] =(r52 Properties of similar triangles (Direct))> BD:BE = DF:EM [24]\n025. | ▲BDF has the same orientation as ▲BEM [N6], ▲BDF ≅ ▲BEM [23] =(r52 Properties of similar triangles (Direct))> BF:BM = DF:EM [25]\n026. | DE = AE [C0], DE = BD [C1], AD:BD = BE:AE [5], BD:BE = DF:EM [24], BF:BM = DF:EM [25] =(AR Deduction)> AD:BM = DE:BF [26]\n027. | A, D, E are collinear [3], B, F, M are collinear [C4], AD:BM = DE:BF [26], B is to the same side of F->M as D is to A->E [N18] =(r71 Resolution of ratios)> AD:AE = BM:FM [27]\n028. | DE = AE [C0], DE = BD [C1], AD:AE = BM:FM [27], AD:BD = BE:AE [5], BD:BE = DF:EM [24], BF:BM = DF:EM [25] =(AR Deduction)> BF = FM [28]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove AD ∥ AE:\n| Premise AB ∥ AE gives a linear equation with coefficients {AB: 1, AE: -1}\n| Premise AD ∥ AB gives a linear equation with coefficients {AB: 1, AD: -1}\n| Then {AB: 1, AE: -1} + -1 x {AB: 1, AD: -1}\n|    = {AE: -1, AD: 1}\nWe are left with a linear equation with coefficients {AE: -1, AD: 1} that gives AD ∥ AE\n\n\n\n004. | Ratio Chasing to prove AB:AB = BD:AE:\n| Premise DE = AE gives a linear equation with coefficients {AE²: 1, DE²: -1}\n| Premise DE = BD gives a linear equation with coefficients {BD²: 1, DE²: -1}\n| Then {AE²: 1, DE²: -1} + -1 x {BD²: 1, DE²: -1}\n|    = {AE²: 1, BD²: -1}\nWe are left with a linear equation with coefficients {AE²: 1, BD²: -1} that gives AB:AB = BD:AE\n\n\n\n009. | Angle Chasing to prove ∠(BD,BF) = ∠(BE,BM):\n| Premise AB ∥ AE gives a linear equation with coefficients {AB: 1, AE: -1}\n| Premise AD ∥ AB gives a linear equation with coefficients {AB: 1, AD: -1}\n| Then {AB: -1, AE: 1} + 1 x {AB: 1, AD: -1}\n|    = {AE: 1, AD: -1}\n| Premise AD ∥ BD gives a linear equation with coefficients {AD: 1, BD: -1}\n| Then {AE: 1, AD: -1} + 1 x {AD: 1, BD: -1}\n|    = {AE: 1, BD: -1}\n| Premise AE ∥ BE gives a linear equation with coefficients {AE: 1, BE: -1}\n| Then {AE: 1, BD: -1} + -1 x {AE: 1, BE: -1}\n|    = {BD: -1, BE: 1}\n| Premise BF ∥ BM gives a linear equation with coefficients {BF: 1, BM: -1}\n| Then {BD: -1, BE: 1} + 1 x {BF: 1, BM: -1}\n|    = {BD: -1, BE: 1, BF: 1, BM: -1}\nWe are left with a linear equation with coefficients {BD: -1, BE: 1, BF: 1, BM: -1} that gives ∠(BD,BF) = ∠(BE,BM)\n\n\n\n012. | Angle Chasing to prove ∠(AC,AD) = ∠(AM,AE):\n| Premise AB ∥ AE gives a linear equation with coefficients {AB: 1, AE: -1}\n| Premise AD ∥ AB gives a linear equation with coefficients {AB: 1, AD: -1}\n| Then {AB: 1, AE: -1} + -1 x {AB: 1, AD: -1}\n|    = {AE: -1, AD: 1}\n| Premise AM ∥ AC gives a linear equation with coefficients {AC: 1, AM: -1}\n| Then {AE: -1, AD: 1} + -1 x {AC: 1, AM: -1}\n|    = {AE: -1, AD: 1, AC: -1, AM: 1}\nWe are left with a linear equation with coefficients {AE: -1, AD: 1, AC: -1, AM: 1} that gives ∠(AC,AD) = ∠(AM,AE)\n\n\n\n015. | Ratio Chasing to prove AE:AM = DE:CM:\n| Premise DE = AE gives a linear equation with coefficients {AE²: 1, DE²: -1}\n| Premise AC:AM = 2/1 gives a linear equation with coefficients {AC²: 1, AM²: -1}\n| Then {AE²: 1, DE²: -1} + 1 x {AC²: 1, AM²: -1}\n|    = {AE²: 1, DE²: -1, AC²: 1, AM²: -1}\n| Premise AC:CM = 2/1 gives a linear equation with coefficients {AC²: 1, CM²: -1}\n| Then {AE²: 1, DE²: -1, AC²: 1, AM²: -1} + -1 x {AC²: 1, CM²: -1}\n|    = {AE²: 1, DE²: -1, AM²: -1, CM²: 1}\nWe are left with a linear equation with coefficients {AE²: 1, DE²: -1, AM²: -1, CM²: 1} that gives AE:AM = DE:CM\n\n\n\n017. | Ratio Chasing to prove AC:AD = AM:AE:\n| Premise DE = AE gives a linear equation with coefficients {AE²: 1, DE²: -1}\n| Premise AC:AD = CM:DE gives a linear equation with coefficients {AC²: 1, AD²: -1, CM²: -1, DE²: 1}\n| Then {AE²: 1, DE²: -1} + 1 x {AC²: 1, AD²: -1, CM²: -1, DE²: 1}\n|    = {AE²: 1, AC²: 1, AD²: -1, CM²: -1}\n| Premise AC:AM = 2/1 gives a linear equation with coefficients {AC²: 1, AM²: -1}\n| Then {AE²: 1, AC²: 1, AD²: -1, CM²: -1} + 1 x {AC²: 1, AM²: -1}\n|    = {AE²: 1, AC²: 2, AD²: -1, CM²: -1, AM²: -1}\n| Premise AC:CM = 2/1 gives a linear equation with coefficients {AC²: 1, CM²: -1}\n| Then {AE²: 1, AC²: 2, AD²: -1, CM²: -1, AM²: -1} + -1 x {AC²: 1, CM²: -1}\n|    = {AE²: 1, AC²: 1, AD²: -1, AM²: -1}\nWe are left with a linear equation with coefficients {AE²: 1, AC²: 1, AD²: -1, AM²: -1} that gives AC:AD = AM:AE\n\n\n\n022. | Angle Chasing to prove ∠(BD,DF) = ∠(BE,EM):\n| Premise ∠(AD,CD) = ∠(AE,EM) gives a linear equation with coefficients {AD: -1, AE: 1, CD: 1, EM: -1}\n| Premise AD ∥ BD gives a linear equation with coefficients {AD: 1, BD: -1}\n| Then {AD: -1, AE: 1, CD: 1, EM: -1} + 1 x {AD: 1, BD: -1}\n|    = {AE: 1, CD: 1, EM: -1, BD: -1}\n| Premise AE ∥ BE gives a linear equation with coefficients {AE: 1, BE: -1}\n| Then {AE: 1, CD: 1, EM: -1, BD: -1} + -1 x {AE: 1, BE: -1}\n|    = {CD: 1, EM: -1, BD: -1, BE: 1}\n| Premise CD ∥ CF gives a linear equation with coefficients {CD: 1, CF: -1}\n| Then {CD: 1, EM: -1, BD: -1, BE: 1} + -1 x {CD: 1, CF: -1}\n|    = {EM: -1, BD: -1, BE: 1, CF: 1}\n| Premise DF ∥ CF gives a linear equation with coefficients {CF: 1, DF: -1}\n| Then {EM: -1, BD: -1, BE: 1, CF: 1} + -1 x {CF: 1, DF: -1}\n|    = {EM: -1, BD: -1, BE: 1, DF: 1}\nWe are left with a linear equation with coefficients {EM: -1, BD: -1, BE: 1, DF: 1} that gives ∠(BD,DF) = ∠(BE,EM)\n\n\n\n026. | Ratio Chasing to prove AD:BM = DE:BF:\n| Premise DE = AE gives a linear equation with coefficients {AE²: 1, DE²: -1}\n| Premise DE = BD gives a linear equation with coefficients {BD²: 1, DE²: -1}\n| Then {AE²: -1, DE²: 1} + 2 x {BD²: 1, DE²: -1}\n|    = {AE²: -1, DE²: -1, BD²: 2}\n| Premise AD:BD = BE:AE gives a linear equation with coefficients {AD²: 1, AE²: 1, BD²: -1, BE²: -1}\n| Then {AE²: -1, DE²: -1, BD²: 2} + 1 x {AD²: 1, AE²: 1, BD²: -1, BE²: -1}\n|    = {DE²: -1, BD²: 1, AD²: 1, BE²: -1}\n| Premise BD:BE = DF:EM gives a linear equation with coefficients {BD²: 1, BE²: -1, DF²: -1, EM²: 1}\n| Then {DE²: -1, BD²: 1, AD²: 1, BE²: -1} + -1 x {BD²: 1, BE²: -1, DF²: -1, EM²: 1}\n|    = {DE²: -1, AD²: 1, DF²: 1, EM²: -1}\n| Premise BF:BM = DF:EM gives a linear equation with coefficients {BF²: 1, BM²: -1, DF²: -1, EM²: 1}\n| Then {DE²: -1, AD²: 1, DF²: 1, EM²: -1} + 1 x {BF²: 1, BM²: -1, DF²: -1, EM²: 1}\n|    = {DE²: -1, AD²: 1, BF²: 1, BM²: -1}\nWe are left with a linear equation with coefficients {DE²: -1, AD²: 1, BF²: 1, BM²: -1} that gives AD:BM = DE:BF\n\n\n\n028. | Ratio Chasing to prove BF = FM:\n| Premise DE = AE gives a linear equation with coefficients {AE²: 1, DE²: -1}\n| Premise DE = BD gives a linear equation with coefficients {BD²: 1, DE²: -1}\n| Then {AE²: -2, DE²: 2} + 2 x {BD²: 1, DE²: -1}\n|    = {AE²: -2, BD²: 2}\n| Premise AD:AE = BM:FM gives a linear equation with coefficients {AD²: 1, AE²: -1, BM²: -1, FM²: 1}\n| Then {AE²: -2, BD²: 2} + -1 x {AD²: 1, AE²: -1, BM²: -1, FM²: 1}\n|    = {AE²: -1, BD²: 2, AD²: -1, BM²: 1, FM²: -1}\n| Premise AD:BD = BE:AE gives a linear equation with coefficients {AD²: 1, AE²: 1, BD²: -1, BE²: -1}\n| Then {AE²: -1, BD²: 2, AD²: -1, BM²: 1, FM²: -1} + 1 x {AD²: 1, AE²: 1, BD²: -1, BE²: -1}\n|    = {BD²: 1, BM²: 1, FM²: -1, BE²: -1}\n| Premise BD:BE = DF:EM gives a linear equation with coefficients {BD²: 1, BE²: -1, DF²: -1, EM²: 1}\n| Then {BD²: 1, BM²: 1, FM²: -1, BE²: -1} + -1 x {BD²: 1, BE²: -1, DF²: -1, EM²: 1}\n|    = {BM²: 1, FM²: -1, DF²: 1, EM²: -1}\n| Premise BF:BM = DF:EM gives a linear equation with coefficients {BF²: 1, BM²: -1, DF²: -1, EM²: 1}\n| Then {BM²: 1, FM²: -1, DF²: 1, EM²: -1} + 1 x {BF²: 1, BM²: -1, DF²: -1, EM²: 1}\n|    = {FM²: -1, BF²: 1}\nWe are left with a linear equation with coefficients {FM²: -1, BF²: 1} that gives BF = FM\n\nEnd of proof.",
+    "wall_time": 2.988,
+    "peak_memory_mb": 183.9,
+    "cpu_time": 2.94,
+    "depth": 0,
+    "rules_fired": {
+      "r82": 8,
+      "r51": 2,
+      "r56": 1,
+      "AR:angle": 4,
+      "r28": 1,
+      "AR:ratio": 5,
+      "r71": 3,
+      "r62": 1,
+      "r52": 3,
+      "r34": 1
+    },
+    "rules_in_proof": {
+      "r82": 8,
+      "AR:angle": 4,
+      "r28": 1,
+      "AR:ratio": 5,
+      "r71": 3,
+      "r56": 1,
+      "r51": 2,
+      "r62": 1,
+      "r52": 3,
+      "r34": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.427
+  },
+  "ar_steps": [
+    {
+      "step": 2,
+      "label": "2",
+      "goal": "AD ∥ AE",
+      "premises": [
+        "AB ∥ AE",
+        "AD ∥ AB"
+      ],
+      "premise_labels": [
+        "0",
+        "1"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1"
+      }
+    },
+    {
+      "step": 4,
+      "label": "4",
+      "goal": "AB:AB = BD:AE",
+      "premises": [
+        "DE = AE",
+        "DE = BD"
+      ],
+      "premise_labels": [
+        "C0",
+        "C1"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1"
+      }
+    },
+    {
+      "step": 9,
+      "label": "9",
+      "goal": "∠(BD,BF) = ∠(BE,BM)",
+      "premises": [
+        "AB ∥ AE",
+        "AD ∥ AB",
+        "AD ∥ BD",
+        "AE ∥ BE",
+        "BF ∥ BM"
+      ],
+      "premise_labels": [
+        "0",
+        "1",
+        "6",
+        "7",
+        "8"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1",
+        "2": "-1",
+        "3": "1",
+        "4": "-1"
+      }
+    },
+    {
+      "step": 12,
+      "label": "12",
+      "goal": "∠(AC,AD) = ∠(AM,AE)",
+      "premises": [
+        "AB ∥ AE",
+        "AD ∥ AB",
+        "AM ∥ AC"
+      ],
+      "premise_labels": [
+        "0",
+        "1",
+        "11"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "-1",
+        "2": "-1"
+      }
+    },
+    {
+      "step": 15,
+      "label": "15",
+      "goal": "AE:AM = DE:CM",
+      "premises": [
+        "DE = AE",
+        "AC:AM = 2/1",
+        "AC:CM = 2/1"
+      ],
+      "premise_labels": [
+        "C0",
+        "13",
+        "14"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "-1"
+      }
+    },
+    {
+      "step": 17,
+      "label": "17",
+      "goal": "AC:AD = AM:AE",
+      "premises": [
+        "DE = AE",
+        "AC:AD = CM:DE",
+        "AC:AM = 2/1",
+        "AC:CM = 2/1"
+      ],
+      "premise_labels": [
+        "C0",
+        "16",
+        "13",
+        "14"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "1",
+        "3": "-1"
+      }
+    },
+    {
+      "step": 22,
+      "label": "22",
+      "goal": "∠(BD,DF) = ∠(BE,EM)",
+      "premises": [
+        "∠(AD,CD) = ∠(AE,EM)",
+        "AD ∥ BD",
+        "AE ∥ BE",
+        "CD ∥ CF",
+        "DF ∥ CF"
+      ],
+      "premise_labels": [
+        "19",
+        "6",
+        "7",
+        "20",
+        "21"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1",
+        "2": "1",
+        "3": "1",
+        "4": "-1"
+      }
+    },
+    {
+      "step": 26,
+      "label": "26",
+      "goal": "AD:BM = DE:BF",
+      "premises": [
+        "DE = AE",
+        "DE = BD",
+        "AD:BD = BE:AE",
+        "BD:BE = DF:EM",
+        "BF:BM = DF:EM"
+      ],
+      "premise_labels": [
+        "C0",
+        "C1",
+        "5",
+        "24",
+        "25"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-2",
+        "2": "1",
+        "3": "-1",
+        "4": "1"
+      }
+    },
+    {
+      "step": 28,
+      "label": "28",
+      "goal": "BF = FM",
+      "premises": [
+        "DE = AE",
+        "DE = BD",
+        "AD:AE = BM:FM",
+        "AD:BD = BE:AE",
+        "BD:BE = DF:EM",
+        "BF:BM = DF:EM"
+      ],
+      "premise_labels": [
+        "C0",
+        "C1",
+        "27",
+        "5",
+        "24",
+        "25"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "2",
+        "1": "-2",
+        "2": "-1",
+        "3": "1",
+        "4": "-1",
+        "5": "1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "inputs": {
+    "name": "latvia/national/1993-94_44/grade09/p2",
+    "arm": "root",
+    "formalization_sha256": "66c17f4b0a65866ef9490dfe8ec75e96c9d2fe9e74d70d0ac9dddbde0716073a",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(-0.1184, 1.3490)\n- B(-0.3897, 0.6476)\n- C(0.6053, -0.3744)\n- D(0.7559, 0.2139)\n- K(0.8953, 0.7583)\n- L(0.2754, 0.8378)\n- M(-0.7155, -0.1945)\n- N(0.2610, -0.0208)\n- O(0.2430, 0.3095)\n\n## Assumptions:\n\n[C0] : ALMO are cyclic\n[C1] : BMNO are cyclic\n[C2] : CKNO are cyclic\n[C3] : A, B, M are collinear\n[C4] : C, D, K are collinear\n[C5] : B, C, N are collinear\n[C6] : A, D, L are collinear\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ M\n[N2] : B ≠ M\n[N3] : C ≠ D\n[N4] : C ≠ K\n[N5] : D ≠ K\n[N6] : B ≠ C\n[N7] : B ≠ N\n[N8] : C ≠ N\n[N9] : A ≠ D\n[N10] : A ≠ L\n[N11] : D ≠ L\n[N12] : D, K, O are not collinear\n\n\n# Goals\n\nDKLO are cyclic : Proved [12]\n\n\n# Proof:\n\n000. | ALMO are cyclic [C0] =(r03 Arc determines internal angles)> ∠(AL,AO) = ∠(LM,MO) [0]\n001. | ALMO are cyclic [C0] =(r03 Arc determines internal angles)> ∠(AM,AO) = ∠(LM,LO) [1]\n002. | BMNO are cyclic [C1] =(r03 Arc determines internal angles)> ∠(BM,MO) = ∠(BN,NO) [2]\n003. | CKNO are cyclic [C2] =(r03 Arc determines internal angles)> ∠(CK,CO) = ∠(KN,NO) [3]\n004. | CKNO are cyclic [C2] =(r03 Arc determines internal angles)> ∠(CN,CO) = ∠(KN,KO) [4]\n005. | A, B, M are collinear [C3], A ≠ B [N0], A ≠ M [N1], B ≠ M [N2] =(r82 Parallel from collinear)> AM ∥ AB [5]\n006. | A, B, M are collinear [C3], A ≠ B [N0], A ≠ M [N1], B ≠ M [N2] =(r82 Parallel from collinear)> BM ∥ AB [6]\n007. | C, D, K are collinear [C4], C ≠ D [N3], C ≠ K [N4], D ≠ K [N5] =(r82 Parallel from collinear)> CK ∥ CD [7]\n008. | B, C, N are collinear [C5], B ≠ C [N6], B ≠ N [N7], C ≠ N [N8] =(r82 Parallel from collinear)> CN ∥ BN [8]\n009. | C, D, K are collinear [C4], C ≠ D [N3], C ≠ K [N4], D ≠ K [N5] =(r82 Parallel from collinear)> DK ∥ CD [9]\n010. | A, D, L are collinear [C6], A ≠ D [N9], A ≠ L [N10], D ≠ L [N11] =(r82 Parallel from collinear)> DL ∥ AL [10]\n011. | ∠(AL,AO) = ∠(LM,MO) [0], ∠(AM,AO) = ∠(LM,LO) [1], ∠(BM,MO) = ∠(BN,NO) [2], ∠(CK,CO) = ∠(KN,NO) [3], ∠(CN,CO) = ∠(KN,KO) [4], AM ∥ AB [5], BM ∥ AB [6], CK ∥ CD [7], CN ∥ BN [8], DK ∥ CD [9], DL ∥ AL [10] =(AR Deduction)> ∠(DK,KO) = ∠(DL,LO) [11]\n012. | ∠(DK,KO) = ∠(DL,LO) [11], D, K, O are not collinear [N12] =(r04 Congruent angles are in a cyclic)> DKLO are cyclic [12]\n\n\n# Appendix: AR deductions:\n\n\n\n011. | Angle Chasing to prove ∠(DK,KO) = ∠(DL,LO):\n| Premise ∠(AL,AO) = ∠(LM,MO) gives a linear equation with coefficients {AL: -1, AO: 1, LM: 1, MO: -1}\n| Premise ∠(AM,AO) = ∠(LM,LO) gives a linear equation with coefficients {AM: -1, AO: 1, LM: 1, LO: -1}\n| Then {AL: 1, AO: -1, LM: -1, MO: 1} + 1 x {AM: -1, AO: 1, LM: 1, LO: -1}\n|    = {AL: 1, MO: 1, AM: -1, LO: -1}\n| Premise ∠(BM,MO) = ∠(BN,NO) gives a linear equation with coefficients {BM: -1, BN: 1, MO: 1, NO: -1}\n| Then {AL: 1, MO: 1, AM: -1, LO: -1} + -1 x {BM: -1, BN: 1, MO: 1, NO: -1}\n|    = {AL: 1, AM: -1, LO: -1, BM: 1, BN: -1, NO: 1}\n| Premise ∠(CK,CO) = ∠(KN,NO) gives a linear equation with coefficients {CK: -1, CO: 1, KN: 1, NO: -1}\n| Then {AL: 1, AM: -1, LO: -1, BM: 1, BN: -1, NO: 1} + 1 x {CK: -1, CO: 1, KN: 1, NO: -1}\n|    = {AL: 1, AM: -1, LO: -1, BM: 1, BN: -1, CK: -1, CO: 1, KN: 1}\n| Premise ∠(CN,CO) = ∠(KN,KO) gives a linear equation with coefficients {CN: -1, CO: 1, KN: 1, KO: -1}\n| Then {AL: 1, AM: -1, LO: -1, BM: 1, BN: -1, CK: -1, CO: 1, KN: 1} + -1 x {CN: -1, CO: 1, KN: 1, KO: -1}\n|    = {AL: 1, AM: -1, LO: -1, BM: 1, BN: -1, CK: -1, CN: 1, KO: 1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AL: 1, AM: -1, LO: -1, BM: 1, BN: -1, CK: -1, CN: 1, KO: 1} + -1 x {AB: 1, AM: -1}\n|    = {AL: 1, LO: -1, BM: 1, BN: -1, CK: -1, CN: 1, KO: 1, AB: -1}\n| Premise BM ∥ AB gives a linear equation with coefficients {AB: 1, BM: -1}\n| Then {AL: 1, LO: -1, BM: 1, BN: -1, CK: -1, CN: 1, KO: 1, AB: -1} + 1 x {AB: 1, BM: -1}\n|    = {AL: 1, LO: -1, BN: -1, CK: -1, CN: 1, KO: 1}\n| Premise CK ∥ CD gives a linear equation with coefficients {CD: 1, CK: -1}\n| Then {AL: 1, LO: -1, BN: -1, CK: -1, CN: 1, KO: 1} + -1 x {CD: 1, CK: -1}\n|    = {AL: 1, LO: -1, BN: -1, CN: 1, KO: 1, CD: -1}\n| Premise CN ∥ BN gives a linear equation with coefficients {BN: 1, CN: -1}\n| Then {AL: 1, LO: -1, BN: -1, CN: 1, KO: 1, CD: -1} + 1 x {BN: 1, CN: -1}\n|    = {AL: 1, LO: -1, KO: 1, CD: -1}\n| Premise DK ∥ CD gives a linear equation with coefficients {CD: 1, DK: -1}\n| Then {AL: 1, LO: -1, KO: 1, CD: -1} + 1 x {CD: 1, DK: -1}\n|    = {AL: 1, LO: -1, KO: 1, DK: -1}\n| Premise DL ∥ AL gives a linear equation with coefficients {AL: 1, DL: -1}\n| Then {AL: 1, LO: -1, KO: 1, DK: -1} + -1 x {AL: 1, DL: -1}\n|    = {LO: -1, KO: 1, DK: -1, DL: 1}\nWe are left with a linear equation with coefficients {LO: -1, KO: 1, DK: -1, DL: 1} that gives ∠(DK,KO) = ∠(DL,LO)\n\nEnd of proof.",
+    "wall_time": 2.887,
+    "peak_memory_mb": 181.9,
+    "cpu_time": 2.83,
+    "depth": 0,
+    "rules_fired": {
+      "r82": 6,
+      "r03": 5,
+      "AR:angle": 1,
+      "r04": 1
+    },
+    "rules_in_proof": {
+      "r03": 5,
+      "r82": 6,
+      "AR:angle": 1,
+      "r04": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.4
+  },
+  "ar_steps": [
+    {
+      "step": 11,
+      "label": "11",
+      "goal": "∠(DK,KO) = ∠(DL,LO)",
+      "premises": [
+        "∠(AL,AO) = ∠(LM,MO)",
+        "∠(AM,AO) = ∠(LM,LO)",
+        "∠(BM,MO) = ∠(BN,NO)",
+        "∠(CK,CO) = ∠(KN,NO)",
+        "∠(CN,CO) = ∠(KN,KO)",
+        "AM ∥ AB",
+        "BM ∥ AB",
+        "CK ∥ CD",
+        "CN ∥ BN",
+        "DK ∥ CD",
+        "DL ∥ AL"
+      ],
+      "premise_labels": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "-1",
+        "3": "1",
+        "4": "-1",
+        "5": "-1",
+        "6": "1",
+        "7": "-1",
+        "8": "1",
+        "9": "1",
+        "10": "-1"
+      }
+    }
+  ]
+}

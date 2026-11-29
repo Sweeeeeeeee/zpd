@@ -1,0 +1,231 @@
+{
+  "summary": {
+    "records": 2,
+    "records_with_ar": 2,
+    "records_with_unverified_steps": 2,
+    "steps": {
+      "certified": 4,
+      "outside_span": 6,
+      "requires_angle_branch": 1
+    }
+  },
+  "cases": [
+    {
+      "name": "SAS",
+      "source": "results/latvia-domains/sas-ratio-matching/reconstructed-trace-0.json",
+      "steps": [
+        {
+          "step": 2,
+          "label": "2",
+          "goal": "AB:AC = BH:CH",
+          "premises": [
+            "AC = AB",
+            "BC:BH = 2/1"
+          ],
+          "premise_labels": [
+            "C1",
+            "1"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 7,
+          "label": "7",
+          "goal": "∠(AH,HO) = ∠(BC,CE)",
+          "premises": [
+            "∠(AB,AH) = ∠(AH,AC)",
+            "HO ∥ EH",
+            "CE ⟂ EH"
+          ],
+          "premise_labels": [
+            "3",
+            "5",
+            "6"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 9,
+          "label": "9",
+          "goal": "∠(AB,AH) = ∠(CH,EH)",
+          "premises": [
+            "∠(AB,AH) = ∠(AH,AC)",
+            "∠(AB,BC) = ∠(BC,AC)",
+            "CH ∥ BC",
+            "AC ⟂ EH"
+          ],
+          "premise_labels": [
+            "3",
+            "C5",
+            "8",
+            "C4"
+          ],
+          "status": "requires_angle_branch",
+          "weights": null
+        },
+        {
+          "step": 11,
+          "label": "11",
+          "goal": "∠(AH,BH) = ∠(EH,CE)",
+          "premises": [
+            "∠(AB,AH) = ∠(AH,AC)",
+            "BH ∥ BC",
+            "AC ⟂ EH",
+            "CE ⟂ EH"
+          ],
+          "premise_labels": [
+            "3",
+            "10",
+            "C4",
+            "6"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 15,
+          "label": "15",
+          "goal": "∠(AE,AH) = ∠(EH,CH)",
+          "premises": [
+            "∠(AB,AH) = ∠(AH,AC)",
+            "CH ∥ BC",
+            "AC ⟂ EH",
+            "AE ⟂ EH"
+          ],
+          "premise_labels": [
+            "3",
+            "8",
+            "C4",
+            "14"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 16,
+          "label": "16",
+          "goal": "∠(AE,EH) = ∠(EH,CE)",
+          "premises": [
+            "AC ⟂ EH",
+            "AE ⟂ EH",
+            "CE ⟂ EH"
+          ],
+          "premise_labels": [
+            "C4",
+            "14",
+            "6"
+          ],
+          "status": "certified",
+          "weights": {
+            "1": "1",
+            "2": "1",
+            "whole_pi": "1"
+          }
+        },
+        {
+          "step": 21,
+          "label": "21",
+          "goal": "AH:BC = HO:CE",
+          "premises": [
+            "AB:BH = CH:CE",
+            "AH:CH = EH:CE",
+            "BC:CH = 2/1",
+            "EH:HO = 2/1"
+          ],
+          "premise_labels": [
+            "13",
+            "18",
+            "19",
+            "20"
+          ],
+          "status": "certified",
+          "weights": {
+            "1": "1",
+            "2": "-1",
+            "3": "1"
+          }
+        },
+        {
+          "step": 24,
+          "label": "24",
+          "goal": "AO ⟂ BE",
+          "premises": [
+            "∠(AO,HO) = ∠(BE,CE)"
+          ],
+          "premise_labels": [
+            "23"
+          ],
+          "status": "outside_span",
+          "weights": null
+        }
+      ]
+    },
+    {
+      "name": "trapezoid",
+      "source": "results/latvia-domains/trapezoid-trace/reconstructed-0.json",
+      "steps": [
+        {
+          "step": 2,
+          "label": "2",
+          "goal": "∠(AD,DK) = ∠(BC,BK)",
+          "premises": [
+            "AD ∥ BC",
+            "BK ∥ BD",
+            "DK ∥ BD"
+          ],
+          "premise_labels": [
+            "C1",
+            "0",
+            "1"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "1",
+            "1": "1",
+            "2": "-1"
+          }
+        },
+        {
+          "step": 4,
+          "label": "4",
+          "goal": "∠(AK,DK) = ∠(CK,BK)",
+          "premises": [
+            "BK ∥ BD",
+            "CK ∥ AK",
+            "DK ∥ BD"
+          ],
+          "premise_labels": [
+            "0",
+            "3",
+            "1"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "1",
+            "1": "-1",
+            "2": "-1"
+          }
+        },
+        {
+          "step": 7,
+          "label": "7",
+          "goal": "AM = AD",
+          "premises": [
+            "AD:AK = BC:CK"
+          ],
+          "premise_labels": [
+            "6"
+          ],
+          "status": "outside_span",
+          "weights": null
+        }
+      ]
+    }
+  ],
+  "source_files": {
+    "results/latvia-domains/sas-ratio-matching/reconstructed-trace-0.json": "f273f61a530e7c088ab6e6563d690e47e5964e0391f0ca39491c7f9e569822f3",
+    "results/latvia-domains/trapezoid-trace/reconstructed-0.json": "a1a41c712984455f000c6b2d46f7f417d7ec3b32f8943bc38296d0c73145576e"
+  }
+}

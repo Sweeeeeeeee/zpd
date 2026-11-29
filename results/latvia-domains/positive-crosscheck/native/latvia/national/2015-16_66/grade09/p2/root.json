@@ -1,0 +1,136 @@
+{
+  "inputs": {
+    "name": "latvia/national/2015-16_66/grade09/p2",
+    "arm": "root",
+    "formalization_sha256": "b12759aeaebec39bb76166bdb927f1bca38ba68c79b19bd0d3598ad24555f623",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(2.4687, -2.3422)\n- B(0.2739, -0.4604)\n- C(-2.1100, -1.4735)\n- D(0.7753, -1.6546)\n- E(1.7371, -1.7149)\n- F(-0.9181, -0.9669)\n\n## Assumptions:\n\n[C0] : BF = BD\n[C1] : B, C, F are collinear\n[C2] : A, D, F are collinear\n[C3] : BF = CF\n[C4] : DF = AD\n[C5] : A, B, E are collinear\n[C6] : C, D, E are collinear\n\n## Numerical checks\n\n[N0] : ▲ABD has the same orientation as ▲CDF\n[N1] : ▲BDF has the same orientation as ▲BDF\n[N2] : B ≠ C\n[N3] : B ≠ F\n[N4] : C ≠ F\n[N5] : A ≠ D\n[N6] : A ≠ F\n[N7] : D ≠ F\n[N8] : A ≠ B\n[N9] : A ≠ E\n[N10] : B ≠ E\n[N11] : C ≠ D\n[N12] : C ≠ E\n[N13] : D ≠ E\n[N14] : A, D, E are not collinear\n\n\n# Goals\n\nDE = AE : Proved [12]\n\n\n# Proof:\n\n000. | BF = BD [C0] =(AR Deduction)> BD:BF = BF:BD [0]\n001. | ∠(BD,BF) = ∠(BD,BF) [T0], BD:BF = BF:BD [0], ▲BDF has the same orientation as ▲BDF [N1] =(r63 SAS Similarity of triangles (Reverse))> ▲BDF ≅ ▲BFD [1]\n002. | ▲BDF has the same orientation as ▲BDF [N1], ▲BDF ≅ ▲BFD [1] =(r53 Properties of similar triangles (Reverse))> ∠(BD,DF) = ∠(DF,BF) [2]\n003. | B, C, F are collinear [C1], B ≠ C [N2], B ≠ F [N3], C ≠ F [N4] =(r82 Parallel from collinear)> BF ∥ CF [3]\n004. | A, D, F are collinear [C2], A ≠ D [N5], A ≠ F [N6], D ≠ F [N7] =(r82 Parallel from collinear)> DF ∥ AD [4]\n005. | ∠(BD,DF) = ∠(DF,BF) [2], BF ∥ CF [3], DF ∥ AD [4] =(AR Deduction)> ∠(AD,BD) = ∠(CF,DF) [5]\n006. | BF = BD [C0], BF = CF [C3], DF = AD [C4] =(AR Deduction)> AD:BD = DF:CF [6]\n007. | ∠(AD,BD) = ∠(CF,DF) [5], AD:BD = DF:CF [6], ▲ABD has the same orientation as ▲CDF [N0] =(r63 SAS Similarity of triangles (Reverse))> ▲ABD ≅ ▲DCF [7]\n008. | ▲ABD has the same orientation as ▲CDF [N0], ▲ABD ≅ ▲DCF [7] =(r53 Properties of similar triangles (Reverse))> ∠(AB,AD) = ∠(DF,CD) [8]\n009. | A, B, E are collinear [C5], A ≠ B [N8], A ≠ E [N9], B ≠ E [N10] =(r82 Parallel from collinear)> AB ∥ AE [9]\n010. | C, D, E are collinear [C6], C ≠ D [N11], C ≠ E [N12], D ≠ E [N13] =(r82 Parallel from collinear)> DE ∥ CD [10]\n011. | ∠(AB,AD) = ∠(DF,CD) [8], AB ∥ AE [9], DE ∥ CD [10], DF ∥ AD [4] =(AR Deduction)> ∠(AD,AE) = ∠(DE,AD) [11]\n012. | ∠(AD,AE) = ∠(DE,AD) [11], A, D, E are not collinear [N14] =(r14 Equal base angles imply isosceles)> DE = AE [12]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove BD:BF = BF:BD:\n| Premise BF = BD gives a linear equation with coefficients {BD²: 1, BF²: -1}\nWe are left with a linear equation with coefficients {BD²: 2, BF²: -2} that gives BD:BF = BF:BD\n\n\n\n005. | Angle Chasing to prove ∠(AD,BD) = ∠(CF,DF):\n| Premise ∠(BD,DF) = ∠(DF,BF) gives a linear equation with coefficients {BD: -1, BF: -1, DF: 2}\n| Premise BF ∥ CF gives a linear equation with coefficients {BF: 1, CF: -1}\n| Then {BD: 1, BF: 1, DF: -2} + -1 x {BF: 1, CF: -1}\n|    = {BD: 1, DF: -2, CF: 1}\n| Premise DF ∥ AD gives a linear equation with coefficients {AD: 1, DF: -1}\n| Then {BD: 1, DF: -2, CF: 1} + -1 x {AD: 1, DF: -1}\n|    = {BD: 1, DF: -1, CF: 1, AD: -1}\nWe are left with a linear equation with coefficients {BD: 1, DF: -1, CF: 1, AD: -1} that gives ∠(AD,BD) = ∠(CF,DF)\n\n\n\n006. | Ratio Chasing to prove AD:BD = DF:CF:\n| Premise BF = BD gives a linear equation with coefficients {BD²: 1, BF²: -1}\n| Premise BF = CF gives a linear equation with coefficients {BF²: 1, CF²: -1}\n| Then {BD²: -1, BF²: 1} + -1 x {BF²: 1, CF²: -1}\n|    = {BD²: -1, CF²: 1}\n| Premise DF = AD gives a linear equation with coefficients {AD²: 1, DF²: -1}\n| Then {BD²: -1, CF²: 1} + 1 x {AD²: 1, DF²: -1}\n|    = {BD²: -1, CF²: 1, AD²: 1, DF²: -1}\nWe are left with a linear equation with coefficients {BD²: -1, CF²: 1, AD²: 1, DF²: -1} that gives AD:BD = DF:CF\n\n\n\n011. | Angle Chasing to prove ∠(AD,AE) = ∠(DE,AD):\n| Premise ∠(AB,AD) = ∠(DF,CD) gives a linear equation with coefficients {AB: -1, AD: 1, CD: -1, DF: 1}\n| Premise AB ∥ AE gives a linear equation with coefficients {AB: 1, AE: -1}\n| Then {AB: 1, AD: -1, CD: 1, DF: -1} + -1 x {AB: 1, AE: -1}\n|    = {AD: -1, CD: 1, DF: -1, AE: 1}\n| Premise DE ∥ CD gives a linear equation with coefficients {CD: 1, DE: -1}\n| Then {AD: -1, CD: 1, DF: -1, AE: 1} + -1 x {CD: 1, DE: -1}\n|    = {AD: -1, DF: -1, AE: 1, DE: 1}\n| Premise DF ∥ AD gives a linear equation with coefficients {AD: 1, DF: -1}\n| Then {AD: -1, DF: -1, AE: 1, DE: 1} + -1 x {AD: 1, DF: -1}\n|    = {AD: -2, AE: 1, DE: 1}\nWe are left with a linear equation with coefficients {AD: -2, AE: 1, DE: 1} that gives ∠(AD,AE) = ∠(DE,AD)\n\nEnd of proof.",
+    "wall_time": 3.041,
+    "peak_memory_mb": 182.7,
+    "cpu_time": 2.93,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 2,
+      "r63": 2,
+      "r53": 2,
+      "r82": 4,
+      "AR:angle": 2,
+      "r14": 1
+    },
+    "rules_in_proof": {
+      "AR:ratio": 2,
+      "r63": 2,
+      "r53": 2,
+      "r82": 4,
+      "AR:angle": 2,
+      "r14": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.521
+  },
+  "ar_steps": [
+    {
+      "step": 0,
+      "label": "0",
+      "goal": "BD:BF = BF:BD",
+      "premises": [
+        "BF = BD"
+      ],
+      "premise_labels": [
+        "C0"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2"
+      }
+    },
+    {
+      "step": 5,
+      "label": "5",
+      "goal": "∠(AD,BD) = ∠(CF,DF)",
+      "premises": [
+        "∠(BD,DF) = ∠(DF,BF)",
+        "BF ∥ CF",
+        "DF ∥ AD"
+      ],
+      "premise_labels": [
+        "2",
+        "3",
+        "4"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "-1"
+      }
+    },
+    {
+      "step": 6,
+      "label": "6",
+      "goal": "AD:BD = DF:CF",
+      "premises": [
+        "BF = BD",
+        "BF = CF",
+        "DF = AD"
+      ],
+      "premise_labels": [
+        "C0",
+        "C3",
+        "C4"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1",
+        "2": "-1"
+      }
+    },
+    {
+      "step": 11,
+      "label": "11",
+      "goal": "∠(AD,AE) = ∠(DE,AD)",
+      "premises": [
+        "∠(AB,AD) = ∠(DF,CD)",
+        "AB ∥ AE",
+        "DE ∥ CD",
+        "DF ∥ AD"
+      ],
+      "premise_labels": [
+        "8",
+        "9",
+        "10",
+        "4"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "-1",
+        "3": "-1"
+      }
+    }
+  ]
+}

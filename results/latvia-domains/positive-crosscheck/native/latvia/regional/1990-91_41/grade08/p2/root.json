@@ -1,0 +1,316 @@
+{
+  "inputs": {
+    "name": "latvia/regional/1990-91_41/grade08/p2",
+    "arm": "root",
+    "formalization_sha256": "70e167edae3d63674dd544af283c040cb2925a1ffe0be5f7eefc1472998c318f",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- D(0.7075, 0.0421)\n- K(0.8138, 0.3530)\n- M(0.6664, 0.5971)\n- N(0.6271, 0.6622)\n- P(0.4797, 0.9063)\n\n## Assumptions:\n\n[C0] : M is the midpoint of AB\n[C1] : B, D, K are collinear\n[C2] : BK = DK\n[C3] : P is the midpoint of AC\n[C4] : N is the midpoint of CD\n[C5] : K, M, P are collinear\n\n## Numerical checks\n\n[N0] : ▲ABD has the same orientation as ▲BKM\n[N1] : A ≠ B\n[N2] : A ≠ M\n[N3] : B ≠ M\n[N4] : B ≠ D\n[N5] : B ≠ K\n[N6] : D ≠ K\n[N7] : K is to the same side of B->D as M is to A->B\n[N8] : ▲ABC has the same orientation as ▲AMP\n[N9] : A ≠ C\n[N10] : A ≠ P\n[N11] : C ≠ P\n[N12] : ▲ACD has the same orientation as ▲CNP\n[N13] : C ≠ D\n[N14] : C ≠ N\n[N15] : D ≠ N\n[N16] : ▲BCD has the same orientation as ▲DKN\n[N17] : K ≠ M\n[N18] : K ≠ P\n[N19] : M ≠ P\n[N20] : K ≠ N\n[N21] : M ≠ N\n\n\n# Goals\n\nM, N, P are collinear : Proved [40]\n\n\n# Proof:\n\n000. | M is the midpoint of AB [C0] =(r56 Properties of midpoint (coll))> A, B, M are collinear [0]\n001. | A, B, M are collinear [0], A ≠ B [N1], A ≠ M [N2], B ≠ M [N3] =(r82 Parallel from collinear)> AM ∥ AB [1]\n002. | A, B, M are collinear [0], A ≠ B [N1], A ≠ M [N2], B ≠ M [N3] =(r82 Parallel from collinear)> AM ∥ BM [2]\n003. | B, D, K are collinear [C1], B ≠ D [N4], B ≠ K [N5], D ≠ K [N6] =(r82 Parallel from collinear)> BK ∥ BD [3]\n004. | AM ∥ AB [1], AM ∥ BM [2], BK ∥ BD [3] =(AR Deduction)> ∠(AB,BD) = ∠(BM,BK) [4]\n005. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:AM = 2/1 [5]\n006. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:BM = 2/1 [6]\n007. | BK = DK [C2], AB:AM = 2/1 [5], AB:BM = 2/1 [6] =(AR Deduction)> AM:BK = BM:DK [7]\n008. | A, B, M are collinear [0], B, D, K are collinear [C1], AM:BK = BM:DK [7], K is to the same side of B->D as M is to A->B [N7] =(r71 Resolution of ratios)> AB:BD = BM:DK [8]\n009. | BK = DK [C2], AB:BD = BM:DK [8] =(AR Deduction)> AB:BD = BM:BK [9]\n010. | ∠(AB,BD) = ∠(BM,BK) [4], AB:BD = BM:BK [9], ▲ABD has the same orientation as ▲BKM [N0] =(r62 SAS Similarity of triangles (Direct))> ▲ABD ≅ ▲MBK [10]\n011. | ▲ABD has the same orientation as ▲BKM [N0], ▲ABD ≅ ▲MBK [10] =(r52 Properties of similar triangles (Direct))> ∠(AB,AD) = ∠(BM,KM) [11]\n012. | P is the midpoint of AC [C3] =(r56 Properties of midpoint (coll))> A, C, P are collinear [12]\n013. | A, C, P are collinear [12], A ≠ C [N9], A ≠ P [N10], C ≠ P [N11] =(r82 Parallel from collinear)> AC ∥ AP [13]\n014. | AC ∥ AP [13], AM ∥ AB [1] =(AR Deduction)> ∠(AB,AC) = ∠(AM,AP) [14]\n015. | P is the midpoint of AC [C3] =(r51 Midpoint splits in two)> AC:AP = 2/1 [15]\n016. | AB:AM = 2/1 [5], AC:AP = 2/1 [15] =(AR Deduction)> AB:AC = AM:AP [16]\n017. | ∠(AB,AC) = ∠(AM,AP) [14], AB:AC = AM:AP [16], ▲ABC has the same orientation as ▲AMP [N8] =(r62 SAS Similarity of triangles (Direct))> ▲ABC ≅ ▲AMP [17]\n018. | ▲ABC has the same orientation as ▲AMP [N8], ▲ABC ≅ ▲AMP [17] =(r52 Properties of similar triangles (Direct))> ∠(AB,BC) = ∠(AM,MP) [18]\n019. | A, C, P are collinear [12], A ≠ C [N9], A ≠ P [N10], C ≠ P [N11] =(r82 Parallel from collinear)> AP ∥ CP [19]\n020. | N is the midpoint of CD [C4] =(r56 Properties of midpoint (coll))> C, D, N are collinear [20]\n021. | C, D, N are collinear [20], C ≠ D [N13], C ≠ N [N14], D ≠ N [N15] =(r82 Parallel from collinear)> CN ∥ CD [21]\n022. | AC ∥ AP [13], AP ∥ CP [19], CN ∥ CD [21] =(AR Deduction)> ∠(AC,CD) = ∠(CP,CN) [22]\n023. | P is the midpoint of AC [C3] =(r51 Midpoint splits in two)> AC:CP = 2/1 [23]\n024. | N is the midpoint of CD [C4] =(r51 Midpoint splits in two)> CD:CN = 2/1 [24]\n025. | AC:CP = 2/1 [23], CD:CN = 2/1 [24] =(AR Deduction)> AC:CD = CP:CN [25]\n026. | ∠(AC,CD) = ∠(CP,CN) [22], AC:CD = CP:CN [25], ▲ACD has the same orientation as ▲CNP [N12] =(r62 SAS Similarity of triangles (Direct))> ▲ACD ≅ ▲PCN [26]\n027. | ▲ACD has the same orientation as ▲CNP [N12], ▲ACD ≅ ▲PCN [26] =(r52 Properties of similar triangles (Direct))> ∠(AC,AD) = ∠(CP,NP) [27]\n028. | B, D, K are collinear [C1], B ≠ D [N4], B ≠ K [N5], D ≠ K [N6] =(r82 Parallel from collinear)> BK ∥ DK [28]\n029. | C, D, N are collinear [20], C ≠ D [N13], C ≠ N [N14], D ≠ N [N15] =(r82 Parallel from collinear)> CN ∥ DN [29]\n030. | BK ∥ BD [3], BK ∥ DK [28], CN ∥ CD [21], CN ∥ DN [29] =(AR Deduction)> ∠(BD,CD) = ∠(DK,DN) [30]\n031. | N is the midpoint of CD [C4] =(r51 Midpoint splits in two)> CD:DN = 2/1 [31]\n032. | AB:BD = BM:DK [8], AB:BM = 2/1 [6], CD:DN = 2/1 [31] =(AR Deduction)> BD:CD = DK:DN [32]\n033. | ∠(BD,CD) = ∠(DK,DN) [30], BD:CD = DK:DN [32], ▲BCD has the same orientation as ▲DKN [N16] =(r62 SAS Similarity of triangles (Direct))> ▲BCD ≅ ▲KND [33]\n034. | ▲BCD has the same orientation as ▲DKN [N16], ▲BCD ≅ ▲KND [33] =(r52 Properties of similar triangles (Direct))> ∠(BC,BD) = ∠(KN,DK) [34]\n035. | K, M, P are collinear [C5], K ≠ M [N17], K ≠ P [N18], M ≠ P [N19] =(r82 Parallel from collinear)> KM ∥ MP [35]\n036. | ∠(AB,BC) = ∠(AM,MP) [18], ∠(BC,BD) = ∠(KN,DK) [34], AM ∥ AB [1], BK ∥ BD [3], BK ∥ DK [28], KM ∥ MP [35] =(AR Deduction)> KN ∥ KM [36]\n037. | KN ∥ KM [36] =(r28 Overlapping parallels)> K, M, N are collinear [37]\n038. | K, M, N are collinear [37], K ≠ M [N17], K ≠ N [N20], M ≠ N [N21] =(r82 Parallel from collinear)> KN ∥ MN [38]\n039. | ∠(AB,AD) = ∠(BM,KM) [11], ∠(AB,BC) = ∠(AM,MP) [18], ∠(AC,AD) = ∠(CP,NP) [27], ∠(BC,BD) = ∠(KN,DK) [34], AC ∥ AP [13], AM ∥ BM [2], AP ∥ CP [19], BK ∥ BD [3], BK ∥ DK [28], KM ∥ MP [35], KN ∥ MN [38] =(AR Deduction)> NP ∥ MN [39]\n040. | NP ∥ MN [39] =(r28 Overlapping parallels)> M, N, P are collinear [40]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove ∠(AB,BD) = ∠(BM,BK):\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Premise AM ∥ BM gives a linear equation with coefficients {AM: 1, BM: -1}\n| Then {AB: -1, AM: 1} + -1 x {AM: 1, BM: -1}\n|    = {AB: -1, BM: 1}\n| Premise BK ∥ BD gives a linear equation with coefficients {BD: 1, BK: -1}\n| Then {AB: -1, BM: 1} + 1 x {BD: 1, BK: -1}\n|    = {AB: -1, BM: 1, BD: 1, BK: -1}\nWe are left with a linear equation with coefficients {AB: -1, BM: 1, BD: 1, BK: -1} that gives ∠(AB,BD) = ∠(BM,BK)\n\n\n\n007. | Ratio Chasing to prove AM:BK = BM:DK:\n| Premise BK = DK gives a linear equation with coefficients {BK²: 1, DK²: -1}\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {AB²: 1, AM²: -1}\n| Then {BK²: -1, DK²: 1} + -1 x {AB²: 1, AM²: -1}\n|    = {BK²: -1, DK²: 1, AB²: -1, AM²: 1}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Then {BK²: -1, DK²: 1, AB²: -1, AM²: 1} + 1 x {AB²: 1, BM²: -1}\n|    = {BK²: -1, DK²: 1, AM²: 1, BM²: -1}\nWe are left with a linear equation with coefficients {BK²: -1, DK²: 1, AM²: 1, BM²: -1} that gives AM:BK = BM:DK\n\n\n\n009. | Ratio Chasing to prove AB:BD = BM:BK:\n| Premise BK = DK gives a linear equation with coefficients {BK²: 1, DK²: -1}\n| Premise AB:BD = BM:DK gives a linear equation with coefficients {AB²: 1, BD²: -1, BM²: -1, DK²: 1}\n| Then {BK²: 1, DK²: -1} + 1 x {AB²: 1, BD²: -1, BM²: -1, DK²: 1}\n|    = {BK²: 1, AB²: 1, BD²: -1, BM²: -1}\nWe are left with a linear equation with coefficients {BK²: 1, AB²: 1, BD²: -1, BM²: -1} that gives AB:BD = BM:BK\n\n\n\n014. | Angle Chasing to prove ∠(AB,AC) = ∠(AM,AP):\n| Premise AC ∥ AP gives a linear equation with coefficients {AC: 1, AP: -1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AC: 1, AP: -1} + -1 x {AB: 1, AM: -1}\n|    = {AC: 1, AP: -1, AB: -1, AM: 1}\nWe are left with a linear equation with coefficients {AC: 1, AP: -1, AB: -1, AM: 1} that gives ∠(AB,AC) = ∠(AM,AP)\n\n\n\n016. | Ratio Chasing to prove AB:AC = AM:AP:\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {AB²: 1, AM²: -1}\n| Premise AC:AP = 2/1 gives a linear equation with coefficients {AC²: 1, AP²: -1}\n| Then {AB²: 1, AM²: -1} + -1 x {AC²: 1, AP²: -1}\n|    = {AB²: 1, AM²: -1, AC²: -1, AP²: 1}\nWe are left with a linear equation with coefficients {AB²: 1, AM²: -1, AC²: -1, AP²: 1} that gives AB:AC = AM:AP\n\n\n\n022. | Angle Chasing to prove ∠(AC,CD) = ∠(CP,CN):\n| Premise AC ∥ AP gives a linear equation with coefficients {AC: 1, AP: -1}\n| Premise AP ∥ CP gives a linear equation with coefficients {AP: 1, CP: -1}\n| Then {AC: -1, AP: 1} + -1 x {AP: 1, CP: -1}\n|    = {AC: -1, CP: 1}\n| Premise CN ∥ CD gives a linear equation with coefficients {CD: 1, CN: -1}\n| Then {AC: -1, CP: 1} + 1 x {CD: 1, CN: -1}\n|    = {AC: -1, CP: 1, CD: 1, CN: -1}\nWe are left with a linear equation with coefficients {AC: -1, CP: 1, CD: 1, CN: -1} that gives ∠(AC,CD) = ∠(CP,CN)\n\n\n\n025. | Ratio Chasing to prove AC:CD = CP:CN:\n| Premise AC:CP = 2/1 gives a linear equation with coefficients {AC²: 1, CP²: -1}\n| Premise CD:CN = 2/1 gives a linear equation with coefficients {CD²: 1, CN²: -1}\n| Then {AC²: 1, CP²: -1} + -1 x {CD²: 1, CN²: -1}\n|    = {AC²: 1, CP²: -1, CD²: -1, CN²: 1}\nWe are left with a linear equation with coefficients {AC²: 1, CP²: -1, CD²: -1, CN²: 1} that gives AC:CD = CP:CN\n\n\n\n030. | Angle Chasing to prove ∠(BD,CD) = ∠(DK,DN):\n| Premise BK ∥ BD gives a linear equation with coefficients {BD: 1, BK: -1}\n| Premise BK ∥ DK gives a linear equation with coefficients {BK: 1, DK: -1}\n| Then {BD: -1, BK: 1} + -1 x {BK: 1, DK: -1}\n|    = {BD: -1, DK: 1}\n| Premise CN ∥ CD gives a linear equation with coefficients {CD: 1, CN: -1}\n| Then {BD: -1, DK: 1} + 1 x {CD: 1, CN: -1}\n|    = {BD: -1, DK: 1, CD: 1, CN: -1}\n| Premise CN ∥ DN gives a linear equation with coefficients {CN: 1, DN: -1}\n| Then {BD: -1, DK: 1, CD: 1, CN: -1} + 1 x {CN: 1, DN: -1}\n|    = {BD: -1, DK: 1, CD: 1, DN: -1}\nWe are left with a linear equation with coefficients {BD: -1, DK: 1, CD: 1, DN: -1} that gives ∠(BD,CD) = ∠(DK,DN)\n\n\n\n032. | Ratio Chasing to prove BD:CD = DK:DN:\n| Premise AB:BD = BM:DK gives a linear equation with coefficients {AB²: 1, BD²: -1, BM²: -1, DK²: 1}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Then {AB²: -1, BD²: 1, BM²: 1, DK²: -1} + 1 x {AB²: 1, BM²: -1}\n|    = {BD²: 1, DK²: -1}\n| Premise CD:DN = 2/1 gives a linear equation with coefficients {CD²: 1, DN²: -1}\n| Then {BD²: 1, DK²: -1} + -1 x {CD²: 1, DN²: -1}\n|    = {BD²: 1, DK²: -1, CD²: -1, DN²: 1}\nWe are left with a linear equation with coefficients {BD²: 1, DK²: -1, CD²: -1, DN²: 1} that gives BD:CD = DK:DN\n\n\n\n036. | Angle Chasing to prove KN ∥ KM:\n| Premise ∠(AB,BC) = ∠(AM,MP) gives a linear equation with coefficients {AB: -1, AM: 1, BC: 1, MP: -1}\n| Premise ∠(BC,BD) = ∠(KN,DK) gives a linear equation with coefficients {BC: -1, BD: 1, DK: -1, KN: 1}\n| Then {AB: 1, AM: -1, BC: -1, MP: 1} + -1 x {BC: -1, BD: 1, DK: -1, KN: 1}\n|    = {AB: 1, AM: -1, MP: 1, BD: -1, DK: 1, KN: -1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AB: 1, AM: -1, MP: 1, BD: -1, DK: 1, KN: -1} + -1 x {AB: 1, AM: -1}\n|    = {MP: 1, BD: -1, DK: 1, KN: -1}\n| Premise BK ∥ BD gives a linear equation with coefficients {BD: 1, BK: -1}\n| Then {MP: 1, BD: -1, DK: 1, KN: -1} + 1 x {BD: 1, BK: -1}\n|    = {MP: 1, DK: 1, KN: -1, BK: -1}\n| Premise BK ∥ DK gives a linear equation with coefficients {BK: 1, DK: -1}\n| Then {MP: 1, DK: 1, KN: -1, BK: -1} + 1 x {BK: 1, DK: -1}\n|    = {MP: 1, KN: -1}\n| Premise KM ∥ MP gives a linear equation with coefficients {KM: 1, MP: -1}\n| Then {MP: 1, KN: -1} + 1 x {KM: 1, MP: -1}\n|    = {KN: -1, KM: 1}\nWe are left with a linear equation with coefficients {KN: -1, KM: 1} that gives KN ∥ KM\n\n\n\n039. | Angle Chasing to prove NP ∥ MN:\n| Premise ∠(AB,AD) = ∠(BM,KM) gives a linear equation with coefficients {AB: -1, AD: 1, BM: 1, KM: -1}\n| Premise ∠(AB,BC) = ∠(AM,MP) gives a linear equation with coefficients {AB: -1, AM: 1, BC: 1, MP: -1}\n| Then {AB: 1, AD: -1, BM: -1, KM: 1} + 1 x {AB: -1, AM: 1, BC: 1, MP: -1}\n|    = {AD: -1, BM: -1, KM: 1, AM: 1, BC: 1, MP: -1}\n| Premise ∠(AC,AD) = ∠(CP,NP) gives a linear equation with coefficients {AC: -1, AD: 1, CP: 1, NP: -1}\n| Then {AD: -1, BM: -1, KM: 1, AM: 1, BC: 1, MP: -1} + 1 x {AC: -1, AD: 1, CP: 1, NP: -1}\n|    = {BM: -1, KM: 1, AM: 1, BC: 1, MP: -1, AC: -1, CP: 1, NP: -1}\n| Premise ∠(BC,BD) = ∠(KN,DK) gives a linear equation with coefficients {BC: -1, BD: 1, DK: -1, KN: 1}\n| Then {BM: -1, KM: 1, AM: 1, BC: 1, MP: -1, AC: -1, CP: 1, NP: -1} + 1 x {BC: -1, BD: 1, DK: -1, KN: 1}\n|    = {BM: -1, KM: 1, AM: 1, MP: -1, AC: -1, CP: 1, NP: -1, BD: 1, DK: -1, KN: 1}\n| Premise AC ∥ AP gives a linear equation with coefficients {AC: 1, AP: -1}\n| Then {BM: -1, KM: 1, AM: 1, MP: -1, AC: -1, CP: 1, NP: -1, BD: 1, DK: -1, KN: 1} + 1 x {AC: 1, AP: -1}\n|    = {BM: -1, KM: 1, AM: 1, MP: -1, CP: 1, NP: -1, BD: 1, DK: -1, KN: 1, AP: -1}\n| Premise AM ∥ BM gives a linear equation with coefficients {AM: 1, BM: -1}\n| Then {BM: -1, KM: 1, AM: 1, MP: -1, CP: 1, NP: -1, BD: 1, DK: -1, KN: 1, AP: -1} + -1 x {AM: 1, BM: -1}\n|    = {KM: 1, MP: -1, CP: 1, NP: -1, BD: 1, DK: -1, KN: 1, AP: -1}\n| Premise AP ∥ CP gives a linear equation with coefficients {AP: 1, CP: -1}\n| Then {KM: 1, MP: -1, CP: 1, NP: -1, BD: 1, DK: -1, KN: 1, AP: -1} + 1 x {AP: 1, CP: -1}\n|    = {KM: 1, MP: -1, NP: -1, BD: 1, DK: -1, KN: 1}\n| Premise BK ∥ BD gives a linear equation with coefficients {BD: 1, BK: -1}\n| Then {KM: 1, MP: -1, NP: -1, BD: 1, DK: -1, KN: 1} + -1 x {BD: 1, BK: -1}\n|    = {KM: 1, MP: -1, NP: -1, DK: -1, KN: 1, BK: 1}\n| Premise BK ∥ DK gives a linear equation with coefficients {BK: 1, DK: -1}\n| Then {KM: 1, MP: -1, NP: -1, DK: -1, KN: 1, BK: 1} + -1 x {BK: 1, DK: -1}\n|    = {KM: 1, MP: -1, NP: -1, KN: 1}\n| Premise KM ∥ MP gives a linear equation with coefficients {KM: 1, MP: -1}\n| Then {KM: 1, MP: -1, NP: -1, KN: 1} + -1 x {KM: 1, MP: -1}\n|    = {NP: -1, KN: 1}\n| Premise KN ∥ MN gives a linear equation with coefficients {KN: 1, MN: -1}\n| Then {NP: -1, KN: 1} + -1 x {KN: 1, MN: -1}\n|    = {NP: -1, MN: 1}\nWe are left with a linear equation with coefficients {NP: -1, MN: 1} that gives NP ∥ MN\n\nEnd of proof.",
+    "wall_time": 3.038,
+    "peak_memory_mb": 184.7,
+    "cpu_time": 2.95,
+    "depth": 0,
+    "rules_fired": {
+      "r51": 6,
+      "r56": 3,
+      "r82": 10,
+      "AR:ratio": 5,
+      "r71": 1,
+      "AR:angle": 6,
+      "r62": 4,
+      "r52": 4,
+      "r28": 2
+    },
+    "rules_in_proof": {
+      "r56": 3,
+      "r82": 10,
+      "AR:angle": 6,
+      "r51": 6,
+      "AR:ratio": 5,
+      "r71": 1,
+      "r62": 4,
+      "r52": 4,
+      "r28": 2
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.394
+  },
+  "ar_steps": [
+    {
+      "step": 4,
+      "label": "4",
+      "goal": "∠(AB,BD) = ∠(BM,BK)",
+      "premises": [
+        "AM ∥ AB",
+        "AM ∥ BM",
+        "BK ∥ BD"
+      ],
+      "premise_labels": [
+        "1",
+        "2",
+        "3"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "1"
+      }
+    },
+    {
+      "step": 7,
+      "label": "7",
+      "goal": "AM:BK = BM:DK",
+      "premises": [
+        "BK = DK",
+        "AB:AM = 2/1",
+        "AB:BM = 2/1"
+      ],
+      "premise_labels": [
+        "C2",
+        "5",
+        "6"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "-1",
+        "2": "1"
+      }
+    },
+    {
+      "step": 9,
+      "label": "9",
+      "goal": "AB:BD = BM:BK",
+      "premises": [
+        "BK = DK",
+        "AB:BD = BM:DK"
+      ],
+      "premise_labels": [
+        "C2",
+        "8"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1"
+      }
+    },
+    {
+      "step": 14,
+      "label": "14",
+      "goal": "∠(AB,AC) = ∠(AM,AP)",
+      "premises": [
+        "AC ∥ AP",
+        "AM ∥ AB"
+      ],
+      "premise_labels": [
+        "13",
+        "1"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 16,
+      "label": "16",
+      "goal": "AB:AC = AM:AP",
+      "premises": [
+        "AB:AM = 2/1",
+        "AC:AP = 2/1"
+      ],
+      "premise_labels": [
+        "5",
+        "15"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 22,
+      "label": "22",
+      "goal": "∠(AC,CD) = ∠(CP,CN)",
+      "premises": [
+        "AC ∥ AP",
+        "AP ∥ CP",
+        "CN ∥ CD"
+      ],
+      "premise_labels": [
+        "13",
+        "19",
+        "21"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1",
+        "2": "1"
+      }
+    },
+    {
+      "step": 25,
+      "label": "25",
+      "goal": "AC:CD = CP:CN",
+      "premises": [
+        "AC:CP = 2/1",
+        "CD:CN = 2/1"
+      ],
+      "premise_labels": [
+        "23",
+        "24"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 30,
+      "label": "30",
+      "goal": "∠(BD,CD) = ∠(DK,DN)",
+      "premises": [
+        "BK ∥ BD",
+        "BK ∥ DK",
+        "CN ∥ CD",
+        "CN ∥ DN"
+      ],
+      "premise_labels": [
+        "3",
+        "28",
+        "21",
+        "29"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "1",
+        "3": "-1"
+      }
+    },
+    {
+      "step": 32,
+      "label": "32",
+      "goal": "BD:CD = DK:DN",
+      "premises": [
+        "AB:BD = BM:DK",
+        "AB:BM = 2/1",
+        "CD:DN = 2/1"
+      ],
+      "premise_labels": [
+        "8",
+        "6",
+        "31"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "-1"
+      }
+    },
+    {
+      "step": 36,
+      "label": "36",
+      "goal": "KN ∥ KM",
+      "premises": [
+        "∠(AB,BC) = ∠(AM,MP)",
+        "∠(BC,BD) = ∠(KN,DK)",
+        "AM ∥ AB",
+        "BK ∥ BD",
+        "BK ∥ DK",
+        "KM ∥ MP"
+      ],
+      "premise_labels": [
+        "18",
+        "34",
+        "1",
+        "3",
+        "28",
+        "35"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "-1",
+        "2": "-1",
+        "3": "1",
+        "4": "-1",
+        "5": "-1"
+      }
+    },
+    {
+      "step": 39,
+      "label": "39",
+      "goal": "NP ∥ MN",
+      "premises": [
+        "∠(AB,AD) = ∠(BM,KM)",
+        "∠(AB,BC) = ∠(AM,MP)",
+        "∠(AC,AD) = ∠(CP,NP)",
+        "∠(BC,BD) = ∠(KN,DK)",
+        "AC ∥ AP",
+        "AM ∥ BM",
+        "AP ∥ CP",
+        "BK ∥ BD",
+        "BK ∥ DK",
+        "KM ∥ MP",
+        "KN ∥ MN"
+      ],
+      "premise_labels": [
+        "11",
+        "18",
+        "27",
+        "34",
+        "13",
+        "2",
+        "19",
+        "3",
+        "28",
+        "35",
+        "38"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "1",
+        "3": "1",
+        "4": "-1",
+        "5": "1",
+        "6": "-1",
+        "7": "-1",
+        "8": "1",
+        "9": "1",
+        "10": "1"
+      }
+    }
+  ]
+}

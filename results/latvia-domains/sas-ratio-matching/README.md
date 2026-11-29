@@ -28,6 +28,8 @@ The four successful original-goal records with the alternate index report a self
 
 Normalize $H=(0,0)$, $B=(-1,0)$, $C=(1,0)$ and $A=(0,t)$ for $t>0$. Let $u=1+t^2$. Orthogonal projection gives $E=(t^2,t)/u$ and $O=E/2$. The rotation $R(x,y)=(-y,x)$ followed by scaling by $2/t$ sends $\overrightarrow{HA}$ to $\overrightarrow{CB}$ and $\overrightarrow{HO}$ to $\overrightarrow{CE}$. Both pairs have positive lengths and form noncollinear triangles for $t>0$. This proves the similarity in the required correspondence and also sends $\overrightarrow{AO}$ to $\overrightarrow{BE}$. A quarter-turn makes these two vectors perpendicular. A reflection of the initial drawing preserves the angle and similarity statements.
 
+The separate audit of the 25-step reconstruction found eight algebraic steps. Two follow from the equations on the printed line, five are outside their linear span, and one needs an additional angle-branch condition. The corrected traceback therefore gives an acyclic transcript with outstanding justification requirements. [Step-by-step audit](../printed-ar-audit/reconstructed.json)
+
 ## Reproduce
 
 Run with the matched Python dependencies described in the archived records. Each command saves individual measurements, including the source hashes, affinity, niceness and thread limits. Supply logical CPUs appropriate for the host.

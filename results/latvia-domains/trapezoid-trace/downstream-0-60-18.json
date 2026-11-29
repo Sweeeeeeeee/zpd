@@ -1,0 +1,256 @@
+{
+  "inputs": {
+    "native_sha256": "aade858e744159c876363be38df949618e987cef30c403ed4faab0fc1ad983ed",
+    "engine_sha256": "44a31f87d0e80f36b552f4a869e9f01c2d45400411c51cfe01ed2fc22d4be7d9",
+    "seed": 0,
+    "seconds": 60,
+    "problem": "a b c = triangle a b c; d = on_pline d a b c; k = on_line k a c, on_line k b d; e = on_line e a b, on_pline e k b c; h = foot h d c e; m = on_line m c e, on_line m a d ? cong a h a d",
+    "rule_ids": [
+      "r19",
+      "r28",
+      "r54",
+      "r82"
+    ],
+    "supplied_native_steps": [
+      18
+    ],
+    "affinity": [
+      2
+    ],
+    "nice": -4
+  },
+  "result": {
+    "outcome": "solved",
+    "runtime_s": 59.066,
+    "proof": null,
+    "proof_error": "Traceback cycle: DH ⟂ HM -> DH ⟂ HM",
+    "graph_size": 1627,
+    "rule_counts": {
+      "other": 19,
+      "AR:angle": 1589,
+      "AR:ratio": 2,
+      "r28": 2,
+      "r54": 1,
+      "r82": 12,
+      "r19": 2
+    },
+    "facts": [
+      {
+        "step": 0,
+        "text": "para b k d k",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "r82"
+      },
+      {
+        "step": 1,
+        "text": "eqangle a d d k b c b k",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "AR:angle"
+      },
+      {
+        "step": 2,
+        "text": "para c k a k",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "r82"
+      },
+      {
+        "step": 3,
+        "text": "eqangle a k d k c k b k",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "AR:angle"
+      },
+      {
+        "step": 4,
+        "text": "simtri a d k c b k",
+        "numerically_true": true,
+        "stored": false,
+        "available": false,
+        "justification": null
+      },
+      {
+        "step": 5,
+        "text": "eqratio a d a k b c c k",
+        "numerically_true": true,
+        "stored": false,
+        "available": false,
+        "justification": null
+      },
+      {
+        "step": 6,
+        "text": "para a e b e",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "r82"
+      },
+      {
+        "step": 7,
+        "text": "para e m c e",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "AR:angle"
+      },
+      {
+        "step": 8,
+        "text": "eqangle a e e m b e c e",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "AR:angle"
+      },
+      {
+        "step": 9,
+        "text": "para a m a d",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "r82"
+      },
+      {
+        "step": 10,
+        "text": "eqangle a m e m b c c e",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "AR:angle"
+      },
+      {
+        "step": 11,
+        "text": "simtri a e m b e c",
+        "numerically_true": true,
+        "stored": false,
+        "available": false,
+        "justification": null
+      },
+      {
+        "step": 12,
+        "text": "eqratio a e a m b e b c",
+        "numerically_true": true,
+        "stored": false,
+        "available": false,
+        "justification": null
+      },
+      {
+        "step": 13,
+        "text": "eqratio a e b e e m c e",
+        "numerically_true": true,
+        "stored": false,
+        "available": false,
+        "justification": null
+      },
+      {
+        "step": 14,
+        "text": "eqratio a k c k d k b k",
+        "numerically_true": true,
+        "stored": false,
+        "available": false,
+        "justification": null
+      },
+      {
+        "step": 15,
+        "text": "para a d d m",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "r82"
+      },
+      {
+        "step": 16,
+        "text": "para d m e k",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "AR:angle"
+      },
+      {
+        "step": 17,
+        "text": "eqratio b k c e d k e m",
+        "numerically_true": true,
+        "stored": false,
+        "available": false,
+        "justification": null
+      },
+      {
+        "step": 18,
+        "text": "cong a m a d",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": null
+      },
+      {
+        "step": 19,
+        "text": "midp a d m",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "r54"
+      },
+      {
+        "step": 20,
+        "text": "para c h c e",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "AR:angle"
+      },
+      {
+        "step": 21,
+        "text": "para c h e h",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "AR:angle"
+      },
+      {
+        "step": 22,
+        "text": "para e m e h",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "AR:angle"
+      },
+      {
+        "step": 23,
+        "text": "coll e h m",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "r28"
+      },
+      {
+        "step": 24,
+        "text": "para h m e h",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "AR:angle"
+      },
+      {
+        "step": 25,
+        "text": "perp d h h m",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "AR:angle"
+      },
+      {
+        "step": 26,
+        "text": "cong a d a h",
+        "numerically_true": true,
+        "stored": true,
+        "available": true,
+        "justification": "r19"
+      }
+    ]
+  }
+}

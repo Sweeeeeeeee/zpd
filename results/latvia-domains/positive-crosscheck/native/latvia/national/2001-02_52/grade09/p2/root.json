@@ -1,0 +1,146 @@
+{
+  "inputs": {
+    "name": "latvia/national/2001-02_52/grade09/p2",
+    "arm": "root",
+    "formalization_sha256": "771f2894a187eb91aefa1723a385f3482547f2bd50fc74176f55652fa9e53ad6",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(1.2510, -1.1853)\n- B(2.2391, 0.6277)\n- C(-3.2284, 3.1681)\n- D(-3.9374, 1.6421)\n- H(1.9601, 0.3406)\n- O(-0.8492, 1.1349)\n\n## Assumptions:\n\n[C0] : O is the circumcenter of the circle ●ABC\n[C1] : BO = DO\n[C2] : B, D, O are collinear\n[C3] : AH ⟂ BC\n[C4] : AB ⟂ CH\n\n## Numerical checks\n\n[N0] : B ≠ D\n[N1] : B ≠ O\n[N2] : D ≠ O\n[N3] : ▲ABO has the same orientation as ▲ABO\n\n\n# Goals\n\nCD ∥ AH : Proved [5]\nCH ∥ AD : Proved [12]\n\n\n# Proof:\n\n000. | O is the circumcenter of the circle ●ABC [C0] =(r72 Disassembling a circle)> CO = BO [0]\n001. | CO = BO [0] =(r13 Isosceles triangle equal angles)> ∠(BC,BO) = ∠(CO,BC) [1]\n002. | BO = DO [C1], CO = BO [0] =(AR Deduction)> CO = DO [2]\n003. | CO = DO [2] =(r13 Isosceles triangle equal angles)> ∠(CD,CO) = ∠(DO,CD) [3]\n004. | B, D, O are collinear [C2], B ≠ D [N0], B ≠ O [N1], D ≠ O [N2] =(r82 Parallel from collinear)> BO ∥ DO [4]\n005. | ∠(BC,BO) = ∠(CO,BC) [1], ∠(CD,CO) = ∠(DO,CD) [3], BO ∥ DO [4], AH ⟂ BC [C3] =(AR Deduction)> CD ∥ AH [5]\n006. | O is the circumcenter of the circle ●ABC [C0] =(r72 Disassembling a circle)> BO = AO [6]\n007. | BO = AO [6] =(AR Deduction)> AO:BO = BO:AO [7]\n008. | ∠(AO,BO) = ∠(AO,BO) [T0], AO:BO = BO:AO [7], ▲ABO has the same orientation as ▲ABO [N3] =(r63 SAS Similarity of triangles (Reverse))> ▲ABO ≅ ▲BAO [8]\n009. | ▲ABO has the same orientation as ▲ABO [N3], ▲ABO ≅ ▲BAO [8] =(r53 Properties of similar triangles (Reverse))> ∠(AB,AO) = ∠(BO,AB) [9]\n010. | BO = AO [6], BO = DO [C1] =(AR Deduction)> DO = AO [10]\n011. | DO = AO [10] =(r13 Isosceles triangle equal angles)> ∠(AD,AO) = ∠(DO,AD) [11]\n012. | ∠(AB,AO) = ∠(BO,AB) [9], ∠(AD,AO) = ∠(DO,AD) [11], BO ∥ DO [4], AB ⟂ CH [C4] =(AR Deduction)> CH ∥ AD [12]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Ratio Chasing to prove CO = DO:\n| Premise BO = DO gives a linear equation with coefficients {BO²: 1, DO²: -1}\n| Premise CO = BO gives a linear equation with coefficients {BO²: 1, CO²: -1}\n| Then {BO²: 1, DO²: -1} + -1 x {BO²: 1, CO²: -1}\n|    = {DO²: -1, CO²: 1}\nWe are left with a linear equation with coefficients {DO²: -1, CO²: 1} that gives CO = DO\n\n\n\n005. | Angle Chasing to prove CD ∥ AH:\n| Premise ∠(BC,BO) = ∠(CO,BC) gives a linear equation with coefficients {BC: -2, BO: 1, CO: 1}\n| Premise ∠(CD,CO) = ∠(DO,CD) gives a linear equation with coefficients {CD: -2, CO: 1, DO: 1}\n| Then {BC: 1, BO: -1/2, CO: -1/2} + 1/2 x {CD: -2, CO: 1, DO: 1}\n|    = {BC: 1, BO: -1/2, CD: -1, DO: 1/2}\n| Premise BO ∥ DO gives a linear equation with coefficients {BO: 1, DO: -1}\n| Then {BC: 1, BO: -1/2, CD: -1, DO: 1/2} + 1/2 x {BO: 1, DO: -1}\n|    = {BC: 1, CD: -1}\n| Premise AH ⟂ BC gives a linear equation with coefficients {AH: 1, BC: -1}\n| Then {BC: 1, CD: -1} + 1 x {AH: 1, BC: -1}\n|    = {CD: -1, AH: 1}\nWe are left with a linear equation with coefficients {CD: -1, AH: 1} that gives CD ∥ AH\n\n\n\n007. | Ratio Chasing to prove AO:BO = BO:AO:\n| Premise BO = AO gives a linear equation with coefficients {AO²: 1, BO²: -1}\nWe are left with a linear equation with coefficients {AO²: 2, BO²: -2} that gives AO:BO = BO:AO\n\n\n\n010. | Ratio Chasing to prove DO = AO:\n| Premise BO = AO gives a linear equation with coefficients {AO²: 1, BO²: -1}\n| Premise BO = DO gives a linear equation with coefficients {BO²: 1, DO²: -1}\n| Then {AO²: 1, BO²: -1} + 1 x {BO²: 1, DO²: -1}\n|    = {AO²: 1, DO²: -1}\nWe are left with a linear equation with coefficients {AO²: 1, DO²: -1} that gives DO = AO\n\n\n\n012. | Angle Chasing to prove CH ∥ AD:\n| Premise ∠(AB,AO) = ∠(BO,AB) gives a linear equation with coefficients {AB: -2, AO: 1, BO: 1}\n| Premise ∠(AD,AO) = ∠(DO,AD) gives a linear equation with coefficients {AD: -2, AO: 1, DO: 1}\n| Then {AB: -1, AO: 1/2, BO: 1/2} + -1/2 x {AD: -2, AO: 1, DO: 1}\n|    = {AB: -1, BO: 1/2, AD: 1, DO: -1/2}\n| Premise BO ∥ DO gives a linear equation with coefficients {BO: 1, DO: -1}\n| Then {AB: -1, BO: 1/2, AD: 1, DO: -1/2} + -1/2 x {BO: 1, DO: -1}\n|    = {AB: -1, AD: 1}\n| Premise AB ⟂ CH gives a linear equation with coefficients {AB: 1, CH: -1}\n| Then {AB: -1, AD: 1} + 1 x {AB: 1, CH: -1}\n|    = {AD: 1, CH: -1}\nWe are left with a linear equation with coefficients {AD: 1, CH: -1} that gives CH ∥ AD\n\nEnd of proof.",
+    "wall_time": 2.838,
+    "peak_memory_mb": 182.4,
+    "cpu_time": 2.8,
+    "depth": 0,
+    "rules_fired": {
+      "r82": 1,
+      "r72": 2,
+      "AR:ratio": 3,
+      "r13": 3,
+      "AR:angle": 2,
+      "r63": 1,
+      "r53": 1
+    },
+    "rules_in_proof": {
+      "r72": 2,
+      "r13": 3,
+      "AR:ratio": 3,
+      "r82": 1,
+      "AR:angle": 2,
+      "r63": 1,
+      "r53": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.368
+  },
+  "ar_steps": [
+    {
+      "step": 2,
+      "label": "2",
+      "goal": "CO = DO",
+      "premises": [
+        "BO = DO",
+        "CO = BO"
+      ],
+      "premise_labels": [
+        "C1",
+        "0"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1"
+      }
+    },
+    {
+      "step": 5,
+      "label": "5",
+      "goal": "CD ∥ AH",
+      "premises": [
+        "∠(BC,BO) = ∠(CO,BC)",
+        "∠(CD,CO) = ∠(DO,CD)",
+        "BO ∥ DO",
+        "AH ⟂ BC"
+      ],
+      "premise_labels": [
+        "1",
+        "3",
+        "4",
+        "C3"
+      ],
+      "status": "requires_angle_branch",
+      "weights": null
+    },
+    {
+      "step": 7,
+      "label": "7",
+      "goal": "AO:BO = BO:AO",
+      "premises": [
+        "BO = AO"
+      ],
+      "premise_labels": [
+        "6"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2"
+      }
+    },
+    {
+      "step": 10,
+      "label": "10",
+      "goal": "DO = AO",
+      "premises": [
+        "BO = AO",
+        "BO = DO"
+      ],
+      "premise_labels": [
+        "6",
+        "C1"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 12,
+      "label": "12",
+      "goal": "CH ∥ AD",
+      "premises": [
+        "∠(AB,AO) = ∠(BO,AB)",
+        "∠(AD,AO) = ∠(DO,AD)",
+        "BO ∥ DO",
+        "AB ⟂ CH"
+      ],
+      "premise_labels": [
+        "9",
+        "11",
+        "4",
+        "C4"
+      ],
+      "status": "requires_angle_branch",
+      "weights": null
+    }
+  ]
+}

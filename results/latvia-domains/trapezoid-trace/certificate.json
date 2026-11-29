@@ -1,0 +1,405 @@
+{
+  "native_sha256": "aade858e744159c876363be38df949618e987cef30c403ed4faab0fc1ad983ed",
+  "native_ar_steps": [
+    {
+      "step": 1,
+      "label": "1",
+      "goal": "∠(AD,DK) = ∠(BC,BK)",
+      "premises": [
+        "AD ∥ BC",
+        "BK ∥ DK"
+      ],
+      "premise_labels": [
+        "C1",
+        "0"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1"
+      }
+    },
+    {
+      "step": 3,
+      "label": "3",
+      "goal": "∠(AK,DK) = ∠(CK,BK)",
+      "premises": [
+        "BK ∥ DK",
+        "CK ∥ AK"
+      ],
+      "premise_labels": [
+        "0",
+        "2"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 8,
+      "label": "8",
+      "goal": "∠(AE,EM) = ∠(BE,CE)",
+      "premises": [
+        "AE ∥ BE",
+        "EM ∥ CE"
+      ],
+      "premise_labels": [
+        "6",
+        "7"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 10,
+      "label": "10",
+      "goal": "∠(AM,EM) = ∠(BC,CE)",
+      "premises": [
+        "AD ∥ BC",
+        "AM ∥ AD",
+        "EM ∥ CE"
+      ],
+      "premise_labels": [
+        "C1",
+        "9",
+        "7"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1",
+        "2": "-1"
+      }
+    },
+    {
+      "step": 16,
+      "label": "16",
+      "goal": "DM ∥ EK",
+      "premises": [
+        "AD ∥ BC",
+        "AD ∥ DM",
+        "BC ∥ EK"
+      ],
+      "premise_labels": [
+        "C1",
+        "15",
+        "C6"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1",
+        "2": "1"
+      }
+    },
+    {
+      "step": 18,
+      "label": "18",
+      "goal": "AM = AD",
+      "premises": [
+        "AD:AK = BC:CK",
+        "AE:AM = BE:BC",
+        "AE:BE = EM:CE",
+        "AK:CK = DK:BK",
+        "BK:CE = DK:EM"
+      ],
+      "premise_labels": [
+        "5",
+        "12",
+        "13",
+        "14",
+        "17"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "-1",
+        "2": "1",
+        "3": "-1",
+        "4": "1"
+      }
+    },
+    {
+      "step": 22,
+      "label": "22",
+      "goal": "EM ∥ EH",
+      "premises": [
+        "CH ∥ CE",
+        "CH ∥ EH",
+        "EM ∥ CE"
+      ],
+      "premise_labels": [
+        "20",
+        "21",
+        "7"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "1"
+      }
+    },
+    {
+      "step": 25,
+      "label": "25",
+      "goal": "DH ⟂ HM",
+      "premises": [
+        "CH ∥ CE",
+        "CH ∥ EH",
+        "HM ∥ EH",
+        "CE ⟂ DH"
+      ],
+      "premise_labels": [
+        "20",
+        "21",
+        "24",
+        "C8"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "-1",
+        "3": "-1",
+        "whole_pi": "-1"
+      }
+    }
+  ],
+  "ratio_step": {
+    "step": 18,
+    "label": "18",
+    "goal": "AM = AD",
+    "premises": [
+      "AD:AK = BC:CK",
+      "AE:AM = BE:BC",
+      "AE:BE = EM:CE",
+      "AK:CK = DK:BK",
+      "BK:CE = DK:EM"
+    ],
+    "premise_labels": [
+      "5",
+      "12",
+      "13",
+      "14",
+      "17"
+    ],
+    "status": "certified",
+    "weights": {
+      "0": "-1",
+      "1": "-1",
+      "2": "1",
+      "3": "-1",
+      "4": "1"
+    }
+  },
+  "ratio_leave_one_out": {
+    "AD:AK = BC:CK": "outside_span",
+    "AE:AM = BE:BC": "outside_span",
+    "AE:BE = EM:CE": "outside_span",
+    "AK:CK = DK:BK": "outside_span",
+    "BK:CE = DK:EM": "outside_span"
+  },
+  "affine_positions": {
+    "C": "t U + V",
+    "K": "C/(t+1)",
+    "E": "V/(t+1)",
+    "M": "-U",
+    "H": "M + 2 (U·W)/(W·W) W",
+    "W": "E-M"
+  },
+  "conditions": [
+    "U,V independent",
+    "t != 0",
+    "t != -1"
+  ],
+  "residuals": {
+    "K_on_AC": "0",
+    "K_on_BD": "0",
+    "EK_parallel_BC": "0",
+    "M_on_CE": "0",
+    "M_on_AD": "0",
+    "H_on_CE": "0",
+    "DH_perpendicular_CE": "0",
+    "AH_squared_minus_AD_squared": "0"
+  },
+  "python_reconstructed": {
+    "0": {
+      "record_sha256": "a1a41c712984455f000c6b2d46f7f417d7ec3b32f8943bc38296d0c73145576e",
+      "replacements": [
+        {
+          "fact": "DH ⟂ HM",
+          "previous_premises": [
+            "CE ⟂ DH",
+            "DH ⟂ HM"
+          ],
+          "verified_assumptions": [
+            "C, E, H are collinear",
+            "C, E, M are collinear",
+            "CE ⟂ DH"
+          ],
+          "drawing_distinctness": [
+            "C ≠ D",
+            "C ≠ E",
+            "C ≠ H",
+            "C ≠ M",
+            "D ≠ E",
+            "D ≠ H",
+            "D ≠ M",
+            "E ≠ H",
+            "E ≠ M",
+            "H ≠ M"
+          ]
+        }
+      ],
+      "algebra": [
+        {
+          "step": 2,
+          "label": "2",
+          "goal": "∠(AD,DK) = ∠(BC,BK)",
+          "premises": [
+            "AD ∥ BC",
+            "BK ∥ BD",
+            "DK ∥ BD"
+          ],
+          "premise_labels": [
+            "C1",
+            "0",
+            "1"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "1",
+            "1": "1",
+            "2": "-1"
+          }
+        },
+        {
+          "step": 4,
+          "label": "4",
+          "goal": "∠(AK,DK) = ∠(CK,BK)",
+          "premises": [
+            "BK ∥ BD",
+            "CK ∥ AK",
+            "DK ∥ BD"
+          ],
+          "premise_labels": [
+            "0",
+            "3",
+            "1"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "1",
+            "1": "-1",
+            "2": "-1"
+          }
+        },
+        {
+          "step": 7,
+          "label": "7",
+          "goal": "AM = AD",
+          "premises": [
+            "AD:AK = BC:CK"
+          ],
+          "premise_labels": [
+            "6"
+          ],
+          "status": "outside_span",
+          "weights": null
+        }
+      ]
+    },
+    "4": {
+      "record_sha256": "2d783a4614221bb2b8f28b9219b05c6e8643ce83fdbd6bb95f07c7bcfd96fa1b",
+      "replacements": [
+        {
+          "fact": "DH ⟂ HM",
+          "previous_premises": [
+            "CE ⟂ DH",
+            "DH ⟂ HM"
+          ],
+          "verified_assumptions": [
+            "C, E, H are collinear",
+            "C, E, M are collinear",
+            "CE ⟂ DH"
+          ],
+          "drawing_distinctness": [
+            "C ≠ D",
+            "C ≠ E",
+            "C ≠ H",
+            "C ≠ M",
+            "D ≠ E",
+            "D ≠ H",
+            "D ≠ M",
+            "E ≠ H",
+            "E ≠ M",
+            "H ≠ M"
+          ]
+        }
+      ],
+      "algebra": [
+        {
+          "step": 2,
+          "label": "2",
+          "goal": "∠(AD,DK) = ∠(BC,BK)",
+          "premises": [
+            "AD ∥ BC",
+            "BK ∥ BD",
+            "DK ∥ BD"
+          ],
+          "premise_labels": [
+            "C1",
+            "0",
+            "1"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "1",
+            "1": "1",
+            "2": "-1"
+          }
+        },
+        {
+          "step": 4,
+          "label": "4",
+          "goal": "∠(AK,DK) = ∠(CK,BK)",
+          "premises": [
+            "BK ∥ BD",
+            "CK ∥ AK",
+            "DK ∥ BD"
+          ],
+          "premise_labels": [
+            "0",
+            "3",
+            "1"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "1",
+            "1": "-1",
+            "2": "-1"
+          }
+        },
+        {
+          "step": 7,
+          "label": "7",
+          "goal": "AM = AD",
+          "premises": [
+            "AD:AK = BC:CK"
+          ],
+          "premise_labels": [
+            "6"
+          ],
+          "status": "outside_span",
+          "weights": null
+        }
+      ]
+    }
+  }
+}

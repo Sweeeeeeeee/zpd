@@ -1,0 +1,49 @@
+{
+  "name": "latvia/national/1978-79_29/extra/grade10/p5",
+  "text_sha256": "223e8b22cea985f5c6f0c146ceb1cb4c1cf36d99c6814acf5d2db6d8c698391f",
+  "check_seeds": [
+    0,
+    1
+  ],
+  "affine_definitions": [
+    "midpoint b1 a1 c1",
+    "midpoint b2 a2 c2",
+    "midpoint p a1 a2",
+    "midpoint q b1 b2",
+    "midpoint r c1 c2"
+  ],
+  "primitive_assumptions": [
+    "diff a1 a2",
+    "diff a1 c1",
+    "diff a2 c2",
+    "diff b1 b2",
+    "diff c1 c2",
+    "midp b1 a1 c1",
+    "midp b2 a2 c2",
+    "midp p a1 a2",
+    "midp q b1 b2",
+    "midp r c1 c2"
+  ],
+  "goals": {
+    "coll p q r": {
+      "area": [
+        {}
+      ],
+      "area_and_metric": [
+        {}
+      ]
+    }
+  },
+  "complete": {
+    "area": true,
+    "area_and_metric": true
+  },
+  "negative_control": {
+    "points": [
+      "a1",
+      "a2"
+    ],
+    "derived": false
+  },
+  "single_row_ablation": {}
+}

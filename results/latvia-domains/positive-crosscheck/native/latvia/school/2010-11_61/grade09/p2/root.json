@@ -1,0 +1,100 @@
+{
+  "inputs": {
+    "name": "latvia/school/2010-11_61/grade09/p2",
+    "arm": "root",
+    "formalization_sha256": "74538956e04087ccf21f147d599ce64baf5bee09aa97038c80fe09db4811a70a",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.8721, -0.2123)\n- B(0.2739, -0.4604)\n- C(-0.9181, -0.9669)\n- L(0.7753, -1.6546)\n- M(-0.3221, -0.7137)\n- C₁(1.4702, 0.0359)\n\n## Assumptions:\n\n[C0] : BC₁ = BC\n[C1] : A, B, C₁ are collinear\n[C2] : M is the midpoint of BC\n[C3] : AM ⟂ BL\n[C4] : BL ⟂ CC₁\n\n## Numerical checks\n\n[N0] : ▲BCC₁ has the same orientation as ▲BCC₁\n[N1] : A ≠ B\n[N2] : A ≠ C₁\n[N3] : B ≠ C₁\n[N4] : B ≠ C\n[N5] : B ≠ M\n[N6] : C ≠ M\n[N7] : A, B, M are not collinear\n\n\n# Goals\n\nBM = AB : Proved [7]\n\n\n# Proof:\n\n000. | BC₁ = BC [C0] =(AR Deduction)> BC:BC₁ = BC₁:BC [0]\n001. | ∠(BC,BC₁) = ∠(BC,BC₁) [T0], BC:BC₁ = BC₁:BC [0], ▲BCC₁ has the same orientation as ▲BCC₁ [N0] =(r63 SAS Similarity of triangles (Reverse))> ▲BCC₁ ≅ ▲BC₁C [1]\n002. | ▲BCC₁ has the same orientation as ▲BCC₁ [N0], ▲BCC₁ ≅ ▲BC₁C [1] =(r53 Properties of similar triangles (Reverse))> ∠(BC,CC₁) = ∠(CC₁,BC₁) [2]\n003. | A, B, C₁ are collinear [C1], A ≠ B [N1], A ≠ C₁ [N2], B ≠ C₁ [N3] =(r82 Parallel from collinear)> AB ∥ BC₁ [3]\n004. | M is the midpoint of BC [C2] =(r56 Properties of midpoint (coll))> B, C, M are collinear [4]\n005. | B, C, M are collinear [4], B ≠ C [N4], B ≠ M [N5], C ≠ M [N6] =(r82 Parallel from collinear)> BM ∥ BC [5]\n006. | ∠(BC,CC₁) = ∠(CC₁,BC₁) [2], AB ∥ BC₁ [3], BM ∥ BC [5], AM ⟂ BL [C3], BL ⟂ CC₁ [C4] =(AR Deduction)> ∠(AB,AM) = ∠(AM,BM) [6]\n007. | ∠(AB,AM) = ∠(AM,BM) [6], A, B, M are not collinear [N7] =(r14 Equal base angles imply isosceles)> BM = AB [7]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove BC:BC₁ = BC₁:BC:\n| Premise BC₁ = BC gives a linear equation with coefficients {BC²: 1, BC1²: -1}\nWe are left with a linear equation with coefficients {BC²: 2, BC1²: -2} that gives BC:BC₁ = BC₁:BC\n\n\n\n006. | Angle Chasing to prove ∠(AB,AM) = ∠(AM,BM):\n| Premise ∠(BC,CC₁) = ∠(CC₁,BC₁) gives a linear equation with coefficients {BC: -1, BC1: -1, CC1: 2}\n| Premise AB ∥ BC₁ gives a linear equation with coefficients {AB: 1, BC1: -1}\n| Then {BC: 1, BC1: 1, CC1: -2} + 1 x {AB: 1, BC1: -1}\n|    = {BC: 1, CC1: -2, AB: 1}\n| Premise BM ∥ BC gives a linear equation with coefficients {BC: 1, BM: -1}\n| Then {BC: 1, CC1: -2, AB: 1} + -1 x {BC: 1, BM: -1}\n|    = {CC1: -2, AB: 1, BM: 1}\n| Premise AM ⟂ BL gives a linear equation with coefficients {AM: 1, BL: -1}\n| Then {CC1: -2, AB: 1, BM: 1} + -2 x {AM: 1, BL: -1}\n|    = {CC1: -2, AB: 1, BM: 1, AM: -2, BL: 2}\n| Premise BL ⟂ CC₁ gives a linear equation with coefficients {BL: 1, CC1: -1}\n| Then {CC1: -2, AB: 1, BM: 1, AM: -2, BL: 2} + -2 x {BL: 1, CC1: -1}\n|    = {AB: 1, BM: 1, AM: -2}\nWe are left with a linear equation with coefficients {AB: 1, BM: 1, AM: -2} that gives ∠(AB,AM) = ∠(AM,BM)\n\nEnd of proof.",
+    "wall_time": 2.933,
+    "peak_memory_mb": 183.2,
+    "cpu_time": 2.86,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 1,
+      "r63": 1,
+      "r53": 1,
+      "r56": 1,
+      "r82": 2,
+      "AR:angle": 1,
+      "r14": 1
+    },
+    "rules_in_proof": {
+      "AR:ratio": 1,
+      "r63": 1,
+      "r53": 1,
+      "r82": 2,
+      "r56": 1,
+      "AR:angle": 1,
+      "r14": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.398
+  },
+  "ar_steps": [
+    {
+      "step": 0,
+      "label": "0",
+      "goal": "BC:BC₁ = BC₁:BC",
+      "premises": [
+        "BC₁ = BC"
+      ],
+      "premise_labels": [
+        "C0"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2"
+      }
+    },
+    {
+      "step": 6,
+      "label": "6",
+      "goal": "∠(AB,AM) = ∠(AM,BM)",
+      "premises": [
+        "∠(BC,CC₁) = ∠(CC₁,BC₁)",
+        "AB ∥ BC₁",
+        "BM ∥ BC",
+        "AM ⟂ BL",
+        "BL ⟂ CC₁"
+      ],
+      "premise_labels": [
+        "2",
+        "3",
+        "5",
+        "C3",
+        "C4"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1",
+        "2": "1",
+        "3": "-2",
+        "4": "-2",
+        "whole_pi": "-2"
+      }
+    }
+  ]
+}

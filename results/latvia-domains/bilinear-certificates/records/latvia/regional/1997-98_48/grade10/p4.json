@@ -1,0 +1,78 @@
+{
+  "name": "latvia/regional/1997-98_48/grade10/p4",
+  "text_sha256": "7d91a60b8294f23072adc3f8bbe1247f27328a67a5713d9f48651ada41e6921d",
+  "check_seeds": [
+    0,
+    1
+  ],
+  "affine_definitions": [
+    "trisegment p q b c",
+    "midpoint m a b",
+    "mirror b2 c b",
+    "midpoint n c d"
+  ],
+  "primitive_assumptions": [
+    "coll a q s",
+    "coll b b2 c",
+    "coll b c p",
+    "coll b c q",
+    "coll c m s",
+    "coll d p s",
+    "cong b b2 b c",
+    "cong b p p q",
+    "cong c q p q",
+    "diff a b",
+    "diff a q",
+    "diff b c",
+    "diff b c",
+    "diff b s",
+    "diff c d",
+    "diff c m",
+    "diff p s",
+    "midp m a b",
+    "midp n c d",
+    "ncoll b b2 s",
+    "para b s b2 d",
+    "rconst b c b p 3/1"
+  ],
+  "goals": {
+    "para a b c d": {
+      "area": [
+        null
+      ],
+      "area_and_metric": [
+        null
+      ]
+    },
+    "para a d b c": {
+      "area": [
+        {
+          "coll a q s [0]": "3",
+          "coll c m s [0]": "6",
+          "coll d p s [0]": "3",
+          "para b s b2 d [0]": "-3"
+        }
+      ],
+      "area_and_metric": [
+        {
+          "coll a q s [0]": "3",
+          "coll c m s [0]": "6",
+          "coll d p s [0]": "3",
+          "para b s b2 d [0]": "-3"
+        }
+      ]
+    }
+  },
+  "complete": {
+    "area": false,
+    "area_and_metric": false
+  },
+  "negative_control": {
+    "points": [
+      "a",
+      "b"
+    ],
+    "derived": false
+  },
+  "single_row_ablation": {}
+}

@@ -1,0 +1,56 @@
+{
+  "name": "latvia/national/1977-78_28/grade08/p3",
+  "text_sha256": "594253074cdf8d41789c12a89378b7fe384cc8ea813274f21ca89e9bf2081a91",
+  "check_seeds": [
+    0,
+    1
+  ],
+  "affine_definitions": [
+    "midpoint m1 a1 b1",
+    "midpoint m2 a2 b2"
+  ],
+  "primitive_assumptions": [
+    "coll a1 a2 o",
+    "coll b1 b2 o",
+    "diff a1 b1",
+    "diff a1 b1",
+    "diff a1 o",
+    "diff a2 b2",
+    "diff b1 o",
+    "midp m1 a1 b1",
+    "midp m2 a2 b2",
+    "ncoll a1 a2 b1",
+    "para a1 b1 a2 b2",
+    "perp a1 o b1 o"
+  ],
+  "goals": {
+    "coll m1 m2 o": {
+      "area": [
+        {
+          "coll a1 a2 o [0]": "1/2",
+          "coll b1 b2 o [0]": "1/2",
+          "para a1 b1 a2 b2 [0]": "-1/4"
+        }
+      ],
+      "area_and_metric": [
+        {
+          "coll a1 a2 o [0]": "1/2",
+          "coll b1 b2 o [0]": "1/2",
+          "para a1 b1 a2 b2 [0]": "-1/4"
+        }
+      ]
+    }
+  },
+  "complete": {
+    "area": true,
+    "area_and_metric": true
+  },
+  "negative_control": {
+    "points": [
+      "a1",
+      "a2"
+    ],
+    "derived": false
+  },
+  "single_row_ablation": {}
+}

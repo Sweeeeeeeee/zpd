@@ -1,0 +1,96 @@
+{
+  "inputs": {
+    "name": "latvia/school/1987-88_38/grade07/p2",
+    "arm": "root",
+    "formalization_sha256": "dc2021807cc659a60b0d4d5d767143cf89de7f1b838665ade67c90fd593d3ffd",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-0.4166, -2.1611)\n- D(-0.4318, -1.1644)\n\n## Assumptions:\n\n[C0] : ∠(AC,AD) = ∠(CD,AC)\n[C1] : AB = BC\n[C2] : AD = CD\n\n## Numerical checks\n\n[N0] : ▲ABD has the same orientation as ▲BCD\n\n\n# Goals\n\nAC ⟂ BD : Proved [4]\n\n\n# Proof:\n\n000. | AB = BC [C1] =(AR Deduction)> AB:BC = BD:BD [0]\n001. | AD = CD [C2] =(AR Deduction)> AD:BD = CD:BD [1]\n002. | AB:BC = BD:BD [0], AD:BD = CD:BD [1], ▲ABD has the same orientation as ▲BCD [N0] =(r61 SSS Similarity of triangles (Reverse))> ▲ABD ≅ ▲CBD [2]\n003. | ▲ABD has the same orientation as ▲BCD [N0], ▲ABD ≅ ▲CBD [2] =(r53 Properties of similar triangles (Reverse))> ∠(AD,BD) = ∠(BD,CD) [3]\n004. | ∠(AC,AD) = ∠(CD,AC) [C0], ∠(AD,BD) = ∠(BD,CD) [3] =(AR Deduction)> AC ⟂ BD [4]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove AB:BC = BD:BD:\n| Premise AB = BC gives a linear equation with coefficients {AB²: 1, BC²: -1}\nWe are left with a linear equation with coefficients {AB²: 1, BC²: -1} that gives AB:BC = BD:BD\n\n\n\n001. | Ratio Chasing to prove AD:BD = CD:BD:\n| Premise AD = CD gives a linear equation with coefficients {AD²: 1, CD²: -1}\nWe are left with a linear equation with coefficients {AD²: 1, CD²: -1} that gives AD:BD = CD:BD\n\n\n\n004. | Angle Chasing to prove AC ⟂ BD:\n| Premise ∠(AC,AD) = ∠(CD,AC) gives a linear equation with coefficients {AC: -2, AD: 1, CD: 1}\n| Premise ∠(AD,BD) = ∠(BD,CD) gives a linear equation with coefficients {AD: -1, BD: 2, CD: -1}\n| Then {AC: 1, AD: -1/2, CD: -1/2} + -1/2 x {AD: -1, BD: 2, CD: -1}\n|    = {AC: 1, BD: -1}\nWe are left with a linear equation with coefficients {AC: 1, BD: -1} that gives AC ⟂ BD\n\nEnd of proof.",
+    "wall_time": 2.837,
+    "peak_memory_mb": 181.6,
+    "cpu_time": 2.8,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 2,
+      "r61": 1,
+      "r53": 1,
+      "AR:angle": 1
+    },
+    "rules_in_proof": {
+      "AR:ratio": 2,
+      "r61": 1,
+      "r53": 1,
+      "AR:angle": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.394
+  },
+  "ar_steps": [
+    {
+      "step": 0,
+      "label": "0",
+      "goal": "AB:BC = BD:BD",
+      "premises": [
+        "AB = BC"
+      ],
+      "premise_labels": [
+        "C1"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1"
+      }
+    },
+    {
+      "step": 1,
+      "label": "1",
+      "goal": "AD:BD = CD:BD",
+      "premises": [
+        "AD = CD"
+      ],
+      "premise_labels": [
+        "C2"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1"
+      }
+    },
+    {
+      "step": 4,
+      "label": "4",
+      "goal": "AC ⟂ BD",
+      "premises": [
+        "∠(AC,AD) = ∠(CD,AC)",
+        "∠(AD,BD) = ∠(BD,CD)"
+      ],
+      "premise_labels": [
+        "C0",
+        "3"
+      ],
+      "status": "requires_angle_branch",
+      "weights": null
+    }
+  ]
+}

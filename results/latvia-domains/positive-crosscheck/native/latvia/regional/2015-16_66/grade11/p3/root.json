@@ -1,0 +1,99 @@
+{
+  "inputs": {
+    "name": "latvia/regional/2015-16_66/grade11/p3",
+    "arm": "root",
+    "formalization_sha256": "8ba30588d5b19007cfac6710b7740276117154b75d3412007dae4c29c17e98db",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(-0.1184, 1.3490)\n- B(-0.3897, 0.6476)\n- C(0.6053, -0.3744)\n- D(0.7559, 0.2139)\n- E(0.2831, 0.3929)\n- F(0.2316, 0.3740)\n\n## Assumptions:\n\n[C0] : ABEF are cyclic\n[C1] : CDEF are cyclic\n[C2] : B, D, E are collinear\n[C3] : A, C, E are collinear\n\n## Numerical checks\n\n[N0] : B ≠ D\n[N1] : B ≠ E\n[N2] : D ≠ E\n[N3] : A ≠ C\n[N4] : A ≠ E\n[N5] : C ≠ E\n[N6] : ▲ABF has the same orientation as ▲CDF\n\n\n# Goals\n\n▲ABF ≅ ▲CDF : Proved [8]\n\n\n# Proof:\n\n000. | ABEF are cyclic [C0] =(r03 Arc determines internal angles)> ∠(AB,AF) = ∠(BE,EF) [0]\n001. | CDEF are cyclic [C1] =(r03 Arc determines internal angles)> ∠(CD,DF) = ∠(CE,EF) [1]\n002. | CDEF are cyclic [C1] =(r03 Arc determines internal angles)> ∠(CE,CF) = ∠(DE,DF) [2]\n003. | B, D, E are collinear [C2], B ≠ D [N0], B ≠ E [N1], D ≠ E [N2] =(r82 Parallel from collinear)> DE ∥ BE [3]\n004. | ∠(AB,AF) = ∠(BE,EF) [0], ∠(CD,DF) = ∠(CE,EF) [1], ∠(CE,CF) = ∠(DE,DF) [2], DE ∥ BE [3] =(AR Deduction)> ∠(AB,AF) = ∠(CD,CF) [4]\n005. | ABEF are cyclic [C0] =(r03 Arc determines internal angles)> ∠(AE,AF) = ∠(BE,BF) [5]\n006. | A, C, E are collinear [C3], A ≠ C [N3], A ≠ E [N4], C ≠ E [N5] =(r82 Parallel from collinear)> AE ∥ CE [6]\n007. | ∠(AB,AF) = ∠(BE,EF) [0], ∠(AE,AF) = ∠(BE,BF) [5], ∠(CD,DF) = ∠(CE,EF) [1], AE ∥ CE [6] =(AR Deduction)> ∠(AB,BF) = ∠(CD,DF) [7]\n008. | ∠(AB,AF) = ∠(CD,CF) [4], ∠(AB,BF) = ∠(CD,DF) [7], ▲ABF has the same orientation as ▲CDF [N6] =(r34 AA Similarity of triangles (Direct))> ▲ABF ≅ ▲CDF [8]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove ∠(AB,AF) = ∠(CD,CF):\n| Premise ∠(AB,AF) = ∠(BE,EF) gives a linear equation with coefficients {AB: -1, AF: 1, BE: 1, EF: -1}\n| Premise ∠(CD,DF) = ∠(CE,EF) gives a linear equation with coefficients {CD: -1, CE: 1, DF: 1, EF: -1}\n| Then {AB: -1, AF: 1, BE: 1, EF: -1} + -1 x {CD: -1, CE: 1, DF: 1, EF: -1}\n|    = {AB: -1, AF: 1, BE: 1, CD: 1, CE: -1, DF: -1}\n| Premise ∠(CE,CF) = ∠(DE,DF) gives a linear equation with coefficients {CE: -1, CF: 1, DE: 1, DF: -1}\n| Then {AB: -1, AF: 1, BE: 1, CD: 1, CE: -1, DF: -1} + -1 x {CE: -1, CF: 1, DE: 1, DF: -1}\n|    = {AB: -1, AF: 1, BE: 1, CD: 1, CF: -1, DE: -1}\n| Premise DE ∥ BE gives a linear equation with coefficients {BE: 1, DE: -1}\n| Then {AB: -1, AF: 1, BE: 1, CD: 1, CF: -1, DE: -1} + -1 x {BE: 1, DE: -1}\n|    = {AB: -1, AF: 1, CD: 1, CF: -1}\nWe are left with a linear equation with coefficients {AB: -1, AF: 1, CD: 1, CF: -1} that gives ∠(AB,AF) = ∠(CD,CF)\n\n\n\n007. | Angle Chasing to prove ∠(AB,BF) = ∠(CD,DF):\n| Premise ∠(AB,AF) = ∠(BE,EF) gives a linear equation with coefficients {AB: -1, AF: 1, BE: 1, EF: -1}\n| Premise ∠(AE,AF) = ∠(BE,BF) gives a linear equation with coefficients {AE: -1, AF: 1, BE: 1, BF: -1}\n| Then {AB: -1, AF: 1, BE: 1, EF: -1} + -1 x {AE: -1, AF: 1, BE: 1, BF: -1}\n|    = {AB: -1, EF: -1, AE: 1, BF: 1}\n| Premise ∠(CD,DF) = ∠(CE,EF) gives a linear equation with coefficients {CD: -1, CE: 1, DF: 1, EF: -1}\n| Then {AB: -1, EF: -1, AE: 1, BF: 1} + -1 x {CD: -1, CE: 1, DF: 1, EF: -1}\n|    = {AB: -1, AE: 1, BF: 1, CD: 1, CE: -1, DF: -1}\n| Premise AE ∥ CE gives a linear equation with coefficients {AE: 1, CE: -1}\n| Then {AB: -1, AE: 1, BF: 1, CD: 1, CE: -1, DF: -1} + -1 x {AE: 1, CE: -1}\n|    = {AB: -1, BF: 1, CD: 1, DF: -1}\nWe are left with a linear equation with coefficients {AB: -1, BF: 1, CD: 1, DF: -1} that gives ∠(AB,BF) = ∠(CD,DF)\n\nEnd of proof.",
+    "wall_time": 2.885,
+    "peak_memory_mb": 181.8,
+    "cpu_time": 2.83,
+    "depth": 0,
+    "rules_fired": {
+      "r82": 2,
+      "r03": 4,
+      "AR:angle": 2,
+      "r34": 1
+    },
+    "rules_in_proof": {
+      "r03": 4,
+      "r82": 2,
+      "AR:angle": 2,
+      "r34": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.415
+  },
+  "ar_steps": [
+    {
+      "step": 4,
+      "label": "4",
+      "goal": "∠(AB,AF) = ∠(CD,CF)",
+      "premises": [
+        "∠(AB,AF) = ∠(BE,EF)",
+        "∠(CD,DF) = ∠(CE,EF)",
+        "∠(CE,CF) = ∠(DE,DF)",
+        "DE ∥ BE"
+      ],
+      "premise_labels": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1",
+        "2": "-1",
+        "3": "-1"
+      }
+    },
+    {
+      "step": 7,
+      "label": "7",
+      "goal": "∠(AB,BF) = ∠(CD,DF)",
+      "premises": [
+        "∠(AB,AF) = ∠(BE,EF)",
+        "∠(AE,AF) = ∠(BE,BF)",
+        "∠(CD,DF) = ∠(CE,EF)",
+        "AE ∥ CE"
+      ],
+      "premise_labels": [
+        "0",
+        "5",
+        "1",
+        "6"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1",
+        "2": "-1",
+        "3": "1"
+      }
+    }
+  ]
+}

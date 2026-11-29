@@ -1,0 +1,53 @@
+{
+  "name": "latvia/regional/1990-91_41/grade08/p2",
+  "text_sha256": "70e167edae3d63674dd544af283c040cb2925a1ffe0be5f7eefc1472998c318f",
+  "check_seeds": [
+    0,
+    1
+  ],
+  "affine_definitions": [
+    "midpoint m a b",
+    "midpoint p a c",
+    "mirror d b k",
+    "midpoint n c d"
+  ],
+  "primitive_assumptions": [
+    "coll b d k",
+    "coll k m p",
+    "cong b k d k",
+    "diff a b",
+    "diff a c",
+    "diff b k",
+    "diff c d",
+    "diff m p",
+    "midp m a b",
+    "midp n c d",
+    "midp p a c"
+  ],
+  "goals": {
+    "coll m n p": {
+      "area": [
+        {
+          "coll k m p [0]": "-1"
+        }
+      ],
+      "area_and_metric": [
+        {
+          "coll k m p [0]": "-1"
+        }
+      ]
+    }
+  },
+  "complete": {
+    "area": true,
+    "area_and_metric": true
+  },
+  "negative_control": {
+    "points": [
+      "a",
+      "b"
+    ],
+    "derived": false
+  },
+  "single_row_ablation": {}
+}

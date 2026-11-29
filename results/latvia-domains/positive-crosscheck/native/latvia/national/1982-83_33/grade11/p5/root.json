@@ -1,0 +1,143 @@
+{
+  "inputs": {
+    "name": "latvia/national/1982-83_33/grade11/p5",
+    "arm": "root",
+    "formalization_sha256": "a07bd8f7c8c09bff3b52562d53fb468eb4f3cb27fbb44f6bb1bcddb8faa57487",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2725, -0.9261)\n- B(0.3558, -0.7333)\n- C(-0.2154, -2.0549)\n- O(-0.9181, -0.9669)\n- P(0.2739, -0.4604)\n- W(-0.2701, -0.6916)\n\n## Assumptions:\n\n[C0] : AW = PW\n[C1] : CO = BO\n[C2] : OP = BO\n[C3] : A, B, C are collinear\n[C4] : O, P, W are collinear\n[C5] : AB ⟂ AW\n\n## Numerical checks\n\n[N0] : ▲APW has the same orientation as ▲APW\n[N1] : ▲BCO has the same orientation as ▲BCO\n[N2] : ▲BOP has the same orientation as ▲BOP\n[N3] : ▲COP has the same orientation as ▲COP\n[N4] : A ≠ B\n[N5] : A ≠ C\n[N6] : B ≠ C\n[N7] : O ≠ P\n[N8] : O ≠ W\n[N9] : P ≠ W\n\n\n# Goals\n\n∠(AP,BP) = ∠(CP,AP) : Proved [15]\n\n\n# Proof:\n\n000. | AW = PW [C0] =(AR Deduction)> AW:PW = PW:AW [0]\n001. | ∠(AW,PW) = ∠(AW,PW) [T0], AW:PW = PW:AW [0], ▲APW has the same orientation as ▲APW [N0] =(r63 SAS Similarity of triangles (Reverse))> ▲APW ≅ ▲PAW [1]\n002. | ▲APW has the same orientation as ▲APW [N0], ▲APW ≅ ▲PAW [1] =(r53 Properties of similar triangles (Reverse))> ∠(AP,AW) = ∠(PW,AP) [2]\n003. | CO = BO [C1] =(AR Deduction)> BO:CO = CO:BO [3]\n004. | ∠(BO,CO) = ∠(BO,CO) [T1], BO:CO = CO:BO [3], ▲BCO has the same orientation as ▲BCO [N1] =(r63 SAS Similarity of triangles (Reverse))> ▲BCO ≅ ▲CBO [4]\n005. | ▲BCO has the same orientation as ▲BCO [N1], ▲BCO ≅ ▲CBO [4] =(r53 Properties of similar triangles (Reverse))> ∠(BC,BO) = ∠(CO,BC) [5]\n006. | OP = BO [C2] =(AR Deduction)> BO:OP = OP:BO [6]\n007. | ∠(BO,OP) = ∠(BO,OP) [T2], BO:OP = OP:BO [6], ▲BOP has the same orientation as ▲BOP [N2] =(r63 SAS Similarity of triangles (Reverse))> ▲BOP ≅ ▲POB [7]\n008. | ▲BOP has the same orientation as ▲BOP [N2], ▲BOP ≅ ▲POB [7] =(r53 Properties of similar triangles (Reverse))> ∠(BO,BP) = ∠(BP,OP) [8]\n009. | CO = BO [C1], OP = BO [C2] =(AR Deduction)> CO:OP = OP:CO [9]\n010. | ∠(CO,OP) = ∠(CO,OP) [T3], CO:OP = OP:CO [9], ▲COP has the same orientation as ▲COP [N3] =(r63 SAS Similarity of triangles (Reverse))> ▲COP ≅ ▲POC [10]\n011. | ▲COP has the same orientation as ▲COP [N3], ▲COP ≅ ▲POC [10] =(r53 Properties of similar triangles (Reverse))> ∠(CO,CP) = ∠(CP,OP) [11]\n012. | A, B, C are collinear [C3], A ≠ B [N4], A ≠ C [N5], B ≠ C [N6] =(r82 Parallel from collinear)> AB ∥ BC [12]\n013. | O, P, W are collinear [C4], O ≠ P [N7], O ≠ W [N8], P ≠ W [N9] =(r82 Parallel from collinear)> OP ∥ OW [13]\n014. | O, P, W are collinear [C4], O ≠ P [N7], O ≠ W [N8], P ≠ W [N9] =(r82 Parallel from collinear)> OW ∥ PW [14]\n015. | ∠(AP,AW) = ∠(PW,AP) [2], ∠(BC,BO) = ∠(CO,BC) [5], ∠(BO,BP) = ∠(BP,OP) [8], ∠(CO,CP) = ∠(CP,OP) [11], AB ∥ BC [12], OP ∥ OW [13], OW ∥ PW [14], AB ⟂ AW [C5] =(AR Deduction)> ∠(AP,BP) = ∠(CP,AP) [15]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove AW:PW = PW:AW:\n| Premise AW = PW gives a linear equation with coefficients {AW²: 1, PW²: -1}\nWe are left with a linear equation with coefficients {AW²: 2, PW²: -2} that gives AW:PW = PW:AW\n\n\n\n003. | Ratio Chasing to prove BO:CO = CO:BO:\n| Premise CO = BO gives a linear equation with coefficients {BO²: 1, CO²: -1}\nWe are left with a linear equation with coefficients {BO²: 2, CO²: -2} that gives BO:CO = CO:BO\n\n\n\n006. | Ratio Chasing to prove BO:OP = OP:BO:\n| Premise OP = BO gives a linear equation with coefficients {BO²: 1, OP²: -1}\nWe are left with a linear equation with coefficients {BO²: 2, OP²: -2} that gives BO:OP = OP:BO\n\n\n\n009. | Ratio Chasing to prove CO:OP = OP:CO:\n| Premise CO = BO gives a linear equation with coefficients {BO²: 1, CO²: -1}\n| Premise OP = BO gives a linear equation with coefficients {BO²: 1, OP²: -1}\n| Then {BO²: -2, CO²: 2} + 2 x {BO²: 1, OP²: -1}\n|    = {CO²: 2, OP²: -2}\nWe are left with a linear equation with coefficients {CO²: 2, OP²: -2} that gives CO:OP = OP:CO\n\n\n\n015. | Angle Chasing to prove ∠(AP,BP) = ∠(CP,AP):\n| Premise ∠(AP,AW) = ∠(PW,AP) gives a linear equation with coefficients {AP: -2, AW: 1, PW: 1}\n| Premise ∠(BC,BO) = ∠(CO,BC) gives a linear equation with coefficients {BC: -2, BO: 1, CO: 1}\n| Then {AP: -2, AW: 1, PW: 1} + 1/2 x {BC: -2, BO: 1, CO: 1}\n|    = {AP: -2, AW: 1, PW: 1, BC: -1, BO: 1/2, CO: 1/2}\n| Premise ∠(BO,BP) = ∠(BP,OP) gives a linear equation with coefficients {BO: 1, BP: -2, OP: 1}\n| Then {AP: -2, AW: 1, PW: 1, BC: -1, BO: 1/2, CO: 1/2} + -1/2 x {BO: 1, BP: -2, OP: 1}\n|    = {AP: -2, AW: 1, PW: 1, BC: -1, CO: 1/2, BP: 1, OP: -1/2}\n| Premise ∠(CO,CP) = ∠(CP,OP) gives a linear equation with coefficients {CO: 1, CP: -2, OP: 1}\n| Then {AP: -2, AW: 1, PW: 1, BC: -1, CO: 1/2, BP: 1, OP: -1/2} + -1/2 x {CO: 1, CP: -2, OP: 1}\n|    = {AP: -2, AW: 1, PW: 1, BC: -1, BP: 1, OP: -1, CP: 1}\n| Premise AB ∥ BC gives a linear equation with coefficients {AB: 1, BC: -1}\n| Then {AP: -2, AW: 1, PW: 1, BC: -1, BP: 1, OP: -1, CP: 1} + -1 x {AB: 1, BC: -1}\n|    = {AP: -2, AW: 1, PW: 1, BP: 1, OP: -1, CP: 1, AB: -1}\n| Premise OP ∥ OW gives a linear equation with coefficients {OP: 1, OW: -1}\n| Then {AP: -2, AW: 1, PW: 1, BP: 1, OP: -1, CP: 1, AB: -1} + 1 x {OP: 1, OW: -1}\n|    = {AP: -2, AW: 1, PW: 1, BP: 1, CP: 1, AB: -1, OW: -1}\n| Premise OW ∥ PW gives a linear equation with coefficients {OW: 1, PW: -1}\n| Then {AP: -2, AW: 1, PW: 1, BP: 1, CP: 1, AB: -1, OW: -1} + 1 x {OW: 1, PW: -1}\n|    = {AP: -2, AW: 1, BP: 1, CP: 1, AB: -1}\n| Premise AB ⟂ AW gives a linear equation with coefficients {AB: 1, AW: -1}\n| Then {AP: -2, AW: 1, BP: 1, CP: 1, AB: -1} + 1 x {AB: 1, AW: -1}\n|    = {AP: -2, BP: 1, CP: 1}\nWe are left with a linear equation with coefficients {AP: -2, BP: 1, CP: 1} that gives ∠(AP,BP) = ∠(CP,AP)\n\nEnd of proof.",
+    "wall_time": 2.887,
+    "peak_memory_mb": 182.1,
+    "cpu_time": 2.82,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 4,
+      "r63": 4,
+      "r53": 4,
+      "r82": 3,
+      "AR:angle": 1
+    },
+    "rules_in_proof": {
+      "AR:ratio": 4,
+      "r63": 4,
+      "r53": 4,
+      "r82": 3,
+      "AR:angle": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.392
+  },
+  "ar_steps": [
+    {
+      "step": 0,
+      "label": "0",
+      "goal": "AW:PW = PW:AW",
+      "premises": [
+        "AW = PW"
+      ],
+      "premise_labels": [
+        "C0"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "2"
+      }
+    },
+    {
+      "step": 3,
+      "label": "3",
+      "goal": "BO:CO = CO:BO",
+      "premises": [
+        "CO = BO"
+      ],
+      "premise_labels": [
+        "C1"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2"
+      }
+    },
+    {
+      "step": 6,
+      "label": "6",
+      "goal": "BO:OP = OP:BO",
+      "premises": [
+        "OP = BO"
+      ],
+      "premise_labels": [
+        "C2"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2"
+      }
+    },
+    {
+      "step": 9,
+      "label": "9",
+      "goal": "CO:OP = OP:CO",
+      "premises": [
+        "CO = BO",
+        "OP = BO"
+      ],
+      "premise_labels": [
+        "C1",
+        "C2"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "2",
+        "1": "-2"
+      }
+    },
+    {
+      "step": 15,
+      "label": "15",
+      "goal": "∠(AP,BP) = ∠(CP,AP)",
+      "premises": [
+        "∠(AP,AW) = ∠(PW,AP)",
+        "∠(BC,BO) = ∠(CO,BC)",
+        "∠(BO,BP) = ∠(BP,OP)",
+        "∠(CO,CP) = ∠(CP,OP)",
+        "AB ∥ BC",
+        "OP ∥ OW",
+        "OW ∥ PW",
+        "AB ⟂ AW"
+      ],
+      "premise_labels": [
+        "2",
+        "5",
+        "8",
+        "11",
+        "12",
+        "13",
+        "14",
+        "C5"
+      ],
+      "status": "requires_angle_branch",
+      "weights": null
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "inputs": {
+    "name": "latvia/open/2021-22_47/grade09/p3",
+    "arm": "root",
+    "formalization_sha256": "ba73095923c9cfe19603f6bb2a2303ffcdb2d6e0c130a7b7c6949abb935ed883",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(-0.1184, 1.3490)\n- B(-0.3897, 0.6476)\n- C(0.6053, -0.3744)\n- D(0.7559, 0.2139)\n- E(1.0273, 0.9153)\n- F(0.0323, 1.9372)\n\n## Assumptions:\n\n[C0] : AE = BD\n[C1] : AE ∥ BD\n[C2] : AF ∥ CD\n[C3] : BC ∥ EF\n\n## Numerical checks\n\n[N0] : ▲AEF has the same orientation as ▲BCD\n\n\n# Goals\n\nAF = CD : Proved [4]\nBC = EF : Proved [6]\n\n\n# Proof:\n\n000. | AE ∥ BD [C1], AF ∥ CD [C2] =(AR Deduction)> ∠(AE,AF) = ∠(BD,CD) [0]\n001. | AE ∥ BD [C1], BC ∥ EF [C3] =(AR Deduction)> ∠(AE,EF) = ∠(BD,BC) [1]\n002. | ∠(AE,AF) = ∠(BD,CD) [0], ∠(AE,EF) = ∠(BD,BC) [1], ▲AEF has the same orientation as ▲BCD [N0] =(r34 AA Similarity of triangles (Direct))> ▲AEF ≅ ▲DBC [2]\n003. | ▲AEF has the same orientation as ▲BCD [N0], ▲AEF ≅ ▲DBC [2] =(r52 Properties of similar triangles (Direct))> AE:AF = BD:CD [3]\n004. | AE = BD [C0], AE:AF = BD:CD [3] =(AR Deduction)> AF = CD [4]\n005. | ▲AEF has the same orientation as ▲BCD [N0], ▲AEF ≅ ▲DBC [2] =(r52 Properties of similar triangles (Direct))> AF:CD = EF:BC [5]\n006. | AE = BD [C0], AE:AF = BD:CD [3], AF:CD = EF:BC [5] =(AR Deduction)> BC = EF [6]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(AE,AF) = ∠(BD,CD):\n| Premise AE ∥ BD gives a linear equation with coefficients {AE: 1, BD: -1}\n| Premise AF ∥ CD gives a linear equation with coefficients {AF: 1, CD: -1}\n| Then {AE: 1, BD: -1} + -1 x {AF: 1, CD: -1}\n|    = {AE: 1, BD: -1, AF: -1, CD: 1}\nWe are left with a linear equation with coefficients {AE: 1, BD: -1, AF: -1, CD: 1} that gives ∠(AE,AF) = ∠(BD,CD)\n\n\n\n001. | Angle Chasing to prove ∠(AE,EF) = ∠(BD,BC):\n| Premise AE ∥ BD gives a linear equation with coefficients {AE: 1, BD: -1}\n| Premise BC ∥ EF gives a linear equation with coefficients {BC: 1, EF: -1}\n| Then {AE: -1, BD: 1} + -1 x {BC: 1, EF: -1}\n|    = {AE: -1, BD: 1, BC: -1, EF: 1}\nWe are left with a linear equation with coefficients {AE: -1, BD: 1, BC: -1, EF: 1} that gives ∠(AE,EF) = ∠(BD,BC)\n\n\n\n004. | Ratio Chasing to prove AF = CD:\n| Premise AE = BD gives a linear equation with coefficients {AE²: 1, BD²: -1}\n| Premise AE:AF = BD:CD gives a linear equation with coefficients {AE²: 1, AF²: -1, BD²: -1, CD²: 1}\n| Then {AE²: 1, BD²: -1} + -1 x {AE²: 1, AF²: -1, BD²: -1, CD²: 1}\n|    = {AF²: 1, CD²: -1}\nWe are left with a linear equation with coefficients {AF²: 1, CD²: -1} that gives AF = CD\n\n\n\n006. | Ratio Chasing to prove BC = EF:\n| Premise AE = BD gives a linear equation with coefficients {AE²: 1, BD²: -1}\n| Premise AE:AF = BD:CD gives a linear equation with coefficients {AE²: 1, AF²: -1, BD²: -1, CD²: 1}\n| Then {AE²: -1, BD²: 1} + 1 x {AE²: 1, AF²: -1, BD²: -1, CD²: 1}\n|    = {AF²: -1, CD²: 1}\n| Premise AF:CD = EF:BC gives a linear equation with coefficients {AF²: 1, BC²: 1, CD²: -1, EF²: -1}\n| Then {AF²: -1, CD²: 1} + 1 x {AF²: 1, BC²: 1, CD²: -1, EF²: -1}\n|    = {BC²: 1, EF²: -1}\nWe are left with a linear equation with coefficients {BC²: 1, EF²: -1} that gives BC = EF\n\nEnd of proof.",
+    "wall_time": 2.834,
+    "peak_memory_mb": 182.3,
+    "cpu_time": 2.76,
+    "depth": 0,
+    "rules_fired": {
+      "AR:angle": 2,
+      "r34": 1,
+      "r52": 2,
+      "AR:ratio": 2
+    },
+    "rules_in_proof": {
+      "AR:angle": 2,
+      "r34": 1,
+      "r52": 2,
+      "AR:ratio": 2
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.339
+  },
+  "ar_steps": [
+    {
+      "step": 0,
+      "label": "0",
+      "goal": "∠(AE,AF) = ∠(BD,CD)",
+      "premises": [
+        "AE ∥ BD",
+        "AF ∥ CD"
+      ],
+      "premise_labels": [
+        "C1",
+        "C2"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 1,
+      "label": "1",
+      "goal": "∠(AE,EF) = ∠(BD,BC)",
+      "premises": [
+        "AE ∥ BD",
+        "BC ∥ EF"
+      ],
+      "premise_labels": [
+        "C1",
+        "C3"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1"
+      }
+    },
+    {
+      "step": 4,
+      "label": "4",
+      "goal": "AF = CD",
+      "premises": [
+        "AE = BD",
+        "AE:AF = BD:CD"
+      ],
+      "premise_labels": [
+        "C0",
+        "3"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 6,
+      "label": "6",
+      "goal": "BC = EF",
+      "premises": [
+        "AE = BD",
+        "AE:AF = BD:CD",
+        "AF:CD = EF:BC"
+      ],
+      "premise_labels": [
+        "C0",
+        "3",
+        "5"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "1"
+      }
+    }
+  ]
+}
