@@ -1,0 +1,5 @@
+# Does extra deduction time give a returned proof on an original figure?
+
+Select every original figure whose 60-second full-rule replay in the 43-case stage audit timed out inside deduction. Freeze selection using that complete audit. Re-run both the ordinary 60-second search and a 600-second search with stage observation and the archived full-rule engine. Only the post-load wall limit changes. Keep the original construction, goal, seed, memory budget, CPU 9, worker niceness and numerical thread settings. Alternate arm order by sorted contest ID. The separate external-model study uses other CPU cores.
+
+Repeat any pair that returns a transcript only at 600 seconds, reversing its arm order. Count a reproduced recovery when both long runs return a transcript and both short runs do not. Record transcript presence separately from the intermediate goal check and from the stage reached at timeout. Timing and host load vary, and a finite timeout leaves the unobserved continuation unknown. A full returned transcript enters the research record as solver output and remains available for mathematical inspection.

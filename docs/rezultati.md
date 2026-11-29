@@ -1,5 +1,7 @@
 # ZPD ģeometrijas risinātāja rezultāti
 
+Divi MI recenzenti katrs pārbaudīja sešas iepriekš atlasītas formalizācijas no 57 automātiski pieņemtajām. Četros gadījumos konstatēja atšķirības starp avota prasībām un pieļautajām figūrām. Divas formalizācijas atbilda avotam nedeģenerētām figūrām. Desmit izmēģinājuma uzdevumu pārbaudē divus atzina par lietojamiem bez labojuma, septiņiem norādīja papildu nosacījumus un vienu izslēdza. [Atsevišķie vērtējumi un lēmumi](../results/latvia-audit/delegated-review/)
+
 Sākotnējā Latvijas olimpiāžu skenēšanā 18 konfigurācijas pierādīja 21 uzdevumu no 65 sacensību ierakstiem. Labotais dzinējs 190 mērķētos atkārtojumos ieguva trīs pierādījumus vienam papildu uzdevumam. Abu dzinēja versiju ierakstos kopā ir 22 uzdevumi ar pierādījuma transkriptu. Riņķa līniju jomā heiristikas atrada vienu pierādījumu papildus dedukcijas rezultātiem, un modelis kopā ar heiristikām atrada vēl vienu. [Metode](apraksts.md) · [Ieraksti un pierādījumi](../results/latvia-domains/) · [Skenera lapa](results/index.html)
 
 ## Latvijas olimpiāžu uzdevumi

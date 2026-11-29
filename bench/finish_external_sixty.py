@@ -7,6 +7,17 @@ from zoneinfo import ZoneInfo
 from bench.report_external_sixty import LOCAL, ROOT, local_rows, read
 
 
+REMAINING_ITEMS = {
+    "7.4": "joint pilot review",
+    "7.5": "independent translation review",
+    "10.5": "unresolved causes of historical solver failures",
+}
+COMPLETED_GRID = (
+    "The full six-model CPU comparison is complete. "
+    "[Measured outcomes and timings](../results/compare-external/jgex-sixty/)"
+)
+
+
 def replace_paragraph(text, prefix, replacement):
     paragraphs = text.split("\n\n")
     positions = [i for i, paragraph in enumerate(paragraphs) if paragraph.startswith(prefix)]
@@ -16,32 +27,92 @@ def replace_paragraph(text, prefix, replacement):
     return "\n\n".join(paragraphs)
 
 
+def replace_once(text, pattern, replacement):
+    text, count = re.subn(pattern, lambda _: replacement, text, flags=re.M)
+    if count != 1:
+        raise ValueError(f"Expected one match for {pattern!r}, found {count}")
+    return text
+
+
+def status_sentence(remaining):
+    if not remaining:
+        return "All roadmap milestones are complete."
+    if len(remaining) == 1:
+        return f"The remaining milestone is {remaining[0]}."
+    return "The remaining milestones are " + ", ".join(remaining[:-1]) + " and " + remaining[-1] + "."
+
+
+def close_roadmap_grid(text, date):
+    text = replace_once(text, r"^- \[[ x]\] 8\.4\.", "- [x] 8.4.")
+    flags = re.findall(r"^- \[([ x])\] (\d+(?:\.\d+)?[a-z]?)\.", text, re.M)
+    if len({item for _, item in flags}) != len(flags):
+        raise ValueError("Duplicate roadmap milestone")
+    done = sum(flag == "x" for flag, _ in flags)
+    remaining = [
+        f"{REMAINING_ITEMS[item]} ({item})" if item in REMAINING_ITEMS else f"milestone {item}"
+        for flag, item in flags if flag != "x"
+    ]
+    text = replace_once(text, r"^## Progress on [^\n]+", f"## Progress on {date}")
+    text = replace_once(
+        text, r"^\*\*\d+ of \d+ milestones are complete .*?\*\*",
+        f"**{done} of {len(flags)} milestones are complete ({100*done/len(flags):.1f}%).**",
+    )
+    text = replace_once(
+        text, r"^(?:The (?:\w+ )?remaining milestones? (?:are|is|cover)|All roadmap milestones are complete)[^\n]*?\.(?= |$)",
+        status_sentence(remaining),
+    )
+    text = re.sub(
+        r"^At the \d{1,2} \w+ cutoff, .*?At that pace [^\n.]+\. "
+        r"(?:Independent review and unresolved solver failure causes have no measured completion time\. )?"
+        r"\[Local coverage and per-model outcomes\]\(\.\./results/compare-external/jgex-sixty/\)",
+        lambda _: COMPLETED_GRID, text, flags=re.M,
+    )
+    return text, done, len(flags), remaining
+
+
+def update_state_summary(text, done, total, remaining, date):
+    text = replace_once(
+        text,
+        r"^Updated \d{1,2} \w+ \d{4}\. The original roadmap (?:counts|has) \d+ of \d+ (?:top-level )?milestones complete\."
+        r"(?: (?:Its open items are|Remaining work covers|The (?:\w+ )?remaining milestones? (?:are|is|cover))[^\n]*?\.(?= |$)"
+        r"| All roadmap milestones are complete\.)?",
+        f"Updated {date}. The original roadmap has {done} of {total} milestones complete. {status_sentence(remaining)}",
+    )
+    text = re.sub(
+        r"^The remaining \d+ eligible local model attempts [^\n]*?attempts/hour(?: observed in this window)?\.",
+        "The full six-model CPU comparison is complete.", text, flags=re.M,
+    )
+    for obsolete in (
+        "The local report service waits for the completed matrix before verifying it and rebuilding both papers.",
+        "This extrapolation includes pauses and depends on load and case order.",
+        "The two milestones requiring human judgments and the unresolved historical causes have no measured finish time.",
+    ):
+        text = text.replace(" " + obsolete, "")
+    return text
+
+
 def completed_documents(root, controls, attempts, winners, date):
     docs = {name: (root / name).read_text() for name in ("README.md", "docs/tasks.md", "claude/STATE.md", "docs/rezultati.md")}
-    finding = (f"The sixty-problem local extension completed all {controls} deduction controls and all {attempts} eligible model attempts. "
-               f"The six external models produced {winners} proofs after adding a point. ")
+
+    def finding(match):
+        return (
+            f"The sixty-problem local extension completed all {controls} deduction controls and all {attempts} eligible model attempts. "
+            + (match["deduction_result"] or "")
+            + f"The six external models produced {winners} proofs after adding a point. "
+        )
+
     for name in ("README.md", "docs/tasks.md", "claude/STATE.md"):
-        docs[name], count = re.subn(r"The sixty-problem local extension (?:measured|completed).*?(?=The hosted (?:archives|studies))",
-                                    lambda _: finding, docs[name], count=1)
+        docs[name], count = re.subn(
+            r"The sixty-problem local extension (?:measured|completed) all \d+ deduction controls and (?:all \d+|\d+ of \d+) eligible model attempts\. "
+            r"(?P<deduction_result>Deduction produced \d+ proofs\. )?"
+            r"(?:The measured model attempts produced \d+ additional proofs|The six external models produced \d+ proofs) after adding a point\. "
+            r"(?:Across the verified CPU archives and the local run, \d+ distinct conditions on the local eligibility list have at least one measurement\. )?",
+            finding, docs[name],
+        )
         if count != 1:
             raise ValueError(f"Missing local benchmark paragraph in {name}")
     path = "docs/tasks.md"
-    s = docs[path].replace("- [ ] 8.4.", "- [x] 8.4.")
-    if s.count("- [x] 8.4.") != 1:
-        raise ValueError("External comparison milestone missing")
-    flags = re.findall(r"^- \[([ x])\] (\d+(?:\.\d+)?[a-z]?)\.", s, re.M)
-    done = sum(flag == "x" for flag, _ in flags)
-    pending = [num for flag, num in flags if flag != "x"]
-    labels = {"7.4":"joint pilot review", "7.5":"independent translation review", "10.5":"unresolved causes of historical solver failures"}
-    if len(flags) != 39 or set(pending) - labels.keys():
-        raise ValueError("Roadmap structure changed; review the new milestones")
-    remaining = ", ".join(f"{labels[n]} ({n})" for n in pending)
-    s = re.sub(r"^## Progress on [^\n]+", f"## Progress on {date}", s, count=1, flags=re.M)
-    s = replace_paragraph(s, "**", f"**{done} of {len(flags)} milestones are complete ({100*done/len(flags):.1f}%).** Each original numbered milestone carries equal weight.")
-    s = replace_paragraph(s, "The " + ("four remaining milestones" if "The four remaining milestones" in s else "remaining milestones"),
-                          f"The remaining milestones cover {remaining}. [Human review](human_review.md) · [Failure evidence](../results/latvia-domains/failure-audit/attribution.md)")
-    timing = "The full six-model CPU comparison is complete. [Measured outcomes and timings](../results/compare-external/jgex-sixty/)"
-    s = replace_paragraph(s, "At the 29 November cutoff" if "At the 29 November cutoff" in s else "The full six-model CPU comparison", timing)
+    s, done, total, remaining = close_roadmap_grid(docs[path], date)
     stages = root / "results/latvia-domains/original-input-stages/summary.json"
     if stages.is_file():
         r = read(stages)
@@ -50,8 +121,7 @@ def completed_documents(root, controls, attempts, winners, date):
         if "[Original-figure stage audit]" not in s:
             s += f"\n[Original-figure stage audit](../results/latvia-domains/original-input-stages/). All 43 historical nonwins were replayed on the original figure. In {r['matching']} cases the archived and repeated full-rule runs had the same stopping category.\n"
     docs[path] = s
-    s = replace_paragraph(docs["claude/STATE.md"], "Updated ", f"Updated {date}. The original roadmap has {done} of {len(flags)} milestones complete. Remaining work covers {remaining}. [Roadmap](../docs/tasks.md) · [Review workflow](../docs/human_review.md)")
-    docs["claude/STATE.md"] = replace_paragraph(s, "The remaining 703" if "The remaining 703" in s else "The full six-model CPU comparison", timing)
+    docs["claude/STATE.md"] = update_state_summary(docs["claude/STATE.md"], done, total, remaining, date)
     path = "docs/rezultati.md"
     old = docs[path]
     start = "Ārējo modeļu 60 JGEX uzdevumu izlasē"

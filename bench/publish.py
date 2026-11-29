@@ -18,6 +18,7 @@ from bench.latvia import completed_policies, policy_comparison, proof_catalog, r
 from bench.latvia.fresh_drawings import frozen_hashes, summarize as summarize_fresh_drawings
 from bench.latvia.segment_study import NAME as SEGMENT_CASE, summarize as summarize_segment
 from bench.latvia.sample_audit import summarize as summarize_drawings
+from bench.latvia import original_replay_report
 from bench.latvia.paired_results import budget_followup
 from bench.latvia.paired_results import analyze as analyze_paired_ar
 from bench.latvia.domain_results import complete_coverage, full_domain_results
@@ -463,6 +464,10 @@ def main():
             )
             if tag == "cpu-large-sixty" and attempts and counts["genesisgeo"] == attempts:
                 data["external_progress"] += " GenesisGeo accounted for all of them. The two Qwen models had zero attempts in this hosted study."
+    historical, latvian = original_replay_report.reports(RESULTS / "latvia-domains")
+    original_replay_report.case_index(RESULTS / "latvia-domains")
+    data["original_replays"] = historical
+    (ROOT / "zpd_darbs/tables/original_replays.tex").write_text(latvian + "\n")
     template = Template((ROOT / "bench/results-template.html").read_text())
     (page / "index.html").write_text(template.substitute(data))
     full_deduction = latvia["policies"]["deduction"]
