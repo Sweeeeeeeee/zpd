@@ -75,8 +75,7 @@ def prepare():
     return payload
 
 
-def run(checkout, role):
-    plan = prepare()
+def frozen_solver(checkout, role, plan):
     archive = read(ARCHIVE / f"{role}-inputs.json")
     packages = {name: version(name) for name in archive["packages"]}
     source_hashes = {relative: digest(checkout / relative) for relative in archive["solver_sources"]}
@@ -87,7 +86,7 @@ def run(checkout, role):
     if (sorted(os.sched_getaffinity(0)) != plan["cpu_affinity"] or os.nice(0) != plan["nice"]
             or os.getenv("PYTHONHASHSEED") != str(plan["python_hash_seed"])
             or any(os.getenv(key) != "1" for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"))):
-        raise ValueError("Use CPU 9, nice 10, one library thread and PYTHONHASHSEED=0")
+        raise ValueError("Use the CPU affinity, niceness and thread settings recorded in the plan")
 
     config = read(checkout / "pipeline/configs/domains/full.json")
     config.pop("_comment", None)
@@ -108,6 +107,12 @@ def run(checkout, role):
 
     if Path(solve.__file__).resolve() != checkout / "pipeline/solve.py":
         raise ValueError("Python loaded a different solver checkout")
+    return config, solve.solve
+
+
+def run(checkout, role):
+    plan = prepare()
+    config, run_solver = frozen_solver(checkout, role, plan)
     for arm in plan["order"]:
         output = OUTPUT / role / (arm + ".json")
         signature = {"version": role, "condition": arm, "plan_sha256": digest(OUTPUT / "plan.json"),
@@ -119,7 +124,7 @@ def run(checkout, role):
             if any(previous.get(k) != v for k, v in signature.items()):
                 raise ValueError(f"Stale result at {output.name}")
             continue
-        result = solve.solve(plan["problems"][arm], config)
+        result = run_solver(plan["problems"][arm], config)
         if result.solved != bool(result.proof):
             raise ValueError("Solver reported a proof status inconsistent with its transcript")
         write(output, {**signature, "result": asdict(result)})
