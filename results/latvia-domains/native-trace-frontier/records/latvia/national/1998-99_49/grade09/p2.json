@@ -1,0 +1,132 @@
+{
+  "inputs": {
+    "name": "latvia/national/1998-99_49/grade09/p2",
+    "cpu": 5,
+    "native_record_sha256": "a12365259f19e55f14f43a94f6b83a3c41f73441ea03cb8ab5c089788d6f7270",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "01bd4cb9e0f0d6960d89660f6a5f7d5e7b7d8928d8ba3832abb46a29603b2314",
+    "native_proof_sha256": "09fcd817cc676d2e77b3f3f5d07742adb2f04ab8774ca5dceab492b8741183d4",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "exception": null,
+    "elapsed_s": 22.536,
+    "graph_size": 357,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AM ∥ AB",
+        "expression": "para a m a b",
+        "parents": [],
+        "initial_refs": [
+          "C3",
+          "N0",
+          "N1",
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AM ∥ AB",
+        "stored_rule": "r82"
+      },
+      {
+        "step": 1,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AM ∥ BM",
+        "expression": "para a m b m",
+        "parents": [],
+        "initial_refs": [
+          "C3",
+          "N0",
+          "N1",
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AM ∥ BM",
+        "stored_rule": "r82"
+      },
+      {
+        "step": 2,
+        "rule": "AR Deduction",
+        "goal": "∠(BC,CN) = ∠(BM,MN)",
+        "expression": "eqangle b c c n b m m n",
+        "parents": [
+          0,
+          1
+        ],
+        "initial_refs": [
+          "C2",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(BC,CN) = ∠(BM,MN)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 3,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "BCMN are cyclic",
+        "expression": "cyclic b c m n",
+        "parents": [
+          2
+        ],
+        "initial_refs": [
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BCMN are cyclic",
+        "stored_rule": "r04"
+      },
+      {
+        "step": 4,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(BM,BN) = ∠(CM,CN)",
+        "expression": "eqangle b m b n c m c n",
+        "parents": [
+          3
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(BM,BN) = ∠(CM,CN)",
+        "stored_rule": "r03"
+      },
+      {
+        "step": 5,
+        "rule": "AR Deduction",
+        "goal": "AC ∥ BN",
+        "expression": "para a c b n",
+        "parents": [
+          4,
+          0,
+          1
+        ],
+        "initial_refs": [
+          "C0",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AC ∥ BN",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [],
+    "all_available": true,
+    "reached_goals": []
+  },
+  "peak_mib": 188.02
+}

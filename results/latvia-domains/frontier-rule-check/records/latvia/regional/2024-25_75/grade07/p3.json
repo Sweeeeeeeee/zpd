@@ -1,0 +1,98 @@
+{
+  "inputs": {
+    "name": "latvia/regional/2024-25_75/grade07/p3",
+    "cpu": 9,
+    "state_sha256": "de36e373a4566ffff3f22a74bfbcc97355de72837f847b0e507748c5bdba5523",
+    "code_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "protocol_sha256": "fb90aa325bd5a47029160451c02f53683aa315a510ca3554ef6cd972841df3f5"
+  },
+  "result": {
+    "outcome": "TypeError: unhashable type: 'LineMerge'",
+    "elapsed_s": 2.361,
+    "rule": "r63",
+    "step": 1,
+    "check": {
+      "target": "▲CT₁W ≅ ▲CWT₁",
+      "already_available": false,
+      "points": [
+        "c",
+        "t1",
+        "w"
+      ],
+      "candidates": 3,
+      "inspected": 3,
+      "valid": {
+        "mapping": {
+          "A": "t1",
+          "B": "c",
+          "C": "w",
+          "P": "w",
+          "Q": "c",
+          "R": "t1"
+        },
+        "premises": [
+          "CT₁:CW = CW:CT₁",
+          "∠(CT₁,CW) = ∠(CT₁,CW)",
+          "C, T₁, W are not collinear",
+          "▲CT₁W has the same orientation as ▲CT₁W",
+          "C ≠ T₁",
+          "T₁ ≠ W",
+          "C ≠ W",
+          "C ≠ W",
+          "T₁ ≠ W",
+          "C ≠ T₁"
+        ]
+      },
+      "closest": {
+        "mapping": {
+          "A": "t1",
+          "B": "c",
+          "C": "w",
+          "P": "w",
+          "Q": "c",
+          "R": "t1"
+        },
+        "missing": [],
+        "premises": [
+          "CT₁:CW = CW:CT₁",
+          "∠(CT₁,CW) = ∠(CT₁,CW)",
+          "C, T₁, W are not collinear",
+          "▲CT₁W has the same orientation as ▲CT₁W",
+          "C ≠ T₁",
+          "T₁ ≠ W",
+          "C ≠ W",
+          "C ≠ W",
+          "T₁ ≠ W",
+          "C ≠ T₁"
+        ]
+      },
+      "matcher": {
+        "outcome": "returned",
+        "total": 0,
+        "matched": 0,
+        "premises": []
+      },
+      "rule_premises": [
+        "eqratio B A B C Q P Q R",
+        "eqangle B A B C Q R Q P",
+        "ncoll A B C",
+        "sameclock A B C P R Q",
+        "diff A B",
+        "diff A C",
+        "diff B C",
+        "diff P Q",
+        "diff P R",
+        "diff Q R"
+      ],
+      "rule_conclusions": [
+        "simtrir A B C P Q R"
+      ],
+      "explicit_status": "witness",
+      "graph_sizes": [
+        558,
+        558
+      ]
+    }
+  },
+  "peak_mib": 195.33
+}

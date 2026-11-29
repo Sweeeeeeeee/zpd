@@ -1,0 +1,233 @@
+{
+  "inputs": {
+    "name": "latvia/regional/1997-98_48/grade11/p3",
+    "stage_sha256": "10bee852bf867aec946e7bcc452745b79af7a92d2c71d362145848738c083458",
+    "code_sha256": "44e5e91b2cd95da8dfae9599e3c8d023aef7a47cc3f09f0bebd20dcca95f677d",
+    "protocol_sha256": "88538878cfbbc5c2efe0ad04d36bd5d562a692a90a3f8fef23eb4aedf9e79839",
+    "cpu": 5
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "assumptions": [
+      "A, C, N are collinear",
+      "AC ⟂ BN",
+      "AM ⟂ BC",
+      "B, C, M are collinear",
+      "S is the midpoint of AB",
+      "∠(AC,BC) = 1pi/4"
+    ],
+    "goals": [
+      "MS = NS",
+      "MS ⟂ NS"
+    ],
+    "nodes": {
+      "MS = NS": {
+        "expression": "cong m s n s",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r50",
+        "parents": [
+          "BS = NS",
+          "MS = AS",
+          "ABMN are cyclic",
+          "AM ∦ BN"
+        ]
+      },
+      "MS ⟂ NS": {
+        "expression": "perp m s n s",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AM,AS) = ∠(MS,AM)",
+          "∠(MN,MS) = ∠(NS,MN)"
+        ]
+      },
+      "BS = NS": {
+        "expression": "cong b s n s",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r19",
+        "parents": [
+          "S is the midpoint of AB",
+          "AN ⟂ BN"
+        ]
+      },
+      "MS = AS": {
+        "expression": "cong m s a s",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r19",
+        "parents": [
+          "S is the midpoint of AB",
+          "AM ⟂ BM"
+        ]
+      },
+      "ABMN are cyclic": {
+        "expression": "cyclic a b m n",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r04",
+        "parents": [
+          "∠(AM,AN) = ∠(BM,BN)",
+          "A, B, M, N are not collinear"
+        ]
+      },
+      "AM ∦ BN": {
+        "expression": "npara a m b n",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AM,AS) = ∠(MS,AM)": {
+        "expression": "eqangle a m a s m s a m",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "MS = AS",
+          "A, M, S are not collinear"
+        ]
+      },
+      "∠(MN,MS) = ∠(NS,MN)": {
+        "expression": "eqangle m n m s n s m n",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "MS = NS",
+          "M, N, S are not collinear"
+        ]
+      },
+      "S is the midpoint of AB": {
+        "expression": "midp s a b",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "AN ⟂ BN": {
+        "expression": "perp a n b n",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BC,AN) = 3pi/4",
+          "AC ⟂ BN"
+        ]
+      },
+      "AM ⟂ BM": {
+        "expression": "perp a m b m",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BM,CN) = 3pi/4",
+          "AM ⟂ BC"
+        ]
+      },
+      "∠(AM,AN) = ∠(BM,BN)": {
+        "expression": "eqangle a m a n b m b n",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BC,AN) = 3pi/4",
+          "∠(BM,CN) = 3pi/4",
+          "AC ⟂ BN",
+          "AM ⟂ BC"
+        ]
+      },
+      "A, B, M, N are not collinear": {
+        "expression": "ncoll a b m n",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A, M, S are not collinear": {
+        "expression": "ncoll a m s",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "M, N, S are not collinear": {
+        "expression": "ncoll m n s",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BC,AN) = 3pi/4": {
+        "expression": "aconst b c a n 3pi/4",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AC,BC) = 1pi/4",
+          "∠(BC,AN) = 3pi/4"
+        ]
+      },
+      "AC ⟂ BN": {
+        "expression": "perp a c b n",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BM,CN) = 3pi/4": {
+        "expression": "aconst b m c n 3pi/4",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BC,CN) = 3pi/4",
+          "∠(BM,CN) = 3pi/4"
+        ]
+      },
+      "AM ⟂ BC": {
+        "expression": "perp a m b c",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AC,BC) = 1pi/4": {
+        "expression": "aconst a c b c 1pi/4",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BC,CN) = 3pi/4": {
+        "expression": "aconst b c c n 3pi/4",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AC,BC) = 1pi/4",
+          "∠(BC,CN) = 3pi/4"
+        ]
+      }
+    },
+    "cycles": [
+      [
+        "∠(BC,AN) = 3pi/4"
+      ],
+      [
+        "∠(BC,CN) = 3pi/4"
+      ],
+      [
+        "∠(BM,CN) = 3pi/4"
+      ]
+    ],
+    "timings": {
+      "deduction_s": 47.4718,
+      "inspect_s": 0.0376
+    },
+    "extraction": "complete"
+  },
+  "peak_mib": 195.64
+}

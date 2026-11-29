@@ -1,0 +1,431 @@
+{
+  "inputs": {
+    "name": "latvia/tst/2023_imo/day2/p5",
+    "cpu": 5,
+    "native_record_sha256": "f7742bb4c2c11a1b4b3c510c968f685d46bc3c01694eea7c8a40006816a6d8fb",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "2e72c54d76ee596c8a6c9aac724bb68ad86e3cedf59c3f140064596b03cfea96",
+    "native_proof_sha256": "5d8c81508d0eab48df20326edbfa856be9df421bedccdb2e4ee732f98d9d8eb6",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.001,
+    "graph_size": 569,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r91 Equal angles in an isosceles trapezoid",
+        "goal": "∠(AC,BC) = ∠(BC,BD)",
+        "expression": "eqangle a c b c b c b d",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "N1",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AC,BC) = ∠(BC,BD)",
+        "stored_rule": null
+      },
+      {
+        "step": 1,
+        "rule": "AR Deduction",
+        "goal": "∠(AC,AD) = ∠(BC,BD)",
+        "expression": "eqangle a c a d b c b d",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AC,AD) = ∠(BC,BD)",
+        "stored_rule": null
+      },
+      {
+        "step": 2,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "ABCD are cyclic",
+        "expression": "cyclic a b c d",
+        "parents": [
+          1
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "ABCD are cyclic",
+        "stored_rule": null
+      },
+      {
+        "step": 3,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(AB,BD) = ∠(AC,CD)",
+        "expression": "eqangle a b b d a c c d",
+        "parents": [
+          2
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,BD) = ∠(AC,CD)",
+        "stored_rule": null
+      },
+      {
+        "step": 4,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BE ∥ BD",
+        "expression": "para b e b d",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "N3",
+          "N4",
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "BE ∥ BD",
+        "stored_rule": null
+      },
+      {
+        "step": 5,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CD ∥ CF",
+        "expression": "para c d c f",
+        "parents": [],
+        "initial_refs": [
+          "C3",
+          "N6",
+          "N7",
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "CD ∥ CF",
+        "stored_rule": null
+      },
+      {
+        "step": 6,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,BE) = ∠(AC,CF)",
+        "expression": "eqangle a b b e a c c f",
+        "parents": [
+          3,
+          4,
+          5
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,BE) = ∠(AC,CF)",
+        "stored_rule": null
+      },
+      {
+        "step": 7,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BX ∥ BC",
+        "expression": "para b x b c",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N9",
+          "N10",
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "BX ∥ BC",
+        "stored_rule": null
+      },
+      {
+        "step": 8,
+        "rule": "AR Deduction",
+        "goal": "∠(BE,EX) = ∠(EX,BX)",
+        "expression": "eqangle b e e x e x b x",
+        "parents": [
+          4,
+          7
+        ],
+        "initial_refs": [
+          "C4",
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(BE,EX) = ∠(EX,BX)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 9,
+        "rule": "r14 Equal base angles imply isosceles",
+        "goal": "BX = BE",
+        "expression": "cong b x b e",
+        "parents": [
+          8
+        ],
+        "initial_refs": [
+          "N12"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BX = BE",
+        "stored_rule": "r14"
+      },
+      {
+        "step": 10,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BX ∥ CX",
+        "expression": "para b x c x",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N9",
+          "N10",
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "BX ∥ CX",
+        "stored_rule": null
+      },
+      {
+        "step": 11,
+        "rule": "AR Deduction",
+        "goal": "∠(CF,FX) = ∠(FX,CX)",
+        "expression": "eqangle c f f x f x c x",
+        "parents": [
+          7,
+          10,
+          5
+        ],
+        "initial_refs": [
+          "C7",
+          "C8"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(CF,FX) = ∠(FX,CX)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 12,
+        "rule": "r14 Equal base angles imply isosceles",
+        "goal": "CX = CF",
+        "expression": "cong c x c f",
+        "parents": [
+          11
+        ],
+        "initial_refs": [
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "CX = CF",
+        "stored_rule": "r14"
+      },
+      {
+        "step": 13,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AJ ∥ AX",
+        "expression": "para a j a x",
+        "parents": [],
+        "initial_refs": [
+          "C10",
+          "N14",
+          "N15",
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AJ ∥ AX",
+        "stored_rule": null
+      },
+      {
+        "step": 14,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,AX) = ∠(AX,AC)",
+        "expression": "eqangle a b a x a x a c",
+        "parents": [
+          13
+        ],
+        "initial_refs": [
+          "C9"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,AX) = ∠(AX,AC)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 15,
+        "rule": "r12 Bisector theorem II",
+        "goal": "AB:AC = BX:CX",
+        "expression": "eqratio a b a c b x c x",
+        "parents": [
+          14
+        ],
+        "initial_refs": [
+          "C6",
+          "N17"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB:AC = BX:CX",
+        "stored_rule": "r12"
+      },
+      {
+        "step": 16,
+        "rule": "AR Deduction",
+        "goal": "AB:AC = BE:CF",
+        "expression": "eqratio a b a c b e c f",
+        "parents": [
+          9,
+          12,
+          15
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AB:AC = BE:CF",
+        "stored_rule": null
+      },
+      {
+        "step": 17,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲ABE ≅ ▲ACF",
+        "expression": "simtri a b e a c f",
+        "parents": [
+          6,
+          16
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ABE ≅ ▲ACF",
+        "stored_rule": null
+      },
+      {
+        "step": 18,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AB,AE) = ∠(AC,AF)",
+        "expression": "eqangle a b a e a c a f",
+        "parents": [
+          17
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,AE) = ∠(AC,AF)",
+        "stored_rule": null
+      },
+      {
+        "step": 19,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DE ∥ BD",
+        "expression": "para d e b d",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "N3",
+          "N4",
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "DE ∥ BD",
+        "stored_rule": null
+      },
+      {
+        "step": 20,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DF ∥ CD",
+        "expression": "para d f c d",
+        "parents": [],
+        "initial_refs": [
+          "C3",
+          "N6",
+          "N7",
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "DF ∥ CD",
+        "stored_rule": null
+      },
+      {
+        "step": 21,
+        "rule": "AR Deduction",
+        "goal": "∠(AE,AF) = ∠(DE,DF)",
+        "expression": "eqangle a e a f d e d f",
+        "parents": [
+          18,
+          3,
+          19,
+          20
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AE,AF) = ∠(DE,DF)",
+        "stored_rule": null
+      },
+      {
+        "step": 22,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "ADEF are cyclic",
+        "expression": "cyclic a d e f",
+        "parents": [
+          21
+        ],
+        "initial_refs": [
+          "N18"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "ADEF are cyclic",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      0
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 200.88
+}

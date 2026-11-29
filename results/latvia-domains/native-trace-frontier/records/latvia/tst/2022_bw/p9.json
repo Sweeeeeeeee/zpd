@@ -1,0 +1,1785 @@
+{
+  "inputs": {
+    "name": "latvia/tst/2022_bw/p9",
+    "cpu": 9,
+    "native_record_sha256": "02bdf019dbb0cc20f38a294d6e2d61438518126c01c96d8f6d19e0fc658b4746",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "ae36cd36c51324843a0ac2c2b1319a272be2d98760c11faefce1f6b2abd36768",
+    "native_proof_sha256": "016db96f754115ea61a5abd7b04b64dd41a758644fd003f430d9804572b4cf13",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": true
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.005,
+    "graph_size": 297,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "AR Deduction",
+        "goal": "AO:BO = BO:AO",
+        "expression": "eqratio a o b o b o a o",
+        "parents": [],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO:BO = BO:AO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 1,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ABO ≅ ▲BAO",
+        "expression": "simtrir a b o b a o",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ABO ≅ ▲BAO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 2,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AB,AO) = ∠(BO,AB)",
+        "expression": "eqangle a b a o b o a b",
+        "parents": [
+          1
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,AO) = ∠(BO,AB)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 3,
+        "rule": "AR Deduction",
+        "goal": "AO:OR = OR:AO",
+        "expression": "eqratio a o o r o r a o",
+        "parents": [],
+        "initial_refs": [
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO:OR = OR:AO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 4,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AOR ≅ ▲ROA",
+        "expression": "simtrir a o r r o a",
+        "parents": [
+          3
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲AOR ≅ ▲ROA",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 5,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AO,AR) = ∠(AR,OR)",
+        "expression": "eqangle a o a r a r o r",
+        "parents": [
+          4
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AO,AR) = ∠(AR,OR)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 6,
+        "rule": "r72 Disassembling a circle",
+        "goal": "AW = PW",
+        "expression": "cong a w p w",
+        "parents": [],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AW = PW",
+        "stored_rule": "r72"
+      },
+      {
+        "step": 7,
+        "rule": "AR Deduction",
+        "goal": "AW:PW = PW:AW",
+        "expression": "eqratio a w p w p w a w",
+        "parents": [
+          6
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AW:PW = PW:AW",
+        "stored_rule": null
+      },
+      {
+        "step": 8,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲APW ≅ ▲PAW",
+        "expression": "simtrir a p w p a w",
+        "parents": [
+          7
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲APW ≅ ▲PAW",
+        "stored_rule": null
+      },
+      {
+        "step": 9,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AP,AW) = ∠(PW,AP)",
+        "expression": "eqangle a p a w p w a p",
+        "parents": [
+          8
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AP,AW) = ∠(PW,AP)",
+        "stored_rule": null
+      },
+      {
+        "step": 10,
+        "rule": "AR Deduction",
+        "goal": "AW:RW = RW:AW",
+        "expression": "eqratio a w r w r w a w",
+        "parents": [],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AW:RW = RW:AW",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 11,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ARW ≅ ▲RAW",
+        "expression": "simtrir a r w r a w",
+        "parents": [
+          10
+        ],
+        "initial_refs": [
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ARW ≅ ▲RAW",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 12,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AR,AW) = ∠(RW,AR)",
+        "expression": "eqangle a r a w r w a r",
+        "parents": [
+          11
+        ],
+        "initial_refs": [
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AR,AW) = ∠(RW,AR)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 13,
+        "rule": "AR Deduction",
+        "goal": "BO:CO = CO:BO",
+        "expression": "eqratio b o c o c o b o",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BO:CO = CO:BO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 14,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲BCO ≅ ▲CBO",
+        "expression": "simtrir b c o c b o",
+        "parents": [
+          13
+        ],
+        "initial_refs": [
+          "N4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲BCO ≅ ▲CBO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 15,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(BC,BO) = ∠(CO,BC)",
+        "expression": "eqangle b c b o c o b c",
+        "parents": [
+          14
+        ],
+        "initial_refs": [
+          "N4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(BC,BO) = ∠(CO,BC)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 16,
+        "rule": "AR Deduction",
+        "goal": "AO:DO = DO:AO",
+        "expression": "eqratio a o d o d o a o",
+        "parents": [],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO:DO = DO:AO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 17,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ADO ≅ ▲DAO",
+        "expression": "simtrir a d o d a o",
+        "parents": [
+          16
+        ],
+        "initial_refs": [
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ADO ≅ ▲DAO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 18,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AD,AO) = ∠(DO,AD)",
+        "expression": "eqangle a d a o d o a d",
+        "parents": [
+          17
+        ],
+        "initial_refs": [
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AD,AO) = ∠(DO,AD)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 19,
+        "rule": "r72 Disassembling a circle",
+        "goal": "PW = QW",
+        "expression": "cong p w q w",
+        "parents": [],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "PW = QW",
+        "stored_rule": "r72"
+      },
+      {
+        "step": 20,
+        "rule": "AR Deduction",
+        "goal": "AW = QW",
+        "expression": "cong a w q w",
+        "parents": [
+          6,
+          19
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AW = QW",
+        "stored_rule": "r72"
+      },
+      {
+        "step": 21,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(AQ,AW) = ∠(QW,AQ)",
+        "expression": "eqangle a q a w q w a q",
+        "parents": [
+          20
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AQ,AW) = ∠(QW,AQ)",
+        "stored_rule": null
+      },
+      {
+        "step": 22,
+        "rule": "AR Deduction",
+        "goal": "CO:DO = DO:CO",
+        "expression": "eqratio c o d o d o c o",
+        "parents": [],
+        "initial_refs": [
+          "C4",
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "CO:DO = DO:CO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 23,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲CDO ≅ ▲DCO",
+        "expression": "simtrir c d o d c o",
+        "parents": [
+          22
+        ],
+        "initial_refs": [
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲CDO ≅ ▲DCO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 24,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(CD,CO) = ∠(DO,CD)",
+        "expression": "eqangle c d c o d o c d",
+        "parents": [
+          23
+        ],
+        "initial_refs": [
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(CD,CO) = ∠(DO,CD)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 25,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "C, E, P are collinear",
+        "expression": "coll c e p",
+        "parents": [],
+        "initial_refs": [
+          "C6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "C, E, P are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 26,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CP ∥ CE",
+        "expression": "para c p c e",
+        "parents": [
+          25
+        ],
+        "initial_refs": [
+          "N9",
+          "N10",
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CP ∥ CE",
+        "stored_rule": null
+      },
+      {
+        "step": 27,
+        "rule": "r82 Parallel from collinear",
+        "goal": "EP ∥ CE",
+        "expression": "para e p c e",
+        "parents": [
+          25
+        ],
+        "initial_refs": [
+          "N9",
+          "N10",
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "EP ∥ CE",
+        "stored_rule": null
+      },
+      {
+        "step": 28,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "K, P, Q are collinear",
+        "expression": "coll k p q",
+        "parents": [],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "K, P, Q are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 29,
+        "rule": "r82 Parallel from collinear",
+        "goal": "KP ∥ PQ",
+        "expression": "para k p p q",
+        "parents": [
+          28
+        ],
+        "initial_refs": [
+          "N12",
+          "N13",
+          "N14"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "KP ∥ PQ",
+        "stored_rule": null
+      },
+      {
+        "step": 30,
+        "rule": "AR Deduction",
+        "goal": "∠(CP,PQ) = ∠(EP,KP)",
+        "expression": "eqangle c p p q e p k p",
+        "parents": [
+          26,
+          27,
+          29
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CP,PQ) = ∠(EP,KP)",
+        "stored_rule": null
+      },
+      {
+        "step": 31,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "CP:EP = 2/1",
+        "expression": "rconst c p e p 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C6"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CP:EP = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 32,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "KP:PQ = 1/2",
+        "expression": "rconst k p p q 1/2",
+        "parents": [],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "KP:PQ = 1/2",
+        "stored_rule": null
+      },
+      {
+        "step": 33,
+        "rule": "AR Deduction",
+        "goal": "CP:EP = PQ:KP",
+        "expression": "eqratio c p e p p q k p",
+        "parents": [
+          31,
+          32
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CP:EP = PQ:KP",
+        "stored_rule": null
+      },
+      {
+        "step": 34,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲CPQ ≅ ▲EPK",
+        "expression": "simtri c p q e p k",
+        "parents": [
+          30,
+          33
+        ],
+        "initial_refs": [
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲CPQ ≅ ▲EPK",
+        "stored_rule": null
+      },
+      {
+        "step": 35,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(CP,CQ) = ∠(EP,EK)",
+        "expression": "eqangle c p c q e p e k",
+        "parents": [
+          34
+        ],
+        "initial_refs": [
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CP,CQ) = ∠(EP,EK)",
+        "stored_rule": null
+      },
+      {
+        "step": 36,
+        "rule": "AR Deduction",
+        "goal": "RW = PW",
+        "expression": "cong r w p w",
+        "parents": [
+          6
+        ],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "RW = PW",
+        "stored_rule": null
+      },
+      {
+        "step": 37,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(PR,PW) = ∠(RW,PR)",
+        "expression": "eqangle p r p w r w p r",
+        "parents": [
+          36
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(PR,PW) = ∠(RW,PR)",
+        "stored_rule": null
+      },
+      {
+        "step": 38,
+        "rule": "AR Deduction",
+        "goal": "RW = QW",
+        "expression": "cong r w q w",
+        "parents": [
+          6,
+          19
+        ],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "RW = QW",
+        "stored_rule": null
+      },
+      {
+        "step": 39,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(QR,QW) = ∠(RW,QR)",
+        "expression": "eqangle q r q w r w q r",
+        "parents": [
+          38
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(QR,QW) = ∠(RW,QR)",
+        "stored_rule": null
+      },
+      {
+        "step": 40,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AD ∥ AQ",
+        "expression": "para a d a q",
+        "parents": [],
+        "initial_refs": [
+          "C8",
+          "N15",
+          "N16",
+          "N17"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD ∥ AQ",
+        "stored_rule": null
+      },
+      {
+        "step": 41,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AP ∥ AB",
+        "expression": "para a p a b",
+        "parents": [],
+        "initial_refs": [
+          "C9",
+          "N18",
+          "N19",
+          "N20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AP ∥ AB",
+        "stored_rule": null
+      },
+      {
+        "step": 42,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BC ∥ CQ",
+        "expression": "para b c c q",
+        "parents": [],
+        "initial_refs": [
+          "C10",
+          "N21",
+          "N22",
+          "N23"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BC ∥ CQ",
+        "stored_rule": null
+      },
+      {
+        "step": 43,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CP ∥ CD",
+        "expression": "para c p c d",
+        "parents": [],
+        "initial_refs": [
+          "C11",
+          "N24",
+          "N10",
+          "N25"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CP ∥ CD",
+        "stored_rule": null
+      },
+      {
+        "step": 44,
+        "rule": "AR Deduction",
+        "goal": "∠(CE,EK) = ∠(QR,PR)",
+        "expression": "eqangle c e e k q r p r",
+        "parents": [
+          2,
+          18,
+          9,
+          21,
+          15,
+          24,
+          35,
+          37,
+          39,
+          40,
+          41,
+          42,
+          43,
+          27
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CE,EK) = ∠(QR,PR)",
+        "stored_rule": null
+      },
+      {
+        "step": 45,
+        "rule": "AR Deduction",
+        "goal": "AO:CO = CO:AO",
+        "expression": "eqratio a o c o c o a o",
+        "parents": [],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO:CO = CO:AO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 46,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ACO ≅ ▲CAO",
+        "expression": "simtrir a c o c a o",
+        "parents": [
+          45
+        ],
+        "initial_refs": [
+          "N27"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ACO ≅ ▲CAO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 47,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AC,AO) = ∠(CO,AC)",
+        "expression": "eqangle a c a o c o a c",
+        "parents": [
+          46
+        ],
+        "initial_refs": [
+          "N27"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AC,AO) = ∠(CO,AC)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 48,
+        "rule": "AR Deduction",
+        "goal": "BO:DO = DO:BO",
+        "expression": "eqratio b o d o d o b o",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BO:DO = DO:BO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 49,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲BDO ≅ ▲DBO",
+        "expression": "simtrir b d o d b o",
+        "parents": [
+          48
+        ],
+        "initial_refs": [
+          "N28"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲BDO ≅ ▲DBO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 50,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(BD,BO) = ∠(DO,BD)",
+        "expression": "eqangle b d b o d o b d",
+        "parents": [
+          49
+        ],
+        "initial_refs": [
+          "N28"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(BD,BO) = ∠(DO,BD)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 51,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AP ∥ BP",
+        "expression": "para a p b p",
+        "parents": [],
+        "initial_refs": [
+          "C9",
+          "N18",
+          "N19",
+          "N20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AP ∥ BP",
+        "stored_rule": null
+      },
+      {
+        "step": 52,
+        "rule": "AR Deduction",
+        "goal": "∠(AC,CP) = ∠(BP,BD)",
+        "expression": "eqangle a c c p b p b d",
+        "parents": [
+          2,
+          47,
+          50,
+          24,
+          41,
+          51,
+          43
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AC,CP) = ∠(BP,BD)",
+        "stored_rule": null
+      },
+      {
+        "step": 53,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CP ∥ DP",
+        "expression": "para c p d p",
+        "parents": [],
+        "initial_refs": [
+          "C11",
+          "N24",
+          "N10",
+          "N25"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CP ∥ DP",
+        "stored_rule": null
+      },
+      {
+        "step": 54,
+        "rule": "AR Deduction",
+        "goal": "∠(AP,CP) = ∠(BP,DP)",
+        "expression": "eqangle a p c p b p d p",
+        "parents": [
+          51,
+          53
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AP,CP) = ∠(BP,DP)",
+        "stored_rule": null
+      },
+      {
+        "step": 55,
+        "rule": "r35 AA Similarity of triangles (Reverse)",
+        "goal": "▲ACP ≅ ▲DBP",
+        "expression": "simtrir a c p d b p",
+        "parents": [
+          52,
+          54
+        ],
+        "initial_refs": [
+          "N26"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ACP ≅ ▲DBP",
+        "stored_rule": null
+      },
+      {
+        "step": 56,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AC:AP = BD:DP",
+        "expression": "eqratio a c a p b d d p",
+        "parents": [
+          55
+        ],
+        "initial_refs": [
+          "N26"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AC:AP = BD:DP",
+        "stored_rule": null
+      },
+      {
+        "step": 57,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AD ∥ DQ",
+        "expression": "para a d d q",
+        "parents": [],
+        "initial_refs": [
+          "C8",
+          "N15",
+          "N16",
+          "N17"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD ∥ DQ",
+        "stored_rule": null
+      },
+      {
+        "step": 58,
+        "rule": "AR Deduction",
+        "goal": "∠(AC,CQ) = ∠(DQ,BD)",
+        "expression": "eqangle a c c q d q b d",
+        "parents": [
+          47,
+          18,
+          15,
+          50,
+          57,
+          42
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AC,CQ) = ∠(DQ,BD)",
+        "stored_rule": null
+      },
+      {
+        "step": 59,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BC ∥ BQ",
+        "expression": "para b c b q",
+        "parents": [],
+        "initial_refs": [
+          "C10",
+          "N21",
+          "N22",
+          "N23"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BC ∥ BQ",
+        "stored_rule": null
+      },
+      {
+        "step": 60,
+        "rule": "AR Deduction",
+        "goal": "∠(AQ,CQ) = ∠(DQ,BQ)",
+        "expression": "eqangle a q c q d q b q",
+        "parents": [
+          40,
+          57,
+          59,
+          42
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AQ,CQ) = ∠(DQ,BQ)",
+        "stored_rule": null
+      },
+      {
+        "step": 61,
+        "rule": "r35 AA Similarity of triangles (Reverse)",
+        "goal": "▲ACQ ≅ ▲BDQ",
+        "expression": "simtrir a c q b d q",
+        "parents": [
+          58,
+          60
+        ],
+        "initial_refs": [
+          "N29"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ACQ ≅ ▲BDQ",
+        "stored_rule": null
+      },
+      {
+        "step": 62,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AC:AQ = BD:BQ",
+        "expression": "eqratio a c a q b d b q",
+        "parents": [
+          61
+        ],
+        "initial_refs": [
+          "N29"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AC:AQ = BD:BQ",
+        "stored_rule": null
+      },
+      {
+        "step": 63,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AP:CP = DP:BP",
+        "expression": "eqratio a p c p d p b p",
+        "parents": [
+          55
+        ],
+        "initial_refs": [
+          "N26"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AP:CP = DP:BP",
+        "stored_rule": null
+      },
+      {
+        "step": 64,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,AQ) = ∠(CQ,CD)",
+        "expression": "eqangle a b a q c q c d",
+        "parents": [
+          2,
+          18,
+          15,
+          24,
+          40,
+          42
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,AQ) = ∠(CQ,CD)",
+        "stored_rule": null
+      },
+      {
+        "step": 65,
+        "rule": "AR Deduction",
+        "goal": "∠(AQ,BQ) = ∠(DQ,CQ)",
+        "expression": "eqangle a q b q d q c q",
+        "parents": [
+          40,
+          57,
+          59,
+          42
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AQ,BQ) = ∠(DQ,CQ)",
+        "stored_rule": null
+      },
+      {
+        "step": 66,
+        "rule": "r35 AA Similarity of triangles (Reverse)",
+        "goal": "▲ABQ ≅ ▲CDQ",
+        "expression": "simtrir a b q c d q",
+        "parents": [
+          64,
+          65
+        ],
+        "initial_refs": [
+          "N30"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ABQ ≅ ▲CDQ",
+        "stored_rule": null
+      },
+      {
+        "step": 67,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AQ:BQ = CQ:DQ",
+        "expression": "eqratio a q b q c q d q",
+        "parents": [
+          66
+        ],
+        "initial_refs": [
+          "N30"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AQ:BQ = CQ:DQ",
+        "stored_rule": null
+      },
+      {
+        "step": 68,
+        "rule": "AR Deduction",
+        "goal": "BO:OR = OR:BO",
+        "expression": "eqratio b o o r o r b o",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BO:OR = OR:BO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 69,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲BOR ≅ ▲ROB",
+        "expression": "simtrir b o r r o b",
+        "parents": [
+          68
+        ],
+        "initial_refs": [
+          "N32"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲BOR ≅ ▲ROB",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 70,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(BO,BR) = ∠(BR,OR)",
+        "expression": "eqangle b o b r b r o r",
+        "parents": [
+          69
+        ],
+        "initial_refs": [
+          "N32"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(BO,BR) = ∠(BR,OR)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 71,
+        "rule": "AR Deduction",
+        "goal": "DO:OR = OR:DO",
+        "expression": "eqratio d o o r o r d o",
+        "parents": [],
+        "initial_refs": [
+          "C5",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "DO:OR = OR:DO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 72,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲DOR ≅ ▲ROD",
+        "expression": "simtrir d o r r o d",
+        "parents": [
+          71
+        ],
+        "initial_refs": [
+          "N33"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲DOR ≅ ▲ROD",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 73,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(DO,DR) = ∠(DR,OR)",
+        "expression": "eqangle d o d r d r o r",
+        "parents": [
+          72
+        ],
+        "initial_refs": [
+          "N33"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(DO,DR) = ∠(DR,OR)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 74,
+        "rule": "AR Deduction",
+        "goal": "∠(BR,PR) = ∠(DR,QR)",
+        "expression": "eqangle b r p r d r q r",
+        "parents": [
+          2,
+          18,
+          9,
+          21,
+          70,
+          73,
+          37,
+          39,
+          40,
+          41
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BR,PR) = ∠(DR,QR)",
+        "stored_rule": null
+      },
+      {
+        "step": 75,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(PQ,PW) = ∠(QW,PQ)",
+        "expression": "eqangle p q p w q w p q",
+        "parents": [
+          19
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(PQ,PW) = ∠(QW,PQ)",
+        "stored_rule": null
+      },
+      {
+        "step": 76,
+        "rule": "AR Deduction",
+        "goal": "∠(BD,DR) = ∠(PQ,QR)",
+        "expression": "eqangle b d d r p q q r",
+        "parents": [
+          2,
+          5,
+          9,
+          12,
+          50,
+          73,
+          75,
+          39,
+          41
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BD,DR) = ∠(PQ,QR)",
+        "stored_rule": null
+      },
+      {
+        "step": 77,
+        "rule": "AR Deduction",
+        "goal": "∠(BO,DO) = ∠(PW,QW)",
+        "expression": "eqangle b o d o p w q w",
+        "parents": [
+          2,
+          18,
+          9,
+          21,
+          40,
+          41
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BO,DO) = ∠(PW,QW)",
+        "stored_rule": null
+      },
+      {
+        "step": 78,
+        "rule": "AR Deduction",
+        "goal": "BO:DO = QW:PW",
+        "expression": "eqratio b o d o q w p w",
+        "parents": [
+          19
+        ],
+        "initial_refs": [
+          "C0",
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "BO:DO = QW:PW",
+        "stored_rule": null
+      },
+      {
+        "step": 79,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲BDO ≅ ▲QPW",
+        "expression": "simtrir b d o q p w",
+        "parents": [
+          77,
+          78
+        ],
+        "initial_refs": [
+          "N35"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲BDO ≅ ▲QPW",
+        "stored_rule": null
+      },
+      {
+        "step": 80,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "BD:DO = PQ:PW",
+        "expression": "eqratio b d d o p q p w",
+        "parents": [
+          79
+        ],
+        "initial_refs": [
+          "N35"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BD:DO = PQ:PW",
+        "stored_rule": null
+      },
+      {
+        "step": 81,
+        "rule": "AR Deduction",
+        "goal": "∠(DO,OR) = ∠(QW,RW)",
+        "expression": "eqangle d o o r q w r w",
+        "parents": [
+          18,
+          5,
+          21,
+          12,
+          40
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(DO,OR) = ∠(QW,RW)",
+        "stored_rule": null
+      },
+      {
+        "step": 82,
+        "rule": "AR Deduction",
+        "goal": "DO:OR = QW:RW",
+        "expression": "eqratio d o o r q w r w",
+        "parents": [
+          6,
+          19
+        ],
+        "initial_refs": [
+          "C5",
+          "C1",
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "DO:OR = QW:RW",
+        "stored_rule": null
+      },
+      {
+        "step": 83,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲DOR ≅ ▲QWR",
+        "expression": "simtri d o r q w r",
+        "parents": [
+          81,
+          82
+        ],
+        "initial_refs": [
+          "N36"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲DOR ≅ ▲QWR",
+        "stored_rule": null
+      },
+      {
+        "step": 84,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "DO:DR = QW:QR",
+        "expression": "eqratio d o d r q w q r",
+        "parents": [
+          83
+        ],
+        "initial_refs": [
+          "N36"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DO:DR = QW:QR",
+        "stored_rule": null
+      },
+      {
+        "step": 85,
+        "rule": "AR Deduction",
+        "goal": "BD:DR = PQ:QR",
+        "expression": "eqratio b d d r p q q r",
+        "parents": [
+          19,
+          80,
+          84
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BD:DR = PQ:QR",
+        "stored_rule": null
+      },
+      {
+        "step": 86,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲BDR ≅ ▲PQR",
+        "expression": "simtri b d r p q r",
+        "parents": [
+          76,
+          85
+        ],
+        "initial_refs": [
+          "N34"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲BDR ≅ ▲PQR",
+        "stored_rule": null
+      },
+      {
+        "step": 87,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "BR:DR = PR:QR",
+        "expression": "eqratio b r d r p r q r",
+        "parents": [
+          86
+        ],
+        "initial_refs": [
+          "N34"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BR:DR = PR:QR",
+        "stored_rule": null
+      },
+      {
+        "step": 88,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲BPR ≅ ▲DQR",
+        "expression": "simtri b p r d q r",
+        "parents": [
+          74,
+          87
+        ],
+        "initial_refs": [
+          "N31"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲BPR ≅ ▲DQR",
+        "stored_rule": null
+      },
+      {
+        "step": 89,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "BP:DQ = PR:QR",
+        "expression": "eqratio b p d q p r q r",
+        "parents": [
+          88
+        ],
+        "initial_refs": [
+          "N31"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BP:DQ = PR:QR",
+        "stored_rule": null
+      },
+      {
+        "step": 90,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "CQ:EK = PQ:KP",
+        "expression": "eqratio c q e k p q k p",
+        "parents": [
+          34
+        ],
+        "initial_refs": [
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CQ:EK = PQ:KP",
+        "stored_rule": null
+      },
+      {
+        "step": 91,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "CE:CP = 1/2",
+        "expression": "rconst c e c p 1/2",
+        "parents": [],
+        "initial_refs": [
+          "C6"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CE:CP = 1/2",
+        "stored_rule": null
+      },
+      {
+        "step": 92,
+        "rule": "AR Deduction",
+        "goal": "CE:EK = PR:QR",
+        "expression": "eqratio c e e k p r q r",
+        "parents": [
+          56,
+          62,
+          63,
+          67,
+          89,
+          90,
+          91,
+          32
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CE:EK = PR:QR",
+        "stored_rule": null
+      },
+      {
+        "step": 93,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲CEK ≅ ▲PRQ",
+        "expression": "simtrir c e k p r q",
+        "parents": [
+          44,
+          92
+        ],
+        "initial_refs": [
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲CEK ≅ ▲PRQ",
+        "stored_rule": null
+      },
+      {
+        "step": 94,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(CK,EK) = ∠(QR,PQ)",
+        "expression": "eqangle c k e k q r p q",
+        "parents": [
+          93
+        ],
+        "initial_refs": [
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CK,EK) = ∠(QR,PQ)",
+        "stored_rule": null
+      },
+      {
+        "step": 95,
+        "rule": "AR Deduction",
+        "goal": "CO:OR = OR:CO",
+        "expression": "eqratio c o o r o r c o",
+        "parents": [],
+        "initial_refs": [
+          "C4",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "CO:OR = OR:CO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 96,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲COR ≅ ▲ROC",
+        "expression": "simtrir c o r r o c",
+        "parents": [
+          95
+        ],
+        "initial_refs": [
+          "N37"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲COR ≅ ▲ROC",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 97,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(CO,CR) = ∠(CR,OR)",
+        "expression": "eqangle c o c r c r o r",
+        "parents": [
+          96
+        ],
+        "initial_refs": [
+          "N37"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(CO,CR) = ∠(CR,OR)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 98,
+        "rule": "AR Deduction",
+        "goal": "CK ∥ CR",
+        "expression": "para c k c r",
+        "parents": [
+          2,
+          5,
+          9,
+          12,
+          15,
+          94,
+          97,
+          35,
+          75,
+          39,
+          41,
+          42,
+          26,
+          27
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CK ∥ CR",
+        "stored_rule": null
+      },
+      {
+        "step": 99,
+        "rule": "r28 Overlapping parallels",
+        "goal": "C, K, R are collinear",
+        "expression": "coll c k r",
+        "parents": [
+          98
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "C, K, R are collinear",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      8,
+      21,
+      26,
+      27,
+      29,
+      31,
+      32,
+      37,
+      39,
+      40,
+      41,
+      42,
+      43,
+      51,
+      53,
+      57,
+      59,
+      75,
+      91
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 193.98
+}

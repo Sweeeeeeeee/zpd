@@ -1,0 +1,73 @@
+{
+  "inputs": {
+    "name": "latvia/tst/2024_imo/day3/p3",
+    "cpu": 5,
+    "state_sha256": "a2718720bde31f40d187db2d7a03e419c80907759328d30add4d5ae1f49b4829",
+    "code_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "protocol_sha256": "fb90aa325bd5a47029160451c02f53683aa315a510ca3554ef6cd972841df3f5"
+  },
+  "result": {
+    "outcome": "time_limit",
+    "elapsed_s": 60.004,
+    "rule": "r13",
+    "step": 4,
+    "check": {
+      "target": "∠(AC,AO) = ∠(CO,AC)",
+      "already_available": false,
+      "points": [
+        "a",
+        "c",
+        "o"
+      ],
+      "candidates": 1,
+      "inspected": 1,
+      "valid": {
+        "mapping": {
+          "O": "o",
+          "A": "a",
+          "B": "c"
+        },
+        "premises": [
+          "CO = AO",
+          "A, C, O are not collinear"
+        ]
+      },
+      "closest": {
+        "mapping": {
+          "O": "o",
+          "A": "a",
+          "B": "c"
+        },
+        "missing": [],
+        "premises": [
+          "CO = AO",
+          "A, C, O are not collinear"
+        ]
+      },
+      "matcher": {
+        "outcome": "returned",
+        "total": 10,
+        "matched": 1,
+        "premises": [
+          [
+            "CO = AO",
+            "A, C, O are not collinear"
+          ]
+        ]
+      },
+      "rule_premises": [
+        "cong O A O B",
+        "ncoll O A B"
+      ],
+      "rule_conclusions": [
+        "eqangle O A A B A B O B"
+      ],
+      "explicit_status": "witness",
+      "graph_sizes": [
+        829,
+        839
+      ]
+    }
+  },
+  "peak_mib": 206.11
+}

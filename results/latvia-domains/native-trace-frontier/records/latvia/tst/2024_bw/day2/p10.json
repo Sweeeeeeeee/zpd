@@ -1,0 +1,829 @@
+{
+  "inputs": {
+    "name": "latvia/tst/2024_bw/day2/p10",
+    "cpu": 5,
+    "native_record_sha256": "a520547826fcb3abcbf00010d3776b405bb55c3fd6d4d6b1be4cb8c9656378bb",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "0fea6b43f9d83ab0b6656fea0ecef64495c8796526992acf5cd6c4e4fa7fff0d",
+    "native_proof_sha256": "c97ef68b338f08516b19a0c6deb870ecbba9b4a177f0ef64fa5215db44a217fc",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.001,
+    "graph_size": 566,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "AR Deduction",
+        "goal": "AB:AG = AG:AB",
+        "expression": "eqratio a b a g a g a b",
+        "parents": [],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB:AG = AG:AB",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 1,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ABG ≅ ▲AGB",
+        "expression": "simtrir a b g a g b",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ABG ≅ ▲AGB",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 2,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AB,BG) = ∠(BG,AG)",
+        "expression": "eqangle a b b g b g a g",
+        "parents": [
+          1
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,BG) = ∠(BG,AG)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 3,
+        "rule": "AR Deduction",
+        "goal": "AB:AH = AH:AB",
+        "expression": "eqratio a b a h a h a b",
+        "parents": [],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB:AH = AH:AB",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 4,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ABH ≅ ▲AHB",
+        "expression": "simtrir a b h a h b",
+        "parents": [
+          3
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ABH ≅ ▲AHB",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 5,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AB,BH) = ∠(BH,AH)",
+        "expression": "eqangle a b b h b h a h",
+        "parents": [
+          4
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,BH) = ∠(BH,AH)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 6,
+        "rule": "AR Deduction",
+        "goal": "AG:AH = AH:AG",
+        "expression": "eqratio a g a h a h a g",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AG:AH = AH:AG",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 7,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AGH ≅ ▲AHG",
+        "expression": "simtrir a g h a h g",
+        "parents": [
+          6
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲AGH ≅ ▲AHG",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 8,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AG,GH) = ∠(GH,AH)",
+        "expression": "eqangle a g g h g h a h",
+        "parents": [
+          7
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AG,GH) = ∠(GH,AH)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 9,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "A, C, K are collinear",
+        "expression": "coll a c k",
+        "parents": [],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A, C, K are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 10,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AC ∥ AK",
+        "expression": "para a c a k",
+        "parents": [
+          9
+        ],
+        "initial_refs": [
+          "N3",
+          "N4",
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AC ∥ AK",
+        "stored_rule": null
+      },
+      {
+        "step": 11,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BF ∥ BH",
+        "expression": "para b f b h",
+        "parents": [],
+        "initial_refs": [
+          "C5",
+          "N6",
+          "N7",
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BF ∥ BH",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 12,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BG ∥ BK",
+        "expression": "para b g b k",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N9",
+          "N10",
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BG ∥ BK",
+        "stored_rule": null
+      },
+      {
+        "step": 13,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BK ∥ GK",
+        "expression": "para b k g k",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N9",
+          "N10",
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BK ∥ GK",
+        "stored_rule": null
+      },
+      {
+        "step": 14,
+        "rule": "AR Deduction",
+        "goal": "∠(AH,AK) = ∠(GH,GK)",
+        "expression": "eqangle a h a k g h g k",
+        "parents": [
+          2,
+          5,
+          8,
+          10,
+          11,
+          12,
+          13
+        ],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AH,AK) = ∠(GH,GK)",
+        "stored_rule": null
+      },
+      {
+        "step": 15,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "AGHK are cyclic",
+        "expression": "cyclic a g h k",
+        "parents": [
+          14
+        ],
+        "initial_refs": [
+          "N12"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AGHK are cyclic",
+        "stored_rule": null
+      },
+      {
+        "step": 16,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(AG,AK) = ∠(GH,HK)",
+        "expression": "eqangle a g a k g h h k",
+        "parents": [
+          15
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AG,AK) = ∠(GH,HK)",
+        "stored_rule": null
+      },
+      {
+        "step": 17,
+        "rule": "AR Deduction",
+        "goal": "∠(BH,BK) = ∠(HK,BH)",
+        "expression": "eqangle b h b k h k b h",
+        "parents": [
+          2,
+          5,
+          16,
+          8,
+          10,
+          11,
+          12
+        ],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BH,BK) = ∠(HK,BH)",
+        "stored_rule": null
+      },
+      {
+        "step": 18,
+        "rule": "r14 Equal base angles imply isosceles",
+        "goal": "BK = HK",
+        "expression": "cong b k h k",
+        "parents": [
+          17
+        ],
+        "initial_refs": [
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BK = HK",
+        "stored_rule": null
+      },
+      {
+        "step": 19,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AC ∥ AX",
+        "expression": "para a c a x",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "N3",
+          "N15",
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AC ∥ AX",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 20,
+        "rule": "r82 Parallel from collinear",
+        "goal": "GX ∥ GH",
+        "expression": "para g x g h",
+        "parents": [],
+        "initial_refs": [
+          "C8",
+          "N17",
+          "N18",
+          "N19"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "GX ∥ GH",
+        "stored_rule": null
+      },
+      {
+        "step": 21,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,AX) = ∠(BG,GX)",
+        "expression": "eqangle a b a x b g g x",
+        "parents": [
+          2,
+          5,
+          8,
+          19,
+          11,
+          20
+        ],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,AX) = ∠(BG,GX)",
+        "stored_rule": null
+      },
+      {
+        "step": 22,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "ABGX are cyclic",
+        "expression": "cyclic a b g x",
+        "parents": [
+          21
+        ],
+        "initial_refs": [
+          "N20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "ABGX are cyclic",
+        "stored_rule": null
+      },
+      {
+        "step": 23,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(AG,AX) = ∠(BG,BX)",
+        "expression": "eqangle a g a x b g b x",
+        "parents": [
+          22
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AG,AX) = ∠(BG,BX)",
+        "stored_rule": null
+      },
+      {
+        "step": 24,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,BX) = ∠(AK,HK)",
+        "expression": "eqangle a b b x a k h k",
+        "parents": [
+          2,
+          5,
+          16,
+          23,
+          8,
+          19,
+          11
+        ],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,BX) = ∠(AK,HK)",
+        "stored_rule": null
+      },
+      {
+        "step": 25,
+        "rule": "AR Deduction",
+        "goal": "∠(AH,HK) = ∠(AX,BX)",
+        "expression": "eqangle a h h k a x b x",
+        "parents": [
+          2,
+          5,
+          16,
+          23,
+          8,
+          10,
+          11
+        ],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AH,HK) = ∠(AX,BX)",
+        "stored_rule": null
+      },
+      {
+        "step": 26,
+        "rule": "r34 AA Similarity of triangles (Direct)",
+        "goal": "▲ABX ≅ ▲AKH",
+        "expression": "simtri a b x a k h",
+        "parents": [
+          24,
+          25
+        ],
+        "initial_refs": [
+          "N14"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ABX ≅ ▲AKH",
+        "stored_rule": null
+      },
+      {
+        "step": 27,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AB:AK = BX:HK",
+        "expression": "eqratio a b a k b x h k",
+        "parents": [
+          26
+        ],
+        "initial_refs": [
+          "N14"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB:AK = BX:HK",
+        "stored_rule": null
+      },
+      {
+        "step": 28,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CK ∥ AK",
+        "expression": "para c k a k",
+        "parents": [
+          9
+        ],
+        "initial_refs": [
+          "N3",
+          "N4",
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CK ∥ AK",
+        "stored_rule": null
+      },
+      {
+        "step": 29,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AC ∥ CX",
+        "expression": "para a c c x",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "N3",
+          "N15",
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AC ∥ CX",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 30,
+        "rule": "AR Deduction",
+        "goal": "CK ∥ CX",
+        "expression": "para c k c x",
+        "parents": [
+          10,
+          29,
+          28
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CK ∥ CX",
+        "stored_rule": null
+      },
+      {
+        "step": 31,
+        "rule": "r28 Overlapping parallels",
+        "goal": "C, K, X are collinear",
+        "expression": "coll c k x",
+        "parents": [
+          30
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "C, K, X are collinear",
+        "stored_rule": null
+      },
+      {
+        "step": 32,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CK ∥ KX",
+        "expression": "para c k k x",
+        "parents": [
+          31
+        ],
+        "initial_refs": [
+          "N5",
+          "N16",
+          "N21"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CK ∥ KX",
+        "stored_rule": null
+      },
+      {
+        "step": 33,
+        "rule": "AR Deduction",
+        "goal": "∠(BX,KX) = ∠(KX,GX)",
+        "expression": "eqangle b x k x k x g x",
+        "parents": [
+          2,
+          5,
+          23,
+          8,
+          10,
+          19,
+          11,
+          28,
+          32,
+          20
+        ],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BX,KX) = ∠(KX,GX)",
+        "stored_rule": null
+      },
+      {
+        "step": 34,
+        "rule": "r12 Bisector theorem II",
+        "goal": "BK:BX = GK:GX",
+        "expression": "eqratio b k b x g k g x",
+        "parents": [
+          33
+        ],
+        "initial_refs": [
+          "C6",
+          "N22"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BK:BX = GK:GX",
+        "stored_rule": null
+      },
+      {
+        "step": 35,
+        "rule": "AR Deduction",
+        "goal": "AC:AG = AG:AC",
+        "expression": "eqratio a c a g a g a c",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AC:AG = AG:AC",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 36,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ACG ≅ ▲AGC",
+        "expression": "simtrir a c g a g c",
+        "parents": [
+          35
+        ],
+        "initial_refs": [
+          "N23"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ACG ≅ ▲AGC",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 37,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AC,CG) = ∠(CG,AG)",
+        "expression": "eqangle a c c g c g a g",
+        "parents": [
+          36
+        ],
+        "initial_refs": [
+          "N23"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AC,CG) = ∠(CG,AG)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 38,
+        "rule": "AR Deduction",
+        "goal": "∠(CG,GK) = ∠(GX,CG)",
+        "expression": "eqangle c g g k g x c g",
+        "parents": [
+          2,
+          5,
+          37,
+          8,
+          11,
+          12,
+          13,
+          20
+        ],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CG,GK) = ∠(GX,CG)",
+        "stored_rule": null
+      },
+      {
+        "step": 39,
+        "rule": "r12 Bisector theorem II",
+        "goal": "CK:CX = GK:GX",
+        "expression": "eqratio c k c x g k g x",
+        "parents": [
+          31,
+          38
+        ],
+        "initial_refs": [
+          "N24"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CK:CX = GK:GX",
+        "stored_rule": null
+      },
+      {
+        "step": 40,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "AC:AK = 2/1",
+        "expression": "rconst a c a k 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AC:AK = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 41,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "AC:CK = 2/1",
+        "expression": "rconst a c c k 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AC:CK = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 42,
+        "rule": "AR Deduction",
+        "goal": "AC = CX",
+        "expression": "cong a c c x",
+        "parents": [
+          18,
+          27,
+          34,
+          39,
+          40,
+          41
+        ],
+        "initial_refs": [
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AC = CX",
+        "stored_rule": null
+      },
+      {
+        "step": 43,
+        "rule": "r54 Definition of midpoint",
+        "goal": "C is the midpoint of AX",
+        "expression": "midp c a x",
+        "parents": [
+          42
+        ],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "C is the midpoint of AX",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      10,
+      12,
+      13,
+      20,
+      28,
+      32,
+      40,
+      41
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 200.21
+}

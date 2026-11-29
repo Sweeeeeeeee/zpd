@@ -1,0 +1,554 @@
+{
+  "inputs": {
+    "name": "latvia/national/2020-21_71/grade09/p4",
+    "cpu": 5,
+    "native_record_sha256": "1e8a353c7d80372aed473dd8662874975d750c194085a10aad733971b3a20f36",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "394220fc905e6bc3b04ddd6f273530f1364db8d934bd1fe13f6b88f6c67c1966",
+    "native_proof_sha256": "19d67c5fc860bff1c71fdf2a5a454d52f23ad010db1b9fb2b1ea8ebea5a8f3bb",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "exception": null,
+    "elapsed_s": 13.92,
+    "graph_size": 1086,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AC ∥ AB₁",
+        "expression": "para a c a b1",
+        "parents": [],
+        "initial_refs": [
+          "C1",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AC ∥ AB₁",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 1,
+        "rule": "AR Deduction",
+        "goal": "∠(AB₁,AK) = ∠(B₁I,A₁I)",
+        "expression": "eqangle a b1 a k b1 i a1 i",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB₁,AK) = ∠(B₁I,A₁I)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 2,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AC₁ ∥ AB",
+        "expression": "para a c1 a b",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AC₁ ∥ AB",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 3,
+        "rule": "AR Deduction",
+        "goal": "∠(AB₁,AC₁) = ∠(B₁I,C₁I)",
+        "expression": "eqangle a b1 a c1 b1 i c1 i",
+        "parents": [
+          0,
+          2
+        ],
+        "initial_refs": [
+          "C7",
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB₁,AC₁) = ∠(B₁I,C₁I)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 4,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "AB₁C₁I are cyclic",
+        "expression": "cyclic a b1 c1 i",
+        "parents": [
+          3
+        ],
+        "initial_refs": [
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB₁C₁I are cyclic",
+        "stored_rule": "r04"
+      },
+      {
+        "step": 5,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(AC₁,AI) = ∠(B₁C₁,B₁I)",
+        "expression": "eqangle a c1 a i b1 c1 b1 i",
+        "parents": [
+          4
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AC₁,AI) = ∠(B₁C₁,B₁I)",
+        "stored_rule": "r03"
+      },
+      {
+        "step": 6,
+        "rule": "AR Deduction",
+        "goal": "∠(AB₁,B₁C₁) = ∠(B₁C₁,AC₁)",
+        "expression": "eqangle a b1 b1 c1 b1 c1 a c1",
+        "parents": [
+          5,
+          0,
+          2
+        ],
+        "initial_refs": [
+          "C5",
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB₁,B₁C₁) = ∠(B₁C₁,AC₁)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 7,
+        "rule": "r14 Equal base angles imply isosceles",
+        "goal": "AC₁ = AB₁",
+        "expression": "cong a c1 a b1",
+        "parents": [
+          6
+        ],
+        "initial_refs": [
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AC₁ = AB₁",
+        "stored_rule": "AR:ratio"
+      },
+      {
+        "step": 8,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AC₁ ∥ BC₁",
+        "expression": "para a c1 b c1",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AC₁ ∥ BC₁",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 9,
+        "rule": "r82 Parallel from collinear",
+        "goal": "A₁B ∥ BC",
+        "expression": "para a1 b b c",
+        "parents": [],
+        "initial_refs": [
+          "C9",
+          "N8",
+          "N9",
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁B ∥ BC",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 10,
+        "rule": "AR Deduction",
+        "goal": "∠(A₁B,BC₁) = ∠(A₁I,C₁I)",
+        "expression": "eqangle a1 b b c1 a1 i c1 i",
+        "parents": [
+          2,
+          8,
+          9
+        ],
+        "initial_refs": [
+          "C7",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(A₁B,BC₁) = ∠(A₁I,C₁I)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 11,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "A₁BC₁I are cyclic",
+        "expression": "cyclic a1 b c1 i",
+        "parents": [
+          10
+        ],
+        "initial_refs": [
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁BC₁I are cyclic",
+        "stored_rule": "r04"
+      },
+      {
+        "step": 12,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(A₁B,A₁C₁) = ∠(BI,C₁I)",
+        "expression": "eqangle a1 b a1 c1 b i c1 i",
+        "parents": [
+          11
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(A₁B,A₁C₁) = ∠(BI,C₁I)",
+        "stored_rule": "r03"
+      },
+      {
+        "step": 13,
+        "rule": "r82 Parallel from collinear",
+        "goal": "A₁C₁ ∥ C₁K",
+        "expression": "para a1 c1 c1 k",
+        "parents": [],
+        "initial_refs": [
+          "C10",
+          "N12",
+          "N13",
+          "N14"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁C₁ ∥ C₁K",
+        "stored_rule": "r82"
+      },
+      {
+        "step": 14,
+        "rule": "AR Deduction",
+        "goal": "∠(AC₁,C₁K) = ∠(C₁K,AK)",
+        "expression": "eqangle a c1 c1 k c1 k a k",
+        "parents": [
+          12,
+          2,
+          9,
+          13
+        ],
+        "initial_refs": [
+          "C8",
+          "C2",
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AC₁,C₁K) = ∠(C₁K,AK)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 15,
+        "rule": "r14 Equal base angles imply isosceles",
+        "goal": "AC₁ = AK",
+        "expression": "cong a c1 a k",
+        "parents": [
+          14
+        ],
+        "initial_refs": [
+          "N15"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AC₁ = AK",
+        "stored_rule": "AR:ratio"
+      },
+      {
+        "step": 16,
+        "rule": "AR Deduction",
+        "goal": "∠(A₁C₁,A₁I) = ∠(C₁I,A₁C₁)",
+        "expression": "eqangle a1 c1 a1 i c1 i a1 c1",
+        "parents": [
+          12,
+          9
+        ],
+        "initial_refs": [
+          "C8",
+          "C7",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(A₁C₁,A₁I) = ∠(C₁I,A₁C₁)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 17,
+        "rule": "r14 Equal base angles imply isosceles",
+        "goal": "A₁I = C₁I",
+        "expression": "cong a1 i c1 i",
+        "parents": [
+          16
+        ],
+        "initial_refs": [
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁I = C₁I",
+        "stored_rule": "AR:ratio"
+      },
+      {
+        "step": 18,
+        "rule": "AR Deduction",
+        "goal": "∠(B₁C₁,B₁I) = ∠(C₁I,B₁C₁)",
+        "expression": "eqangle b1 c1 b1 i c1 i b1 c1",
+        "parents": [
+          5,
+          2
+        ],
+        "initial_refs": [
+          "C5",
+          "C7",
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(B₁C₁,B₁I) = ∠(C₁I,B₁C₁)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 19,
+        "rule": "r14 Equal base angles imply isosceles",
+        "goal": "C₁I = B₁I",
+        "expression": "cong c1 i b1 i",
+        "parents": [
+          18
+        ],
+        "initial_refs": [
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "C₁I = B₁I",
+        "stored_rule": "AR:ratio"
+      },
+      {
+        "step": 20,
+        "rule": "AR Deduction",
+        "goal": "AB₁:AK = A₁I:B₁I",
+        "expression": "eqratio a b1 a k a1 i b1 i",
+        "parents": [
+          7,
+          15,
+          17,
+          19
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB₁:AK = A₁I:B₁I",
+        "stored_rule": "AR:ratio"
+      },
+      {
+        "step": 21,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AB₁K ≅ ▲IA₁B₁",
+        "expression": "simtrir a b1 k i a1 b1",
+        "parents": [
+          1,
+          20
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲AB₁K ≅ ▲IA₁B₁",
+        "stored_rule": null
+      },
+      {
+        "step": 22,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AK,B₁K) = ∠(A₁B₁,B₁I)",
+        "expression": "eqangle a k b1 k a1 b1 b1 i",
+        "parents": [
+          21
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "∠(AK,B₁K) = ∠(A₁B₁,B₁I)",
+        "stored_rule": null
+      },
+      {
+        "step": 23,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AB₁ ∥ B₁C",
+        "expression": "para a b1 b1 c",
+        "parents": [],
+        "initial_refs": [
+          "C1",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB₁ ∥ B₁C",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 24,
+        "rule": "r82 Parallel from collinear",
+        "goal": "A₁C ∥ A₁B",
+        "expression": "para a1 c a1 b",
+        "parents": [],
+        "initial_refs": [
+          "C9",
+          "N8",
+          "N9",
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁C ∥ A₁B",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 25,
+        "rule": "AR Deduction",
+        "goal": "∠(A₁C,B₁C) = ∠(A₁I,B₁I)",
+        "expression": "eqangle a1 c b1 c a1 i b1 i",
+        "parents": [
+          23,
+          0,
+          9,
+          24
+        ],
+        "initial_refs": [
+          "C3",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(A₁C,B₁C) = ∠(A₁I,B₁I)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 26,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "A₁B₁CI are cyclic",
+        "expression": "cyclic a1 b1 c i",
+        "parents": [
+          25
+        ],
+        "initial_refs": [
+          "N17"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁B₁CI are cyclic",
+        "stored_rule": "r04"
+      },
+      {
+        "step": 27,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(A₁B₁,A₁I) = ∠(B₁C,CI)",
+        "expression": "eqangle a1 b1 a1 i b1 c c i",
+        "parents": [
+          26
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(A₁B₁,A₁I) = ∠(B₁C,CI)",
+        "stored_rule": "r03"
+      },
+      {
+        "step": 28,
+        "rule": "AR Deduction",
+        "goal": "A₁B₁ ⟂ B₁K",
+        "expression": "perp a1 b1 b1 k",
+        "parents": [
+          22,
+          27,
+          23,
+          0
+        ],
+        "initial_refs": [
+          "C0",
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "A₁B₁ ⟂ B₁K",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      21
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 203.96
+}

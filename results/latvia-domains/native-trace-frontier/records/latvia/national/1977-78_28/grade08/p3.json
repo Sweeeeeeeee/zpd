@@ -1,0 +1,248 @@
+{
+  "inputs": {
+    "name": "latvia/national/1977-78_28/grade08/p3",
+    "cpu": 5,
+    "native_record_sha256": "553577d5edf939bc548cd62f16d56c6c808ac564adaa558167bee4a64ccc1be3",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "594253074cdf8d41789c12a89378b7fe384cc8ea813274f21ca89e9bf2081a91",
+    "native_proof_sha256": "d7219cd46143935e2ac50afde150548662dd8bb6c3149fcfb287de11e28e9a3b",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.001,
+    "graph_size": 734,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r19 Hypotenuse is diameter",
+        "goal": "A₁M₁ = M₁O",
+        "expression": "cong a1 m1 m1 o",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁M₁ = M₁O",
+        "stored_rule": "r19"
+      },
+      {
+        "step": 1,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(A₁M₁,A₁O) = ∠(A₁O,M₁O)",
+        "expression": "eqangle a1 m1 a1 o a1 o m1 o",
+        "parents": [
+          0
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(A₁M₁,A₁O) = ∠(A₁O,M₁O)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 2,
+        "rule": "r82 Parallel from collinear",
+        "goal": "A₁O ∥ A₂O",
+        "expression": "para a1 o a2 o",
+        "parents": [],
+        "initial_refs": [
+          "C3",
+          "N0",
+          "N1",
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁O ∥ A₂O",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 3,
+        "rule": "r82 Parallel from collinear",
+        "goal": "B₂O ∥ B₁O",
+        "expression": "para b2 o b1 o",
+        "parents": [],
+        "initial_refs": [
+          "C4",
+          "N3",
+          "N4",
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "B₂O ∥ B₁O",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 4,
+        "rule": "AR Deduction",
+        "goal": "A₂O ⟂ B₂O",
+        "expression": "perp a2 o b2 o",
+        "parents": [
+          2,
+          3
+        ],
+        "initial_refs": [
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₂O ⟂ B₂O",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 5,
+        "rule": "r19 Hypotenuse is diameter",
+        "goal": "M₂O = A₂M₂",
+        "expression": "cong m2 o a2 m2",
+        "parents": [
+          4
+        ],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "M₂O = A₂M₂",
+        "stored_rule": "r19"
+      },
+      {
+        "step": 6,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(A₂M₂,A₂O) = ∠(A₂O,M₂O)",
+        "expression": "eqangle a2 m2 a2 o a2 o m2 o",
+        "parents": [
+          5
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(A₂M₂,A₂O) = ∠(A₂O,M₂O)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 7,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "A₁, B₁, M₁ are collinear",
+        "expression": "coll a1 b1 m1",
+        "parents": [],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁, B₁, M₁ are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 8,
+        "rule": "r82 Parallel from collinear",
+        "goal": "A₁B₁ ∥ A₁M₁",
+        "expression": "para a1 b1 a1 m1",
+        "parents": [
+          7
+        ],
+        "initial_refs": [
+          "N6",
+          "N7",
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁B₁ ∥ A₁M₁",
+        "stored_rule": "r82"
+      },
+      {
+        "step": 9,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "A₂, B₂, M₂ are collinear",
+        "expression": "coll a2 b2 m2",
+        "parents": [],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₂, B₂, M₂ are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 10,
+        "rule": "r82 Parallel from collinear",
+        "goal": "A₂B₂ ∥ A₂M₂",
+        "expression": "para a2 b2 a2 m2",
+        "parents": [
+          9
+        ],
+        "initial_refs": [
+          "N9",
+          "N10",
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₂B₂ ∥ A₂M₂",
+        "stored_rule": "r82"
+      },
+      {
+        "step": 11,
+        "rule": "AR Deduction",
+        "goal": "M₂O ∥ M₁O",
+        "expression": "para m2 o m1 o",
+        "parents": [
+          1,
+          6,
+          8,
+          2,
+          10
+        ],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "M₂O ∥ M₁O",
+        "stored_rule": null
+      },
+      {
+        "step": 12,
+        "rule": "r28 Overlapping parallels",
+        "goal": "M₁, M₂, O are collinear",
+        "expression": "coll m1 m2 o",
+        "parents": [
+          11
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "M₁, M₂, O are collinear",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      12
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 194.38
+}

@@ -1,0 +1,125 @@
+{
+  "inputs": {
+    "name": "latvia/national/2020-21_71/grade09/p4",
+    "cpu": 5,
+    "state_sha256": "3fd6a8045d061826b19df7183a5cf431de5a2a8be97fad4c8fe381dbf264587c",
+    "code_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "protocol_sha256": "fb90aa325bd5a47029160451c02f53683aa315a510ca3554ef6cd972841df3f5"
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "elapsed_s": 15.436,
+    "rule": "r63",
+    "step": 21,
+    "check": {
+      "target": "▲AB₁K ≅ ▲IA₁B₁",
+      "already_available": false,
+      "points": [
+        "a",
+        "a1",
+        "b1",
+        "i",
+        "k"
+      ],
+      "candidates": 4,
+      "inspected": 4,
+      "valid": {
+        "mapping": {
+          "A": "a1",
+          "B": "i",
+          "C": "b1",
+          "P": "b1",
+          "Q": "a",
+          "R": "k"
+        },
+        "premises": [
+          "AB₁:AK = A₁I:B₁I",
+          "∠(AB₁,AK) = ∠(B₁I,A₁I)",
+          "A₁, B₁, I are not collinear",
+          "▲AB₁K has the same orientation as ▲A₁IB₁",
+          "A₁ ≠ I",
+          "A₁ ≠ B₁",
+          "B₁ ≠ I",
+          "A ≠ B₁",
+          "B₁ ≠ K",
+          "A ≠ K"
+        ]
+      },
+      "closest": {
+        "mapping": {
+          "A": "a1",
+          "B": "i",
+          "C": "b1",
+          "P": "b1",
+          "Q": "a",
+          "R": "k"
+        },
+        "missing": [],
+        "premises": [
+          "AB₁:AK = A₁I:B₁I",
+          "∠(AB₁,AK) = ∠(B₁I,A₁I)",
+          "A₁, B₁, I are not collinear",
+          "▲AB₁K has the same orientation as ▲A₁IB₁",
+          "A₁ ≠ I",
+          "A₁ ≠ B₁",
+          "B₁ ≠ I",
+          "A ≠ B₁",
+          "B₁ ≠ K",
+          "A ≠ K"
+        ]
+      },
+      "matcher": {
+        "outcome": "returned",
+        "total": 5,
+        "matched": 2,
+        "premises": [
+          [
+            "A ≠ B₁",
+            "A ≠ K",
+            "A₁ ≠ B₁",
+            "A₁ ≠ I",
+            "B₁ ≠ I",
+            "B₁ ≠ K",
+            "∠(AB₁,AK) = ∠(B₁I,A₁I)",
+            "AB₁:AK = A₁I:B₁I",
+            "A, B₁, K are not collinear",
+            "▲AB₁K has the same orientation as ▲A₁IB₁"
+          ],
+          [
+            "A ≠ B₁",
+            "A ≠ K",
+            "A₁ ≠ B₁",
+            "A₁ ≠ I",
+            "B₁ ≠ I",
+            "B₁ ≠ K",
+            "∠(AB₁,AK) = ∠(B₁I,A₁I)",
+            "AB₁:AK = A₁I:B₁I",
+            "A₁, B₁, I are not collinear",
+            "▲AB₁K has the same orientation as ▲A₁IB₁"
+          ]
+        ]
+      },
+      "rule_premises": [
+        "eqratio B A B C Q P Q R",
+        "eqangle B A B C Q R Q P",
+        "ncoll A B C",
+        "sameclock A B C P R Q",
+        "diff A B",
+        "diff A C",
+        "diff B C",
+        "diff P Q",
+        "diff P R",
+        "diff Q R"
+      ],
+      "rule_conclusions": [
+        "simtrir A B C P Q R"
+      ],
+      "explicit_status": "witness",
+      "graph_sizes": [
+        1086,
+        1091
+      ]
+    }
+  },
+  "peak_mib": 204.12
+}

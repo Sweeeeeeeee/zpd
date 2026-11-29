@@ -1,0 +1,197 @@
+{
+  "inputs": {
+    "name": "latvia/regional/1997-98_48/grade11/p3",
+    "cpu": 5,
+    "native_record_sha256": "88a68289da870b7293d560db056b93db57cfe7f1d32bb6f409e5d2dc0465943f",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "96dfb72981135fd3ead8897d78542d0337bf9a084c7616a36af31eee65892952",
+    "native_proof_sha256": "ff61e70b0c8c5507e52d727c663b523d18d8de17d99bc4dcb07304347197cccd",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "exception": null,
+    "elapsed_s": 43.977,
+    "graph_size": 679,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AN ∥ AC",
+        "expression": "para a n a c",
+        "parents": [],
+        "initial_refs": [
+          "C1",
+          "N0",
+          "N1",
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AN ∥ AC",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 1,
+        "rule": "AR Deduction",
+        "goal": "AN ⟂ BN",
+        "expression": "perp a n b n",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AN ⟂ BN",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 2,
+        "rule": "r19 Hypotenuse is diameter",
+        "goal": "AS = NS",
+        "expression": "cong a s n s",
+        "parents": [
+          1
+        ],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AS = NS",
+        "stored_rule": "r19"
+      },
+      {
+        "step": 3,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BM ∥ BC",
+        "expression": "para b m b c",
+        "parents": [],
+        "initial_refs": [
+          "C3",
+          "N3",
+          "N4",
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BM ∥ BC",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 4,
+        "rule": "AR Deduction",
+        "goal": "AM ⟂ BM",
+        "expression": "perp a m b m",
+        "parents": [
+          3
+        ],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AM ⟂ BM",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 5,
+        "rule": "r19 Hypotenuse is diameter",
+        "goal": "MS = AS",
+        "expression": "cong m s a s",
+        "parents": [
+          4
+        ],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "MS = AS",
+        "stored_rule": "r19"
+      },
+      {
+        "step": 6,
+        "rule": "AR Deduction",
+        "goal": "MS = NS",
+        "expression": "cong m s n s",
+        "parents": [
+          2,
+          5
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "MS = NS",
+        "stored_rule": "r50"
+      },
+      {
+        "step": 7,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(AM,AS) = ∠(MS,AM)",
+        "expression": "eqangle a m a s m s a m",
+        "parents": [
+          5
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AM,AS) = ∠(MS,AM)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 8,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(AN,AS) = ∠(NS,AN)",
+        "expression": "eqangle a n a s n s a n",
+        "parents": [
+          2
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AN,AS) = ∠(NS,AN)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 9,
+        "rule": "AR Deduction",
+        "goal": "MS ⟂ NS",
+        "expression": "perp m s n s",
+        "parents": [
+          7,
+          8,
+          0
+        ],
+        "initial_refs": [
+          "C5",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "MS ⟂ NS",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [],
+    "all_available": true,
+    "reached_goals": [
+      "MS = NS"
+    ]
+  },
+  "peak_mib": 193.97
+}

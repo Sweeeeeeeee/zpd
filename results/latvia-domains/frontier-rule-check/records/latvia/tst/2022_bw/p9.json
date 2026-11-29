@@ -1,0 +1,98 @@
+{
+  "inputs": {
+    "name": "latvia/tst/2022_bw/p9",
+    "cpu": 9,
+    "state_sha256": "b4954ee9ef492e62bb56773f8bb43816606fe3a97cdad5faca17a0d1083b3a2e",
+    "code_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "protocol_sha256": "fb90aa325bd5a47029160451c02f53683aa315a510ca3554ef6cd972841df3f5"
+  },
+  "result": {
+    "outcome": "time_limit",
+    "elapsed_s": 60.007,
+    "rule": "r63",
+    "step": 8,
+    "check": {
+      "target": "▲APW ≅ ▲PAW",
+      "already_available": false,
+      "points": [
+        "a",
+        "p",
+        "w"
+      ],
+      "candidates": 2,
+      "inspected": 2,
+      "valid": {
+        "mapping": {
+          "A": "a",
+          "B": "w",
+          "C": "p",
+          "P": "p",
+          "Q": "w",
+          "R": "a"
+        },
+        "premises": [
+          "AW:PW = PW:AW",
+          "∠(AW,PW) = ∠(AW,PW)",
+          "A, P, W are not collinear",
+          "▲APW has the same orientation as ▲APW",
+          "A ≠ W",
+          "A ≠ P",
+          "P ≠ W",
+          "P ≠ W",
+          "A ≠ P",
+          "A ≠ W"
+        ]
+      },
+      "closest": {
+        "mapping": {
+          "A": "a",
+          "B": "w",
+          "C": "p",
+          "P": "p",
+          "Q": "w",
+          "R": "a"
+        },
+        "missing": [],
+        "premises": [
+          "AW:PW = PW:AW",
+          "∠(AW,PW) = ∠(AW,PW)",
+          "A, P, W are not collinear",
+          "▲APW has the same orientation as ▲APW",
+          "A ≠ W",
+          "A ≠ P",
+          "P ≠ W",
+          "P ≠ W",
+          "A ≠ P",
+          "A ≠ W"
+        ]
+      },
+      "matcher": {
+        "outcome": "returned",
+        "total": 0,
+        "matched": 0,
+        "premises": []
+      },
+      "rule_premises": [
+        "eqratio B A B C Q P Q R",
+        "eqangle B A B C Q R Q P",
+        "ncoll A B C",
+        "sameclock A B C P R Q",
+        "diff A B",
+        "diff A C",
+        "diff B C",
+        "diff P Q",
+        "diff P R",
+        "diff Q R"
+      ],
+      "rule_conclusions": [
+        "simtrir A B C P Q R"
+      ],
+      "explicit_status": "witness",
+      "graph_sizes": [
+        297,
+        297
+      ]
+    }
+  },
+  "peak_mib": 194.19
+}

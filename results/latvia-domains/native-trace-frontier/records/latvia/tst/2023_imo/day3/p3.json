@@ -1,0 +1,1951 @@
+{
+  "inputs": {
+    "name": "latvia/tst/2023_imo/day3/p3",
+    "cpu": 9,
+    "native_record_sha256": "a41ef34dbeeae05afc87a1956a2244f0c2b74221b0a6ed871b952520a59235c3",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "d0c2d16e50640e48dfd228c454a9959dde356bc0eded3f10ad27e8a733231218",
+    "native_proof_sha256": "a935881d9315456f662de9a43f5ede8503ffd6b0378b817d8bb4448e01d54398",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": true
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.0,
+    "graph_size": 4959,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BC ∥ BE",
+        "expression": "para b c b e",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "N2",
+          "N3",
+          "N4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BC ∥ BE",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 1,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BF ∥ BC",
+        "expression": "para b f b c",
+        "parents": [],
+        "initial_refs": [
+          "C1",
+          "N2",
+          "N5",
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BF ∥ BC",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 2,
+        "rule": "AR Deduction",
+        "goal": "BF ∥ BE",
+        "expression": "para b f b e",
+        "parents": [
+          0,
+          1
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BF ∥ BE",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 3,
+        "rule": "r28 Overlapping parallels",
+        "goal": "B, E, F are collinear",
+        "expression": "coll b e f",
+        "parents": [
+          2
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "B, E, F are collinear",
+        "stored_rule": null
+      },
+      {
+        "step": 4,
+        "rule": "r82 Parallel from collinear",
+        "goal": "EF ∥ BE",
+        "expression": "para e f b e",
+        "parents": [
+          3
+        ],
+        "initial_refs": [
+          "N3",
+          "N5",
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "EF ∥ BE",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 5,
+        "rule": "r82 Parallel from collinear",
+        "goal": "FT ∥ AF",
+        "expression": "para f t a f",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "N8",
+          "N9",
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "FT ∥ AF",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 6,
+        "rule": "AR Deduction",
+        "goal": "∠(AF,EF) = ∠(EF,FT)",
+        "expression": "eqangle a f e f e f f t",
+        "parents": [
+          0,
+          4,
+          5
+        ],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AF,EF) = ∠(EF,FT)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 7,
+        "rule": "r72 Disassembling a circle",
+        "goal": "BU = AU",
+        "expression": "cong b u a u",
+        "parents": [],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BU = AU",
+        "stored_rule": null
+      },
+      {
+        "step": 8,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(AB,AU) = ∠(BU,AB)",
+        "expression": "eqangle a b a u b u a b",
+        "parents": [
+          7
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,AU) = ∠(BU,AB)",
+        "stored_rule": null
+      },
+      {
+        "step": 9,
+        "rule": "AR Deduction",
+        "goal": "AD:DU = DX:DU",
+        "expression": "eqratio a d d u d x d u",
+        "parents": [],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AD:DU = DX:DU",
+        "stored_rule": null
+      },
+      {
+        "step": 10,
+        "rule": "AR Deduction",
+        "goal": "AU:DU = UX:DU",
+        "expression": "eqratio a u d u u x d u",
+        "parents": [],
+        "initial_refs": [
+          "C6"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AU:DU = UX:DU",
+        "stored_rule": null
+      },
+      {
+        "step": 11,
+        "rule": "r61 SSS Similarity of triangles (Reverse)",
+        "goal": "▲ADU ≅ ▲XDU",
+        "expression": "simtrir a d u x d u",
+        "parents": [
+          9,
+          10
+        ],
+        "initial_refs": [
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ADU ≅ ▲XDU",
+        "stored_rule": null
+      },
+      {
+        "step": 12,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AU,DU) = ∠(DU,UX)",
+        "expression": "eqangle a u d u d u u x",
+        "parents": [
+          11
+        ],
+        "initial_refs": [
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AU,DU) = ∠(DU,UX)",
+        "stored_rule": null
+      },
+      {
+        "step": 13,
+        "rule": "r72 Disassembling a circle",
+        "goal": "BU = DU",
+        "expression": "cong b u d u",
+        "parents": [],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BU = DU",
+        "stored_rule": null
+      },
+      {
+        "step": 14,
+        "rule": "AR Deduction",
+        "goal": "BU:DU = DU:BU",
+        "expression": "eqratio b u d u d u b u",
+        "parents": [
+          13
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BU:DU = DU:BU",
+        "stored_rule": null
+      },
+      {
+        "step": 15,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲BDU ≅ ▲DBU",
+        "expression": "simtrir b d u d b u",
+        "parents": [
+          14
+        ],
+        "initial_refs": [
+          "N12"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲BDU ≅ ▲DBU",
+        "stored_rule": null
+      },
+      {
+        "step": 16,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(BD,BU) = ∠(DU,BD)",
+        "expression": "eqangle b d b u d u b d",
+        "parents": [
+          15
+        ],
+        "initial_refs": [
+          "N12"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BD,BU) = ∠(DU,BD)",
+        "stored_rule": null
+      },
+      {
+        "step": 17,
+        "rule": "AR Deduction",
+        "goal": "BU = UX",
+        "expression": "cong b u u x",
+        "parents": [
+          7
+        ],
+        "initial_refs": [
+          "C6"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BU = UX",
+        "stored_rule": null
+      },
+      {
+        "step": 18,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(BU,BX) = ∠(BX,UX)",
+        "expression": "eqangle b u b x b x u x",
+        "parents": [
+          17
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BU,BX) = ∠(BX,UX)",
+        "stored_rule": null
+      },
+      {
+        "step": 19,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AT ∥ AF",
+        "expression": "para a t a f",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "N8",
+          "N9",
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AT ∥ AF",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 20,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BC ∥ BD",
+        "expression": "para b c b d",
+        "parents": [],
+        "initial_refs": [
+          "C7",
+          "N2",
+          "N13",
+          "N14"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BC ∥ BD",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 21,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BX ∥ BT",
+        "expression": "para b x b t",
+        "parents": [],
+        "initial_refs": [
+          "C8",
+          "N15",
+          "N16",
+          "N17"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BX ∥ BT",
+        "stored_rule": null
+      },
+      {
+        "step": 22,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,AT) = ∠(AT,BT)",
+        "expression": "eqangle a b a t a t b t",
+        "parents": [
+          8,
+          12,
+          16,
+          18,
+          19,
+          20,
+          21
+        ],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,AT) = ∠(AT,BT)",
+        "stored_rule": null
+      },
+      {
+        "step": 23,
+        "rule": "r14 Equal base angles imply isosceles",
+        "goal": "AB = BT",
+        "expression": "cong a b b t",
+        "parents": [
+          22
+        ],
+        "initial_refs": [
+          "N18"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB = BT",
+        "stored_rule": null
+      },
+      {
+        "step": 24,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,BF) = ∠(BF,BT)",
+        "expression": "eqangle a b b f b f b t",
+        "parents": [
+          8,
+          12,
+          16,
+          18,
+          20,
+          1,
+          21
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,BF) = ∠(BF,BT)",
+        "stored_rule": null
+      },
+      {
+        "step": 25,
+        "rule": "r12 Bisector theorem II",
+        "goal": "AB:AF = BT:FT",
+        "expression": "eqratio a b a f b t f t",
+        "parents": [
+          24
+        ],
+        "initial_refs": [
+          "C2",
+          "N18"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB:AF = BT:FT",
+        "stored_rule": null
+      },
+      {
+        "step": 26,
+        "rule": "AR Deduction",
+        "goal": "AF:EF = FT:EF",
+        "expression": "eqratio a f e f f t e f",
+        "parents": [
+          23,
+          25
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AF:EF = FT:EF",
+        "stored_rule": null
+      },
+      {
+        "step": 27,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AEF ≅ ▲TEF",
+        "expression": "simtrir a e f t e f",
+        "parents": [
+          6,
+          26
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲AEF ≅ ▲TEF",
+        "stored_rule": null
+      },
+      {
+        "step": 28,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AE,AF) = ∠(FT,ET)",
+        "expression": "eqangle a e a f f t e t",
+        "parents": [
+          27
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AE,AF) = ∠(FT,ET)",
+        "stored_rule": null
+      },
+      {
+        "step": 29,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CE ∥ BE",
+        "expression": "para c e b e",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "N2",
+          "N3",
+          "N4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "CE ∥ BE",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 30,
+        "rule": "AR Deduction",
+        "goal": "∠(AE,CE) = ∠(CE,ET)",
+        "expression": "eqangle a e c e c e e t",
+        "parents": [
+          28,
+          0,
+          29,
+          5
+        ],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AE,CE) = ∠(CE,ET)",
+        "stored_rule": null
+      },
+      {
+        "step": 31,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AE:EF = ET:EF",
+        "expression": "eqratio a e e f e t e f",
+        "parents": [
+          27
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AE:EF = ET:EF",
+        "stored_rule": null
+      },
+      {
+        "step": 32,
+        "rule": "AR Deduction",
+        "goal": "AE:CE = ET:CE",
+        "expression": "eqratio a e c e e t c e",
+        "parents": [
+          31
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AE:CE = ET:CE",
+        "stored_rule": null
+      },
+      {
+        "step": 33,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ACE ≅ ▲TCE",
+        "expression": "simtrir a c e t c e",
+        "parents": [
+          30,
+          32
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ACE ≅ ▲TCE",
+        "stored_rule": null
+      },
+      {
+        "step": 34,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AC,AE) = ∠(ET,CT)",
+        "expression": "eqangle a c a e e t c t",
+        "parents": [
+          33
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AC,AE) = ∠(ET,CT)",
+        "stored_rule": null
+      },
+      {
+        "step": 35,
+        "rule": "r72 Disassembling a circle",
+        "goal": "EV = AV",
+        "expression": "cong e v a v",
+        "parents": [],
+        "initial_refs": [
+          "C9"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "EV = AV",
+        "stored_rule": null
+      },
+      {
+        "step": 36,
+        "rule": "r72 Disassembling a circle",
+        "goal": "EV = CV",
+        "expression": "cong e v c v",
+        "parents": [],
+        "initial_refs": [
+          "C9"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "EV = CV",
+        "stored_rule": null
+      },
+      {
+        "step": 37,
+        "rule": "AR Deduction",
+        "goal": "CV = AV",
+        "expression": "cong c v a v",
+        "parents": [
+          35,
+          36
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CV = AV",
+        "stored_rule": null
+      },
+      {
+        "step": 38,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(AC,AV) = ∠(CV,AC)",
+        "expression": "eqangle a c a v c v a c",
+        "parents": [
+          37
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AC,AV) = ∠(CV,AC)",
+        "stored_rule": null
+      },
+      {
+        "step": 39,
+        "rule": "AR Deduction",
+        "goal": "AV:VY = VY:AV",
+        "expression": "eqratio a v v y v y a v",
+        "parents": [],
+        "initial_refs": [
+          "C10"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AV:VY = VY:AV",
+        "stored_rule": null
+      },
+      {
+        "step": 40,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AVY ≅ ▲YVA",
+        "expression": "simtrir a v y y v a",
+        "parents": [
+          39
+        ],
+        "initial_refs": [
+          "N19"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲AVY ≅ ▲YVA",
+        "stored_rule": null
+      },
+      {
+        "step": 41,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AV,AY) = ∠(AY,VY)",
+        "expression": "eqangle a v a y a y v y",
+        "parents": [
+          40
+        ],
+        "initial_refs": [
+          "N19"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AV,AY) = ∠(AY,VY)",
+        "stored_rule": null
+      },
+      {
+        "step": 42,
+        "rule": "AR Deduction",
+        "goal": "AE:EY = EY:AE",
+        "expression": "eqratio a e e y e y a e",
+        "parents": [],
+        "initial_refs": [
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AE:EY = EY:AE",
+        "stored_rule": null
+      },
+      {
+        "step": 43,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AEY ≅ ▲YEA",
+        "expression": "simtrir a e y y e a",
+        "parents": [
+          42
+        ],
+        "initial_refs": [
+          "N21"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲AEY ≅ ▲YEA",
+        "stored_rule": null
+      },
+      {
+        "step": 44,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AE,AY) = ∠(AY,EY)",
+        "expression": "eqangle a e a y a y e y",
+        "parents": [
+          43
+        ],
+        "initial_refs": [
+          "N21"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AE,AY) = ∠(AY,EY)",
+        "stored_rule": null
+      },
+      {
+        "step": 45,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(CE,CV) = ∠(EV,CE)",
+        "expression": "eqangle c e c v e v c e",
+        "parents": [
+          36
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CE,CV) = ∠(EV,CE)",
+        "stored_rule": null
+      },
+      {
+        "step": 46,
+        "rule": "AR Deduction",
+        "goal": "ET:EY = EY:ET",
+        "expression": "eqratio e t e y e y e t",
+        "parents": [
+          31
+        ],
+        "initial_refs": [
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "ET:EY = EY:ET",
+        "stored_rule": null
+      },
+      {
+        "step": 47,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ETY ≅ ▲EYT",
+        "expression": "simtrir e t y e y t",
+        "parents": [
+          46
+        ],
+        "initial_refs": [
+          "N22"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ETY ≅ ▲EYT",
+        "stored_rule": null
+      },
+      {
+        "step": 48,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(ET,TY) = ∠(TY,EY)",
+        "expression": "eqangle e t t y t y e y",
+        "parents": [
+          47
+        ],
+        "initial_refs": [
+          "N22"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(ET,TY) = ∠(TY,EY)",
+        "stored_rule": null
+      },
+      {
+        "step": 49,
+        "rule": "AR Deduction",
+        "goal": "EV = VY",
+        "expression": "cong e v v y",
+        "parents": [
+          35
+        ],
+        "initial_refs": [
+          "C10"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "EV = VY",
+        "stored_rule": null
+      },
+      {
+        "step": 50,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(EV,EY) = ∠(EY,VY)",
+        "expression": "eqangle e v e y e y v y",
+        "parents": [
+          49
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(EV,EY) = ∠(EY,VY)",
+        "stored_rule": null
+      },
+      {
+        "step": 51,
+        "rule": "r82 Parallel from collinear",
+        "goal": "TX ∥ BT",
+        "expression": "para t x b t",
+        "parents": [],
+        "initial_refs": [
+          "C8",
+          "N15",
+          "N16",
+          "N17"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "TX ∥ BT",
+        "stored_rule": null
+      },
+      {
+        "step": 52,
+        "rule": "AR Deduction",
+        "goal": "∠(BT,TY) = ∠(TX,CT)",
+        "expression": "eqangle b t t y t x c t",
+        "parents": [
+          34,
+          38,
+          28,
+          44,
+          41,
+          45,
+          48,
+          50,
+          0,
+          29,
+          5,
+          51
+        ],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BT,TY) = ∠(TX,CT)",
+        "stored_rule": null
+      },
+      {
+        "step": 53,
+        "rule": "AR Deduction",
+        "goal": "AV:VZ = VZ:AV",
+        "expression": "eqratio a v v z v z a v",
+        "parents": [],
+        "initial_refs": [
+          "C12"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AV:VZ = VZ:AV",
+        "stored_rule": null
+      },
+      {
+        "step": 54,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AVZ ≅ ▲ZVA",
+        "expression": "simtrir a v z z v a",
+        "parents": [
+          53
+        ],
+        "initial_refs": [
+          "N23"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲AVZ ≅ ▲ZVA",
+        "stored_rule": null
+      },
+      {
+        "step": 55,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AV,AZ) = ∠(AZ,VZ)",
+        "expression": "eqangle a v a z a z v z",
+        "parents": [
+          54
+        ],
+        "initial_refs": [
+          "N23"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AV,AZ) = ∠(AZ,VZ)",
+        "stored_rule": null
+      },
+      {
+        "step": 56,
+        "rule": "AR Deduction",
+        "goal": "VY:VZ = VZ:VY",
+        "expression": "eqratio v y v z v z v y",
+        "parents": [],
+        "initial_refs": [
+          "C10",
+          "C12"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "VY:VZ = VZ:VY",
+        "stored_rule": null
+      },
+      {
+        "step": 57,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲VYZ ≅ ▲VZY",
+        "expression": "simtrir v y z v z y",
+        "parents": [
+          56
+        ],
+        "initial_refs": [
+          "N24"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲VYZ ≅ ▲VZY",
+        "stored_rule": null
+      },
+      {
+        "step": 58,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(VY,YZ) = ∠(YZ,VZ)",
+        "expression": "eqangle v y y z y z v z",
+        "parents": [
+          57
+        ],
+        "initial_refs": [
+          "N24"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(VY,YZ) = ∠(YZ,VZ)",
+        "stored_rule": null
+      },
+      {
+        "step": 59,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AP ∥ AF",
+        "expression": "para a p a f",
+        "parents": [],
+        "initial_refs": [
+          "C13",
+          "N8",
+          "N25",
+          "N26"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AP ∥ AF",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 60,
+        "rule": "AR Deduction",
+        "goal": "AU:UZ = UZ:AU",
+        "expression": "eqratio a u u z u z a u",
+        "parents": [],
+        "initial_refs": [
+          "C14"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AU:UZ = UZ:AU",
+        "stored_rule": null
+      },
+      {
+        "step": 61,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AUZ ≅ ▲ZUA",
+        "expression": "simtrir a u z z u a",
+        "parents": [
+          60
+        ],
+        "initial_refs": [
+          "N27"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲AUZ ≅ ▲ZUA",
+        "stored_rule": null
+      },
+      {
+        "step": 62,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AU,AZ) = ∠(AZ,UZ)",
+        "expression": "eqangle a u a z a z u z",
+        "parents": [
+          61
+        ],
+        "initial_refs": [
+          "N27"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AU,AZ) = ∠(AZ,UZ)",
+        "stored_rule": null
+      },
+      {
+        "step": 63,
+        "rule": "AR Deduction",
+        "goal": "DU = UZ",
+        "expression": "cong d u u z",
+        "parents": [
+          7,
+          13
+        ],
+        "initial_refs": [
+          "C14"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DU = UZ",
+        "stored_rule": null
+      },
+      {
+        "step": 64,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(DU,DZ) = ∠(DZ,UZ)",
+        "expression": "eqangle d u d z d z u z",
+        "parents": [
+          63
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(DU,DZ) = ∠(DZ,UZ)",
+        "stored_rule": null
+      },
+      {
+        "step": 65,
+        "rule": "AR Deduction",
+        "goal": "EV:VZ = VZ:EV",
+        "expression": "eqratio e v v z v z e v",
+        "parents": [
+          35
+        ],
+        "initial_refs": [
+          "C12"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "EV:VZ = VZ:EV",
+        "stored_rule": null
+      },
+      {
+        "step": 66,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲EVZ ≅ ▲ZVE",
+        "expression": "simtrir e v z z v e",
+        "parents": [
+          65
+        ],
+        "initial_refs": [
+          "N28"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲EVZ ≅ ▲ZVE",
+        "stored_rule": null
+      },
+      {
+        "step": 67,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(EV,EZ) = ∠(EZ,VZ)",
+        "expression": "eqangle e v e z e z v z",
+        "parents": [
+          66
+        ],
+        "initial_refs": [
+          "N28"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(EV,EZ) = ∠(EZ,VZ)",
+        "stored_rule": null
+      },
+      {
+        "step": 68,
+        "rule": "AR Deduction",
+        "goal": "∠(DP,DZ) = ∠(EP,EZ)",
+        "expression": "eqangle d p d z e p e z",
+        "parents": [
+          8,
+          38,
+          62,
+          55,
+          16,
+          45,
+          64,
+          67,
+          20,
+          0,
+          29
+        ],
+        "initial_refs": [
+          "C15",
+          "C16"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(DP,DZ) = ∠(EP,EZ)",
+        "stored_rule": null
+      },
+      {
+        "step": 69,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "DEPZ are cyclic",
+        "expression": "cyclic d e p z",
+        "parents": [
+          68
+        ],
+        "initial_refs": [
+          "N29"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DEPZ are cyclic",
+        "stored_rule": null
+      },
+      {
+        "step": 70,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(DE,EZ) = ∠(DP,PZ)",
+        "expression": "eqangle d e e z d p p z",
+        "parents": [
+          69
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(DE,EZ) = ∠(DP,PZ)",
+        "stored_rule": null
+      },
+      {
+        "step": 71,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BC ∥ CD",
+        "expression": "para b c c d",
+        "parents": [],
+        "initial_refs": [
+          "C7",
+          "N2",
+          "N13",
+          "N14"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BC ∥ CD",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 72,
+        "rule": "AR Deduction",
+        "goal": "CD ∥ CE",
+        "expression": "para c d c e",
+        "parents": [
+          0,
+          71,
+          29
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "CD ∥ CE",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 73,
+        "rule": "r28 Overlapping parallels",
+        "goal": "C, D, E are collinear",
+        "expression": "coll c d e",
+        "parents": [
+          72
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "C, D, E are collinear",
+        "stored_rule": null
+      },
+      {
+        "step": 74,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DE ∥ CD",
+        "expression": "para d e c d",
+        "parents": [
+          73
+        ],
+        "initial_refs": [
+          "N14",
+          "N4",
+          "N30"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "DE ∥ CD",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 75,
+        "rule": "AR Deduction",
+        "goal": "AZ ∥ PZ",
+        "expression": "para a z p z",
+        "parents": [
+          38,
+          55,
+          45,
+          70,
+          67,
+          0,
+          71,
+          29,
+          74
+        ],
+        "initial_refs": [
+          "C15"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AZ ∥ PZ",
+        "stored_rule": null
+      },
+      {
+        "step": 76,
+        "rule": "r28 Overlapping parallels",
+        "goal": "A, P, Z are collinear",
+        "expression": "coll a p z",
+        "parents": [
+          75
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "A, P, Z are collinear",
+        "stored_rule": null
+      },
+      {
+        "step": 77,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AZ ∥ AP",
+        "expression": "para a z a p",
+        "parents": [
+          76
+        ],
+        "initial_refs": [
+          "N25",
+          "N31",
+          "N32"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AZ ∥ AP",
+        "stored_rule": null
+      },
+      {
+        "step": 78,
+        "rule": "AR Deduction",
+        "goal": "AZ ∥ AT",
+        "expression": "para a z a t",
+        "parents": [
+          59,
+          19,
+          77
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AZ ∥ AT",
+        "stored_rule": null
+      },
+      {
+        "step": 79,
+        "rule": "r28 Overlapping parallels",
+        "goal": "A, T, Z are collinear",
+        "expression": "coll a t z",
+        "parents": [
+          78
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "A, T, Z are collinear",
+        "stored_rule": null
+      },
+      {
+        "step": 80,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AT ∥ TZ",
+        "expression": "para a t t z",
+        "parents": [
+          79
+        ],
+        "initial_refs": [
+          "N9",
+          "N31",
+          "N33"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AT ∥ TZ",
+        "stored_rule": null
+      },
+      {
+        "step": 81,
+        "rule": "AR Deduction",
+        "goal": "∠(TY,TZ) = ∠(YZ,TY)",
+        "expression": "eqangle t y t z y z t y",
+        "parents": [
+          28,
+          44,
+          41,
+          55,
+          48,
+          50,
+          58,
+          59,
+          19,
+          80,
+          77,
+          5
+        ],
+        "initial_refs": [
+          "C17"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(TY,TZ) = ∠(YZ,TY)",
+        "stored_rule": null
+      },
+      {
+        "step": 82,
+        "rule": "r14 Equal base angles imply isosceles",
+        "goal": "TZ = YZ",
+        "expression": "cong t z y z",
+        "parents": [
+          81
+        ],
+        "initial_refs": [
+          "N34"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "TZ = YZ",
+        "stored_rule": null
+      },
+      {
+        "step": 83,
+        "rule": "AR Deduction",
+        "goal": "∠(AE,ET) = ∠(AV,CV)",
+        "expression": "eqangle a e e t a v c v",
+        "parents": [
+          28,
+          44,
+          41,
+          45,
+          50,
+          0,
+          29,
+          5
+        ],
+        "initial_refs": [
+          "C3",
+          "C17"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AE,ET) = ∠(AV,CV)",
+        "stored_rule": null
+      },
+      {
+        "step": 84,
+        "rule": "AR Deduction",
+        "goal": "AE:CV = ET:AV",
+        "expression": "eqratio a e c v e t a v",
+        "parents": [
+          35,
+          36,
+          31
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AE:CV = ET:AV",
+        "stored_rule": null
+      },
+      {
+        "step": 85,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ACV ≅ ▲TAE",
+        "expression": "simtrir a c v t a e",
+        "parents": [
+          83,
+          84
+        ],
+        "initial_refs": [
+          "N35"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ACV ≅ ▲TAE",
+        "stored_rule": null
+      },
+      {
+        "step": 86,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AC:AT = AV:ET",
+        "expression": "eqratio a c a t a v e t",
+        "parents": [
+          85
+        ],
+        "initial_refs": [
+          "N35"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AC:AT = AV:ET",
+        "stored_rule": null
+      },
+      {
+        "step": 87,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AC:CE = CT:CE",
+        "expression": "eqratio a c c e c t c e",
+        "parents": [
+          33
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AC:CE = CT:CE",
+        "stored_rule": null
+      },
+      {
+        "step": 88,
+        "rule": "AR Deduction",
+        "goal": "UX:UZ = UZ:UX",
+        "expression": "eqratio u x u z u z u x",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "C14"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "UX:UZ = UZ:UX",
+        "stored_rule": null
+      },
+      {
+        "step": 89,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲UXZ ≅ ▲UZX",
+        "expression": "simtrir u x z u z x",
+        "parents": [
+          88
+        ],
+        "initial_refs": [
+          "N37"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲UXZ ≅ ▲UZX",
+        "stored_rule": null
+      },
+      {
+        "step": 90,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(UX,XZ) = ∠(XZ,UZ)",
+        "expression": "eqangle u x x z x z u z",
+        "parents": [
+          89
+        ],
+        "initial_refs": [
+          "N37"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(UX,XZ) = ∠(XZ,UZ)",
+        "stored_rule": null
+      },
+      {
+        "step": 91,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,BT) = ∠(TZ,XZ)",
+        "expression": "eqangle a b b t t z x z",
+        "parents": [
+          8,
+          62,
+          18,
+          90,
+          59,
+          19,
+          80,
+          77,
+          21
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,BT) = ∠(TZ,XZ)",
+        "stored_rule": null
+      },
+      {
+        "step": 92,
+        "rule": "AR Deduction",
+        "goal": "∠(TX,TZ) = ∠(XZ,TX)",
+        "expression": "eqangle t x t z x z t x",
+        "parents": [
+          62,
+          12,
+          16,
+          18,
+          90,
+          59,
+          19,
+          80,
+          77,
+          20,
+          21,
+          51
+        ],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(TX,TZ) = ∠(XZ,TX)",
+        "stored_rule": null
+      },
+      {
+        "step": 93,
+        "rule": "r14 Equal base angles imply isosceles",
+        "goal": "TZ = XZ",
+        "expression": "cong t z x z",
+        "parents": [
+          92
+        ],
+        "initial_refs": [
+          "N38"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "TZ = XZ",
+        "stored_rule": null
+      },
+      {
+        "step": 94,
+        "rule": "AR Deduction",
+        "goal": "AB:BT = XZ:TZ",
+        "expression": "eqratio a b b t x z t z",
+        "parents": [
+          23,
+          93
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB:BT = XZ:TZ",
+        "stored_rule": null
+      },
+      {
+        "step": 95,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ABT ≅ ▲XZT",
+        "expression": "simtrir a b t x z t",
+        "parents": [
+          91,
+          94
+        ],
+        "initial_refs": [
+          "N36"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ABT ≅ ▲XZT",
+        "stored_rule": null
+      },
+      {
+        "step": 96,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AT:BT = TX:TZ",
+        "expression": "eqratio a t b t t x t z",
+        "parents": [
+          95
+        ],
+        "initial_refs": [
+          "N36"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AT:BT = TX:TZ",
+        "stored_rule": null
+      },
+      {
+        "step": 97,
+        "rule": "AR Deduction",
+        "goal": "∠(ET,EY) = ∠(VZ,VY)",
+        "expression": "eqangle e t e y v z v y",
+        "parents": [
+          28,
+          44,
+          41,
+          55,
+          59,
+          77,
+          5
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(ET,EY) = ∠(VZ,VY)",
+        "stored_rule": null
+      },
+      {
+        "step": 98,
+        "rule": "AR Deduction",
+        "goal": "ET:EY = VZ:VY",
+        "expression": "eqratio e t e y v z v y",
+        "parents": [
+          31
+        ],
+        "initial_refs": [
+          "C11",
+          "C10",
+          "C12"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "ET:EY = VZ:VY",
+        "stored_rule": null
+      },
+      {
+        "step": 99,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲ETY ≅ ▲VZY",
+        "expression": "simtri e t y v z y",
+        "parents": [
+          97,
+          98
+        ],
+        "initial_refs": [
+          "N39"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ETY ≅ ▲VZY",
+        "stored_rule": null
+      },
+      {
+        "step": 100,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "ET:TY = VZ:YZ",
+        "expression": "eqratio e t t y v z y z",
+        "parents": [
+          99
+        ],
+        "initial_refs": [
+          "N39"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "ET:TY = VZ:YZ",
+        "stored_rule": null
+      },
+      {
+        "step": 101,
+        "rule": "AR Deduction",
+        "goal": "BT:CT = TY:TX",
+        "expression": "eqratio b t c t t y t x",
+        "parents": [
+          82,
+          86,
+          87,
+          96,
+          100
+        ],
+        "initial_refs": [
+          "C12"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BT:CT = TY:TX",
+        "stored_rule": null
+      },
+      {
+        "step": 102,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲BTY ≅ ▲CTX",
+        "expression": "simtrir b t y c t x",
+        "parents": [
+          52,
+          101
+        ],
+        "initial_refs": [
+          "N20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲BTY ≅ ▲CTX",
+        "stored_rule": null
+      },
+      {
+        "step": 103,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(BT,BY) = ∠(CX,CT)",
+        "expression": "eqangle b t b y c x c t",
+        "parents": [
+          102
+        ],
+        "initial_refs": [
+          "N20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BT,BY) = ∠(CX,CT)",
+        "stored_rule": null
+      },
+      {
+        "step": 104,
+        "rule": "AR Deduction",
+        "goal": "CV = VY",
+        "expression": "cong c v v y",
+        "parents": [
+          35,
+          36
+        ],
+        "initial_refs": [
+          "C10"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CV = VY",
+        "stored_rule": null
+      },
+      {
+        "step": 105,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(CV,CY) = ∠(CY,VY)",
+        "expression": "eqangle c v c y c y v y",
+        "parents": [
+          104
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CV,CY) = ∠(CY,VY)",
+        "stored_rule": null
+      },
+      {
+        "step": 106,
+        "rule": "AR Deduction",
+        "goal": "∠(BX,BY) = ∠(CX,CY)",
+        "expression": "eqangle b x b y c x c y",
+        "parents": [
+          34,
+          38,
+          28,
+          41,
+          103,
+          45,
+          105,
+          0,
+          21,
+          29,
+          5
+        ],
+        "initial_refs": [
+          "C3",
+          "C17"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BX,BY) = ∠(CX,CY)",
+        "stored_rule": null
+      },
+      {
+        "step": 107,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "BCXY are cyclic",
+        "expression": "cyclic b c x y",
+        "parents": [
+          106
+        ],
+        "initial_refs": [
+          "N40"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BCXY are cyclic",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      7,
+      11,
+      13,
+      21,
+      35,
+      36,
+      40,
+      43,
+      51,
+      54,
+      57,
+      61,
+      89
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 197.97
+}

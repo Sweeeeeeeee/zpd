@@ -1,0 +1,914 @@
+{
+  "inputs": {
+    "name": "latvia/national/1998-99_49/grade12/p2",
+    "cpu": 9,
+    "native_record_sha256": "7857f45c5076a7961d721136a51f2ef57f5f366ec7a4e79d8253d90ce11069ba",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "8eda6614307f7a4e016fbc5e8f8b502951874d59dd6db09c07110698cf4479c7",
+    "native_proof_sha256": "083642179891684856b6a73b610145954697843678d314fcf4dcfe1cdf2af5f4",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.002,
+    "graph_size": 709,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "AR Deduction",
+        "goal": "AO₂:BO₂ = BO₂:AO₂",
+        "expression": "eqratio a o2 b o2 b o2 a o2",
+        "parents": [],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO₂:BO₂ = BO₂:AO₂",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 1,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ABO₂ ≅ ▲BAO₂",
+        "expression": "simtrir a b o2 b a o2",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ABO₂ ≅ ▲BAO₂",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 2,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AB,AO₂) = ∠(BO₂,AB)",
+        "expression": "eqangle a b a o2 b o2 a b",
+        "parents": [
+          1
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,AO₂) = ∠(BO₂,AB)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 3,
+        "rule": "AR Deduction",
+        "goal": "AO₂:O₂T = O₂T:AO₂",
+        "expression": "eqratio a o2 o2 t o2 t a o2",
+        "parents": [],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO₂:O₂T = O₂T:AO₂",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 4,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AO₂T ≅ ▲TO₂A",
+        "expression": "simtrir a o2 t t o2 a",
+        "parents": [
+          3
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲AO₂T ≅ ▲TO₂A",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 5,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AO₂,AT) = ∠(AT,O₂T)",
+        "expression": "eqangle a o2 a t a t o2 t",
+        "parents": [
+          4
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AO₂,AT) = ∠(AT,O₂T)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 6,
+        "rule": "AR Deduction",
+        "goal": "BO₂:O₂Z = O₂Z:BO₂",
+        "expression": "eqratio b o2 o2 z o2 z b o2",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "C3",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BO₂:O₂Z = O₂Z:BO₂",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 7,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲BO₂Z ≅ ▲ZO₂B",
+        "expression": "simtrir b o2 z z o2 b",
+        "parents": [
+          6
+        ],
+        "initial_refs": [
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲BO₂Z ≅ ▲ZO₂B",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 8,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(BO₂,BZ) = ∠(BZ,O₂Z)",
+        "expression": "eqangle b o2 b z b z o2 z",
+        "parents": [
+          7
+        ],
+        "initial_refs": [
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(BO₂,BZ) = ∠(BZ,O₂Z)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 9,
+        "rule": "AR Deduction",
+        "goal": "O₂T:O₂Z = O₂Z:O₂T",
+        "expression": "eqratio o2 t o2 z o2 z o2 t",
+        "parents": [],
+        "initial_refs": [
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "O₂T:O₂Z = O₂Z:O₂T",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 10,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲O₂TZ ≅ ▲O₂ZT",
+        "expression": "simtrir o2 t z o2 z t",
+        "parents": [
+          9
+        ],
+        "initial_refs": [
+          "N4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲O₂TZ ≅ ▲O₂ZT",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 11,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(O₂T,TZ) = ∠(TZ,O₂Z)",
+        "expression": "eqangle o2 t t z t z o2 z",
+        "parents": [
+          10
+        ],
+        "initial_refs": [
+          "N4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(O₂T,TZ) = ∠(TZ,O₂Z)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 12,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AM ∥ AB",
+        "expression": "para a m a b",
+        "parents": [],
+        "initial_refs": [
+          "C4",
+          "N5",
+          "N6",
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AM ∥ AB",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 13,
+        "rule": "r82 Parallel from collinear",
+        "goal": "MT ∥ MZ",
+        "expression": "para m t m z",
+        "parents": [],
+        "initial_refs": [
+          "C5",
+          "N8",
+          "N9",
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "MT ∥ MZ",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 14,
+        "rule": "r82 Parallel from collinear",
+        "goal": "MT ∥ TZ",
+        "expression": "para m t t z",
+        "parents": [],
+        "initial_refs": [
+          "C5",
+          "N8",
+          "N9",
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "MT ∥ TZ",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 15,
+        "rule": "AR Deduction",
+        "goal": "∠(AM,AT) = ∠(BZ,MZ)",
+        "expression": "eqangle a m a t b z m z",
+        "parents": [
+          2,
+          5,
+          8,
+          11,
+          12,
+          13,
+          14
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "∠(AM,AT) = ∠(BZ,MZ)",
+        "stored_rule": null
+      },
+      {
+        "step": 16,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AM ∥ BM",
+        "expression": "para a m b m",
+        "parents": [],
+        "initial_refs": [
+          "C4",
+          "N5",
+          "N6",
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AM ∥ BM",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 17,
+        "rule": "AR Deduction",
+        "goal": "∠(AM,MT) = ∠(BM,MZ)",
+        "expression": "eqangle a m m t b m m z",
+        "parents": [
+          16,
+          13
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AM,MT) = ∠(BM,MZ)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 18,
+        "rule": "r35 AA Similarity of triangles (Reverse)",
+        "goal": "▲AMT ≅ ▲ZMB",
+        "expression": "simtrir a m t z m b",
+        "parents": [
+          15,
+          17
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲AMT ≅ ▲ZMB",
+        "stored_rule": null
+      },
+      {
+        "step": 19,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AM:AT = MZ:BZ",
+        "expression": "eqratio a m a t m z b z",
+        "parents": [
+          18
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AM:AT = MZ:BZ",
+        "stored_rule": null
+      },
+      {
+        "step": 20,
+        "rule": "AR Deduction",
+        "goal": "AO₁:BO₁ = BO₁:AO₁",
+        "expression": "eqratio a o1 b o1 b o1 a o1",
+        "parents": [],
+        "initial_refs": [
+          "C6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO₁:BO₁ = BO₁:AO₁",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 21,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ABO₁ ≅ ▲BAO₁",
+        "expression": "simtrir a b o1 b a o1",
+        "parents": [
+          20
+        ],
+        "initial_refs": [
+          "N12"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ABO₁ ≅ ▲BAO₁",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 22,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AB,AO₁) = ∠(BO₁,AB)",
+        "expression": "eqangle a b a o1 b o1 a b",
+        "parents": [
+          21
+        ],
+        "initial_refs": [
+          "N12"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,AO₁) = ∠(BO₁,AB)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 23,
+        "rule": "AR Deduction",
+        "goal": "AO₁:O₁X = O₁X:AO₁",
+        "expression": "eqratio a o1 o1 x o1 x a o1",
+        "parents": [],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO₁:O₁X = O₁X:AO₁",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 24,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AO₁X ≅ ▲XO₁A",
+        "expression": "simtrir a o1 x x o1 a",
+        "parents": [
+          23
+        ],
+        "initial_refs": [
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲AO₁X ≅ ▲XO₁A",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 25,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AO₁,AX) = ∠(AX,O₁X)",
+        "expression": "eqangle a o1 a x a x o1 x",
+        "parents": [
+          24
+        ],
+        "initial_refs": [
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AO₁,AX) = ∠(AX,O₁X)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 26,
+        "rule": "AR Deduction",
+        "goal": "BO₁:O₁Y = O₁Y:BO₁",
+        "expression": "eqratio b o1 o1 y o1 y b o1",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "C7",
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BO₁:O₁Y = O₁Y:BO₁",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 27,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲BO₁Y ≅ ▲YO₁B",
+        "expression": "simtrir b o1 y y o1 b",
+        "parents": [
+          26
+        ],
+        "initial_refs": [
+          "N14"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲BO₁Y ≅ ▲YO₁B",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 28,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(BO₁,BY) = ∠(BY,O₁Y)",
+        "expression": "eqangle b o1 b y b y o1 y",
+        "parents": [
+          27
+        ],
+        "initial_refs": [
+          "N14"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(BO₁,BY) = ∠(BY,O₁Y)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 29,
+        "rule": "AR Deduction",
+        "goal": "O₁X:O₁Y = O₁Y:O₁X",
+        "expression": "eqratio o1 x o1 y o1 y o1 x",
+        "parents": [],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "O₁X:O₁Y = O₁Y:O₁X",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 30,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲O₁XY ≅ ▲O₁YX",
+        "expression": "simtrir o1 x y o1 y x",
+        "parents": [
+          29
+        ],
+        "initial_refs": [
+          "N15"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲O₁XY ≅ ▲O₁YX",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 31,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(O₁X,XY) = ∠(XY,O₁Y)",
+        "expression": "eqangle o1 x x y x y o1 y",
+        "parents": [
+          30
+        ],
+        "initial_refs": [
+          "N15"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(O₁X,XY) = ∠(XY,O₁Y)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 32,
+        "rule": "r82 Parallel from collinear",
+        "goal": "MX ∥ MY",
+        "expression": "para m x m y",
+        "parents": [],
+        "initial_refs": [
+          "C8",
+          "N16",
+          "N17",
+          "N18"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "MX ∥ MY",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 33,
+        "rule": "r82 Parallel from collinear",
+        "goal": "XY ∥ MX",
+        "expression": "para x y m x",
+        "parents": [],
+        "initial_refs": [
+          "C8",
+          "N16",
+          "N17",
+          "N18"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "XY ∥ MX",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 34,
+        "rule": "AR Deduction",
+        "goal": "∠(AM,AX) = ∠(BY,MY)",
+        "expression": "eqangle a m a x b y m y",
+        "parents": [
+          22,
+          25,
+          28,
+          31,
+          12,
+          32,
+          33
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "∠(AM,AX) = ∠(BY,MY)",
+        "stored_rule": null
+      },
+      {
+        "step": 35,
+        "rule": "AR Deduction",
+        "goal": "∠(AM,MX) = ∠(BM,MY)",
+        "expression": "eqangle a m m x b m m y",
+        "parents": [
+          16,
+          32
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AM,MX) = ∠(BM,MY)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 36,
+        "rule": "r35 AA Similarity of triangles (Reverse)",
+        "goal": "▲AMX ≅ ▲YMB",
+        "expression": "simtrir a m x y m b",
+        "parents": [
+          34,
+          35
+        ],
+        "initial_refs": [
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲AMX ≅ ▲YMB",
+        "stored_rule": null
+      },
+      {
+        "step": 37,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AM:AX = MY:BY",
+        "expression": "eqratio a m a x m y b y",
+        "parents": [
+          36
+        ],
+        "initial_refs": [
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AM:AX = MY:BY",
+        "stored_rule": null
+      },
+      {
+        "step": 38,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AT:BZ = MT:BM",
+        "expression": "eqratio a t b z m t b m",
+        "parents": [
+          18
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AT:BZ = MT:BM",
+        "stored_rule": null
+      },
+      {
+        "step": 39,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AX:BY = MX:BM",
+        "expression": "eqratio a x b y m x b m",
+        "parents": [
+          36
+        ],
+        "initial_refs": [
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AX:BY = MX:BM",
+        "stored_rule": null
+      },
+      {
+        "step": 40,
+        "rule": "AR Deduction",
+        "goal": "∠(MO₂,O₂T) = ∠(O₂Z,MO₂)",
+        "expression": "eqangle m o2 o2 t o2 z m o2",
+        "parents": [
+          11,
+          14
+        ],
+        "initial_refs": [
+          "C9"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "∠(MO₂,O₂T) = ∠(O₂Z,MO₂)",
+        "stored_rule": null
+      },
+      {
+        "step": 41,
+        "rule": "r12 Bisector theorem II",
+        "goal": "MT:MZ = O₂T:O₂Z",
+        "expression": "eqratio m t m z o2 t o2 z",
+        "parents": [
+          40
+        ],
+        "initial_refs": [
+          "C5",
+          "N19"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "MT:MZ = O₂T:O₂Z",
+        "stored_rule": null
+      },
+      {
+        "step": 42,
+        "rule": "AR Deduction",
+        "goal": "∠(MO₁,O₁X) = ∠(O₁Y,MO₁)",
+        "expression": "eqangle m o1 o1 x o1 y m o1",
+        "parents": [
+          31,
+          33
+        ],
+        "initial_refs": [
+          "C10"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "∠(MO₁,O₁X) = ∠(O₁Y,MO₁)",
+        "stored_rule": null
+      },
+      {
+        "step": 43,
+        "rule": "r12 Bisector theorem II",
+        "goal": "MX:MY = O₁X:O₁Y",
+        "expression": "eqratio m x m y o1 x o1 y",
+        "parents": [
+          42
+        ],
+        "initial_refs": [
+          "C8",
+          "N20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "MX:MY = O₁X:O₁Y",
+        "stored_rule": null
+      },
+      {
+        "step": 44,
+        "rule": "AR Deduction",
+        "goal": "MT:MX = MZ:MY",
+        "expression": "eqratio m t m x m z m y",
+        "parents": [
+          41,
+          43
+        ],
+        "initial_refs": [
+          "C0",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "MT:MX = MZ:MY",
+        "stored_rule": null
+      },
+      {
+        "step": 45,
+        "rule": "r71 Resolution of ratios",
+        "goal": "MY:MZ = XY:TZ",
+        "expression": "eqratio m y m z x y t z",
+        "parents": [
+          44
+        ],
+        "initial_refs": [
+          "C5",
+          "C8",
+          "N21"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "MY:MZ = XY:TZ",
+        "stored_rule": null
+      },
+      {
+        "step": 46,
+        "rule": "AR Deduction",
+        "goal": "XY = TZ",
+        "expression": "cong x y t z",
+        "parents": [
+          19,
+          37,
+          38,
+          39,
+          41,
+          43,
+          45
+        ],
+        "initial_refs": [
+          "C0",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "XY = TZ",
+        "stored_rule": null
+      },
+      {
+        "step": 47,
+        "rule": "AR Deduction",
+        "goal": "MT = MZ",
+        "expression": "cong m t m z",
+        "parents": [
+          41
+        ],
+        "initial_refs": [
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "MT = MZ",
+        "stored_rule": null
+      },
+      {
+        "step": 48,
+        "rule": "r54 Definition of midpoint",
+        "goal": "M is the midpoint of TZ",
+        "expression": "midp m t z",
+        "parents": [
+          47
+        ],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "M is the midpoint of TZ",
+        "stored_rule": null
+      },
+      {
+        "step": 49,
+        "rule": "AR Deduction",
+        "goal": "MX = MY",
+        "expression": "cong m x m y",
+        "parents": [
+          43
+        ],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "MX = MY",
+        "stored_rule": null
+      },
+      {
+        "step": 50,
+        "rule": "r54 Definition of midpoint",
+        "goal": "M is the midpoint of XY",
+        "expression": "midp m x y",
+        "parents": [
+          49
+        ],
+        "initial_refs": [
+          "C8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "M is the midpoint of XY",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      18,
+      36,
+      41,
+      43
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 198.57
+}

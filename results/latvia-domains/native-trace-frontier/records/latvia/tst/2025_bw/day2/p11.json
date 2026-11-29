@@ -1,0 +1,1091 @@
+{
+  "inputs": {
+    "name": "latvia/tst/2025_bw/day2/p11",
+    "cpu": 9,
+    "native_record_sha256": "98838fd3ea00d700b00765d1e35bde89f00a1ee069a94be9b543dca082eb01fb",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "7890c543e8964cd8e75cefb5c324be946fdc660a8f1b7543b08b987482220303",
+    "native_proof_sha256": "6bbf6c0253949a5506bf91f9d3297aa17e9f2fd3c07781e197a3a32752fc6b5f",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": true
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.004,
+    "graph_size": 1998,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "AR Deduction",
+        "goal": "AO:BO = BO:AO",
+        "expression": "eqratio a o b o b o a o",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "C1",
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO:BO = BO:AO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 1,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ABO ≅ ▲BAO",
+        "expression": "simtrir a b o b a o",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ABO ≅ ▲BAO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 2,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AB,AO) = ∠(BO,AB)",
+        "expression": "eqangle a b a o b o a b",
+        "parents": [
+          1
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,AO) = ∠(BO,AB)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 3,
+        "rule": "AR Deduction",
+        "goal": "∠(AO,AP) = ∠(BO,BP)",
+        "expression": "eqangle a o a p b o b p",
+        "parents": [],
+        "initial_refs": [
+          "C3",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AO,AP) = ∠(BO,BP)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 4,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "ABOP are cyclic",
+        "expression": "cyclic a b o p",
+        "parents": [
+          3
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "ABOP are cyclic",
+        "stored_rule": "r04"
+      },
+      {
+        "step": 5,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(AB,AP) = ∠(BO,OP)",
+        "expression": "eqangle a b a p b o o p",
+        "parents": [
+          4
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,AP) = ∠(BO,OP)",
+        "stored_rule": null
+      },
+      {
+        "step": 6,
+        "rule": "AR Deduction",
+        "goal": "AO:DO = DO:AO",
+        "expression": "eqratio a o d o d o a o",
+        "parents": [],
+        "initial_refs": [
+          "C5",
+          "C1",
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO:DO = DO:AO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 7,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ADO ≅ ▲DAO",
+        "expression": "simtrir a d o d a o",
+        "parents": [
+          6
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ADO ≅ ▲DAO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 8,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AD,AO) = ∠(DO,AD)",
+        "expression": "eqangle a d a o d o a d",
+        "parents": [
+          7
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AD,AO) = ∠(DO,AD)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 9,
+        "rule": "AR Deduction",
+        "goal": "AO:MO = MO:AO",
+        "expression": "eqratio a o m o m o a o",
+        "parents": [],
+        "initial_refs": [
+          "C1",
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO:MO = MO:AO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 10,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AMO ≅ ▲MAO",
+        "expression": "simtrir a m o m a o",
+        "parents": [
+          9
+        ],
+        "initial_refs": [
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲AMO ≅ ▲MAO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 11,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AM,AO) = ∠(MO,AM)",
+        "expression": "eqangle a m a o m o a m",
+        "parents": [
+          10
+        ],
+        "initial_refs": [
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AM,AO) = ∠(MO,AM)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 12,
+        "rule": "AR Deduction",
+        "goal": "AO:CO = CO:AO",
+        "expression": "eqratio a o c o c o a o",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "C6",
+          "C1",
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO:CO = CO:AO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 13,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ACO ≅ ▲CAO",
+        "expression": "simtrir a c o c a o",
+        "parents": [
+          12
+        ],
+        "initial_refs": [
+          "N4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ACO ≅ ▲CAO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 14,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AC,AO) = ∠(CO,AC)",
+        "expression": "eqangle a c a o c o a c",
+        "parents": [
+          13
+        ],
+        "initial_refs": [
+          "N4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AC,AO) = ∠(CO,AC)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 15,
+        "rule": "AR Deduction",
+        "goal": "∠(AO,AQ) = ∠(CO,CQ)",
+        "expression": "eqangle a o a q c o c q",
+        "parents": [],
+        "initial_refs": [
+          "C7",
+          "C8"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AO,AQ) = ∠(CO,CQ)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 16,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "ACOQ are cyclic",
+        "expression": "cyclic a c o q",
+        "parents": [
+          15
+        ],
+        "initial_refs": [
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "ACOQ are cyclic",
+        "stored_rule": "r04"
+      },
+      {
+        "step": 17,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(AC,CQ) = ∠(AO,OQ)",
+        "expression": "eqangle a c c q a o o q",
+        "parents": [
+          16
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AC,CQ) = ∠(AO,OQ)",
+        "stored_rule": null
+      },
+      {
+        "step": 18,
+        "rule": "AR Deduction",
+        "goal": "BO:CO = CO:BO",
+        "expression": "eqratio b o c o c o b o",
+        "parents": [],
+        "initial_refs": [
+          "C6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BO:CO = CO:BO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 19,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲BCO ≅ ▲CBO",
+        "expression": "simtrir b c o c b o",
+        "parents": [
+          18
+        ],
+        "initial_refs": [
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲BCO ≅ ▲CBO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 20,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(BC,BO) = ∠(CO,BC)",
+        "expression": "eqangle b c b o c o b c",
+        "parents": [
+          19
+        ],
+        "initial_refs": [
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(BC,BO) = ∠(CO,BC)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 21,
+        "rule": "AR Deduction",
+        "goal": "DO:MO = MO:DO",
+        "expression": "eqratio d o m o m o d o",
+        "parents": [],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "DO:MO = MO:DO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 22,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲DMO ≅ ▲MDO",
+        "expression": "simtrir d m o m d o",
+        "parents": [
+          21
+        ],
+        "initial_refs": [
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲DMO ≅ ▲MDO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 23,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(DM,DO) = ∠(MO,DM)",
+        "expression": "eqangle d m d o m o d m",
+        "parents": [
+          22
+        ],
+        "initial_refs": [
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(DM,DO) = ∠(MO,DM)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 24,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DN ∥ DM",
+        "expression": "para d n d m",
+        "parents": [],
+        "initial_refs": [
+          "C10",
+          "N8",
+          "N9",
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DN ∥ DM",
+        "stored_rule": null
+      },
+      {
+        "step": 25,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "I, N, O are collinear",
+        "expression": "coll i n o",
+        "parents": [],
+        "initial_refs": [
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "I, N, O are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 26,
+        "rule": "r82 Parallel from collinear",
+        "goal": "IO ∥ IN",
+        "expression": "para i o i n",
+        "parents": [
+          25
+        ],
+        "initial_refs": [
+          "N11",
+          "N12",
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "IO ∥ IN",
+        "stored_rule": null
+      },
+      {
+        "step": 27,
+        "rule": "r82 Parallel from collinear",
+        "goal": "NO ∥ IN",
+        "expression": "para n o i n",
+        "parents": [
+          25
+        ],
+        "initial_refs": [
+          "N11",
+          "N12",
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "NO ∥ IN",
+        "stored_rule": null
+      },
+      {
+        "step": 28,
+        "rule": "AR Deduction",
+        "goal": "∠(AD,AO) = ∠(DN,NO)",
+        "expression": "eqangle a d a o d n n o",
+        "parents": [
+          2,
+          5,
+          14,
+          17,
+          8,
+          20,
+          23,
+          24,
+          26,
+          27
+        ],
+        "initial_refs": [
+          "C9",
+          "C3",
+          "C12",
+          "C8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AD,AO) = ∠(DN,NO)",
+        "stored_rule": null
+      },
+      {
+        "step": 29,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "ADNO are cyclic",
+        "expression": "cyclic a d n o",
+        "parents": [
+          28
+        ],
+        "initial_refs": [
+          "N14"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "ADNO are cyclic",
+        "stored_rule": null
+      },
+      {
+        "step": 30,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(AN,AO) = ∠(DN,DO)",
+        "expression": "eqangle a n a o d n d o",
+        "parents": [
+          29
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AN,AO) = ∠(DN,DO)",
+        "stored_rule": null
+      },
+      {
+        "step": 31,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DN ∥ MN",
+        "expression": "para d n m n",
+        "parents": [],
+        "initial_refs": [
+          "C10",
+          "N8",
+          "N9",
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DN ∥ MN",
+        "stored_rule": null
+      },
+      {
+        "step": 32,
+        "rule": "AR Deduction",
+        "goal": "∠(AM,AN) = ∠(MN,AM)",
+        "expression": "eqangle a m a n m n a m",
+        "parents": [
+          11,
+          30,
+          23,
+          24,
+          31
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AM,AN) = ∠(MN,AM)",
+        "stored_rule": null
+      },
+      {
+        "step": 33,
+        "rule": "r14 Equal base angles imply isosceles",
+        "goal": "AN = MN",
+        "expression": "cong a n m n",
+        "parents": [
+          32
+        ],
+        "initial_refs": [
+          "N15"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AN = MN",
+        "stored_rule": null
+      },
+      {
+        "step": 34,
+        "rule": "r19 Hypotenuse is diameter",
+        "goal": "EO = AE",
+        "expression": "cong e o a e",
+        "parents": [],
+        "initial_refs": [
+          "C13",
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "EO = AE",
+        "stored_rule": "r19"
+      },
+      {
+        "step": 35,
+        "rule": "r19 Hypotenuse is diameter",
+        "goal": "EO = BE",
+        "expression": "cong e o b e",
+        "parents": [],
+        "initial_refs": [
+          "C13",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "EO = BE",
+        "stored_rule": "r19"
+      },
+      {
+        "step": 36,
+        "rule": "AR Deduction",
+        "goal": "AE = BE",
+        "expression": "cong a e b e",
+        "parents": [
+          34,
+          35
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AE = BE",
+        "stored_rule": "r50"
+      },
+      {
+        "step": 37,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(AB,AE) = ∠(BE,AB)",
+        "expression": "eqangle a b a e b e a b",
+        "parents": [
+          36
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,AE) = ∠(BE,AB)",
+        "stored_rule": null
+      },
+      {
+        "step": 38,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(AE,AO) = ∠(AO,EO)",
+        "expression": "eqangle a e a o a o e o",
+        "parents": [
+          34
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AE,AO) = ∠(AO,EO)",
+        "stored_rule": null
+      },
+      {
+        "step": 39,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(BE,BO) = ∠(BO,EO)",
+        "expression": "eqangle b e b o b o e o",
+        "parents": [
+          35
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BE,BO) = ∠(BO,EO)",
+        "stored_rule": null
+      },
+      {
+        "step": 40,
+        "rule": "AR Deduction",
+        "goal": "∠(BE,BM) = ∠(MO,EO)",
+        "expression": "eqangle b e b m m o e o",
+        "parents": [
+          39
+        ],
+        "initial_refs": [
+          "C14"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BE,BM) = ∠(MO,EO)",
+        "stored_rule": null
+      },
+      {
+        "step": 41,
+        "rule": "AR Deduction",
+        "goal": "BE:BM = EO:MO",
+        "expression": "eqratio b e b m e o m o",
+        "parents": [
+          35
+        ],
+        "initial_refs": [
+          "C15",
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "BE:BM = EO:MO",
+        "stored_rule": null
+      },
+      {
+        "step": 42,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲BEM ≅ ▲OEM",
+        "expression": "simtrir b e m o e m",
+        "parents": [
+          40,
+          41
+        ],
+        "initial_refs": [
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲BEM ≅ ▲OEM",
+        "stored_rule": null
+      },
+      {
+        "step": 43,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(BE,EM) = ∠(EM,EO)",
+        "expression": "eqangle b e e m e m e o",
+        "parents": [
+          42
+        ],
+        "initial_refs": [
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BE,EM) = ∠(EM,EO)",
+        "stored_rule": null
+      },
+      {
+        "step": 44,
+        "rule": "AR Deduction",
+        "goal": "∠(EO,NO) = ∠(OP,IO)",
+        "expression": "eqangle e o n o o p i o",
+        "parents": [
+          37,
+          5,
+          38,
+          39,
+          26,
+          27
+        ],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(EO,NO) = ∠(OP,IO)",
+        "stored_rule": null
+      },
+      {
+        "step": 45,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "EO:OP = 1/2",
+        "expression": "rconst e o o p 1/2",
+        "parents": [],
+        "initial_refs": [
+          "C13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "EO:OP = 1/2",
+        "stored_rule": null
+      },
+      {
+        "step": 46,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "IO:NO = 2/1",
+        "expression": "rconst i o n o 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "IO:NO = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 47,
+        "rule": "AR Deduction",
+        "goal": "EO:NO = OP:IO",
+        "expression": "eqratio e o n o o p i o",
+        "parents": [
+          45,
+          46
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "EO:NO = OP:IO",
+        "stored_rule": null
+      },
+      {
+        "step": 48,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲ENO ≅ ▲PIO",
+        "expression": "simtri e n o p i o",
+        "parents": [
+          44,
+          47
+        ],
+        "initial_refs": [
+          "N17"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ENO ≅ ▲PIO",
+        "stored_rule": null
+      },
+      {
+        "step": 49,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(EN,NO) = ∠(IP,IO)",
+        "expression": "eqangle e n n o i p i o",
+        "parents": [
+          48
+        ],
+        "initial_refs": [
+          "N17"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(EN,NO) = ∠(IP,IO)",
+        "stored_rule": null
+      },
+      {
+        "step": 50,
+        "rule": "AR Deduction",
+        "goal": "AP ∥ AQ",
+        "expression": "para a p a q",
+        "parents": [],
+        "initial_refs": [
+          "C3",
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AP ∥ AQ",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 51,
+        "rule": "r28 Overlapping parallels",
+        "goal": "A, P, Q are collinear",
+        "expression": "coll a p q",
+        "parents": [
+          50
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A, P, Q are collinear",
+        "stored_rule": "r28"
+      },
+      {
+        "step": 52,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AP ∥ PQ",
+        "expression": "para a p p q",
+        "parents": [
+          51
+        ],
+        "initial_refs": [
+          "N18",
+          "N19",
+          "N20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AP ∥ PQ",
+        "stored_rule": null
+      },
+      {
+        "step": 53,
+        "rule": "AR Deduction",
+        "goal": "∠(AE,EN) = ∠(EN,EM)",
+        "expression": "eqangle a e e n e n e m",
+        "parents": [
+          37,
+          2,
+          5,
+          38,
+          43,
+          49,
+          52,
+          26,
+          27
+        ],
+        "initial_refs": [
+          "C16",
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AE,EN) = ∠(EN,EM)",
+        "stored_rule": null
+      },
+      {
+        "step": 54,
+        "rule": "r74 Intersection of angle bisector and perpendicular bisector",
+        "goal": "AEMN are cyclic",
+        "expression": "cyclic a e m n",
+        "parents": [
+          33,
+          53
+        ],
+        "initial_refs": [
+          "N21",
+          "N22"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AEMN are cyclic",
+        "stored_rule": null
+      },
+      {
+        "step": 55,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(AM,AN) = ∠(EM,EN)",
+        "expression": "eqangle a m a n e m e n",
+        "parents": [
+          54
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AM,AN) = ∠(EM,EN)",
+        "stored_rule": null
+      },
+      {
+        "step": 56,
+        "rule": "AR Deduction",
+        "goal": "∠(HP,HQ) = ∠(IP,IQ)",
+        "expression": "eqangle h p h q i p i q",
+        "parents": [
+          2,
+          5,
+          14,
+          17,
+          20
+        ],
+        "initial_refs": [
+          "C14",
+          "C17",
+          "C16",
+          "C18",
+          "C3",
+          "C12",
+          "C8",
+          "C19",
+          "C20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(HP,HQ) = ∠(IP,IQ)",
+        "stored_rule": null
+      },
+      {
+        "step": 57,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "HIPQ are cyclic",
+        "expression": "cyclic h i p q",
+        "parents": [
+          56
+        ],
+        "initial_refs": [
+          "N23"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "HIPQ are cyclic",
+        "stored_rule": null
+      },
+      {
+        "step": 58,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(HI,HQ) = ∠(IP,PQ)",
+        "expression": "eqangle h i h q i p p q",
+        "parents": [
+          57
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(HI,HQ) = ∠(IP,PQ)",
+        "stored_rule": null
+      },
+      {
+        "step": 59,
+        "rule": "AR Deduction",
+        "goal": "AD ⟂ HI",
+        "expression": "perp a d h i",
+        "parents": [
+          2,
+          5,
+          8,
+          55,
+          11,
+          30,
+          39,
+          43,
+          23,
+          49,
+          58,
+          24,
+          26,
+          27
+        ],
+        "initial_refs": [
+          "C16",
+          "C3",
+          "C20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD ⟂ HI",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      5,
+      17,
+      24,
+      26,
+      27,
+      31,
+      37,
+      38,
+      39,
+      45,
+      46,
+      52
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 221.71
+}

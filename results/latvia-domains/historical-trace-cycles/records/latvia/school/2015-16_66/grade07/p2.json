@@ -1,0 +1,63 @@
+{
+  "inputs": {
+    "name": "latvia/school/2015-16_66/grade07/p2",
+    "stage_sha256": "988d8eaf257591561efa8f81d4993a413191e69643423e1ec7d3b59e454404a3",
+    "code_sha256": "44e5e91b2cd95da8dfae9599e3c8d023aef7a47cc3f09f0bebd20dcca95f677d",
+    "protocol_sha256": "88538878cfbbc5c2efe0ad04d36bd5d562a692a90a3f8fef23eb4aedf9e79839",
+    "cpu": 9
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "assumptions": [
+      "A, B, X are collinear",
+      "A, C, O are collinear",
+      "B, C, Y are collinear",
+      "BO = AO",
+      "CO = AO",
+      "∠(AO,OX) = ∠(OX,BO)",
+      "∠(BO,OY) = ∠(OY,CO)"
+    ],
+    "goals": [
+      "OX ⟂ OY"
+    ],
+    "nodes": {
+      "OX ⟂ OY": {
+        "expression": "perp o x o y",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BO,OX) = ∠(OX,CO)"
+        ]
+      },
+      "∠(BO,OX) = ∠(OX,CO)": {
+        "expression": "eqangle b o o x o x c o",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BO,OX) = ∠(OX,CO)",
+          "∠(BO,OY) = ∠(OY,CO)"
+        ]
+      },
+      "∠(BO,OY) = ∠(OY,CO)": {
+        "expression": "eqangle b o o y o y c o",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      }
+    },
+    "cycles": [
+      [
+        "∠(BO,OX) = ∠(OX,CO)"
+      ]
+    ],
+    "timings": {
+      "deduction_s": 0.0453,
+      "inspect_s": 0.0186
+    },
+    "extraction": "complete"
+  },
+  "peak_mib": 186.57
+}

@@ -1,0 +1,77 @@
+{
+  "inputs": {
+    "name": "latvia/school/1993-94_44/grade11/p1",
+    "stage_sha256": "7bd4ea5263033b82960184236c7080ac57644f7d85c7fc2d6f58a6df876a842e",
+    "code_sha256": "44e5e91b2cd95da8dfae9599e3c8d023aef7a47cc3f09f0bebd20dcca95f677d",
+    "protocol_sha256": "88538878cfbbc5c2efe0ad04d36bd5d562a692a90a3f8fef23eb4aedf9e79839",
+    "cpu": 5
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "assumptions": [
+      "B, D, U are collinear",
+      "BU = AB",
+      "∠(AB,BU) = ∠(AC,CD)"
+    ],
+    "goals": [
+      "∠(AC,BC) = ∠(AD,BD)"
+    ],
+    "nodes": {
+      "∠(AC,BC) = ∠(AD,BD)": {
+        "expression": "eqangle a c b c a d b d",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r03",
+        "parents": [
+          "ABCD are cyclic"
+        ]
+      },
+      "ABCD are cyclic": {
+        "expression": "cyclic a b c d",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r04",
+        "parents": [
+          "∠(AB,BD) = ∠(AC,CD)",
+          "A, B, C, D are not collinear"
+        ]
+      },
+      "∠(AB,BD) = ∠(AC,CD)": {
+        "expression": "eqangle a b b d a c c d",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,AC) = ∠(BD,CD)"
+        ]
+      },
+      "A, B, C, D are not collinear": {
+        "expression": "ncoll a b c d",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AB,AC) = ∠(BD,CD)": {
+        "expression": "eqangle a b a c b d c d",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,AC) = ∠(BD,CD)"
+        ]
+      }
+    },
+    "cycles": [
+      [
+        "∠(AB,AC) = ∠(BD,CD)"
+      ]
+    ],
+    "timings": {
+      "deduction_s": 3.6203,
+      "inspect_s": 0.0169
+    },
+    "extraction": "complete"
+  },
+  "peak_mib": 188.06
+}

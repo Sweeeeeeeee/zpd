@@ -1,0 +1,5 @@
+# Goal ancestors in the six extraction timeouts
+
+The original engine reached its goal again in six of six separate replays. Expanding each distinct ancestor once exposed 18 single-predicate cycles across the six graphs. For example, the national 2020–21 grade 9 proof justified AB₁ perpendicular to B₁I by citing that same statement together with AC perpendicular to B₁I. Its construction already places A, B₁ and C on one line. The missing step can be recovered as a substitution of collinear segment directions. [National case graph](records/latvia/national/2020-21_71/grade09/p4.json)
+
+All six graph traversals finished in under 0.1 s after deduction. They preserve the goals, every reachable predicate and its immediate parents, justifications, numerical checks and assumptions. These are measurements on the selected six inputs. The standard historical worker's timed record supplies separate evidence that its timeout occurred in dependency extraction. [Protocol](protocol.md) · [Standard worker timings](../historical-stage-timing/) · [Acyclic restorations](../historical-trace-restoration/)

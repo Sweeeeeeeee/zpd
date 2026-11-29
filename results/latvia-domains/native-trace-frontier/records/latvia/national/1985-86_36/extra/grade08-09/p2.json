@@ -1,0 +1,876 @@
+{
+  "inputs": {
+    "name": "latvia/national/1985-86_36/extra/grade08-09/p2",
+    "cpu": 5,
+    "native_record_sha256": "0f6737ef7599774affaea21703a8ad504fd80d3e48bfe4eca573cda85eebbe5c",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "f78bf8754aea5c7792db4a186dc0e70062464b76a244fd93a12ccf35b3b67dcc",
+    "native_proof_sha256": "7e69b59369d92050604e33547c5a1183b7d083f811c5a5c5a271501ae711bf32",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.005,
+    "graph_size": 749,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "AR Deduction",
+        "goal": "AO:BO = BO:AO",
+        "expression": "eqratio a o b o b o a o",
+        "parents": [],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO:BO = BO:AO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 1,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ABO ≅ ▲BAO",
+        "expression": "simtrir a b o b a o",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ABO ≅ ▲BAO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 2,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AB,AO) = ∠(BO,AB)",
+        "expression": "eqangle a b a o b o a b",
+        "parents": [
+          1
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,AO) = ∠(BO,AB)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 3,
+        "rule": "AR Deduction",
+        "goal": "AO:CO = CO:AO",
+        "expression": "eqratio a o c o c o a o",
+        "parents": [],
+        "initial_refs": [
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO:CO = CO:AO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 4,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ACO ≅ ▲CAO",
+        "expression": "simtrir a c o c a o",
+        "parents": [
+          3
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ACO ≅ ▲CAO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 5,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AC,AO) = ∠(CO,AC)",
+        "expression": "eqangle a c a o c o a c",
+        "parents": [
+          4
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AC,AO) = ∠(CO,AC)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 6,
+        "rule": "AR Deduction",
+        "goal": "A₁O:B₁O = B₁O:A₁O",
+        "expression": "eqratio a1 o b1 o b1 o a1 o",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "C0",
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁O:B₁O = B₁O:A₁O",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 7,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲A₁B₁O ≅ ▲B₁A₁O",
+        "expression": "simtrir a1 b1 o b1 a1 o",
+        "parents": [
+          6
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲A₁B₁O ≅ ▲B₁A₁O",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 8,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(A₁B₁,A₁O) = ∠(B₁O,A₁B₁)",
+        "expression": "eqangle a1 b1 a1 o b1 o a1 b1",
+        "parents": [
+          7
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(A₁B₁,A₁O) = ∠(B₁O,A₁B₁)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 9,
+        "rule": "AR Deduction",
+        "goal": "A₁O:C₁O = C₁O:A₁O",
+        "expression": "eqratio a1 o c1 o c1 o a1 o",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "C1",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁O:C₁O = C₁O:A₁O",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 10,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲A₁C₁O ≅ ▲C₁A₁O",
+        "expression": "simtrir a1 c1 o c1 a1 o",
+        "parents": [
+          9
+        ],
+        "initial_refs": [
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲A₁C₁O ≅ ▲C₁A₁O",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 11,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(A₁C₁,A₁O) = ∠(C₁O,A₁C₁)",
+        "expression": "eqangle a1 c1 a1 o c1 o a1 c1",
+        "parents": [
+          10
+        ],
+        "initial_refs": [
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(A₁C₁,A₁O) = ∠(C₁O,A₁C₁)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 12,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AB ∥ AC₂",
+        "expression": "para a b a c2",
+        "parents": [],
+        "initial_refs": [
+          "C5",
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB ∥ AC₂",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 13,
+        "rule": "r82 Parallel from collinear",
+        "goal": "A₂B ∥ BC",
+        "expression": "para a2 b b c",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N7",
+          "N8",
+          "N9"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₂B ∥ BC",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 14,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BC₂ ∥ AC₂",
+        "expression": "para b c2 a c2",
+        "parents": [],
+        "initial_refs": [
+          "C5",
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BC₂ ∥ AC₂",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 15,
+        "rule": "AR Deduction",
+        "goal": "∠(A₂B,BC₂) = ∠(A₂S,C₂S)",
+        "expression": "eqangle a2 b b c2 a2 s c2 s",
+        "parents": [
+          12,
+          13,
+          14
+        ],
+        "initial_refs": [
+          "C7",
+          "C8"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(A₂B,BC₂) = ∠(A₂S,C₂S)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 16,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "A₂BC₂S are cyclic",
+        "expression": "cyclic a2 b c2 s",
+        "parents": [
+          15
+        ],
+        "initial_refs": [
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₂BC₂S are cyclic",
+        "stored_rule": "r04"
+      },
+      {
+        "step": 17,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(A₂B,A₂C₂) = ∠(BS,C₂S)",
+        "expression": "eqangle a2 b a2 c2 b s c2 s",
+        "parents": [
+          16
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(A₂B,A₂C₂) = ∠(BS,C₂S)",
+        "stored_rule": null
+      },
+      {
+        "step": 18,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AC ∥ AB₂",
+        "expression": "para a c a b2",
+        "parents": [],
+        "initial_refs": [
+          "C9",
+          "N11",
+          "N12",
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AC ∥ AB₂",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 19,
+        "rule": "r82 Parallel from collinear",
+        "goal": "A₂C ∥ BC",
+        "expression": "para a2 c b c",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N7",
+          "N8",
+          "N9"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₂C ∥ BC",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 20,
+        "rule": "r82 Parallel from collinear",
+        "goal": "B₂C ∥ AB₂",
+        "expression": "para b2 c a b2",
+        "parents": [],
+        "initial_refs": [
+          "C9",
+          "N11",
+          "N12",
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "B₂C ∥ AB₂",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 21,
+        "rule": "AR Deduction",
+        "goal": "∠(A₂C,B₂C) = ∠(A₂S,B₂S)",
+        "expression": "eqangle a2 c b2 c a2 s b2 s",
+        "parents": [
+          18,
+          19,
+          20
+        ],
+        "initial_refs": [
+          "C10",
+          "C8"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(A₂C,B₂C) = ∠(A₂S,B₂S)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 22,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "A₂B₂CS are cyclic",
+        "expression": "cyclic a2 b2 c s",
+        "parents": [
+          21
+        ],
+        "initial_refs": [
+          "N14"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₂B₂CS are cyclic",
+        "stored_rule": "r04"
+      },
+      {
+        "step": 23,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(A₂B₂,A₂S) = ∠(B₂C,CS)",
+        "expression": "eqangle a2 b2 a2 s b2 c c s",
+        "parents": [
+          22
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(A₂B₂,A₂S) = ∠(B₂C,CS)",
+        "stored_rule": null
+      },
+      {
+        "step": 24,
+        "rule": "AR Deduction",
+        "goal": "BO:B₁O = B₁O:BO",
+        "expression": "eqratio b o b1 o b1 o b o",
+        "parents": [],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BO:B₁O = B₁O:BO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 25,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲BB₁O ≅ ▲B₁BO",
+        "expression": "simtrir b b1 o b1 b o",
+        "parents": [
+          24
+        ],
+        "initial_refs": [
+          "N15"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲BB₁O ≅ ▲B₁BO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 26,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(BB₁,BO) = ∠(B₁O,BB₁)",
+        "expression": "eqangle b b1 b o b1 o b b1",
+        "parents": [
+          25
+        ],
+        "initial_refs": [
+          "N15"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(BB₁,BO) = ∠(B₁O,BB₁)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 27,
+        "rule": "AR Deduction",
+        "goal": "CO:C₁O = C₁O:CO",
+        "expression": "eqratio c o c1 o c1 o c o",
+        "parents": [],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "CO:C₁O = C₁O:CO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 28,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲CC₁O ≅ ▲C₁CO",
+        "expression": "simtrir c c1 o c1 c o",
+        "parents": [
+          27
+        ],
+        "initial_refs": [
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲CC₁O ≅ ▲C₁CO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 29,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(CC₁,CO) = ∠(C₁O,CC₁)",
+        "expression": "eqangle c c1 c o c1 o c c1",
+        "parents": [
+          28
+        ],
+        "initial_refs": [
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(CC₁,CO) = ∠(C₁O,CC₁)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 30,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BS ∥ BB₁",
+        "expression": "para b s b b1",
+        "parents": [],
+        "initial_refs": [
+          "C11",
+          "N17",
+          "N18",
+          "N19"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BS ∥ BB₁",
+        "stored_rule": null
+      },
+      {
+        "step": 31,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CS ∥ CC₁",
+        "expression": "para c s c c1",
+        "parents": [],
+        "initial_refs": [
+          "C12",
+          "N20",
+          "N21",
+          "N22"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CS ∥ CC₁",
+        "stored_rule": null
+      },
+      {
+        "step": 32,
+        "rule": "AR Deduction",
+        "goal": "∠(A₁B₁,A₁C₁) = ∠(A₂B₂,A₂C₂)",
+        "expression": "eqangle a1 b1 a1 c1 a2 b2 a2 c2",
+        "parents": [
+          2,
+          5,
+          8,
+          11,
+          17,
+          23,
+          26,
+          29,
+          18,
+          13,
+          30,
+          20,
+          31
+        ],
+        "initial_refs": [
+          "C7",
+          "C8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(A₁B₁,A₁C₁) = ∠(A₂B₂,A₂C₂)",
+        "stored_rule": null
+      },
+      {
+        "step": 33,
+        "rule": "AR Deduction",
+        "goal": "AO:A₁O = A₁O:AO",
+        "expression": "eqratio a o a1 o a1 o a o",
+        "parents": [],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AO:A₁O = A₁O:AO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 34,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AA₁O ≅ ▲A₁AO",
+        "expression": "simtrir a a1 o a1 a o",
+        "parents": [
+          33
+        ],
+        "initial_refs": [
+          "N23"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲AA₁O ≅ ▲A₁AO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 35,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AA₁,AO) = ∠(A₁O,AA₁)",
+        "expression": "eqangle a a1 a o a1 o a a1",
+        "parents": [
+          34
+        ],
+        "initial_refs": [
+          "N23"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AA₁,AO) = ∠(A₁O,AA₁)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 36,
+        "rule": "AR Deduction",
+        "goal": "∠(AB₂,AC₂) = ∠(B₂S,C₂S)",
+        "expression": "eqangle a b2 a c2 b2 s c2 s",
+        "parents": [
+          12,
+          18
+        ],
+        "initial_refs": [
+          "C7",
+          "C10"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB₂,AC₂) = ∠(B₂S,C₂S)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 37,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "AB₂C₂S are cyclic",
+        "expression": "cyclic a b2 c2 s",
+        "parents": [
+          36
+        ],
+        "initial_refs": [
+          "N24"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB₂C₂S are cyclic",
+        "stored_rule": "r04"
+      },
+      {
+        "step": 38,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(AC₂,AS) = ∠(B₂C₂,B₂S)",
+        "expression": "eqangle a c2 a s b2 c2 b2 s",
+        "parents": [
+          37
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AC₂,AS) = ∠(B₂C₂,B₂S)",
+        "stored_rule": null
+      },
+      {
+        "step": 39,
+        "rule": "AR Deduction",
+        "goal": "BO:CO = CO:BO",
+        "expression": "eqratio b o c o c o b o",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BO:CO = CO:BO",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 40,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲BCO ≅ ▲CBO",
+        "expression": "simtrir b c o c b o",
+        "parents": [
+          39
+        ],
+        "initial_refs": [
+          "N25"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲BCO ≅ ▲CBO",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 41,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(BC,BO) = ∠(CO,BC)",
+        "expression": "eqangle b c b o c o b c",
+        "parents": [
+          40
+        ],
+        "initial_refs": [
+          "N25"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(BC,BO) = ∠(CO,BC)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 42,
+        "rule": "AR Deduction",
+        "goal": "B₁O:C₁O = C₁O:B₁O",
+        "expression": "eqratio b1 o c1 o c1 o b1 o",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "C3",
+          "C1",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "B₁O:C₁O = C₁O:B₁O",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 43,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲B₁C₁O ≅ ▲C₁B₁O",
+        "expression": "simtrir b1 c1 o c1 b1 o",
+        "parents": [
+          42
+        ],
+        "initial_refs": [
+          "N26"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲B₁C₁O ≅ ▲C₁B₁O",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 44,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(B₁C₁,B₁O) = ∠(C₁O,B₁C₁)",
+        "expression": "eqangle b1 c1 b1 o c1 o b1 c1",
+        "parents": [
+          43
+        ],
+        "initial_refs": [
+          "N26"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(B₁C₁,B₁O) = ∠(C₁O,B₁C₁)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 45,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AS ∥ AA₁",
+        "expression": "para a s a a1",
+        "parents": [],
+        "initial_refs": [
+          "C13",
+          "N27",
+          "N28",
+          "N29"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AS ∥ AA₁",
+        "stored_rule": null
+      },
+      {
+        "step": 46,
+        "rule": "AR Deduction",
+        "goal": "∠(A₁B₁,B₁C₁) = ∠(A₂B₂,B₂C₂)",
+        "expression": "eqangle a1 b1 b1 c1 a2 b2 b2 c2",
+        "parents": [
+          35,
+          2,
+          38,
+          8,
+          23,
+          41,
+          44,
+          29,
+          12,
+          18,
+          45,
+          20,
+          31
+        ],
+        "initial_refs": [
+          "C10",
+          "C8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(A₁B₁,B₁C₁) = ∠(A₂B₂,B₂C₂)",
+        "stored_rule": null
+      },
+      {
+        "step": 47,
+        "rule": "r34 AA Similarity of triangles (Direct)",
+        "goal": "▲A₁B₁C₁ ≅ ▲A₂B₂C₂",
+        "expression": "simtri a1 b1 c1 a2 b2 c2",
+        "parents": [
+          32,
+          46
+        ],
+        "initial_refs": [
+          "N30"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲A₁B₁C₁ ≅ ▲A₂B₂C₂",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      17,
+      23,
+      30,
+      31,
+      38,
+      45
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 200.17
+}

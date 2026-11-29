@@ -1,0 +1,409 @@
+{
+  "inputs": {
+    "name": "latvia/tst/2024_imo/day2/p1",
+    "cpu": 9,
+    "native_record_sha256": "849be586a35d2a3b5135e59290217a1e7c0e4bf2e6a4f48f0e5aea8173c58e08",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "4ca106b5baf7f5f4de1cc7cb28d275d4fe2a127b054c20dd4ebad7eaca081004",
+    "native_proof_sha256": "a0e05781b69485f908ec27e401c629493dc71eca29ad19766b2350d669e2ccbf",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": true
+  },
+  "result": {
+    "outcome": "engine_exception",
+    "exception": "TypeError: unhashable type: 'LineMerge'",
+    "elapsed_s": 6.396,
+    "graph_size": 921,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BX ∥ BC",
+        "expression": "para b x b c",
+        "parents": [],
+        "initial_refs": [
+          "C1",
+          "N0",
+          "N1",
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "BX ∥ BC",
+        "stored_rule": null
+      },
+      {
+        "step": 1,
+        "rule": "r82 Parallel from collinear",
+        "goal": "FK ∥ KX",
+        "expression": "para f k k x",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "N3",
+          "N4",
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "FK ∥ KX",
+        "stored_rule": null
+      },
+      {
+        "step": 2,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,BX) = ∠(AK,KX)",
+        "expression": "eqangle a b b x a k k x",
+        "parents": [
+          0,
+          1
+        ],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,BX) = ∠(AK,KX)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 3,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "ABKX are cyclic",
+        "expression": "cyclic a b k x",
+        "parents": [
+          2
+        ],
+        "initial_refs": [
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "ABKX are cyclic",
+        "stored_rule": "r04"
+      },
+      {
+        "step": 4,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(AK,AX) = ∠(BK,BX)",
+        "expression": "eqangle a k a x b k b x",
+        "parents": [
+          3
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AK,AX) = ∠(BK,BX)",
+        "stored_rule": null
+      },
+      {
+        "step": 5,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BX ∥ CX",
+        "expression": "para b x c x",
+        "parents": [],
+        "initial_refs": [
+          "C1",
+          "N0",
+          "N1",
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "BX ∥ CX",
+        "stored_rule": null
+      },
+      {
+        "step": 6,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CD ∥ BD",
+        "expression": "para c d b d",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N0",
+          "N7",
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "CD ∥ BD",
+        "stored_rule": null
+      },
+      {
+        "step": 7,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BC ∥ BD",
+        "expression": "para b c b d",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N0",
+          "N7",
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "BC ∥ BD",
+        "stored_rule": null
+      },
+      {
+        "step": 8,
+        "rule": "AR Deduction",
+        "goal": "CD ∥ CX",
+        "expression": "para c d c x",
+        "parents": [
+          7,
+          0,
+          5,
+          6
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "CD ∥ CX",
+        "stored_rule": null
+      },
+      {
+        "step": 9,
+        "rule": "r28 Overlapping parallels",
+        "goal": "C, D, X are collinear",
+        "expression": "coll c d x",
+        "parents": [
+          8
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "C, D, X are collinear",
+        "stored_rule": null
+      },
+      {
+        "step": 10,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DX ∥ CD",
+        "expression": "para d x c d",
+        "parents": [
+          9
+        ],
+        "initial_refs": [
+          "N8",
+          "N2",
+          "N9"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "DX ∥ CD",
+        "stored_rule": null
+      },
+      {
+        "step": 11,
+        "rule": "r82 Parallel from collinear",
+        "goal": "FX ∥ FK",
+        "expression": "para f x f k",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "N3",
+          "N4",
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "FX ∥ FK",
+        "stored_rule": null
+      },
+      {
+        "step": 12,
+        "rule": "AR Deduction",
+        "goal": "∠(DE,DX) = ∠(EF,FX)",
+        "expression": "eqangle d e d x e f f x",
+        "parents": [
+          6,
+          10,
+          11
+        ],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(DE,DX) = ∠(EF,FX)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 13,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "DEFX are cyclic",
+        "expression": "cyclic d e f x",
+        "parents": [
+          12
+        ],
+        "initial_refs": [
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "DEFX are cyclic",
+        "stored_rule": "r04"
+      },
+      {
+        "step": 14,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(DF,DX) = ∠(EF,EX)",
+        "expression": "eqangle d f d x e f e x",
+        "parents": [
+          13
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(DF,DX) = ∠(EF,EX)",
+        "stored_rule": null
+      },
+      {
+        "step": 15,
+        "rule": "AR Deduction",
+        "goal": "EX ∥ EL",
+        "expression": "para e x e l",
+        "parents": [
+          14,
+          10
+        ],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "EX ∥ EL",
+        "stored_rule": null
+      },
+      {
+        "step": 16,
+        "rule": "r28 Overlapping parallels",
+        "goal": "E, L, X are collinear",
+        "expression": "coll e l x",
+        "parents": [
+          15
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "E, L, X are collinear",
+        "stored_rule": null
+      },
+      {
+        "step": 17,
+        "rule": "r82 Parallel from collinear",
+        "goal": "LX ∥ EL",
+        "expression": "para l x e l",
+        "parents": [
+          16
+        ],
+        "initial_refs": [
+          "N11",
+          "N12",
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "LX ∥ EL",
+        "stored_rule": null
+      },
+      {
+        "step": 18,
+        "rule": "AR Deduction",
+        "goal": "∠(AC,CX) = ∠(AL,LX)",
+        "expression": "eqangle a c c x a l l x",
+        "parents": [
+          0,
+          5,
+          17
+        ],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AC,CX) = ∠(AL,LX)",
+        "stored_rule": null
+      },
+      {
+        "step": 19,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "ACLX are cyclic",
+        "expression": "cyclic a c l x",
+        "parents": [
+          18
+        ],
+        "initial_refs": [
+          "N14"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "ACLX are cyclic",
+        "stored_rule": null
+      },
+      {
+        "step": 20,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(AL,AX) = ∠(CL,CX)",
+        "expression": "eqangle a l a x c l c x",
+        "parents": [
+          19
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AL,AX) = ∠(CL,CX)",
+        "stored_rule": null
+      },
+      {
+        "step": 21,
+        "rule": "AR Deduction",
+        "goal": "∠(AK,BK) = ∠(AL,CL)",
+        "expression": "eqangle a k b k a l c l",
+        "parents": [
+          4,
+          20,
+          5
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AK,BK) = ∠(AL,CL)",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      4,
+      14
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 211.38
+}

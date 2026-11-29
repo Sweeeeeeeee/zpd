@@ -1,0 +1,613 @@
+{
+  "source_sha256": "aa6b20ab911ec0ffd28e7751b4fa0591a1b863d9548e345c52eb4ee4d228b524",
+  "assumptions": [
+    "A, B, C₁ are collinear",
+    "A, B₁, C are collinear",
+    "AB ⟂ C₁I",
+    "AC ⟂ B₁I",
+    "A₁, B, C are collinear",
+    "A₁, C₁, K are collinear",
+    "A₁I ⟂ BC",
+    "BC ∥ AK",
+    "∠(AB,AI) = ∠(AI,AC)",
+    "∠(AB,BI) = ∠(BI,BC)",
+    "∠(AC,CI) = ∠(CI,BC)"
+  ],
+  "goals": {
+    "A₁B₁ ⟂ B₁K": false
+  },
+  "chain": [
+    {
+      "fact": "A, B₁, K are not collinear",
+      "expression": "ncoll a b1 k",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "∠(A₁C,A₁I) = ∠(B₁C,B₁I)",
+      "expression": "eqangle a1 c a1 i b1 c b1 i",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AB₁ ∥ AC",
+          "origin": "source 1 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AB₁ ∥ B₁C",
+          "origin": "source 1 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "AC ⟂ B₁I",
+          "origin": "source 3",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "A₁B ∥ A₁C",
+          "origin": "source 4 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "A₁B ∥ BC",
+          "origin": "source 4 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "A₁I ⟂ BC",
+          "origin": "source 6",
+          "coefficient": "-1"
+        }
+      ],
+      "whole_pi": "-1"
+    },
+    {
+      "fact": "A₁, B₁, C, I are not collinear",
+      "expression": "ncoll a1 b1 c i",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A ≠ B₁",
+      "expression": "diff a b1",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A ≠ C₁",
+      "expression": "diff a c1",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A ≠ I",
+      "expression": "diff a i",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "B₁ ≠ I",
+      "expression": "diff b1 i",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "C₁ ≠ I",
+      "expression": "diff c1 i",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A ≠ K",
+      "expression": "diff a k",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A₁ ≠ B",
+      "expression": "diff a1 b",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A₁ ≠ C₁",
+      "expression": "diff a1 c1",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "B ≠ C₁",
+      "expression": "diff b c1",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "C₁ ≠ K",
+      "expression": "diff c1 k",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A₁ ≠ I",
+      "expression": "diff a1 i",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "B ≠ I",
+      "expression": "diff b i",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A₁C ⟂ A₁I",
+      "expression": "perp a1 c a1 i",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AB₁ ∥ AC",
+          "origin": "source 1 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "AB₁ ∥ B₁C",
+          "origin": "source 1 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AC ⟂ B₁I",
+          "origin": "source 3",
+          "coefficient": "1"
+        },
+        {
+          "equation": "∠(A₁C,A₁I) = ∠(B₁C,B₁I)",
+          "origin": "step 1",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "B₁C ⟂ B₁I",
+      "expression": "perp b1 c b1 i",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AB₁ ∥ AC",
+          "origin": "source 1 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "AB₁ ∥ B₁C",
+          "origin": "source 1 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AC ⟂ B₁I",
+          "origin": "source 3",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "∠(AB₁,AI) = ∠(AI,AC₁)",
+      "expression": "eqangle a b1 a i a i a c1",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AB ∥ AC₁",
+          "origin": "source 0 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AB₁ ∥ AC",
+          "origin": "source 1 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "∠(AB,AI) = ∠(AI,AC)",
+          "origin": "source 8",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "∠(AB₁,B₁I) = ∠(C₁I,AC₁)",
+      "expression": "eqangle a b1 b1 i c1 i a c1",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AB ∥ AC₁",
+          "origin": "source 0 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AB₁ ∥ B₁C",
+          "origin": "source 1 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "AB ⟂ C₁I",
+          "origin": "source 2",
+          "coefficient": "1"
+        },
+        {
+          "equation": "A₁B ∥ A₁C",
+          "origin": "source 4 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "A₁B ∥ BC",
+          "origin": "source 4 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "A₁I ⟂ BC",
+          "origin": "source 6",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "∠(A₁C,A₁I) = ∠(B₁C,B₁I)",
+          "origin": "step 1",
+          "coefficient": "-1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "A, C₁, I are not collinear",
+      "expression": "ncoll a c1 i",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "▲AB₁I has the same orientation as ▲AIC₁",
+      "expression": "sameclock a b1 i a i c1",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A₁, B, C₁ are not collinear",
+      "expression": "ncoll a1 b c1",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A₁B ∥ AK",
+      "expression": "para a1 b a k",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "A₁B ∥ BC",
+          "origin": "source 4 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "BC ∥ AK",
+          "origin": "source 7",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "∠(A₁B,A₁I) = ∠(C₁I,BC₁)",
+      "expression": "eqangle a1 b a1 i c1 i b c1",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AB ∥ BC₁",
+          "origin": "source 0 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AB ⟂ C₁I",
+          "origin": "source 2",
+          "coefficient": "1"
+        },
+        {
+          "equation": "A₁B ∥ BC",
+          "origin": "source 4 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "A₁I ⟂ BC",
+          "origin": "source 6",
+          "coefficient": "-1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "∠(A₁I,BI) = ∠(BI,C₁I)",
+      "expression": "eqangle a1 i b i b i c1 i",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AB ⟂ C₁I",
+          "origin": "source 2",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "A₁I ⟂ BC",
+          "origin": "source 6",
+          "coefficient": "1"
+        },
+        {
+          "equation": "∠(AB,BI) = ∠(BI,BC)",
+          "origin": "source 9",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "B, C₁, I are not collinear",
+      "expression": "ncoll b c1 i",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "▲A₁BI has the same orientation as ▲BC₁I",
+      "expression": "sameclock a1 b i b c1 i",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "AB₁ ⟂ B₁I",
+      "expression": "perp a b1 b1 i",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AB₁ ∥ AC",
+          "origin": "source 1 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "AC ⟂ B₁I",
+          "origin": "source 3",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "AC₁ ⟂ C₁I",
+      "expression": "perp a c1 c1 i",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AB ∥ AC₁",
+          "origin": "source 0 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AB ⟂ C₁I",
+          "origin": "source 2",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "A₁B ⟂ A₁I",
+      "expression": "perp a1 b a1 i",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AB₁ ∥ AC",
+          "origin": "source 1 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "AB₁ ∥ B₁C",
+          "origin": "source 1 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AC ⟂ B₁I",
+          "origin": "source 3",
+          "coefficient": "1"
+        },
+        {
+          "equation": "A₁B ∥ A₁C",
+          "origin": "source 4 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "∠(A₁C,A₁I) = ∠(B₁C,B₁I)",
+          "origin": "step 1",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "BC₁ ⟂ C₁I",
+      "expression": "perp b c1 c1 i",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AB ∥ BC₁",
+          "origin": "source 0 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AB ⟂ C₁I",
+          "origin": "source 2",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "A₁B₁CI are cyclic",
+      "expression": "cyclic a1 b1 c i",
+      "original_kind": "Rule Application",
+      "rule": "r04",
+      "parents": [
+        "∠(A₁C,A₁I) = ∠(B₁C,B₁I)",
+        "A₁, B₁, C, I are not collinear"
+      ]
+    },
+    {
+      "fact": "▲AB₁I ≅ ▲AC₁I",
+      "expression": "simtrir a b1 i a c1 i",
+      "original_kind": "Rule Application",
+      "rule": "r35",
+      "parents": [
+        "A ≠ B₁",
+        "A ≠ C₁",
+        "A ≠ I",
+        "B₁ ≠ I",
+        "C₁ ≠ I",
+        "∠(AB₁,AI) = ∠(AI,AC₁)",
+        "∠(AB₁,B₁I) = ∠(C₁I,AC₁)",
+        "A, C₁, I are not collinear",
+        "▲AB₁I has the same orientation as ▲AIC₁"
+      ]
+    },
+    {
+      "fact": "▲AC₁K ≅ ▲BC₁A₁",
+      "expression": "simtri a c1 k b c1 a1",
+      "original_kind": "Rule Application",
+      "rule": "r07",
+      "parents": [
+        "A, B, C₁ are collinear",
+        "A₁, C₁, K are collinear",
+        "A₁, B, C₁ are not collinear",
+        "A₁B ∥ AK"
+      ]
+    },
+    {
+      "fact": "▲A₁BI ≅ ▲C₁BI",
+      "expression": "simtrir a1 b i c1 b i",
+      "original_kind": "Rule Application",
+      "rule": "r35",
+      "parents": [
+        "A₁ ≠ B",
+        "A₁ ≠ I",
+        "B ≠ C₁",
+        "B ≠ I",
+        "C₁ ≠ I",
+        "∠(A₁B,A₁I) = ∠(C₁I,BC₁)",
+        "∠(A₁I,BI) = ∠(BI,C₁I)",
+        "B, C₁, I are not collinear",
+        "▲A₁BI has the same orientation as ▲BC₁I"
+      ]
+    },
+    {
+      "fact": "∠(A₁B₁,A₁C) = ∠(B₁I,CI)",
+      "expression": "eqangle a1 b1 a1 c b1 i c i",
+      "original_kind": "Rule Application",
+      "rule": "r03",
+      "parents": [
+        "A₁B₁CI are cyclic"
+      ]
+    },
+    {
+      "fact": "AB₁ = AK",
+      "expression": "cong a b1 a k",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AB₁:AI = AC₁:AI",
+          "origin": "step 32 (corresponding sides)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "AC₁:AK = BC₁:A₁B",
+          "origin": "step 33 (corresponding sides)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "A₁B:BI = BC₁:BI",
+          "origin": "step 34 (corresponding sides)",
+          "coefficient": "-1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "AB₁:AC₁ = AI:AI",
+      "expression": "eqratio a b1 a c1 a i a i",
+      "original_kind": "Rule Application",
+      "rule": "r53",
+      "parents": [
+        "A ≠ B₁",
+        "A ≠ C₁",
+        "A ≠ I",
+        "B₁ ≠ I",
+        "C₁ ≠ I",
+        "▲AB₁I ≅ ▲AC₁I"
+      ]
+    },
+    {
+      "fact": "AK:A₁B = C₁K:A₁C₁",
+      "expression": "eqratio a k a1 b c1 k a1 c1",
+      "original_kind": "Rule Application",
+      "rule": "r52",
+      "parents": [
+        "A ≠ C₁",
+        "A ≠ K",
+        "A₁ ≠ B",
+        "A₁ ≠ C₁",
+        "B ≠ C₁",
+        "C₁ ≠ K",
+        "▲AC₁K ≅ ▲BC₁A₁"
+      ]
+    },
+    {
+      "fact": "A₁B:A₁I = BC₁:C₁I",
+      "expression": "eqratio a1 b a1 i b c1 c1 i",
+      "original_kind": "Rule Application",
+      "rule": "r53",
+      "parents": [
+        "A₁ ≠ B",
+        "A₁ ≠ I",
+        "B ≠ C₁",
+        "B ≠ I",
+        "C₁ ≠ I",
+        "▲A₁BI ≅ ▲C₁BI"
+      ]
+    },
+    {
+      "fact": "∠(AB₁,B₁K) = ∠(B₁K,AK)",
+      "expression": "eqangle a b1 b1 k b1 k a k",
+      "original_kind": "Rule Application",
+      "rule": "r13",
+      "parents": [
+        "AB₁ = AK",
+        "A, B₁, K are not collinear"
+      ]
+    }
+  ],
+  "unresolved": {
+    "A₁B₁ ⟂ B₁K": {
+      "why": "AR Deduction",
+      "missing_parents": []
+    }
+  },
+  "cycles": [
+    [
+      "AB₁ ⟂ B₁I"
+    ],
+    [
+      "AC₁ ⟂ C₁I"
+    ],
+    [
+      "A₁B ⟂ A₁I"
+    ],
+    [
+      "BC₁ ⟂ C₁I"
+    ],
+    [
+      "A₁C ⟂ A₁I"
+    ],
+    [
+      "B₁C ⟂ B₁I"
+    ]
+  ]
+}

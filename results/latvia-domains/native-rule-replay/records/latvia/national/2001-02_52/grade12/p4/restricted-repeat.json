@@ -1,0 +1,76 @@
+{
+  "inputs": {
+    "name": "latvia/national/2001-02_52/grade12/p4",
+    "arm": "restricted-repeat",
+    "cpu": 1,
+    "protocol_sha256": "b7f5e243946bfd65a0ca8765f3ca3f15efc2dc9504937fb1ae0b29c844cf7e4c",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "d6845f09ace12b64ea8fe8c802a9dc72931ca7f37764d36f0d639c2f91d1ce0c",
+    "augmented": false,
+    "native_record_sha256": "c58cdab3ec701d198b0e7894ba839f6d5db71ccefc2c9b9ff8160af16791bc44",
+    "native_labels": [
+      "r03",
+      "r04",
+      "r28",
+      "r34",
+      "r35",
+      "r52",
+      "r53",
+      "r62",
+      "r82"
+    ],
+    "unavailable_labels": [],
+    "enabled_rules": [
+      "r03",
+      "r04",
+      "r28",
+      "r34",
+      "r35",
+      "r52",
+      "r53",
+      "r62",
+      "r82"
+    ]
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-0.2701, -0.6916)\n- S(-0.1082, -1.0249)\n- A₁(-0.3556, -1.3904)\n- B₁(0.2021, -1.0471)\n- C₁(-0.7607, 0.3186)\n\n## Assumptions:\n\n[C0] : ∠(AB,AC₁) = 2pi/3\n[C1] : ∠(AB,BC₁) = 1pi/3\n[C2] : ∠(BC,A₁B) = 2pi/3\n[C3] : ∠(BC,A₁C) = 1pi/3\n[C4] : ∠(AC,AB₁) = 1pi/3\n[C5] : ∠(AC,B₁C) = 2pi/3\n[C6] : A, A₁, S are collinear\n[C7] : B, B₁, S are collinear\n\n## Numerical checks\n\n[N0] : A ≠ A₁\n[N1] : A ≠ B\n[N2] : A₁ ≠ B\n[N3] : B ≠ C\n[N4] : B ≠ C₁\n[N5] : C ≠ C₁\n[N6] : A ≠ C₁\n[N7] : A₁ ≠ C\n[N8] : A₁, B, C are not collinear\n[N9] : ▲ABC₁ has the same orientation as ▲A₁BC\n[N10] : B, C, C₁ are not collinear\n[N11] : ▲AA₁B has the same orientation as ▲BC₁C\n[N12] : A ≠ B₁\n[N13] : A ≠ C\n[N14] : B ≠ B₁\n[N15] : B₁ ≠ C\n[N16] : A, B₁, C are not collinear\n[N17] : ▲ABC₁ has the same orientation as ▲AB₁C\n[N18] : A, B, B₁ are not collinear\n[N19] : ▲ABB₁ has the same orientation as ▲AC₁C\n[N20] : A, B, C₁, S are not collinear\n\n\n# Goals\n\nC, C₁, S are collinear : Proved [20]\n∠(AB₁,AC) = ∠(AS,B₁S) : Proved [22]\n\n\n# Proof:\n\n000. | ∠(AB,AC₁) = 2pi/3 [C0], ∠(AB,BC₁) = 1pi/3 [C1], ∠(BC,A₁B) = 2pi/3 [C2] =(AR Deduction)> ∠(AB,A₁B) = ∠(BC₁,BC) [0]\n001. | ∠(AB,AC₁) = 2pi/3 [C0], ∠(BC,A₁C) = 1pi/3 [C3] =(AR Deduction)> ∠(AB,AC₁) = ∠(A₁B,A₁C) [1]\n002. | ∠(AB,AC₁) = 2pi/3 [C0], ∠(AB,BC₁) = 1pi/3 [C1], ∠(BC,A₁B) = 2pi/3 [C2] =(AR Deduction)> ∠(AB,BC₁) = ∠(A₁B,BC) [2]\n003. | A ≠ B [N1], A ≠ C₁ [N6], A₁ ≠ B [N2], A₁ ≠ C [N7], B ≠ C [N3], B ≠ C₁ [N4], ∠(AB,AC₁) = ∠(A₁B,A₁C) [1], ∠(AB,BC₁) = ∠(A₁B,BC) [2], A₁, B, C are not collinear [N8], ▲ABC₁ has the same orientation as ▲A₁BC [N9] =(r34 AA Similarity of triangles (Direct))> ▲ABC₁ ≅ ▲A₁BC [3]\n004. | A ≠ B [N1], A ≠ C₁ [N6], A₁ ≠ B [N2], A₁ ≠ C [N7], B ≠ C [N3], B ≠ C₁ [N4], ▲ABC₁ ≅ ▲A₁BC [3] =(r52 Properties of similar triangles (Direct))> AB:A₁B = BC₁:BC [4]\n005. | A ≠ A₁ [N0], A ≠ B [N1], A₁ ≠ B [N2], B ≠ C [N3], B ≠ C₁ [N4], C ≠ C₁ [N5], ∠(AB,A₁B) = ∠(BC₁,BC) [0], AB:A₁B = BC₁:BC [4], B, C, C₁ are not collinear [N10], ▲AA₁B has the same orientation as ▲BC₁C [N11] =(r62 SAS Similarity of triangles (Direct))> ▲AA₁B ≅ ▲C₁CB [5]\n006. | A ≠ A₁ [N0], A ≠ B [N1], A₁ ≠ B [N2], B ≠ C [N3], B ≠ C₁ [N4], C ≠ C₁ [N5], ▲AA₁B ≅ ▲C₁CB [5] =(r52 Properties of similar triangles (Direct))> ∠(AA₁,A₁B) = ∠(CC₁,BC) [6]\n007. | ∠(AB,AC₁) = 2pi/3 [C0], ∠(AC,AB₁) = 1pi/3 [C4] =(AR Deduction)> ∠(AB,AB₁) = ∠(AC₁,AC) [7]\n008. | ∠(AB,AC₁) = 2pi/3 [C0], ∠(AC,AB₁) = 1pi/3 [C4] =(AR Deduction)> ∠(AB,AC₁) = ∠(AB₁,AC) [8]\n009. | ∠(AB,AC₁) = 2pi/3 [C0], ∠(AB,BC₁) = 1pi/3 [C1], ∠(AC,AB₁) = 1pi/3 [C4], ∠(AC,B₁C) = 2pi/3 [C5] =(AR Deduction)> ∠(AB,BC₁) = ∠(AB₁,B₁C) [9]\n010. | A ≠ B [N1], A ≠ B₁ [N12], A ≠ C [N13], A ≠ C₁ [N6], B ≠ C₁ [N4], B₁ ≠ C [N15], ∠(AB,AC₁) = ∠(AB₁,AC) [8], ∠(AB,BC₁) = ∠(AB₁,B₁C) [9], A, B₁, C are not collinear [N16], ▲ABC₁ has the same orientation as ▲AB₁C [N17] =(r34 AA Similarity of triangles (Direct))> ▲ABC₁ ≅ ▲AB₁C [10]\n011. | A ≠ B [N1], A ≠ B₁ [N12], A ≠ C [N13], A ≠ C₁ [N6], B ≠ C₁ [N4], B₁ ≠ C [N15], ▲ABC₁ ≅ ▲AB₁C [10] =(r52 Properties of similar triangles (Direct))> AB:AB₁ = AC₁:AC [11]\n012. | A ≠ B [N1], A ≠ B₁ [N12], A ≠ C [N13], A ≠ C₁ [N6], B ≠ B₁ [N14], C ≠ C₁ [N5], ∠(AB,AB₁) = ∠(AC₁,AC) [7], AB:AB₁ = AC₁:AC [11], A, B, B₁ are not collinear [N18], ▲ABB₁ has the same orientation as ▲AC₁C [N19] =(r62 SAS Similarity of triangles (Direct))> ▲ABB₁ ≅ ▲AC₁C [12]\n013. | A ≠ B [N1], A ≠ B₁ [N12], A ≠ C [N13], A ≠ C₁ [N6], B ≠ B₁ [N14], C ≠ C₁ [N5], ▲ABB₁ ≅ ▲AC₁C [12] =(r52 Properties of similar triangles (Direct))> ∠(AB₁,BB₁) = ∠(AC,CC₁) [13]\n014. | A, A₁, S are collinear [C6] =(r82 Parallel from collinear)> AS ∥ AA₁ [14]\n015. | B, B₁, S are collinear [C7] =(r82 Parallel from collinear)> BS ∥ BB₁ [15]\n016. | ∠(AB,BC₁) = 1pi/3 [C1], ∠(AB₁,BB₁) = ∠(AC,CC₁) [13], AS ∥ AA₁ [14], BS ∥ BB₁ [15] =(AR Deduction)> ∠(AC₁,AS) = ∠(BC₁,BS) [16]\n017. | ∠(AC₁,AS) = ∠(BC₁,BS) [16], A, B, C₁, S are not collinear [N20] =(r04 Congruent angles are in a cyclic)> ABC₁S are cyclic [17]\n018. | ABC₁S are cyclic [17] =(r03 Arc determines internal angles)> ∠(AB,AS) = ∠(BC₁,C₁S) [18]\n019. | ∠(AA₁,A₁B) = ∠(CC₁,BC) [6], ∠(AB,AS) = ∠(BC₁,C₁S) [18] =(AR Deduction)> CC₁ ∥ C₁S [19]\n020. | CC₁ ∥ C₁S [19] =(r28 Overlapping parallels)> C, C₁, S are collinear [20]\n021. | B, B₁, S are collinear [C7] =(r82 Parallel from collinear)> B₁S ∥ BB₁ [21]\n022. | ∠(AC,AB₁) = 1pi/3 [C4], ∠(AB₁,BB₁) = ∠(AC,CC₁) [13], AS ∥ AA₁ [14], B₁S ∥ BB₁ [21] =(AR Deduction)> ∠(AB₁,AC) = ∠(AS,B₁S) [22]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(AB,A₁B) = ∠(BC₁,BC):\n| Premise ∠(AB,AC₁) = 2pi/3 gives a linear equation with coefficients {}\n| Premise ∠(AB,BC₁) = 1pi/3 gives a linear equation with coefficients {}\n| Premise ∠(BC,A₁B) = 2pi/3 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,A₁B) = ∠(BC₁,BC)\n\n\n\n001. | Angle Chasing to prove ∠(AB,AC₁) = ∠(A₁B,A₁C):\n| Premise ∠(AB,AC₁) = 2pi/3 gives a linear equation with coefficients {}\n| Premise ∠(BC,A₁C) = 1pi/3 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AC₁) = ∠(A₁B,A₁C)\n\n\n\n002. | Angle Chasing to prove ∠(AB,BC₁) = ∠(A₁B,BC):\n| Premise ∠(AB,AC₁) = 2pi/3 gives a linear equation with coefficients {}\n| Premise ∠(AB,BC₁) = 1pi/3 gives a linear equation with coefficients {}\n| Premise ∠(BC,A₁B) = 2pi/3 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BC₁) = ∠(A₁B,BC)\n\n\n\n007. | Angle Chasing to prove ∠(AB,AB₁) = ∠(AC₁,AC):\n| Premise ∠(AB,AC₁) = 2pi/3 gives a linear equation with coefficients {}\n| Premise ∠(AC,AB₁) = 1pi/3 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AB₁) = ∠(AC₁,AC)\n\n\n\n008. | Angle Chasing to prove ∠(AB,AC₁) = ∠(AB₁,AC):\n| Premise ∠(AB,AC₁) = 2pi/3 gives a linear equation with coefficients {}\n| Premise ∠(AC,AB₁) = 1pi/3 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AC₁) = ∠(AB₁,AC)\n\n\n\n009. | Angle Chasing to prove ∠(AB,BC₁) = ∠(AB₁,B₁C):\n| Premise ∠(AB,AC₁) = 2pi/3 gives a linear equation with coefficients {}\n| Premise ∠(AB,BC₁) = 1pi/3 gives a linear equation with coefficients {}\n| Premise ∠(AC,AB₁) = 1pi/3 gives a linear equation with coefficients {}\n| Premise ∠(AC,B₁C) = 2pi/3 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BC₁) = ∠(AB₁,B₁C)\n\n\n\n016. | Angle Chasing to prove ∠(AC₁,AS) = ∠(BC₁,BS):\n| Premise ∠(AB,BC₁) = 1pi/3 gives a linear equation with coefficients {}\n| Premise ∠(AB₁,BB₁) = ∠(AC,CC₁) gives a linear equation with coefficients {}\n| Premise AS ∥ AA₁ gives a linear equation with coefficients {}\n| Premise BS ∥ BB₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC₁,AS) = ∠(BC₁,BS)\n\n\n\n019. | Angle Chasing to prove CC₁ ∥ C₁S:\n| Premise ∠(AA₁,A₁B) = ∠(CC₁,BC) gives a linear equation with coefficients {}\n| Premise ∠(AB,AS) = ∠(BC₁,C₁S) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CC₁ ∥ C₁S\n\n\n\n022. | Angle Chasing to prove ∠(AB₁,AC) = ∠(AS,B₁S):\n| Premise ∠(AC,AB₁) = 1pi/3 gives a linear equation with coefficients {}\n| Premise ∠(AB₁,BB₁) = ∠(AC,CC₁) gives a linear equation with coefficients {}\n| Premise AS ∥ AA₁ gives a linear equation with coefficients {}\n| Premise B₁S ∥ BB₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB₁,AC) = ∠(AS,B₁S)\n\nEnd of proof.",
+    "wall_time": 24.847,
+    "peak_memory_mb": 236.5,
+    "cpu_time": 24.69,
+    "depth": 0,
+    "rules_fired": {
+      "AR:angle": 2697,
+      "r34": 12,
+      "r35": 24,
+      "r52": 48,
+      "r53": 69,
+      "r62": 7,
+      "r82": 6,
+      "AR:ratio": 333,
+      "r04": 3,
+      "r03": 12,
+      "r28": 1
+    },
+    "rules_in_proof": {
+      "AR:angle": 9,
+      "r34": 2,
+      "r52": 4,
+      "r62": 2,
+      "r82": 3,
+      "r04": 1,
+      "r03": 1,
+      "r28": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 1.322
+  }
+}

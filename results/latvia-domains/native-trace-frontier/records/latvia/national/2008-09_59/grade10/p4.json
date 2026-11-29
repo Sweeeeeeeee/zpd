@@ -1,0 +1,907 @@
+{
+  "inputs": {
+    "name": "latvia/national/2008-09_59/grade10/p4",
+    "cpu": 9,
+    "native_record_sha256": "5b18731169b04b90996f2c41329ccbb878ed073698a31d864187c1811acdf875",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "28997617083cb917b2e5e8c439087dadc4c602690f32ff1605f423b99373a192",
+    "native_proof_sha256": "a3042b7415e9b421a90005215f603dbc4042756afe9d7f860fbedc488822bd1f",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.001,
+    "graph_size": 470,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r82 Parallel from collinear",
+        "goal": "A₁B ∥ BC",
+        "expression": "para a1 b b c",
+        "parents": [],
+        "initial_refs": [
+          "C1",
+          "N0",
+          "N1",
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁B ∥ BC",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 1,
+        "rule": "AR Deduction",
+        "goal": "AA₁ ⟂ A₁B",
+        "expression": "perp a a1 a1 b",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AA₁ ⟂ A₁B",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 2,
+        "rule": "r19 Hypotenuse is diameter",
+        "goal": "AM = A₁M",
+        "expression": "cong a m a1 m",
+        "parents": [
+          1
+        ],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AM = A₁M",
+        "stored_rule": "r19"
+      },
+      {
+        "step": 3,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AC ∥ AB₁",
+        "expression": "para a c a b1",
+        "parents": [],
+        "initial_refs": [
+          "C3",
+          "N3",
+          "N4",
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AC ∥ AB₁",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 4,
+        "rule": "AR Deduction",
+        "goal": "AB₁ ⟂ BB₁",
+        "expression": "perp a b1 b b1",
+        "parents": [
+          3
+        ],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB₁ ⟂ BB₁",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 5,
+        "rule": "r19 Hypotenuse is diameter",
+        "goal": "AM = B₁M",
+        "expression": "cong a m b1 m",
+        "parents": [
+          4
+        ],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AM = B₁M",
+        "stored_rule": "r19"
+      },
+      {
+        "step": 6,
+        "rule": "AR Deduction",
+        "goal": "A₁M = B₁M",
+        "expression": "cong a1 m b1 m",
+        "parents": [
+          2,
+          5
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A₁M = B₁M",
+        "stored_rule": "r50"
+      },
+      {
+        "step": 7,
+        "rule": "AR Deduction",
+        "goal": "BH ∥ BB₁",
+        "expression": "para b h b b1",
+        "parents": [],
+        "initial_refs": [
+          "C4",
+          "C6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BH ∥ BB₁",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 8,
+        "rule": "r28 Overlapping parallels",
+        "goal": "B, B₁, H are collinear",
+        "expression": "coll b b1 h",
+        "parents": [
+          7
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "B, B₁, H are collinear",
+        "stored_rule": "r28"
+      },
+      {
+        "step": 9,
+        "rule": "r82 Parallel from collinear",
+        "goal": "B₁H ∥ BB₁",
+        "expression": "para b1 h b b1",
+        "parents": [
+          8
+        ],
+        "initial_refs": [
+          "N6",
+          "N7",
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "B₁H ∥ BB₁",
+        "stored_rule": null
+      },
+      {
+        "step": 10,
+        "rule": "AR Deduction",
+        "goal": "AB₁ ⟂ B₁H",
+        "expression": "perp a b1 b1 h",
+        "parents": [
+          3,
+          9
+        ],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB₁ ⟂ B₁H",
+        "stored_rule": null
+      },
+      {
+        "step": 11,
+        "rule": "r19 Hypotenuse is diameter",
+        "goal": "AN = B₁N",
+        "expression": "cong a n b1 n",
+        "parents": [
+          10
+        ],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AN = B₁N",
+        "stored_rule": null
+      },
+      {
+        "step": 12,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "A, H, N are collinear",
+        "expression": "coll a h n",
+        "parents": [],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A, H, N are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 13,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AN ∥ AH",
+        "expression": "para a n a h",
+        "parents": [
+          12
+        ],
+        "initial_refs": [
+          "N11",
+          "N12",
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AN ∥ AH",
+        "stored_rule": null
+      },
+      {
+        "step": 14,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AN ∥ HN",
+        "expression": "para a n h n",
+        "parents": [
+          12
+        ],
+        "initial_refs": [
+          "N11",
+          "N12",
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AN ∥ HN",
+        "stored_rule": null
+      },
+      {
+        "step": 15,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "B, H, K are collinear",
+        "expression": "coll b h k",
+        "parents": [],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "B, H, K are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 16,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BH ∥ BK",
+        "expression": "para b h b k",
+        "parents": [
+          15
+        ],
+        "initial_refs": [
+          "N7",
+          "N14",
+          "N15"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BH ∥ BK",
+        "stored_rule": null
+      },
+      {
+        "step": 17,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BK ∥ HK",
+        "expression": "para b k h k",
+        "parents": [
+          15
+        ],
+        "initial_refs": [
+          "N7",
+          "N14",
+          "N15"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BK ∥ HK",
+        "stored_rule": null
+      },
+      {
+        "step": 18,
+        "rule": "AR Deduction",
+        "goal": "∠(AH,BH) = ∠(HN,HK)",
+        "expression": "eqangle a h b h h n h k",
+        "parents": [
+          13,
+          14,
+          16,
+          17
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AH,BH) = ∠(HN,HK)",
+        "stored_rule": null
+      },
+      {
+        "step": 19,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "AH:HN = 2/1",
+        "expression": "rconst a h h n 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AH:HN = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 20,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "BH:HK = 2/1",
+        "expression": "rconst b h h k 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BH:HK = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 21,
+        "rule": "AR Deduction",
+        "goal": "AH:BH = HN:HK",
+        "expression": "eqratio a h b h h n h k",
+        "parents": [
+          19,
+          20
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AH:BH = HN:HK",
+        "stored_rule": null
+      },
+      {
+        "step": 22,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲ABH ≅ ▲NKH",
+        "expression": "simtri a b h n k h",
+        "parents": [
+          18,
+          21
+        ],
+        "initial_refs": [
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ABH ≅ ▲NKH",
+        "stored_rule": null
+      },
+      {
+        "step": 23,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AB,AH) = ∠(KN,HN)",
+        "expression": "eqangle a b a h k n h n",
+        "parents": [
+          22
+        ],
+        "initial_refs": [
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,AH) = ∠(KN,HN)",
+        "stored_rule": null
+      },
+      {
+        "step": 24,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "A, B, M are collinear",
+        "expression": "coll a b m",
+        "parents": [],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A, B, M are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 25,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AM ∥ AB",
+        "expression": "para a m a b",
+        "parents": [
+          24
+        ],
+        "initial_refs": [
+          "N16",
+          "N17",
+          "N18"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AM ∥ AB",
+        "stored_rule": null
+      },
+      {
+        "step": 26,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AM ∥ BM",
+        "expression": "para a m b m",
+        "parents": [
+          24
+        ],
+        "initial_refs": [
+          "N16",
+          "N17",
+          "N18"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AM ∥ BM",
+        "stored_rule": null
+      },
+      {
+        "step": 27,
+        "rule": "AR Deduction",
+        "goal": "∠(BK,BM) = ∠(HK,KN)",
+        "expression": "eqangle b k b m h k k n",
+        "parents": [
+          23,
+          25,
+          26,
+          13,
+          14,
+          17
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BK,BM) = ∠(HK,KN)",
+        "stored_rule": null
+      },
+      {
+        "step": 28,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AB:BH = KN:HK",
+        "expression": "eqratio a b b h k n h k",
+        "parents": [
+          22
+        ],
+        "initial_refs": [
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB:BH = KN:HK",
+        "stored_rule": null
+      },
+      {
+        "step": 29,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "AB:BM = 2/1",
+        "expression": "rconst a b b m 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB:BM = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 30,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "BH:BK = 2/1",
+        "expression": "rconst b h b k 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BH:BK = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 31,
+        "rule": "AR Deduction",
+        "goal": "BK:BM = HK:KN",
+        "expression": "eqratio b k b m h k k n",
+        "parents": [
+          28,
+          29,
+          30
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BK:BM = HK:KN",
+        "stored_rule": null
+      },
+      {
+        "step": 32,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲BKM ≅ ▲KHN",
+        "expression": "simtri b k m k h n",
+        "parents": [
+          27,
+          31
+        ],
+        "initial_refs": [
+          "N9"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲BKM ≅ ▲KHN",
+        "stored_rule": null
+      },
+      {
+        "step": 33,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "BK:HK = KM:HN",
+        "expression": "eqratio b k h k k m h n",
+        "parents": [
+          32
+        ],
+        "initial_refs": [
+          "N9"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BK:HK = KM:HN",
+        "stored_rule": null
+      },
+      {
+        "step": 34,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "AH:AN = 2/1",
+        "expression": "rconst a h a n 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AH:AN = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 35,
+        "rule": "AR Deduction",
+        "goal": "KM = B₁N",
+        "expression": "cong k m b1 n",
+        "parents": [
+          11,
+          33,
+          34,
+          19,
+          30,
+          20
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "KM = B₁N",
+        "stored_rule": null
+      },
+      {
+        "step": 36,
+        "rule": "AR Deduction",
+        "goal": "AH ∥ AA₁",
+        "expression": "para a h a a1",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "C8"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AH ∥ AA₁",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 37,
+        "rule": "r28 Overlapping parallels",
+        "goal": "A, A₁, H are collinear",
+        "expression": "coll a a1 h",
+        "parents": [
+          36
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A, A₁, H are collinear",
+        "stored_rule": "r28"
+      },
+      {
+        "step": 38,
+        "rule": "r82 Parallel from collinear",
+        "goal": "A₁H ∥ AA₁",
+        "expression": "para a1 h a a1",
+        "parents": [
+          37
+        ],
+        "initial_refs": [
+          "N19",
+          "N11",
+          "N20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "A₁H ∥ AA₁",
+        "stored_rule": null
+      },
+      {
+        "step": 39,
+        "rule": "AR Deduction",
+        "goal": "A₁B ⟂ A₁H",
+        "expression": "perp a1 b a1 h",
+        "parents": [
+          0,
+          38
+        ],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "A₁B ⟂ A₁H",
+        "stored_rule": null
+      },
+      {
+        "step": 40,
+        "rule": "r19 Hypotenuse is diameter",
+        "goal": "BK = A₁K",
+        "expression": "cong b k a1 k",
+        "parents": [
+          39
+        ],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BK = A₁K",
+        "stored_rule": null
+      },
+      {
+        "step": 41,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(AB₁,AN) = ∠(B₁N,AB₁)",
+        "expression": "eqangle a b1 a n b1 n a b1",
+        "parents": [
+          11
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB₁,AN) = ∠(B₁N,AB₁)",
+        "stored_rule": null
+      },
+      {
+        "step": 42,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "AB:AM = 2/1",
+        "expression": "rconst a b a m 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB:AM = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 43,
+        "rule": "AR Deduction",
+        "goal": "BM = B₁M",
+        "expression": "cong b m b1 m",
+        "parents": [
+          5,
+          42,
+          29
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BM = B₁M",
+        "stored_rule": "r19"
+      },
+      {
+        "step": 44,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(BB₁,BM) = ∠(B₁M,BB₁)",
+        "expression": "eqangle b b1 b m b1 m b b1",
+        "parents": [
+          43
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BB₁,BM) = ∠(B₁M,BB₁)",
+        "stored_rule": null
+      },
+      {
+        "step": 45,
+        "rule": "AR Deduction",
+        "goal": "∠(B₁M,B₁N) = ∠(HN,KN)",
+        "expression": "eqangle b1 m b1 n h n k n",
+        "parents": [
+          23,
+          41,
+          44,
+          3,
+          25,
+          26,
+          13
+        ],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(B₁M,B₁N) = ∠(HN,KN)",
+        "stored_rule": null
+      },
+      {
+        "step": 46,
+        "rule": "AR Deduction",
+        "goal": "B₁M:B₁N = KN:HN",
+        "expression": "eqratio b1 m b1 n k n h n",
+        "parents": [
+          5,
+          11,
+          28,
+          42,
+          34,
+          19,
+          20
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "B₁M:B₁N = KN:HN",
+        "stored_rule": null
+      },
+      {
+        "step": 47,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲B₁MN ≅ ▲NKH",
+        "expression": "simtrir b1 m n n k h",
+        "parents": [
+          45,
+          46
+        ],
+        "initial_refs": [
+          "N21"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲B₁MN ≅ ▲NKH",
+        "stored_rule": null
+      },
+      {
+        "step": 48,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "B₁N:HN = MN:HK",
+        "expression": "eqratio b1 n h n m n h k",
+        "parents": [
+          47
+        ],
+        "initial_refs": [
+          "N21"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "B₁N:HN = MN:HK",
+        "stored_rule": null
+      },
+      {
+        "step": 49,
+        "rule": "AR Deduction",
+        "goal": "MN = A₁K",
+        "expression": "cong m n a1 k",
+        "parents": [
+          11,
+          40,
+          48,
+          34,
+          19,
+          30,
+          20
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "MN = A₁K",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      9,
+      13,
+      14,
+      16,
+      17,
+      19,
+      20,
+      25,
+      26,
+      29,
+      30,
+      34,
+      38,
+      42,
+      44
+    ],
+    "all_available": false,
+    "reached_goals": [
+      "A₁M = B₁M"
+    ]
+  },
+  "peak_mib": 196.77
+}

@@ -1,0 +1,2651 @@
+{
+  "inputs": {
+    "name": "latvia/open/2008-09_36/grade11/p4",
+    "cpu": 5,
+    "native_record_sha256": "7c7ee9756b2fea7e80905135e2a57bb81d9f4651fdb5e3fd67682c824992c384",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "f488c83baa5090002d248ced129a9ada341c83ad93297b9038ea5b9aaf5e8001",
+    "native_proof_sha256": "786f1a56b6f97608a0ac89f35e0b23c1e4954e2efa321e0fbd5ab4752521c91a",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": true
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.006,
+    "graph_size": 405,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "B, E, V are collinear",
+        "expression": "coll b e v",
+        "parents": [],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "B, E, V are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 1,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BV ∥ BE",
+        "expression": "para b v b e",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "N2",
+          "N3",
+          "N4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BV ∥ BE",
+        "stored_rule": null
+      },
+      {
+        "step": 2,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "C, C₁, E are collinear",
+        "expression": "coll c c1 e",
+        "parents": [],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "C, C₁, E are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 3,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CC₁ ∥ CE",
+        "expression": "para c c1 c e",
+        "parents": [
+          2
+        ],
+        "initial_refs": [
+          "N5",
+          "N6",
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CC₁ ∥ CE",
+        "stored_rule": null
+      },
+      {
+        "step": 4,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CC₁ ∥ C₁E",
+        "expression": "para c c1 c1 e",
+        "parents": [
+          2
+        ],
+        "initial_refs": [
+          "N5",
+          "N6",
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CC₁ ∥ C₁E",
+        "stored_rule": null
+      },
+      {
+        "step": 5,
+        "rule": "r82 Parallel from collinear",
+        "goal": "EV ∥ BV",
+        "expression": "para e v b v",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "N2",
+          "N3",
+          "N4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "EV ∥ BV",
+        "stored_rule": null
+      },
+      {
+        "step": 6,
+        "rule": "AR Deduction",
+        "goal": "∠(BE,CE) = ∠(EV,C₁E)",
+        "expression": "eqangle b e c e e v c1 e",
+        "parents": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BE,CE) = ∠(EV,C₁E)",
+        "stored_rule": null
+      },
+      {
+        "step": 7,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "BE:EV = 2/1",
+        "expression": "rconst b e e v 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BE:EV = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 8,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "CE:C₁E = 2/1",
+        "expression": "rconst c e c1 e 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CE:C₁E = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 9,
+        "rule": "AR Deduction",
+        "goal": "BE:CE = EV:C₁E",
+        "expression": "eqratio b e c e e v c1 e",
+        "parents": [
+          7,
+          8
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BE:CE = EV:C₁E",
+        "stored_rule": null
+      },
+      {
+        "step": 10,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲BCE ≅ ▲VC₁E",
+        "expression": "simtri b c e v c1 e",
+        "parents": [
+          6,
+          9
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲BCE ≅ ▲VC₁E",
+        "stored_rule": null
+      },
+      {
+        "step": 11,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "BC:CE = C₁V:C₁E",
+        "expression": "eqratio b c c e c1 v c1 e",
+        "parents": [
+          10
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BC:CE = C₁V:C₁E",
+        "stored_rule": null
+      },
+      {
+        "step": 12,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "C, F, W are collinear",
+        "expression": "coll c f w",
+        "parents": [],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "C, F, W are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 13,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CW ∥ CF",
+        "expression": "para c w c f",
+        "parents": [
+          12
+        ],
+        "initial_refs": [
+          "N9",
+          "N10",
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CW ∥ CF",
+        "stored_rule": null
+      },
+      {
+        "step": 14,
+        "rule": "AR Deduction",
+        "goal": "∠(CC₁,CW) = ∠(CE,CF)",
+        "expression": "eqangle c c1 c w c e c f",
+        "parents": [
+          3,
+          13
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CC₁,CW) = ∠(CE,CF)",
+        "stored_rule": null
+      },
+      {
+        "step": 15,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "CC₁:CE = 1/2",
+        "expression": "rconst c c1 c e 1/2",
+        "parents": [],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CC₁:CE = 1/2",
+        "stored_rule": null
+      },
+      {
+        "step": 16,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "CF:CW = 2/1",
+        "expression": "rconst c f c w 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CF:CW = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 17,
+        "rule": "AR Deduction",
+        "goal": "CC₁:CE = CW:CF",
+        "expression": "eqratio c c1 c e c w c f",
+        "parents": [
+          15,
+          16
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CC₁:CE = CW:CF",
+        "stored_rule": null
+      },
+      {
+        "step": 18,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲CC₁W ≅ ▲CEF",
+        "expression": "simtri c c1 w c e f",
+        "parents": [
+          14,
+          17
+        ],
+        "initial_refs": [
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲CC₁W ≅ ▲CEF",
+        "stored_rule": null
+      },
+      {
+        "step": 19,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "CC₁:CE = C₁W:EF",
+        "expression": "eqratio c c1 c e c1 w e f",
+        "parents": [
+          18
+        ],
+        "initial_refs": [
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CC₁:CE = C₁W:EF",
+        "stored_rule": null
+      },
+      {
+        "step": 20,
+        "rule": "AR Deduction",
+        "goal": "C₁V = C₁W",
+        "expression": "cong c1 v c1 w",
+        "parents": [
+          11,
+          19,
+          15,
+          8
+        ],
+        "initial_refs": [
+          "C0",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "C₁V = C₁W",
+        "stored_rule": null
+      },
+      {
+        "step": 21,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(C₁V,VW) = ∠(VW,C₁W)",
+        "expression": "eqangle c1 v v w v w c1 w",
+        "parents": [
+          20
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(C₁V,VW) = ∠(VW,C₁W)",
+        "stored_rule": null
+      },
+      {
+        "step": 22,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "A, D, U are collinear",
+        "expression": "coll a d u",
+        "parents": [],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A, D, U are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 23,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AD ∥ AU",
+        "expression": "para a d a u",
+        "parents": [
+          22
+        ],
+        "initial_refs": [
+          "N14",
+          "N15",
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD ∥ AU",
+        "stored_rule": null
+      },
+      {
+        "step": 24,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "B, B₁, D are collinear",
+        "expression": "coll b b1 d",
+        "parents": [],
+        "initial_refs": [
+          "C6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "B, B₁, D are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 25,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BB₁ ∥ BD",
+        "expression": "para b b1 b d",
+        "parents": [
+          24
+        ],
+        "initial_refs": [
+          "N17",
+          "N18",
+          "N19"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BB₁ ∥ BD",
+        "stored_rule": null
+      },
+      {
+        "step": 26,
+        "rule": "r82 Parallel from collinear",
+        "goal": "B₁D ∥ BB₁",
+        "expression": "para b1 d b b1",
+        "parents": [
+          24
+        ],
+        "initial_refs": [
+          "N17",
+          "N18",
+          "N19"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "B₁D ∥ BB₁",
+        "stored_rule": null
+      },
+      {
+        "step": 27,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DU ∥ AU",
+        "expression": "para d u a u",
+        "parents": [
+          22
+        ],
+        "initial_refs": [
+          "N14",
+          "N15",
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DU ∥ AU",
+        "stored_rule": null
+      },
+      {
+        "step": 28,
+        "rule": "AR Deduction",
+        "goal": "∠(AD,BD) = ∠(DU,B₁D)",
+        "expression": "eqangle a d b d d u b1 d",
+        "parents": [
+          23,
+          25,
+          26,
+          27
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AD,BD) = ∠(DU,B₁D)",
+        "stored_rule": null
+      },
+      {
+        "step": 29,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "AD:DU = 2/1",
+        "expression": "rconst a d d u 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD:DU = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 30,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "BD:B₁D = 2/1",
+        "expression": "rconst b d b1 d 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C6"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BD:B₁D = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 31,
+        "rule": "AR Deduction",
+        "goal": "AD:BD = DU:B₁D",
+        "expression": "eqratio a d b d d u b1 d",
+        "parents": [
+          29,
+          30
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD:BD = DU:B₁D",
+        "stored_rule": null
+      },
+      {
+        "step": 32,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲ABD ≅ ▲UB₁D",
+        "expression": "simtri a b d u b1 d",
+        "parents": [
+          28,
+          31
+        ],
+        "initial_refs": [
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ABD ≅ ▲UB₁D",
+        "stored_rule": null
+      },
+      {
+        "step": 33,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AB,BD) = ∠(B₁U,B₁D)",
+        "expression": "eqangle a b b d b1 u b1 d",
+        "parents": [
+          32
+        ],
+        "initial_refs": [
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,BD) = ∠(B₁U,B₁D)",
+        "stored_rule": null
+      },
+      {
+        "step": 34,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "A, E, E₁ are collinear",
+        "expression": "coll a e e1",
+        "parents": [],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A, E, E₁ are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 35,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AE₁ ∥ AE",
+        "expression": "para a e1 a e",
+        "parents": [
+          34
+        ],
+        "initial_refs": [
+          "N21",
+          "N22",
+          "N23"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AE₁ ∥ AE",
+        "stored_rule": null
+      },
+      {
+        "step": 36,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AE₁ ∥ EE₁",
+        "expression": "para a e1 e e1",
+        "parents": [
+          34
+        ],
+        "initial_refs": [
+          "N21",
+          "N22",
+          "N23"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AE₁ ∥ EE₁",
+        "stored_rule": null
+      },
+      {
+        "step": 37,
+        "rule": "AR Deduction",
+        "goal": "∠(AE,BE) = ∠(EE₁,EV)",
+        "expression": "eqangle a e b e e e1 e v",
+        "parents": [
+          35,
+          36,
+          1,
+          5
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AE,BE) = ∠(EE₁,EV)",
+        "stored_rule": null
+      },
+      {
+        "step": 38,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "AE:EE₁ = 2/1",
+        "expression": "rconst a e e e1 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AE:EE₁ = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 39,
+        "rule": "AR Deduction",
+        "goal": "AE:BE = EE₁:EV",
+        "expression": "eqratio a e b e e e1 e v",
+        "parents": [
+          38,
+          7
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AE:BE = EE₁:EV",
+        "stored_rule": null
+      },
+      {
+        "step": 40,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲ABE ≅ ▲E₁VE",
+        "expression": "simtri a b e e1 v e",
+        "parents": [
+          37,
+          39
+        ],
+        "initial_refs": [
+          "N20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ABE ≅ ▲E₁VE",
+        "stored_rule": null
+      },
+      {
+        "step": 41,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AB,BE) = ∠(E₁V,EV)",
+        "expression": "eqangle a b b e e1 v e v",
+        "parents": [
+          40
+        ],
+        "initial_refs": [
+          "N20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,BE) = ∠(E₁V,EV)",
+        "stored_rule": null
+      },
+      {
+        "step": 42,
+        "rule": "AR Deduction",
+        "goal": "∠(AD,AE) = ∠(AU,AE₁)",
+        "expression": "eqangle a d a e a u a e1",
+        "parents": [
+          23,
+          35
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AD,AE) = ∠(AU,AE₁)",
+        "stored_rule": null
+      },
+      {
+        "step": 43,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "AD:AU = 2/1",
+        "expression": "rconst a d a u 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD:AU = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 44,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "AE:AE₁ = 2/1",
+        "expression": "rconst a e a e1 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AE:AE₁ = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 45,
+        "rule": "AR Deduction",
+        "goal": "AD:AE = AU:AE₁",
+        "expression": "eqratio a d a e a u a e1",
+        "parents": [
+          43,
+          44
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD:AE = AU:AE₁",
+        "stored_rule": null
+      },
+      {
+        "step": 46,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲ADE ≅ ▲AUE₁",
+        "expression": "simtri a d e a u e1",
+        "parents": [
+          42,
+          45
+        ],
+        "initial_refs": [
+          "N24"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ADE ≅ ▲AUE₁",
+        "stored_rule": null
+      },
+      {
+        "step": 47,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AD,DE) = ∠(AU,E₁U)",
+        "expression": "eqangle a d d e a u e1 u",
+        "parents": [
+          46
+        ],
+        "initial_refs": [
+          "N24"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AD,DE) = ∠(AU,E₁U)",
+        "stored_rule": null
+      },
+      {
+        "step": 48,
+        "rule": "AR Deduction",
+        "goal": "∠(BB₁,BV) = ∠(BD,BE)",
+        "expression": "eqangle b b1 b v b d b e",
+        "parents": [
+          25,
+          1
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BB₁,BV) = ∠(BD,BE)",
+        "stored_rule": null
+      },
+      {
+        "step": 49,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "BB₁:BD = 1/2",
+        "expression": "rconst b b1 b d 1/2",
+        "parents": [],
+        "initial_refs": [
+          "C6"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BB₁:BD = 1/2",
+        "stored_rule": null
+      },
+      {
+        "step": 50,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "BE:BV = 2/1",
+        "expression": "rconst b e b v 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BE:BV = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 51,
+        "rule": "AR Deduction",
+        "goal": "BB₁:BD = BV:BE",
+        "expression": "eqratio b b1 b d b v b e",
+        "parents": [
+          49,
+          50
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BB₁:BD = BV:BE",
+        "stored_rule": null
+      },
+      {
+        "step": 52,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲BB₁V ≅ ▲BDE",
+        "expression": "simtri b b1 v b d e",
+        "parents": [
+          48,
+          51
+        ],
+        "initial_refs": [
+          "N25"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲BB₁V ≅ ▲BDE",
+        "stored_rule": null
+      },
+      {
+        "step": 53,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(BB₁,B₁V) = ∠(BD,DE)",
+        "expression": "eqangle b b1 b1 v b d d e",
+        "parents": [
+          52
+        ],
+        "initial_refs": [
+          "N25"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BB₁,B₁V) = ∠(BD,DE)",
+        "stored_rule": null
+      },
+      {
+        "step": 54,
+        "rule": "AR Deduction",
+        "goal": "∠(B₁U,E₁U) = ∠(E₁V,B₁V)",
+        "expression": "eqangle b1 u e1 u e1 v b1 v",
+        "parents": [
+          33,
+          41,
+          47,
+          53,
+          23,
+          25,
+          1,
+          26,
+          5
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "∠(B₁U,E₁U) = ∠(E₁V,B₁V)",
+        "stored_rule": null
+      },
+      {
+        "step": 55,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AB:BD = B₁U:B₁D",
+        "expression": "eqratio a b b d b1 u b1 d",
+        "parents": [
+          32
+        ],
+        "initial_refs": [
+          "N13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB:BD = B₁U:B₁D",
+        "stored_rule": null
+      },
+      {
+        "step": 56,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AB:BE = E₁V:EV",
+        "expression": "eqratio a b b e e1 v e v",
+        "parents": [
+          40
+        ],
+        "initial_refs": [
+          "N20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB:BE = E₁V:EV",
+        "stored_rule": null
+      },
+      {
+        "step": 57,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AD:AU = DE:E₁U",
+        "expression": "eqratio a d a u d e e1 u",
+        "parents": [
+          46
+        ],
+        "initial_refs": [
+          "N24"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD:AU = DE:E₁U",
+        "stored_rule": null
+      },
+      {
+        "step": 58,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "BB₁:BD = B₁V:DE",
+        "expression": "eqratio b b1 b d b1 v d e",
+        "parents": [
+          52
+        ],
+        "initial_refs": [
+          "N25"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BB₁:BD = B₁V:DE",
+        "stored_rule": null
+      },
+      {
+        "step": 59,
+        "rule": "AR Deduction",
+        "goal": "B₁U:B₁V = E₁U:E₁V",
+        "expression": "eqratio b1 u b1 v e1 u e1 v",
+        "parents": [
+          55,
+          56,
+          57,
+          58,
+          43,
+          49,
+          30,
+          7
+        ],
+        "initial_refs": [
+          "C8",
+          "C9"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "B₁U:B₁V = E₁U:E₁V",
+        "stored_rule": null
+      },
+      {
+        "step": 60,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲B₁E₁U ≅ ▲B₁E₁V",
+        "expression": "simtrir b1 e1 u b1 e1 v",
+        "parents": [
+          54,
+          59
+        ],
+        "initial_refs": [
+          "N26"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲B₁E₁U ≅ ▲B₁E₁V",
+        "stored_rule": null
+      },
+      {
+        "step": 61,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(B₁E₁,E₁U) = ∠(E₁V,B₁E₁)",
+        "expression": "eqangle b1 e1 e1 u e1 v b1 e1",
+        "parents": [
+          60
+        ],
+        "initial_refs": [
+          "N26"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(B₁E₁,E₁U) = ∠(E₁V,B₁E₁)",
+        "stored_rule": null
+      },
+      {
+        "step": 62,
+        "rule": "r82 Parallel from collinear",
+        "goal": "B₁E₁ ∥ B₁X",
+        "expression": "para b1 e1 b1 x",
+        "parents": [],
+        "initial_refs": [
+          "C10",
+          "N27",
+          "N28",
+          "N29"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "B₁E₁ ∥ B₁X",
+        "stored_rule": null
+      },
+      {
+        "step": 63,
+        "rule": "AR Deduction",
+        "goal": "∠(B₁U,B₁X) = ∠(B₁X,B₁V)",
+        "expression": "eqangle b1 u b1 x b1 x b1 v",
+        "parents": [
+          33,
+          41,
+          47,
+          53,
+          61,
+          23,
+          25,
+          1,
+          26,
+          62,
+          5
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(B₁U,B₁X) = ∠(B₁X,B₁V)",
+        "stored_rule": null
+      },
+      {
+        "step": 64,
+        "rule": "AR Deduction",
+        "goal": "B₁U:B₁V = B₁X:B₁X",
+        "expression": "eqratio b1 u b1 v b1 x b1 x",
+        "parents": [
+          55,
+          58,
+          49,
+          30
+        ],
+        "initial_refs": [
+          "C8",
+          "C9"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "B₁U:B₁V = B₁X:B₁X",
+        "stored_rule": null
+      },
+      {
+        "step": 65,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲B₁UX ≅ ▲B₁VX",
+        "expression": "simtrir b1 u x b1 v x",
+        "parents": [
+          63,
+          64
+        ],
+        "initial_refs": [
+          "N12"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲B₁UX ≅ ▲B₁VX",
+        "stored_rule": null
+      },
+      {
+        "step": 66,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "B₁X:B₁X = UX:VX",
+        "expression": "eqratio b1 x b1 x u x v x",
+        "parents": [
+          65
+        ],
+        "initial_refs": [
+          "N12"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "B₁X:B₁X = UX:VX",
+        "stored_rule": null
+      },
+      {
+        "step": 67,
+        "rule": "AR Deduction",
+        "goal": "AC:AC = CD:AK",
+        "expression": "eqratio a c a c c d a k",
+        "parents": [],
+        "initial_refs": [
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AC:AC = CD:AK",
+        "stored_rule": null
+      },
+      {
+        "step": 68,
+        "rule": "AR Deduction",
+        "goal": "AD:CD = CK:AK",
+        "expression": "eqratio a d c d c k a k",
+        "parents": [],
+        "initial_refs": [
+          "C11",
+          "C12"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AD:CD = CK:AK",
+        "stored_rule": "AR:ratio"
+      },
+      {
+        "step": 69,
+        "rule": "r60 SSS Similarity of triangles (Direct)",
+        "goal": "▲ACD ≅ ▲CAK",
+        "expression": "simtri a c d c a k",
+        "parents": [
+          67,
+          68
+        ],
+        "initial_refs": [
+          "N31"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ACD ≅ ▲CAK",
+        "stored_rule": null
+      },
+      {
+        "step": 70,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AC,AD) = ∠(AC,CK)",
+        "expression": "eqangle a c a d a c c k",
+        "parents": [
+          69
+        ],
+        "initial_refs": [
+          "N31"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AC,AD) = ∠(AC,CK)",
+        "stored_rule": null
+      },
+      {
+        "step": 71,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AD,CD) = ∠(CK,AK)",
+        "expression": "eqangle a d c d c k a k",
+        "parents": [
+          69
+        ],
+        "initial_refs": [
+          "N31"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AD,CD) = ∠(CK,AK)",
+        "stored_rule": null
+      },
+      {
+        "step": 72,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "D, D₁, F are collinear",
+        "expression": "coll d d1 f",
+        "parents": [],
+        "initial_refs": [
+          "C13"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "D, D₁, F are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 73,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DF ∥ DD₁",
+        "expression": "para d f d d1",
+        "parents": [
+          72
+        ],
+        "initial_refs": [
+          "N33",
+          "N34",
+          "N35"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DF ∥ DD₁",
+        "stored_rule": null
+      },
+      {
+        "step": 74,
+        "rule": "AR Deduction",
+        "goal": "∠(AD,DF) = ∠(DU,DD₁)",
+        "expression": "eqangle a d d f d u d d1",
+        "parents": [
+          23,
+          73,
+          27
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AD,DF) = ∠(DU,DD₁)",
+        "stored_rule": null
+      },
+      {
+        "step": 75,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "DD₁:DF = 1/2",
+        "expression": "rconst d d1 d f 1/2",
+        "parents": [],
+        "initial_refs": [
+          "C13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DD₁:DF = 1/2",
+        "stored_rule": null
+      },
+      {
+        "step": 76,
+        "rule": "AR Deduction",
+        "goal": "AD:DF = DU:DD₁",
+        "expression": "eqratio a d d f d u d d1",
+        "parents": [
+          29,
+          75
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD:DF = DU:DD₁",
+        "stored_rule": null
+      },
+      {
+        "step": 77,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲ADF ≅ ▲UDD₁",
+        "expression": "simtri a d f u d d1",
+        "parents": [
+          74,
+          76
+        ],
+        "initial_refs": [
+          "N32"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ADF ≅ ▲UDD₁",
+        "stored_rule": null
+      },
+      {
+        "step": 78,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AF,DF) = ∠(D₁U,DD₁)",
+        "expression": "eqangle a f d f d1 u d d1",
+        "parents": [
+          77
+        ],
+        "initial_refs": [
+          "N32"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AF,DF) = ∠(D₁U,DD₁)",
+        "stored_rule": null
+      },
+      {
+        "step": 79,
+        "rule": "AR Deduction",
+        "goal": "AF:AK = AK:AF",
+        "expression": "eqratio a f a k a k a f",
+        "parents": [],
+        "initial_refs": [
+          "C14"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AF:AK = AK:AF",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 80,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AFK ≅ ▲AKF",
+        "expression": "simtrir a f k a k f",
+        "parents": [
+          79
+        ],
+        "initial_refs": [
+          "N36"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲AFK ≅ ▲AKF",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 81,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AF,FK) = ∠(FK,AK)",
+        "expression": "eqangle a f f k f k a k",
+        "parents": [
+          80
+        ],
+        "initial_refs": [
+          "N36"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AF,FK) = ∠(FK,AK)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 82,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "A, A₁, C are collinear",
+        "expression": "coll a a1 c",
+        "parents": [],
+        "initial_refs": [
+          "C15"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "A, A₁, C are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 83,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AC ∥ AA₁",
+        "expression": "para a c a a1",
+        "parents": [
+          82
+        ],
+        "initial_refs": [
+          "N39",
+          "N40",
+          "N41"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AC ∥ AA₁",
+        "stored_rule": null
+      },
+      {
+        "step": 84,
+        "rule": "AR Deduction",
+        "goal": "∠(AA₁,AU) = ∠(AC,AD)",
+        "expression": "eqangle a a1 a u a c a d",
+        "parents": [
+          83,
+          23
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AA₁,AU) = ∠(AC,AD)",
+        "stored_rule": null
+      },
+      {
+        "step": 85,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "AA₁:AC = 1/2",
+        "expression": "rconst a a1 a c 1/2",
+        "parents": [],
+        "initial_refs": [
+          "C15"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AA₁:AC = 1/2",
+        "stored_rule": null
+      },
+      {
+        "step": 86,
+        "rule": "AR Deduction",
+        "goal": "AA₁:AC = AU:AD",
+        "expression": "eqratio a a1 a c a u a d",
+        "parents": [
+          85,
+          43
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AA₁:AC = AU:AD",
+        "stored_rule": null
+      },
+      {
+        "step": 87,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲AA₁U ≅ ▲ACD",
+        "expression": "simtri a a1 u a c d",
+        "parents": [
+          84,
+          86
+        ],
+        "initial_refs": [
+          "N38"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲AA₁U ≅ ▲ACD",
+        "stored_rule": null
+      },
+      {
+        "step": 88,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AD,CD) = ∠(AU,A₁U)",
+        "expression": "eqangle a d c d a u a1 u",
+        "parents": [
+          87
+        ],
+        "initial_refs": [
+          "N38"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AD,CD) = ∠(AU,A₁U)",
+        "stored_rule": null
+      },
+      {
+        "step": 89,
+        "rule": "AR Deduction",
+        "goal": "∠(AD,AK) = ∠(DU,A₁U)",
+        "expression": "eqangle a d a k d u a1 u",
+        "parents": [
+          70,
+          88,
+          71,
+          27
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AD,AK) = ∠(DU,A₁U)",
+        "stored_rule": null
+      },
+      {
+        "step": 90,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AD:AU = CD:A₁U",
+        "expression": "eqratio a d a u c d a1 u",
+        "parents": [
+          87
+        ],
+        "initial_refs": [
+          "N38"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD:AU = CD:A₁U",
+        "stored_rule": null
+      },
+      {
+        "step": 91,
+        "rule": "AR Deduction",
+        "goal": "AD:AK = DU:A₁U",
+        "expression": "eqratio a d a k d u a1 u",
+        "parents": [
+          90,
+          43,
+          29
+        ],
+        "initial_refs": [
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD:AK = DU:A₁U",
+        "stored_rule": null
+      },
+      {
+        "step": 92,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲ADK ≅ ▲UDA₁",
+        "expression": "simtri a d k u d a1",
+        "parents": [
+          89,
+          91
+        ],
+        "initial_refs": [
+          "N42"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ADK ≅ ▲UDA₁",
+        "stored_rule": null
+      },
+      {
+        "step": 93,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AK,DK) = ∠(A₁U,A₁D)",
+        "expression": "eqangle a k d k a1 u a1 d",
+        "parents": [
+          92
+        ],
+        "initial_refs": [
+          "N42"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AK,DK) = ∠(A₁U,A₁D)",
+        "stored_rule": null
+      },
+      {
+        "step": 94,
+        "rule": "AR Deduction",
+        "goal": "∠(A₁D,DD₁) = ∠(DK,DF)",
+        "expression": "eqangle a1 d d d1 d k d f",
+        "parents": [
+          70,
+          88,
+          71,
+          93,
+          23,
+          73
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(A₁D,DD₁) = ∠(DK,DF)",
+        "stored_rule": null
+      },
+      {
+        "step": 95,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AK:A₁U = DK:A₁D",
+        "expression": "eqratio a k a1 u d k a1 d",
+        "parents": [
+          92
+        ],
+        "initial_refs": [
+          "N42"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AK:A₁U = DK:A₁D",
+        "stored_rule": null
+      },
+      {
+        "step": 96,
+        "rule": "AR Deduction",
+        "goal": "A₁D:DD₁ = DK:DF",
+        "expression": "eqratio a1 d d d1 d k d f",
+        "parents": [
+          90,
+          95,
+          43,
+          75
+        ],
+        "initial_refs": [
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "A₁D:DD₁ = DK:DF",
+        "stored_rule": null
+      },
+      {
+        "step": 97,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲A₁DD₁ ≅ ▲KDF",
+        "expression": "simtri a1 d d1 k d f",
+        "parents": [
+          94,
+          96
+        ],
+        "initial_refs": [
+          "N37"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲A₁DD₁ ≅ ▲KDF",
+        "stored_rule": null
+      },
+      {
+        "step": 98,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(A₁D₁,DD₁) = ∠(FK,DF)",
+        "expression": "eqangle a1 d1 d d1 f k d f",
+        "parents": [
+          97
+        ],
+        "initial_refs": [
+          "N37"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(A₁D₁,DD₁) = ∠(FK,DF)",
+        "stored_rule": null
+      },
+      {
+        "step": 99,
+        "rule": "r82 Parallel from collinear",
+        "goal": "D₁F ∥ DD₁",
+        "expression": "para d1 f d d1",
+        "parents": [
+          72
+        ],
+        "initial_refs": [
+          "N33",
+          "N34",
+          "N35"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "D₁F ∥ DD₁",
+        "stored_rule": null
+      },
+      {
+        "step": 100,
+        "rule": "r82 Parallel from collinear",
+        "goal": "FW ∥ CW",
+        "expression": "para f w c w",
+        "parents": [
+          12
+        ],
+        "initial_refs": [
+          "N9",
+          "N10",
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "FW ∥ CW",
+        "stored_rule": null
+      },
+      {
+        "step": 101,
+        "rule": "AR Deduction",
+        "goal": "∠(CF,DF) = ∠(FW,D₁F)",
+        "expression": "eqangle c f d f f w d1 f",
+        "parents": [
+          13,
+          73,
+          99,
+          100
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CF,DF) = ∠(FW,D₁F)",
+        "stored_rule": null
+      },
+      {
+        "step": 102,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "CF:FW = 2/1",
+        "expression": "rconst c f f w 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CF:FW = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 103,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "DF:D₁F = 2/1",
+        "expression": "rconst d f d1 f 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DF:D₁F = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 104,
+        "rule": "AR Deduction",
+        "goal": "CF:DF = FW:D₁F",
+        "expression": "eqratio c f d f f w d1 f",
+        "parents": [
+          102,
+          103
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CF:DF = FW:D₁F",
+        "stored_rule": null
+      },
+      {
+        "step": 105,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲CDF ≅ ▲WD₁F",
+        "expression": "simtri c d f w d1 f",
+        "parents": [
+          101,
+          104
+        ],
+        "initial_refs": [
+          "N43"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲CDF ≅ ▲WD₁F",
+        "stored_rule": null
+      },
+      {
+        "step": 106,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(CD,DF) = ∠(D₁W,D₁F)",
+        "expression": "eqangle c d d f d1 w d1 f",
+        "parents": [
+          105
+        ],
+        "initial_refs": [
+          "N43"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CD,DF) = ∠(D₁W,D₁F)",
+        "stored_rule": null
+      },
+      {
+        "step": 107,
+        "rule": "r82 Parallel from collinear",
+        "goal": "A₁D₁ ∥ A₁X",
+        "expression": "para a1 d1 a1 x",
+        "parents": [],
+        "initial_refs": [
+          "C16",
+          "N44",
+          "N45",
+          "N46"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "A₁D₁ ∥ A₁X",
+        "stored_rule": null
+      },
+      {
+        "step": 108,
+        "rule": "r82 Parallel from collinear",
+        "goal": "D₁X ∥ A₁X",
+        "expression": "para d1 x a1 x",
+        "parents": [],
+        "initial_refs": [
+          "C16",
+          "N44",
+          "N45",
+          "N46"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "D₁X ∥ A₁X",
+        "stored_rule": null
+      },
+      {
+        "step": 109,
+        "rule": "AR Deduction",
+        "goal": "∠(D₁U,D₁X) = ∠(D₁X,D₁W)",
+        "expression": "eqangle d1 u d1 x d1 x d1 w",
+        "parents": [
+          70,
+          71,
+          78,
+          81,
+          98,
+          106,
+          107,
+          99,
+          108
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(D₁U,D₁X) = ∠(D₁X,D₁W)",
+        "stored_rule": null
+      },
+      {
+        "step": 110,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AF:DF = D₁U:DD₁",
+        "expression": "eqratio a f d f d1 u d d1",
+        "parents": [
+          77
+        ],
+        "initial_refs": [
+          "N32"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AF:DF = D₁U:DD₁",
+        "stored_rule": null
+      },
+      {
+        "step": 111,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "CD:DF = D₁W:D₁F",
+        "expression": "eqratio c d d f d1 w d1 f",
+        "parents": [
+          105
+        ],
+        "initial_refs": [
+          "N43"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CD:DF = D₁W:D₁F",
+        "stored_rule": null
+      },
+      {
+        "step": 112,
+        "rule": "AR Deduction",
+        "goal": "D₁U:D₁W = D₁X:D₁X",
+        "expression": "eqratio d1 u d1 w d1 x d1 x",
+        "parents": [
+          110,
+          111,
+          75,
+          103
+        ],
+        "initial_refs": [
+          "C14",
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "D₁U:D₁W = D₁X:D₁X",
+        "stored_rule": null
+      },
+      {
+        "step": 113,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲D₁UX ≅ ▲D₁WX",
+        "expression": "simtrir d1 u x d1 w x",
+        "parents": [
+          109,
+          112
+        ],
+        "initial_refs": [
+          "N30"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲D₁UX ≅ ▲D₁WX",
+        "stored_rule": null
+      },
+      {
+        "step": 114,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "D₁X:D₁X = UX:WX",
+        "expression": "eqratio d1 x d1 x u x w x",
+        "parents": [
+          113
+        ],
+        "initial_refs": [
+          "N30"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "D₁X:D₁X = UX:WX",
+        "stored_rule": null
+      },
+      {
+        "step": 115,
+        "rule": "AR Deduction",
+        "goal": "VX = WX",
+        "expression": "cong v x w x",
+        "parents": [
+          66,
+          114
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "VX = WX",
+        "stored_rule": null
+      },
+      {
+        "step": 116,
+        "rule": "r13 Isosceles triangle equal angles",
+        "goal": "∠(VW,VX) = ∠(WX,VW)",
+        "expression": "eqangle v w v x w x v w",
+        "parents": [
+          115
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(VW,VX) = ∠(WX,VW)",
+        "stored_rule": null
+      },
+      {
+        "step": 117,
+        "rule": "AR Deduction",
+        "goal": "∠(C₁V,VX) = ∠(WX,C₁W)",
+        "expression": "eqangle c1 v v x w x c1 w",
+        "parents": [
+          21,
+          116
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(C₁V,VX) = ∠(WX,C₁W)",
+        "stored_rule": null
+      },
+      {
+        "step": 118,
+        "rule": "AR Deduction",
+        "goal": "C₁V:C₁W = VX:WX",
+        "expression": "eqratio c1 v c1 w v x w x",
+        "parents": [
+          11,
+          66,
+          19,
+          114,
+          15,
+          8
+        ],
+        "initial_refs": [
+          "C0",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "C₁V:C₁W = VX:WX",
+        "stored_rule": null
+      },
+      {
+        "step": 119,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲C₁VX ≅ ▲C₁WX",
+        "expression": "simtrir c1 v x c1 w x",
+        "parents": [
+          117,
+          118
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲C₁VX ≅ ▲C₁WX",
+        "stored_rule": null
+      },
+      {
+        "step": 120,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(C₁V,C₁X) = ∠(C₁X,C₁W)",
+        "expression": "eqangle c1 v c1 x c1 x c1 w",
+        "parents": [
+          119
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(C₁V,C₁X) = ∠(C₁X,C₁W)",
+        "stored_rule": null
+      },
+      {
+        "step": 121,
+        "rule": "AR Deduction",
+        "goal": "BC:CH = FH:BF",
+        "expression": "eqratio b c c h f h b f",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "C17"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BC:CH = FH:BF",
+        "stored_rule": "AR:ratio"
+      },
+      {
+        "step": 122,
+        "rule": "AR Deduction",
+        "goal": "BF:BH = CH:BH",
+        "expression": "eqratio b f b h c h b h",
+        "parents": [],
+        "initial_refs": [
+          "C17"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "BF:BH = CH:BH",
+        "stored_rule": null
+      },
+      {
+        "step": 123,
+        "rule": "r60 SSS Similarity of triangles (Direct)",
+        "goal": "▲BCH ≅ ▲HFB",
+        "expression": "simtri b c h h f b",
+        "parents": [
+          121,
+          122
+        ],
+        "initial_refs": [
+          "N48"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲BCH ≅ ▲HFB",
+        "stored_rule": null
+      },
+      {
+        "step": 124,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(BC,BH) = ∠(FH,BH)",
+        "expression": "eqangle b c b h f h b h",
+        "parents": [
+          123
+        ],
+        "initial_refs": [
+          "N48"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BC,BH) = ∠(FH,BH)",
+        "stored_rule": null
+      },
+      {
+        "step": 125,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(BC,CE) = ∠(C₁V,C₁E)",
+        "expression": "eqangle b c c e c1 v c1 e",
+        "parents": [
+          10
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BC,CE) = ∠(C₁V,C₁E)",
+        "stored_rule": null
+      },
+      {
+        "step": 126,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(BC,CH) = ∠(FH,BF)",
+        "expression": "eqangle b c c h f h b f",
+        "parents": [
+          123
+        ],
+        "initial_refs": [
+          "N48"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BC,CH) = ∠(FH,BF)",
+        "stored_rule": null
+      },
+      {
+        "step": 127,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "B, F, F₁ are collinear",
+        "expression": "coll b f f1",
+        "parents": [],
+        "initial_refs": [
+          "C18"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "B, F, F₁ are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 128,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BF ∥ BF₁",
+        "expression": "para b f b f1",
+        "parents": [
+          127
+        ],
+        "initial_refs": [
+          "N50",
+          "N51",
+          "N52"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BF ∥ BF₁",
+        "stored_rule": null
+      },
+      {
+        "step": 129,
+        "rule": "AR Deduction",
+        "goal": "∠(BE,BF) = ∠(BV,BF₁)",
+        "expression": "eqangle b e b f b v b f1",
+        "parents": [
+          128,
+          1
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BE,BF) = ∠(BV,BF₁)",
+        "stored_rule": null
+      },
+      {
+        "step": 130,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "BF:BF₁ = 2/1",
+        "expression": "rconst b f b f1 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C18"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BF:BF₁ = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 131,
+        "rule": "AR Deduction",
+        "goal": "BE:BF = BV:BF₁",
+        "expression": "eqratio b e b f b v b f1",
+        "parents": [
+          50,
+          130
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BE:BF = BV:BF₁",
+        "stored_rule": null
+      },
+      {
+        "step": 132,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲BEF ≅ ▲BVF₁",
+        "expression": "simtri b e f b v f1",
+        "parents": [
+          129,
+          131
+        ],
+        "initial_refs": [
+          "N49"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲BEF ≅ ▲BVF₁",
+        "stored_rule": null
+      },
+      {
+        "step": 133,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(BF,EF) = ∠(BF₁,F₁V)",
+        "expression": "eqangle b f e f b f1 f1 v",
+        "parents": [
+          132
+        ],
+        "initial_refs": [
+          "N49"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BF,EF) = ∠(BF₁,F₁V)",
+        "stored_rule": null
+      },
+      {
+        "step": 134,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(CC₁,C₁W) = ∠(CE,EF)",
+        "expression": "eqangle c c1 c1 w c e e f",
+        "parents": [
+          18
+        ],
+        "initial_refs": [
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CC₁,C₁W) = ∠(CE,EF)",
+        "stored_rule": null
+      },
+      {
+        "step": 135,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BF₁ ∥ FF₁",
+        "expression": "para b f1 f f1",
+        "parents": [
+          127
+        ],
+        "initial_refs": [
+          "N50",
+          "N51",
+          "N52"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BF₁ ∥ FF₁",
+        "stored_rule": null
+      },
+      {
+        "step": 136,
+        "rule": "AR Deduction",
+        "goal": "∠(CF,CH) = ∠(FW,FF₁)",
+        "expression": "eqangle c f c h f w f f1",
+        "parents": [
+          124,
+          126,
+          128,
+          135,
+          13,
+          100
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CF,CH) = ∠(FW,FF₁)",
+        "stored_rule": null
+      },
+      {
+        "step": 137,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "BF:FF₁ = 2/1",
+        "expression": "rconst b f f f1 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C18"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BF:FF₁ = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 138,
+        "rule": "AR Deduction",
+        "goal": "CF:CH = FW:FF₁",
+        "expression": "eqratio c f c h f w f f1",
+        "parents": [
+          137,
+          102
+        ],
+        "initial_refs": [
+          "C17"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CF:CH = FW:FF₁",
+        "stored_rule": null
+      },
+      {
+        "step": 139,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲CFH ≅ ▲FWF₁",
+        "expression": "simtri c f h f w f1",
+        "parents": [
+          136,
+          138
+        ],
+        "initial_refs": [
+          "N53"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲CFH ≅ ▲FWF₁",
+        "stored_rule": null
+      },
+      {
+        "step": 140,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(CH,FH) = ∠(FF₁,F₁W)",
+        "expression": "eqangle c h f h f f1 f1 w",
+        "parents": [
+          139
+        ],
+        "initial_refs": [
+          "N53"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CH,FH) = ∠(FF₁,F₁W)",
+        "stored_rule": null
+      },
+      {
+        "step": 141,
+        "rule": "AR Deduction",
+        "goal": "∠(F₁V,VX) = ∠(WX,F₁W)",
+        "expression": "eqangle f1 v v x w x f1 w",
+        "parents": [
+          124,
+          125,
+          126,
+          133,
+          134,
+          140,
+          21,
+          116,
+          128,
+          135,
+          3,
+          4
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(F₁V,VX) = ∠(WX,F₁W)",
+        "stored_rule": null
+      },
+      {
+        "step": 142,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "BF:BF₁ = EF:F₁V",
+        "expression": "eqratio b f b f1 e f f1 v",
+        "parents": [
+          132
+        ],
+        "initial_refs": [
+          "N49"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BF:BF₁ = EF:F₁V",
+        "stored_rule": null
+      },
+      {
+        "step": 143,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "CH:FF₁ = FH:F₁W",
+        "expression": "eqratio c h f f1 f h f1 w",
+        "parents": [
+          139
+        ],
+        "initial_refs": [
+          "N53"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CH:FF₁ = FH:F₁W",
+        "stored_rule": null
+      },
+      {
+        "step": 144,
+        "rule": "AR Deduction",
+        "goal": "F₁V:F₁W = VX:WX",
+        "expression": "eqratio f1 v f1 w v x w x",
+        "parents": [
+          142,
+          66,
+          143,
+          114,
+          130,
+          137
+        ],
+        "initial_refs": [
+          "C17",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "F₁V:F₁W = VX:WX",
+        "stored_rule": null
+      },
+      {
+        "step": 145,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲F₁VX ≅ ▲F₁WX",
+        "expression": "simtrir f1 v x f1 w x",
+        "parents": [
+          141,
+          144
+        ],
+        "initial_refs": [
+          "N47"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲F₁VX ≅ ▲F₁WX",
+        "stored_rule": null
+      },
+      {
+        "step": 146,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(F₁X,VX) = ∠(WX,F₁X)",
+        "expression": "eqangle f1 x v x w x f1 x",
+        "parents": [
+          145
+        ],
+        "initial_refs": [
+          "N47"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(F₁X,VX) = ∠(WX,F₁X)",
+        "stored_rule": null
+      },
+      {
+        "step": 147,
+        "rule": "AR Deduction",
+        "goal": "C₁X ∥ F₁X",
+        "expression": "para c1 x f1 x",
+        "parents": [
+          120,
+          21,
+          146,
+          116
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "C₁X ∥ F₁X",
+        "stored_rule": null
+      },
+      {
+        "step": 148,
+        "rule": "r28 Overlapping parallels",
+        "goal": "C₁, F₁, X are collinear",
+        "expression": "coll c1 f1 x",
+        "parents": [
+          147
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "C₁, F₁, X are collinear",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      8,
+      13,
+      15,
+      16,
+      23,
+      25,
+      26,
+      27,
+      29,
+      30,
+      35,
+      36,
+      38,
+      43,
+      44,
+      49,
+      50,
+      62,
+      69,
+      73,
+      75,
+      83,
+      85,
+      99,
+      100,
+      102,
+      103,
+      107,
+      108,
+      123,
+      128,
+      130,
+      135,
+      137
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 199.06
+}

@@ -1,0 +1,80 @@
+{
+  "inputs": {
+    "name": "latvia/national/2022-23_73/grade11/p3",
+    "cpu": 9,
+    "state_sha256": "10e4536bdae70941ca69e9973f2bc41512e513ba09f795ce7fb1a25412e9ba63",
+    "code_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "protocol_sha256": "fb90aa325bd5a47029160451c02f53683aa315a510ca3554ef6cd972841df3f5"
+  },
+  "result": {
+    "outcome": "TypeError: unhashable type: 'LineMerge'",
+    "elapsed_s": 46.811,
+    "rule": "r91",
+    "step": 3,
+    "check": {
+      "target": "∠(AB,AC) = ∠(BD,AB)",
+      "already_available": false,
+      "points": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "candidates": 1,
+      "inspected": 1,
+      "valid": {
+        "mapping": {
+          "C": "a",
+          "A": "c",
+          "B": "b",
+          "D": "d"
+        },
+        "premises": [
+          "AD = BC",
+          "AB ∥ CD",
+          "AD ∦ BC"
+        ]
+      },
+      "closest": {
+        "mapping": {
+          "C": "a",
+          "A": "c",
+          "B": "b",
+          "D": "d"
+        },
+        "missing": [],
+        "premises": [
+          "AD = BC",
+          "AB ∥ CD",
+          "AD ∦ BC"
+        ]
+      },
+      "matcher": {
+        "outcome": "returned",
+        "total": 2,
+        "matched": 1,
+        "premises": [
+          [
+            "AD = BC",
+            "AD ∦ BC",
+            "AB ∥ CD"
+          ]
+        ]
+      },
+      "rule_premises": [
+        "cong A B C D",
+        "para A D B C",
+        "npara A B C D"
+      ],
+      "rule_conclusions": [
+        "eqangle C A C B B C B D"
+      ],
+      "explicit_status": "witness",
+      "graph_sizes": [
+        169,
+        170
+      ]
+    }
+  },
+  "peak_mib": 187.57
+}
