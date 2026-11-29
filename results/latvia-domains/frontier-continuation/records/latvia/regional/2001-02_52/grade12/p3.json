@@ -1,0 +1,55 @@
+{
+  "inputs": {
+    "case": "latvia/regional/2001-02_52/grade12/p3",
+    "cpu": 11,
+    "order": [
+      "add",
+      "control"
+    ],
+    "base_sha256": "9d4287445417e6981520e3be00f859319c680e42a84668c0f72dc722b1e59435",
+    "code_sha256": "72f674157e710781f08f9cd3364ed1d99ce257d6cd9365c7a5d4ecb9b4ac8a3b",
+    "protocol_sha256": "1c70e8f8aa4490f0e0c533046d12ffbf23da43c4dc076a963152332ad1628084"
+  },
+  "result": {
+    "initial": "time_limit",
+    "initial_s": 60.0001,
+    "initial_size": 860,
+    "rule": "r63",
+    "target": "▲ACD ≅ ▲CYZ",
+    "arms": {
+      "add": {
+        "start_size": 861,
+        "applied": true,
+        "target_stored": true,
+        "stop": "time_limit",
+        "elapsed_s": 60.0002,
+        "end_size": 1762,
+        "proof": null
+      },
+      "control": {
+        "start_size": 861,
+        "applied": false,
+        "target_stored": true,
+        "stop": "time_limit",
+        "elapsed_s": 60.0001,
+        "end_size": 1762,
+        "proof": null
+      }
+    },
+    "status": "paired",
+    "pre_fork_size": 861,
+    "premises": [
+      "A ≠ C",
+      "A ≠ D",
+      "C ≠ D",
+      "C ≠ Y",
+      "C ≠ Z",
+      "Y ≠ Z",
+      "∠(AC,CD) = ∠(YZ,CY)",
+      "AC:CD = CY:YZ",
+      "A, C, D are not collinear",
+      "▲ACD has the same orientation as ▲CZY"
+    ]
+  },
+  "peak_mib": 379.13
+}

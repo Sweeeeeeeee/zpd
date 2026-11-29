@@ -65,6 +65,16 @@ def main():
     checks = source("frontier-rule-check/summary.json")["cases"]
     transfers = source("mapper-transfer/summary.json")["cases"]
     direct = source("explicit-rule-witnesses/index-analysis.json")["cases"]
+    continuations = source("frontier-continuation/summary.json")["cases"]
+    expected = {
+        n
+        for n, r in checks.items()
+        if r["status"] == "valid_mapping_omitted_by_matcher"
+    }
+    if set(continuations) != expected or any(
+        v["status"] == "unmeasured" for v in continuations.values()
+    ):
+        raise ValueError("Missing a prespecified continuation")
     mechanisms = {
         "literal_not_enumerated": "The mapper omits the numerical literal",
         "repeated_assignment_forbidden": "The enumerator forbids this repeated point",
@@ -182,6 +192,31 @@ def main():
             facts.append(
                 f"[Supplied assignment returned the target](../explicit-rule-witnesses/records/{name}.json). {mechanisms[trial['explanation']]}."
             )
+        if name in continuations:
+            trial = continuations[name]
+            label = {
+                "already_stored": "Target was already stored on the continuation replay",
+                "not_returned": "Supplied assignment was unavailable on the continuation replay",
+                "watchdog_wall": "The paired continuation reached its external wall limit",
+                "watchdog_memory": "The paired continuation reached its external memory limit",
+                "target_cached_in_check": "The state already contained the target after checking its premises",
+            }.get(trial["status"])
+            if trial["status"] == "paired":
+                a, b = (trial["arms"][k]["stop"] for k in ("control", "add"))
+                if a == b:
+                    outcome = {
+                        "time_limit": "timed out",
+                        "saturated": "exhausted deduction",
+                        "goal_reached": "reached the goal",
+                    }.get(a)
+                    if outcome is None and "LineMerge" in a:
+                        outcome = "hit the merge exception"
+                    label = f"Both continuations {outcome or a}"
+                else:
+                    label = f"Continuation outcomes {a} (control), {b} (supplied step)"
+            if label is None:
+                raise ValueError(f"Unclassified continuation for {name}")
+            facts.append(f"[{label}](../frontier-continuation/records/{name}.json).")
         if name in transfers:
             arms = transfers[name]
             gained = [
@@ -209,6 +244,7 @@ def main():
             frontier_rule=state["first"]["rule"] if state["first"] else None,
             direct_rule_check=checks.get(name),
             supplied_assignment=direct.get(name),
+            paired_continuation=continuations.get(name),
             matcher_transfer=transfers.get(name),
             restored_after_matcher_change=recovered_mapper_goals.get(name),
             extraction=restored.get(name),
