@@ -1,0 +1,7 @@
+# Matched host-budget changes on one JGEX input
+
+Use the same circle-rule formalization as the archived six-policy event trace. Select the external model that stopped before finishing load (SmolLM2-360M-Instruct) and the first Qwen policy that reached the search-time limit during inference (Qwen3-0.6B-Base). The archive informed case and model selection. For SmolLM2 change only the 2,048 MiB process-tree RSS limit to 4,096 MiB. For Qwen3 change only the 60-second post-load time budget to 180 seconds. Keep the original settings for the paired controls, including the 120-second load budget, precision, random seeds and beam parameters. Use logical CPU 2 with niceness 8 and one library thread. Before each measurement require host availability above the configured RSS cap plus 768 MiB. No GPU run is part of this intervention.
+
+Run one unaugmented deduction control. For each model, run its two policy variants in original/raised, then raised/original order. Retain all stopping reasons, the externally saved stage markers, and raw solver returns. Count a completed inference only when its adapter records a return. A generated proposal can be unusable or fail to prove the case. The target is the effect of each budget change on the observed stage and proof outcome of this fixed case with this model. Stop launching new measurements by 11:53 UTC on 29 November.
+
+[Earlier stage traces](../nov29/circle-traces.json) · [Four-case CPU comparison](../jgex-four/)
