@@ -1,0 +1,75 @@
+{
+  "inputs": {
+    "name": "latvia/tst/2024_imo/day2/p1",
+    "cpu": 9,
+    "state_sha256": "9b9ffeb11b664931dbfc03d097452ea05bf574bff0d291fece56a5685bea8680",
+    "code_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "protocol_sha256": "fb90aa325bd5a47029160451c02f53683aa315a510ca3554ef6cd972841df3f5"
+  },
+  "result": {
+    "outcome": "TypeError: unhashable type: 'LineMerge'",
+    "elapsed_s": 5.875,
+    "rule": "r03",
+    "step": 4,
+    "check": {
+      "target": "∠(AK,AX) = ∠(BK,BX)",
+      "already_available": false,
+      "points": [
+        "a",
+        "b",
+        "k",
+        "x"
+      ],
+      "candidates": 1,
+      "inspected": 1,
+      "valid": {
+        "mapping": {
+          "P": "a",
+          "A": "k",
+          "B": "x",
+          "Q": "b"
+        },
+        "premises": [
+          "ABKX are cyclic"
+        ]
+      },
+      "closest": {
+        "mapping": {
+          "P": "a",
+          "A": "k",
+          "B": "x",
+          "Q": "b"
+        },
+        "missing": [],
+        "premises": [
+          "ABKX are cyclic"
+        ]
+      },
+      "matcher": {
+        "outcome": "returned",
+        "total": 8,
+        "matched": 1,
+        "premises": [
+          [
+            "ABKX are cyclic"
+          ]
+        ]
+      },
+      "rule_premises": [
+        "cyclic A B P Q"
+      ],
+      "rule_conclusions": [
+        "eqangle P A P B Q A Q B",
+        "eqangle A Q A P B Q B P",
+        "eqangle A B B Q A P P Q",
+        "eqangle A B A P Q B Q P"
+      ],
+      "explicit_status": "witness",
+      "graph_sizes": [
+        921,
+        921
+      ]
+    }
+  },
+  "peak_mib": 207.08
+}

@@ -1,0 +1,1489 @@
+{
+  "inputs": {
+    "name": "latvia/national/2017-18_68/grade12/p2",
+    "cpu": 9,
+    "native_record_sha256": "d6ff8ad32d6ebea0f68add0305c3a8623d47d605755441783fe501cc18fb11dd",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "68282ba2a2468049e4caa51e55cccf6a2f19714ae797bca3dd6aa03dfa8bce97",
+    "native_proof_sha256": "1ff41c481e5144b9b74d8008faedc665be981ded1b2edb687637626248f29d44",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "engine_exception",
+    "exception": "TypeError: unhashable type: 'LineMerge'",
+    "elapsed_s": 0.468,
+    "graph_size": 249,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AC ∥ AH",
+        "expression": "para a c a h",
+        "parents": [],
+        "initial_refs": [
+          "C1",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AC ∥ AH",
+        "stored_rule": null
+      },
+      {
+        "step": 1,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AD ∥ AB",
+        "expression": "para a d a b",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD ∥ AB",
+        "stored_rule": null
+      },
+      {
+        "step": 2,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,AC) = ∠(AD,AH)",
+        "expression": "eqangle a b a c a d a h",
+        "parents": [
+          0,
+          1
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,AC) = ∠(AD,AH)",
+        "stored_rule": null
+      },
+      {
+        "step": 3,
+        "rule": "AR Deduction",
+        "goal": "AB:AC = AD:AH",
+        "expression": "eqratio a b a c a d a h",
+        "parents": [],
+        "initial_refs": [
+          "C3",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB:AC = AD:AH",
+        "stored_rule": "AR:ratio"
+      },
+      {
+        "step": 4,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲ABC ≅ ▲ADH",
+        "expression": "simtri a b c a d h",
+        "parents": [
+          2,
+          3
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ABC ≅ ▲ADH",
+        "stored_rule": null
+      },
+      {
+        "step": 5,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AB:AD = BC:DH",
+        "expression": "eqratio a b a d b c d h",
+        "parents": [
+          4
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB:AD = BC:DH",
+        "stored_rule": null
+      },
+      {
+        "step": 6,
+        "rule": "AR Deduction",
+        "goal": "AB:AB = BE:AD",
+        "expression": "eqratio a b a b b e a d",
+        "parents": [],
+        "initial_refs": [
+          "C7",
+          "C8"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB:AB = BE:AD",
+        "stored_rule": "AR:ratio"
+      },
+      {
+        "step": 7,
+        "rule": "r71 Resolution of ratios",
+        "goal": "AD:BD = BE:AE",
+        "expression": "eqratio a d b d b e a e",
+        "parents": [
+          6
+        ],
+        "initial_refs": [
+          "C2",
+          "C9",
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD:BD = BE:AE",
+        "stored_rule": null
+      },
+      {
+        "step": 8,
+        "rule": "AR Deduction",
+        "goal": "AB:BC = BE:BF",
+        "expression": "eqratio a b b c b e b f",
+        "parents": [],
+        "initial_refs": [
+          "C7",
+          "C8",
+          "C3",
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB:BC = BE:BF",
+        "stored_rule": "AR:ratio"
+      },
+      {
+        "step": 9,
+        "rule": "r71 Resolution of ratios",
+        "goal": "AE:BE = CF:BF",
+        "expression": "eqratio a e b e c f b f",
+        "parents": [
+          8
+        ],
+        "initial_refs": [
+          "C9",
+          "C10",
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AE:BE = CF:BF",
+        "stored_rule": null
+      },
+      {
+        "step": 10,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AB ∥ AE",
+        "expression": "para a b a e",
+        "parents": [],
+        "initial_refs": [
+          "C9",
+          "N4",
+          "N10",
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB ∥ AE",
+        "stored_rule": null
+      },
+      {
+        "step": 11,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AD ∥ BD",
+        "expression": "para a d b d",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AD ∥ BD",
+        "stored_rule": null
+      },
+      {
+        "step": 12,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AE ∥ BE",
+        "expression": "para a e b e",
+        "parents": [],
+        "initial_refs": [
+          "C9",
+          "N4",
+          "N10",
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AE ∥ BE",
+        "stored_rule": null
+      },
+      {
+        "step": 13,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BF ∥ BC",
+        "expression": "para b f b c",
+        "parents": [],
+        "initial_refs": [
+          "C10",
+          "N12",
+          "N13",
+          "N14"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BF ∥ BC",
+        "stored_rule": null
+      },
+      {
+        "step": 14,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BG ∥ BC",
+        "expression": "para b g b c",
+        "parents": [],
+        "initial_refs": [
+          "C12",
+          "N12",
+          "N15",
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BG ∥ BC",
+        "stored_rule": null
+      },
+      {
+        "step": 15,
+        "rule": "AR Deduction",
+        "goal": "∠(BD,BG) = ∠(BE,BF)",
+        "expression": "eqangle b d b g b e b f",
+        "parents": [
+          10,
+          1,
+          11,
+          12,
+          13,
+          14
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BD,BG) = ∠(BE,BF)",
+        "stored_rule": null
+      },
+      {
+        "step": 16,
+        "rule": "AR Deduction",
+        "goal": "AB:BC = BE:CG",
+        "expression": "eqratio a b b c b e c g",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "C7",
+          "C8",
+          "C13",
+          "C3",
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB:BC = BE:CG",
+        "stored_rule": "AR:ratio"
+      },
+      {
+        "step": 17,
+        "rule": "r71 Resolution of ratios",
+        "goal": "AE:BE = BG:CG",
+        "expression": "eqratio a e b e b g c g",
+        "parents": [
+          16
+        ],
+        "initial_refs": [
+          "C9",
+          "C12",
+          "N17"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AE:BE = BG:CG",
+        "stored_rule": null
+      },
+      {
+        "step": 18,
+        "rule": "AR Deduction",
+        "goal": "BD:BE = BG:BF",
+        "expression": "eqratio b d b e b g b f",
+        "parents": [
+          7,
+          17
+        ],
+        "initial_refs": [
+          "C0",
+          "C7",
+          "C8",
+          "C13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BD:BE = BG:BF",
+        "stored_rule": null
+      },
+      {
+        "step": 19,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲BDG ≅ ▲BEF",
+        "expression": "simtri b d g b e f",
+        "parents": [
+          15,
+          18
+        ],
+        "initial_refs": [
+          "N9"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲BDG ≅ ▲BEF",
+        "stored_rule": null
+      },
+      {
+        "step": 20,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "BD:BE = DG:EF",
+        "expression": "eqratio b d b e d g e f",
+        "parents": [
+          19
+        ],
+        "initial_refs": [
+          "N9"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BD:BE = DG:EF",
+        "stored_rule": null
+      },
+      {
+        "step": 21,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,BC) = ∠(BE,BF)",
+        "expression": "eqangle a b b c b e b f",
+        "parents": [
+          10,
+          12,
+          13
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,BC) = ∠(BE,BF)",
+        "stored_rule": null
+      },
+      {
+        "step": 22,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲ABC ≅ ▲EBF",
+        "expression": "simtri a b c e b f",
+        "parents": [
+          21,
+          8
+        ],
+        "initial_refs": [
+          "N19"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ABC ≅ ▲EBF",
+        "stored_rule": null
+      },
+      {
+        "step": 23,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AC,BC) = ∠(EF,BF)",
+        "expression": "eqangle a c b c e f b f",
+        "parents": [
+          22
+        ],
+        "initial_refs": [
+          "N19"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AC,BC) = ∠(EF,BF)",
+        "stored_rule": null
+      },
+      {
+        "step": 24,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BF ∥ CF",
+        "expression": "para b f c f",
+        "parents": [],
+        "initial_refs": [
+          "C10",
+          "N12",
+          "N13",
+          "N14"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BF ∥ CF",
+        "stored_rule": null
+      },
+      {
+        "step": 25,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CH ∥ AH",
+        "expression": "para c h a h",
+        "parents": [],
+        "initial_refs": [
+          "C1",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CH ∥ AH",
+        "stored_rule": null
+      },
+      {
+        "step": 26,
+        "rule": "AR Deduction",
+        "goal": "∠(BF,EF) = ∠(CF,CH)",
+        "expression": "eqangle b f e f c f c h",
+        "parents": [
+          23,
+          0,
+          13,
+          24,
+          25
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BF,EF) = ∠(CF,CH)",
+        "stored_rule": null
+      },
+      {
+        "step": 27,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AB:AC = BE:EF",
+        "expression": "eqratio a b a c b e e f",
+        "parents": [
+          22
+        ],
+        "initial_refs": [
+          "N19"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB:AC = BE:EF",
+        "stored_rule": null
+      },
+      {
+        "step": 28,
+        "rule": "AR Deduction",
+        "goal": "AB:AC = BE:AH",
+        "expression": "eqratio a b a c b e a h",
+        "parents": [],
+        "initial_refs": [
+          "C7",
+          "C8",
+          "C3",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB:AC = BE:AH",
+        "stored_rule": "AR:ratio"
+      },
+      {
+        "step": 29,
+        "rule": "r71 Resolution of ratios",
+        "goal": "AE:BE = CH:AH",
+        "expression": "eqratio a e b e c h a h",
+        "parents": [
+          28
+        ],
+        "initial_refs": [
+          "C9",
+          "C1",
+          "N20"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AE:BE = CH:AH",
+        "stored_rule": null
+      },
+      {
+        "step": 30,
+        "rule": "AR Deduction",
+        "goal": "BF:CF = EF:CH",
+        "expression": "eqratio b f c f e f c h",
+        "parents": [
+          27,
+          9,
+          29
+        ],
+        "initial_refs": [
+          "C7",
+          "C8",
+          "C3",
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BF:CF = EF:CH",
+        "stored_rule": null
+      },
+      {
+        "step": 31,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲BEF ≅ ▲FHC",
+        "expression": "simtri b e f f h c",
+        "parents": [
+          26,
+          30
+        ],
+        "initial_refs": [
+          "N18"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲BEF ≅ ▲FHC",
+        "stored_rule": null
+      },
+      {
+        "step": 32,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "BE:BF = FH:CF",
+        "expression": "eqratio b e b f f h c f",
+        "parents": [
+          31
+        ],
+        "initial_refs": [
+          "N18"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BE:BF = FH:CF",
+        "stored_rule": null
+      },
+      {
+        "step": 33,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(BE,BF) = ∠(FH,CF)",
+        "expression": "eqangle b e b f f h c f",
+        "parents": [
+          31
+        ],
+        "initial_refs": [
+          "N18"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BE,BF) = ∠(FH,CF)",
+        "stored_rule": null
+      },
+      {
+        "step": 34,
+        "rule": "AR Deduction",
+        "goal": "BE ∥ BD",
+        "expression": "para b e b d",
+        "parents": [
+          10,
+          1,
+          11,
+          12
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BE ∥ BD",
+        "stored_rule": null
+      },
+      {
+        "step": 35,
+        "rule": "r28 Overlapping parallels",
+        "goal": "B, D, E are collinear",
+        "expression": "coll b d e",
+        "parents": [
+          34
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "B, D, E are collinear",
+        "stored_rule": null
+      },
+      {
+        "step": 36,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DE ∥ BD",
+        "expression": "para d e b d",
+        "parents": [
+          35
+        ],
+        "initial_refs": [
+          "N6",
+          "N11",
+          "N22"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DE ∥ BD",
+        "stored_rule": null
+      },
+      {
+        "step": 37,
+        "rule": "r82 Parallel from collinear",
+        "goal": "FP ∥ DP",
+        "expression": "para f p d p",
+        "parents": [],
+        "initial_refs": [
+          "C5",
+          "N23",
+          "N24",
+          "N25"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "FP ∥ DP",
+        "stored_rule": null
+      },
+      {
+        "step": 38,
+        "rule": "AR Deduction",
+        "goal": "∠(DE,DP) = ∠(FH,FP)",
+        "expression": "eqangle d e d p f h f p",
+        "parents": [
+          33,
+          10,
+          1,
+          11,
+          12,
+          24,
+          36,
+          37
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(DE,DP) = ∠(FH,FP)",
+        "stored_rule": null
+      },
+      {
+        "step": 39,
+        "rule": "r82 Parallel from collinear",
+        "goal": "EP ∥ HP",
+        "expression": "para e p h p",
+        "parents": [],
+        "initial_refs": [
+          "C14",
+          "N26",
+          "N27",
+          "N28"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "EP ∥ HP",
+        "stored_rule": null
+      },
+      {
+        "step": 40,
+        "rule": "AR Deduction",
+        "goal": "∠(DP,EP) = ∠(FP,HP)",
+        "expression": "eqangle d p e p f p h p",
+        "parents": [
+          39,
+          37
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(DP,EP) = ∠(FP,HP)",
+        "stored_rule": null
+      },
+      {
+        "step": 41,
+        "rule": "r34 AA Similarity of triangles (Direct)",
+        "goal": "▲DEP ≅ ▲FHP",
+        "expression": "simtri d e p f h p",
+        "parents": [
+          38,
+          40
+        ],
+        "initial_refs": [
+          "N21"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲DEP ≅ ▲FHP",
+        "stored_rule": null
+      },
+      {
+        "step": 42,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "DE:EP = FH:HP",
+        "expression": "eqratio d e e p f h h p",
+        "parents": [
+          41
+        ],
+        "initial_refs": [
+          "N21"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DE:EP = FH:HP",
+        "stored_rule": null
+      },
+      {
+        "step": 43,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(BF,EF) = ∠(BG,DG)",
+        "expression": "eqangle b f e f b g d g",
+        "parents": [
+          19
+        ],
+        "initial_refs": [
+          "N9"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(BF,EF) = ∠(BG,DG)",
+        "stored_rule": null
+      },
+      {
+        "step": 44,
+        "rule": "r82 Parallel from collinear",
+        "goal": "ER ∥ GR",
+        "expression": "para e r g r",
+        "parents": [],
+        "initial_refs": [
+          "C15",
+          "N30",
+          "N31",
+          "N32"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "ER ∥ GR",
+        "stored_rule": null
+      },
+      {
+        "step": 45,
+        "rule": "AR Deduction",
+        "goal": "∠(DG,GR) = ∠(EF,ER)",
+        "expression": "eqangle d g g r e f e r",
+        "parents": [
+          43,
+          13,
+          14,
+          44
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(DG,GR) = ∠(EF,ER)",
+        "stored_rule": null
+      },
+      {
+        "step": 46,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DR ∥ FR",
+        "expression": "para d r f r",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N23",
+          "N33",
+          "N34"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DR ∥ FR",
+        "stored_rule": null
+      },
+      {
+        "step": 47,
+        "rule": "AR Deduction",
+        "goal": "∠(DR,GR) = ∠(FR,ER)",
+        "expression": "eqangle d r g r f r e r",
+        "parents": [
+          46,
+          44
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(DR,GR) = ∠(FR,ER)",
+        "stored_rule": null
+      },
+      {
+        "step": 48,
+        "rule": "r34 AA Similarity of triangles (Direct)",
+        "goal": "▲DGR ≅ ▲FER",
+        "expression": "simtri d g r f e r",
+        "parents": [
+          45,
+          47
+        ],
+        "initial_refs": [
+          "N29"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲DGR ≅ ▲FER",
+        "stored_rule": null
+      },
+      {
+        "step": 49,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "DG:DR = EF:FR",
+        "expression": "eqratio d g d r e f f r",
+        "parents": [
+          48
+        ],
+        "initial_refs": [
+          "N29"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DG:DR = EF:FR",
+        "stored_rule": null
+      },
+      {
+        "step": 50,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "DP:EP = FP:HP",
+        "expression": "eqratio d p e p f p h p",
+        "parents": [
+          41
+        ],
+        "initial_refs": [
+          "N21"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DP:EP = FP:HP",
+        "stored_rule": null
+      },
+      {
+        "step": 51,
+        "rule": "AR Deduction",
+        "goal": "DP:FP = FR:DR",
+        "expression": "eqratio d p f p f r d r",
+        "parents": [
+          7,
+          9,
+          20,
+          32,
+          42,
+          49,
+          50
+        ],
+        "initial_refs": [
+          "C7",
+          "C8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DP:FP = FR:DR",
+        "stored_rule": null
+      },
+      {
+        "step": 52,
+        "rule": "r71 Resolution of ratios",
+        "goal": "DF:DF = DR:FP",
+        "expression": "eqratio d f d f d r f p",
+        "parents": [
+          51
+        ],
+        "initial_refs": [
+          "C5",
+          "C6",
+          "N35"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DF:DF = DR:FP",
+        "stored_rule": null
+      },
+      {
+        "step": 53,
+        "rule": "AR Deduction",
+        "goal": "DR:FR = HP:EP",
+        "expression": "eqratio d r f r h p e p",
+        "parents": [
+          7,
+          9,
+          20,
+          32,
+          42,
+          49
+        ],
+        "initial_refs": [
+          "C7",
+          "C8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DR:FR = HP:EP",
+        "stored_rule": null
+      },
+      {
+        "step": 54,
+        "rule": "r71 Resolution of ratios",
+        "goal": "DF:DR = EH:HP",
+        "expression": "eqratio d f d r e h h p",
+        "parents": [
+          53
+        ],
+        "initial_refs": [
+          "C6",
+          "C14",
+          "N36"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DF:DR = EH:HP",
+        "stored_rule": null
+      },
+      {
+        "step": 55,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AB,BC) = ∠(AD,DH)",
+        "expression": "eqangle a b b c a d d h",
+        "parents": [
+          4
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,BC) = ∠(AD,DH)",
+        "stored_rule": null
+      },
+      {
+        "step": 56,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BG ∥ CG",
+        "expression": "para b g c g",
+        "parents": [],
+        "initial_refs": [
+          "C12",
+          "N12",
+          "N15",
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BG ∥ CG",
+        "stored_rule": null
+      },
+      {
+        "step": 57,
+        "rule": "AR Deduction",
+        "goal": "CG ∥ CF",
+        "expression": "para c g c f",
+        "parents": [
+          13,
+          24,
+          14,
+          56
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CG ∥ CF",
+        "stored_rule": null
+      },
+      {
+        "step": 58,
+        "rule": "r28 Overlapping parallels",
+        "goal": "C, F, G are collinear",
+        "expression": "coll c f g",
+        "parents": [
+          57
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "C, F, G are collinear",
+        "stored_rule": null
+      },
+      {
+        "step": 59,
+        "rule": "r82 Parallel from collinear",
+        "goal": "FG ∥ CF",
+        "expression": "para f g c f",
+        "parents": [
+          58
+        ],
+        "initial_refs": [
+          "N14",
+          "N16",
+          "N38"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "FG ∥ CF",
+        "stored_rule": null
+      },
+      {
+        "step": 60,
+        "rule": "AR Deduction",
+        "goal": "∠(DG,DH) = ∠(DG,FG)",
+        "expression": "eqangle d g d h d g f g",
+        "parents": [
+          55,
+          1,
+          13,
+          24,
+          59
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(DG,DH) = ∠(DG,FG)",
+        "stored_rule": null
+      },
+      {
+        "step": 61,
+        "rule": "AR Deduction",
+        "goal": "DG:DG = FG:DH",
+        "expression": "eqratio d g d g f g d h",
+        "parents": [
+          5
+        ],
+        "initial_refs": [
+          "C0",
+          "C3",
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DG:DG = FG:DH",
+        "stored_rule": null
+      },
+      {
+        "step": 62,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲DFG ≅ ▲GHD",
+        "expression": "simtri d f g g h d",
+        "parents": [
+          60,
+          61
+        ],
+        "initial_refs": [
+          "N37"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲DFG ≅ ▲GHD",
+        "stored_rule": null
+      },
+      {
+        "step": 63,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "DF:FG = GH:DH",
+        "expression": "eqratio d f f g g h d h",
+        "parents": [
+          62
+        ],
+        "initial_refs": [
+          "N37"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DF:FG = GH:DH",
+        "stored_rule": null
+      },
+      {
+        "step": 64,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(DF,FG) = ∠(GH,DH)",
+        "expression": "eqangle d f f g g h d h",
+        "parents": [
+          62
+        ],
+        "initial_refs": [
+          "N37"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(DF,FG) = ∠(GH,DH)",
+        "stored_rule": null
+      },
+      {
+        "step": 65,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DF ∥ DP",
+        "expression": "para d f d p",
+        "parents": [],
+        "initial_refs": [
+          "C5",
+          "N23",
+          "N24",
+          "N25"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DF ∥ DP",
+        "stored_rule": null
+      },
+      {
+        "step": 66,
+        "rule": "r82 Parallel from collinear",
+        "goal": "ER ∥ EG",
+        "expression": "para e r e g",
+        "parents": [],
+        "initial_refs": [
+          "C15",
+          "N30",
+          "N31",
+          "N32"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "ER ∥ EG",
+        "stored_rule": null
+      },
+      {
+        "step": 67,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DF ∥ DR",
+        "expression": "para d f d r",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N23",
+          "N33",
+          "N34"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "DF ∥ DR",
+        "stored_rule": null
+      },
+      {
+        "step": 68,
+        "rule": "AR Deduction",
+        "goal": "FP ∥ FR",
+        "expression": "para f p f r",
+        "parents": [
+          65,
+          67,
+          46,
+          37
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "FP ∥ FR",
+        "stored_rule": null
+      },
+      {
+        "step": 69,
+        "rule": "r28 Overlapping parallels",
+        "goal": "F, P, R are collinear",
+        "expression": "coll f p r",
+        "parents": [
+          68
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "F, P, R are collinear",
+        "stored_rule": null
+      },
+      {
+        "step": 70,
+        "rule": "r82 Parallel from collinear",
+        "goal": "FP ∥ PR",
+        "expression": "para f p p r",
+        "parents": [
+          69
+        ],
+        "initial_refs": [
+          "N25",
+          "N34",
+          "N40"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "FP ∥ PR",
+        "stored_rule": null
+      },
+      {
+        "step": 71,
+        "rule": "AR Deduction",
+        "goal": "∠(EG,GH) = ∠(ER,PR)",
+        "expression": "eqangle e g g h e r p r",
+        "parents": [
+          55,
+          64,
+          1,
+          13,
+          24,
+          65,
+          66,
+          59,
+          37,
+          70
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(EG,GH) = ∠(ER,PR)",
+        "stored_rule": null
+      },
+      {
+        "step": 72,
+        "rule": "r82 Parallel from collinear",
+        "goal": "EP ∥ EH",
+        "expression": "para e p e h",
+        "parents": [],
+        "initial_refs": [
+          "C14",
+          "N26",
+          "N27",
+          "N28"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "EP ∥ EH",
+        "stored_rule": null
+      },
+      {
+        "step": 73,
+        "rule": "AR Deduction",
+        "goal": "∠(EH,GH) = ∠(EP,PR)",
+        "expression": "eqangle e h g h e p p r",
+        "parents": [
+          55,
+          64,
+          1,
+          13,
+          24,
+          65,
+          72,
+          59,
+          37,
+          70
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(EH,GH) = ∠(EP,PR)",
+        "stored_rule": null
+      },
+      {
+        "step": 74,
+        "rule": "r34 AA Similarity of triangles (Direct)",
+        "goal": "▲EGH ≅ ▲ERP",
+        "expression": "simtri e g h e r p",
+        "parents": [
+          71,
+          73
+        ],
+        "initial_refs": [
+          "N39"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲EGH ≅ ▲ERP",
+        "stored_rule": null
+      },
+      {
+        "step": 75,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "EH:EP = GH:PR",
+        "expression": "eqratio e h e p g h p r",
+        "parents": [
+          74
+        ],
+        "initial_refs": [
+          "N39"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "EH:EP = GH:PR",
+        "stored_rule": null
+      },
+      {
+        "step": 76,
+        "rule": "AR Deduction",
+        "goal": "PR = DP",
+        "expression": "cong p r d p",
+        "parents": [
+          5,
+          52,
+          54,
+          63,
+          50,
+          75
+        ],
+        "initial_refs": [
+          "C0",
+          "C3",
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "PR = DP",
+        "stored_rule": null
+      },
+      {
+        "step": 77,
+        "rule": "AR Deduction",
+        "goal": "PR = FR",
+        "expression": "cong p r f r",
+        "parents": [
+          5,
+          7,
+          9,
+          20,
+          32,
+          42,
+          54,
+          63,
+          49,
+          75
+        ],
+        "initial_refs": [
+          "C0",
+          "C7",
+          "C8",
+          "C3",
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "PR = FR",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      0,
+      1,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      17,
+      24,
+      25,
+      29,
+      36,
+      37,
+      39,
+      44,
+      46,
+      56,
+      59,
+      65,
+      66,
+      67,
+      70,
+      72
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 189.23
+}

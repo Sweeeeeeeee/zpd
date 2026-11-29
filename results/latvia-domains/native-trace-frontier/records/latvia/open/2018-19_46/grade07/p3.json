@@ -1,0 +1,256 @@
+{
+  "inputs": {
+    "name": "latvia/open/2018-19_46/grade07/p3",
+    "cpu": 5,
+    "native_record_sha256": "66ee54ae21ec0e45cfc9a86417544c6982d478a0a43d40728bdfa0bfe1bc372e",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "c9c10b094803d46a7e0d0db6468fac6a6741069bd894df53126ac335396bb0ee",
+    "native_proof_sha256": "4b6dc61c3449e809db73bd0320293d639724c5d7fdc44589e9883f32f567e95a",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.0,
+    "graph_size": 671,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AI ∥ AM",
+        "expression": "para a i a m",
+        "parents": [],
+        "initial_refs": [
+          "C3",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AI ∥ AM",
+        "stored_rule": "r82"
+      },
+      {
+        "step": 1,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AP ∥ AD",
+        "expression": "para a p a d",
+        "parents": [],
+        "initial_refs": [
+          "C4",
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AP ∥ AD",
+        "stored_rule": "r82"
+      },
+      {
+        "step": 2,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,AM) = ∠(AM,AP)",
+        "expression": "eqangle a b a m a m a p",
+        "parents": [
+          0,
+          1
+        ],
+        "initial_refs": [
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,AM) = ∠(AM,AP)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 3,
+        "rule": "AR Deduction",
+        "goal": "AB:AM = AP:AM",
+        "expression": "eqratio a b a m a p a m",
+        "parents": [],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB:AM = AP:AM",
+        "stored_rule": "r79"
+      },
+      {
+        "step": 4,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ABM ≅ ▲APM",
+        "expression": "simtrir a b m a p m",
+        "parents": [
+          2,
+          3
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ABM ≅ ▲APM",
+        "stored_rule": "r63"
+      },
+      {
+        "step": 5,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AB:AP = BM:MP",
+        "expression": "eqratio a b a p b m m p",
+        "parents": [
+          4
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB:AP = BM:MP",
+        "stored_rule": null
+      },
+      {
+        "step": 6,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AP ∥ DP",
+        "expression": "para a p d p",
+        "parents": [],
+        "initial_refs": [
+          "C4",
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AP ∥ DP",
+        "stored_rule": "r82"
+      },
+      {
+        "step": 7,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DJ ∥ DM",
+        "expression": "para d j d m",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N8",
+          "N9",
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "DJ ∥ DM",
+        "stored_rule": "r82"
+      },
+      {
+        "step": 8,
+        "rule": "AR Deduction",
+        "goal": "∠(CD,DM) = ∠(DM,DP)",
+        "expression": "eqangle c d d m d m d p",
+        "parents": [
+          1,
+          6,
+          7
+        ],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(CD,DM) = ∠(DM,DP)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 9,
+        "rule": "AR Deduction",
+        "goal": "CD:DM = DP:DM",
+        "expression": "eqratio c d d m d p d m",
+        "parents": [],
+        "initial_refs": [
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "CD:DM = DP:DM",
+        "stored_rule": "r79"
+      },
+      {
+        "step": 10,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲CDM ≅ ▲PDM",
+        "expression": "simtrir c d m p d m",
+        "parents": [
+          8,
+          9
+        ],
+        "initial_refs": [
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲CDM ≅ ▲PDM",
+        "stored_rule": "r63"
+      },
+      {
+        "step": 11,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "CD:CM = DP:MP",
+        "expression": "eqratio c d c m d p m p",
+        "parents": [
+          10
+        ],
+        "initial_refs": [
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CD:CM = DP:MP",
+        "stored_rule": null
+      },
+      {
+        "step": 12,
+        "rule": "AR Deduction",
+        "goal": "CM = BM",
+        "expression": "cong c m b m",
+        "parents": [
+          5,
+          11
+        ],
+        "initial_refs": [
+          "C0",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CM = BM",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      5,
+      11
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 202.0
+}

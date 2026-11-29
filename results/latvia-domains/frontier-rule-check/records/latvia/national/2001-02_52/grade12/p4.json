@@ -1,0 +1,105 @@
+{
+  "inputs": {
+    "name": "latvia/national/2001-02_52/grade12/p4",
+    "cpu": 5,
+    "state_sha256": "e56980f2dc840c40a093b813a45f2ac759416d2af203e0a4c4a2d4adab032c62",
+    "code_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "protocol_sha256": "fb90aa325bd5a47029160451c02f53683aa315a510ca3554ef6cd972841df3f5"
+  },
+  "result": {
+    "outcome": "time_limit",
+    "elapsed_s": 60.002,
+    "rule": "r52",
+    "step": 12,
+    "check": {
+      "target": "∠(AA₁,A₁C) = ∠(BB₁,BC)",
+      "already_available": false,
+      "points": [
+        "a",
+        "a1",
+        "b",
+        "b1",
+        "c"
+      ],
+      "candidates": 1,
+      "inspected": 1,
+      "valid": {
+        "mapping": {
+          "B": "a1",
+          "A": "a",
+          "C": "c",
+          "Q": "b",
+          "P": "b1",
+          "R": "c"
+        },
+        "premises": [
+          "▲AA₁C ≅ ▲B₁BC",
+          "A ≠ A₁",
+          "A ≠ C",
+          "A₁ ≠ C",
+          "B ≠ B₁",
+          "B₁ ≠ C",
+          "B ≠ C"
+        ]
+      },
+      "closest": {
+        "mapping": {
+          "B": "a1",
+          "A": "a",
+          "C": "c",
+          "Q": "b",
+          "P": "b1",
+          "R": "c"
+        },
+        "missing": [],
+        "premises": [
+          "▲AA₁C ≅ ▲B₁BC",
+          "A ≠ A₁",
+          "A ≠ C",
+          "A₁ ≠ C",
+          "B ≠ B₁",
+          "B₁ ≠ C",
+          "B ≠ C"
+        ]
+      },
+      "matcher": {
+        "outcome": "returned",
+        "total": 12,
+        "matched": 1,
+        "premises": [
+          [
+            "A ≠ A₁",
+            "A ≠ C",
+            "A₁ ≠ C",
+            "B ≠ B₁",
+            "B ≠ C",
+            "B₁ ≠ C",
+            "▲AA₁C ≅ ▲B₁BC"
+          ]
+        ]
+      },
+      "rule_premises": [
+        "simtri A B C P Q R",
+        "diff A B",
+        "diff A C",
+        "diff B C",
+        "diff P Q",
+        "diff P R",
+        "diff Q R"
+      ],
+      "rule_conclusions": [
+        "eqangle B A B C Q P Q R",
+        "eqangle A B A C P Q P R",
+        "eqangle A C B C P R Q R",
+        "eqratio B A B C Q P Q R",
+        "eqratio B C A C Q R P R"
+      ],
+      "explicit_status": "witness",
+      "graph_sizes": [
+        624,
+        624
+      ]
+    }
+  },
+  "peak_mib": 201.09
+}

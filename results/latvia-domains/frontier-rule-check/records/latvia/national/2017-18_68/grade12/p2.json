@@ -1,0 +1,64 @@
+{
+  "inputs": {
+    "name": "latvia/national/2017-18_68/grade12/p2",
+    "cpu": 9,
+    "state_sha256": "110f5111c26ef6cb563e1fd26b231907a11221a22b4300f7b7512072910e622c",
+    "code_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "protocol_sha256": "fb90aa325bd5a47029160451c02f53683aa315a510ca3554ef6cd972841df3f5"
+  },
+  "result": {
+    "outcome": "TypeError: unhashable type: 'LineMerge'",
+    "elapsed_s": 0.521,
+    "rule": "r82",
+    "step": 0,
+    "check": {
+      "target": "AC ∥ AH",
+      "already_available": false,
+      "points": [
+        "a",
+        "c",
+        "h"
+      ],
+      "candidates": 1,
+      "inspected": 1,
+      "valid": {
+        "mapping": {
+          "A": "c",
+          "B": "a",
+          "C": "h"
+        },
+        "premises": [
+          "A, C, H are collinear"
+        ]
+      },
+      "closest": {
+        "mapping": {
+          "A": "c",
+          "B": "a",
+          "C": "h"
+        },
+        "missing": [],
+        "premises": [
+          "A, C, H are collinear"
+        ]
+      },
+      "matcher": {
+        "outcome": "exception",
+        "exception": "TypeError: unhashable type: 'LineMerge'"
+      },
+      "rule_premises": [
+        "coll A B C"
+      ],
+      "rule_conclusions": [
+        "para A B B C",
+        "para A B A C"
+      ],
+      "explicit_status": "witness",
+      "graph_sizes": [
+        249,
+        249
+      ]
+    }
+  },
+  "peak_mib": 189.3
+}

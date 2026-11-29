@@ -1,0 +1,626 @@
+{
+  "inputs": {
+    "name": "latvia/open/1988-89_16/grade08/p4",
+    "cpu": 5,
+    "native_record_sha256": "2f3d3fc7698a1114dc5f6836fa9344fce7bb406a8d0089bfca6f7e64f5a8b1f9",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "b7fec51372449512483a9163c79ff1aece95dc1fab466f1ee4f92ca483a665c3",
+    "native_proof_sha256": "a08d49ccf7c87e4a2456b67eee642399690f2b7e9e9f64a2977bde390241a99a",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.001,
+    "graph_size": 6881,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "AR Deduction",
+        "goal": "AW₂:C₂W₂ = C₂W₂:AW₂",
+        "expression": "eqratio a w2 c2 w2 c2 w2 a w2",
+        "parents": [],
+        "initial_refs": [
+          "C4",
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AW₂:C₂W₂ = C₂W₂:AW₂",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 1,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AC₂W₂ ≅ ▲C₂AW₂",
+        "expression": "simtrir a c2 w2 c2 a w2",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲AC₂W₂ ≅ ▲C₂AW₂",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 2,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AC₂,AW₂) = ∠(C₂W₂,AC₂)",
+        "expression": "eqangle a c2 a w2 c2 w2 a c2",
+        "parents": [
+          1
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AC₂,AW₂) = ∠(C₂W₂,AC₂)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 3,
+        "rule": "AR Deduction",
+        "goal": "AW₃:C₃W₃ = C₃W₃:AW₃",
+        "expression": "eqratio a w3 c3 w3 c3 w3 a w3",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AW₃:C₃W₃ = C₃W₃:AW₃",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 4,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AC₃W₃ ≅ ▲C₃AW₃",
+        "expression": "simtrir a c3 w3 c3 a w3",
+        "parents": [
+          3
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲AC₃W₃ ≅ ▲C₃AW₃",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 5,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AC₃,AW₃) = ∠(C₃W₃,AC₃)",
+        "expression": "eqangle a c3 a w3 c3 w3 a c3",
+        "parents": [
+          4
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AC₃,AW₃) = ∠(C₃W₃,AC₃)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 6,
+        "rule": "AR Deduction",
+        "goal": "B₂W₂:C₂W₂ = C₂W₂:B₂W₂",
+        "expression": "eqratio b2 w2 c2 w2 c2 w2 b2 w2",
+        "parents": [],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "B₂W₂:C₂W₂ = C₂W₂:B₂W₂",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 7,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲B₂C₂W₂ ≅ ▲C₂B₂W₂",
+        "expression": "simtrir b2 c2 w2 c2 b2 w2",
+        "parents": [
+          6
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲B₂C₂W₂ ≅ ▲C₂B₂W₂",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 8,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(B₂C₂,B₂W₂) = ∠(C₂W₂,B₂C₂)",
+        "expression": "eqangle b2 c2 b2 w2 c2 w2 b2 c2",
+        "parents": [
+          7
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(B₂C₂,B₂W₂) = ∠(C₂W₂,B₂C₂)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 9,
+        "rule": "AR Deduction",
+        "goal": "B₃W₃:C₃W₃ = C₃W₃:B₃W₃",
+        "expression": "eqratio b3 w3 c3 w3 c3 w3 b3 w3",
+        "parents": [],
+        "initial_refs": [
+          "C7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "B₃W₃:C₃W₃ = C₃W₃:B₃W₃",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 10,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲B₃C₃W₃ ≅ ▲C₃B₃W₃",
+        "expression": "simtrir b3 c3 w3 c3 b3 w3",
+        "parents": [
+          9
+        ],
+        "initial_refs": [
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲B₃C₃W₃ ≅ ▲C₃B₃W₃",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 11,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(B₃C₃,B₃W₃) = ∠(C₃W₃,B₃C₃)",
+        "expression": "eqangle b3 c3 b3 w3 c3 w3 b3 c3",
+        "parents": [
+          10
+        ],
+        "initial_refs": [
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(B₃C₃,B₃W₃) = ∠(C₃W₃,B₃C₃)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 12,
+        "rule": "r82 Parallel from collinear",
+        "goal": "B₂O ∥ B₁O",
+        "expression": "para b2 o b1 o",
+        "parents": [],
+        "initial_refs": [
+          "C8",
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "B₂O ∥ B₁O",
+        "stored_rule": null
+      },
+      {
+        "step": 13,
+        "rule": "r82 Parallel from collinear",
+        "goal": "B₂O ∥ B₂C₂",
+        "expression": "para b2 o b2 c2",
+        "parents": [],
+        "initial_refs": [
+          "C9",
+          "N7",
+          "N6",
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "B₂O ∥ B₂C₂",
+        "stored_rule": null
+      },
+      {
+        "step": 14,
+        "rule": "r82 Parallel from collinear",
+        "goal": "B₃O ∥ B₁O",
+        "expression": "para b3 o b1 o",
+        "parents": [],
+        "initial_refs": [
+          "C10",
+          "N9",
+          "N5",
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "B₃O ∥ B₁O",
+        "stored_rule": null
+      },
+      {
+        "step": 15,
+        "rule": "r82 Parallel from collinear",
+        "goal": "C₃O ∥ B₃C₃",
+        "expression": "para c3 o b3 c3",
+        "parents": [],
+        "initial_refs": [
+          "C11",
+          "N11",
+          "N10",
+          "N12"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "C₃O ∥ B₃C₃",
+        "stored_rule": null
+      },
+      {
+        "step": 16,
+        "rule": "r82 Parallel from collinear",
+        "goal": "C₃O ∥ B₃O",
+        "expression": "para c3 o b3 o",
+        "parents": [],
+        "initial_refs": [
+          "C11",
+          "N11",
+          "N10",
+          "N12"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "C₃O ∥ B₃O",
+        "stored_rule": null
+      },
+      {
+        "step": 17,
+        "rule": "AR Deduction",
+        "goal": "AI₂ ∥ AI₃",
+        "expression": "para a i2 a i3",
+        "parents": [
+          2,
+          5,
+          8,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "initial_refs": [
+          "C0",
+          "C1",
+          "C2",
+          "C3",
+          "C12",
+          "C13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AI₂ ∥ AI₃",
+        "stored_rule": null
+      },
+      {
+        "step": 18,
+        "rule": "r28 Overlapping parallels",
+        "goal": "A, I₂, I₃ are collinear",
+        "expression": "coll a i2 i3",
+        "parents": [
+          17
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "A, I₂, I₃ are collinear",
+        "stored_rule": null
+      },
+      {
+        "step": 19,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AI₂ ∥ I₂I₃",
+        "expression": "para a i2 i2 i3",
+        "parents": [
+          18
+        ],
+        "initial_refs": [
+          "N13",
+          "N14",
+          "N15"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AI₂ ∥ I₂I₃",
+        "stored_rule": null
+      },
+      {
+        "step": 20,
+        "rule": "AR Deduction",
+        "goal": "AW₁:C₁W₁ = C₁W₁:AW₁",
+        "expression": "eqratio a w1 c1 w1 c1 w1 a w1",
+        "parents": [],
+        "initial_refs": [
+          "C16",
+          "C17"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AW₁:C₁W₁ = C₁W₁:AW₁",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 21,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲AC₁W₁ ≅ ▲C₁AW₁",
+        "expression": "simtrir a c1 w1 c1 a w1",
+        "parents": [
+          20
+        ],
+        "initial_refs": [
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲AC₁W₁ ≅ ▲C₁AW₁",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 22,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AC₁,AW₁) = ∠(C₁W₁,AC₁)",
+        "expression": "eqangle a c1 a w1 c1 w1 a c1",
+        "parents": [
+          21
+        ],
+        "initial_refs": [
+          "N16"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AC₁,AW₁) = ∠(C₁W₁,AC₁)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 23,
+        "rule": "AR Deduction",
+        "goal": "B₁W₁:C₁W₁ = C₁W₁:B₁W₁",
+        "expression": "eqratio b1 w1 c1 w1 c1 w1 b1 w1",
+        "parents": [],
+        "initial_refs": [
+          "C17"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "B₁W₁:C₁W₁ = C₁W₁:B₁W₁",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 24,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲B₁C₁W₁ ≅ ▲C₁B₁W₁",
+        "expression": "simtrir b1 c1 w1 c1 b1 w1",
+        "parents": [
+          23
+        ],
+        "initial_refs": [
+          "N17"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲B₁C₁W₁ ≅ ▲C₁B₁W₁",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 25,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(B₁C₁,B₁W₁) = ∠(C₁W₁,B₁C₁)",
+        "expression": "eqangle b1 c1 b1 w1 c1 w1 b1 c1",
+        "parents": [
+          24
+        ],
+        "initial_refs": [
+          "N17"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(B₁C₁,B₁W₁) = ∠(C₁W₁,B₁C₁)",
+        "stored_rule": "r13"
+      },
+      {
+        "step": 26,
+        "rule": "r82 Parallel from collinear",
+        "goal": "C₁O ∥ B₁C₁",
+        "expression": "para c1 o b1 c1",
+        "parents": [],
+        "initial_refs": [
+          "C18",
+          "N18",
+          "N5",
+          "N19"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "C₁O ∥ B₁C₁",
+        "stored_rule": null
+      },
+      {
+        "step": 27,
+        "rule": "r82 Parallel from collinear",
+        "goal": "C₁O ∥ B₁O",
+        "expression": "para c1 o b1 o",
+        "parents": [],
+        "initial_refs": [
+          "C18",
+          "N18",
+          "N5",
+          "N19"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "C₁O ∥ B₁O",
+        "stored_rule": null
+      },
+      {
+        "step": 28,
+        "rule": "AR Deduction",
+        "goal": "AI₁ ∥ AI₃",
+        "expression": "para a i1 a i3",
+        "parents": [
+          22,
+          5,
+          25,
+          11,
+          14,
+          26,
+          27,
+          15,
+          16
+        ],
+        "initial_refs": [
+          "C14",
+          "C15",
+          "C2",
+          "C3",
+          "C19",
+          "C13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AI₁ ∥ AI₃",
+        "stored_rule": null
+      },
+      {
+        "step": 29,
+        "rule": "r28 Overlapping parallels",
+        "goal": "A, I₁, I₃ are collinear",
+        "expression": "coll a i1 i3",
+        "parents": [
+          28
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "A, I₁, I₃ are collinear",
+        "stored_rule": null
+      },
+      {
+        "step": 30,
+        "rule": "r82 Parallel from collinear",
+        "goal": "I₁I₃ ∥ AI₃",
+        "expression": "para i1 i3 a i3",
+        "parents": [
+          29
+        ],
+        "initial_refs": [
+          "N20",
+          "N14",
+          "N21"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "I₁I₃ ∥ AI₃",
+        "stored_rule": null
+      },
+      {
+        "step": 31,
+        "rule": "AR Deduction",
+        "goal": "I₁I₃ ∥ I₂I₃",
+        "expression": "para i1 i3 i2 i3",
+        "parents": [
+          2,
+          5,
+          8,
+          11,
+          19,
+          12,
+          13,
+          14,
+          15,
+          16,
+          30
+        ],
+        "initial_refs": [
+          "C0",
+          "C1",
+          "C2",
+          "C3",
+          "C12",
+          "C13"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "I₁I₃ ∥ I₂I₃",
+        "stored_rule": null
+      },
+      {
+        "step": 32,
+        "rule": "r28 Overlapping parallels",
+        "goal": "I₁, I₂, I₃ are collinear",
+        "expression": "coll i1 i2 i3",
+        "parents": [
+          31
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "I₁, I₂, I₃ are collinear",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      18,
+      29
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 390.67
+}

@@ -1,0 +1,189 @@
+{
+  "inputs": {
+    "name": "latvia/regional/2024-25_75/grade07/p3",
+    "cpu": 9,
+    "native_record_sha256": "5be1716ab7445675de2c7a4a93a051073d20c0e7c065b0c56c3be32f710f5ce1",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "30cbe37f66746c58163e757758fd8bb1aca221fe54ca86a6fe5e4913f2f81c75",
+    "native_proof_sha256": "16e3e94317c27239b1430706997880264746439369715ae14229b8611714e5af",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "engine_exception",
+    "exception": "TypeError: unhashable type: 'LineMerge'",
+    "elapsed_s": 2.185,
+    "graph_size": 558,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "AR Deduction",
+        "goal": "CT₁:CW = CW:CT₁",
+        "expression": "eqratio c t1 c w c w c t1",
+        "parents": [],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "CT₁:CW = CW:CT₁",
+        "stored_rule": null
+      },
+      {
+        "step": 1,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲CT₁W ≅ ▲CWT₁",
+        "expression": "simtrir c t1 w c w t1",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲CT₁W ≅ ▲CWT₁",
+        "stored_rule": null
+      },
+      {
+        "step": 2,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(CT₁,T₁W) = ∠(T₁W,CW)",
+        "expression": "eqangle c t1 t1 w t1 w c w",
+        "parents": [
+          1
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CT₁,T₁W) = ∠(T₁W,CW)",
+        "stored_rule": null
+      },
+      {
+        "step": 3,
+        "rule": "AR Deduction",
+        "goal": "CV:CV₁ = CV₁:CV",
+        "expression": "eqratio c v c v1 c v1 c v",
+        "parents": [],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "CV:CV₁ = CV₁:CV",
+        "stored_rule": null
+      },
+      {
+        "step": 4,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲CVV₁ ≅ ▲CV₁V",
+        "expression": "simtrir c v v1 c v1 v",
+        "parents": [
+          3
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲CVV₁ ≅ ▲CV₁V",
+        "stored_rule": null
+      },
+      {
+        "step": 5,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(CV,VV₁) = ∠(VV₁,CV₁)",
+        "expression": "eqangle c v v v1 v v1 c v1",
+        "parents": [
+          4
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(CV,VV₁) = ∠(VV₁,CV₁)",
+        "stored_rule": null
+      },
+      {
+        "step": 6,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AB ∥ BN",
+        "expression": "para a b b n",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "N2",
+          "N3",
+          "N4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AB ∥ BN",
+        "stored_rule": null
+      },
+      {
+        "step": 7,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AC ∥ CM",
+        "expression": "para a c c m",
+        "parents": [],
+        "initial_refs": [
+          "C7",
+          "N5",
+          "N6",
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AC ∥ CM",
+        "stored_rule": null
+      },
+      {
+        "step": 8,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,BC) = ∠(BC,AC)",
+        "expression": "eqangle a b b c b c a c",
+        "parents": [
+          2,
+          5,
+          6,
+          7
+        ],
+        "initial_refs": [
+          "C0",
+          "C1",
+          "C2",
+          "C4",
+          "C8",
+          "C9",
+          "C10",
+          "C11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,BC) = ∠(BC,AC)",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      1,
+      4
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 193.71
+}

@@ -1,0 +1,51 @@
+{
+  "source_sha256": "c883d1370a947d7cea9823152dc773483cccf2588aa31dfe5e875ea1f0e4dcb9",
+  "assumptions": [
+    "A, B, X are collinear",
+    "A, C, O are collinear",
+    "B, C, Y are collinear",
+    "BO = AO",
+    "CO = AO",
+    "∠(AO,OX) = ∠(OX,BO)",
+    "∠(BO,OY) = ∠(OY,CO)"
+  ],
+  "goals": {
+    "OX ⟂ OY": false
+  },
+  "chain": [
+    {
+      "fact": "∠(BO,OX) = ∠(OX,CO)",
+      "expression": "eqangle b o o x o x c o",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AC ∥ AO",
+          "origin": "source 1 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "AC ∥ CO",
+          "origin": "source 1 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "∠(AO,OX) = ∠(OX,BO)",
+          "origin": "source 5",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    }
+  ],
+  "unresolved": {
+    "OX ⟂ OY": {
+      "why": "AR Deduction",
+      "missing_parents": []
+    }
+  },
+  "cycles": [
+    [
+      "∠(BO,OX) = ∠(OX,CO)"
+    ]
+  ]
+}

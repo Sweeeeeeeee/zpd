@@ -1,0 +1,207 @@
+{
+  "inputs": {
+    "name": "latvia/regional/2016-17_67/grade07/p4",
+    "cpu": 5,
+    "native_record_sha256": "2bd8ad79077afe82d81efd271f4b34bbc711604ad32606ca8dab51d6d5ab2b07",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "522cd27d4e7a6656bed496bd55d6bbfafd5cce0cc562c08bfa732d036b2cb77c",
+    "native_proof_sha256": "c38a99576199f92ece8021bef2510ba91d6462ce3ae23e80a77863eabd01ac39",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "engine_exception",
+    "exception": "TypeError: unhashable type: 'LineMerge'",
+    "elapsed_s": 21.62,
+    "graph_size": 831,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BX ∥ BD",
+        "expression": "para b x b d",
+        "parents": [],
+        "initial_refs": [
+          "C1",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BX ∥ BD",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 1,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BX ∥ DX",
+        "expression": "para b x d x",
+        "parents": [],
+        "initial_refs": [
+          "C1",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BX ∥ DX",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 2,
+        "rule": "r82 Parallel from collinear",
+        "goal": "DX ∥ FX",
+        "expression": "para d x f x",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "N4",
+          "N3",
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "DX ∥ FX",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 3,
+        "rule": "AR Deduction",
+        "goal": "∠(AX,DX) = ∠(FX,AX)",
+        "expression": "eqangle a x d x f x a x",
+        "parents": [
+          0,
+          1,
+          2
+        ],
+        "initial_refs": [
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AX,DX) = ∠(FX,AX)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 4,
+        "rule": "AR Deduction",
+        "goal": "AX:AX = FX:DX",
+        "expression": "eqratio a x a x f x d x",
+        "parents": [],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AX:AX = FX:DX",
+        "stored_rule": null
+      },
+      {
+        "step": 5,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ADX ≅ ▲AFX",
+        "expression": "simtrir a d x a f x",
+        "parents": [
+          3,
+          4
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲ADX ≅ ▲AFX",
+        "stored_rule": null
+      },
+      {
+        "step": 6,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AD,AX) = ∠(AX,AF)",
+        "expression": "eqangle a d a x a x a f",
+        "parents": [
+          5
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AD,AX) = ∠(AX,AF)",
+        "stored_rule": null
+      },
+      {
+        "step": 7,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AC ∥ AD",
+        "expression": "para a c a d",
+        "parents": [],
+        "initial_refs": [
+          "C5",
+          "N6",
+          "N7",
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "AC ∥ AD",
+        "stored_rule": null
+      },
+      {
+        "step": 8,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BC ∥ BE",
+        "expression": "para b c b e",
+        "parents": [],
+        "initial_refs": [
+          "C7",
+          "N9",
+          "N10",
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": true,
+        "python_spelling": "BC ∥ BE",
+        "stored_rule": null
+      },
+      {
+        "step": 9,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,AF) = ∠(EF,BE)",
+        "expression": "eqangle a b a f e f b e",
+        "parents": [
+          6,
+          7,
+          8
+        ],
+        "initial_refs": [
+          "C0",
+          "C6",
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB,AF) = ∠(EF,BE)",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      5
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 192.31
+}

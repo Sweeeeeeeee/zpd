@@ -1,0 +1,69 @@
+{
+  "inputs": {
+    "name": "latvia/regional/1997-98_48/grade10/p4",
+    "cpu": 9,
+    "state_sha256": "983c684a0b4b171e259776474c392400c702c1d93929b3ca131c5002004b14e0",
+    "code_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "protocol_sha256": "fb90aa325bd5a47029160451c02f53683aa315a510ca3554ef6cd972841df3f5"
+  },
+  "result": {
+    "outcome": "TypeError: unhashable type: 'LineMerge'",
+    "elapsed_s": 0.039,
+    "rule": "r56",
+    "step": 0,
+    "check": {
+      "target": "C, D, N are collinear",
+      "already_available": false,
+      "points": [
+        "c",
+        "d",
+        "n"
+      ],
+      "candidates": 5,
+      "inspected": 5,
+      "valid": {
+        "mapping": {
+          "M": "n",
+          "A": "c",
+          "B": "d"
+        },
+        "premises": [
+          "N is the midpoint of CD"
+        ]
+      },
+      "closest": {
+        "mapping": {
+          "M": "n",
+          "A": "c",
+          "B": "d"
+        },
+        "missing": [],
+        "premises": [
+          "N is the midpoint of CD"
+        ]
+      },
+      "matcher": {
+        "outcome": "returned",
+        "total": 2,
+        "matched": 1,
+        "premises": [
+          [
+            "N is the midpoint of CD"
+          ]
+        ]
+      },
+      "rule_premises": [
+        "midp M A B"
+      ],
+      "rule_conclusions": [
+        "coll M A B"
+      ],
+      "explicit_status": "witness",
+      "graph_sizes": [
+        54,
+        54
+      ]
+    }
+  },
+  "peak_mib": 185.64
+}

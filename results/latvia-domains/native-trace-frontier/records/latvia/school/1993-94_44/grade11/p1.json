@@ -1,0 +1,109 @@
+{
+  "inputs": {
+    "name": "latvia/school/1993-94_44/grade11/p1",
+    "cpu": 5,
+    "native_record_sha256": "45ce0876c3ac284d9fd1e83cd766a6e3483d52e097137537d6bc336d5072d4d2",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "479d4a073ad369e5c6d89f24397a38fd16bb0a08f9385941e9d4393dec357176",
+    "native_proof_sha256": "a9da3406dd42e1c08a095e7c63b19d2a7d2591172df0871fcf6c358916c087bd",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "exception": null,
+    "elapsed_s": 3.709,
+    "graph_size": 96,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BU ∥ BD",
+        "expression": "para b u b d",
+        "parents": [],
+        "initial_refs": [
+          "C1",
+          "N0",
+          "N1",
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "BU ∥ BD",
+        "stored_rule": "r82"
+      },
+      {
+        "step": 1,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,BD) = ∠(AC,CD)",
+        "expression": "eqangle a b b d a c c d",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,BD) = ∠(AC,CD)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 2,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "ABCD are cyclic",
+        "expression": "cyclic a b c d",
+        "parents": [
+          1
+        ],
+        "initial_refs": [
+          "N3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "ABCD are cyclic",
+        "stored_rule": "r04"
+      },
+      {
+        "step": 3,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(AC,AD) = ∠(BC,BD)",
+        "expression": "eqangle a c a d b c b d",
+        "parents": [
+          2
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AC,AD) = ∠(BC,BD)",
+        "stored_rule": "r03"
+      },
+      {
+        "step": 4,
+        "rule": "AR Deduction",
+        "goal": "∠(AC,BC) = ∠(AD,BD)",
+        "expression": "eqangle a c b c a d b d",
+        "parents": [
+          3
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AC,BC) = ∠(AD,BD)",
+        "stored_rule": "r03"
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [],
+    "all_available": true,
+    "reached_goals": [
+      "∠(AC,BC) = ∠(AD,BD)"
+    ]
+  },
+  "peak_mib": 186.51
+}

@@ -1,0 +1,31 @@
+{
+  "case": "latvia/national/2020-21_71/grade09/p4",
+  "formalization_sha256": "394220fc905e6bc3b04ddd6f273530f1364db8d934bd1fe13f6b88f6c67c1966",
+  "checker_sha256": "1e020df14d1a7a98ffc9dc580b0154fcb6353c08a269a8f8a3c4518a8bde1b5c",
+  "normalization": "I=(0,0), radius=1, U=A1=(1,0), V=B1, W=C1",
+  "parameter": "P(z)=((1-z^2)/(1+z^2),2z/(1+z^2)); V=P(s), W=P(t)",
+  "conditions": [
+    "s,t real and nonzero",
+    "s != t",
+    "1+s*t != 0"
+  ],
+  "tangent_determinant": "-2*(s - t)*(s*t + 1)/((s**2 + 1)*(t**2 + 1))",
+  "A": [
+    "-(s*t - 1)/(s*t + 1)",
+    "(s + t)/(s*t + 1)"
+  ],
+  "K": [
+    "-(s*t - 1)/(s*t + 1)",
+    "2*s/(s*t + 1)"
+  ],
+  "defining_residuals": {
+    "V_on_circle": "0",
+    "W_on_circle": "0",
+    "A_on_tangent_V": "0",
+    "A_on_tangent_W": "0",
+    "AK_parallel_BC": "0",
+    "K_on_UW": "0",
+    "VK_perpendicular_VU": "0"
+  },
+  "displaced_K_dot_product": "-2*s/(s**2 + 1)"
+}

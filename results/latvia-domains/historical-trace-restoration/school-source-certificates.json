@@ -1,0 +1,60 @@
+{
+  "checker_sha256": "1e020df14d1a7a98ffc9dc580b0154fcb6353c08a269a8f8a3c4518a8bde1b5c",
+  "cases": [
+    {
+      "case": "latvia/school/1999-00_50/grade09/p4",
+      "formalization_sha256": "99c05e6c68a9c2a1887188173c440e2466e07e1b8f0de74f50fced2352cf7bc4",
+      "goals": [
+        "cong i i1 i m",
+        "cong i i2 i m",
+        "cong i i3 i m"
+      ],
+      "parameters": [
+        "d=vertex-to-incenter distance > 0",
+        "0<t<1, t=tan(one quarter of the vertex angle)"
+      ],
+      "sine_half_angle": "2*t/(t**2 + 1)",
+      "cosine_half_angle": "(1 - t**2)/(t**2 + 1)",
+      "I": [
+        "d",
+        "0"
+      ],
+      "J": [
+        "d-d*sin(theta)",
+        "0"
+      ],
+      "residuals": {
+        "unit_direction": "0",
+        "M_is_foot": "0",
+        "K_is_foot": "0",
+        "IM_is_original_radius": "0",
+        "J_equal_distances_from_AM_and_MK": "0",
+        "IJ_squared_minus_IM_squared": "0"
+      },
+      "application": "Apply the same identity at A, B and C. Their perpendicular distances to the original triangle's sides equal its inradius.",
+      "branch": "The new center is on the interior axis between the vertex and the base; its inward distances to all three sides agree."
+    },
+    {
+      "case": "latvia/school/2015-16_66/grade07/p2",
+      "formalization_sha256": "4b594f14dd136611a3d06bb69683a68cf9112f3f38c9186daac2819cac182bc2",
+      "goals": [
+        "perp o x o y"
+      ],
+      "parameters": [
+        "OA=OB=OC=1 and C=-A",
+        "real t != 0, finite, so B is distinct from A and C"
+      ],
+      "reasons": [
+        "The internal bisector of each isosceles triangle goes to the midpoint of its opposite side.",
+        "The directions of the bisectors are u+v and v-u."
+      ],
+      "residuals": {
+        "unit_B": "0",
+        "X_on_AB_midpoint": "0",
+        "Y_on_BC_midpoint": "0",
+        "OX_dot_OY": "0"
+      },
+      "wrong_ray_parallel_dot_product": "1/(t**2 + 1)"
+    }
+  ]
+}

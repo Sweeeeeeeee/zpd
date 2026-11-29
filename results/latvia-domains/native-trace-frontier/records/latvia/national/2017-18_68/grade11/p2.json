@@ -1,0 +1,452 @@
+{
+  "inputs": {
+    "name": "latvia/national/2017-18_68/grade11/p2",
+    "cpu": 5,
+    "native_record_sha256": "bc856b138520b009c3bb41fb779de99795c1be2de5cf9cfec790e349cdb51047",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "696e97483a6d5baa64066d1322386f82fbe83ad9b15735d3edf8fcb76f11bc86",
+    "native_proof_sha256": "711a027f60b0cd29675227c47e37bb697271af30f51e63d043e878313fceaa44",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.0,
+    "graph_size": 606,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "B, C, H are collinear",
+        "expression": "coll b c h",
+        "parents": [],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "B, C, H are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 1,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "BC:BH = 2/1",
+        "expression": "rconst b c b h 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BC:BH = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 2,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "BC:CH = 2/1",
+        "expression": "rconst b c c h 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BC:CH = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 3,
+        "rule": "AR Deduction",
+        "goal": "AB:AC = BH:CH",
+        "expression": "eqratio a b a c b h c h",
+        "parents": [
+          1,
+          2
+        ],
+        "initial_refs": [
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB:AC = BH:CH",
+        "stored_rule": "AR:ratio"
+      },
+      {
+        "step": 4,
+        "rule": "r11 Bisector theorem I",
+        "goal": "∠(AB,AH) = ∠(AH,AC)",
+        "expression": "eqangle a b a h a h a c",
+        "parents": [
+          0,
+          3
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,AH) = ∠(AH,AC)",
+        "stored_rule": "r11"
+      },
+      {
+        "step": 5,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AC ∥ AE",
+        "expression": "para a c a e",
+        "parents": [],
+        "initial_refs": [
+          "C3",
+          "N2",
+          "N3",
+          "N4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AC ∥ AE",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 6,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AE ∥ CE",
+        "expression": "para a e c e",
+        "parents": [],
+        "initial_refs": [
+          "C3",
+          "N2",
+          "N3",
+          "N4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AE ∥ CE",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 7,
+        "rule": "r56 Properties of midpoint (coll)",
+        "goal": "E, H, O are collinear",
+        "expression": "coll e h o",
+        "parents": [],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "E, H, O are collinear",
+        "stored_rule": "r56"
+      },
+      {
+        "step": 8,
+        "rule": "r82 Parallel from collinear",
+        "goal": "EO ∥ EH",
+        "expression": "para e o e h",
+        "parents": [
+          7
+        ],
+        "initial_refs": [
+          "N5",
+          "N6",
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "EO ∥ EH",
+        "stored_rule": "r82"
+      },
+      {
+        "step": 9,
+        "rule": "r82 Parallel from collinear",
+        "goal": "EO ∥ HO",
+        "expression": "para e o h o",
+        "parents": [
+          7
+        ],
+        "initial_refs": [
+          "N5",
+          "N6",
+          "N7"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "EO ∥ HO",
+        "stored_rule": "r82"
+      },
+      {
+        "step": 10,
+        "rule": "AR Deduction",
+        "goal": "∠(AH,HO) = ∠(BC,CE)",
+        "expression": "eqangle a h h o b c c e",
+        "parents": [
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "initial_refs": [
+          "C2",
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AH,HO) = ∠(BC,CE)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 11,
+        "rule": "AR Deduction",
+        "goal": "AB:AC = AH:AH",
+        "expression": "eqratio a b a c a h a h",
+        "parents": [],
+        "initial_refs": [
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB:AC = AH:AH",
+        "stored_rule": "r79"
+      },
+      {
+        "step": 12,
+        "rule": "r63 SAS Similarity of triangles (Reverse)",
+        "goal": "▲ABH ≅ ▲ACH",
+        "expression": "simtrir a b h a c h",
+        "parents": [
+          4,
+          11
+        ],
+        "initial_refs": [
+          "N9"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ABH ≅ ▲ACH",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 13,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "∠(AH,BH) = ∠(CH,AH)",
+        "expression": "eqangle a h b h c h a h",
+        "parents": [
+          12
+        ],
+        "initial_refs": [
+          "N9"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AH,BH) = ∠(CH,AH)",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 14,
+        "rule": "r82 Parallel from collinear",
+        "goal": "CH ∥ BH",
+        "expression": "para c h b h",
+        "parents": [
+          0
+        ],
+        "initial_refs": [
+          "N10",
+          "N11",
+          "N12"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "CH ∥ BH",
+        "stored_rule": "r82"
+      },
+      {
+        "step": 15,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,AH) = ∠(CH,EH)",
+        "expression": "eqangle a b a h c h e h",
+        "parents": [
+          4,
+          13,
+          14
+        ],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,AH) = ∠(CH,EH)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 16,
+        "rule": "AR Deduction",
+        "goal": "∠(AH,BH) = ∠(EH,CE)",
+        "expression": "eqangle a h b h e h c e",
+        "parents": [
+          13,
+          5,
+          6,
+          14
+        ],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AH,BH) = ∠(EH,CE)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 17,
+        "rule": "r34 AA Similarity of triangles (Direct)",
+        "goal": "▲ABH ≅ ▲HCE",
+        "expression": "simtri a b h h c e",
+        "parents": [
+          15,
+          16
+        ],
+        "initial_refs": [
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ABH ≅ ▲HCE",
+        "stored_rule": "r34"
+      },
+      {
+        "step": 18,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AH:BH = EH:CE",
+        "expression": "eqratio a h b h e h c e",
+        "parents": [
+          17
+        ],
+        "initial_refs": [
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AH:BH = EH:CE",
+        "stored_rule": "r52"
+      },
+      {
+        "step": 19,
+        "rule": "r51 Midpoint splits in two",
+        "goal": "EH:HO = 2/1",
+        "expression": "rconst e h h o 2/1",
+        "parents": [],
+        "initial_refs": [
+          "C4"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "EH:HO = 2/1",
+        "stored_rule": null
+      },
+      {
+        "step": 20,
+        "rule": "AR Deduction",
+        "goal": "AH:BC = HO:CE",
+        "expression": "eqratio a h b c h o c e",
+        "parents": [
+          18,
+          1,
+          19
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AH:BC = HO:CE",
+        "stored_rule": null
+      },
+      {
+        "step": 21,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲AHO ≅ ▲BCE",
+        "expression": "simtri a h o b c e",
+        "parents": [
+          10,
+          20
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "▲AHO ≅ ▲BCE",
+        "stored_rule": null
+      },
+      {
+        "step": 22,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AO,HO) = ∠(BE,CE)",
+        "expression": "eqangle a o h o b e c e",
+        "parents": [
+          21
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AO,HO) = ∠(BE,CE)",
+        "stored_rule": null
+      },
+      {
+        "step": 23,
+        "rule": "AR Deduction",
+        "goal": "AO ⟂ BE",
+        "expression": "perp a o b e",
+        "parents": [
+          22,
+          5,
+          6,
+          8,
+          9
+        ],
+        "initial_refs": [
+          "C5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AO ⟂ BE",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      1,
+      2,
+      19
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 201.71
+}

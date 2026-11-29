@@ -1,0 +1,552 @@
+{
+  "inputs": {
+    "name": "latvia/national/2001-02_52/grade12/p4",
+    "cpu": 5,
+    "native_record_sha256": "c58cdab3ec701d198b0e7894ba839f6d5db71ccefc2c9b9ff8160af16791bc44",
+    "original_manifest_sha256": "b8dbc80c6356ba613108593cdd92f5fdbfb3608e13221f82136969169ec711f7",
+    "problem_sha256": "d6845f09ace12b64ea8fe8c802a9dc72931ca7f37764d36f0d639c2f91d1ce0c",
+    "native_proof_sha256": "521c14242d7928f734fb1f5c7d43e918cf807c92bc686cde5a1608347da1143b",
+    "protocol_sha256": "d3986c2a9ead88b723cde9f52a554d841722d546d596aa8d32aa2e951026a1a9",
+    "augmented": false
+  },
+  "result": {
+    "outcome": "time_limit",
+    "exception": null,
+    "elapsed_s": 60.002,
+    "graph_size": 624,
+    "steps": [
+      {
+        "step": 0,
+        "rule": "AR Deduction",
+        "goal": "∠(AC,A₁C) = ∠(B₁C,BC)",
+        "expression": "eqangle a c a1 c b1 c b c",
+        "parents": [],
+        "initial_refs": [
+          "C0",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AC,A₁C) = ∠(B₁C,BC)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 1,
+        "rule": "AR Deduction",
+        "goal": "∠(AB₁,AC) = ∠(AC,B₁C)",
+        "expression": "eqangle a b1 a c a c b1 c",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB₁,AC) = ∠(AC,B₁C)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 2,
+        "rule": "AR Deduction",
+        "goal": "∠(AB₁,AC) = ∠(B₁C,AB₁)",
+        "expression": "eqangle a b1 a c b1 c a b1",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB₁,AC) = ∠(B₁C,AB₁)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 3,
+        "rule": "r34 AA Similarity of triangles (Direct)",
+        "goal": "▲AB₁C ≅ ▲B₁CA",
+        "expression": "simtri a b1 c b1 c a",
+        "parents": [
+          1,
+          2
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲AB₁C ≅ ▲B₁CA",
+        "stored_rule": "r34"
+      },
+      {
+        "step": 4,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AB₁:AC = AC:B₁C",
+        "expression": "eqratio a b1 a c a c b1 c",
+        "parents": [
+          3
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB₁:AC = AC:B₁C",
+        "stored_rule": "r52"
+      },
+      {
+        "step": 5,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AB₁:AC = B₁C:AB₁",
+        "expression": "eqratio a b1 a c b1 c a b1",
+        "parents": [
+          3
+        ],
+        "initial_refs": [
+          "N1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB₁:AC = B₁C:AB₁",
+        "stored_rule": "r52"
+      },
+      {
+        "step": 6,
+        "rule": "AR Deduction",
+        "goal": "∠(AB₁,AC) = ∠(BC,A₁B)",
+        "expression": "eqangle a b1 a c b c a1 b",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "C3"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB₁,AC) = ∠(BC,A₁B)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 7,
+        "rule": "AR Deduction",
+        "goal": "∠(AB₁,B₁C) = ∠(BC,A₁C)",
+        "expression": "eqangle a b1 b1 c b c a1 c",
+        "parents": [],
+        "initial_refs": [
+          "C2",
+          "C0",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB₁,B₁C) = ∠(BC,A₁C)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 8,
+        "rule": "r34 AA Similarity of triangles (Direct)",
+        "goal": "▲AB₁C ≅ ▲BCA₁",
+        "expression": "simtri a b1 c b c a1",
+        "parents": [
+          6,
+          7
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲AB₁C ≅ ▲BCA₁",
+        "stored_rule": "r34"
+      },
+      {
+        "step": 9,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "AB₁:BC = B₁C:A₁C",
+        "expression": "eqratio a b1 b c b1 c a1 c",
+        "parents": [
+          8
+        ],
+        "initial_refs": [
+          "N2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB₁:BC = B₁C:A₁C",
+        "stored_rule": "r52"
+      },
+      {
+        "step": 10,
+        "rule": "AR Deduction",
+        "goal": "AC:A₁C = B₁C:BC",
+        "expression": "eqratio a c a1 c b1 c b c",
+        "parents": [
+          4,
+          5,
+          9
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AC:A₁C = B₁C:BC",
+        "stored_rule": "r52"
+      },
+      {
+        "step": 11,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲AA₁C ≅ ▲B₁BC",
+        "expression": "simtri a a1 c b1 b c",
+        "parents": [
+          0,
+          10
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲AA₁C ≅ ▲B₁BC",
+        "stored_rule": "r62"
+      },
+      {
+        "step": 12,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AA₁,A₁C) = ∠(BB₁,BC)",
+        "expression": "eqangle a a1 a1 c b b1 b c",
+        "parents": [
+          11
+        ],
+        "initial_refs": [
+          "N0"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AA₁,A₁C) = ∠(BB₁,BC)",
+        "stored_rule": null
+      },
+      {
+        "step": 13,
+        "rule": "r82 Parallel from collinear",
+        "goal": "AS ∥ AA₁",
+        "expression": "para a s a a1",
+        "parents": [],
+        "initial_refs": [
+          "C4",
+          "N3",
+          "N4",
+          "N5"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AS ∥ AA₁",
+        "stored_rule": null
+      },
+      {
+        "step": 14,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BS ∥ BB₁",
+        "expression": "para b s b b1",
+        "parents": [],
+        "initial_refs": [
+          "C5",
+          "N6",
+          "N7",
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BS ∥ BB₁",
+        "stored_rule": null
+      },
+      {
+        "step": 15,
+        "rule": "r82 Parallel from collinear",
+        "goal": "BS ∥ B₁S",
+        "expression": "para b s b1 s",
+        "parents": [],
+        "initial_refs": [
+          "C5",
+          "N6",
+          "N7",
+          "N8"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "BS ∥ B₁S",
+        "stored_rule": null
+      },
+      {
+        "step": 16,
+        "rule": "AR Deduction",
+        "goal": "∠(AC,B₁C) = ∠(AS,B₁S)",
+        "expression": "eqangle a c b1 c a s b1 s",
+        "parents": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "initial_refs": [
+          "C0",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AC,B₁C) = ∠(AS,B₁S)",
+        "stored_rule": null
+      },
+      {
+        "step": 17,
+        "rule": "r04 Congruent angles are in a cyclic",
+        "goal": "AB₁CS are cyclic",
+        "expression": "cyclic a b1 c s",
+        "parents": [
+          16
+        ],
+        "initial_refs": [
+          "N9"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "AB₁CS are cyclic",
+        "stored_rule": null
+      },
+      {
+        "step": 18,
+        "rule": "r03 Arc determines internal angles",
+        "goal": "∠(AB₁,AS) = ∠(B₁C,CS)",
+        "expression": "eqangle a b1 a s b1 c c s",
+        "parents": [
+          17
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB₁,AS) = ∠(B₁C,CS)",
+        "stored_rule": null
+      },
+      {
+        "step": 19,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,AB₁) = ∠(AC₁,AC)",
+        "expression": "eqangle a b a b1 a c1 a c",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,AB₁) = ∠(AC₁,AC)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 20,
+        "rule": "AR Deduction",
+        "goal": "∠(AB,BC₁) = ∠(AB₁,B₁C)",
+        "expression": "eqangle a b b c1 a b1 b1 c",
+        "parents": [],
+        "initial_refs": [
+          "C7",
+          "C2",
+          "C0"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB,BC₁) = ∠(AB₁,B₁C)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 21,
+        "rule": "AR Deduction",
+        "goal": "∠(AB₁,AC) = ∠(AC₁,BC₁)",
+        "expression": "eqangle a b1 a c a c1 b c1",
+        "parents": [],
+        "initial_refs": [
+          "C6",
+          "C7",
+          "C2"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "∠(AB₁,AC) = ∠(AC₁,BC₁)",
+        "stored_rule": "AR:angle"
+      },
+      {
+        "step": 22,
+        "rule": "r35 AA Similarity of triangles (Reverse)",
+        "goal": "▲ABC₁ ≅ ▲CB₁A",
+        "expression": "simtrir a b c1 c b1 a",
+        "parents": [
+          20,
+          21
+        ],
+        "initial_refs": [
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ABC₁ ≅ ▲CB₁A",
+        "stored_rule": "r35"
+      },
+      {
+        "step": 23,
+        "rule": "r53 Properties of similar triangles (Reverse)",
+        "goal": "AB:AC₁ = B₁C:AC",
+        "expression": "eqratio a b a c1 b1 c a c",
+        "parents": [
+          22
+        ],
+        "initial_refs": [
+          "N11"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB:AC₁ = B₁C:AC",
+        "stored_rule": "r53"
+      },
+      {
+        "step": 24,
+        "rule": "AR Deduction",
+        "goal": "AB:AB₁ = AC₁:AC",
+        "expression": "eqratio a b a b1 a c1 a c",
+        "parents": [
+          23,
+          4,
+          5
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "AB:AB₁ = AC₁:AC",
+        "stored_rule": "r52"
+      },
+      {
+        "step": 25,
+        "rule": "r62 SAS Similarity of triangles (Direct)",
+        "goal": "▲ABB₁ ≅ ▲AC₁C",
+        "expression": "simtri a b b1 a c1 c",
+        "parents": [
+          19,
+          24
+        ],
+        "initial_refs": [
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": true,
+        "available": true,
+        "python_spelling": "▲ABB₁ ≅ ▲AC₁C",
+        "stored_rule": "r62"
+      },
+      {
+        "step": 26,
+        "rule": "r52 Properties of similar triangles (Direct)",
+        "goal": "∠(AB₁,BB₁) = ∠(AC,CC₁)",
+        "expression": "eqangle a b1 b b1 a c c c1",
+        "parents": [
+          25
+        ],
+        "initial_refs": [
+          "N10"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB₁,BB₁) = ∠(AC,CC₁)",
+        "stored_rule": null
+      },
+      {
+        "step": 27,
+        "rule": "AR Deduction",
+        "goal": "CS ∥ CC₁",
+        "expression": "para c s c c1",
+        "parents": [
+          12,
+          18,
+          26,
+          13
+        ],
+        "initial_refs": [
+          "C0",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "CS ∥ CC₁",
+        "stored_rule": null
+      },
+      {
+        "step": 28,
+        "rule": "r28 Overlapping parallels",
+        "goal": "C, C₁, S are collinear",
+        "expression": "coll c c1 s",
+        "parents": [
+          27
+        ],
+        "initial_refs": [],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "C, C₁, S are collinear",
+        "stored_rule": null
+      },
+      {
+        "step": 29,
+        "rule": "AR Deduction",
+        "goal": "∠(AB₁,AC) = ∠(AS,B₁S)",
+        "expression": "eqangle a b1 a c a s b1 s",
+        "parents": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "initial_refs": [
+          "C2",
+          "C1"
+        ],
+        "python_numerical": true,
+        "stored": false,
+        "available": false,
+        "python_spelling": "∠(AB₁,AC) = ∠(AS,B₁S)",
+        "stored_rule": null
+      }
+    ],
+    "initially_incompatible": [],
+    "frontier": [
+      12,
+      13,
+      14,
+      15,
+      26
+    ],
+    "all_available": false,
+    "reached_goals": []
+  },
+  "peak_mib": 200.89
+}

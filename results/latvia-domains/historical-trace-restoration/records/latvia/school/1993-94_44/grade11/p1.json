@@ -1,0 +1,80 @@
+{
+  "source_sha256": "c70a613e160f766439f48da6d51f4c317ab133cc86b930a988a92babb61b3f7c",
+  "assumptions": [
+    "B, D, U are collinear",
+    "BU = AB",
+    "∠(AB,BU) = ∠(AC,CD)"
+  ],
+  "goals": {
+    "∠(AC,BC) = ∠(AD,BD)": true
+  },
+  "chain": [
+    {
+      "fact": "∠(AB,BD) = ∠(AC,CD)",
+      "expression": "eqangle a b b d a c c d",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "BD ∥ BU",
+          "origin": "source 0 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "∠(AB,BU) = ∠(AC,CD)",
+          "origin": "source 2",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "A, B, C, D are not collinear",
+      "expression": "ncoll a b c d",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "∠(AB,AC) = ∠(BD,CD)",
+      "expression": "eqangle a b a c b d c d",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "BD ∥ BU",
+          "origin": "source 0 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "∠(AB,BU) = ∠(AC,CD)",
+          "origin": "source 2",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "ABCD are cyclic",
+      "expression": "cyclic a b c d",
+      "original_kind": "Rule Application",
+      "rule": "r04",
+      "parents": [
+        "∠(AB,BD) = ∠(AC,CD)",
+        "A, B, C, D are not collinear"
+      ]
+    },
+    {
+      "fact": "∠(AC,BC) = ∠(AD,BD)",
+      "expression": "eqangle a c b c a d b d",
+      "original_kind": "Rule Application",
+      "rule": "r03",
+      "parents": [
+        "ABCD are cyclic"
+      ]
+    }
+  ],
+  "unresolved": {},
+  "cycles": [
+    [
+      "∠(AB,AC) = ∠(BD,CD)"
+    ]
+  ]
+}
