@@ -1,0 +1,42 @@
+{
+  "domain": "full",
+  "policy": "ddar",
+  "name": "examples/complete2/009/complete_001_6_GDD_FULL_61-80_69.gex",
+  "cpu": 4,
+  "started_utc": "2026-11-29T09:31:30.948954+00:00",
+  "finished_utc": "2026-11-29T09:31:59.038464+00:00",
+  "baseline_record_sha256": null,
+  "solved": true,
+  "proof": "# Problem setup:\n\n## Points\n\n- A(0.3439, 1.2776)\n- B(0.9974, 0.6599)\n- C(0.6706, 0.9688)\n- D(0.5383, 0.5390)\n- E(0.2588, 0.8603)\n- F(0.7381, 0.7128)\n\n## Assumptions:\n\n[C0] : E is the circumcenter of the circle ●ACD\n[C1] : F is the circumcenter of the circle ●BCD\n\n## Numerical checks\n\n[N0] : A, D, E are not collinear\n[N1] : B, D, F are not collinear\n[N2] : C, D, E are not collinear\n[N3] : C, D, F are not collinear\n\n\n# Goals\n\nDE ⟂ DF : Proved [8]\n\n\n# Proof:\n\n000. | E is the circumcenter of the circle ●ACD [C0] =(r72 Disassembling a circle)> DE = AE [0]\n001. | DE = AE [0], A, D, E are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(AD,AE) = ∠(DE,AD) [1]\n002. | F is the circumcenter of the circle ●BCD [C1] =(r72 Disassembling a circle)> BF = DF [2]\n003. | BF = DF [2], B, D, F are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(BD,BF) = ∠(DF,BD) [3]\n004. | E is the circumcenter of the circle ●ACD [C0] =(r72 Disassembling a circle)> DE = CE [4]\n005. | DE = CE [4], C, D, E are not collinear [N2] =(r13 Isosceles triangle equal angles)> ∠(CD,CE) = ∠(DE,CD) [5]\n006. | F is the circumcenter of the circle ●BCD [C1] =(r72 Disassembling a circle)> DF = CF [6]\n007. | DF = CF [6], C, D, F are not collinear [N3] =(r13 Isosceles triangle equal angles)> ∠(CD,CF) = ∠(DF,CD) [7]\n008. | ∠(AD,AE) = ∠(DE,AD) [1], ∠(BD,BF) = ∠(DF,BD) [3], ∠(CD,CE) = ∠(DE,CD) [5], ∠(CD,CF) = ∠(DF,CD) [7] =(AR Deduction)> DE ⟂ DF [8]\n\n\n# Appendix: AR deductions:\n\n\n\n008. | Angle Chasing to prove DE ⟂ DF:\n| Premise ∠(AD,AE) = ∠(DE,AD) gives a linear equation with coefficients {}\n| Premise ∠(BD,BF) = ∠(DF,BD) gives a linear equation with coefficients {}\n| Premise ∠(CD,CE) = ∠(DE,CD) gives a linear equation with coefficients {}\n| Premise ∠(CD,CF) = ∠(DF,CD) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives DE ⟂ DF\n\nEnd of proof.",
+  "wall_time": 28.089,
+  "peak_memory_mb": 190.4,
+  "cpu_time": 27.87,
+  "depth": 0,
+  "rules_fired": {
+    "r19": 2,
+    "r55": 1,
+    "r56": 1,
+    "r72": 6,
+    "r73": 1,
+    "r79": 185,
+    "r82": 3,
+    "AR:angle": 27,
+    "AR:ratio": 72,
+    "r13": 8
+  },
+  "rules_in_proof": {
+    "r72": 4,
+    "r13": 4,
+    "AR:angle": 1
+  },
+  "tools_used": [
+    "ddar"
+  ],
+  "tool_calls": {
+    "ddar": 1
+  },
+  "aux": [],
+  "ddar_calls": 1,
+  "failure_reason": null,
+  "load_time": 2.379
+}

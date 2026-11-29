@@ -1,0 +1,36 @@
+{
+  "domain": "no_similarity",
+  "policy": "mini",
+  "name": "examples/complete2/005/complete_008_ex-gao_ex160_e122.gex",
+  "cpu": 5,
+  "started_utc": "2026-11-29T11:47:22.569461+00:00",
+  "finished_utc": "2026-11-29T11:47:27.631136+00:00",
+  "baseline_record_sha256": "401f6c8c64cf033e2628dabe913ec993cfcf1bc7fd43957b2302fadc998b3da0",
+  "solved": true,
+  "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.7753, -1.6546)\n- D(1.3793, -1.1354)\n- E(-0.9891, -0.1737)\n- F(0.1075, -1.7448)\n- G(-0.6126, -1.4046)\n\n## Assumptions:\n\n[C0] : AB = AG\n[C1] : AB = AE\n[C2] : AB = AF\n\n## Numerical checks\n\n[N0] : A, B, G are not collinear\n[N1] : A, E, F are not collinear\n\n\n# Goals\n\nBG ∥ EF : Proved [3]\n\n\n# Proof:\n\n000. | AB = AG [C0], A, B, G are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(AB,BG) = ∠(BG,AG) [0]\n001. | AB = AE [C1], AB = AF [C2] =(AR Deduction)> AE = AF [1]\n002. | AE = AF [1], A, E, F are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(AE,EF) = ∠(EF,AF) [2]\n003. | ∠(AB,BG) = ∠(BG,AG) [0], ∠(AE,EF) = ∠(EF,AF) [2] =(AR Deduction)> BG ∥ EF [3]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Ratio Chasing to prove AE = AF:\n| Premise AB = AE gives a linear equation with coefficients {}\n| Premise AB = AF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AE = AF\n\n\n\n003. | Angle Chasing to prove BG ∥ EF:\n| Premise ∠(AB,BG) = ∠(BG,AG) gives a linear equation with coefficients {}\n| Premise ∠(AE,EF) = ∠(EF,AF) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BG ∥ EF\n\nEnd of proof.",
+  "wall_time": 5.061,
+  "peak_memory_mb": 407.8,
+  "cpu_time": 4.98,
+  "depth": 0,
+  "rules_fired": {
+    "AR:angle": 10,
+    "AR:ratio": 190,
+    "r13": 15
+  },
+  "rules_in_proof": {
+    "r13": 2,
+    "AR:ratio": 1,
+    "AR:angle": 1
+  },
+  "tools_used": [
+    "ddar"
+  ],
+  "tool_calls": {
+    "ddar": 1,
+    "transformer": 0
+  },
+  "aux": [],
+  "ddar_calls": 1,
+  "failure_reason": null,
+  "load_time": 3.639
+}

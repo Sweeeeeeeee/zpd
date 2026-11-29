@@ -1,0 +1,44 @@
+{
+  "domain": "circles",
+  "policy": "mid",
+  "name": "examples/complete2/008/complete_014_7_Book_00EE_07_E059-50.gex",
+  "cpu": 9,
+  "started_utc": "2026-11-29T11:45:15.704272+00:00",
+  "finished_utc": "2026-11-29T11:45:21.315470+00:00",
+  "baseline_record_sha256": "5d252fa18d047a96c6ada04703bce1a17cacc7c08f362759c304896fc56e1b73",
+  "solved": true,
+  "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.7753, -1.6546)\n- D(1.3793, -1.1354)\n- E(0.7176, -0.9765)\n- F(0.2034, -1.4223)\n\n## Assumptions:\n\n[C0] : E is the circumcenter of the circle ●ACD\n[C1] : B, C, F are collinear\n\n## Numerical checks\n\n[N0] : C, E, F are not collinear\n[N1] : D, E, F are not collinear\n[N2] : B, D, F are not collinear\n\n\n# Goals\n\nBF = DF : Proved [8]\n\n\n# Proof:\n\n000. | E is the circumcenter of the circle ●ACD [C0] =(r72 Disassembling a circle)> AE = CE [0]\n001. | AE = CE [0] =(AR Deduction)> EF = CE [1]\n002. | EF = CE [1], C, E, F are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(CE,CF) = ∠(CF,EF) [2]\n003. | E is the circumcenter of the circle ●ACD [C0] =(r72 Disassembling a circle)> DE = CE [3]\n004. | DE = CE [3] =(AR Deduction)> DE = EF [4]\n005. | DE = EF [4], D, E, F are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(DE,DF) = ∠(DF,EF) [5]\n006. | B, C, F are collinear [C1] =(r82 Parallel from collinear)> BF ∥ CF [6]\n007. | ∠(CE,CF) = ∠(CF,EF) [2], ∠(DE,DF) = ∠(DF,EF) [5], BF ∥ CF [6] =(AR Deduction)> ∠(BD,BF) = ∠(DF,BD) [7]\n008. | ∠(BD,BF) = ∠(DF,BD) [7], B, D, F are not collinear [N2] =(r14 Equal base angles imply isosceles)> BF = DF [8]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Ratio Chasing to prove EF = CE:\n| Premise AE = CE gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives EF = CE\n\n\n\n004. | Ratio Chasing to prove DE = EF:\n| Premise DE = CE gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives DE = EF\n\n\n\n007. | Angle Chasing to prove ∠(BD,BF) = ∠(DF,BD):\n| Premise ∠(CE,CF) = ∠(CF,EF) gives a linear equation with coefficients {}\n| Premise ∠(DE,DF) = ∠(DF,EF) gives a linear equation with coefficients {}\n| Premise BF ∥ CF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BD,BF) = ∠(DF,BD)\n\nEnd of proof.",
+  "wall_time": 5.611,
+  "peak_memory_mb": 458.2,
+  "cpu_time": 5.54,
+  "depth": 0,
+  "rules_fired": {
+    "AR:ratio": 129,
+    "r13": 9,
+    "r72": 3,
+    "r73": 4,
+    "r82": 3,
+    "AR:angle": 225,
+    "r04": 1,
+    "r14": 1
+  },
+  "rules_in_proof": {
+    "r72": 2,
+    "AR:ratio": 2,
+    "r13": 2,
+    "r82": 1,
+    "AR:angle": 1,
+    "r14": 1
+  },
+  "tools_used": [
+    "ddar"
+  ],
+  "tool_calls": {
+    "ddar": 1,
+    "transformer": 0
+  },
+  "aux": [],
+  "ddar_calls": 1,
+  "failure_reason": null,
+  "load_time": 3.629
+}

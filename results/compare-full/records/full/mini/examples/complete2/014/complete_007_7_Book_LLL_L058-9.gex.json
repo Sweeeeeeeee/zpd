@@ -1,0 +1,56 @@
+{
+  "domain": "full",
+  "policy": "mini",
+  "name": "examples/complete2/014/complete_007_7_Book_LLL_L058-9.gex",
+  "cpu": 5,
+  "started_utc": "2026-11-29T10:52:21.879385+00:00",
+  "finished_utc": "2026-11-29T10:53:07.611956+00:00",
+  "baseline_record_sha256": "9a0a8ceb0331403af57af8480dd36081f3f2d7b32d3c4b1f5c4c41568ba5365b",
+  "solved": true,
+  "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-0.5311, -0.2217)\n- D(-1.2163, -0.2651)\n- E(0.1540, -0.1783)\n- F(-0.3221, -0.7137)\n\n## Assumptions:\n\n[C0] : A, B, F are collinear\n[C1] : C, D, E are collinear\n[C2] : AB ⟂ AE\n[C3] : AB ⟂ BD\n[C4] : ∠(AB,AF) = ∠(BF,AB)\n[C5] : AC = BC\n[C6] : BF = AF\n\n## Numerical checks\n\n[N0] : A, B, D are not collinear\n[N1] : A ≠ C\n[N2] : A ≠ F\n[N3] : B ≠ C\n[N4] : B ≠ F\n[N5] : C ≠ F\n[N6] : A, C, F are not collinear\n[N7] : ▲ACF has the same orientation as ▲BFC\n\n\n# Goals\n\nCD = CE : Proved [7]\n\n\n# Proof:\n\n000. | AB ⟂ AE [C2], AB ⟂ BD [C3] =(AR Deduction)> AE ∥ BD [0]\n001. | ∠(AB,AF) = ∠(BF,AB) [C4] =(AR Deduction)> ∠(AC,AF) = ∠(BF,BC) [1]\n002. | AC = BC [C5], BF = AF [C6] =(AR Deduction)> AC:AF = BC:BF [2]\n003. | A ≠ C [N1], A ≠ F [N2], B ≠ C [N3], B ≠ F [N4], C ≠ F [N5], ∠(AC,AF) = ∠(BF,BC) [1], AC:AF = BC:BF [2], A, C, F are not collinear [N6], ▲ACF has the same orientation as ▲BFC [N7] =(r63 SAS Similarity of triangles (Reverse))> ▲ACF ≅ ▲BCF [3]\n004. | A ≠ C [N1], A ≠ F [N2], B ≠ C [N3], B ≠ F [N4], C ≠ F [N5], ▲ACF ≅ ▲BCF [3] =(r53 Properties of similar triangles (Reverse))> ∠(AC,CF) = ∠(CF,BC) [4]\n005. | ∠(AC,CF) = ∠(CF,BC) [4], AB ⟂ BD [C3] =(AR Deduction)> CF ∥ BD [5]\n006. | A, B, F are collinear [C0], C, D, E are collinear [C1], A, B, D are not collinear [N0], AE ∥ BD [0], CF ∥ BD [5] =(r42 Thales theorem IV)> AF:BF = CE:CD [6]\n007. | AF:BF = CE:CD [6] =(AR Deduction)> CD = CE [7]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove AE ∥ BD:\n| Premise AB ⟂ AE gives a linear equation with coefficients {}\n| Premise AB ⟂ BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AE ∥ BD\n\n\n\n001. | Angle Chasing to prove ∠(AC,AF) = ∠(BF,BC):\n| Premise ∠(AB,AF) = ∠(BF,AB) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,AF) = ∠(BF,BC)\n\n\n\n002. | Ratio Chasing to prove AC:AF = BC:BF:\n| Premise AC = BC gives a linear equation with coefficients {}\n| Premise BF = AF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AC:AF = BC:BF\n\n\n\n005. | Angle Chasing to prove CF ∥ BD:\n| Premise ∠(AC,CF) = ∠(CF,BC) gives a linear equation with coefficients {}\n| Premise AB ⟂ BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CF ∥ BD\n\n\n\n007. | Ratio Chasing to prove CD = CE:\n| Premise AF:BF = CE:CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CD = CE\n\nEnd of proof.",
+  "wall_time": 45.732,
+  "peak_memory_mb": 430.0,
+  "cpu_time": 45.23,
+  "depth": 1,
+  "rules_fired": {
+    "AR:angle": 244,
+    "AR:ratio": 12,
+    "r35": 1,
+    "r37": 1,
+    "r53": 6,
+    "r54": 1,
+    "r63": 1,
+    "r67": 1,
+    "r78": 2,
+    "r79": 54,
+    "r82": 3,
+    "r42": 3
+  },
+  "rules_in_proof": {
+    "AR:angle": 3,
+    "AR:ratio": 2,
+    "r63": 1,
+    "r53": 1,
+    "r42": 1
+  },
+  "tools_used": [
+    "ddar",
+    "transformer"
+  ],
+  "tool_calls": {
+    "ddar": 2,
+    "transformer": 1
+  },
+  "aux": [
+    {
+      "clauses": [
+        "f = on_line f a b, on_bline f a b"
+      ],
+      "source": "transformer",
+      "note": "f : coll a b f, cong a f b f"
+    }
+  ],
+  "ddar_calls": 2,
+  "failure_reason": null,
+  "load_time": 6.305
+}
