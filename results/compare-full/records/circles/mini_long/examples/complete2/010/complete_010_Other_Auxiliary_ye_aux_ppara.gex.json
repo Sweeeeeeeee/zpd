@@ -1,0 +1,40 @@
+{
+  "domain": "circles",
+  "policy": "mini_long",
+  "name": "examples/complete2/010/complete_010_Other_Auxiliary_ye_aux_ppara.gex",
+  "cpu": 7,
+  "started_utc": "2026-11-29T11:44:56.827020+00:00",
+  "finished_utc": "2026-11-29T11:45:00.917288+00:00",
+  "baseline_record_sha256": "2ddd6699f9b63f898e1e6cb27632e77487652c148d3e12b995a34c0ad3300e7e",
+  "solved": true,
+  "proof": "# Problem setup:\n\n## Points\n\n- A(0.4332, 0.5291)\n- B(0.9407, 0.6628)\n- C(0.9354, 1.1523)\n- D(0.1968, 0.9578)\n- E(0.7043, 1.0915)\n\n## Assumptions:\n\n[C0] : AD = BC\n[C1] : AB ∥ CD\n\n## Numerical checks\n\n[N0] : AD ∦ BC\n[N1] : A, B, C, D are not collinear\n\n\n# Goals\n\n∠(AB,AD) = ∠(BC,AB) : Proved [3]\n\n\n# Proof:\n\n000. | AD = BC [C0], AD ∦ BC [N0], AB ∥ CD [C1] =(r91 Equal angles in an isosceles trapezoid)> ∠(AC,CD) = ∠(CD,BD) [0]\n001. | ∠(AC,CD) = ∠(CD,BD) [0], AB ∥ CD [C1] =(AR Deduction)> ∠(AB,BD) = ∠(AC,CD) [1]\n002. | ∠(AB,BD) = ∠(AC,CD) [1], A, B, C, D are not collinear [N1] =(r04 Congruent angles are in a cyclic)> ABCD are cyclic [2]\n003. | ABCD are cyclic [2], AB ∥ CD [C1] =(r21 Cyclic trapezoid)> ∠(AB,AD) = ∠(BC,AB) [3]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Angle Chasing to prove ∠(AB,BD) = ∠(AC,CD):\n| Premise ∠(AC,CD) = ∠(CD,BD) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BD) = ∠(AC,CD)\n\nEnd of proof.",
+  "wall_time": 4.09,
+  "peak_memory_mb": 408.0,
+  "cpu_time": 4.05,
+  "depth": 0,
+  "rules_fired": {
+    "AR:angle": 83,
+    "AR:ratio": 1,
+    "r82": 3,
+    "r91": 2,
+    "r04": 1,
+    "r21": 2
+  },
+  "rules_in_proof": {
+    "r91": 1,
+    "AR:angle": 1,
+    "r04": 1,
+    "r21": 1
+  },
+  "tools_used": [
+    "ddar"
+  ],
+  "tool_calls": {
+    "ddar": 1,
+    "transformer": 0
+  },
+  "aux": [],
+  "ddar_calls": 1,
+  "failure_reason": null,
+  "load_time": 3.072
+}

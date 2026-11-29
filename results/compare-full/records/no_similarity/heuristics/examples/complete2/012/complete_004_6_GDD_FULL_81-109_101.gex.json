@@ -1,0 +1,44 @@
+{
+  "domain": "no_similarity",
+  "policy": "heuristics",
+  "name": "examples/complete2/012/complete_004_6_GDD_FULL_81-109_101.gex",
+  "cpu": 7,
+  "started_utc": "2026-11-29T11:45:52.689266+00:00",
+  "finished_utc": "2026-11-29T11:46:22.192393+00:00",
+  "baseline_record_sha256": "52bcc0f7e3d9a17f20b4dfd32f39d02b9f8cf4d55c54c629665dfd38ad843580",
+  "solved": true,
+  "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- D(-0.3186, 0.3378)\n- E(-0.7997, 1.1345)\n- H(0.7335, 0.9731)\n- O(0.5902, 0.8866)\n\n## Assumptions:\n\n[C0] : A, B, D are collinear\n[C1] : D, H, O are collinear\n[C2] : CE ⟂ CO\n[C3] : AE ⟂ AO\n\n## Numerical checks\n\n[N0] : A, C, D, O are not collinear\n[N1] : A, C, E, O are not collinear\n[N2] : A, C, O are not collinear\n\n\n# Goals\n\nADEO are cyclic : Proved [6]\n\n\n# Proof:\n\n000. | A, B, D are collinear [C0] =(r82 Parallel from collinear)> AD ∥ AB [0]\n001. | D, H, O are collinear [C1] =(r82 Parallel from collinear)> HO ∥ DO [1]\n002. | AD ∥ AB [0], HO ∥ DO [1], CE ⟂ CO [C2] =(AR Deduction)> ∠(AC,AD) = ∠(CO,DO) [2]\n003. | ∠(AC,AD) = ∠(CO,DO) [2], A, C, D, O are not collinear [N0] =(r04 Congruent angles are in a cyclic)> ACDO are cyclic [3]\n004. | AE ⟂ AO [C3], CE ⟂ CO [C2] =(AR Deduction)> ∠(AE,CE) = ∠(AO,CO) [4]\n005. | ∠(AE,CE) = ∠(AO,CO) [4], A, C, E, O are not collinear [N1] =(r04 Congruent angles are in a cyclic)> ACEO are cyclic [5]\n006. | ACDO are cyclic, ACEO are cyclic, A, C, O are not collinear =(Direct consequence)> ADEO are cyclic [6]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove ∠(AC,AD) = ∠(CO,DO):\n| Premise AD ∥ AB gives a linear equation with coefficients {}\n| Premise HO ∥ DO gives a linear equation with coefficients {}\n| Premise CE ⟂ CO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,AD) = ∠(CO,DO)\n\n\n\n004. | Angle Chasing to prove ∠(AE,CE) = ∠(AO,CO):\n| Premise AE ⟂ AO gives a linear equation with coefficients {}\n| Premise CE ⟂ CO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AE,CE) = ∠(AO,CO)\n\nEnd of proof.",
+  "wall_time": 29.503,
+  "peak_memory_mb": 193.5,
+  "cpu_time": 29.29,
+  "depth": 0,
+  "rules_fired": {
+    "AR:angle": 513,
+    "r04": 2,
+    "r15": 4,
+    "r17": 2,
+    "r55": 1,
+    "r56": 1,
+    "r72": 3,
+    "r79": 113,
+    "r82": 9,
+    "AR:ratio": 13,
+    "r03": 4
+  },
+  "rules_in_proof": {
+    "r82": 2,
+    "AR:angle": 2,
+    "r04": 2
+  },
+  "tools_used": [
+    "ddar"
+  ],
+  "tool_calls": {
+    "ddar": 1,
+    "heuristics": 0
+  },
+  "aux": [],
+  "ddar_calls": 1,
+  "failure_reason": null,
+  "load_time": 1.81
+}

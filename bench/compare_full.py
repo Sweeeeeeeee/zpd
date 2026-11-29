@@ -26,6 +26,8 @@ DEFAULT_OUTPUT = ROOT / "results/compare-full"
 SALT = "zpd-20261125-full-jgex/"
 MIN_MEMORY_MIB = 1792
 START_MEMORY_MIB = 448
+DEDUCTION_SATURATION = "DDAR saturated and no proposer tools are enabled"
+WATCHDOG_LIMITS = ("time limit (", "load limit (", "memory limit (", "CPU limit (")
 
 
 def read_json(path):
@@ -188,11 +190,14 @@ def dispatch(pool, jobs, rows, dataset, configs, output, cpus, stop_at):
                   f"({row['wall_time']:.1f}s, CPU {row['cpu']})", flush=True)
 
 
-def run(output, cpus, stop_at, *, full_grid=False):
+def run(output, cpus, stop_at, *, full_grid=False, deduction_only=False, proposer_prefix=None):
     require_single_thread()
     if not cpus or not cpus <= os.sched_getaffinity(0):
         raise ValueError("Choose a nonempty subset of the current CPU affinity mask")
     dataset, configs, plan = files_and_plan()
+    names = plan["case_order"]
+    if proposer_prefix is not None and not 1 <= proposer_prefix <= len(names):
+        raise ValueError(f"Choose a proposer prefix between 1 and {len(names)}")
     plan["runtime"] = runtime(cpus)
     output.mkdir(parents=True, exist_ok=True)
     fd = os.open(output, os.O_RDONLY | os.O_DIRECTORY)
@@ -217,16 +222,16 @@ def run(output, cpus, stop_at, *, full_grid=False):
             os.sched_setaffinity(0, {free_cpus.get_nowait()})
 
         with ThreadPoolExecutor(max_workers=len(cpus), initializer=pin) as pool:
-            baseline = list(baseline_jobs(plan["case_order"]))
+            baseline = list(baseline_jobs(names))
             print(f"Deduction coverage at start: {sum(cell in rows for cell in baseline)}/{len(baseline)}", flush=True)
             dispatch(pool, baseline, rows, dataset, configs, output, cpus, stop_at)
-            if not all(cell in rows for cell in baseline):
+            if deduction_only or not all(cell in rows for cell in baseline):
                 return
-            jobs = list(proposer_jobs(plan["case_order"], rows))
+            jobs = list(proposer_jobs(names[:proposer_prefix], rows))
             print(f"Proposer coverage at start: {sum(cell in rows for cell in jobs)}/{len(jobs)}", flush=True)
             dispatch(pool, jobs, rows, dataset, configs, output, cpus, stop_at)
             if full_grid and all(cell in rows for cell in jobs):
-                parity = list(proposer_jobs(plan["case_order"], rows, baseline_proved=True))
+                parity = list(proposer_jobs(names, rows, baseline_proved=True))
                 print(f"Baseline-winner follow-ups at start: {sum(cell in rows for cell in parity)}/{len(parity)}",
                       flush=True)
                 dispatch(pool, parity, rows, dataset, configs, output, cpus, stop_at)
@@ -242,6 +247,7 @@ def policy_counts(batch):
     return {
         "measured": len(batch),
         "proved": wins,
+        "proved_depth_zero": wins - added,
         "proved_after_construction": added,
         "timeouts": timeouts,
         "other_unproved": len(batch) - wins - timeouts,
@@ -252,6 +258,35 @@ def policy_counts(batch):
     }
 
 
+def baseline_stop(row):
+    reason = row["failure_reason"]
+    if reason == DEDUCTION_SATURATION:
+        return "saturation"
+    if reason.startswith("time limit ("):
+        return "timeout"
+    return "other"
+
+
+def proposer_counts(policy, batch):
+    tool = "heuristics" if policy == "heuristics" else "transformer"
+    invocations = Counter()
+    for row in batch:
+        tool_calls = row["tool_calls"]
+        if tool in tool_calls:
+            invocations["reported_invocation" if tool_calls[tool] > 0 else "reported_no_invocation"] += 1
+        elif not row["solved"] and row["failure_reason"].startswith(WATCHDOG_LIMITS):
+            invocations["watchdog_without_counters"] += 1
+        else:
+            invocations["other_missing_counters"] += 1
+    return {
+        **policy_counts(batch),
+        "reported_invocation": invocations["reported_invocation"],
+        "reported_no_invocation": invocations["reported_no_invocation"],
+        "watchdog_without_counters": invocations["watchdog_without_counters"],
+        "other_missing_counters": invocations["other_missing_counters"],
+    }
+
+
 def summarize(plan, rows):
     names = plan["case_order"]
     output = {}
@@ -259,11 +294,15 @@ def summarize(plan, rows):
     known_eligible = 0
     pending_eligibility = 0
     parity_measured = 0
+    matched_by_baseline = {stop: [] for stop in ("saturation", "timeout", "other")}
     for domain in DOMAINS:
         measured_baseline = {name for name in names if (domain, "ddar", name) in rows}
         failures = {name for name in measured_baseline if not rows[domain, "ddar", name]["solved"]}
         winners = measured_baseline - failures
         matched = {name for name in failures if all((domain, policy, name) in rows for policy in POLICIES)}
+        for name in names:
+            if name in matched:
+                matched_by_baseline[baseline_stop(rows[domain, "ddar", name])].append((domain, name))
         complete_cases &= winners | matched
         pending = len(names) - len(measured_baseline)
         known_eligible += len(names) + len(POLICIES) * len(failures)
@@ -291,15 +330,39 @@ def summarize(plan, rows):
             "fully_matched_failure_cases": [name for name in names if name in matched],
             "policies": policies,
             "matched_policies": {
-                policy: policy_counts([rows[domain, policy, name] for name in names if name in matched])
+                policy: proposer_counts(policy, [rows[domain, policy, name] for name in names if name in matched])
                 for policy in POLICIES
             },
             "winner_followup_policies": winner_policies,
         }
     grid_size = len(names) * len(DOMAINS) * (len(POLICIES) + 1)
     protocol_measured = len(rows) - parity_measured
+    baseline_measured = sum(detail["deduction_measured"] for detail in output.values())
+    matched_baselines = [
+        name for name in names if all((domain, "ddar", name) in rows for domain in DOMAINS)
+    ]
+    baseline_proof_counts = Counter(
+        sum(rows[domain, "ddar", name]["solved"] for domain in DOMAINS)
+        for name in matched_baselines
+    )
     return {
         "cases": len(names),
+        "deduction_controls": {
+            "measured": baseline_measured,
+            "expected": len(names) * len(DOMAINS),
+            "fully_measured_cases": len(matched_baselines),
+            "cases_proved_by_n_domains": [baseline_proof_counts[n] for n in range(len(DOMAINS) + 1)],
+        },
+        "matched_proposers_by_baseline_outcome": {
+            stop: {
+                "domain_cases": [{"domain": domain, "name": name} for domain, name in matched],
+                "policies": {
+                    policy: proposer_counts(policy, [rows[domain, policy, name] for domain, name in matched])
+                    for policy in POLICIES
+                },
+            }
+            for stop, matched in matched_by_baseline.items()
+        },
         "grid": {"measured": len(rows), "expected": grid_size, "unmeasured": grid_size - len(rows),
                  "complete": len(rows) == grid_size, "baseline_winner_followups_measured": parity_measured,
                  "cases_complete_across_all_domains": sum(
@@ -318,16 +381,23 @@ def summarize(plan, rows):
 
 def report(plan, summary):
     grid, protocol = summary["grid"], summary["failure_protocol"]
+    controls = summary["deduction_controls"]
+    proof_counts = controls["cases_proved_by_n_domains"]
     complete_cases = protocol["cases_complete_across_all_domains"]
     case_unit = "problem ID" if complete_cases == 1 else "problem IDs"
     lines = [
         "# Full JGEX sample with light proposers",
         "",
         "The standard sample contains 60 JGEX problem IDs per domain. Deduction runs first. Each of "
-        "the four light proposers then runs on the cases the contemporaneous deduction baseline did "
-        "not prove. A final phase can measure those policies on the deduction winners to complete "
+        "the four light proposers then runs on the cases left unproved by that domain's deduction "
+        "baseline. A final phase can measure those policies on the deduction winners to complete "
         "the 900-cell grid. A proposer run can still prove a case at depth zero. A proof after "
         "a search-added construction is counted separately.",
+        "",
+        f"The archive contains **{controls['measured']} of {controls['expected']} deduction controls**. "
+        f"Among the {controls['fully_measured_cases']} problem IDs measured in all three domains, "
+        f"{sum(proof_counts[1:])} produced a proof in at least one domain and "
+        f"{proof_counts[-1]} produced a proof in all three.",
         "",
         f"The standard protocol has **{protocol['measured']} of {protocol['known_eligible']} known "
         f"eligible measurements**. "
@@ -368,6 +438,30 @@ def report(plan, summary):
         lines.append(f"| {domain} | {len(detail['fully_matched_failure_cases'])} |" + wins)
     lines.extend([
         "",
+        "## Matched proposer runs by deduction outcome",
+        "",
+        "Each row counts domain–problem pairs measured under all four proposer policies. "
+        "The deduction outcome comes from the archived baseline for the same domain and problem. "
+        "A positive proposer counter confirms an invocation. A recorded zero confirms that "
+        "deduction returned before invoking it. The solver omits partial counters when "
+        "the watchdog stops a run, leaving proposer invocation unknown for those runs.",
+        "",
+        "| Deduction outcome | Policy | Matched runs | Depth-zero proofs | Proofs after construction | "
+        "Proposer invoked | Recorded zero calls | Watchdog limit without counters | Other missing counters |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ])
+    for stop, group in summary["matched_proposers_by_baseline_outcome"].items():
+        if not group["domain_cases"]:
+            continue
+        for policy, counts in group["policies"].items():
+            lines.append(
+                f"| {stop} | {policy} | {counts['measured']} | {counts['proved_depth_zero']} | "
+                f"{counts['proved_after_construction']} | {counts['reported_invocation']} | "
+                f"{counts['reported_no_invocation']} | {counts['watchdog_without_counters']} | "
+                f"{counts['other_missing_counters']} |"
+            )
+    lines.extend([
+        "",
         "## Additional measurements on deduction winners",
         "",
         "| Domain | Baseline proofs | Heuristics measured | mini measured | mini_long measured | mid measured |",
@@ -398,6 +492,9 @@ def report(plan, summary):
         "a comma-separated set of available logical CPUs. Reuse the same directory and choose CPUs "
         "within its archived eligible pool to resume. Each row records its actual CPU. "
         "The optional cutoff stops launching jobs while completed cells are saved. "
+        "Use `--deduction-only` to finish the baseline phase by itself. "
+        "Use `--proposer-prefix N` to measure proposer policies only on the first N cases in "
+        "the archived order after completing deduction. "
         "Add `--full-grid` to also measure the four policies on baseline winners after completing "
         "the failure-focused protocol.",
         "",
@@ -447,13 +544,20 @@ def main():
     parser.add_argument("command", choices=("run", "summary", "check"))
     parser.add_argument("output", nargs="?", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--cpus", default="4,5,6,7,8,9")
-    parser.add_argument("--full-grid", action="store_true",
-                        help="After the failure protocol, also run proposers on deduction winners")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--full-grid", action="store_true",
+                       help="After the failure protocol, also run proposers on deduction winners")
+    scope.add_argument("--deduction-only", action="store_true",
+                       help="Run the deduction controls without proposer follow-ups")
+    scope.add_argument("--proposer-prefix", metavar="N", type=int,
+                       help="After deduction, run proposers on baseline failures in the first N cases")
     parser.add_argument("--stop-at", type=parse_cutoff, help="Stop starting jobs at this timestamp")
     args = parser.parse_args()
     output = args.output.resolve()
     if args.command == "run":
-        run(output, {int(item) for item in args.cpus.split(",")}, args.stop_at, full_grid=args.full_grid)
+        run(output, {int(item) for item in args.cpus.split(",")}, args.stop_at,
+            full_grid=args.full_grid, deduction_only=args.deduction_only,
+            proposer_prefix=args.proposer_prefix)
     else:
         publish(output, check=args.command == "check")
 

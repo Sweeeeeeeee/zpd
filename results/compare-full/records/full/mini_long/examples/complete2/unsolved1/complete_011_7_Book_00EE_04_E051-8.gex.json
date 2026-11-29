@@ -1,0 +1,35 @@
+{
+  "domain": "full",
+  "policy": "mini_long",
+  "name": "examples/complete2/unsolved1/complete_011_7_Book_00EE_04_E051-8.gex",
+  "cpu": 4,
+  "started_utc": "2026-11-29T11:45:19.854160+00:00",
+  "finished_utc": "2026-11-29T11:45:25.921225+00:00",
+  "baseline_record_sha256": "71094a308d7b0550d5708132cc72a36fbb7deb396e8851a893cb66392f1728c7",
+  "solved": true,
+  "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- D(0.6735, 0.5990)\n- E(0.4816, 0.9168)\n- F(0.7283, 0.9817)\n\n## Assumptions:\n\n[C0] : A, B, D are collinear\n[C1] : ∠(AC,CD) = ∠(CD,BC)\n\n## Numerical checks\n\n[N0] : A, B, C are not collinear\n\n\n# Goals\n\nBF = CE : Proved [1]\n\n\n# Proof:\n\n000. | A, B, D are collinear [C0], ∠(AC,CD) = ∠(CD,BC) [C1], A, B, C are not collinear [N0] =(r12 Bisector theorem II)> AC:AD = BC:BD [0]\n001. | AC:AD = BC:BD [0] =(AR Deduction)> BF = CE [1]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Ratio Chasing to prove BF = CE:\n| Premise AC:AD = BC:BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BF = CE\n\nEnd of proof.",
+  "wall_time": 6.066,
+  "peak_memory_mb": 410.8,
+  "cpu_time": 5.97,
+  "depth": 0,
+  "rules_fired": {
+    "AR:angle": 312,
+    "r07": 6,
+    "r12": 1
+  },
+  "rules_in_proof": {
+    "r12": 1,
+    "AR:ratio": 1
+  },
+  "tools_used": [
+    "ddar"
+  ],
+  "tool_calls": {
+    "ddar": 1,
+    "transformer": 0
+  },
+  "aux": [],
+  "ddar_calls": 1,
+  "failure_reason": null,
+  "load_time": 3.822
+}

@@ -1,0 +1,45 @@
+{
+  "domain": "circles",
+  "policy": "mini",
+  "name": "examples/complete2/000/complete_004_6_GDD_FULL_81-109_95.gex",
+  "cpu": 8,
+  "started_utc": "2026-11-29T11:44:49.452254+00:00",
+  "finished_utc": "2026-11-29T11:45:07.217490+00:00",
+  "baseline_record_sha256": "a587871a1177c833aa906cddf5918a49770dc72d2803360274f99563a53da8da",
+  "solved": true,
+  "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- F(0.5902, 0.8866)\n- P(0.8734, 1.1663)\n- Q(0.9696, 1.0070)\n- S(0.8004, 0.8622)\n- A₁(0.7335, 0.9731)\n\n## Assumptions:\n\n[C0] : F is the circumcenter of the circle ●ABC\n[C1] : FQ = AF\n[C2] : A₁ is the midpoint of BC\n[C3] : B, C, S are collinear\n\n## Numerical checks\n\n[N0] : A, C, F are not collinear\n[N1] : B, C, F are not collinear\n[N2] : F, P, Q are not collinear\n[N3] : B ≠ C\n\n\n# Goals\n\nBC ∥ PQ : Proved [10]\n\n\n# Proof:\n\n000. | F is the circumcenter of the circle ●ABC [C0] =(r72 Disassembling a circle)> AF = CF [0]\n001. | AF = CF [0], A, C, F are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(AC,AF) = ∠(CF,AC) [1]\n002. | F is the circumcenter of the circle ●ABC [C0] =(r72 Disassembling a circle)> BF = CF [2]\n003. | BF = CF [2], B, C, F are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(BC,BF) = ∠(CF,BC) [3]\n004. | FQ = AF [C1] =(AR Deduction)> FP = FQ [4]\n005. | FP = FQ [4], F, P, Q are not collinear [N2] =(r13 Isosceles triangle equal angles)> ∠(FP,PQ) = ∠(PQ,FQ) [5]\n006. | A₁ is the midpoint of BC [C2] =(r56 Properties of midpoint (coll))> A₁, B, C are collinear [6]\n007. | A₁, B, C are collinear [6] =(r82 Parallel from collinear)> A₁C ∥ BC [7]\n008. | A₁, B, C are collinear, B, C, S are collinear, B ≠ C =(Direct consequence)> A₁, B, S are collinear [8]\n009. | A₁, B, S are collinear [8] =(r82 Parallel from collinear)> BS ∥ A₁S [9]\n010. | ∠(AC,AF) = ∠(CF,AC) [1], ∠(BC,BF) = ∠(CF,BC) [3], ∠(FP,PQ) = ∠(PQ,FQ) [5], A₁C ∥ BC [7], BS ∥ A₁S [9] =(AR Deduction)> BC ∥ PQ [10]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Ratio Chasing to prove FP = FQ:\n| Premise FQ = AF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives FP = FQ\n\n\n\n010. | Angle Chasing to prove BC ∥ PQ:\n| Premise ∠(AC,AF) = ∠(CF,AC) gives a linear equation with coefficients {}\n| Premise ∠(BC,BF) = ∠(CF,BC) gives a linear equation with coefficients {}\n| Premise ∠(FP,PQ) = ∠(PQ,FQ) gives a linear equation with coefficients {}\n| Premise A₁C ∥ BC gives a linear equation with coefficients {}\n| Premise BS ∥ A₁S gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BC ∥ PQ\n\nEnd of proof.",
+  "wall_time": 17.764,
+  "peak_memory_mb": 412.8,
+  "cpu_time": 17.59,
+  "depth": 0,
+  "rules_fired": {
+    "AR:angle": 714,
+    "AR:ratio": 136,
+    "r13": 10,
+    "r17": 2,
+    "r55": 1,
+    "r56": 1,
+    "r72": 3,
+    "r73": 5,
+    "r82": 18
+  },
+  "rules_in_proof": {
+    "r72": 2,
+    "r13": 3,
+    "AR:ratio": 1,
+    "r56": 1,
+    "r82": 2,
+    "AR:angle": 1
+  },
+  "tools_used": [
+    "ddar"
+  ],
+  "tool_calls": {
+    "ddar": 1,
+    "transformer": 0
+  },
+  "aux": [],
+  "ddar_calls": 1,
+  "failure_reason": null,
+  "load_time": 3.11
+}
