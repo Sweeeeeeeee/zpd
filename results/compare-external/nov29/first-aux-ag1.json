@@ -1,0 +1,87 @@
+{
+  "format": "first_aux_offline",
+  "sample": [
+    {
+      "index": 0,
+      "problem_sha256": "00e24aa3bb4be6c7ac4f31312f63c75dc9047bb6a5317543ee180298ba773499",
+      "reference": "n : coll e f n"
+    },
+    {
+      "index": 1,
+      "problem_sha256": "3c13f306da26dd20c92ae471585ba7133b97efd5385e000d47b1c4c5977da97a",
+      "reference": "j : coll a b j, perp a b j d"
+    },
+    {
+      "index": 2,
+      "problem_sha256": "f0d719a21f495c43a392a31cdc74993e8ad9bb5dcba84bd78579d811517fd922",
+      "reference": "g : "
+    },
+    {
+      "index": 3,
+      "problem_sha256": "132ee054856edea52da51217615df5b055c5e1afd5c4c7546870a6f0e0caa4c6",
+      "reference": "f : coll a c f, perp a c f e"
+    }
+  ],
+  "beam": 4,
+  "call_s": 180,
+  "load_s": 120,
+  "minimum_host_reserve_mib": 768,
+  "specs": {
+    "ag1": {
+      "dtype": null,
+      "rss_limit_mib": 4096
+    }
+  },
+  "runtime": {
+    "python": "3.12.1",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "affinity": [
+      2
+    ],
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "transformers": "4.52.4",
+      "safetensors": "0.8.0",
+      "numpy": "2.5.4",
+      "newclid": "3.0.1",
+      "huggingface_hub": "0.36.2"
+    },
+    "ag1": {
+      "status": "package_metadata_available",
+      "python": "3.10.9",
+      "versions": {
+        "jax": "0.4.6",
+        "jaxlib": "0.4.6",
+        "tensorflow": "2.13.0",
+        "numpy": "1.23.5",
+        "flax": "0.5.3",
+        "sentencepiece": "0.1.99"
+      }
+    }
+  },
+  "files_sha256": {
+    "models/registry.json": "6b8547df43b78a348fc5f9282f6151aff03f7f1735a6e68a16b5061dad35b4e0",
+    "data/genesisgeo/val.txt": "cec70419113e8af86572aeb92d05a239af7a932a260c417310f7997b17ad773a",
+    "data/genesisgeo/train.txt": "1b889cc1eda322f7521624ad9f8a050e296460de82f03ed819c88b67a8f43e03",
+    "bench/eval_proposers.py": "6a99b47dc292747f00945977c34cacf869fa893bd3f5bd42033d23aa219987ac",
+    "pipeline/hf_tool.py": "07f2e637659e40ad3b587b39ab43a714ce7212e8a107717f7363f3b5dc47f63b",
+    "models/ag1/ag_ckpt_vocab/params_only.npz": "74721ade6f8dd2c7402cbb6073a75381a230eb89389d5c19cc555cf48594058c",
+    "models/ag1/ag_ckpt_vocab/geometry.757.model": "a219a8cf71d57c2e71e345bf1777fedec81452086ec39446c804fb7fd07fbedb",
+    ".venv-ag1/bin/python": "9ec5848f45d937588014d785d78baedb490315172ad9a106e618559b027f164c",
+    "third_party/alphageometry/defs.txt": "fbe184abc18448a2e0de498ea90be5f31215759df176c3699fbbf4bfc16b9d42",
+    "third_party/alphageometry/rules.txt": "e53ad983b45973e3fa27abac59350dc4be3aad27260910542a725cdf9831fe16",
+    "third_party/alphageometry/meliad_lib/meliad/transformer/configs/base_htrans.gin": "6a9130d819e05719112bd7fd76bbe21d520daa28d1edeee8d120b42b746a56b7"
+  },
+  "results": {
+    "ag1": {
+      "memory_available_at_start_mib": 6677.4,
+      "peak_tree_rss_mib": 4098.8,
+      "stop_reason": "process_tree_rss_limit",
+      "stop_phase": "problem_0",
+      "worker_exit_code": -9,
+      "load_s": 20.595,
+      "rows": [],
+      "wall_s": 50.533
+    }
+  }
+}

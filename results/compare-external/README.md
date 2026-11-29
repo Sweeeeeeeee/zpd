@@ -2,6 +2,8 @@
 
 This diagnostic uses local checkpoints for all five Hugging Face models listed in the project registry and AlphaGeometry's separate Python 3.10 environment. Model processes ran one at a time on logical CPU 2 of the same Intel i7‑1355U. The full JGEX experiment ran concurrently on other cores. CPU timings include the effects of shared host resources and paging. The model inventory gives measured local file sizes and software versions. The separate provenance record binds the solver, adapters, rule file and Newclid sources. The raw run records include model weights, tokenizer, and input hashes. [Model inventory](inventory.json) · [Software provenance](provenance.json) · [Model registry](../../models/registry.json)
 
+The 29 November follow-up completed four held-out examples apiece for SmolLM2-360M, Qwen3-0.6B Base and GenesisGeo. It also recorded where the six external policies stopped during a matched JGEX proof search. [Validation scores and solver traces](nov29/)
+
 ## Compared inputs and metrics
 
 - The JGEX search uses the first case in the light pilot where the Circle Rules deduction baseline saturated. It repeats the deduction control in the external-model environment, then tests each requested proposer on the same case. A solution can be found during initial deduction or after one proposal level. The archived limits are 60 seconds after load, 120 seconds for load, and the per-policy memory limit. A watchdog-stopped worker supplies no final tool-call counters. Search results cannot show whether a missing counter conceals an attempted invocation. [Light comparison](../compare-light/)
