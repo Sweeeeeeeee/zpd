@@ -1,0 +1,48 @@
+{
+  "inputs_sha256": "a2399e94a3661536960ba609204337114a599fd062bbbd2597ea4a5000bafc51",
+  "cpu": 4,
+  "domain": "full",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-1.1271, -0.4749)\n- C(-0.9181, -0.9669)\n- D(-0.9283, 0.0213)\n- E(-0.6364, -0.6870)\n- F(0.7877, 0.7284)\n- G(-1.6178, -0.2629)\n\n## Assumptions:\n\n[C0] : AC = AD\n[C1] : AC = AF\n[C2] : B, E, G are collinear\n\n## Numerical checks\n\n[N0] : A, C, D are not collinear\n[N1] : A, D, F are not collinear\n\n\n# Goals\n\nD, F, G are collinear : Proved [5]\n\n\n# Proof:\n\n000. | AC = AD [C0], A, C, D are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(AC,CD) = ∠(CD,AD) [0]\n001. | AC = AD [C0], AC = AF [C1] =(AR Deduction)> AD = AF [1]\n002. | AD = AF [1], A, D, F are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(AD,DF) = ∠(DF,AF) [2]\n003. | B, E, G are collinear [C2] =(r82 Parallel from collinear)> BG ∥ EG [3]\n004. | ∠(AC,CD) = ∠(CD,AD) [0], ∠(AD,DF) = ∠(DF,AF) [2], BG ∥ EG [3] =(AR Deduction)> DG ∥ DF [4]\n005. | DG ∥ DF [4] =(r28 Overlapping parallels)> D, F, G are collinear [5]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Ratio Chasing to prove AD = AF:\n| Premise AC = AD gives a linear equation with coefficients {}\n| Premise AC = AF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AD = AF\n\n\n\n004. | Angle Chasing to prove DG ∥ DF:\n| Premise ∠(AC,CD) = ∠(CD,AD) gives a linear equation with coefficients {}\n| Premise ∠(AD,DF) = ∠(DF,AF) gives a linear equation with coefficients {}\n| Premise BG ∥ EG gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives DG ∥ DF\n\nEnd of proof.",
+    "wall_time": 58.763,
+    "peak_memory_mb": 513.3,
+    "cpu_time": 58.36,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 112,
+      "r13": 8,
+      "r35": 8,
+      "r37": 8,
+      "r53": 24,
+      "r54": 1,
+      "r73": 5,
+      "r78": 7,
+      "r79": 306,
+      "r82": 6,
+      "AR:angle": 562,
+      "r04": 2,
+      "r28": 1
+    },
+    "rules_in_proof": {
+      "r13": 2,
+      "AR:ratio": 1,
+      "r82": 1,
+      "AR:angle": 1,
+      "r28": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1,
+      "qwen3_0_6b_base": 0
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 4.715,
+    "policy": "qwen3_0_6b_base",
+    "name": "examples/complete2/001/complete_016_ex-gao_gao_C_C100.gex"
+  }
+}

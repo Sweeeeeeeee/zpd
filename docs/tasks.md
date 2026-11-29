@@ -8,6 +8,8 @@ The two remaining milestones are completion of the external-model comparison (8.
 
 At the 29 November cutoff, the local six-model benchmark had 703 of 978 eligible attempts left. Its 203 newly saved attempts after the four-case pilot arrived at about 87.5 per hour, including pauses. At that pace the remaining local run would take about eight more compute hours. [Local coverage and per-model outcomes](../results/compare-external/jgex-sixty/)
 
+At 00:21 Riga time on 30 November, the mixed-host comparison covered all 978 conditions. At that observation the original local run had completed 920. [First complete combined comparison](../results/compare-external/ss2-split/first-outcomes.md)
+
 ## Tools (done)
 
 - [x] 1. DD-AR engine and domains. Newclid's DDAR runs on CPU; how rules and AR load is documented. A domain is a JSON config of enabled rules plus an AR switch, with warnings when the rule set cannot use or prove a predicate. (docs/ddar.md, docs/rules.md)

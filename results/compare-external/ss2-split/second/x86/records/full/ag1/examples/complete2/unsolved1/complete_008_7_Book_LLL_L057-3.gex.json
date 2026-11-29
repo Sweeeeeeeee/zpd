@@ -1,0 +1,64 @@
+{
+  "lane": "x86",
+  "domain": "full",
+  "name": "examples/complete2/unsolved1/complete_008_7_Book_LLL_L057-3.gex",
+  "policy": "ag1",
+  "manifest_sha256": "a2399e94a3661536960ba609204337114a599fd062bbbd2597ea4a5000bafc51",
+  "plan_sha256": "f2de51c1f450d4abed8b8a24714682b0c8fce91c4adf71e3c5ab308fe92d843f",
+  "worker_sha256": "4287943d62d14f02ac28244dd704c70ae1d8acb00a01470f07cf501eb9bae668",
+  "environment_sha256": "d29ba7dd61208d43994b45b03f0b06968eda8032321aa73cdb5efb8642ecc923",
+  "saved_utc": "2026-11-29T22:17:43.425062+00:00",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-0.5311, -0.2217)\n- D(1.0790, -0.6992)\n- E(-0.1286, -0.3411)\n- F(0.0805, -0.8331)\n\n## Assumptions:\n\n[C0] : AC = BC\n[C1] : ∠(AB,AC) = ∠(BC,AB)\n[C2] : A, C, D are collinear\n[C3] : F is the midpoint of BD\n[C4] : AC = AD\n[C5] : E is the midpoint of AC\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ C\n[N2] : B ≠ C\n[N3] : A, B, C are not collinear\n[N4] : ▲ABC has the same orientation as ▲ABC\n[N5] : A ≠ D\n[N6] : A ≠ F\n[N7] : B ≠ D\n[N8] : C ≠ D\n[N9] : D ≠ F\n[N10] : A, D, F are not collinear\n[N11] : A ≠ E\n[N12] : B ≠ E\n[N13] : B ≠ F\n[N14] : A, B, E are not collinear\n[N15] : ▲ABE has the same orientation as ▲AFB\n\n\n# Goals\n\nBF = BE : Proved [13]\n\n\n# Proof:\n\n000. | AC = BC [C0], A ≠ B [N0], A ≠ C [N1], B ≠ C [N2], ∠(AB,AC) = ∠(BC,AB) [C1], A, B, C are not collinear [N3], ▲ABC has the same orientation as ▲ABC [N4] =(r37 ASA Congruence of triangles (Reverse))> ▲ABC ≡ ▲BAC [0]\n001. | ▲ABC ≡ ▲BAC [0] =(r78 Properties of congruent triangles (Reverse))> AB = AB [1]\n002. | F is the midpoint of BD [C3] =(r56 Properties of midpoint (coll))> B, D, F are collinear [2]\n003. | A, C, D are collinear [C2], AC = AD [C4] =(r54 Definition of midpoint)> A is the midpoint of CD [3]\n004. | A is the midpoint of CD [3], F is the midpoint of BD [C3] =(r06 Base of half triangle)> BC ∥ AF [4]\n005. | A, C, D are collinear [C2], B, D, F are collinear [2], A, D, F are not collinear [N10], BC ∥ AF [4] =(r07 Thales Theorem I)> ▲ADF ≅ ▲CDB [5]\n006. | A ≠ D [N5], A ≠ F [N6], B ≠ C [N2], B ≠ D [N7], C ≠ D [N8], D ≠ F [N9], ▲ADF ≅ ▲CDB [5] =(r52 Properties of similar triangles (Direct))> AF:BC = DF:BD [6]\n007. | E is the midpoint of AC [C5] =(r51 Midpoint splits in two)> AC:AE = 2/1 [7]\n008. | AF:BC = DF:BD [6], AC:AE = 2/1 [7] =(AR Deduction)> AE = AF [8]\n009. | E is the midpoint of AC [C5] =(r56 Properties of midpoint (coll))> A, C, E are collinear [9]\n010. | A, C, E are collinear [9] =(r82 Parallel from collinear)> AE ∥ CE [10]\n011. | ∠(AB,AC) = ∠(BC,AB) [C1], AE ∥ CE [10], BC ∥ AF [4] =(AR Deduction)> ∠(AB,AE) = ∠(AF,AB) [11]\n012. | AB = AB [1], AE = AF [8], A ≠ B [N0], A ≠ E [N11], A ≠ F [N6], B ≠ E [N12], B ≠ F [N13], ∠(AB,AE) = ∠(AF,AB) [11], A, B, E are not collinear [N14], ▲ABE has the same orientation as ▲AFB [N15] =(r67 SAS Congruence of triangles (Reverse))> ▲ABE ≡ ▲ABF [12]\n013. | ▲ABE ≡ ▲ABF [12] =(r78 Properties of congruent triangles (Reverse))> BF = BE [13]\n\n\n# Appendix: AR deductions:\n\n\n\n008. | Ratio Chasing to prove AE = AF:\n| Premise AF:BC = DF:BD gives a linear equation with coefficients {}\n| Premise AC:AE = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AE = AF\n\n\n\n011. | Angle Chasing to prove ∠(AB,AE) = ∠(AF,AB):\n| Premise ∠(AB,AC) = ∠(BC,AB) gives a linear equation with coefficients {}\n| Premise AE ∥ CE gives a linear equation with coefficients {}\n| Premise BC ∥ AF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AE) = ∠(AF,AB)\n\nEnd of proof.",
+    "wall_time": 61.399,
+    "peak_memory_mb": 2753.1,
+    "cpu_time": 60.17,
+    "depth": 0,
+    "rules_fired": {
+      "AR:angle": 318,
+      "AR:ratio": 130,
+      "r35": 2,
+      "r37": 2,
+      "r51": 6,
+      "r53": 5,
+      "r54": 1,
+      "r55": 2,
+      "r56": 2,
+      "r78": 5,
+      "r79": 94,
+      "r82": 15,
+      "r06": 1,
+      "r07": 2,
+      "r52": 5,
+      "r13": 1,
+      "r63": 2,
+      "r67": 2
+    },
+    "rules_in_proof": {
+      "r37": 1,
+      "r78": 2,
+      "r56": 2,
+      "r54": 1,
+      "r06": 1,
+      "r07": 1,
+      "r52": 1,
+      "r51": 1,
+      "AR:ratio": 1,
+      "r82": 1,
+      "AR:angle": 1,
+      "r67": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1,
+      "ag1": 0
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 27.061
+  }
+}

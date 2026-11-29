@@ -1,0 +1,57 @@
+{
+  "lane": "ss2",
+  "domain": "full",
+  "name": "examples/complete2/001/complete_017_ex-gao_gao_L_L189-1.gex",
+  "policy": "qwen3_0_6b_base",
+  "manifest_sha256": "a2399e94a3661536960ba609204337114a599fd062bbbd2597ea4a5000bafc51",
+  "plan_sha256": "f2de51c1f450d4abed8b8a24714682b0c8fce91c4adf71e3c5ab308fe92d843f",
+  "worker_sha256": "4287943d62d14f02ac28244dd704c70ae1d8acb00a01470f07cf501eb9bae668",
+  "environment_sha256": "526a198a5407114b91652b5c214fb1553fd0ad3972af6a4588c98f75cc7449c3",
+  "saved_utc": "2026-11-29T21:31:04.269449+00:00",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-1.1271, -0.4749)\n- D(0.0649, 0.0316)\n- E(-0.5311, -0.2217)\n- F(-1.0226, -0.7209)\n- G(-0.3221, -0.7137)\n- H(0.1694, -0.2144)\n\n## Assumptions:\n\n[C0] : G is the midpoint of AB\n[C1] : H is the midpoint of AD\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ D\n[N2] : A ≠ G\n[N3] : A ≠ H\n[N4] : B ≠ D\n[N5] : G ≠ H\n[N6] : A, B, D are not collinear\n\n\n# Goals\n\nGH = EH : Proved [5]\n\n\n# Proof:\n\n000. | G is the midpoint of AB [C0] =(r56 Properties of midpoint (coll))> A, B, G are collinear [0]\n001. | H is the midpoint of AD [C1] =(r56 Properties of midpoint (coll))> A, D, H are collinear [1]\n002. | G is the midpoint of AB [C0], H is the midpoint of AD [C1] =(r06 Base of half triangle)> GH ∥ BD [2]\n003. | A, B, G are collinear [0], A, D, H are collinear [1], A, B, D are not collinear [N6], GH ∥ BD [2] =(r07 Thales Theorem I)> ▲ABD ≅ ▲AGH [3]\n004. | A ≠ B [N0], A ≠ D [N1], A ≠ G [N2], A ≠ H [N3], B ≠ D [N4], G ≠ H [N5], ▲ABD ≅ ▲AGH [3] =(r52 Properties of similar triangles (Direct))> AD:AH = BD:GH [4]\n005. | AD:AH = BD:GH [4] =(AR Deduction)> GH = EH [5]\n\n\n# Appendix: AR deductions:\n\n\n\n005. | Ratio Chasing to prove GH = EH:\n| Premise AD:AH = BD:GH gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives GH = EH\n\nEnd of proof.",
+    "wall_time": 53.233,
+    "peak_memory_mb": 923.7,
+    "cpu_time": 52.26,
+    "depth": 0,
+    "rules_fired": {
+      "AR:angle": 2757,
+      "r04": 1,
+      "r06": 4,
+      "r21": 4,
+      "r35": 16,
+      "r51": 8,
+      "r53": 18,
+      "r55": 4,
+      "r56": 4,
+      "r79": 147,
+      "r82": 12,
+      "AR:ratio": 552,
+      "r07": 4,
+      "r34": 8,
+      "r36": 4,
+      "r37": 8,
+      "r41": 2,
+      "r52": 21
+    },
+    "rules_in_proof": {
+      "r56": 2,
+      "r06": 1,
+      "r07": 1,
+      "r52": 1,
+      "AR:ratio": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1,
+      "qwen3_0_6b_base": 0
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 5.095
+  }
+}

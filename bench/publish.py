@@ -453,6 +453,17 @@ def main():
             f"The external CPU study recorded {external['controls_measured']} deduction controls and "
             f"{external['proposer_measured']} of {external['eligible_proposer_cells_known']} eligible model attempts."
         )
+    combined_path = RESULTS / "compare-external/ss2-split/first-outcomes.json"
+    if combined_path.is_file():
+        combined = json.loads(combined_path.read_text())
+        counts = combined["by_source"].values()
+        initial = sum(c["depth_zero_proofs"] for c in counts)
+        added = sum(c["proofs_with_added_construction"] for c in counts)
+        data["external_progress"] += (
+            f" Across the original local run, Kaggle, SS2 and a second local worker, all {combined['attempts']} conditions"
+            f" were measured. In the first complete set, initial deduction returned a proof in {initial} attempts."
+            f" A proof followed an added construction in {added} attempts."
+        )
     for tag, label in (("cpu-sixty", "SmolLM2"), ("cpu-large-sixty", "GenesisGeo and Qwen")):
         receipt = RESULTS / "compare-cloud" / tag / "verification.json"
         if receipt.is_file():
