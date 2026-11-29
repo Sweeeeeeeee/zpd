@@ -141,7 +141,49 @@ def proof_counts(suite):
     return counts
 
 
+def native_intervention_rows():
+    """Generate the appendix for precisely the 13 native deduction saturations."""
+    cases = json.loads((RESULTS / "latvia-domains/yuclid-midpoint-sweep/summary.json").read_text())["cases"]
+    metadata = json.loads((ROOT / "problems/latvia/geometry_translated/metadata/working-set.json").read_text())
+    labels = {row["study_id"]: row["occurrences"][0] for row in metadata}
+    alternatives = {
+        "latvia/national/1984-85_35/extra/grade08-09/p4": "Atsevišķs orientēto laukumu pierādījums",
+        "latvia/national/1992-93_43/extra/grade11/p1": "Trijstūra $ABI$ apvilktās riņķa līnijas centrs",
+        "latvia/open/2008-09_36/grade11/p4": "Trīs avotā lietotie viduspunkti kopā",
+        "latvia/school/2007-08_58/grade11/p3": "Taišņu $CE$ un $AD$ krustpunkts",
+        "latvia/tst/2023_imo/day3/p3": "Divu riņķa līniju otrais krustpunkts un atsevišķs taišņu krustpunkts",
+        "latvia/tst/2024_imo/day2/p1": "Taišņu $KF$ un $BC$ krustpunkts",
+    }
+    if set(alternatives) != {name for name, case in cases.items() if not case["wins"]}:
+        raise ValueError("Review the supplemental evidence after changes to midpoint coverage")
+    rows = []
+    for name, case in cases.items():
+        info = labels[name]
+        if info["competition"] == "tst":
+            competition = "BW" if "_bw/" in name else "IMO"
+            label = f"{competition} atlase, {info['year']}."
+            if info["day"]:
+                label += f", {info['day']}.~diena"
+        else:
+            competition = {"national": "Valsts", "open": "Atklātā", "school": "Skolas"}[info["competition"]]
+            label = f"{competition}, {info['season']}."
+            if "/extra/" in name:
+                label += ", papildu kārta"
+            label += f", {info['difficulty_proxies']['grade'].replace('-', '--')}.~kl."
+        label += f", {info['printed_label']}.~uzd."
+        wins = case["wins"]
+        rank, example = "---", alternatives.get(name)
+        if wins:
+            first = wins[0]
+            rank = str(first["rank"])
+            segment = "".join(first["clause"].split()[-2:]).upper()
+            example = f"Nogriežņa ${segment}$ viduspunkts"
+        rows.append(f"{label} & {case['tested']} & {len(wins)} & {rank} & {example}" + r" \\")
+    return "\n".join(rows) + "\n"
+
+
 def main():
+    (ROOT / "zpd_darbs/tables/yuclid_interventions.tex").write_text(native_intervention_rows())
     source = problems(200)
     references = [f"{point} : {gold}" for _, point, gold in source]
     with (ROOT / "data/genesisgeo/train.txt").open() as stream:
@@ -315,10 +357,10 @@ def main():
                 coverage_anchor="search-policies", coverage_explanation="The results below cover the recorded full-rule runs.")
     data.update(circle_finding="", retry_finding="")
     data["complete_domain_table"] = ""
-    complete_paper = ""
+    schedule_note = ""
     if finished_path.is_file():
         finished = json.loads(finished_path.read_text())
-        data["complete_domain_table"], complete_paper = complete_coverage(finished, latvia["cases"])
+        data["complete_domain_table"], _ = complete_coverage(finished, latvia["cases"])
         frozen_problems = json.loads((finished_path.parent.parent / "inputs.json").read_text())["problems"]
         policy_overlaps = completed_policies.analyze(finished_path.parent, finished, frozen_problems)
         result["latvia_completed_policy_overlap"] = policy_overlaps
@@ -340,10 +382,6 @@ def main():
             f"{len(coverage['additional_problems'])} distinct problem to the original set. Across both solver "
             f"versions, {coverage['across_versions']} of {finished['problems']} problems have a recorded proof.</p>"
         )
-        complete_paper += (
-            f" Pierādījumu ieguva {coverage['proved_runs']} atkārtojumos. "
-            f"Abu dzinēja versiju rezultātos dažādu pierādīto uzdevumu skaits sasniedza {coverage['across_versions']}."
-        )
         replay_path = finished_path.parent.parent / "circle-replays.json"
         if replay_path.is_file():
             from bench.latvia.replay_circle_gains import verify
@@ -359,10 +397,6 @@ def main():
                 'Each point let deduction solve one more problem. Both proofs could be repeated '
                 'by giving the solver the point at the start.</p>'
                 '<a href="#circle-point-replays">Inspect the constructions</a></article>'
-            )
-            complete_paper += (
-                " Riņķa līniju likumu kopā heiristika vienā uzdevumā atrada apvilktās riņķa līnijas centru, "
-                "modelis otrā -- nogriežņa viduspunktu. Ievadot katru punktu sākumā, dedukcija atkārtoja pierādījumu."
             )
             data["complete_domain_table"] += (
                 '<h3 id="circle-point-replays">What did the two extra points do?</h3>'
@@ -389,10 +423,9 @@ def main():
                 '<a href="https://github.com/Sweeeeeeeee/zpd/tree/main/results/latvia-domains/execution">'
                 "Execution intervals for each case</a>.</p>"
             )
-            complete_paper += (
-                f" Pirmos {initial} mēģinājumus izpildīja secīgi. Turpmāk, kad dators bija pievienots "
-                f"elektrotīklam, vienlaikus izpildīja līdz {workers} mēģinājumiem uz atsevišķiem procesora kodoliem. "
-                "Vienlaicīga slodze var ietekmēt izpildes laiku un iznākumu pie 60~s robežas."
+            schedule_note = (
+                f" Pirmie {initial} mēģinājumi notika secīgi, pārējie līdz {workers} procesora kodolos vienlaikus. "
+                "Slodze var ietekmēt iznākumu pie laika robežas."
             )
     (RESULTS / "local-cpu/summary.json").write_text(json.dumps(result, indent=2) + "\n")
     data["checkpoint_proofs"] = "\n".join(proof_table)
@@ -417,24 +450,16 @@ def main():
     full_heuristics = latvia["policies"]["heuristics"]
     full_combined = latvia["policies"]["combined"]
     paragraph = (
-        f"Pilnajā 70 likumu jomā ar algebrisko spriešanu visas trīs stratēģijas 60~s limitā "
-        f"pierādīja tos pašus {latvia['proved_by_all']} no {latvia['cases']} uzdevumiem ar sākotnēji dotajiem punktiem. "
-        f"Dedukcija sasniedza laika limitu {full_deduction['timeouts']} reizi, heiristikas -- "
-        f"{full_heuristics['timeouts']}, modelis ar heiristikām -- {full_combined['timeouts']}. "
-        f"Katrā stratēģijā {full_deduction['errors']} reizes radās kļūda, apvienojot taisnes. "
-        "Pēc labojuma izdevās pierādīt 2024./25.~gada valsts olimpiādes 9.~klases 2.~uzdevumu "
-        "par mediānas viduspunktu (1.~pielikums). "
-        f"Bez algebriskās spriešanas pierādīto uzdevumu skaits bija {len(policy_off['any_wins'])}. "
-        f"Laika limitu šajās stratēģijās sasniedza attiecīgi {off_counts['deduction']['timeouts']}, "
-        f"{off_counts['heuristics']['timeouts']} un {off_counts['combined']['timeouts']} reizes."
+        f"Pilnajā jomā visas trīs stratēģijas ieguva izdrukas tiem pašiem {latvia['proved_by_all']} ierakstiem "
+        f"ar sākotnējiem punktiem. Laiks beidzās attiecīgi {full_deduction['timeouts']}, "
+        f"{full_heuristics['timeouts']} un {full_combined['timeouts']} mēģinājumos. "
+        "Pēc taisņu apvienošanas kļūdas labojuma izdevās pierādīt uzdevumu par mediānas viduspunktu (1.~pielikums)."
     )
     drawing_paper = (
-        f"Katram tulkojumam figūru konstruēja ar {fresh_drawings['seeds_per_case']} jaunām nejaušo skaitļu "
-        f"ģeneratora sākumvērtībām. Konstruktoram mērķi nebija pieejami. No {fresh_drawings['attempts']} "
-        f"mēģinājumiem {fresh_drawings['unbuilt']} gadījumos figūru neizdevās uzbūvēt. "
-        f"Visi mērķi izpildījās {fresh_drawings['all_goals_hold']} zīmējumos. "
-        "Šī pārbaude raksturo tulkojumu skaitlisko saderību ar mērķiem. "
-        "Atbilstība olimpiādes uzdevuma nosacījumiem jāpārbauda pēc pirmavota."
+        f"Skaitliskajā pārbaudē ar {fresh_drawings['seeds_per_case']} jaunām sākumvērtībām katram ierakstam "
+        f"konstruktors bez piekļuves mērķiem uzbūvēja {fresh_drawings['all_goals_hold']} no "
+        f"{fresh_drawings['attempts']} figūrām. Tajās visās izpildījās formalizētie mērķi. "
+        "Atbilstību olimpiādes nosacījumiem pārbaudīja atsevišķi."
     )
     national, open_contest = student_scores.compare(ROOT)
     if [(r["original"], r["revised"]) for r in (national, open_contest)] != [("proved", "proved"), ("errors", "timeouts")]:
@@ -451,47 +476,22 @@ def main():
         r"{(Avotiņa un Šuste, 2016, 147.--148.~lpp.)}"
     )
     ar_paper = (
-        f"Bez algebriskās spriešanas ar tiem pašiem 70 likumiem dedukcija pierādīja "
-        f"{data['ar_off']} no {latvia['cases']} uzdevumiem, ar to -- {data['ar_on']}. "
-        f"Ar laboto dzinēju atkārtoti pārbaudīja visus {data['paired_cases']} sākotnēji pierādītos "
-        f"uzdevumus abos režīmos. Ar algebrisko spriešanu pierādīti {data['paired_on']}, "
-        f"bez tās -- {data['paired_off']}. Vienīgajā ieilgušajā mēģinājumā, palielinot limitu līdz {extra_budget['time_s']}~s, "
-        "ar algebrisko spriešanu pierādījumu atrada, bez tās dedukcija izsmēla likumus.\n\n"
-        f"Sākotnējo pierādījumu izdrukās pārbaudīti {total_steps} algebriskie soļi. "
-        f"No konkrētajā solī norādītajiem vienādojumiem izrietēja {self_contained} secinājumi. "
-        f"Vēl {recovered} soļus varēja pamatot, pievienojot formalizācijas sākotnējos vienādojumus. "
-        "Piemēram, 2021./22.~gada atklātās olimpiādes 9.~klases 3.~uzdevumā no trijstūru "
-        "līdzības iegūst $AE/BD=EF/BC$. Lai secinātu $EF=BC$, vajadzīga arī "
-        "vienādība $AE=BD$. Oficiālajā risinājumā to pierāda ar paralelograma īpašību, "
-        "savukārt formalizācijā tā izriet no punkta $E$ konstrukcijas. "
-        "Izdrukātajā soļa pamatojumā šī vienādība izlaista. "
-        r"\href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/AMO/2020-2030/2022_AMO_uzd_atr.pdf\#page=8}"
-        r"{(LU NMS, 2022, 8.~lpp.)}"
-    )
-    transcript_note = (
-        f" Izdrukātie {catalog_summary['proofs']} pierādījumi aptver {catalog_summary['goals']} mērķus un "
-        f"{catalog_summary['steps']} numurētu secinājumu. Vienā pierādījumā bija no "
-        f"{catalog_summary['minimum_steps']} līdz {catalog_summary['maximum_steps']} soļiem "
-        f"(mediāna {catalog_summary['median_steps']:g})."
+        f"Pēc labojuma visus {data['paired_cases']} sākotnējos pilnās jomas dedukcijas panākumus pārbaudīja vēlreiz. "
+        f"Ar algebrisko spriešanu izdrukas ieguva {data['paired_on']} ierakstiem, bez tās -- {data['paired_off']}. "
+        f"Pēdējam ierakstam ar AR pietika ar {extra_budget['time_s']}~s budžetu. "
+        "Izdrukātā soļa pamatošanai dažkārt vajadzīgas papildu premisas. Piemēram, no $AE/BD=EF/BC$ "
+        "seko $EF=BC$, ja izmanto arī konstrukcijā doto vienādību $AE=BD$ "
+        r"\atsauce{LU NMS, 2022, 47. olimpiāde, 8.~lpp.}."
     )
     restricted_note = (
-        f" Izslēdzot {len(restricted['removed_rules'])} ar trijstūru līdzību saistītus likumus un saglabājot "
-        f"algebrisko spriešanu, dedukcija pierādīja {restricted['reduced_wins']} no {restricted['cases']} "
-        f"uzdevumiem. Visi bija pierādīti arī pilnajā jomā. {restricted['identical']} pierādījumu izdrukas "
-        f"sakrita, bet trijos iegūta cita pierādījuma gaita. Piemēram, 2021./22.~gada atklātās olimpiādes "
-        f"9.~klases 3.~uzdevumā divu trijstūru līdzību aizstāja to vienādība pēc malas un diviem pieleņķiem."
+        f" No {restricted['reduced_wins']} pierādījumiem jomā bez līdzības {restricted['identical']} "
+        "sakrita ar pilnās jomas izdrukām. Vienā no trim atšķirīgajiem pierādījumiem trijstūru līdzību "
+        "aizstāja vienādība pēc malas un diviem pieleņķiem. "
+        f"Visos {seed_study['same_deductions']} atkārtojumos ar jaunām sākumvērtībām saglabājās secinājumi. "
+        f"No diviem laika limita gadījumiem {retest['time_s']}~s atkārtojumā vienam ieguva izdruku."
     )
-    restricted_note += (
-        f" Abus sašaurinātās jomas laika limitus no pilnajā jomā pierādītajiem uzdevumiem pārbaudīja "
-        f"atsevišķi ar {retest['time_s']}~s budžetu. Vienā gadījumā atguva to pašu 21 soļa "
-        f"pierādījumu, otrā dzinējs izsmēla likumus."
-    )
-    restricted_note += (
-        f" Trīs uzdevumus ar alternatīvu pierādījumu atkārtoja ar divām jaunām zīmējuma sēklām. "
-        f"No {seed_study['runs']} mēģinājumiem {seed_study['proved']} beidzās ar pierādījumu, "
-        f"un {seed_study['same_deductions']} gadījumos sakrita arī izdrukātie secinājumi un algebriskais pielikums."
-    )
-    (ROOT / "zpd_darbs/tables/latvia_full.tex").write_text(paragraph.rstrip() + restricted_note + complete_paper + "\n\n" + drawing_paper + "\n\n" + ar_paper.rstrip() + transcript_note + "\n\n" + scores_paper + "\n")
+    sections = [paragraph + restricted_note + schedule_note, drawing_paper, ar_paper, scores_paper]
+    (ROOT / "zpd_darbs/tables/latvia_full.tex").write_text("\n\n".join(sections) + "\n")
     imo = benchmarks["imo"]
     s = full["mid"]
     report = (
@@ -510,38 +510,28 @@ def main():
         f"IMO-AG-30 pieejamajā daļā ar dedukciju pierādīti {imo['current']}, bet pēc papildu "
         f"meklējumiem -- {imo['repeat_union']} no {imo['n']} uzdevumiem."
         "\n\n"
-        rf"Modeļa \texttt{{small}} 6300. apmācības solī pirmā prognoze sakrita ar etalonu "
-        f"{full['small-6300']['top1']} no 200 piemēriem. Vērtējot visus četrus piedāvājumus, "
-        f"sakritību skaits pieauga līdz {full['small-6300']['top4']}. "
-        f"Uzdevumos, kurus sākotnējā dedukcija neatrisināja, ar šo modeli pierādīti "
-        f"{jgex['small_6300']['proved']} no {jgex['small_6300']['tested']} JGEX un "
-        f"{imo['small_6300']['proved']} no {imo['small_6300']['tested']} IMO uzdevumiem. "
-        f"Kontrolpunktam ar zemāko validācijas zudumu ({run['step']} soļi) pirmā prognoze sakrita "
-        f"ar etalonu {run['top1']} no {run['n']} gadījumiem, bet vismaz viena no četrām -- {run['top4']}. Ar to pierādīti "
-        f"{jgex['small_final']['proved']} no 26 sākotnēji neatrisinātajiem JGEX un "
-        f"{imo['small_final']['proved']} no 14 IMO uzdevumiem. "
+        rf"Modeļa \texttt{{small}} 6300. un {run['step']}. solī pirmais piedāvājums sakrita ar etalonu "
+        f"attiecīgi {full['small-6300']['top1']} un {run['top1']} no {run['n']} piemēriem. "
+        f"Četros piedāvājumos bija {full['small-6300']['top4']} un {run['top4']} sakritības. "
+        f"Abos kontrolpunktos pierādīja {jgex['small_6300']['proved']} no {jgex['small_6300']['tested']} "
+        f"sākotnēji neatrisinātajiem JGEX uzdevumiem, bet no {imo['small_6300']['tested']} IMO uzdevumiem "
+        f"attiecīgi {imo['small_6300']['proved']} un {imo['small_final']['proved']}. "
         f"Atsevišķajā 101 uzdevuma palīgkonstrukciju kopā dedukcija vien pierādīja "
         f"{aux['current']} uzdevumus, bet trīs papildu meklējumu rezultātu apvienojums -- "
         f"{aux['repeat_union']}. "
-        "Piemēram, 2004. gada atlases kopas uzdevumā G4a heiristika pievienoja trijstūrim "
-        "$ABC$ apvilktās riņķa līnijas centru $E$. No rādiusu vienādības $AE=CE$ un "
-        "leņķu sakarībām iegūst $\\angle AEP=\\angle PEC$. Trijstūriem ir kopīga mala $EP$. Trijstūri $AEP$ un "
-        "$CEP$ ir vienādi pēc divām malām un leņķa starp tām, tātad $AP=CP$. "
         f"AlphaGeometry lokāli pabeidza trīs pārbaudes piemērus (sakritība četros piedāvājumos "
         f"{ag1['top4']}/3). Šī izlase ir par mazu modeļu salīdzināšanai. "
         "Katrā palīgpunkta prognozes uzdevumā bija dota viena etalonkonstrukcija. Iespējami arī citi derīgi risinājumi.\n"
     )
     pair_counts = imo_cohorts["comparisons"]
     report += (
-        f"\nStarptautiskās matemātikas olimpiādes dalībnieku rezultātus ar dedukciju salīdzināja "
-        f"{len(imo_cohorts['editions'])} gados, kuros vietējā kopā bija vismaz divi dažādi tās pašas olimpiādes "
-        f"uzdevumi (kopā {imo_cohorts['matched_items']}). Vidējo vērtējumu aprēķināja visiem dalībniekiem, "
-        f"ieskaitot nulles. Trijos pāros dedukcija pierādīja vienu no "
-        f"abiem uzdevumiem. Visos {pair_counts['proved_higher']} gadījumos šim uzdevumam dalībnieku vidējais "
-        f"vērtējums bija augstāks. Pārējos {pair_counts['same_solver_outcome']} pāros abu uzdevumu "
-        r"iznākums sakrita. Piemēram, 2015. gada 3. un 4.~uzdevuma vidējie vērtējumi bija 0,65 un 4,79 "
-        r"no septiņiem punktiem, un dedukcija pierādīja otro no šīm formalizācijām. "
-        r"\href{https://www.imo-official.org/results/individual/year/2015/}{(Starptautiskā matemātikas olimpiāde, 2015)}."
+        "\n" r"\newcommand{\starptautiskiePunkti}{"
+        f"Sešās IMO salīdzināja {imo_cohorts['matched_items']} uzdevumu formalizācijas ar visu dalībnieku vidējiem "
+        f"punktiem, ieskaitot nulles. Katrā no {pair_counts['proved_higher']} pāriem, kuros dedukcija pierādīja "
+        f"vienu no abiem uzdevumiem, tam bija augstāks vidējais vērtējums. Pārējos {pair_counts['same_solver_outcome']} "
+        r"pāros dedukcijas iznākumi sakrita. Piemēram, 2015. gada 3. un 4.~uzdevuma vidējie bija 0,65 un 4,79 "
+        r"no septiņiem punktiem. Dzinējs pierādīja 4.~uzdevumu "
+        r"\href{https://www.imo-official.org/results/individual/year/2015/}{(IMO, 2015)}.}" "\n"
     )
     (ROOT / "zpd_darbs/tables/local_eval.tex").write_text(report)
 

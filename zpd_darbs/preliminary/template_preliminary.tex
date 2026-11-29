@@ -31,7 +31,7 @@
 \zpdabstractauthor
 \noindent\textit{Vieglu ģeometrijas risinājumu skeneris}
 
-Izveidots rīks, kas olimpiāžu uzdevumu formalizācijās meklē pierādījumus ar noteiktu likumu kopu, resursu limitu un palīgpunktu skaitu. Etalonkopā JGEX dedukcija pierādīja \jgexSolved{} no \jgexTotal{} uzdevumiem. Apvienojot arī heiristiku un divu transformera modeļu meklējumu rezultātus, pierādīti \jgexBest{} uzdevumi. Latvijas izlasē 1170 mēģinājumos dzinējs izdrukāja pierādījumus 21 no 65 ierakstiem. Pēc labojuma 190 atkārtojumos ieguva vēl vienu. Vienā sekmīgā ierakstā leņķa formalizācija pieļauj zaru, kurā mērķi neizpildās. Ar riņķa līniju likumiem un algebrisko spriešanu reģistrēja attiecīgi 10, 11 un 12 sekmīgus iznākumus dedukcijai, meklēšanai ar heiristikām un meklēšanai ar modeli un heiristikām. Bez algebriskās spriešanas sekmīgu iznākumu nebija. Trijos Starptautiskās matemātikas olimpiādes pāros, kuros dedukcija pierādīja tieši vienu uzdevumu, tam bija augstāks dalībnieku vidējais vērtējums. Ar šiem datiem skolēnu rezultātus vēl nevar prognozēt.
+Izveidots rīks, kas olimpiāžu uzdevumu formalizācijās meklē pierādījumus ar noteiktu likumu kopu, resursu limitu un palīgpunktu skaitu. Etalonkopā JGEX dedukcija pierādīja \jgexSolved{} no \jgexTotal{} uzdevumiem. Apvienojot arī heiristiku un divu transformera modeļu meklējumu rezultātus, pierādīti \jgexBest{} uzdevumi. Latvijas izlasē 1170 mēģinājumos dzinējs izdrukāja pierādījumus 21 no 65 ierakstiem. Pēc labojuma 190 atkārtojumos ieguva vēl vienu. Vienā sekmīgā ierakstā leņķa formalizācija pieļauj zaru, kurā mērķi neizpildās. Riņķa līniju likumi ar algebrisko spriešanu deva 10 dedukcijas izdrukas, ar heiristikām 11 un ar modeli un heiristikām 12. Bez algebriskās spriešanas izdruku nebija. Atsevišķā Yuclid pētījumā no 13 uzdevumiem, kuros dedukcija izsmēla likumus, 12 izdevās pierādīt ar automātiski atrastām vai no avota izvēlētām palīgkonstrukcijām. Trijos Starptautiskās matemātikas olimpiādes pāros, kuros dedukcija pierādīja tieši vienu uzdevumu, tam bija augstāks dalībnieku vidējais vērtējums. Ar šiem datiem skolēnu rezultātus vēl nevar prognozēt.
 
 \atslegvardi{automātiskā teorēmu pierādīšana, deduktīvā datubāze, palīgkonstrukcija, transformeris, olimpiāžu matemātika}
 \end{anotacija}
@@ -40,7 +40,7 @@ Izveidots rīks, kas olimpiāžu uzdevumu formalizācijās meklē pierādījumus
 \zpdabstractauthor
 \noindent\textit{Scanner for Easy Geometry Proofs}
 
-We built a tool that searches formalizations of olympiad problems for proofs under fixed rules, resource limits and a limited number of auxiliary points. In the JGEX benchmark, deduction proved \jgexSolved{} of \jgexTotal{} problems. Searches with heuristics and two transformer models raised coverage to \jgexBest{}. In 1,170 Latvian runs, the engine printed proofs for 21 of 65 entries. An engine repair and 190 reruns added one entry. An angle formalization in one successful entry admits a branch on which the goals fail. With circle rules and algebraic reasoning, the successful outcomes numbered 10 for deduction, 11 for search with heuristics, and 12 for search with the model and heuristics. With algebraic reasoning disabled, there were no successful outcomes. In the three International Mathematical Olympiad pairs where deduction proved exactly one problem, that problem had a higher mean contestant score. These data are insufficient to predict student scores.
+We built a tool that searches formalizations of olympiad problems for proofs under fixed rules, resource limits and a limited number of auxiliary points. In the JGEX benchmark, deduction proved \jgexSolved{} of \jgexTotal{} problems. Searches with heuristics and two transformer models raised coverage to \jgexBest{}. In 1,170 Latvian runs, the engine printed proofs for 21 of 65 entries. An engine repair and 190 reruns added one entry. An angle formalization in one successful entry admits a branch on which the goals fail. With circle rules and algebraic reasoning, deduction produced 10 proofs, heuristics raised the count to 11, and the model with heuristics to 12. Disabling algebraic reasoning yielded none. In a separate Yuclid study, automatically found or source-guided constructions recovered proofs on 12 of 13 problems where deduction had exhausted its rules. In the three International Mathematical Olympiad pairs where deduction proved exactly one problem, that problem had a higher mean contestant score. These data are insufficient to predict student scores.
 
 \atslegvardi[Keywords]{automated theorem proving, deductive database, auxiliary construction, transformer, olympiad mathematics}
 \end{anotacija}
@@ -215,12 +215,22 @@ No trim atlasītajiem uzdevumiem, kuros 59 likumu dedukcija sākotnēji izsmēla
 
 Atsevišķā precīzā koordinātu pārbaudē ievietoja visus 43 skenējuma ierakstus bez pierādījuma izdrukas. Visus formalizētos mērķus izdevās pamatot 22 ierakstiem (21 atšķirīgai formalizācijai), reducējot 32 izteiksmes līdz nullei. Pārējo 21 ierakstu konstrukcijas un nosacījumus izvērtēja ar ģeometriskiem argumentiem, norādot zaru ierobežojumus. Šīs pārbaudes veiktas ārpus DD-AR. Ieraksti un pamatojumi glabājas projekta mapē \texttt{results/latvia-domains/exact-coordinates}.
 
-Yuclid dzinējs ar standarta likumiem un AR atsevišķā 8~s meklēšanas budžetā un bez palīgpunktiem deva izdrukas 30 no šiem 43 ierakstiem (29 no 42 atšķirīgiem pierakstiem). Pārējos 13 gadījumos dedukcija izsmēla likumus. Dati glabājas mapē \texttt{results/latvia-domains/yuclid-followup}.
+Yuclid dzinējs ar standarta likumiem un AR atsevišķā 8~s meklēšanas budžetā un bez palīgpunktiem deva izdrukas 30 no šiem 43 ierakstiem (29 no 42 atšķirīgiem pierakstiem). Pārējos 13 gadījumos dedukcija izsmēla likumus. Šiem 13 ierakstiem atkārtoja dedukciju un atsevišķi pārbaudīja heiristikas un modeli \texttt{mid}. Katram mēģinājumam atvēlēja 60~s pēc ielādes. Katrā meklējumā pārbaudīja līdz četriem pirmā līmeņa piedāvājumiem. Dedukcija atkal izsmēla likumus visos 13 gadījumos.
+
+Modelis atrada divus pietiekamus viduspunktus. 2021./22.~gada valsts olimpiādes 11.~klases 2.~uzdevumā tas dalīja uz pusēm nogriezni no $B$ līdz trīs vidusperpendikulu krustpunktam. Oficiālajā risinājumā izmantoja divu malu un mediānas vienādību \atsauce{LU NMS, 2022, 72. olimpiāde, 5.~lpp.}. 2022.~gada Baltic Way atlases 9.~uzdevumā modelis dalīja uz pusēm $CQ$. Savukārt 2021.~gada atlases 10.~uzdevumā heiristika projicēja $A$ uz diametra taisnes (2.~pielikums). Ievadot atrastos punktus pirms dedukcijas, atkārtojās visas trīs izdrukas.
+
+Sākotnējos zīmējumos divi četrstūri bija paškrustojoši, bet pieskares uzdevumā neizpildījās $AX<AY$. Katram uzdevumam izvēlējās jaunu zīmējumu ar avotā prasīto virsotņu, nogriežņu un loku novietojumu. Visos trijos dedukcija viena pati izsmēla likumus, savukārt modelis vai heiristika atrada to pašu pietiekamo palīgpunktu.
+
+Desmit uzdevumiem, kuros abi piedāvātāji bija nesekmīgi, viena un divu līmeņu meklējumiem piešķīra vienādu 60~s un 21 dedukcijas izsaukuma budžetu. Neviens no 40 mēģinājumiem nedeva izdruku. 1988./89.~gada valsts olimpiādes 8.~klases 3.~uzdevumā pietiekamais $AC$ viduspunkts jauktajā sarakstā bija 33.~vietā, bet viduspunktu sarakstā pirmais.
+
+Visiem 13 uzdevumiem pārbaudīja visus heiristikas atšķirīgos viduspunktus, atvēlot 8~s katram. No 644 punktu pāriem pēc sakritušu punktu izslēgšanas palika 603 kandidāti. Sešpadsmit deva izdruku septiņiem uzdevumiem. Pārējos 587 mēģinājumos dedukcija izsmēla likumus. Visas 16 izdrukas precīzi atkārtojās. Septiņos jaunos avota nosacījumiem atbilstošos zīmējumos bez palīgpunkta izdruku nebija, bet visi 16 viduspunkti atkal deva pierādījumu. Tikai vienā uzdevumā pietiekams viduspunkts bija pirmajā četriniekā. 2025.~gada Baltic Way atlases 11.~uzdevumā pirmais pietiekamais viduspunkts bija 74.~vietā. Savukārt 1992./93.~gada uzdevumā nepalīdzēja neviens no 28 viduspunktiem, bet pietika ar trijstūra $ABI$ apvilktās riņķa līnijas centru.
+
+Trīs citus uzdevumus pierādīja, ievadot krustpunktus no LU NMS publicētajiem risinājumiem (\href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/SOL/2000-2010/so58_atr.pdf\#page=5}{2007./08., 5.~lpp.}, \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/IMO/IMO_2023_atlase_atr.pdf\#page=11}{2023., 11.~lpp.}, \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/IMO/IMO_2024_atlases_uzd_atr.pdf\#page=5}{2024., 5.~lpp.}). Skolas olimpiādes trapeces uzdevumā pietika ar taišņu $CE$ un $AD$ krustpunktu. 2023.~gada IMO atlases trešās dienas 3.~uzdevumā no pārbaudītajām kombinācijām izdruku deva tikai divu riņķa līniju otrais krustpunkts kopā ar taišņu krustpunktu. Ievadot katru atsevišķi, dedukcija izsmēla likumus. 2024.~gada atlasē pietika ar vienu taišņu krustpunktu. Visas trīs sekmes atkārtojās avota prasībām atbilstošos zīmējumos. Kopā vismaz 12 no 13 sākotnējām Yuclid neveiksmēm atrasta konstrukcija, ar kuru dzinējs pierādīja mērķi (3.~pielikums). 1984./85.~gada piecstūra uzdevumā divu dotajā pierakstā nenosaukto viduspunktu pievienošana izdruku nedeva. Atsevišķa precīza orientēto laukumu pārbaude izteica mērķa determinantu kā četru doto kolinearitāšu determinantu lineāru kombināciju.
+
+2017./18.~gada valsts olimpiādes 11.~klases 2.~uzdevumā Python dzinējs glabāja vajadzīgo garumu attiecību, bet līdzības likums to meklēja citā formā. Pozitīviem garumiem $x/y=u/v$ nozīmē arī $x/u=y/v$. Ļaujot likumam atrast abas formas, mērķi $AO\perp BE$ ieguva visos trijos deviņu likumu mēģinājumos un vienā pilnās jomas mēģinājumā. Automātisko izdruku aizkavēja cikliska atsauce uz to pašu perpendikularitāti. Vienā atsevišķā pārbaudē divus pamatojumus aizstāja ar no konstrukcijas izrietošiem un ieguva 25 soļu izdruku.
 
 \subsection{Standarta uzdevumu kopas}
-Risinātājs pārbaudīts uz trim Newclid publicētām kopām ar 60~s meklēšanas laiku un 2048~MiB atmiņas ierobežojumu
-(\ref{tab:bench}~tabula). DD-AR vienatnē atrisina \jgexSolved{} no \jgexTotal{} JGEX uzdevumiem
-(mediāna \jgexMedian~s) un \imoSolved{} no \imoTotal{} IMO-AG-30 uzdevumiem. Tabulā atsevišķi sniegti publicētie AlphaGeometry rezultāti \atsauce{Trinh u.c., 2024}. Papildu meklējumus veica uz uzdevumiem, kurus sākotnējā dedukcija nepierādīja. Atļāva līdz diviem papildu palīgpunktu līmeņiem.
+Trīs Newclid kopās meklēšanai atvēlēja 60~s un 2048~MiB (\ref{tab:bench}~tabula). DD-AR pierādīja \jgexSolved{} no \jgexTotal{} JGEX uzdevumiem (mediāna \jgexMedian~s) un \imoSolved{} no \imoTotal{} pieejamajiem IMO-AG-30 uzdevumiem. Pārējiem atļāva divus palīgpunktu līmeņus. Salīdzinājumam sniegti publicētie AlphaGeometry rezultāti \atsauce{Trinh u.c., 2024}.
 
 \begin{table}[H]
   \caption{Atrisināto uzdevumu skaits standarta kopās; AlphaGeometry autoru etalonrezultāti}\label{tab:bench}
@@ -289,7 +299,9 @@ Vēsturiskajā eksperimentā \texttt{mid} pirmais piedāvājums sakrita ar parau
 
 \input{../tables/local_eval.tex}
 
-Deviņos izmēģinājuma uzdevumos 162 mēģinājumos nebija pierādījuma ar meklēšanā pievienotu punktu. Ar sākumvērtību~0 sākotnējo figūru uzbūvēja astoņiem uzdevumiem. Tiem uzbūvēja 27 no 32 modeļa un 62 no 64 heiristiku piedāvātajām konstrukcijām. Atsevišķi skaitliski pārbaudīja mērķus. Ieraksti pieejami mapē \texttt{results/latvia-domains/pilot}.
+Ārējos modeļus uz viena CPU kodola pārbaudīja četros vienādos piemēros. Vienai atsaucei nebija predikātu, tādēļ stingra sakritība bija iespējama trijos. Prasot atbilstību etalona punkta vārdam un predikātu argumentiem, GenesisGeo atrada vienu sakritību pirmajos četros piedāvājumos, bet SmolLM2-360M un Qwen3-0.6B nevienu. No 16 piedāvājumiem konstrukcijas pierakstā varēja pārvērst attiecīgi 11, 6 un 2. Qwen2.5-1.5B pirmajā piemērā sasniedza 180~s limitu, bet AlphaGeometry pārsniedza 4~GiB atmiņas limitu. Šie divi modeļi nepabeidza nevienu piemēru.
+
+Deviņos Latvijas izmēģinājuma uzdevumos neviens no 162 mēģinājumiem nedeva pierādījumu ar meklēšanā pievienotu punktu. Astoņiem uzdevumiem izdevās uzbūvēt sākotnējo figūru ar sākumvērtību~0. Tajās varēja uzbūvēt 27 no 32 modeļa un 62 no 64 heiristiku konstrukcijām.
 
 \begin{table}[H]
   \caption{Modeļu palīgpunkti GenesisGeo validācijas piemēros (vēsturiskais normalizētais kritērijs). Iekavās norādīti aprakstoši 95\,\% Vilsona intervāli rindu īpatsvaram}\label{tab:proposers}
@@ -305,6 +317,8 @@ Deviņos izmēģinājuma uzdevumos 162 mēģinājumos nebija pierādījuma ar me
 
 
 
+Atsevišķā 60 JGEX uzdevumu izlasē vienus un tos pašus uzdevumus pārbaudīja ar Python dzinēju trijās likumu kopās un ar 60~s budžetu. Pilnajā jomā dedukcija ieguva izdrukas 6 uzdevumiem, riņķa līniju jomā 8, bet jomā bez līdzības 4. Kopā tie bija 10 dažādi uzdevumi. No 180 mēģinājumiem 104 sasniedza laika limitu un 58 izsmēla dedukciju.
+
 \subsection{Rezultātu interpretācijas robežas}
 No 48 algebriskajiem soļiem 14 pamatoja ar pašā solī norādītajiem vienādojumiem un vēl desmit ar tiešajiem konstrukcijas vienādojumiem. Sešus pamatoja ar agrākiem izdrukas faktiem un 15 ar izvērstiem konstrukcijas nosacījumiem. Trīs soļiem atrasti precīzi pretpiemēri citos zīmējuma zaros.
 
@@ -314,6 +328,8 @@ Latvijas 2025.~gada IMO atlasē 12 no 31 publicētās rindas ietvēra visu triju
 
 Neklātienes nodarbību 5.~kārtā 15 dalībnieku vidējie punktu skaiti astoņos mājasdarba uzdevumos bija 1,67--6,13 no 7 \atsauce{LU NMS, 2025, NNV}. Pilnajā jomā visas astoņas dedukcijas sasniedza 60~s limitu. Riņķa līniju jomā piecas izsmēla likumus un trīs sasniedza limitu.
 
+\starptautiskiePunkti{}
+
 Latvijas komandas punktus salīdzināja sešos IMO uzdevumu pāros, katru vienas olimpiādes ietvaros. Visos trijos pāros ar atšķirīgu dedukcijas iznākumu augstāks komandas vidējais bija pierādītajā uzdevumā. No 18 individuālajiem salīdzinājumiem attiecīgajā gadā 15 bija par labu pierādītajam uzdevumam. Trijos punkti sakrita. Latvijas komanda ietilpst starptautiskajā izlasē. \href{https://www.imo-official.org/results/team/country/LVA/}{Delegāciju rezultāti}.
 
 \nenumuretanodala{Secinājumi}
@@ -322,6 +338,7 @@ Latvijas komandas punktus salīdzināja sešos IMO uzdevumu pāros, katru vienas
   \item Ar riņķa līniju likumiem un AR dzinējs reģistrēja 12 sekmīgus iznākumus ar ne vairāk kā vienu meklēšanā pievienotu punktu. Vienā gadījumā plašākās likumu kopas sasniedza laika limitu. Bez AR 60~s skenējumā sekmīgu iznākumu nebija.
   \item Modelim \texttt{small} pēc 20~000 soļiem validācijas izlasē etalona konstrukcija bija starp četriem piedāvājumiem 143 no 200 gadījumiem. Ar šā kontrolpunkta piedāvājumiem pierādīja 6 no 26 sākotnēji nepierādītajiem JGEX uzdevumiem un 0 no 14 IMO uzdevumiem. Etalona atbilstība un iegūtie pierādījumi mēra atšķirīgus palīgpunkta derīguma aspektus.
   \item No 80 Latvijas kandidātiem skenējumā iekļāva 65. Dzinējs reģistrēja izdrukas 21 ierakstam un pēc labojuma vēl vienam. Viena sekmīga ieraksta leņķa formalizācijai atrasts pretpiemērs. Desmit formalizācijas vēl jāizskata, un neatkarīga cilvēka pārbaude pieņemto formalizāciju kļūdu biežuma noteikšanai nav veikta.
+  \item Atsevišķajā Yuclid pārbaudē palīgkonstrukcijas deva izdrukas 12 no 13 sākotnēji nepierādītajiem uzdevumiem. Pārbaudot 603 atšķirīgus viduspunktus pa vienam, atrada 16 pietiekamus viduspunktus septiņiem uzdevumiem. Tikai vienā no šiem septiņiem pirmais pietiekamais viduspunkts bija starp pirmajiem četriem piedāvājumiem.
   \item Samazinātajā 59 likumu kopā atrasti trīs alternatīvi pierādījumi. Riņķa līniju kopā divus papildu pierādījumus deva heiristikas atrasts riņķa līnijas centrs un modeļa piedāvāts viduspunkts. Visos trijos IMO pāros ar atšķirīgu dedukcijas iznākumu dalībnieku vidējais bija augstāks pierādītajā uzdevumā. Latvijas dati un nelielais IMO pāru skaits sakarību ar skolēnu grūtībām vēl neļauj vispārināt.
 \end{secinajumi}
 
@@ -335,14 +352,16 @@ Latvijas komandas punktus salīdzināja sešos IMO uzdevumu pāros, katru vienas
   \avots International Mathematical Olympiad. \href{https://www.imo-official.org/results/}{\textit{Official results by edition and problem}} un \href{https://www.imo-official.org/results/team/country/LVA/}{\textit{Latvian team results}} [tiešsaiste]. 2004, 2008, 2010, 2012, 2015, 2019.
   \avots Kapur, D. (1986). Using Gröbner Bases to Reason About Geometry Problems. \textit{Journal of Symbolic Computation}, Vol. 2, No. 4, pp. 399--408.
   \avots LU NMS. (2002). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/AMO/2000-2010/29aol_uzd.doc}{\textit{29. atklātās matemātikas olimpiādes uzdevumi}}, 10.~klase, 4.~uzdevums.
-  \avots LU NMS. (2022). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/AMO/2020-2030/2022_AMO_uzd_atr.pdf}{\textit{47. atklātās matemātikas olimpiādes uzdevumi un atrisinājumi}}, 9.~klase, 3.~uzdevums, PDF 8.~lpp.
-  \avots LU NMS. (2025). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/2020-2030/VOL_75_uzd_ATR_9_12_klase.pdf}{\textit{75. matemātikas olimpiādes valsts posma uzdevumi un atrisinājumi}}, 9.~klase, 2.~uzdevums, PDF 1.--2.~lpp.
+  \avots LU NMS. (2021). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/IMO/BW_2021_atlase_uzd_atr.pdf}{\textit{Baltijas ceļa atlases uzdevumi un atrisinājumi}}, 10.~uzdevums, 11.~lpp.
+  \avots LU NMS. (2022). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/AMO/2020-2030/2022_AMO_uzd_atr.pdf}{\textit{47. atklātās olimpiādes uzdevumi un atrisinājumi}}, 9.3.~uzdevums, 8.~lpp.
+  \avots LU NMS. (2022). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/2020-2030/VOL_72_uzd_atrisinajumi.pdf}{\textit{72. matemātikas olimpiāde, 3. posms}}, 11.2.~uzdevums, 5.~lpp.
+  \avots LU NMS. (2025). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/2020-2030/VOL_75_uzd_ATR_9_12_klase.pdf}{\textit{75. olimpiādes valsts posma uzdevumi un atrisinājumi}}, 9.2.~uzdevums, 1.--2.~lpp.
   \avots LU NMS. (2025). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Dazadi/VOL_2025_rezultati_publicet_atlase.xlsx}{\textit{75. matemātikas olimpiādes valsts posma rezultāti}}, 9.~klases darblapa [skatīts 2026. gada 25. novembrī].
   \avots LU NMS. (2025). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/IMO/IMO_TST_2025_solutions__1_.pdf}{\textit{IMO atlases uzdevumi un risinājumi}}, 6., 18.~lpp., un \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Dazadi/IMO_atlase_2025_rezultati_publicet.pdf}{\textit{atlases rezultāti}}, 1.~lpp.
   \avots LU NMS. (2025). \textit{Neklātienes nodarbības vidusskolēniem. 5. kārta}. \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_md_1.pdf}{1.~mājasdarbs}, \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_md_2.pdf}{2.~mājasdarbs} un \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_rezultati.pdf}{rezultāti}, 1.~lpp.
   \avots LU NMS. \href{https://www.nms.lu.lv/arhivs-un-materali/uzdevumu-arhivs/}{\textit{Olimpiāžu uzdevumu arhīvs}} [tiešsaiste] [skatīts 2026. gada 4. novembrī].
-  \avots OpenAI. (2026. gada 22. un 25. novembris). \href{https://openai.com/codex/}{\textit{Codex, avotu audits un darba redakcija}} [tiešsaiste]. 25.~novembra redakcijā GPT-6.2 Sol.
-  \avots Paszke, A. u.c. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. \textit{Advances in Neural Information Processing Systems 32 (NeurIPS 2019)}, pp. 8024--8035.
+  \avots OpenAI. (2026. gada 22., 25. un 29. novembris). \href{https://openai.com/codex/}{\textit{Codex, avotu audits un darba redakcija}} [tiešsaiste]. 25.~novembra redakcijā GPT-6.2 Sol.
+  \avots Paszke, A. u.c. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. \textit{Advances in Neural Information Processing Systems}, 32, 8024--8035.
   \avots Sicca, V. u.c. (2024). \textit{Newclid: A User-Friendly Replacement for AlphaGeometry}. \href{https://arxiv.org/abs/2411.11938}{arXiv:2411.11938} [skatīts 2026. gada 5. novembrī].
   \avots Trinh, T. H., Wu, Y., Le, Q. V., He, H., Luong, T. (2024). \href{https://doi.org/10.1038/s41586-023-06747-5}{Solving olympiad geometry without human demonstrations}. \textit{Nature}, Vol. 625, pp. 476--482.
   \avots Vaswani, A., Shazeer, N., Parmar, N. u.c. (2017). Attention Is All You Need. \textit{Advances in Neural Information Processing Systems 30 (NIPS 2017)}, pp. 5998--6008.
@@ -385,4 +404,41 @@ Labotais dzinējs secināja nogriežņu vienādību ar šiem dotajiem punktiem.
 a b c = triangle a b c; e d = trisegment e d a b;
 m = midpoint m a c; f = on_line f b m, on_line f c d ? cong b f f m
 \end{verbatim}}
+\pielikums{Kāpēc noder perpendikula pamats?}
+
+2021.~gada Baltic Way atlases 10.~uzdevumā jāpierāda, ka $AS$ ir pieskare riņķa līnijai ar centru $M$. Dots diametrs $XY$, punkts $A$ uz riņķa līnijas ar $AX<AY$ un punkti $B$ uz $XM$ un $C$ uz $YM$, turklāt $BM=CM$. Taisne caur $C$ paralēli $AB$ nosaka punktu $P$ uz mazākā loka $AY$. Taisne caur $B$ paralēli $AC$ nosaka punktu $Q$ uz mazākā loka $XA$. To savienotājtaisne $PQ$ krusto $XY$ punktā $S$ \atsauce{LU NMS, 2021, 11.~lpp.}.
+
+\begin{center}
+\begin{tikzpicture}[x=3.0cm,y=3.0cm,font=\small]
+  \input{../figures/bw2021-foot.tex}
+\end{tikzpicture}
+\par{\small 2.~pielikuma attēls. Heiristikas atrastais perpendikula pamats $D$ uz diametra taisnes. Punktu novietojums iegūts atkārtotajā pārbaudē ar sākumvērtību~8.}
+\end{center}
+
+Heiristika no $A$ novilka perpendikulu pret $MS$. Ja $M=(0,0)$, riņķa līnijas rādiuss ir 1 un $A=(u,v)$, tad perpendikula pamats ir $D=(u,0)$. Apzīmējot $S=(s,0)$, nosacījums $AS\perp AM$ ir līdzvērtīgs vienādībai $us=1$, jo $u^2+v^2=1$. To var pārbaudīt ar koordinātām neatkarīgi no dzinēja izdrukas.
+
+Punkts $Z=(-u,-v)$ ir punktam $A$ diametrāli pretējs. Tā kā $M$ ir gan $AZ$, gan $BC$ viduspunkts, $ABZC$ ir paralelograms. Tādēļ $P$ atrodas uz $CZ$ un $Q$ uz $BZ$. Ja $T=(t,0)$ ir $B$ vai $C$, tad $ZT$ otrais krustpunkts ar riņķa līniju ir
+\[
+ (x,y)=\left(\frac{u(1+t^2)+2t}{1+2ut+t^2},\,
+              \frac{v(1-t^2)}{1+2ut+t^2}\right).
+\]
+Ievietojot koordinātas, iegūst $(1-t^2)(ux-1)+v(1+t^2)y=0$. Punktiem $B$ un $C$ vērtības $t$ ir pretējas, tādēļ $P$ un $Q$ atrodas uz vienas šā vienādojuma taisnes. Ja $t^2=1$, abi punkti būtu diametra galos un $PQ$ sakristu ar $XY$, tāpēc krustpunkts $S$ nebūtu viennozīmīgs. Tātad $1-t^2\ne0$, un, ievietojot $S=(s,0)$, iegūst $us=1$. Līdz ar to $AS\perp AM$, kā prasīts.
+
+\pielikums{Palīgkonstrukcijas 13 Yuclid uzdevumos}
+
+Tabulā apkopoti visi uzdevumi, kuros sākotnējā Yuclid dedukcija izsmēla likumus. Katrai iespējamai divu sākotnējo punktu kombinācijai noteica viduspunktu un izlaida punktus, kas zīmējumā jau sakrita ar citu. Katram atlikušajam viduspunktam piešķīra atsevišķu 8~s dedukcijas budžetu. Pozīcija norāda pirmo sekmīgo izvēli heiristikas viduspunktu sarakstā.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}rrr>{\raggedright\arraybackslash}p{5.25cm}@{}}
+\toprule
+Uzdevums & Mēģināti & Sekmīgi & Pozīcija & Konstrukcija vai pamatojums \\
+\midrule
+\csname @@input\endcsname ../tables/yuclid_interventions.tex
+\bottomrule
+\end{tabular}}
+\end{center}
+
+BW apzīmē Baltijas ceļa atlasi, IMO~--- Starptautiskās matemātikas olimpiādes atlasi Latvijā. Pēdējā ailē dots viens pārbaudīts piemērs. Piecstūra orientēto laukumu pierādījums pārbaudīts simboliski ārpus Yuclid. Pārējos 12 uzdevumos iegūta dzinēja izdruka. Pilni kandidātu saraksti, pierādījumi un atkārtotās pārbaudes pieejamas pētījuma rezultātu arhīvā.
+
 \end{document}

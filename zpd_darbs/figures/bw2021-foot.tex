@@ -1,0 +1,16 @@
+% Seed 8 of the source-position replay. Translate M to the origin, normalize
+% the radius to 1, put Y on the positive x-axis and A above the diameter.
+\coordinate (M) at (0,0);
+\coordinate (X) at (-1,0);          \coordinate (Y) at (1,0);
+\coordinate (A) at (-.7004,.7138);  \coordinate (Z) at (.7004,-.7138);
+\coordinate (B) at (-.4776,0);      \coordinate (C) at (.4776,0);
+\coordinate (D) at (-.7004,0);      \coordinate (S) at (-1.4278,0);
+\coordinate (P) at (.1700,.9854);   \coordinate (Q) at (-.9569,.2904);
+\draw (M) circle[radius=1];
+\draw (S)--(Y) (S)--(P) (Q)--(Z) (P)--(Z);
+\draw[very thick] (S)--(A)--(M);
+\draw[densely dashed,thick] (A)--(D);
+\draw (D) ++(.047,0) -- ++(0,.047) -- ++(-.047,0);
+\foreach \pt/\pos in {M/below,X/below left,Y/right,A/above left,Z/below right,
+  B/below,C/below right,D/below,S/left,P/above,Q/left}{
+  \fill (\pt) circle[radius=.016] node[\pos,inner sep=2.2pt] {$\pt$};}
