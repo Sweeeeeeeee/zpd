@@ -4,6 +4,12 @@ What was done in each working session with Claude Code, why, and what was
 verified. Newest first. Times are UTC. The current state and next steps are in
 [STATE.md](STATE.md); this file is history.
 
+## 2026-11-29 · Delegated source review and matched historical replay
+
+Two source-first AI reviewers examined all six presampled inputs. They initially agreed on three overall judgments. Geometry, runtime inspection, and 384 fresh goal-blind drawing attempts resolved the disagreements. Four encodings require source conditions and two match the corresponding nondegenerate figures. The ten pilot and ten flagged decisions are also recorded. The user delegated these project milestones to AI. No human observations were collected. The frozen 65-ID scan is preserved. [Review, original ballots and prospective decisions](../results/latvia-audit/delegated-review/)
+
+The historical replay queues a matched comparison of 60 and 600 seconds for every original figure that times out inside deduction during the 43-case stage audit. A longer-budget-only transcript triggers a reverse-order replication. [Protocol](../results/latvia-domains/original-budget-pairs/protocol.md) A [separate proof-graph diagnostic](../results/latvia-domains/original-extraction/protocol.md) inspects every extraction timeout on its unchanged input.
+
 ## 2026-11-29 · Historical failure attribution and sixty-case measurements
 
 Indexed all 43 historical failures, audited 318 recorded algebra-step occurrences, and traced seven distinct timeouts to proof extraction. The seventh, a chord-and-tangents case, reproduced twice and has an independent exact identity. Tested 36 explicit assignments to the historical matcher and all 18 eligible continuations. All 13 paired continuations ended without a final goal. A corrected matcher recovered a 25-step transcript on the supplied 1988–89 midpoint construction. [Case evidence](../results/latvia-domains/failure-audit/attribution.md) · [Paired continuations](../results/latvia-domains/frontier-continuation/)

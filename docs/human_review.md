@@ -1,5 +1,7 @@
 # Human review of the Latvian translations
 
+On 29 November 2026 the project owner assigned the remaining review to AI. Two separate source-first readings, the adjudication of six sampled translations, and decisions on all ten pilots and ten flagged cases are recorded in the [delegated review](../results/latvia-audit/delegated-review/). The workflow below remains available for a future human replication.
+
 Run the guide from the repository root with Python 3.11 or newer. It reads the existing study files and saves a private draft under your home directory. The guide and its export command require no solver or network connection. Open the source links in your browser or use existing copies of the original documents.
 
 ```sh

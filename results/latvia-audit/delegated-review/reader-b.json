@@ -1,0 +1,206 @@
+{
+  "latvia/national/2021-22_72/grade11/p2": {
+    "source_locator": {
+      "url": "https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/2020-2030/VOL_72_uzd_atrisinajumi.pdf#page=5",
+      "pdf_page": 5,
+      "item_label": "11.2"
+    },
+    "formalization_sha256": "cb887ea7ac459c1bee41fd396f0165e069b29f874e13a313b053b6913fbd9c5a",
+    "checks": {
+      "hypotheses": {
+        "judgment": "issue",
+        "reason": "The three equidistances encode a common point of the bisectors, but the line does not require a simple ABCD. For O=(0,0), A=(0,2), B=(-1,2), C=(2,1), D=(2,0), the bisectors meet at O and BC crosses DA. A goal-free build of the frozen setup also produced a crossed quadrilateral at seed 0. The construction can also have all three bisectors coincident, whereas the printed wording specifies intersection at one point."
+      },
+      "constructions": {
+        "judgment": "ok",
+        "reason": "On the generic domain, midpoint M, OA=OD, ON=OM and C=2N−D give the intended quadrilateral data. With E=(O+D)/2 and F=(D+B)/2, EN=EF is exactly OC=OB, since OC=2EN and OB=2EF. Conversely every source configuration with distinct auxiliary coordinates satisfies the same loci."
+      },
+      "helpers": {
+        "judgment": "issue",
+        "reason": "E and F are determined by source points and translate OC=OB without using AB=CD. However, E is required to be a separate named point. With O=(0,0), A=(0,2), B=(1,0), C=(0,-1), D=(2,0), ABCD is simple and concave, its bisectors have the unique common point O, and E=B."
+      },
+      "conclusions": {
+        "judgment": "ok",
+        "reason": "The goal is exactly AB=CD. In fact for any origin O, |AB|²=2|OA|²+2|OB|²−4|OM|² and |CD|²=2|OC|²+2|OD|²−4|ON|², so the three equidistances imply it throughout the broader scope."
+      },
+      "nondegeneracy": {
+        "judgment": "issue",
+        "reason": "The numeric point-separation guard in jgex/distances.py rejects the valid concave example with E=B, although the circle centered at E can still be defined there. The frozen line also leaves simple polygon order and unique intersection unenforced."
+      }
+    },
+    "overall": "issue",
+    "limitations": [
+      "An exact source-domain benchmark would need polygon-order and, if read literally, unique-concurrence checks plus a construction or alias treatment that keeps valid helper coincidences. The crossed and coincident-bisector extensions preserve the length theorem."
+    ]
+  },
+  "latvia/regional/1987-88_38/grade07/p2": {
+    "source_locator": {
+      "url": "https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/NOL/ro_38_uzd.pdf#page=3",
+      "pdf_page": 3,
+      "item_label": "grade 7, 38.17"
+    },
+    "formalization_sha256": "169af2b2173d10e24c809ba3f494f07c673189de8559898d63d6584d7d41f158",
+    "checks": {
+      "hypotheses": {
+        "judgment": "issue",
+        "reason": "The four midpoint hypotheses match, and the quadrangle sketch takes AC and BD through a common interior point. The explicit no-three-collinear premise for M,N,P,K is missing."
+      },
+      "constructions": {
+        "judgment": "ok",
+        "reason": "The input-order convex sketch and the four midpoint assignments match AB, CD, AC and BD, respectively."
+      },
+      "helpers": {
+        "judgment": "ok",
+        "reason": "The setup has no auxiliary points outside the source statement."
+      },
+      "conclusions": {
+        "judgment": "ok",
+        "reason": "For a noncollinear set, MP∥KN and MK∥PN express both pairs of opposite sides in the correct boundary order M–P–N–K. The midpoint vectors satisfy P−M=N−K=(C−B)/2 and K−M=N−P=(D−A)/2."
+      },
+      "nondegeneracy": {
+        "judgment": "issue",
+        "reason": "Distinct names and point separation do not guarantee noncollinearity. With A=(0,0), B=(0,3), C=(5,3), D=(3,0), the four distinct midpoints M,N,P,K have x-coordinates 0, 4, 5/2, 3/2 and y=3/2. Both parallelism checks compare coincident lines, which Para.check_numerical accepts, while a nondegenerate parallelogram does not exist."
+      }
+    },
+    "overall": "issue",
+    "limitations": [
+      "Add a noncollinearity test for M,P,K or require AD not parallel to BC. The midpoint identities make either guard equivalent to the printed condition."
+    ]
+  },
+  "latvia/national/2008-09_59/grade10/p4": {
+    "source_locator": {
+      "url": "https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/2000-2010/59repol_uzd.pdf#page=1",
+      "pdf_page": 1,
+      "item_label": "grade 9, item 4, left column"
+    },
+    "formalization_sha256": "28997617083cb917b2e5e8c439087dadc4c602690f32ff1605f423b99373a192",
+    "checks": {
+      "hypotheses": {
+        "judgment": "issue",
+        "reason": "acute_triangle adds no symbolic acute-angle conditions, and the installed sketch fails to enforce acuteness numerically. At seed 10, build_newclid_problem with the goals removed yielded angles A=33.370733°, B=34.732306°, C=111.896961°. The printed geometry statement is grade 9 item 4, despite the legacy grade10 path."
+      },
+      "constructions": {
+        "judgment": "ok",
+        "reason": "The two feet are those of A onto BC and B onto CA, H is the orthocenter, and M,N,K bisect AB, AH, BH in the stated order."
+      },
+      "helpers": {
+        "judgment": "ok",
+        "reason": "The setup has no auxiliary points outside the source statement."
+      },
+      "conclusions": {
+        "judgment": "ok",
+        "reason": "The three congruence goals encode SSS under M↔B1, K↔N, A1↔M. MK=B1N=AH/2 and KA1=NM=BH/2 by the midpoint theorem and right-triangle hypotenuse midpoints. MA1=B1M=AB/2 comes from the two right triangles sharing hypotenuse AB."
+      },
+      "nondegeneracy": {
+        "judgment": "ok",
+        "reason": "All feet and the orthocenter are well-defined in an acute triangle. MK is parallel to AH while A1 is on AH and M is off AH, so MKA1 is noncollinear. The parallel argument for NM and BH gives noncollinearity of B1NM. Right-triangle coincidences are excluded by the intended source hypothesis."
+      }
+    },
+    "overall": "issue",
+    "limitations": [
+      "Preserve grade 9 item 4 as the citation. Enforce all three positive vertex dot products for an exact acute source domain. SSS remains valid in generic obtuse drawings, so goal validity does not establish acuteness."
+    ]
+  },
+  "latvia/school/2007-08_58/grade11/p3": {
+    "source_locator": {
+      "url": "https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/SOL/2000-2010/so58_uzd.pdf#page=8",
+      "pdf_page": 8,
+      "item_label": "grade 11, item 3"
+    },
+    "formalization_sha256": "a29e325e103bac7d1c8ecaf93dbbf35b4be59c12a5e1c654e0a732eeb9a011d3",
+    "checks": {
+      "hypotheses": {
+        "judgment": "issue",
+        "reason": "The setup omits H strictly inside CE. For A=(0,0), B=(0,1), C=(1,1), D=(2,0), E=(0,2/3), it gives H=(8/5,6/5), beyond C. A goal-free build with seed 1 gave H=E−0.55362809(C−E). The parallel-line construction also allows crossed ABCD and does not require E on side AB."
+      },
+      "constructions": {
+        "judgment": "issue",
+        "reason": "The E construction is correct for a source trapezoid, but D on an unrestricted parallel can produce inadmissible order. Take A=(0,0), B=(1,1), C=(2,1), D=(-3,0). The frozen relations yield K=(3,3/2), E=(3/2,3/2), H=(0,3), with E beyond B. The unsigned ratio still agrees wherever the intersections are finite. The foot construction enforces perpendicularity and incidence on the entire line CE."
+      },
+      "helpers": {
+        "judgment": "ok",
+        "reason": "K is the intersection of AC and BD. With A=(0,0), B=(u,h), C=(u+s,h), D=(r,0) and r,s>0, it gives E=(r/(r+s))B by horizontal projection, implementing the printed segment ratio without using the conclusion."
+      },
+      "conclusions": {
+        "judgment": "ok",
+        "reason": "The goal is exactly AH=AD. The helper construction gives E=(r/(r+s))B and CE parallel to C+D in coordinates with A as origin, so the CE line contains −D. The foot H of D then satisfies (H−D)·(H+D)=0, giving |AH|=|AD| even if H lies outside CE."
+      },
+      "nondegeneracy": {
+        "judgment": "ok",
+        "reason": "In a source trapezoid, AC and BD meet in their interiors, AB meets the required parallel uniquely, and C and E are distinct. A perpendicular foot is unique. The missing segment membership is a scope difference and is recorded under hypotheses and constructions."
+      }
+    },
+    "overall": "issue",
+    "limitations": [
+      "Require bases in the same oriented direction AD and BC, E between A and B, and H strictly between C and E. The exact length conclusion survives the broadened setup under ordinary nondegeneracy."
+    ]
+  },
+  "latvia/tst/2025_bw/day2/p11": {
+    "source_locator": {
+      "url": "https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/baltic_way_2013/BW_problems_solutions/BW_atlase_2025_otra_diena__1_.pdf#page=1",
+      "pdf_page": 1,
+      "item_label": "day 2, item 11"
+    },
+    "formalization_sha256": "9086ce720b99aaf2fd8d2b793361daf530e40058343e3b3ce9c7ce3bf324ea3a",
+    "checks": {
+      "hypotheses": {
+        "judgment": "ok",
+        "reason": "Normalize O=(0,0), M=(1,0), B=(1/2,√3/2), C=(1/2,−√3/2). The equilateral setup and reflection produce these data up to similarity and reflection. The foot T from a point V on the diameter circle of BC is in the chord interior. The ray ZT from Z=(−1,0) reaches the interior of the minor BC arc, so A is on the required arc and angle BAC is 120°. Conversely each interior A on the arc projects from Z to interior T and admits a V."
+      },
+      "constructions": {
+        "judgment": "ok",
+        "reason": "The intersections defining P and Q each use the perpendicular line to the appropriate radius through the tangency point. The orthocenter and incenter constructors give H and I, and N bisects OI. The second intersection routine rejects an already named intersection, giving A distinct from Z and D distinct from M."
+      },
+      "helpers": {
+        "judgment": "ok",
+        "reason": "Z is the antipode of M and is fixed by O and M. V is a redundant representative of the choice of A: for each interior T=ZA∩BC the diameter circle has the two points that project to T. The helpers impose the arc branch without using AD perpendicular to HI."
+      },
+      "conclusions": {
+        "judgment": "ok",
+        "reason": "perp a d h i is exactly the printed goal. In the unit-circle complex normalization, write A=u² with u=exp(i arg(A)/2). The line from M=1 through N gives D=−1/u, and H−I=2u²(u−1)/(u⁴+u²+1). For u≠1 the direction ratios (D−A)/conj(D−A)=u and (H−I)/conj(H−I)=−u verify perpendicularity."
+      },
+      "nondegeneracy": {
+        "judgment": "ok",
+        "reason": "For −60°<arg(A)<60°, the tangent intersections at A are finite and OPQ is nondegenerate. If A=M, OPQ is equilateral and H=I, so line HI is undefined. This source singularity is excluded by the usual interpretation of the named line and by the point-separation check. For A≠M the displayed formulas give H≠I and D≠M,A."
+      }
+    },
+    "overall": "ok",
+    "limitations": [
+      "Read D as the second encounter with the circumcircle and assume the stated line HI exists. The source could make this explicit by giving D≠M and A≠M. Ordinary numerical point-separation cutoffs reject some configurations near the singular case."
+    ]
+  },
+  "latvia/regional/2015-16_66/grade11/p3": {
+    "source_locator": {
+      "url": "https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/NOL/NOV_66_uzd.pdf#page=7",
+      "pdf_page": 7,
+      "item_label": "grade 11, item 3"
+    },
+    "formalization_sha256": "8ba30588d5b19007cfac6710b7740276117154b75d3412007dae4c29c17e98db",
+    "checks": {
+      "hypotheses": {
+        "judgment": "ok",
+        "reason": "quadrangle draws a convex ABCD: its diagonals cross interior to both segments. The given circles must meet at a second point for the construction to proceed."
+      },
+      "constructions": {
+        "judgment": "ok",
+        "reason": "The two line constraints give the intersection E of AC and BD. Both on_circum clauses give the intended circles, and reduce_intersection skips the already named E when choosing F."
+      },
+      "helpers": {
+        "judgment": "ok",
+        "reason": "The setup has no auxiliary points outside the source statement."
+      },
+      "conclusions": {
+        "judgment": "ok",
+        "reason": "Newclid simtri requires orientation-preserving similarity A↔C, B↔D, F↔F. Directed angles modulo 180° give ∠BAF=∠BEF=∠DEF=∠DCF and ∠ABF=∠AEF=∠CEF=∠CDF, using the two cyclicities and the two diagonal lines. These equalities prove direct AA similarity with the encoded correspondence."
+      },
+      "nondegeneracy": {
+        "judgment": "ok",
+        "reason": "Convexity makes ABE and CDE noncollinear. The circles are distinct, since a shared circle would contain collinear A,E,C. When there is a true second intersection it cannot coincide with a vertex by the same three-collinear-points argument, and both goal triangles are noncollinear. The intersection routine rejects a tangent case with only E."
+      }
+    },
+    "overall": "ok",
+    "limitations": [
+      "Convexity is provided by the sketch and is not added as a symbolic premise. The directed-angle proof only needs the stated incidences and nondegenerate circles."
+    ]
+  }
+}

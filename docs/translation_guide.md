@@ -14,6 +14,8 @@ a b c = triangle a b c; h = orthocenter h a b c; d = reflect d h b c ? cyclic a 
 * Point names are lowercase: `a`, `b`, `h`, `a1`, ...
 * The goal comes after `?`. It is a predicate, or several separated by `;`.
 
+The [source-first audit](../results/latvia-audit/delegated-review/) gives six worked comparisons. It distinguishes the printed theorem, the encoded predicates and the numerical builder. For example, a goal can pass two parallelism checks with four collinear midpoints, and a drawing built with `acute_triangle` can be obtuse.
+
 ## Step by step
 
 1. **Choose the free points.** Usually a triangle (`a b c = triangle a b c`) or a
