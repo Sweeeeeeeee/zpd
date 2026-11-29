@@ -444,6 +444,25 @@ def main():
     data["scanner_js"] = (assets / "scanner.js").read_text()
     data["scanner_records"] = json.dumps(browser_records(finished_path.parent, labels),
                                          ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    external_path = RESULTS / "compare-external/jgex-sixty/summary.json"
+    data["external_progress"] = "The external study uses six proposers on the 60 fixed JGEX problems."
+    if external_path.is_file():
+        external = json.loads(external_path.read_text())
+        data["external_progress"] = (
+            f"The external CPU study recorded {external['controls_measured']} deduction controls and "
+            f"{external['proposer_measured']} of {external['eligible_proposer_cells_known']} eligible model attempts."
+        )
+    for tag, label in (("cpu-sixty", "SmolLM2"), ("cpu-large-sixty", "GenesisGeo and Qwen")):
+        receipt = RESULTS / "compare-cloud" / tag / "verification.json"
+        if receipt.is_file():
+            counts = json.loads(receipt.read_text())["measured"]
+            attempts = sum(counts.values()) - counts["deduction"]
+            data["external_progress"] += (
+                f" The separate hosted {label} study recorded {counts['deduction']} "
+                f"deduction controls and {attempts} model attempts."
+            )
+            if tag == "cpu-large-sixty" and attempts and counts["genesisgeo"] == attempts:
+                data["external_progress"] += " GenesisGeo accounted for all of them. The two Qwen models had zero attempts in this hosted study."
     template = Template((ROOT / "bench/results-template.html").read_text())
     (page / "index.html").write_text(template.substitute(data))
     full_deduction = latvia["policies"]["deduction"]

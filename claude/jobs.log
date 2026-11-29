@@ -134,3 +134,96 @@ for rid,d in [('HuggingFaceTB/SmolLM2-135M-Instruct','SmolLM2-135M-Instruct'),('
 2026-11-29 11:44:26 END full-jgex-light-continuation exit=0 dur=105min
 2026-11-29 11:44:49 START jgex-optional-deduction-winners pid=2 cwd=/tmp/zpd-jgex-doc-check.UeXwek cmd=nice -n 5 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.compare_full run /home/ani/Documents/projects/zpd/results/compare-full --cpus 4,5,6,7,8,9 --full-grid --stop-at 2026-11-29T12:08:00Z
 2026-11-29 11:47:49 END jgex-optional-deduction-winners exit=0 dur=3min
+2026-11-29 12:36:13 START external-sixty-extension pid=2 cwd=/home/ani/Documents/projects/zpd cmd=nice -n 8 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.compare_external_sixty --until 2026-11-29T15:17:00+00:00
+2026-11-29 12:41:10 START native-rule-lane0 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 1 nice -n 10 bash /tmp/zpd-rule-lane.sh 0
+2026-11-29 12:41:15 START native-rule-lane1 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 3 nice -n 10 bash /tmp/zpd-rule-lane.sh 1
+2026-11-29 12:42:23 START trapezoid-trace pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 2 nice -n 10 bash /tmp/zpd-trapezoid-lane.sh
+2026-11-29 12:48:03 START pilot-source-conditions pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 0 nice -n 10 bash /tmp/zpd-current.sh python -m bench.latvia.pilot_source_conditions
+2026-11-29 12:48:44 END pilot-source-conditions exit=0 dur=0min
+2026-11-29 12:49:00 START trapezoid-traceback pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 5 nice -n 10 bash /tmp/zpd-current.sh python -m bench.latvia.trapezoid_traceback
+2026-11-29 12:49:21 END trapezoid-trace exit=0 dur=6min
+2026-11-29 12:51:53 END trapezoid-traceback exit=1 dur=2min
+2026-11-29 12:52:21 START trapezoid-traceback-verified pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 5 nice -n 10 bash /tmp/zpd-current.sh python -m bench.latvia.trapezoid_traceback
+2026-11-29 12:53:53 START historical-causes-lane0 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 1 nice -n 10 bash /tmp/zpd-rule-follow.sh 0
+2026-11-29 12:53:58 START historical-causes-lane1 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 3 nice -n 10 bash /tmp/zpd-rule-follow.sh 1
+2026-11-29 12:55:14 END trapezoid-traceback-verified exit=0 dur=2min
+2026-11-29 12:55:33 START trapezoid-traceback-seed4 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 5 nice -n 10 bash /tmp/zpd-current.sh python -m bench.latvia.trapezoid_traceback --seed 4 --seconds 300
+2026-11-29 12:57:08 START signed-area-metric-cohort pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 7 nice -n 10 bash /tmp/zpd-current.sh python -m bench.latvia.bilinear_certificates
+2026-11-29 12:57:13 END signed-area-metric-cohort exit=0 dur=0min
+2026-11-29 12:58:27 END trapezoid-traceback-seed4 exit=0 dur=2min
+2026-11-29 13:00:34 START printed-ar-claims pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 7 nice -n 10 bash /tmp/zpd-current.sh python -m bench.latvia.printed_ar_audit
+2026-11-29 13:00:38 END printed-ar-claims exit=0 dur=0min
+2026-11-29 13:03:03 START historical-wins-native pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 7 nice -n 10 bash /tmp/zpd-current.sh python -m bench.latvia.positive_crosscheck native
+2026-11-29 13:03:10 START historical-wins-exact pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 2 nice -n 10 bash /tmp/zpd-current.sh python -m bench.latvia.positive_crosscheck exact
+2026-11-29 13:03:12 END historical-wins-exact exit=0 dur=0min
+2026-11-29 13:04:14 END historical-wins-native exit=0 dur=1min
+2026-11-29 13:05:49 START printed-ar-context pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 7 nice -n 10 bash /tmp/zpd-current.sh python -m bench.latvia.printed_ar_context
+2026-11-29 13:05:55 END printed-ar-context exit=0 dur=0min
+2026-11-29 13:06:13 END native-rule-lane1 exit=0 dur=24min
+2026-11-29 13:06:28 END historical-causes-lane1 exit=1 dur=12min
+2026-11-29 13:07:21 START historical-causes-lane1-resume pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 3 nice -n 10 bash /tmp/zpd-rule-follow.sh 1
+2026-11-29 13:07:21 END historical-causes-lane1-resume exit=1 dur=0min
+2026-11-29 13:07:35 START historical-causes-lane1-recovered pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 3 nice -n 10 bash /tmp/zpd-rule-follow.sh 1
+2026-11-29 13:13:36 END native-rule-lane0 exit=0 dur=32min
+2026-11-29 13:15:33 START trace-frontier-lane0 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 5 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/native_trace_frontier.py --lane 0 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 13:15:38 START trace-frontier-lane1 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 9 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/native_trace_frontier.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 13:22:41 START guarded-ray-native pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 7 nice -n 10 bash /tmp/zpd-current.sh python -m bench.latvia.guarded_native
+2026-11-29 13:22:57 END guarded-ray-native exit=0 dur=0min
+2026-11-29 13:27:44 START mapper-transfer-lane0 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 7 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/mapper_transfer.py --lane 0 --checkout /home/ani/.local/share/zpd-runtime/latvia-revised-e905648
+2026-11-29 13:27:44 START mapper-transfer-lane1 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/mapper_transfer.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/latvia-revised-e905648
+2026-11-29 13:34:38 END trace-frontier-lane0 exit=0 dur=19min
+2026-11-29 13:35:27 START historical-stages-lane1 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 9 nice -n 10 bash /tmp/zpd-stage-follow.sh 1
+2026-11-29 13:35:27 START historical-stages-lane0 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 5 nice -n 10 bash /tmp/zpd-stage-follow.sh 0
+2026-11-29 13:38:32 START historical-cycles-lane0 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 5 nice -n 10 bash /tmp/zpd-cycle-follow.sh 0
+2026-11-29 13:38:32 START historical-cycles-lane1 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 9 nice -n 10 bash /tmp/zpd-cycle-follow.sh 1
+2026-11-29 13:39:12 START historical-causes-lane0 pid=16 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 1 nice -n 10 bash /tmp/zpd-rule-follow.sh 0
+2026-11-29 13:39:12 START trace-frontier-lane1 pid=15 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 9 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/native_trace_frontier.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 13:39:36 END historical-stages-lane0 exit=0 dur=4min
+2026-11-29 13:39:51 END historical-cycles-lane0 exit=1 dur=1min
+2026-11-29 13:40:54 START historical-cycles-lane0-recovered pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 5 nice -n 10 bash /tmp/zpd-cycle-follow.sh 0
+2026-11-29 13:42:37 END historical-cycles-lane0-recovered exit=0 dur=1min
+2026-11-29 13:42:38 END trace-frontier-lane1 exit=0 dur=3min
+2026-11-29 13:44:47 END historical-stages-lane1 exit=0 dur=9min
+2026-11-29 13:45:31 END historical-cycles-lane1 exit=0 dur=6min
+2026-11-29 13:46:40 START frontier-rule-check-lane1 pid=16 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 9 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/frontier_rule_check.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 13:46:40 START frontier-rule-check-lane0 pid=15 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 5 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/frontier_rule_check.py --lane 0 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 13:58:36 END mapper-transfer-lane1 exit=0 dur=30min
+2026-11-29 14:02:40 END frontier-rule-check-lane1 exit=0 dur=16min
+2026-11-29 14:03:36 END historical-causes-lane1-recovered exit=0 dur=56min
+2026-11-29 14:04:18 END frontier-rule-check-lane0 exit=0 dur=17min
+2026-11-29 14:04:29 START explicit-witness-lane1 pid=16 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 9 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/explicit_rule_witnesses.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 14:04:29 START explicit-witness-lane0 pid=15 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 5 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/explicit_rule_witnesses.py --lane 0 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 14:07:34 END mapper-transfer-lane0 exit=0 dur=39min
+2026-11-29 14:12:18 START mapper-exports-lane0 pid=45 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 7 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/mapper_goal_exports.py --lane 0 --checkout /home/ani/.local/share/zpd-runtime/latvia-revised-e905648
+2026-11-29 14:12:18 START mapper-exports-lane1 pid=46 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/mapper_goal_exports.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/latvia-revised-e905648
+2026-11-29 14:12:18 END mapper-exports-lane1 exit=0 dur=0min
+2026-11-29 14:13:42 END mapper-exports-lane0 exit=0 dur=1min
+2026-11-29 14:20:02 END explicit-witness-lane1 exit=0 dur=15min
+2026-11-29 14:20:09 START frontier-continue-lane0 pid=44 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 7 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/frontier_continuation.py --lane 0 --until 2026-11-29T15:08:00+00:00 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 14:20:09 START frontier-continue-lane1 pid=45 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/frontier_continuation.py --lane 1 --until 2026-11-29T15:08:00+00:00 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 14:21:06 END explicit-witness-lane0 exit=0 dur=16min
+2026-11-29 14:25:38 END historical-causes-lane0 exit=0 dur=46min
+2026-11-29 14:38:22 END frontier-continue-lane1 exit=0 dur=18min
+2026-11-29 14:38:51 START external-sixty-extension-recovered pid=2 cwd=/home/ani/Documents/projects/zpd cmd=nice -n 8 bash /tmp/zpd-current.sh env PYTHONPATH=kaggle:geo-lm python -m bench.compare_external_sixty --until 2026-11-29T15:17:00+00:00
+2026-11-29 14:39:20 END external-sixty-extension exit=143 observed_on_session_poll=1 saved_proposer_cells=204 resumed_as=external-sixty-extension-recovered
+2026-11-29 14:41:41 END frontier-continue-lane0 exit=0 dur=21min
+2026-11-29 14:52:32 START matched-mapper-omissions-0 pid=18 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 5 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/matched_mapper_omissions.py --lane 0 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 14:52:32 START matched-mapper-omissions-1 pid=19 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 9 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/matched_mapper_omissions.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 14:52:33 END matched-mapper-omissions-1 exit=1 dur=0min
+2026-11-29 14:52:33 END matched-mapper-omissions-0 exit=1 dur=0min
+2026-11-29 14:52:51 START matched-mapper-omissions-0 pid=15 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 7 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/matched_mapper_omissions.py --lane 0 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 14:52:51 START matched-mapper-omissions-1 pid=16 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/matched_mapper_omissions.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 14:53:43 END matched-mapper-omissions-0 exit=1 dur=0min
+2026-11-29 14:55:00 START matched-mapper-replay-1 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/matched_mapper_omissions.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 14:55:00 START matched-mapper-replay-0 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 7 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/matched_mapper_omissions.py --lane 0 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 14:55:57 END matched-mapper-replay-0 exit=0 dur=0min
+2026-11-29 14:56:02 END matched-mapper-replay-1 exit=1 dur=1min
+2026-11-29 14:56:30 START matched-mapper-final-repeat pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 bash /tmp/zpd-current.sh python bench/latvia/matched_mapper_omissions.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 14:57:21 START matched-mapper-pipeline pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 7 nice -n 10 bash -c for repeat in 1 2; do bash /tmp/zpd-current.sh python bench/latvia/matched_mapper_export.py --repeat "$repeat" --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501 || exit 1; done
+2026-11-29 14:57:33 END matched-mapper-final-repeat exit=0 dur=1min
+2026-11-29 14:59:07 START matched-mapper-ancestry pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 5 nice -n 10 bash -c cd /home/ani/.local/share/zpd-runtime/scan-c5ae501 && timeout 160s bash /tmp/zpd-current.sh python /home/ani/Documents/projects/zpd/bench/latvia/historical_trace_cycles.py --lane 0 --one latvia/regional/1975-76_26/grade09/p3 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501 > /tmp/zpd-1975-matched-ancestry.json
+2026-11-29 14:59:24 END matched-mapper-pipeline exit=0 dur=2min
+2026-11-29 14:59:58 END matched-mapper-ancestry exit=0 dur=0min
+2026-11-29 15:17:45 END external-sixty-extension-recovered exit=0 dur=38min
+2026-11-29 15:21:25 START external-sixty-final-window pid=2 cwd=/home/ani/Documents/projects/zpd cmd=nice -n 8 bash /tmp/zpd-current.sh python -m bench.compare_external_sixty --until 2026-11-29T15:25:45+00:00
+2026-11-29 15:26:31 END external-sixty-final-window exit=0 dur=5min

@@ -117,6 +117,23 @@ measurements, keep the checked-in scan files and run `python -m bench.publish`
 from the repository root. [Domain settings and budgets](domains.md) ·
 [Published scan and replay evidence](../results/latvia-domains/README.md)
 
+### Rebuild the follow-up evidence from the saved measurements
+
+From the project root in the same pinned research environment, the following commands reconcile existing case IDs and hashes and regenerate the case summaries, algebra certificates and final index. The historical scan files remain the input to these follow-ups.
+
+```bash
+for study in native_rule_replay native_rule_followup native_trace_frontier frontier_rule_check explicit_rule_witnesses mapper_transfer mapper_goal_exports frontier_continuation; do
+    python "bench/latvia/$study.py"
+done
+for study in explain_rule_indices restore_historical_algebra trace_source_certificates replay_proof_audit circumcenter_replay_certificate mapper_bisector_certificate attribution_index; do
+    python -m "bench.latvia.$study"
+done
+```
+
+Fresh timed measurements use the checkout whose solver-source hashes match the original or repaired manifest. The 60-second rule replay and 180-second extension use logical CPUs 1 and 3, the native-frontier and supplied-assignment inspections use 5 and 9, and the factorial corrections and paired continuations use 7 and 11. The [two remaining matcher discrepancies](../results/latvia-domains/matched-mapper-omissions/) have separately forked ordinary and supplied-assignment checks, plus two full pipeline observations and an independent chord certificate. Each lane uses one library thread and niceness 10. Runs on different hardware or under different load can stop at a different intermediate graph. Existing records carry their individual inputs and can be resumed. [Matched replay](../results/latvia-domains/native-rule-replay/) · [Restoring cyclic justifications](../results/latvia-domains/historical-trace-restoration/) · [All 43 contest IDs](../results/latvia-domains/failure-audit/attribution.md)
+
+The independent JGEX comparison uses its own four-core CPU protocol. After the saved local snapshot, `python -m bench.compare_external_sixty` checks the raw results and their frozen environment. For a released hosted study, `python -m bench.verify_hosted_comparison TAG --published-only` checks the public members, policy eligibility and matched outcomes without Kaggle credentials. [Local comparison](../results/compare-external/jgex-sixty/) · [Hosted plans and records](../results/compare-cloud/)
+
 ## Solve a problem
 
 ```bash

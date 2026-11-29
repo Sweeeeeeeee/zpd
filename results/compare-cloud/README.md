@@ -40,4 +40,8 @@ A separate private CPU run completed all four problems in all three domains with
 
 The subsequent hosted CPU studies use all 60 fixed JGEX cases. One runs the two SmolLM2 models, the other runs GenesisGeo followed by the two Qwen models. Each measures its own initial deduction controls. Each can save a partial archive when its time window ends. Hardware, engine and per-process limits are recorded for each host. [SmolLM2 plan](../../kaggle/cloud_cpu_sixty_plan.json) · [GenesisGeo and Qwen plan](../../kaggle/cloud_cpu_large_sixty_plan.json) · [Local six-model comparison](../compare-external/jgex-sixty/)
 
+The SmolLM2 archive contains 180 deduction controls and 265 model attempts. Its recorded status is `interrupted_or_failed`. An auxiliary point produced a proof in 0 measured attempts. [Model and domain outcomes](cpu-sixty/)
+
+The second archive contains 180 deduction controls and 88 GenesisGeo attempts. Eighty-four reached the time limit and four exhausted the allowed search depth. Both Qwen models had zero hosted attempts before cutoff. Its recorded status is `interrupted_or_failed`. An auxiliary point produced a proof in 0 measured attempts. [Model and domain outcomes](cpu-large-sixty/)
+
 The higher-host-memory GPU repeat was still queued after its latest permissible start. Its submitted code contains the verified late-start exit. It adds zero measurements. [Allocation and plan](memory-pilot/)
