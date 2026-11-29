@@ -76,3 +76,61 @@ for rid,d in [('HuggingFaceTB/SmolLM2-135M-Instruct','SmolLM2-135M-Instruct'),('
 2026-11-25 14:00:15 END python-midpoint-revised exit=0 dur=2min
 2026-11-25 14:00:23 START python-midpoint-original pid=2 cwd=/home/ani/Documents/projects/zpd cmd=nice -n 10 taskset -c 9 /home/ani/.local/share/zpd-runtime/venv/bin/python bench/latvia/python_midpoint_control.py original /home/ani/.local/share/zpd-runtime/scan-c5ae501
 2026-11-25 14:01:53 END python-midpoint-original exit=0 dur=1min
+2026-11-29 09:24:06 START full-jgex-deduction-resume pid=2 cwd=/tmp/zpd-jgex-historical.4oMWqC cmd=nice -n 5 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.compare_full run /home/ani/Documents/projects/zpd/results/compare-full --cpus 4,5,6 --deduction-only
+2026-11-29 09:25:55 START native-13-proposers pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.latvia.yuclid_proposers
+2026-11-29 09:26:15 START sas-ratio-full pid=2 cwd=/home/ani/Documents/projects/zpd cmd=nice -n 10 taskset -c 8 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.latvia.sas_ratio_matching results/latvia-domains/sas-ratio-matching full
+2026-11-29 09:28:52 END native-13-proposers exit=0 dur=2min
+2026-11-29 09:29:24 START sas-ratio-fixture-verified pid=2 cwd=/home/ani/Documents/projects/zpd cmd=nice -n 10 taskset -c 9 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.latvia.sas_ratio_matching results/latvia-domains/sas-ratio-matching fixture
+2026-11-29 09:29:24 START sas-ratio-trace-verified pid=2 cwd=/home/ani/Documents/projects/zpd cmd=nice -n 10 taskset -c 10 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.latvia.sas_ratio_matching results/latvia-domains/sas-ratio-matching trace
+2026-11-29 09:29:24 START sas-ratio-full-verified pid=2 cwd=/home/ani/Documents/projects/zpd cmd=nice -n 10 taskset -c 8 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.latvia.sas_ratio_matching results/latvia-domains/sas-ratio-matching full
+2026-11-29 09:29:27 END sas-ratio-fixture-verified exit=0 dur=0min
+2026-11-29 09:29:54 START native-3-source-drawings pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.latvia.yuclid_source_drawings results/latvia-domains/yuclid-proposers/source-drawings
+2026-11-29 09:30:29 END native-3-source-drawings exit=0 dur=0min
+2026-11-29 09:30:50 START native-depth-pairs pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.latvia.yuclid_depth_pairs
+2026-11-29 09:31:10 END sas-ratio-trace-verified exit=0 dur=1min
+2026-11-29 09:31:32 END sas-ratio-full-verified exit=0 dur=2min
+2026-11-29 09:35:19 START external-validation-nov29 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=nice -n 5 taskset -c 2 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.compare_external offline results/compare-external/nov29/first-aux.json --models smollm2_360m qwen3_0_6b_base genesisgeo qwen25_1_5b
+2026-11-29 09:35:40 END native-depth-pairs exit=0 dur=4min
+2026-11-29 09:37:40 START native-construction-families pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.latvia.yuclid_family_search
+2026-11-29 09:40:33 END native-construction-families exit=0 dur=2min
+2026-11-29 09:41:50 END full-jgex-deduction-resume exit=0 dur=17min
+2026-11-29 09:41:57 START full-jgex-four-case-proposers pid=2 cwd=/tmp/zpd-jgex-doc-check.UeXwek cmd=nice -n 5 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.compare_full run /home/ani/Documents/projects/zpd/results/compare-full --cpus 4,5,6 --proposer-prefix 4 --stop-at 2026-11-29T12:08:00Z
+2026-11-29 09:44:02 START native-13-midpoint-sweep pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.latvia.yuclid_midpoint_sweep
+2026-11-29 09:48:44 END sas-ratio-full exit=130 reconciled-after-manual-interrupt-of-diagnostic superseded-by=sas-ratio-full-verified
+2026-11-29 09:51:46 END external-validation-nov29 exit=0 dur=16min
+2026-11-29 09:51:55 START external-ag1-validation-nov29 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=nice -n 5 taskset -c 2 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.compare_external offline results/compare-external/nov29/first-aux-ag1.json --models ag1
+2026-11-29 09:52:41 START full-jgex-four-case-proposers-resume pid=2 cwd=/tmp/zpd-jgex-doc-check.UeXwek cmd=nice -n 5 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.compare_full run /home/ani/Documents/projects/zpd/results/compare-full --cpus 4,5,6 --proposer-prefix 4 --stop-at 2026-11-29T12:08:00Z
+2026-11-29 09:52:48 END external-ag1-validation-nov29 exit=0 dur=0min
+2026-11-29 09:53:05 END full-jgex-four-case-proposers exit=143 observed_by=exec-session resumed_at=27/44
+2026-11-29 09:56:56 START external-6-proof-traces pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 2 nice -n 8 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.compare_external trace results/compare-external/nov29/circle-traces.json
+2026-11-29 09:59:04 END full-jgex-four-case-proposers-resume exit=0 dur=6min
+2026-11-29 09:59:16 START full-jgex-light-continuation pid=2 cwd=/tmp/zpd-jgex-doc-check.UeXwek cmd=nice -n 5 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.compare_full run /home/ani/Documents/projects/zpd/results/compare-full --cpus 4,5,6,7,8,9 --stop-at 2026-11-29T12:08:00Z
+2026-11-29 10:01:06 START external-four-jgex-cpu pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 2 nice -n 8 /usr/bin/python3 /tmp/zpd-local-four-1129.py
+2026-11-29 10:01:14 END external-6-proof-traces exit=0 dur=4min
+2026-11-29 10:10:18 START native-midpoint-source-positions pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 bash -c while test ! -s results/latvia-domains/yuclid-midpoint-sweep/summary.json; do sleep 5; done; exec python -m bench.latvia.yuclid_midpoint_positions
+2026-11-29 10:11:44 END native-13-midpoint-sweep exit=0 dur=27min
+2026-11-29 10:13:40 END native-midpoint-source-positions exit=1 dur=3min
+2026-11-29 10:14:38 START native-midpoint-positions-2025 pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.latvia.yuclid_midpoint_positions
+2026-11-29 10:15:01 END native-midpoint-positions-2025 exit=0 dur=0min
+2026-11-29 10:17:00 START native-four-remaining-families pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 11 nice -n 10 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.latvia.yuclid_remaining_families --until 2026-11-29T12:04:00+00:00
+2026-11-29 10:20:52 START native-source-intersections pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 10 nice -n 10 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.latvia.yuclid_source_intersections
+2026-11-29 10:23:08 END native-source-intersections exit=0 dur=2min
+2026-11-29 10:24:49 START native-pentagon-median-certificate pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 10 nice -n 10 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.latvia.yuclid_pentagon_area
+2026-11-29 10:25:18 END native-pentagon-median-certificate exit=0 dur=0min
+2026-11-29 10:28:24 START nov29-integrated-tests pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 10 nice -n 8 /home/ani/.local/share/zpd-runtime/venv/bin/python -m pytest -q
+2026-11-29 10:29:13 END nov29-integrated-tests exit=0 dur=0min
+2026-11-29 10:49:39 START archived-python-12-constructions pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 10 nice -n 10 bash /tmp/zpd-transfer-1129.sh
+2026-11-29 11:11:07 END archived-python-12-constructions exit=1 dur=21min
+2026-11-29 11:11:43 START archived-python-12-constructions-revised pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 10 nice -n 10 /home/ani/.local/share/zpd-runtime/venv/bin/python bench/latvia/python_construction_transfer.py revised /home/ani/.local/share/zpd-runtime/latvia-revised-e905648 --until 2026-11-29T12:05:00+00:00
+2026-11-29 11:11:43 END archived-python-12-constructions-revised exit=1 dur=0min
+2026-11-29 11:12:11 START archived-python-12-revised-resume pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 10 nice -n 10 /home/ani/.local/share/zpd-runtime/venv/bin/python bench/latvia/python_construction_transfer.py revised /home/ani/.local/share/zpd-runtime/latvia-revised-e905648 --until 2026-11-29T12:05:00+00:00
+2026-11-29 11:18:02 END external-four-jgex-cpu exit=0 dur=76min
+2026-11-29 11:20:23 START external-budget-stage-controls pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 2 nice -n 8 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.compare_external_budgets --until 2026-11-29T11:53:00+00:00
+2026-11-29 11:29:36 END external-budget-stage-controls exit=0 dur=9min
+2026-11-29 11:35:27 END archived-python-12-revised-resume exit=0 dur=23min
+2026-11-29 11:36:02 END native-four-remaining-families exit=0 dur=79min
+2026-11-29 11:40:21 START nov29-final-suite pid=2 cwd=/home/ani/Documents/projects/zpd cmd=taskset -c 10 nice -n 8 /home/ani/.local/share/zpd-runtime/venv/bin/python -m pytest -q
+2026-11-29 11:41:00 END nov29-final-suite exit=0 dur=0min
+2026-11-29 11:44:26 END full-jgex-light-continuation exit=0 dur=105min
+2026-11-29 11:44:49 START jgex-optional-deduction-winners pid=2 cwd=/tmp/zpd-jgex-doc-check.UeXwek cmd=nice -n 5 /home/ani/.local/share/zpd-runtime/venv/bin/python -m bench.compare_full run /home/ani/Documents/projects/zpd/results/compare-full --cpus 4,5,6,7,8,9 --full-grid --stop-at 2026-11-29T12:08:00Z
+2026-11-29 11:47:49 END jgex-optional-deduction-winners exit=0 dur=3min

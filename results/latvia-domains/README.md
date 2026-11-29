@@ -6,11 +6,17 @@ All 43 entries without a solver transcript built at the original drawing seed. A
 
 In a separate 8-second deduction-only run on those 43 entries, stock Yuclid returned proofs on 30 entries (29 distinct texts) and saturated on 13. It used its own rule set and algebraic reasoning. Two repeated runs reproduced the saved transcripts. [Native solver records, settings and replays](yuclid-followup/) · [Limits of two printed proofs](yuclid-followup/proof-audit.md)
 
+On these same 13 roots, the four-branch, depth-one Geo-LM and heuristic searches recovered three different entries. Geo-LM proposed two midpoints and the heuristic found a perpendicular foot. All three points reproduced their transcripts when supplied directly and were rediscovered on drawings satisfying the source's position conditions. A second search level recovered none of the remaining ten entries within the matched call limit. Restricting the heuristic by construction family exposed a sufficient midpoint at mixed rank 33 and a circumcenter in a different problem. [Matched searches, search depth and source-position checks](yuclid-proposers/)
+
+Testing all 603 distinct literal midpoints offered at these roots yielded 16 successful constructions on seven problems. The first successful midpoint fell outside the first four positions in six of the seven. Seven roots had midpoint solutions, one further root had a circumcenter solution, and another had a three-midpoint solution. Subsequent source-guided intersections recovered three of the other four, bringing the total with a measured construction to 12 of the 13. The pentagon has a directly checked signed-area certificate. [Published intersections and pentagon](yuclid-source-intersections/) [All candidates, ranks and matched replays](yuclid-midpoint-sweep/)
+
 Two of the 13 saturated cases yielded proofs when a single human-chosen point was supplied. Supplying the midpoint of AC and completing a parallelogram were tested on separate problems. Each unchanged input saturated again under the same stock Yuclid settings. [National grade 8 midpoint experiment](yuclid-saturation-control/) · [Baltic Way parallelogram experiment](yuclid-saturation-control/bw2022/)
 
 A third study tried all eight subsets of three midpoints for the 2008–09 open grade 11 problem. All seven proper subsets exhausted deduction. The three-midpoint run proved the same goal and cited all three supplied midpoints. [Statements, method and results](yuclid-saturation-control/open2009/)
 
 With algebraic reasoning enabled, the three circle-rule policies proved 10, 11 and 12 problems. The heuristic introduced the circumcenter of BCE on the 2002–03 open grade 7 problem. Geo-LM mid proposed the midpoint of AB on the 1999–2000 school grade 10 problem. Both also have proofs with no new point under the full rules. Supplying each recorded point to frozen circle-rule deduction reproduced its complete original transcript. The circumcenter was used by both search policies. Each replay made one deduction call with both proposers disabled. [Two replays with their proofs](circle-replays.json)
+
+In the Python engine, a matched 2017–18 national problem isolated an unrecognized rearrangement in the side–angle–side similarity rule. Indexing the equivalent ratio reached the goal in four runs over two rule sets. Recovering a noncircular 25-step proof required a separate correction of two geometric justifications. [SAS rule diagnosis and proof](sas-ratio-matching/)
 
 To reproduce the two replays, use the original `c5ae501` checkout and environment from the [domain guide](../../docs/domains.md), with the reporting checkout in `ZPD_REPORT`. From the original checkout run:
 
@@ -129,3 +135,7 @@ export PYTHONHASHSEED=0 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS
 python -m bench.latvia.depth_followup /tmp/circle-depth-repeat.json
 python -m bench.latvia.depth_followup /tmp/circle-depth-180.json --extend results/latvia-domains/depth-followup.json
 ```
+
+The [twelve-case cross-engine experiment](python-construction-transfer/) supplied one verified native construction per eligible problem to both historical full-rule Python engines. Neither engine printed a proof. All twelve augmented runs of the repaired Python engine timed out at 60 seconds.
+
+On the four residual seed-zero drawings, [all 497 circumcenters and 1,123 perpendicular feet](yuclid-remaining-families/) also exhausted native deduction when supplied individually. Together with 175 earlier midpoint trials, this covers all 1,795 constructions returned by the three production families on these drawings.

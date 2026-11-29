@@ -301,6 +301,8 @@ Vēsturiskajā eksperimentā \texttt{mid} pirmais piedāvājums sakrita ar parau
 
 Ārējos modeļus uz viena CPU kodola pārbaudīja četros vienādos piemēros. Vienai atsaucei nebija predikātu, tādēļ stingra sakritība bija iespējama trijos. Prasot atbilstību etalona punkta vārdam un predikātu argumentiem, GenesisGeo atrada vienu sakritību pirmajos četros piedāvājumos, bet SmolLM2-360M un Qwen3-0.6B nevienu. No 16 piedāvājumiem konstrukcijas pierakstā varēja pārvērst attiecīgi 11, 6 un 2. Qwen2.5-1.5B pirmajā piemērā sasniedza 180~s limitu, bet AlphaGeometry pārsniedza 4~GiB atmiņas limitu. Šie divi modeļi nepabeidza nevienu piemēru.
 
+Četros JGEX uzdevumos trijās jomās uz CPU pārbaudīja sešus ārējos modeļus. No 72 modeļu mēģinājumiem 48 sasniedza laika limitu, 17 pārsniedza atmiņas limitu, sešos nebija lietojama piedāvājuma un vienā dedukcija pēc piedāvājumu pārbaudes apstājās bez pierādījuma. Tajos pašos uzdevumos Kaggle vidē ar Tesla T4 visi 48 četru modeļu mēģinājumi jau ielādes laikā pārsniedza pamatatmiņas limitu. Vietējā un attālinātā vidē atšķīrās arī dzinēja versija un skaitliskā precizitāte. Vienā CPU uzdevumā, palielinot SmolLM2-360M atmiņas limitu no 2 līdz 4~GiB, abos atkārtojumos dedukcija izmēģināja divas modeļa konstrukcijas. Qwen3 ar 180~s budžetu abos atkārtojumos pabeidza ģenerēšanu bez lietojamas konstrukcijas.
+
 Deviņos Latvijas izmēģinājuma uzdevumos neviens no 162 mēģinājumiem nedeva pierādījumu ar meklēšanā pievienotu punktu. Astoņiem uzdevumiem izdevās uzbūvēt sākotnējo figūru ar sākumvērtību~0. Tajās varēja uzbūvēt 27 no 32 modeļa un 62 no 64 heiristiku konstrukcijām.
 
 \begin{table}[H]
@@ -317,7 +319,7 @@ Deviņos Latvijas izmēģinājuma uzdevumos neviens no 162 mēģinājumiem nedev
 
 
 
-Atsevišķā 60 JGEX uzdevumu izlasē vienus un tos pašus uzdevumus pārbaudīja ar Python dzinēju trijās likumu kopās un ar 60~s budžetu. Pilnajā jomā dedukcija ieguva izdrukas 6 uzdevumiem, riņķa līniju jomā 8, bet jomā bez līdzības 4. Kopā tie bija 10 dažādi uzdevumi. No 180 mēģinājumiem 104 sasniedza laika limitu un 58 izsmēla dedukciju.
+Atsevišķā 60 JGEX uzdevumu izlasē vienus un tos pašus uzdevumus pārbaudīja ar Python dzinēju trijās likumu kopās un ar 60~s budžetu. Pilnajā jomā dedukcija ieguva izdrukas 6 uzdevumiem, riņķa līniju jomā 8, bet jomā bez līdzības 4. Kopā tie bija 10 dažādi uzdevumi. No 180 mēģinājumiem 104 sasniedza laika limitu un 58 izsmēla dedukciju. Četrām stratēģijām atkārtojot meklēšanu visos 162 neveiksmīgajos pāros, tikai modelis \texttt{mini} pilnajā jomā pierādīja vēl vienu uzdevumu. Tas piedāvāja $AB$ viduspunktu uzdevumam \texttt{L058-9}. Kopā izdruka bija 11 no 60 uzdevumiem. No 648 papildu mēģinājumiem 606 sasniedza laika limitu, nesaglabājot piedāvātāju izsaukumu skaitītājus. Atkārtojot arī 18 sekmīgos kontroles pārus ar četrām stratēģijām, visas 72 izdrukas ieguva sākotnējā dedukcijā. Tādējādi pabeigtas visas 900 kombinācijas.
 
 \subsection{Rezultātu interpretācijas robežas}
 No 48 algebriskajiem soļiem 14 pamatoja ar pašā solī norādītajiem vienādojumiem un vēl desmit ar tiešajiem konstrukcijas vienādojumiem. Sešus pamatoja ar agrākiem izdrukas faktiem un 15 ar izvērstiem konstrukcijas nosacījumiem. Trīs soļiem atrasti precīzi pretpiemēri citos zīmējuma zaros.
@@ -439,6 +441,8 @@ Uzdevums & Mēģināti & Sekmīgi & Pozīcija & Konstrukcija vai pamatojums \\
 \end{tabular}}
 \end{center}
 
-BW apzīmē Baltijas ceļa atlasi, IMO~--- Starptautiskās matemātikas olimpiādes atlasi Latvijā. Pēdējā ailē dots viens pārbaudīts piemērs. Piecstūra orientēto laukumu pierādījums pārbaudīts simboliski ārpus Yuclid. Pārējos 12 uzdevumos iegūta dzinēja izdruka. Pilni kandidātu saraksti, pierādījumi un atkārtotās pārbaudes pieejamas pētījuma rezultātu arhīvā.
+Četros atlikušajos uzdevumos pārbaudīja arī pārējās divas standarta heiristiku saimes. Atsevišķi ievadīja katru no 497 apvilkto riņķa līniju centriem un 1123 perpendikulu pamatiem. Visos mēģinājumos dedukcija izsmēla likumus. Kopā ar 175 agrāk pārbaudītajiem viduspunktiem neviena no 1795 konstrukcijām šajos četros zīmējumos nedeva izdruku.
+
+BW apzīmē Baltijas ceļa atlasi, IMO~--- Starptautiskās matemātikas olimpiādes atlasi Latvijā. Pēdējā ailē dots viens pārbaudīts piemērs. Piecstūra orientēto laukumu pierādījums pārbaudīts simboliski ārpus Yuclid. Pārējos 12 uzdevumos iegūta dzinēja izdruka. Abām agrākā skenējuma Python dzinēja versijām ievadīja pa vienai Yuclid sekmīgai konstrukcijai katram no šiem 12 uzdevumiem. No 48 mēģinājumiem ar sākotnējo vai papildināto figūru neviens nedeva izdruku. Ar ievadīto konstrukciju sākotnējā versija desmitreiz sasniedza 60~s limitu un divreiz apstājās ar taišņu sapludināšanas kļūdu. Labotā versija visos 12 gadījumos sasniedza laika limitu.
 
 \end{document}
