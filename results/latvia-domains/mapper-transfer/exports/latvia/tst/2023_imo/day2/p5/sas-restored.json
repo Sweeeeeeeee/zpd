@@ -1,0 +1,467 @@
+{
+  "source_sha256": "9755ce436b1d287429bb28de2d9221cff159d80be8b6e67b6c42f8621e07af10",
+  "assumptions": [
+    "A, J, X are collinear",
+    "AB = CD",
+    "AD ∥ BC",
+    "B, C, X are collinear",
+    "B, D, E are collinear",
+    "BI ∥ EX",
+    "C, D, F are collinear",
+    "CI ∥ FX",
+    "∠(AB,AJ) = ∠(AJ,AC)",
+    "∠(AB,BJ) = ∠(BJ,BC)",
+    "∠(AC,CJ) = ∠(CJ,BC)",
+    "∠(BC,BI) = ∠(BI,BD)",
+    "∠(BC,CI) = ∠(CI,CD)",
+    "∠(BD,DI) = ∠(DI,CD)"
+  ],
+  "goals": {
+    "ADEF are cyclic": false
+  },
+  "chain": [
+    {
+      "fact": "A, D, E, F are not collinear",
+      "expression": "ncoll a d e f",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "∠(AD,BI) = ∠(EX,DE)",
+      "expression": "eqangle a d b i e x d e",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AD ∥ BC",
+          "origin": "source 2",
+          "coefficient": "1"
+        },
+        {
+          "equation": "BD ∥ DE",
+          "origin": "source 4 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "BI ∥ EX",
+          "origin": "source 5",
+          "coefficient": "1"
+        },
+        {
+          "equation": "∠(BC,BI) = ∠(BI,BD)",
+          "origin": "source 11",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "∠(BC,CD) = ∠(BC,CF)",
+      "expression": "eqangle b c c d b c c f",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "CD ∥ CF",
+          "origin": "source 6 (collinearity)",
+          "coefficient": "-1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "A ≠ B",
+      "expression": "diff a b",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A ≠ C",
+      "expression": "diff a c",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A ≠ E",
+      "expression": "diff a e",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A ≠ F",
+      "expression": "diff a f",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "B ≠ E",
+      "expression": "diff b e",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "C ≠ F",
+      "expression": "diff c f",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "∠(BC,CF) = ∠(BC,DF)",
+      "expression": "eqangle b c c f b c d f",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "CD ∥ CF",
+          "origin": "source 6 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "CD ∥ DF",
+          "origin": "source 6 (collinearity)",
+          "coefficient": "-1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "A, B, C, D are not collinear",
+      "expression": "ncoll a b c d",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A, C, F are not collinear",
+      "expression": "ncoll a c f",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "▲ABE has the same orientation as ▲ACF",
+      "expression": "sameclock a b e a c f",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "∠(AD,BI) = ∠(EX,BE)",
+      "expression": "eqangle a d b i e x b e",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AD ∥ BC",
+          "origin": "source 2",
+          "coefficient": "1"
+        },
+        {
+          "equation": "BD ∥ BE",
+          "origin": "source 4 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "BI ∥ EX",
+          "origin": "source 5",
+          "coefficient": "1"
+        },
+        {
+          "equation": "∠(BC,BI) = ∠(BI,BD)",
+          "origin": "source 11",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "AB ∦ CD",
+      "expression": "npara a b c d",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "∠(BE,EX) = ∠(EX,BX)",
+      "expression": "eqangle b e e x e x b x",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "BC ∥ BX",
+          "origin": "source 3 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "BD ∥ BE",
+          "origin": "source 4 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "BI ∥ EX",
+          "origin": "source 5",
+          "coefficient": "2"
+        },
+        {
+          "equation": "∠(BC,BI) = ∠(BI,BD)",
+          "origin": "source 11",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "B, E, X are not collinear",
+      "expression": "ncoll b e x",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "∠(CF,FX) = ∠(FX,CX)",
+      "expression": "eqangle c f f x f x c x",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "BC ∥ CX",
+          "origin": "source 3 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "CD ∥ CF",
+          "origin": "source 6 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "CI ∥ FX",
+          "origin": "source 7",
+          "coefficient": "2"
+        },
+        {
+          "equation": "∠(BC,CI) = ∠(CI,CD)",
+          "origin": "source 12",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "C, F, X are not collinear",
+      "expression": "ncoll c f x",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "∠(AC,CJ) = ∠(CJ,CX)",
+      "expression": "eqangle a c c j c j c x",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "BC ∥ CX",
+          "origin": "source 3 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "∠(AC,CJ) = ∠(CJ,BC)",
+          "origin": "source 10",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "A, C, X are not collinear",
+      "expression": "ncoll a c x",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "BX ∥ AD",
+      "expression": "para b x a d",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AD ∥ BC",
+          "origin": "source 2",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "BC ∥ BX",
+          "origin": "source 3 (collinearity)",
+          "coefficient": "-1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "AD ∥ CX",
+      "expression": "para a d c x",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AD ∥ BC",
+          "origin": "source 2",
+          "coefficient": "1"
+        },
+        {
+          "equation": "BC ∥ CX",
+          "origin": "source 3 (collinearity)",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "∠(AC,BC) = ∠(BC,BD)",
+      "expression": "eqangle a c b c b c b d",
+      "original_kind": "Rule Application",
+      "rule": "r91",
+      "parents": [
+        "AB = CD",
+        "AB ∦ CD",
+        "AD ∥ BC"
+      ]
+    },
+    {
+      "fact": "BX = BE",
+      "expression": "cong b x b e",
+      "original_kind": "Rule Application",
+      "rule": "r14",
+      "parents": [
+        "∠(BE,EX) = ∠(EX,BX)",
+        "B, E, X are not collinear"
+      ]
+    },
+    {
+      "fact": "CX = CF",
+      "expression": "cong c x c f",
+      "original_kind": "Rule Application",
+      "rule": "r14",
+      "parents": [
+        "∠(CF,FX) = ∠(FX,CX)",
+        "C, F, X are not collinear"
+      ]
+    },
+    {
+      "fact": "AC:AJ = CX:JX",
+      "expression": "eqratio a c a j c x j x",
+      "original_kind": "Rule Application",
+      "rule": "r12",
+      "parents": [
+        "A, J, X are collinear",
+        "∠(AC,CJ) = ∠(CJ,CX)",
+        "A, C, X are not collinear"
+      ]
+    },
+    {
+      "fact": "∠(AC,AD) = ∠(BC,BD)",
+      "expression": "eqangle a c a d b c b d",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AD ∥ BC",
+          "origin": "source 2",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "∠(AC,BC) = ∠(BC,BD)",
+          "origin": "step 23",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "ABCD are cyclic",
+      "expression": "cyclic a b c d",
+      "original_kind": "Rule Application",
+      "rule": "r04",
+      "parents": [
+        "∠(AC,AD) = ∠(BC,BD)",
+        "A, B, C, D are not collinear"
+      ]
+    },
+    {
+      "fact": "∠(AB,BE) = ∠(AC,CF)",
+      "expression": "eqangle a b b e a c c f",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AD ∥ BC",
+          "origin": "source 2",
+          "coefficient": "1"
+        },
+        {
+          "equation": "BD ∥ BE",
+          "origin": "source 4 (collinearity)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "CD ∥ CF",
+          "origin": "source 6 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "∠(AC,BC) = ∠(BC,BD)",
+          "origin": "step 23",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "∠(BA,BC) = ∠(DA,DC)",
+          "origin": "step 28 (inscribed_angle)",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "∠(AB,AC) = ∠(BD,CD)",
+      "expression": "eqangle a b a c b d c d",
+      "original_kind": "Rule Application",
+      "rule": "r03",
+      "parents": [
+        "ABCD are cyclic"
+      ]
+    }
+  ],
+  "unresolved": {
+    "ADEF are cyclic": {
+      "why": "Rule Application",
+      "missing_parents": [
+        "∠(AE,DE) = ∠(AF,DF)"
+      ]
+    },
+    "∠(AE,DE) = ∠(AF,DF)": {
+      "why": "AR Deduction",
+      "missing_parents": [
+        "∠(AB,AE) = ∠(AC,AF)"
+      ]
+    },
+    "∠(AB,AE) = ∠(AC,AF)": {
+      "why": "Rule Application",
+      "missing_parents": [
+        "▲ABE ≅ ▲ACF"
+      ]
+    },
+    "▲ABE ≅ ▲ACF": {
+      "why": "Rule Application",
+      "missing_parents": [
+        "AB:AC = BE:CF"
+      ]
+    },
+    "AB:AC = BE:CF": {
+      "why": "AR Deduction",
+      "missing_parents": []
+    }
+  },
+  "cycles": [
+    [
+      "∠(AD,BI) = ∠(EX,BE)"
+    ],
+    [
+      "∠(BC,CF) = ∠(BC,DF)"
+    ],
+    [
+      "∠(BC,CD) = ∠(BC,CF)"
+    ],
+    [
+      "BX ∥ AD"
+    ],
+    [
+      "AD ∥ CX"
+    ],
+    [
+      "∠(AD,BI) = ∠(EX,DE)"
+    ]
+  ]
+}

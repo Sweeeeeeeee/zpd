@@ -1,0 +1,1304 @@
+{
+  "cases": [
+    {
+      "name": "latvia/national/1988-89_39/grade08/p3",
+      "proof_sha256": "7fa7e807cce48a81708ec2571b54e7de368d111b24e0e27573b564f052477aca",
+      "copies": [
+        {
+          "path": "mapper-transfer/records/latvia/national/1988-89_39/grade08/p3/both.json",
+          "sha256": "c3032fc8a010d2f937c93d5bed2a26050f6b4c5293ff1450cd7d4a0d8f33ac99"
+        },
+        {
+          "path": "mapper-transfer/records/latvia/national/1988-89_39/grade08/p3/midpoint.json",
+          "sha256": "6fe80112ae9c0dcf6fb5da7b00f08610bf80910a8e53794b031e1465b4e5a6dd"
+        }
+      ],
+      "text_sha256": "6c55094c183df10d0f4c78ad85f2ae1013a4fc38b07e50ea8e9af8863686f7eb",
+      "direct_counts": {
+        "certified": 4,
+        "outside_span": 3
+      },
+      "algebra": [
+        {
+          "step": 5,
+          "label": "5",
+          "goal": "∠(AB,AC) = ∠(AM,AE)",
+          "premises": [
+            "AC ∥ AE",
+            "AE ∥ CE",
+            "AM ∥ AB"
+          ],
+          "premise_labels": [
+            "1",
+            "2",
+            "4"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "-1",
+            "2": "-1"
+          }
+        },
+        {
+          "step": 8,
+          "label": "8",
+          "goal": "AB:AC = AM:AE",
+          "premises": [
+            "AB:AM = 2/1",
+            "AC:AE = 2/1"
+          ],
+          "premise_labels": [
+            "6",
+            "7"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "1",
+            "1": "-1"
+          }
+        },
+        {
+          "step": 11,
+          "label": "11",
+          "goal": "EM ⟂ NX",
+          "premises": [
+            "∠(AB,BC) = ∠(AM,EM)"
+          ],
+          "premise_labels": [
+            "10"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 14,
+          "label": "14",
+          "goal": "∠(AC,AD) = ∠(AE,AN)",
+          "premises": [
+            "AC ∥ AE",
+            "AE ∥ CE",
+            "AN ∥ AD"
+          ],
+          "premise_labels": [
+            "1",
+            "2",
+            "13"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "1",
+            "2": "1"
+          }
+        },
+        {
+          "step": 17,
+          "label": "17",
+          "goal": "AC:AD = AE:AN",
+          "premises": [
+            "AC:AE = 2/1",
+            "AD:AN = 2/1",
+            "AD:DN = 2/1"
+          ],
+          "premise_labels": [
+            "7",
+            "15",
+            "16"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "1",
+            "1": "-1"
+          }
+        },
+        {
+          "step": 20,
+          "label": "20",
+          "goal": "EN ⟂ MX",
+          "premises": [
+            "∠(AC,CD) = ∠(AE,EN)",
+            "CD ⟂ MX"
+          ],
+          "premise_labels": [
+            "19",
+            "C3"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 22,
+          "label": "22",
+          "goal": "EX ∥ CE",
+          "premises": [
+            "AC ∥ AE",
+            "EX ⟂ MN"
+          ],
+          "premise_labels": [
+            "1",
+            "21"
+          ],
+          "status": "outside_span",
+          "weights": null
+        }
+      ],
+      "context": {
+        "steps": [
+          {
+            "step": 11,
+            "goal": "EM ⟂ NX",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "∠(AB,BC) = ∠(AM,EM)",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "AM ∥ AB",
+                "origin": "J4 midp m a b (midpoint)",
+                "weight": "1"
+              },
+              {
+                "equation": "BC ⟂ NX",
+                "origin": "J10 perp b c n x",
+                "weight": "1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 20,
+            "goal": "EN ⟂ MX",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "∠(AC,CD) = ∠(AE,EN)",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "CD ⟂ MX",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "AE ∥ AC",
+                "origin": "J11 midp e a c (midpoint)",
+                "weight": "1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 22,
+            "goal": "EX ∥ CE",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "EX ⟂ MN",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "AC ⟂ BD",
+                "origin": "J2 perp a c b d",
+                "weight": "-1"
+              },
+              {
+                "equation": "CE ∥ AC",
+                "origin": "J11 midp e a c (midpoint)",
+                "weight": "-1"
+              },
+              {
+                "equation": "MN ∥ BD",
+                "origin": "J4,J6 (midsegment)",
+                "weight": "1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          }
+        ],
+        "source": {
+          "J1": {
+            "predicate": "A ≠ C",
+            "clause": 2,
+            "constructor": "on_tline d b a c",
+            "primitive": "diff a c"
+          },
+          "J2": {
+            "predicate": "AC ⟂ BD",
+            "clause": 2,
+            "constructor": "on_tline d b a c",
+            "primitive": "perp a c b d"
+          },
+          "J3": {
+            "predicate": "A ≠ B",
+            "clause": 3,
+            "constructor": "midpoint m a b",
+            "primitive": "diff a b"
+          },
+          "J4": {
+            "predicate": "M is the midpoint of AB",
+            "clause": 3,
+            "constructor": "midpoint m a b",
+            "primitive": "midp m a b"
+          },
+          "J5": {
+            "predicate": "A ≠ D",
+            "clause": 4,
+            "constructor": "midpoint n a d",
+            "primitive": "diff a d"
+          },
+          "J6": {
+            "predicate": "N is the midpoint of AD",
+            "clause": 4,
+            "constructor": "midpoint n a d",
+            "primitive": "midp n a d"
+          },
+          "J7": {
+            "predicate": "C ≠ D",
+            "clause": 5,
+            "constructor": "on_tline x m c d",
+            "primitive": "diff c d"
+          },
+          "J8": {
+            "predicate": "CD ⟂ MX",
+            "clause": 5,
+            "constructor": "on_tline x m c d",
+            "primitive": "perp c d m x"
+          },
+          "J9": {
+            "predicate": "B ≠ C",
+            "clause": 5,
+            "constructor": "on_tline x n b c",
+            "primitive": "diff b c"
+          },
+          "J10": {
+            "predicate": "BC ⟂ NX",
+            "clause": 5,
+            "constructor": "on_tline x n b c",
+            "primitive": "perp b c n x"
+          },
+          "J11": {
+            "predicate": "E is the midpoint of AC",
+            "clause": 6,
+            "constructor": "midpoint e a c",
+            "primitive": "midp e a c"
+          }
+        }
+      }
+    },
+    {
+      "name": "latvia/national/1992-93_43/extra/grade11/p1",
+      "proof_sha256": "36aed6ca23f021bb221b55cc8ee66aa8b65c908af28e7ed2c9280244e8788371",
+      "copies": [
+        {
+          "path": "native-rule-replay/records/latvia/national/1992-93_43/extra/grade11/p1/restricted-repeat.json",
+          "sha256": "174011696ab21a2656fe37b2664c7ee7164d9befdfe0208f057c9529c6a1094c"
+        },
+        {
+          "path": "native-rule-replay/records/latvia/national/1992-93_43/extra/grade11/p1/restricted.json",
+          "sha256": "23016dacf9433e671d3b7fbe71012f27b879d6e5ee0a92569ccfb2d442472415"
+        },
+        {
+          "path": "mapper-transfer/records/latvia/national/1992-93_43/extra/grade11/p1/control.json",
+          "sha256": "0aa4e46e7d3cc8b8d60723d1826429afb8191e58843f0ba74a9e6ee01f01ac43"
+        },
+        {
+          "path": "mapper-transfer/records/latvia/national/1992-93_43/extra/grade11/p1/sas.json",
+          "sha256": "6e3d2058ef9b8f84e9eca48914d8c8c78134cf060e3d29073dc1e292e755cba3"
+        }
+      ],
+      "text_sha256": "6c4012346bf94ac8de94a47f03528242a209cdf3359b3e736f7c4f949f89af36",
+      "direct_counts": {
+        "certified": 1,
+        "outside_span": 9
+      },
+      "algebra": [
+        {
+          "step": 7,
+          "label": "7",
+          "goal": "∠(AF,AO) = ∠(BO,BF)",
+          "premises": [
+            "∠(AB,AF) = ∠(BF,AB)",
+            "∠(AB,AO) = ∠(BO,AB)"
+          ],
+          "premise_labels": [
+            "4",
+            "6"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "-1",
+            "1": "1"
+          }
+        },
+        {
+          "step": 8,
+          "label": "8",
+          "goal": "AF:AO = BF:BO",
+          "premises": [
+            "AF = FI",
+            "BO = AO"
+          ],
+          "premise_labels": [
+            "1",
+            "5"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 14,
+          "label": "14",
+          "goal": "AB ∥ BD",
+          "premises": [
+            "∠(BC,CD) = ∠(CD,BD)"
+          ],
+          "premise_labels": [
+            "11"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 17,
+          "label": "17",
+          "goal": "∠(BD,BE) = ∠(FO,FI)",
+          "premises": [
+            "∠(AF,AI) = ∠(AI,FI)",
+            "∠(AO,FO) = ∠(FO,BO)",
+            "∠(BC,CD) = ∠(CD,BD)",
+            "∠(BF,BI) = ∠(BI,FI)",
+            "AD ∥ AB",
+            "BE ⟂ CI"
+          ],
+          "premise_labels": [
+            "2",
+            "10",
+            "11",
+            "13",
+            "16",
+            "C4"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 18,
+          "label": "18",
+          "goal": "CI ∥ FI",
+          "premises": [
+            "∠(AC,CI) = ∠(CI,BC)",
+            "∠(AF,AI) = ∠(AI,FI)",
+            "∠(BF,BI) = ∠(BI,FI)"
+          ],
+          "premise_labels": [
+            "C6",
+            "2",
+            "13"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 21,
+          "label": "21",
+          "goal": "∠(AC,CF) = ∠(CF,BC)",
+          "premises": [
+            "∠(AB,BI) = ∠(BI,BC)",
+            "∠(AF,AI) = ∠(AI,FI)",
+            "AD ∥ AB",
+            "CI ∥ CF"
+          ],
+          "premise_labels": [
+            "C5",
+            "2",
+            "16",
+            "20"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 24,
+          "label": "24",
+          "goal": "∠(BC,BE) = ∠(BF,FO)",
+          "premises": [
+            "∠(AB,BI) = ∠(BI,BC)",
+            "∠(AF,AI) = ∠(AI,FI)",
+            "∠(AO,FO) = ∠(FO,BO)",
+            "AD ∥ AB",
+            "BE ⟂ CI"
+          ],
+          "premise_labels": [
+            "C5",
+            "2",
+            "10",
+            "16",
+            "C4"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 28,
+          "label": "28",
+          "goal": "∠(BE,CE) = ∠(BO,BF)",
+          "premises": [
+            "∠(AC,AO) = ∠(CO,AC)",
+            "∠(AF,AI) = ∠(AI,FI)",
+            "∠(BC,BE) = ∠(BE,CE)",
+            "BE ⟂ CI"
+          ],
+          "premise_labels": [
+            "26",
+            "2",
+            "27",
+            "C4"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 31,
+          "label": "31",
+          "goal": "BD:BE = FO:FI",
+          "premises": [
+            "BF = FI",
+            "FO = AO",
+            "BE:BF = CE:BO"
+          ],
+          "premise_labels": [
+            "12",
+            "23",
+            "30"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 34,
+          "label": "34",
+          "goal": "AW = IO",
+          "premises": [
+            "AW = EW",
+            "BE:DE = FI:IO"
+          ],
+          "premise_labels": [
+            "0",
+            "33"
+          ],
+          "status": "outside_span",
+          "weights": null
+        }
+      ],
+      "context": {
+        "steps": [
+          {
+            "step": 8,
+            "goal": "AF:AO = BF:BO",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "BO = AO",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "FA = FB",
+                "origin": "J18 circle f a b i (radii)",
+                "weight": "1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 14,
+            "goal": "AB ∥ BD",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "∠(BC,CD) = ∠(CD,BD)",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(AB,BI) = ∠(BI,BC)",
+                "origin": "J4 eqangle a b b i b i b c",
+                "weight": "1"
+              },
+              {
+                "equation": "BI ⟂ CD",
+                "origin": "J10 perp b i c d",
+                "weight": "2"
+              },
+              {
+                "equation": "BE ⟂ CI",
+                "origin": "J14 perp b e c i",
+                "weight": "-1"
+              },
+              {
+                "equation": "CI ⟂ BE",
+                "origin": "J12,J13 (perpendicular_bisector)",
+                "weight": "-1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 17,
+            "goal": "∠(BD,BE) = ∠(FO,FI)",
+            "status": "requires_angle_branch",
+            "support": null,
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 18,
+            "goal": "CI ∥ FI",
+            "status": "certified_by_integer_lattice",
+            "support": [
+              {
+                "equation": "∠(AC,CI) = ∠(CI,BC)",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(AF,AI) = ∠(AI,FI)",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(BF,BI) = ∠(BI,FI)",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(AB,AI) = ∠(AI,AC)",
+                "origin": "J2 eqangle a b a i a i a c",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(AB,BI) = ∠(BI,BC)",
+                "origin": "J4 eqangle a b b i b i b c",
+                "weight": "2"
+              },
+              {
+                "equation": "BI ⟂ CD",
+                "origin": "J10 perp b i c d",
+                "weight": "2"
+              },
+              {
+                "equation": "BE ⟂ CI",
+                "origin": "J14 perp b e c i",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(BC,CD) = ∠(CD,BD)",
+                "origin": "J8 (isosceles)",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(AF,AB) = ∠(AB,BF)",
+                "origin": "J18 (isosceles)",
+                "weight": "1"
+              },
+              {
+                "equation": "FO ⟂ AB",
+                "origin": "J5,J18 (perpendicular_bisector)",
+                "weight": "1"
+              },
+              {
+                "equation": "CI ⟂ BE",
+                "origin": "J12,J13 (perpendicular_bisector)",
+                "weight": "-2"
+              },
+              {
+                "equation": "∠(BD,BE) = ∠(FO,FI)",
+                "origin": "step 17",
+                "weight": "1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 21,
+            "goal": "∠(AC,CF) = ∠(CF,BC)",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "CI ∥ CF",
+                "origin": "cited",
+                "weight": "2"
+              },
+              {
+                "equation": "∠(AC,CI) = ∠(CI,BC)",
+                "origin": "J3 eqangle a c c i c i b c",
+                "weight": "1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 24,
+            "goal": "∠(BC,BE) = ∠(BF,FO)",
+            "status": "certified_by_integer_lattice",
+            "support": [
+              {
+                "equation": "∠(AB,BI) = ∠(BI,BC)",
+                "origin": "cited",
+                "weight": "2"
+              },
+              {
+                "equation": "∠(AO,FO) = ∠(FO,BO)",
+                "origin": "cited",
+                "weight": "-2"
+              },
+              {
+                "equation": "BI ⟂ CD",
+                "origin": "J10 perp b i c d",
+                "weight": "2"
+              },
+              {
+                "equation": "∠(AO,AB) = ∠(AB,BO)",
+                "origin": "J5 (isosceles)",
+                "weight": "2"
+              },
+              {
+                "equation": "∠(BC,CD) = ∠(CD,BD)",
+                "origin": "J8 (isosceles)",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(BF,BI) = ∠(BI,FI)",
+                "origin": "J18 (isosceles)",
+                "weight": "-1"
+              },
+              {
+                "equation": "FO ⟂ AB",
+                "origin": "J5,J18 (perpendicular_bisector)",
+                "weight": "-2"
+              },
+              {
+                "equation": "∠(BD,BE) = ∠(FO,FI)",
+                "origin": "step 17",
+                "weight": "1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 28,
+            "goal": "∠(BE,CE) = ∠(BO,BF)",
+            "status": "requires_angle_branch",
+            "support": null,
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 31,
+            "goal": "BD:BE = FO:FI",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "BF = FI",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "FO = AO",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "BE:BF = CE:BO",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "OA = OB",
+                "origin": "J5 circle o a b c (radii)",
+                "weight": "-1"
+              },
+              {
+                "equation": "BC = BD",
+                "origin": "J8 cong b c b d",
+                "weight": "-1"
+              },
+              {
+                "equation": "BC = CE",
+                "origin": "J12 cong b c c e",
+                "weight": "1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 34,
+            "goal": "AW = IO",
+            "status": "outside_span",
+            "support": null,
+            "period": null,
+            "prior": "outside_span"
+          }
+        ],
+        "source": {
+          "J1": {
+            "predicate": "A, B, C are not collinear",
+            "clause": 2,
+            "constructor": "incenter i a b c",
+            "primitive": "ncoll a b c"
+          },
+          "J2": {
+            "predicate": "∠(AB,AI) = ∠(AI,AC)",
+            "clause": 2,
+            "constructor": "incenter i a b c",
+            "primitive": "eqangle a b a i a i a c"
+          },
+          "J3": {
+            "predicate": "∠(AC,CI) = ∠(CI,BC)",
+            "clause": 2,
+            "constructor": "incenter i a b c",
+            "primitive": "eqangle a c c i c i b c"
+          },
+          "J4": {
+            "predicate": "∠(AB,BI) = ∠(BI,BC)",
+            "clause": 2,
+            "constructor": "incenter i a b c",
+            "primitive": "eqangle a b b i b i b c"
+          },
+          "J5": {
+            "predicate": "O is the circumcenter of the circle ●ABC",
+            "clause": 3,
+            "constructor": "circle o a b c",
+            "primitive": "circle o a b c"
+          },
+          "J6": {
+            "predicate": "B ≠ I",
+            "clause": 4,
+            "constructor": "reflect d c b i",
+            "primitive": "diff b i"
+          },
+          "J7": {
+            "predicate": "B, C, I are not collinear",
+            "clause": 4,
+            "constructor": "reflect d c b i",
+            "primitive": "ncoll b c i"
+          },
+          "J8": {
+            "predicate": "BC = BD",
+            "clause": 4,
+            "constructor": "reflect d c b i",
+            "primitive": "cong b c b d"
+          },
+          "J9": {
+            "predicate": "CI = DI",
+            "clause": 4,
+            "constructor": "reflect d c b i",
+            "primitive": "cong c i d i"
+          },
+          "J10": {
+            "predicate": "BI ⟂ CD",
+            "clause": 4,
+            "constructor": "reflect d c b i",
+            "primitive": "perp b i c d"
+          },
+          "J11": {
+            "predicate": "C ≠ I",
+            "clause": 5,
+            "constructor": "reflect e b c i",
+            "primitive": "diff c i"
+          },
+          "J12": {
+            "predicate": "BC = CE",
+            "clause": 5,
+            "constructor": "reflect e b c i",
+            "primitive": "cong b c c e"
+          },
+          "J13": {
+            "predicate": "BI = EI",
+            "clause": 5,
+            "constructor": "reflect e b c i",
+            "primitive": "cong b i e i"
+          },
+          "J14": {
+            "predicate": "BE ⟂ CI",
+            "clause": 5,
+            "constructor": "reflect e b c i",
+            "primitive": "perp b e c i"
+          },
+          "J15": {
+            "predicate": "A, D, E are not collinear",
+            "clause": 6,
+            "constructor": "circle w a d e",
+            "primitive": "ncoll a d e"
+          },
+          "J16": {
+            "predicate": "W is the circumcenter of the circle ●ADE",
+            "clause": 6,
+            "constructor": "circle w a d e",
+            "primitive": "circle w a d e"
+          },
+          "J17": {
+            "predicate": "A, B, I are not collinear",
+            "clause": 7,
+            "constructor": "circle f a b i",
+            "primitive": "ncoll a b i"
+          },
+          "J18": {
+            "predicate": "F is the circumcenter of the circle ●ABI",
+            "clause": 7,
+            "constructor": "circle f a b i",
+            "primitive": "circle f a b i"
+          }
+        }
+      }
+    },
+    {
+      "name": "latvia/national/2001-02_52/grade12/p4",
+      "proof_sha256": "6b36f00d3791b5f1af1c2c9b0d5133d4553a74d8a1ef4387741fbed99fb7bd06",
+      "copies": [
+        {
+          "path": "native-rule-replay/records/latvia/national/2001-02_52/grade12/p4/restricted-repeat.json",
+          "sha256": "18655707987c3f9b497501636d145e8109e7e2133663a411109db572d726906b"
+        },
+        {
+          "path": "native-rule-replay/records/latvia/national/2001-02_52/grade12/p4/restricted.json",
+          "sha256": "31bc963faf002ea36856721e549ab6a04348fc02453494eca56e4270b624679d"
+        },
+        {
+          "path": "mapper-transfer/records/latvia/national/2001-02_52/grade12/p4/control.json",
+          "sha256": "a9a8c89300d7032384db28113e05115a61e0483ea2de0489b5cc7573479ec475"
+        },
+        {
+          "path": "mapper-transfer/records/latvia/national/2001-02_52/grade12/p4/sas.json",
+          "sha256": "046225ae673c2e5725cac8a97a1b5231dd747005d6cc4cfe20aedeae1864efa5"
+        }
+      ],
+      "text_sha256": "d6845f09ace12b64ea8fe8c802a9dc72931ca7f37764d36f0d639c2f91d1ce0c",
+      "direct_counts": {
+        "certified": 5,
+        "outside_span": 4
+      },
+      "algebra": [
+        {
+          "step": 0,
+          "label": "0",
+          "goal": "∠(AB,A₁B) = ∠(BC₁,BC)",
+          "premises": [
+            "∠(AB,AC₁) = 2pi/3",
+            "∠(AB,BC₁) = 1pi/3",
+            "∠(BC,A₁B) = 2pi/3"
+          ],
+          "premise_labels": [
+            "C0",
+            "C1",
+            "C2"
+          ],
+          "status": "certified",
+          "weights": {
+            "1": "1",
+            "2": "1",
+            "whole_pi": "1"
+          }
+        },
+        {
+          "step": 1,
+          "label": "1",
+          "goal": "∠(AB,AC₁) = ∠(A₁B,A₁C)",
+          "premises": [
+            "∠(AB,AC₁) = 2pi/3",
+            "∠(BC,A₁C) = 1pi/3"
+          ],
+          "premise_labels": [
+            "C0",
+            "C3"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 2,
+          "label": "2",
+          "goal": "∠(AB,BC₁) = ∠(A₁B,BC)",
+          "premises": [
+            "∠(AB,AC₁) = 2pi/3",
+            "∠(AB,BC₁) = 1pi/3",
+            "∠(BC,A₁B) = 2pi/3"
+          ],
+          "premise_labels": [
+            "C0",
+            "C1",
+            "C2"
+          ],
+          "status": "certified",
+          "weights": {
+            "1": "1",
+            "2": "1",
+            "whole_pi": "1"
+          }
+        },
+        {
+          "step": 7,
+          "label": "7",
+          "goal": "∠(AB,AB₁) = ∠(AC₁,AC)",
+          "premises": [
+            "∠(AB,AC₁) = 2pi/3",
+            "∠(AC,AB₁) = 1pi/3"
+          ],
+          "premise_labels": [
+            "C0",
+            "C4"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "1",
+            "1": "1",
+            "whole_pi": "1"
+          }
+        },
+        {
+          "step": 8,
+          "label": "8",
+          "goal": "∠(AB,AC₁) = ∠(AB₁,AC)",
+          "premises": [
+            "∠(AB,AC₁) = 2pi/3",
+            "∠(AC,AB₁) = 1pi/3"
+          ],
+          "premise_labels": [
+            "C0",
+            "C4"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "1",
+            "1": "1",
+            "whole_pi": "1"
+          }
+        },
+        {
+          "step": 9,
+          "label": "9",
+          "goal": "∠(AB,BC₁) = ∠(AB₁,B₁C)",
+          "premises": [
+            "∠(AB,AC₁) = 2pi/3",
+            "∠(AB,BC₁) = 1pi/3",
+            "∠(AC,AB₁) = 1pi/3",
+            "∠(AC,B₁C) = 2pi/3"
+          ],
+          "premise_labels": [
+            "C0",
+            "C1",
+            "C4",
+            "C5"
+          ],
+          "status": "certified",
+          "weights": {
+            "1": "1",
+            "2": "1",
+            "3": "-1"
+          }
+        },
+        {
+          "step": 16,
+          "label": "16",
+          "goal": "∠(AC₁,AS) = ∠(BC₁,BS)",
+          "premises": [
+            "∠(AB,BC₁) = 1pi/3",
+            "∠(AB₁,BB₁) = ∠(AC,CC₁)",
+            "AS ∥ AA₁",
+            "BS ∥ BB₁"
+          ],
+          "premise_labels": [
+            "C1",
+            "13",
+            "14",
+            "15"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 19,
+          "label": "19",
+          "goal": "CC₁ ∥ C₁S",
+          "premises": [
+            "∠(AA₁,A₁B) = ∠(CC₁,BC)",
+            "∠(AB,AS) = ∠(BC₁,C₁S)"
+          ],
+          "premise_labels": [
+            "6",
+            "18"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 22,
+          "label": "22",
+          "goal": "∠(AB₁,AC) = ∠(AS,B₁S)",
+          "premises": [
+            "∠(AC,AB₁) = 1pi/3",
+            "∠(AB₁,BB₁) = ∠(AC,CC₁)",
+            "AS ∥ AA₁",
+            "B₁S ∥ BB₁"
+          ],
+          "premise_labels": [
+            "C4",
+            "13",
+            "14",
+            "21"
+          ],
+          "status": "outside_span",
+          "weights": null
+        }
+      ],
+      "context": {
+        "steps": [
+          {
+            "step": 1,
+            "goal": "∠(AB,AC₁) = ∠(A₁B,A₁C)",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "∠(AB,AC₁) = 2pi/3",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(BC,A₁C) = 1pi/3",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(AB,BC₁) = 1pi/3",
+                "origin": "J10 aconst a b b c1 1pi/3",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(AB,A₁B) = ∠(BC₁,BC)",
+                "origin": "step 0",
+                "weight": "1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 16,
+            "goal": "∠(AC₁,AS) = ∠(BC₁,BS)",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "∠(AB,BC₁) = 1pi/3",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(AB₁,BB₁) = ∠(AC,CC₁)",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "AS ∥ AA₁",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "BS ∥ BB₁",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(AC,AB₁) = 1pi/3",
+                "origin": "J4 aconst a c a b1 1pi/3",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(BC,A₁B) = 2pi/3",
+                "origin": "J8 aconst b c a1 b 2pi/3",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(AB,AC₁) = 2pi/3",
+                "origin": "J9 aconst a b a c1 2pi/3",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(AA₁,A₁B) = ∠(CC₁,BC)",
+                "origin": "step 6",
+                "weight": "-1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 19,
+            "goal": "CC₁ ∥ C₁S",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "∠(AA₁,A₁B) = ∠(CC₁,BC)",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(AB,AS) = ∠(BC₁,C₁S)",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "AA₁ ∥ AS",
+                "origin": "J12 coll a a1 s (collinearity)",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(AB,A₁B) = ∠(BC₁,BC)",
+                "origin": "step 0",
+                "weight": "1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 22,
+            "goal": "∠(AB₁,AC) = ∠(AS,B₁S)",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "∠(AC,AB₁) = 1pi/3",
+                "origin": "cited",
+                "weight": "-2"
+              },
+              {
+                "equation": "∠(AB₁,BB₁) = ∠(AC,CC₁)",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "AS ∥ AA₁",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "B₁S ∥ BB₁",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(BC,A₁B) = 2pi/3",
+                "origin": "J8 aconst b c a1 b 2pi/3",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(AA₁,A₁B) = ∠(CC₁,BC)",
+                "origin": "step 6",
+                "weight": "-1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          }
+        ],
+        "source": {
+          "J1": {
+            "predicate": "A ≠ B",
+            "clause": 2,
+            "constructor": "on_line c a b",
+            "primitive": "diff a b"
+          },
+          "J2": {
+            "predicate": "A, B, C are collinear",
+            "clause": 2,
+            "constructor": "on_line c a b",
+            "primitive": "coll a b c"
+          },
+          "J3": {
+            "predicate": "A ≠ C",
+            "clause": 3,
+            "constructor": "s_angle c a b1 60o",
+            "primitive": "diff a c"
+          },
+          "J4": {
+            "predicate": "∠(AC,AB₁) = 1pi/3",
+            "clause": 3,
+            "constructor": "s_angle c a b1 60o",
+            "primitive": "aconst a c a b1 1pi/3"
+          },
+          "J5": {
+            "predicate": "∠(AC,B₁C) = 2pi/3",
+            "clause": 3,
+            "constructor": "s_angle a c b1 120o",
+            "primitive": "aconst a c b1 c 2pi/3"
+          },
+          "J6": {
+            "predicate": "B ≠ C",
+            "clause": 4,
+            "constructor": "s_angle b c a1 60o",
+            "primitive": "diff b c"
+          },
+          "J7": {
+            "predicate": "∠(BC,A₁C) = 1pi/3",
+            "clause": 4,
+            "constructor": "s_angle b c a1 60o",
+            "primitive": "aconst b c a1 c 1pi/3"
+          },
+          "J8": {
+            "predicate": "∠(BC,A₁B) = 2pi/3",
+            "clause": 4,
+            "constructor": "s_angle c b a1 120o",
+            "primitive": "aconst b c a1 b 2pi/3"
+          },
+          "J9": {
+            "predicate": "∠(AB,AC₁) = 2pi/3",
+            "clause": 5,
+            "constructor": "s_angle b a c1 120o",
+            "primitive": "aconst a b a c1 2pi/3"
+          },
+          "J10": {
+            "predicate": "∠(AB,BC₁) = 1pi/3",
+            "clause": 5,
+            "constructor": "s_angle a b c1 60o",
+            "primitive": "aconst a b b c1 1pi/3"
+          },
+          "J11": {
+            "predicate": "A ≠ A₁",
+            "clause": 6,
+            "constructor": "on_line s a a1",
+            "primitive": "diff a a1"
+          },
+          "J12": {
+            "predicate": "A, A₁, S are collinear",
+            "clause": 6,
+            "constructor": "on_line s a a1",
+            "primitive": "coll a a1 s"
+          },
+          "J13": {
+            "predicate": "B ≠ B₁",
+            "clause": 6,
+            "constructor": "on_line s b b1",
+            "primitive": "diff b b1"
+          },
+          "J14": {
+            "predicate": "B, B₁, S are collinear",
+            "clause": 6,
+            "constructor": "on_line s b b1",
+            "primitive": "coll b b1 s"
+          }
+        }
+      }
+    }
+  ]
+}

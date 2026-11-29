@@ -1,0 +1,7 @@
+# Testing a single supplied substitution with the archived rule application
+
+Select every first-missing-step inspection that produced an explicit assignment satisfying its premises, including positive ordinary-matcher controls. Use its first saved assignment without optimizing or changing it. Repeat the historical full-rule search at seed zero with its 60-second bound and original checkout. Time-limited graphs can vary across repetitions. Record whether the selected target is already stored.
+
+Before supplying the assignment, inspect the archived FilterMapper's symbolic-premise indices. Its existing constructor builds each index in the usual way. Intercept the final call to the assignment enumerator to inspect whether the saved tuple occurs in each index. Check the rule's repetition setting and record arguments outside the drawing's point names, including numerical literals. Reproduce the outcome of the unmodified rule application with a mapper yielding just the saved assignment. Count the target only if the original matcher returns a justification for it. Distinguish a target already stored from a rejected assignment, and record changes in the graph during the check. This tests a known inference with externally supplied information.
+
+Each worker uses one pinned logical CPU, 2,048 MiB RSS and a 125-second total wall limit. In addition to the deduction budget there are 15 seconds each for inspecting the ordinary indices and for the supplied assignment. Source and input digests bind each record.

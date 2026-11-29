@@ -1,0 +1,2211 @@
+{
+  "source_sha256": {
+    "failure-audit/failure-summary.json": "222e4cc09adddd278eba20021775da824beb476c15b917c3b536a677a664fedf",
+    "failure-audit/problem-outcomes.jsonl": "39e772f5020fd62e45fcd2d43625317b99987c0200f4f1d5df14891142962dba",
+    "native-rule-replay/summary.json": "34202cb8ead2e2015ef7cd99b06ce5bffc8b126a37f0f1a33076ce6bf398d876",
+    "native-trace-frontier/summary.json": "10fae7dd2da7327ea9efe388eee64841a98c6e8cc6c92c1e61a3bc83ce89186e",
+    "native-rule-followup/summary.json": "3d8c602f42de0aa855edaf03f6b03858ea351f9864d7fccd4c07da6a8bb74d1d",
+    "frontier-rule-check/summary.json": "724aceb4d1a182467ba62924ef09fbd6be2c745d845ef98e1ff146f71e00ae49",
+    "mapper-transfer/summary.json": "b0a5fb1b75b0007dfcd7025411d4fcbbaad7d05252d7ea8e44a97617b8705059",
+    "explicit-rule-witnesses/index-analysis.json": "6c4a2e9ac1f2633eeee754d184979fe3ffd4ea0fa5556bd1065fc64556bf3a37",
+    "historical-trace-restoration/summary.json": "d6baa38dddb08309af78def33772120bec94b0ae50779e4b84c4064b6f61cf84",
+    "mapper-transfer/exports/latvia/national/2017-18_68/grade11/p2/both-restored.json": "b95cd5888951135326784626aa97a8f4b154020177ea3c2a9d693aff3b9cb306",
+    "mapper-transfer/exports/latvia/tst/2023_imo/day2/p5/sas-geometric-restoration.json": "b96e9035747a19310ea4e86e50ceb0b89ef04b6027e366e288a0b02d7cfc5362",
+    "yuclid-source-intersections/pentagon/summary.json": "9c85c7f240daf8784ce2c47dfb8918352c698be1f8b27df0da8e7e14ab17e922"
+  },
+  "cases": {
+    "latvia/national/1977-78_28/grade08/p3": {
+      "original_counts": {
+        "wall_time_limit": 13,
+        "depth_limited": 2,
+        "deduction_exhausted": 3
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r28 Overlapping parallels",
+      "direct_rule_check": {
+        "status": "no_valid_mapping_among_cited_points",
+        "rule": "r28",
+        "sha256": "1a3d8124d631c38ebb921c319ddba935d72f66417e6f9c516eb3e978e2dfd5d4"
+      },
+      "supplied_assignment": null,
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/national/1977-78_28/grade11/p4": {
+      "original_counts": {
+        "wall_time_limit": 15,
+        "line_merge_error": 3
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r51 Midpoint splits in two",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r51",
+        "sha256": "2262a454301e86c824ea8fe2c330823ddfb47a2c6162be912c8adf7119524944"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "literal_not_enumerated",
+        "rule": "r51",
+        "missing_literals": [
+          "1/2"
+        ],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "2262a454301e86c824ea8fe2c330823ddfb47a2c6162be912c8adf7119524944",
+        "repeat_sha256": "9c4afc84a3ce866502a052ae6332b8ec9796e87566f2ad6f682176abf1ec2890"
+      },
+      "matcher_transfer": {
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "d4fdbe4f714a039feca0652c99366a08a4424bf70e741a6eae041c31d229e202"
+        },
+        "sas": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "f1b5c266357043b37cc315ad81f74dfed00a041deefa17a6ca513882f6b9cb6f"
+        },
+        "midpoint": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 0
+          },
+          "sha256": "75335c3b8297448fecafcce7a01d53211f881d6e19a2e13ffe78def16c482b92"
+        },
+        "both": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 0
+          },
+          "sha256": "bf29805b7cbcb5b1e0fc129db9f04a68aa25215fbbdd6873b1ddd4a38b6c907a"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/national/1984-85_35/extra/grade08-09/p4": {
+      "original_counts": {
+        "line_merge_error": 6,
+        "wall_time_limit": 12
+      },
+      "signed_area_certificate": true
+    },
+    "latvia/national/1985-86_36/extra/grade08-09/p2": {
+      "original_counts": {
+        "wall_time_limit": 14,
+        "deduction_exhausted": 2,
+        "depth_limited": 2
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "restricted": "DDAR saturated and no proposer tools are enabled",
+        "full": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r03 Arc determines internal angles",
+      "direct_rule_check": {
+        "status": "ordinary_matcher_generates_target",
+        "rule": "r03",
+        "sha256": "a559ea4e7dc958a089efab25edc62095e6644ed79904d4bbae02e260c2a625e8"
+      },
+      "supplied_assignment": {
+        "ordinary": "ordinary_matcher_generates_target",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r03",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "a559ea4e7dc958a089efab25edc62095e6644ed79904d4bbae02e260c2a625e8",
+        "repeat_sha256": "2979a20fdf0060329c2e3b9fa03c302925804b5f6f475c85edd08e4b78316558"
+      },
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/national/1988-89_39/grade08/p3": {
+      "original_counts": {
+        "depth_limited": 4,
+        "deduction_exhausted": 6,
+        "wall_time_limit": 8
+      },
+      "native_input": "Aux",
+      "python_60s": {
+        "restricted": "DDAR saturated and no proposer tools are enabled",
+        "full": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "deduction engine failed: TypeError: unhashable type: 'LineMerge'"
+      },
+      "frontier_rule": "r51 Midpoint splits in two",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r51",
+        "sha256": "982615a899ad7f2fdbb694bf8d570e5a0d5f7834643dd6a4af6d2b2589312b35"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "literal_not_enumerated",
+        "rule": "r51",
+        "missing_literals": [
+          "1/2"
+        ],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "982615a899ad7f2fdbb694bf8d570e5a0d5f7834643dd6a4af6d2b2589312b35",
+        "repeat_sha256": "0b5e2e2cd4892967f4a4144120be3795635e77a2f81b77e7f07ba481aaf43972"
+      },
+      "matcher_transfer": {
+        "both": {
+          "outcome": "goal_reached",
+          "transcript": true,
+          "facts": {
+            "r51": 6,
+            "r62": 4
+          },
+          "sha256": "c3032fc8a010d2f937c93d5bed2a26050f6b4c5293ff1450cd7d4a0d8f33ac99"
+        },
+        "midpoint": {
+          "outcome": "goal_reached",
+          "transcript": true,
+          "facts": {
+            "r51": 6,
+            "r62": 4
+          },
+          "sha256": "6fe80112ae9c0dcf6fb5da7b00f08610bf80910a8e53794b031e1465b4e5a6dd"
+        },
+        "sas": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "0c781ec7a17732618814a019816c42563a3cbdb467d081f40ae07f7f7651c03e"
+        },
+        "control": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "f59d934e202f5f55c380d3677ba8dec09a10e66cac893d774b8efd34aa32a625"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/national/1992-93_43/extra/grade11/p1": {
+      "original_counts": {
+        "depth_limited": 4,
+        "deduction_exhausted": 2,
+        "wall_time_limit": 12
+      },
+      "native_input": "Aux",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "proved",
+        "restricted-repeat": "proved"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r63 SAS Similarity of triangles (Reverse)",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r63",
+        "sha256": "659f6595e4680c18807160e54b5cae6f4e1a4214a154fdc99168c7d3d863f52c"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "assignment_missing_from_premise_index",
+        "rule": "r63",
+        "missing_literals": [],
+        "missing_from_indices": [
+          "eqratio",
+          "eqangle"
+        ],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "659f6595e4680c18807160e54b5cae6f4e1a4214a154fdc99168c7d3d863f52c",
+        "repeat_sha256": "53b9765cd503290da16ff736dff887e48022ae67b2ba7f3a7bcb79b3007eb071"
+      },
+      "matcher_transfer": {
+        "control": {
+          "outcome": "goal_reached",
+          "transcript": true,
+          "facts": {
+            "r51": 0,
+            "r62": 11
+          },
+          "sha256": "0aa4e46e7d3cc8b8d60723d1826429afb8191e58843f0ba74a9e6ee01f01ac43"
+        },
+        "sas": {
+          "outcome": "goal_reached",
+          "transcript": true,
+          "facts": {
+            "r51": 0,
+            "r62": 12
+          },
+          "sha256": "6e3d2058ef9b8f84e9eca48914d8c8c78134cf060e3d29073dc1e292e755cba3"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/national/1992-93_43/grade10/p4": {
+      "original_counts": {
+        "wall_time_limit": 15,
+        "line_merge_error": 3
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r63 SAS Similarity of triangles (Reverse)",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r63",
+        "sha256": "0a14f0b02f521f5f08157d6288cd2e4e6afbd8c10c4bd0c04f3070bda939bd8e"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "mapper_returned_before_all_indices",
+        "rule": "r63",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": "eqratio",
+        "initial_sha256": "0a14f0b02f521f5f08157d6288cd2e4e6afbd8c10c4bd0c04f3070bda939bd8e",
+        "repeat_sha256": "3820204d198da84d5c8313e0ba457de8491e79889923cdf81fd239900ffe00c6"
+      },
+      "matcher_transfer": {
+        "both": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "e45bca47983991b3cded5b39fddcd9ecd3c24620cec19dcafbe00c4f976c770c"
+        },
+        "midpoint": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "7df94f3b8c12a6f00dd416bf993ee3796bf722009a5137fc8d42b72fbb5de83d"
+        },
+        "sas": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "f9d3f6a4ac2a62dfe9c09493aea7a42af526fcfef8fd0a4d472a87d775d43b78"
+        },
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "a3b8bbdc0af44e02af728683e71f0fb7310b542cd67397d694884c8679abbc62"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/national/1998-99_49/grade09/p2": {
+      "original_counts": {
+        "wall_time_limit": 13,
+        "depth_limited": 2,
+        "deduction_exhausted": 3
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "restricted": "time limit (60s)",
+        "full": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": null,
+      "direct_rule_check": null,
+      "supplied_assignment": null,
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": {
+        "all_goals": true,
+        "known_goals": 1,
+        "cycles": 1,
+        "unresolved": 0,
+        "record_sha256": "e2cbdc96c614d7d8a0f0e640a7edf284b9dab61ea27f9d2bac10f2bc7edaa14b"
+      }
+    },
+    "latvia/national/1998-99_49/grade12/p2": {
+      "original_counts": {
+        "wall_time_limit": 14,
+        "deduction_exhausted": 2,
+        "depth_limited": 2
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "restricted": "DDAR saturated and no proposer tools are enabled",
+        "full": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r35 AA Similarity of triangles (Reverse)",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r35",
+        "sha256": "28d7d2cea05613ef464c03cc436f592f69a9682adf8c99d29a40860331ab14f0"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "assignment_missing_from_premise_index",
+        "rule": "r35",
+        "missing_literals": [],
+        "missing_from_indices": [
+          "eqangle"
+        ],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "28d7d2cea05613ef464c03cc436f592f69a9682adf8c99d29a40860331ab14f0",
+        "repeat_sha256": "a8e335c22caa4e023c2b362a9afa470d5c49537cb9c7cce067dba1572d868364"
+      },
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/national/2001-02_52/grade12/p4": {
+      "original_counts": {
+        "wall_time_limit": 11,
+        "deduction_exhausted": 4,
+        "depth_limited": 3
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "proved",
+        "restricted-repeat": "proved"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r52 Properties of similar triangles (Direct)",
+      "direct_rule_check": {
+        "status": "ordinary_matcher_generates_target",
+        "rule": "r52",
+        "sha256": "6226ed0b6650eadbd1dff7a5c944966a8d2da98dab644ff58ba2d86123d771d4"
+      },
+      "supplied_assignment": {
+        "ordinary": "ordinary_matcher_generates_target",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r52",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "6226ed0b6650eadbd1dff7a5c944966a8d2da98dab644ff58ba2d86123d771d4",
+        "repeat_sha256": "5fbf2f25a341caa9b2b0c5b294d70fe3319e2dc9eb527fa76a588b816e41e36e"
+      },
+      "matcher_transfer": {
+        "control": {
+          "outcome": "goal_reached",
+          "transcript": true,
+          "facts": {
+            "r51": 0,
+            "r62": 7
+          },
+          "sha256": "a9a8c89300d7032384db28113e05115a61e0483ea2de0489b5cc7573479ec475"
+        },
+        "sas": {
+          "outcome": "goal_reached",
+          "transcript": true,
+          "facts": {
+            "r51": 0,
+            "r62": 9
+          },
+          "sha256": "046225ae673c2e5725cac8a97a1b5231dd747005d6cc4cfe20aedeae1864efa5"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/national/2008-09_59/grade10/p4": {
+      "original_counts": {
+        "line_merge_error": 6,
+        "depth_limited": 2,
+        "deduction_exhausted": 2,
+        "wall_time_limit": 8
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'"
+      },
+      "followup": {
+        "budget180-full": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+        "repair60-restricted": "time limit (60s)"
+      },
+      "frontier_rule": "r82 Parallel from collinear",
+      "direct_rule_check": {
+        "status": "valid_mapping_matcher_unresolved",
+        "rule": "r82",
+        "sha256": "6c46cd98a2ec2cc016c495da36fdb3247a969fbf6b270e8f96058e74d445d1e6"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_matcher_unresolved",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r82",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "6c46cd98a2ec2cc016c495da36fdb3247a969fbf6b270e8f96058e74d445d1e6",
+        "repeat_sha256": "d63a66824a2091706a66b038337a9e5bd9871eafa7754ad75ac61ad4718e7128"
+      },
+      "matcher_transfer": {
+        "both": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 6,
+            "r62": 0
+          },
+          "sha256": "d3a78d4e00f0e178ce46524f4f43b0bfb5fa2579323116b8797e2af75a0dd39d"
+        },
+        "midpoint": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 6,
+            "r62": 0
+          },
+          "sha256": "57f884c2ae0d6021f3b8fb37c4aa1326a421d9eef3278f4e10111ece4692981e"
+        },
+        "sas": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "9f4fc896f12bc1e9159928b70312ce9709e9ab5426227b1bba6b6f83d4a28370"
+        },
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "67101e3136acbc4f6476281bff9d46648ade3e20038eba729f83f4255312f0ec"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/national/2017-18_68/grade11/p2": {
+      "original_counts": {
+        "wall_time_limit": 10,
+        "deduction_exhausted": 6,
+        "depth_limited": 2
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "restricted": "DDAR saturated and no proposer tools are enabled",
+        "full": "DDAR saturated and no proposer tools are enabled"
+      },
+      "followup": {},
+      "frontier_rule": "r51 Midpoint splits in two",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r51",
+        "sha256": "0b3ce96c3f474485a40167e69b8df3ae1a536ed52f9282bed44a2b77a97bcd9f"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "literal_not_enumerated",
+        "rule": "r51",
+        "missing_literals": [
+          "1/2"
+        ],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "0b3ce96c3f474485a40167e69b8df3ae1a536ed52f9282bed44a2b77a97bcd9f",
+        "repeat_sha256": "dd05e2d58861e74ba456d7137fb5f0a37e8ae3a740726db0a98cf5d75bba2f7a"
+      },
+      "matcher_transfer": {
+        "control": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "507819282e166aee7f0206c048387dfa60cb18c5fe7ee5b87290058cf4ab7720"
+        },
+        "sas": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "c98f14fe18675220fa4d9b31d4e1445ffae2ec31ad4b97395d215c2ad51bcd87"
+        },
+        "midpoint": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 0
+          },
+          "sha256": "0c2bfcc6206a9aebe0f2ab8862a40af84e5d482ecb7b6fa035540f5ceef7f43e"
+        },
+        "both": {
+          "outcome": "goal_reached",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 1
+          },
+          "sha256": "dfd15a1ab65d854ee50d406f67dc660090b5264c827e66646e3a302ee512b136"
+        }
+      },
+      "restored_after_matcher_change": {
+        "path": "mapper-transfer/exports/latvia/national/2017-18_68/grade11/p2/both-restored.json",
+        "external_lemma": null
+      },
+      "extraction": null
+    },
+    "latvia/national/2017-18_68/grade12/p2": {
+      "original_counts": {
+        "line_merge_error": 18
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+        "full": "deduction engine failed: TypeError: unhashable type: 'LineMerge'"
+      },
+      "followup": {
+        "repair60-full": "time limit (60s)",
+        "repair60-restricted": "time limit (60s)"
+      },
+      "frontier_rule": "r82 Parallel from collinear",
+      "direct_rule_check": {
+        "status": "valid_mapping_matcher_unresolved",
+        "rule": "r82",
+        "sha256": "56c3741c54e05035634722b1247f2fd468790d051c344f86a2b9edef2b0a9664"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_matcher_unresolved",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r82",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "56c3741c54e05035634722b1247f2fd468790d051c344f86a2b9edef2b0a9664",
+        "repeat_sha256": "82313fbcdb1469654b17bfbdc751459080787ea1bdefc186a1748a41e34a014b"
+      },
+      "matcher_transfer": {
+        "sas": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "083adb87913a65cc8a647acb04311a0a18bdd6b1d7270df40ee36e2553920aa0"
+        },
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "43612293d77802ed0e42dbd359a22f8ae803cd7cbe08160bb5f27394c429a9e0"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/national/2020-21_71/grade09/p4": {
+      "original_counts": {
+        "wall_time_limit": 13,
+        "depth_limited": 2,
+        "deduction_exhausted": 3
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r63 SAS Similarity of triangles (Reverse)",
+      "direct_rule_check": {
+        "status": "ordinary_matcher_generates_target",
+        "rule": "r63",
+        "sha256": "2986cd38f3bb03810ff4a036854df8feca82395f72f7018e76c9ca19327f6cf4"
+      },
+      "supplied_assignment": {
+        "ordinary": "ordinary_matcher_generates_target",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r63",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "2986cd38f3bb03810ff4a036854df8feca82395f72f7018e76c9ca19327f6cf4",
+        "repeat_sha256": "1cfe21ccc72e30cb970c0c5f91b3319cba3d8f274b70db20e58b69ba50a32463"
+      },
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": {
+        "all_goals": false,
+        "known_goals": 0,
+        "cycles": 6,
+        "unresolved": 1,
+        "record_sha256": "888e9f313667cb70f5a1e6f04d20459db4a8842f21c04eb07fd19f0da3e553e7"
+      }
+    },
+    "latvia/national/2021-22_72/grade10/p2": {
+      "original_counts": {
+        "wall_time_limit": 15,
+        "line_merge_error": 3
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r51 Midpoint splits in two",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r51",
+        "sha256": "ddd94bc0bd1f6663d19df32c96bc06ebd898887ec5d06315ba49080f0f309c8c"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "literal_not_enumerated",
+        "rule": "r51",
+        "missing_literals": [
+          "1/2"
+        ],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "ddd94bc0bd1f6663d19df32c96bc06ebd898887ec5d06315ba49080f0f309c8c",
+        "repeat_sha256": "922227d09546ce1454dc43beb21beecfd2f95ed6ba9820b060ae78cf7b06640d"
+      },
+      "matcher_transfer": {
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "cff0383da15008a2cede576ea75392d2ac740787a1e7e45992bc963f2cec3d2c"
+        },
+        "sas": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "e79e061eb1a195074f321f3737f21bae9ab68e5888f6d1054841d5007750e4c4"
+        },
+        "midpoint": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 0
+          },
+          "sha256": "b4b7677e240a180d76b673fb187fd415902360aa418113c919e752f415df91b1"
+        },
+        "both": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 0
+          },
+          "sha256": "758ceb37c6008b68f907ca3c7d4887c12fa2dd2aeedd92bcb9b0c295f61ca0f5"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/national/2021-22_72/grade11/p2": {
+      "original_counts": {
+        "depth_limited": 3,
+        "deduction_exhausted": 2,
+        "wall_time_limit": 13
+      },
+      "native_input": "Aux",
+      "python_60s": {
+        "restricted": "DDAR saturated and no proposer tools are enabled",
+        "full": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r82 Parallel from collinear",
+      "direct_rule_check": {
+        "status": "ordinary_matcher_generates_target",
+        "rule": "r82",
+        "sha256": "5536ed1f775def182bbaa063317e333ea8e538da165b92fb6894c75dabaad6a8"
+      },
+      "supplied_assignment": {
+        "ordinary": "ordinary_matcher_generates_target",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r82",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "5536ed1f775def182bbaa063317e333ea8e538da165b92fb6894c75dabaad6a8",
+        "repeat_sha256": "55945e236be6721a5696f27475376a6d9fd4d6a515ad46dda64a72687e7c9d39"
+      },
+      "matcher_transfer": {
+        "both": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 8,
+            "r62": 9
+          },
+          "sha256": "fa69c2ece6c23222d4302fd54a17e8abb737fd48fbfa05761d60ab9c7f08045a"
+        },
+        "midpoint": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 8,
+            "r62": 3
+          },
+          "sha256": "9ca4f83ff943942ebf847c345f5b6068885d9f570a9371fa375618888ecacdeb"
+        },
+        "sas": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "607db0ee7760a33a1a30a68526b8e2a51de8d3f2b53f0222d2950df3e760d872"
+        },
+        "control": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "7ae671f8dee848e568d65e2a2a4aadc5fc20bb48e9198c3c84c6d0b1640a0dea"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/national/2022-23_73/grade11/p3": {
+      "original_counts": {
+        "line_merge_error": 18
+      },
+      "native_input": "Aux",
+      "python_60s": {
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+        "full": "deduction engine failed: TypeError: unhashable type: 'LineMerge'"
+      },
+      "followup": {
+        "repair60-full": "time limit (60s)",
+        "repair60-restricted": "time limit (60s)"
+      },
+      "frontier_rule": "r91 Equal angles in an isosceles trapezoid",
+      "direct_rule_check": {
+        "status": "ordinary_matcher_generates_target",
+        "rule": "r91",
+        "sha256": "23ecd46f14d448c00147b8fb668a1769db1ff375b0ee1cea5427c4b9eefe9111"
+      },
+      "supplied_assignment": {
+        "ordinary": "ordinary_matcher_generates_target",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r91",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "23ecd46f14d448c00147b8fb668a1769db1ff375b0ee1cea5427c4b9eefe9111",
+        "repeat_sha256": "889c421177e7fbff1ebfd702cde0b8da605728fb3379408d706e51f647322de4"
+      },
+      "matcher_transfer": {
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "586a9983b85e55cf0050fa8be0e9848a4edac87390d0d69674c3b10e275d00ba"
+        },
+        "sas": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "ebb2bf87a684b585a47a273f0e86b6b545b9e804eab8209f5c5089f9691342d5"
+        },
+        "midpoint": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 1
+          },
+          "sha256": "a8538c1da6315fbc2a72d9d87d8c7d98fe957f97fe5a3742814e29f619c097da"
+        },
+        "both": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 1
+          },
+          "sha256": "4bf1d6d3b978c6d60420eb279633124d44883d0793aa141d10e9bb26ee8e7d41"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/open/1988-89_16/grade08/p4": {
+      "original_counts": {
+        "line_merge_error": 6,
+        "wall_time_limit": 12
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)",
+        "repair60-restricted": "time limit (60s)"
+      },
+      "frontier_rule": "r28 Overlapping parallels",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r28",
+        "sha256": "7dc9c196f9fdf4e685939a16aee0aaecdf61300679066f98cba6f067ff408c02"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "assignment_missing_from_premise_index",
+        "rule": "r28",
+        "missing_literals": [],
+        "missing_from_indices": [
+          "para"
+        ],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "7dc9c196f9fdf4e685939a16aee0aaecdf61300679066f98cba6f067ff408c02",
+        "repeat_sha256": "e58d4c67b2396ff224be32b9c741bf02002d4379d66a9140216b675194221f17"
+      },
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/open/2003-04_31/grade09/p3": {
+      "original_counts": {
+        "line_merge_error": 12,
+        "wall_time_limit": 6
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'"
+      },
+      "followup": {
+        "budget180-full": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+        "repair60-restricted": "DDAR saturated and no proposer tools are enabled"
+      },
+      "frontier_rule": "r82 Parallel from collinear",
+      "direct_rule_check": {
+        "status": "valid_mapping_matcher_unresolved",
+        "rule": "r82",
+        "sha256": "fbaaad374cd48cfbb7dbcb1c442d98397f324e59ebdc0501de2c2741a65d1c5b"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_matcher_unresolved",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r82",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "fbaaad374cd48cfbb7dbcb1c442d98397f324e59ebdc0501de2c2741a65d1c5b",
+        "repeat_sha256": "6404b146649967eca11f0d6fad386ff67ff839b1387880871a21012aa5ecd5e9"
+      },
+      "matcher_transfer": {
+        "midpoint": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 2,
+            "r62": 0
+          },
+          "sha256": "ea80e6f72622fb9b810756b2389d974c489826e0e3742ba5e9c4889d2ec433f3"
+        },
+        "control": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "d2808505361adc8754f1094fc46a0cf4da1863a3091dce4826b85bc9ea932611"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/open/2008-09_36/grade11/p4": {
+      "original_counts": {
+        "wall_time_limit": 14,
+        "deduction_exhausted": 2,
+        "depth_limited": 2
+      },
+      "native_input": "Aux",
+      "python_60s": {
+        "restricted": "time limit (60s)",
+        "full": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r82 Parallel from collinear",
+      "direct_rule_check": {
+        "status": "ordinary_matcher_generates_target",
+        "rule": "r82",
+        "sha256": "57b5f276c8412d78ec20c8828b14555f77bb6b9db1701236dd2c23c786813190"
+      },
+      "supplied_assignment": {
+        "ordinary": "ordinary_matcher_generates_target",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r82",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "57b5f276c8412d78ec20c8828b14555f77bb6b9db1701236dd2c23c786813190",
+        "repeat_sha256": "92e8d69d22fcd07c4797c9d55b4d29145dad6861ce722445a6444e954482d73f"
+      },
+      "matcher_transfer": {
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "1820786cef6e5cef7f13e39edc1389ecfb2cf838a3af9feb722c17750f023e3f"
+        },
+        "sas": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "aebb0280ae242439994003c58df5125a6493574be13117e8837b55ec915cda4f"
+        },
+        "midpoint": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 18,
+            "r62": 10
+          },
+          "sha256": "0fb9b8b8d76a3f76f7a09d9e6cf92915f35ec1f50d3de406358368b128190261"
+        },
+        "both": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 18,
+            "r62": 18
+          },
+          "sha256": "ad3796d7e75ade6628c8733336e26d9f7c8cb1c9f65eb73c4aeac82e49c788f6"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/open/2015-16_43/grade09/p3": {
+      "original_counts": {
+        "line_merge_error": 9,
+        "depth_limited": 2,
+        "deduction_exhausted": 3,
+        "wall_time_limit": 4
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+        "full": "deduction engine failed: TypeError: unhashable type: 'LineMerge'"
+      },
+      "followup": {
+        "repair60-full": "time limit (60s)",
+        "repair60-restricted": "time limit (60s)"
+      },
+      "frontier_rule": "r71 Resolution of ratios",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r71",
+        "sha256": "8f010741780c4b3d434397e8259010184a8216a9637053ebdb921c7bba369df7"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "repeated_assignment_forbidden",
+        "rule": "r71",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "8f010741780c4b3d434397e8259010184a8216a9637053ebdb921c7bba369df7",
+        "repeat_sha256": "75822a623ae4101ed360914ccd08404d00ab1d6cdf3cb3cf8d3c0907074426d6"
+      },
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/open/2018-19_46/grade07/p3": {
+      "original_counts": {
+        "wall_time_limit": 12,
+        "deduction_exhausted": 4,
+        "depth_limited": 2
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "DDAR saturated and no proposer tools are enabled"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r53 Properties of similar triangles (Reverse)",
+      "direct_rule_check": {
+        "status": "ordinary_matcher_generates_target",
+        "rule": "r53",
+        "sha256": "ca6cc532f2c75ae5ba4e86066b2ce9cc45b5c66b85fd3ed4ef037a6eeaec321c"
+      },
+      "supplied_assignment": {
+        "ordinary": "ordinary_matcher_generates_target",
+        "supplied": "already_stored",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r53",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "ca6cc532f2c75ae5ba4e86066b2ce9cc45b5c66b85fd3ed4ef037a6eeaec321c",
+        "repeat_sha256": "549e8ccedcc4680acc8e78c0b89b87bf04ec2e31b0e473b387454a5351c2abd6"
+      },
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/open/2021-22_47/grade11/p3": {
+      "original_counts": {
+        "wall_time_limit": 15,
+        "depth_limited": 2,
+        "deduction_exhausted": 1
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "DDAR saturated and no proposer tools are enabled"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r61 SSS Similarity of triangles (Reverse)",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r61",
+        "sha256": "f1ef6ecc13d8f32403745cb83e47c5ea4f62b740fd6ac50a3611e10d466c589b"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "assignment_missing_from_premise_index",
+        "rule": "r61",
+        "missing_literals": [],
+        "missing_from_indices": [
+          "eqratio",
+          "eqratio"
+        ],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "f1ef6ecc13d8f32403745cb83e47c5ea4f62b740fd6ac50a3611e10d466c589b",
+        "repeat_sha256": "ed800895a9aaaa7fe13246e070cf6025d953aff5d53d94936cb9102607c7e354"
+      },
+      "matcher_transfer": {
+        "midpoint": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 2,
+            "r62": 0
+          },
+          "sha256": "abcd0a8e94a61958126a16d9d533f0b4a9f716fe45262794cdbf9abe3bb33663"
+        },
+        "control": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "0d05726b6195e8dabfcb75a181945c2277ec7617941886dc5d20f2d936f56a83"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/regional/1975-76_26/grade09/p3": {
+      "original_counts": {
+        "wall_time_limit": 14,
+        "deduction_exhausted": 2,
+        "depth_limited": 2
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "restricted": "DDAR saturated and no proposer tools are enabled",
+        "full": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r34 AA Similarity of triangles (Direct)",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r34",
+        "sha256": "277626af316b84f4ffbed27c359f1cb08dd9db1a08db06279f56d4edbed9b428"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r34",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "277626af316b84f4ffbed27c359f1cb08dd9db1a08db06279f56d4edbed9b428",
+        "repeat_sha256": "d87c1832836daec00987a942276625d7e6e8666261603e308db3ea73f4691458"
+      },
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/regional/1997-98_48/grade10/p4": {
+      "original_counts": {
+        "line_merge_error": 18
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+        "full": "deduction engine failed: TypeError: unhashable type: 'LineMerge'"
+      },
+      "followup": {
+        "repair60-full": "time limit (60s)",
+        "repair60-restricted": "time limit (60s)"
+      },
+      "frontier_rule": "r56 Properties of midpoint (coll)",
+      "direct_rule_check": {
+        "status": "ordinary_matcher_generates_target",
+        "rule": "r56",
+        "sha256": "4e95bc39dbb6bc26972fb370b649788bfb16087a7ec2944a5a794160d1128c27"
+      },
+      "supplied_assignment": {
+        "ordinary": "ordinary_matcher_generates_target",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r56",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "4e95bc39dbb6bc26972fb370b649788bfb16087a7ec2944a5a794160d1128c27",
+        "repeat_sha256": "2395ce40a74057c0ed3db4893672c818c2638fc02944f50361cdca6d78d34822"
+      },
+      "matcher_transfer": {
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "ae699c20a179b479dca7a159fde179cb60a4a1ba8d85f5461fcd7416af2aaac2"
+        },
+        "sas": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "dd4e7ac69b6f926519046038917b89e9dad4471d89831c93a8cc63337d31472a"
+        },
+        "midpoint": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 0
+          },
+          "sha256": "a328b0d152fa1219bdb9b53448437b3403d7783b9cf831be5e5bbf3c9d8c9979"
+        },
+        "both": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 0
+          },
+          "sha256": "84abf3c2de1ff8ac771bb470dd39d429fe2097aab10508b539566cc93f3e67a4"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/regional/1997-98_48/grade11/p3": {
+      "original_counts": {
+        "wall_time_limit": 13,
+        "depth_limited": 2,
+        "deduction_exhausted": 3
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": null,
+      "direct_rule_check": null,
+      "supplied_assignment": null,
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": {
+        "all_goals": true,
+        "known_goals": 2,
+        "cycles": 3,
+        "unresolved": 0,
+        "record_sha256": "a101e5c943b8cdff7b4fc57535ef4e9f5bcb2f0a032e20c036a5f52d1a25e03f"
+      }
+    },
+    "latvia/regional/2001-02_52/grade12/p3": {
+      "original_counts": {
+        "wall_time_limit": 12,
+        "deduction_exhausted": 4,
+        "depth_limited": 2
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "DDAR saturated and no proposer tools are enabled"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r63 SAS Similarity of triangles (Reverse)",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r63",
+        "sha256": "9d4287445417e6981520e3be00f859319c680e42a84668c0f72dc722b1e59435"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "assignment_missing_from_premise_index",
+        "rule": "r63",
+        "missing_literals": [],
+        "missing_from_indices": [
+          "eqratio",
+          "eqangle"
+        ],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "9d4287445417e6981520e3be00f859319c680e42a84668c0f72dc722b1e59435",
+        "repeat_sha256": "e0d8da107815af534a63a5468afbad61e849b850912dc806ce3601cdc3832a8c"
+      },
+      "matcher_transfer": {
+        "sas": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 6
+          },
+          "sha256": "3888ba64c3b094f48f269c50f1f34eca8a2f44aaf0b0e1225b7f4e8fa63ad02d"
+        },
+        "control": {
+          "outcome": "saturated",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 6
+          },
+          "sha256": "5931594aabda48ec0c0a42599a27d65ab1d7ad7309036d43ede355d9ffe74a8d"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/regional/2016-17_67/grade07/p4": {
+      "original_counts": {
+        "wall_time_limit": 4,
+        "deduction_exhausted": 2,
+        "line_merge_error": 12
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "restricted": "DDAR saturated and no proposer tools are enabled",
+        "full": "deduction engine failed: TypeError: unhashable type: 'LineMerge'"
+      },
+      "followup": {
+        "repair60-full": "DDAR saturated and no proposer tools are enabled"
+      },
+      "frontier_rule": "r63 SAS Similarity of triangles (Reverse)",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r63",
+        "sha256": "28081522c26dcb43ee1e29ce5827af6bef19e6dacf776b0e399858dd31660e38"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "mapper_returned_before_all_indices",
+        "rule": "r63",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": "eqratio",
+        "initial_sha256": "28081522c26dcb43ee1e29ce5827af6bef19e6dacf776b0e399858dd31660e38",
+        "repeat_sha256": "06a17748db796e19a944315b0293c07fcc117b2adb5d30aa4d6dcd6eb7ee405b"
+      },
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/regional/2024-25_75/grade07/p3": {
+      "original_counts": {
+        "wall_time_limit": 3,
+        "line_merge_error": 15
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+        "full": "deduction engine failed: TypeError: unhashable type: 'LineMerge'"
+      },
+      "followup": {
+        "repair60-full": "time limit (60s)",
+        "repair60-restricted": "time limit (60s)"
+      },
+      "frontier_rule": "r63 SAS Similarity of triangles (Reverse)",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r63",
+        "sha256": "ea75bf4edbc4632fe0d42149c057a6f5534baa7a64bc9a67e103e496bb276c29"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "assignment_missing_from_premise_index",
+        "rule": "r63",
+        "missing_literals": [],
+        "missing_from_indices": [
+          "eqratio",
+          "eqangle"
+        ],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "ea75bf4edbc4632fe0d42149c057a6f5534baa7a64bc9a67e103e496bb276c29",
+        "repeat_sha256": "71b49fc75b667e0c47294b9762e580542ae6cfc9f57b3de48d991888ef84acc7"
+      },
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/school/1993-94_44/grade11/p1": {
+      "original_counts": {
+        "wall_time_limit": 9,
+        "depth_limited": 6,
+        "deduction_exhausted": 3
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": null,
+      "direct_rule_check": null,
+      "supplied_assignment": null,
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": {
+        "all_goals": true,
+        "known_goals": 1,
+        "cycles": 1,
+        "unresolved": 0,
+        "record_sha256": "a99164b3d3883868b1b0a39b8945f69b115a594219a8e8f41fdf3089b551d9fc"
+      }
+    },
+    "latvia/school/1999-00_50/grade09/p4": {
+      "original_counts": {
+        "wall_time_limit": 13,
+        "depth_limited": 2,
+        "deduction_exhausted": 3
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": null,
+      "direct_rule_check": null,
+      "supplied_assignment": null,
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": {
+        "all_goals": false,
+        "known_goals": 0,
+        "cycles": 6,
+        "unresolved": 24,
+        "record_sha256": "b9c0996221824302acec87d7df9a9ace0e3f2e47183d19060df1e089927fd638"
+      }
+    },
+    "latvia/school/2007-08_58/grade11/p3": {
+      "original_counts": {
+        "wall_time_limit": 8,
+        "deduction_exhausted": 6,
+        "depth_limited": 4
+      },
+      "native_input": "Aux",
+      "python_60s": {
+        "restricted": "time limit (60s)",
+        "full": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r54 Definition of midpoint",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r54",
+        "sha256": "7250bd69d2c7310c636bb6169ef8540a66520484062730c05d5a5e8d7f5df821"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r54",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "7250bd69d2c7310c636bb6169ef8540a66520484062730c05d5a5e8d7f5df821",
+        "repeat_sha256": "39de237fb13932665effb8a8907a6b99f667e4f8b26904404c4aa0d68557da6a"
+      },
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/school/2015-16_66/grade07/p2": {
+      "original_counts": {
+        "wall_time_limit": 13,
+        "depth_limited": 2,
+        "deduction_exhausted": 3
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "restricted": "time limit (60s)",
+        "full": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": null,
+      "direct_rule_check": null,
+      "supplied_assignment": null,
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": {
+        "all_goals": false,
+        "known_goals": 0,
+        "cycles": 1,
+        "unresolved": 1,
+        "record_sha256": "510613eade442381212b10a11ad24a1e8b6085835b939e8984257ad6ff1a385a"
+      }
+    },
+    "latvia/tst/2021_bw/p10": {
+      "original_counts": {
+        "line_merge_error": 6,
+        "wall_time_limit": 12
+      },
+      "native_input": "Aux",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)",
+        "repair60-restricted": "time limit (60s)"
+      },
+      "frontier_rule": "r82 Parallel from collinear",
+      "direct_rule_check": {
+        "status": "valid_mapping_matcher_unresolved",
+        "rule": "r82",
+        "sha256": "f0028e39769b83c75691febc9b37faa19398e791f22bb697ef088dd72667a8a2"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_matcher_unresolved",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r82",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "f0028e39769b83c75691febc9b37faa19398e791f22bb697ef088dd72667a8a2",
+        "repeat_sha256": "36fe7883bff634c6676593072030008f08358620d2f28a93d193c3439d3a0dbe"
+      },
+      "matcher_transfer": {
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "3cecdc01828dbf22ccb7470978991fe97eb104aed784b20b1f21f279fbe07c94"
+        },
+        "sas": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "47768ed9d56d8eec168b47529fbcc03d3dd2d1aa8d62e6e3179703eec36b5cfd"
+        },
+        "midpoint": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 2,
+            "r62": 0
+          },
+          "sha256": "b976e7a5fe98cfdfcf614c8a6ff65507cc84c5693854690960f9d2ee56fb27af"
+        },
+        "both": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 2,
+            "r62": 0
+          },
+          "sha256": "4925f2fb113da4e573024bc86cde087e6e4623c932fbaa6e823f53ecf53631f7"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/tst/2022_bw/p9": {
+      "original_counts": {
+        "wall_time_limit": 14,
+        "deduction_exhausted": 2,
+        "depth_limited": 2
+      },
+      "native_input": "Aux",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)",
+        "repair60-restricted": "time limit (60s)"
+      },
+      "frontier_rule": "r63 SAS Similarity of triangles (Reverse)",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r63",
+        "sha256": "b4c7e8b491b64ce8dd6b59e3e3431738061951a8215a4787784a3eed5c036d63"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "assignment_missing_from_premise_index",
+        "rule": "r63",
+        "missing_literals": [],
+        "missing_from_indices": [
+          "eqratio",
+          "eqangle"
+        ],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "b4c7e8b491b64ce8dd6b59e3e3431738061951a8215a4787784a3eed5c036d63",
+        "repeat_sha256": "6694a0f415dc99bb07fb77804c4cded70c3947999a48baea5e12a7da05ebf709"
+      },
+      "matcher_transfer": {
+        "both": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 1
+          },
+          "sha256": "5455a8a05a58e747dba0e4057cdaa24a072243c90a60c37880ddc3f36413312b"
+        },
+        "midpoint": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 0
+          },
+          "sha256": "ad6bacd484236a34adcb8a05e816c3536d2930c91701c56a694ca9eb0dbc992c"
+        },
+        "sas": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "0d061f4e9e0cb073109f2bc0314eb65e57b3abe28d2378272cbf9ad2150e511e"
+        },
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "be6bf841d53184df0b998cef645efb3ebc027cfb4338d1226662f13af8650bb8"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/tst/2022_imo/day4/p4": {
+      "original_counts": {
+        "line_merge_error": 6,
+        "wall_time_limit": 12
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+        "full": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)",
+        "repair60-restricted": "time limit (60s)"
+      },
+      "frontier_rule": "r51 Midpoint splits in two",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r51",
+        "sha256": "295247b0f2d7988254954f6172c473c2d06582494abd73571295a6324854af1c"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "literal_not_enumerated",
+        "rule": "r51",
+        "missing_literals": [
+          "1/2"
+        ],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "295247b0f2d7988254954f6172c473c2d06582494abd73571295a6324854af1c",
+        "repeat_sha256": "203999a0f70d6bda505a0aa806844caffc404d0d2328af8271ffb9a59e06d119"
+      },
+      "matcher_transfer": {
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "d2b0bd1f5cca20a60035fa97cd567dad6a0492596a1cd047505b779fe6f70ea5"
+        },
+        "midpoint": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 0
+          },
+          "sha256": "50a612850289da7c62c62584b2e33fc6aeb7c4e12f13c8e13fb88e025a105c5c"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/tst/2023_bw/p12": {
+      "original_counts": {
+        "line_merge_error": 6,
+        "wall_time_limit": 12
+      },
+      "native_input": "Aux",
+      "python_60s": {
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+        "full": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)",
+        "repair60-restricted": "time limit (60s)"
+      },
+      "frontier_rule": "r51 Midpoint splits in two",
+      "direct_rule_check": {
+        "status": "valid_mapping_omitted_by_matcher",
+        "rule": "r51",
+        "sha256": "a32e2c1318abd15046eec0fbc105f96f86c5773a58780e4d72a843046514cef5"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_omitted_by_matcher",
+        "supplied": "target_returned",
+        "explanation": "literal_not_enumerated",
+        "rule": "r51",
+        "missing_literals": [
+          "1/2"
+        ],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "a32e2c1318abd15046eec0fbc105f96f86c5773a58780e4d72a843046514cef5",
+        "repeat_sha256": "03e30ca72dd67860b952c4c5d2abdf0f4c3de62104525dab2dea075e841a1ad8"
+      },
+      "matcher_transfer": {
+        "both": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 0
+          },
+          "sha256": "062766b6996b24c4982fa92705e2e904f177ae04a838db3dce4b43d16dbe6296"
+        },
+        "midpoint": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 0
+          },
+          "sha256": "cea15b41a3f420f79b3f9cb5991d3d5243e5e32c89a2d49e30f46cd7670208cc"
+        },
+        "sas": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "8028e0b96c2db7832f717f87d8a9b1599bf00435d2e64af32999082acd1d6e9c"
+        },
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "789fbfe7ba20d717264393fc8d643c78914d54f78c0ef8fd396f0e057eecf29d"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/tst/2023_imo/day2/p5": {
+      "original_counts": {
+        "wall_time_limit": 12,
+        "deduction_exhausted": 4,
+        "depth_limited": 2
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "DDAR saturated and no proposer tools are enabled"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r91 Equal angles in an isosceles trapezoid",
+      "direct_rule_check": {
+        "status": "ordinary_matcher_generates_target",
+        "rule": "r91",
+        "sha256": "f079fbb17effa9607044380b06d65eaa88842b715bbc5ad982d60f0483e2a27d"
+      },
+      "supplied_assignment": {
+        "ordinary": "ordinary_matcher_generates_target",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r91",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "f079fbb17effa9607044380b06d65eaa88842b715bbc5ad982d60f0483e2a27d",
+        "repeat_sha256": "1d08913700f1329762ad3eabc54a738c83d051dd8c91d924fc0e1fe81c8ecabb"
+      },
+      "matcher_transfer": {
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "8cfb47594c6b33632ec0a092a2be9a9aaad99713ec74d8cfa10d7c574f1c341f"
+        },
+        "sas": {
+          "outcome": "goal_reached",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 1
+          },
+          "sha256": "b4d612a30367946f55d328086d7ae0ded563f2423de3ae351aa9d84ef393c5ba"
+        }
+      },
+      "restored_after_matcher_change": {
+        "path": "mapper-transfer/exports/latvia/tst/2023_imo/day2/p5/sas-geometric-restoration.json",
+        "external_lemma": "AB:AC = BX:CX"
+      },
+      "extraction": null
+    },
+    "latvia/tst/2023_imo/day3/p3": {
+      "original_counts": {
+        "wall_time_limit": 9,
+        "line_merge_error": 9
+      },
+      "native_input": "Aux",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r72 Disassembling a circle",
+      "direct_rule_check": {
+        "status": "ordinary_matcher_generates_target",
+        "rule": "r72",
+        "sha256": "3379684f08c3dc4db1269a53ed1ecf477c070725e3200b4ead928064c4a1b021"
+      },
+      "supplied_assignment": {
+        "ordinary": "ordinary_matcher_generates_target",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r72",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "3379684f08c3dc4db1269a53ed1ecf477c070725e3200b4ead928064c4a1b021",
+        "repeat_sha256": "0e6ab9ffc23ef1207e6794d48d72133fcf81455327b1ccf7e2867ec36d3a3229"
+      },
+      "matcher_transfer": {
+        "sas": {
+          "outcome": "watchdog_wall",
+          "transcript": false,
+          "facts": {},
+          "sha256": "a90f560d9d1b1b0e96a0582603d880b439803c2d43bf8c71a6a02baab82392b4"
+        },
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "7cc594f022fbaabe180aebff72bc336fe5b7a937a3e6a7c872667ed5fd655d03"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/tst/2024_bw/day2/p10": {
+      "original_counts": {
+        "line_merge_error": 16,
+        "wall_time_limit": 2
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+        "full": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+        "repair60-restricted": "time limit (60s)"
+      },
+      "frontier_rule": "r82 Parallel from collinear",
+      "direct_rule_check": {
+        "status": "valid_mapping_matcher_unresolved",
+        "rule": "r82",
+        "sha256": "b66d8d2731ee47ec49ccc10172e1fcf44eeb013b9a50c7065d923c1ed16ae73f"
+      },
+      "supplied_assignment": {
+        "ordinary": "valid_mapping_matcher_unresolved",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r82",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "b66d8d2731ee47ec49ccc10172e1fcf44eeb013b9a50c7065d923c1ed16ae73f",
+        "repeat_sha256": "aeb85685b9b5bce02ef7ccd22f23eacb8e7b21fcd5694889fb96d30d17896a34"
+      },
+      "matcher_transfer": {
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 0
+          },
+          "sha256": "c0affccc4acdea33f40291c5a60147bf6991a233247a536b2b6d781912bab068"
+        },
+        "midpoint": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 2,
+            "r62": 0
+          },
+          "sha256": "d28b949e93f01baa48e39a33fa1778c8b0eacd0a46859a85524fc049ae4bc64d"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/tst/2024_imo/day2/p1": {
+      "original_counts": {
+        "depth_limited": 4,
+        "deduction_exhausted": 6,
+        "wall_time_limit": 8
+      },
+      "native_input": "Aux",
+      "python_60s": {
+        "restricted": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+        "full": "deduction engine failed: TypeError: unhashable type: 'LineMerge'"
+      },
+      "followup": {
+        "repair60-full": "time limit (60s)",
+        "repair60-restricted": "time limit (60s)"
+      },
+      "frontier_rule": "r03 Arc determines internal angles",
+      "direct_rule_check": {
+        "status": "ordinary_matcher_generates_target",
+        "rule": "r03",
+        "sha256": "1c5f876f60c46413e4806c0cef847ca1b3dd208d87bf66245c58441351f02b65"
+      },
+      "supplied_assignment": {
+        "ordinary": "ordinary_matcher_generates_target",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r03",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "1c5f876f60c46413e4806c0cef847ca1b3dd208d87bf66245c58441351f02b65",
+        "repeat_sha256": "559935b8e14035fd773d66881807aa68d650ded485a2a0435424b4aa4fd74810"
+      },
+      "matcher_transfer": null,
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/tst/2024_imo/day3/p3": {
+      "original_counts": {
+        "wall_time_limit": 15,
+        "depth_limited": 2,
+        "deduction_exhausted": 1
+      },
+      "native_input": "Root",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r13 Isosceles triangle equal angles",
+      "direct_rule_check": {
+        "status": "ordinary_matcher_generates_target",
+        "rule": "r13",
+        "sha256": "993283b80cbea7d24032fcdb5ac3617566d6c162e914d44826bd956e711f7508"
+      },
+      "supplied_assignment": {
+        "ordinary": "ordinary_matcher_generates_target",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r13",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "993283b80cbea7d24032fcdb5ac3617566d6c162e914d44826bd956e711f7508",
+        "repeat_sha256": "61794fce877d112b11b4057b7b78237fdb15e2534665d290a464fff150d59f91"
+      },
+      "matcher_transfer": {
+        "sas": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 8
+          },
+          "sha256": "cc2664bcb88b83a9443e8ee2624b6c13c04fdf7a9537dc207e0077bfd55da519"
+        },
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 4
+          },
+          "sha256": "c58071a4909a31422c36c4ac47296bfd1043d2dbbbf56b0ad518e1725c877fd6"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    },
+    "latvia/tst/2025_bw/day2/p11": {
+      "original_counts": {
+        "wall_time_limit": 15,
+        "depth_limited": 2,
+        "deduction_exhausted": 1
+      },
+      "native_input": "Aux",
+      "python_60s": {
+        "full": "time limit (60s)",
+        "restricted": "time limit (60s)"
+      },
+      "followup": {
+        "budget180-full": "time limit (180s)"
+      },
+      "frontier_rule": "r03 Arc determines internal angles",
+      "direct_rule_check": {
+        "status": "ordinary_matcher_generates_target",
+        "rule": "r03",
+        "sha256": "c44c0943e1c78abd9d7961aabdb3b88d9f3bd981d7a702f5987ff7783610ac95"
+      },
+      "supplied_assignment": {
+        "ordinary": "ordinary_matcher_generates_target",
+        "supplied": "target_returned",
+        "explanation": "assignment_compatible_with_inspected_indices",
+        "rule": "r03",
+        "missing_literals": [],
+        "missing_from_indices": [],
+        "first_unbuilt_premise": null,
+        "initial_sha256": "c44c0943e1c78abd9d7961aabdb3b88d9f3bd981d7a702f5987ff7783610ac95",
+        "repeat_sha256": "341fbaebcc3cbc70831ee8e46310a756c654c599c67f7223fc6a4d1812137f88"
+      },
+      "matcher_transfer": {
+        "control": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 10
+          },
+          "sha256": "0096b4d3dff7a09ef895844490c2f558388e12bcb07dd42085e3c2ef8e063ba3"
+        },
+        "sas": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 0,
+            "r62": 11
+          },
+          "sha256": "013b58997ab91ec350f14602e96592d78e05bcc8f021e4d783be00d8975398d5"
+        },
+        "midpoint": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 11
+          },
+          "sha256": "eba0b0e0fbcc7eecd67aba6d370e6c87295c81bed3632932bc7c8885cdc22acc"
+        },
+        "both": {
+          "outcome": "time_limit",
+          "transcript": false,
+          "facts": {
+            "r51": 4,
+            "r62": 12
+          },
+          "sha256": "874b7a7f92f97690e923d6639e1017f1d24529a57487f5db22ab6c61fe54b493"
+        }
+      },
+      "restored_after_matcher_change": null,
+      "extraction": null
+    }
+  }
+}

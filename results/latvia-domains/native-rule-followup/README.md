@@ -1,0 +1,7 @@
+# Tripling the search budget and repairing the merge exception
+
+The matched 60-second experiment had 34 full-rule timeouts on native-positive inputs. We repeated every one with the original Python engine and a 180-second post-load limit. Thirty again timed out, and four encountered the archived unhashable-line-merge exception before expiry. None returned a proof. The longer budget by itself did not rescue any of these 34 inputs. A later success with a still larger budget remains possible. [Prespecified comparison](protocol.md) · [All eligible cells and hashes](summary.json) · [Paired 60-second measurements](../native-rule-replay/)
+
+In the same original experiment, seven full-rule and fourteen restricted-rule arms raised the line-merge exception. Repeating those 21 arms on the historical revision with that error repaired removed the exception in every replay. Nineteen then reached their 60-second limit and two exhausted deduction. The exception was a real failure mechanism, and removing it did not by itself yield a transcript on these cases. Each cell retained its original drawing, figure and rule selection. [Raw follow-up records](records/)
+
+Use `python bench/latvia/native_rule_followup.py` to reconcile all 55 records. A 180-second timeout can occur in deduction or during proof extraction. For the six positive goal checks with separate stage timings, the normal 60-second pipeline stopped during extraction. [Stage timings](../historical-stage-timing/) · [43-entry attribution index](../failure-audit/attribution.md)

@@ -1,0 +1,76 @@
+{
+  "inputs": {
+    "source_sha256": "8f010741780c4b3d434397e8259010184a8216a9637053ebdb921c7bba369df7",
+    "protocol_sha256": "129b2e56a0000a95bff1cd68a0ca1baaab6c031879a3418dc7e3368859ffa7cc",
+    "code_sha256": "650790fd949cf4e5a8c42d6da016b7d5815b3284a2aa336f04e2b5e5e29ed6c4",
+    "name": "latvia/open/2015-16_43/grade09/p3",
+    "cpu": 9
+  },
+  "result": {
+    "outcome": "time_limit",
+    "elapsed_s": 60.001,
+    "rule": "r71",
+    "target": "AB:BM = NN₂:BN₂",
+    "graph_size_before": 542,
+    "stored_before": false,
+    "indices": {
+      "premises": [
+        {
+          "predicate": "eqratio",
+          "variables": [
+            "A",
+            "B",
+            "A",
+            "C",
+            "D",
+            "E",
+            "D",
+            "F"
+          ],
+          "indexed_tuples": 4928,
+          "compatible": 1
+        },
+        {
+          "predicate": "coll",
+          "variables": [
+            "A",
+            "B",
+            "C"
+          ],
+          "indexed_tuples": 30,
+          "compatible": 1
+        },
+        {
+          "predicate": "coll",
+          "variables": [
+            "D",
+            "E",
+            "F"
+          ],
+          "indexed_tuples": 30,
+          "compatible": 1
+        }
+      ],
+      "expected_symbolic": 3,
+      "index_complete": true,
+      "allow_repetition": false,
+      "repeat_in_assignment": true,
+      "outside_drawing": {}
+    },
+    "supplied": {
+      "status": "returned",
+      "target_returned": true,
+      "premises": [
+        [
+          "A, B, M are collinear",
+          "B, N, N₂ are collinear",
+          "AM:BM = BN:BN₂",
+          "B is to the same side of N->N₂ as M is to A->B"
+        ]
+      ]
+    },
+    "stored_after": false,
+    "graph_size_after": 543
+  },
+  "peak_mib": 200.41
+}

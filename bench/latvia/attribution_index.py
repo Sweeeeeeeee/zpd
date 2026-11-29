@@ -1,0 +1,233 @@
+"""Join reproducible diagnostics for every entry unproved in both historical scans."""
+
+import json
+from collections import Counter
+from pathlib import Path
+
+from bench.latvia.scan_plan import ROOT, sha256
+
+
+DOMAIN = ROOT / "results/latvia-domains"
+AUDIT = DOMAIN / "failure-audit"
+PENTAGON = "latvia/national/1984-85_35/extra/grade08-09/p4"
+STOPS = ("wall_time_limit", "deduction_exhausted", "depth_limited", "line_merge_error")
+CHECKS = {
+    "already_available": "Target available on repeat",
+    "ordinary_matcher_generates_target": "Ordinary matcher returned target",
+    "valid_mapping_omitted_by_matcher": "Explicit substitution passed. Matcher did not return target",
+    "valid_mapping_matcher_unresolved": "Explicit substitution passed. Matcher result censored",
+    "inspection_censored_or_error": "Rule inspection censored",
+    "no_valid_mapping_among_cited_points": "No valid substitution found on cited points",
+    "watchdog_wall": "Rule inspection hit wall limit",
+    "watchdog_memory": "Rule inspection hit memory limit",
+}
+
+
+def load(path):
+    return json.loads(path.read_text())
+
+
+def short_outcome(outcome):
+    if not outcome:
+        return "—"
+    if "time limit" in outcome:
+        return "Time"
+    if "LineMerge" in outcome:
+        return "Merge"
+    if "saturated" in outcome:
+        return "Sat"
+    if outcome == "proved":
+        return "Proof"
+    raise ValueError(f"Unknown replay outcome {outcome}")
+
+
+def main():
+    inputs = {}
+
+    def source(relpath):
+        path = DOMAIN / relpath
+        inputs[relpath] = sha256(path)
+        return load(path)
+
+    summary = source("failure-audit/failure-summary.json")
+    cohort = set(summary["problems_with_no_proof_in_original_or_merge_retry"])
+    historical_path = AUDIT / "problem-outcomes.jsonl"
+    inputs["failure-audit/problem-outcomes.jsonl"] = sha256(historical_path)
+    historical = {
+        row["name"]: row
+        for row in map(json.loads, historical_path.read_text().splitlines())
+    }
+    replay = {
+        row["name"]: row for row in source("native-rule-replay/summary.json")["rows"]
+    }
+    frontier = source("native-trace-frontier/summary.json")["cases"]
+    followup = source("native-rule-followup/summary.json")["rows"]
+    checks = source("frontier-rule-check/summary.json")["cases"]
+    transfers = source("mapper-transfer/summary.json")["cases"]
+    direct = source("explicit-rule-witnesses/index-analysis.json")["cases"]
+    mechanisms = {
+        "literal_not_enumerated": "The mapper omits the numerical literal",
+        "repeated_assignment_forbidden": "The enumerator forbids this repeated point",
+        "assignment_missing_from_premise_index": "A required tuple is absent from a premise index",
+        "mapper_returned_before_all_indices": "The complete set of required indices was unavailable",
+        "assignment_compatible_with_inspected_indices": "All inspected premise indices admitted this assignment",
+        "index_inspection_censored": "The index inspection was censored",
+        "index_unavailable": "The index inspection was unavailable",
+    }
+    restored = source("historical-trace-restoration/summary.json")["cases"]
+    recovered_mapper_goals = {}
+    for name, arm in {
+        "latvia/national/2017-18_68/grade11/p2": "both-restored",
+        "latvia/tst/2023_imo/day2/p5": "sas-geometric-restoration",
+    }.items():
+        rel = f"mapper-transfer/exports/{name}/{arm}.json"
+        report = source(rel)
+        proof = report.get("restored", report)
+        if not all(proof["goals"].values()) or proof["unresolved"]:
+            raise ValueError(f"The restored goal is incomplete for {name}")
+        recovered_mapper_goals[name] = dict(
+            path=rel, external_lemma=report.get("lemma")
+        )
+    pentagon = source("yuclid-source-intersections/pentagon/summary.json")
+    if (
+        len(cohort) != 43
+        or cohort != set(replay) | {PENTAGON}
+        or set(replay) != set(frontier)
+        or {n for n, r in frontier.items() if r["first"]} != set(checks)
+        or set(restored)
+        != {n for n, r in frontier.items() if r["outcome"] == "goal_reached"}
+        or not set(transfers) <= set(replay)
+        or pentagon["certificate"]["expanded_sum"] != "0"
+    ):
+        raise ValueError("Evidence sets disagree with the frozen cohorts")
+    interventions = {n: {} for n in replay}
+    for row in followup:
+        name = row["name"]
+        key = row["change"] + "-" + row["arm"]
+        if not row["completed"] or key in interventions[name]:
+            raise ValueError(f"Incomplete or duplicated follow-up {name} {key}")
+        interventions[name][key] = row["outcome"]
+    rows = {}
+    lines = [
+        "# What happened on each of the 43 historical nonwins?",
+        "",
+        "The original scan returned transcripts on 21 of 65 contest IDs. A selected retry after repairing the line-merge exception added one. The table covers the remaining 43. Each row gives the original 18 outcomes in the order time limit / deduction exhausted / depth limit / exception. One ID can exhibit several stops across configurations. [Original measurements](problem-outcomes.jsonl) · [Formalizations and geometric derivations](../exact-coordinates/case-index.md)",
+        "",
+        "The two 60-second Python columns use either all rules or those cited in a known native proof. “Aux” means the replay received the same auxiliary construction. The 180-second column repeats only eligible full-rule timeouts. Repair repeats only arms that raised the merge exception, with F for full rules and R for restricted rules. “Sat” means deduction exhausted its rules. A dash means the test did not apply.",
+        "",
+        "The final column records a reproduced event on the indicated figure. A missing step belongs to one known proof. Another proof can take a different route. For an explicit substitution the recorded premises passed on the captured drawing, and an ordinary matcher was called separately on the resulting state. Time limits censor what a longer search could find. [Rule replay](../native-rule-replay/) · [Budget and repair](../native-rule-followup/) · [Matcher checks](../frontier-rule-check/) · [Factorial matcher experiment](../mapper-transfer/) · [Proof extraction](../historical-stage-timing/)",
+        "",
+        "| Contest ID | Original 18 | Native input | Python full / restricted | Full 180 s | Merge repair 60 s | Evidence on this input |",
+        "|---|---:|---|---|---|---|---|",
+    ]
+    for name in sorted(cohort):
+        archived = historical[name]
+        stops = Counter(archived["original"].values())
+        if sum(stops.values()) != 18 or set(stops) - set(STOPS):
+            raise ValueError(name)
+        counts = " / ".join(str(stops[k]) for k in STOPS)
+        label = name.removeprefix("latvia/")
+        if name == PENTAGON:
+            rows[name] = {
+                "original_counts": dict(stops),
+                "signed_area_certificate": True,
+            }
+            lines.append(
+                f"| {label} | {counts} | — | — | — | — | [Exact signed-area identity](../yuclid-source-intersections/pentagon/). At two convex seeds all eight midpoint-subset trials exhausted deduction. |"
+            )
+            continue
+        case, state = replay[name], frontier[name]
+        changes = interventions[name]
+        reference = "Aux" if case["augmented"] else "Root"
+        paired = " / ".join(
+            short_outcome(case["outcomes"][a]) for a in ("full", "restricted")
+        )
+        budget = short_outcome(changes.get("budget180-full"))
+        repair = (
+            ", ".join(
+                a[0].upper() + " " + short_outcome(changes["repair60-" + a])
+                for a in ("full", "restricted")
+                if "repair60-" + a in changes
+            )
+            or "—"
+        )
+        facts = []
+        if name in restored:
+            rr = restored[name]
+            text = (
+                "All goals reconstructed"
+                if rr["all_goals"]
+                else "Independent source certificate"
+            )
+            facts.append(
+                f"[Timeout during proof extraction](../historical-stage-timing/records/{name}.json). {rr['cycles']} self-referencing justification(s). [{text}](../historical-trace-restoration/)."
+            )
+        if case["identical_repeat"]:
+            facts.append("Rule restriction returned the same transcript twice.")
+        if name in checks:
+            check = checks[name]
+            first = state["first"]
+            if check["rule"] and check["rule"] != first["rule"].split()[0]:
+                raise ValueError(name)
+            facts.append(
+                f"[{first['rule'].split()[0]}, step {first['step']}](../frontier-rule-check/records/{name}.json). {CHECKS[check['status']]}."
+            )
+        if (
+            name in direct
+            and direct[name]["ordinary"] == "valid_mapping_omitted_by_matcher"
+        ):
+            trial = direct[name]
+            if trial["supplied"] != "target_returned":
+                raise ValueError(f"Unreproduced supplied assignment for {name}")
+            facts.append(
+                f"[Supplied assignment returned the target](../explicit-rule-witnesses/records/{name}.json). {mechanisms[trial['explanation']]}."
+            )
+        if name in transfers:
+            arms = transfers[name]
+            gained = [
+                tag
+                for tag, item in arms.items()
+                if item["transcript"] and not arms["control"]["transcript"]
+            ]
+            if gained:
+                facts.append("Transcript with " + ", ".join(gained) + " correction.")
+        if name in recovered_mapper_goals:
+            recovery = recovered_mapper_goals[name]
+            addition = (
+                " using the internal angle-bisector theorem"
+                if recovery["external_lemma"]
+                else " from the goal graph"
+            )
+            facts.append(f"[Restored the final goal{addition}](../{recovery['path']}).")
+        if not facts:
+            raise ValueError(f"Missing case evidence for {name}")
+        rows[name] = dict(
+            original_counts=dict(stops),
+            native_input=reference,
+            python_60s=case["outcomes"],
+            followup=changes,
+            frontier_rule=state["first"]["rule"] if state["first"] else None,
+            direct_rule_check=checks.get(name),
+            supplied_assignment=direct.get(name),
+            matcher_transfer=transfers.get(name),
+            restored_after_matcher_change=recovered_mapper_goals.get(name),
+            extraction=restored.get(name),
+        )
+        lines.append(
+            f"| [{label}](../native-rule-replay/records/{name}/) | {counts} | {reference} | {paired} | {budget} | {repair} | {' '.join(facts)} |"
+        )
+    lines.extend(
+        [
+            "",
+            "Detailed factor-by-factor outcomes and per-record hashes are available in the [machine-readable index](attribution.json).",
+        ]
+    )
+    (AUDIT / "attribution.md").write_text("\n".join(lines) + "\n")
+    (AUDIT / "attribution.json").write_text(
+        json.dumps(dict(source_sha256=inputs, cases=rows), indent=2, ensure_ascii=False)
+        + "\n"
+    )
+
+
+if __name__ == "__main__":
+    main()

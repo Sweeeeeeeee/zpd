@@ -1,0 +1,489 @@
+{
+  "inputs": {
+    "name": "latvia/national/2017-18_68/grade11/p2",
+    "arm": "both",
+    "cpu": 7,
+    "reference_sha256": "dfd15a1ab65d854ee50d406f67dc660090b5264c827e66646e3a302ee512b136",
+    "code_sha256": "2902f63224653d01e8c13c2f46eb1669f79e3f4eecd563650299b1acc6904bc8",
+    "protocol_sha256": "91dc4b17cf15c82543cb1d9313a8c4d2c1a51c1757c4e07a25b59a86f6f51d0e"
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "elapsed_s": 13.7483,
+    "export_error": "Expired: ",
+    "ordinary_transcript": null,
+    "goals": [
+      "AO ⟂ BE"
+    ],
+    "assumptions": [
+      "A, C, E are collinear",
+      "AC = AB",
+      "AC ⟂ EH",
+      "H is the midpoint of BC",
+      "O is the midpoint of EH",
+      "∠(AB,BC) = ∠(BC,AC)"
+    ],
+    "nodes": {
+      "AO ⟂ BE": {
+        "expression": "perp a o b e",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AO,HO) = ∠(BE,CE)"
+        ]
+      },
+      "∠(AO,HO) = ∠(BE,CE)": {
+        "expression": "eqangle a o h o b e c e",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r52",
+        "parents": [
+          "A ≠ H",
+          "A ≠ O",
+          "B ≠ C",
+          "B ≠ E",
+          "C ≠ E",
+          "H ≠ O",
+          "▲AHO ≅ ▲BCE"
+        ]
+      },
+      "A ≠ H": {
+        "expression": "diff a h",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A ≠ O": {
+        "expression": "diff a o",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ C": {
+        "expression": "diff b c",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ E": {
+        "expression": "diff b e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "C ≠ E": {
+        "expression": "diff c e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "H ≠ O": {
+        "expression": "diff h o",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲AHO ≅ ▲BCE": {
+        "expression": "simtri a h o b c e",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r62",
+        "parents": [
+          "A ≠ H",
+          "A ≠ O",
+          "B ≠ C",
+          "B ≠ E",
+          "C ≠ E",
+          "H ≠ O",
+          "∠(AH,HO) = ∠(BC,CE)",
+          "AH:BC = HO:CE",
+          "B, C, E are not collinear",
+          "▲AHO has the same orientation as ▲BCE"
+        ]
+      },
+      "∠(AH,HO) = ∠(BC,CE)": {
+        "expression": "eqangle a h h o b c c e",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,AH) = ∠(AH,AC)",
+          "HO ∥ EH",
+          "CE ⟂ EH"
+        ]
+      },
+      "AH:BC = HO:CE": {
+        "expression": "eqratio a h b c h o c e",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AB:BH = CH:CE",
+          "AH:CH = EH:CE",
+          "BC:CH = 2/1",
+          "EH:HO = 2/1"
+        ]
+      },
+      "B, C, E are not collinear": {
+        "expression": "ncoll b c e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲AHO has the same orientation as ▲BCE": {
+        "expression": "sameclock a h o b c e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AB,AH) = ∠(AH,AC)": {
+        "expression": "eqangle a b a h a h a c",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r11",
+        "parents": [
+          "B, C, H are collinear",
+          "AB:AC = BH:CH",
+          "A, B, C are not collinear"
+        ]
+      },
+      "HO ∥ EH": {
+        "expression": "para h o e h",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r82",
+        "parents": [
+          "E, H, O are collinear"
+        ]
+      },
+      "CE ⟂ EH": {
+        "expression": "perp c e e h",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AC ⟂ EH",
+          "CE ⟂ EH"
+        ]
+      },
+      "AB:BH = CH:CE": {
+        "expression": "eqratio a b b h c h c e",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r52",
+        "parents": [
+          "A ≠ B",
+          "A ≠ H",
+          "B ≠ H",
+          "C ≠ E",
+          "C ≠ H",
+          "E ≠ H",
+          "▲ABH ≅ ▲HCE"
+        ]
+      },
+      "AH:CH = EH:CE": {
+        "expression": "eqratio a h c h e h c e",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r52",
+        "parents": [
+          "A ≠ E",
+          "A ≠ H",
+          "C ≠ E",
+          "C ≠ H",
+          "E ≠ H",
+          "▲AEH ≅ ▲HEC"
+        ]
+      },
+      "BC:CH = 2/1": {
+        "expression": "rconst b c c h 2/1",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r51",
+        "parents": [
+          "H is the midpoint of BC"
+        ]
+      },
+      "EH:HO = 2/1": {
+        "expression": "rconst e h h o 2/1",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r51",
+        "parents": [
+          "O is the midpoint of EH"
+        ]
+      },
+      "B, C, H are collinear": {
+        "expression": "coll b c h",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r56",
+        "parents": [
+          "H is the midpoint of BC"
+        ]
+      },
+      "AB:AC = BH:CH": {
+        "expression": "eqratio a b a c b h c h",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AC = AB",
+          "BC:BH = 2/1"
+        ]
+      },
+      "A, B, C are not collinear": {
+        "expression": "ncoll a b c",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "E, H, O are collinear": {
+        "expression": "coll e h o",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r56",
+        "parents": [
+          "O is the midpoint of EH"
+        ]
+      },
+      "AC ⟂ EH": {
+        "expression": "perp a c e h",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A ≠ B": {
+        "expression": "diff a b",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ H": {
+        "expression": "diff b h",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "C ≠ H": {
+        "expression": "diff c h",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "E ≠ H": {
+        "expression": "diff e h",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲ABH ≅ ▲HCE": {
+        "expression": "simtri a b h h c e",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r34",
+        "parents": [
+          "A ≠ B",
+          "A ≠ H",
+          "B ≠ H",
+          "C ≠ E",
+          "C ≠ H",
+          "E ≠ H",
+          "∠(AB,AH) = ∠(CH,EH)",
+          "∠(AH,BH) = ∠(EH,CE)",
+          "C, E, H are not collinear",
+          "▲ABH has the same orientation as ▲CEH"
+        ]
+      },
+      "A ≠ E": {
+        "expression": "diff a e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲AEH ≅ ▲HEC": {
+        "expression": "simtri a e h h e c",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r34",
+        "parents": [
+          "A ≠ E",
+          "A ≠ H",
+          "C ≠ E",
+          "C ≠ H",
+          "E ≠ H",
+          "∠(AE,AH) = ∠(EH,CH)",
+          "∠(AE,EH) = ∠(EH,CE)",
+          "A, E, H are not collinear",
+          "▲AEH has the same orientation as ▲CHE"
+        ]
+      },
+      "H is the midpoint of BC": {
+        "expression": "midp h b c",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "O is the midpoint of EH": {
+        "expression": "midp o e h",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "AC = AB": {
+        "expression": "cong a c a b",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "BC:BH = 2/1": {
+        "expression": "rconst b c b h 2/1",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r51",
+        "parents": [
+          "H is the midpoint of BC"
+        ]
+      },
+      "∠(AB,AH) = ∠(CH,EH)": {
+        "expression": "eqangle a b a h c h e h",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,AH) = ∠(AH,AC)",
+          "∠(AB,BC) = ∠(BC,AC)",
+          "CH ∥ BC",
+          "AC ⟂ EH"
+        ]
+      },
+      "∠(AH,BH) = ∠(EH,CE)": {
+        "expression": "eqangle a h b h e h c e",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,AH) = ∠(AH,AC)",
+          "BH ∥ BC",
+          "AC ⟂ EH",
+          "CE ⟂ EH"
+        ]
+      },
+      "C, E, H are not collinear": {
+        "expression": "ncoll c e h",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲ABH has the same orientation as ▲CEH": {
+        "expression": "sameclock a b h c e h",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AE,AH) = ∠(EH,CH)": {
+        "expression": "eqangle a e a h e h c h",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,AH) = ∠(AH,AC)",
+          "CH ∥ BC",
+          "AC ⟂ EH",
+          "AE ⟂ EH"
+        ]
+      },
+      "∠(AE,EH) = ∠(EH,CE)": {
+        "expression": "eqangle a e e h e h c e",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AC ⟂ EH",
+          "AE ⟂ EH",
+          "CE ⟂ EH"
+        ]
+      },
+      "A, E, H are not collinear": {
+        "expression": "ncoll a e h",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲AEH has the same orientation as ▲CHE": {
+        "expression": "sameclock a e h c h e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AB,BC) = ∠(BC,AC)": {
+        "expression": "eqangle a b b c b c a c",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "CH ∥ BC": {
+        "expression": "para c h b c",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r82",
+        "parents": [
+          "B, C, H are collinear"
+        ]
+      },
+      "BH ∥ BC": {
+        "expression": "para b h b c",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r82",
+        "parents": [
+          "B, C, H are collinear"
+        ]
+      },
+      "AE ⟂ EH": {
+        "expression": "perp a e e h",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AC ⟂ EH",
+          "AE ⟂ EH"
+        ]
+      }
+    },
+    "cycles": [
+      [
+        "CE ⟂ EH"
+      ],
+      [
+        "AE ⟂ EH"
+      ]
+    ],
+    "extraction": "complete"
+  },
+  "peak_mib": 219.96
+}
