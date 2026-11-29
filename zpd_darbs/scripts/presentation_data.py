@@ -8,22 +8,17 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     result = json.loads((ROOT / "results/local-cpu/summary.json").read_text())
     scan = json.loads((ROOT / "results/latvia-domains/completed/summary.json").read_text())
-    ar = result["latvia_paired_ar"]
     model = result["completed_training"]
     cohorts = result["imo_student_scores"]
     chiang_mai = next(item for item in cohorts["editions"] if item["year"] == 2015)
     scores = {item["number"]: item["total"] / chiang_mai["contestants"] for item in chiang_mai["items"]}
-    steps = ar["original_appendix_steps"].values()
-    checked = sum(sum(group.values()) for group in steps)
-    explicit = sum(group["follows"] for group in steps)
-    reconstructed = sum(ar["restored_by_construction_equations"].values())
-    audit = ROOT / "results/latvia-domains/paired-ar/context-followup"
-    context = json.loads((audit / "results.json").read_text())["outcomes"]
-    earlier = sum(count for group in context.values() for kind, count in group.items() if kind != "needs_context")
-    detailed = json.loads((audit / "construction-audit/results.json").read_text())["outcomes"]
-    additional = reconstructed + earlier + detailed["geometry_identity"] + detailed["integer_lattice"]
-    if explicit + additional + detailed["branch_only"] != checked:
-        raise ValueError("The proof-step audit categories do not cover the original steps")
+    audit = json.loads((ROOT / "results/latvia-domains/printed-ar-audit/verdicts.json").read_text())
+    counts = audit["counts"]
+    checked = sum(counts.values())
+    explicit = counts["displayed_equations"]
+    additional = counts["expanded_equations"] + counts["construction_identity"]
+    if checked != sum(len(r["outcomes"]) for r in audit["records"].values()):
+        raise ValueError("The step totals differ from the individual historical verdicts")
     status = result["translations"]
     values = {
         "Candidates": sum(status.values()), "Cases": scan["problems"], "Runs": scan["runs"],
@@ -34,7 +29,7 @@ def main():
         "ImoTried": result["proofs"]["imo"]["small_final"]["tested"],
         "ImoWon": result["proofs"]["imo"]["small_final"]["proved"],
         "Steps": checked, "Explicit": explicit, "WithContext": additional,
-        "BranchOnly": detailed["branch_only"], "Transcripts": ar["selected"],
+        "BranchOnly": counts["branch_counterexample"], "Transcripts": audit["n_records"],
         "Cohorts": len(cohorts["editions"]), "Higher": cohorts["comparisons"]["proved_higher"],
         "ImoParticipants": chiang_mai["contestants"],
         "ImoThreeMean": f"{scores[3]:.2f}".replace(".", ","),

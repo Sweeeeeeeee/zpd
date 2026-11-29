@@ -74,3 +74,7 @@ python -m bench.latvia.segment_study /tmp/latvia-segment-proofs.json --deduction
 ## Source and geometry follow-ups
 
 A directed line-angle translation admits a 120° ray angle that falsifies two goals in a successful frozen entry. A separate 1978 translator note incorrectly rejected a generalization that the organizer proves by homothety. Both corrections preserve the historical run inputs. [Ray-angle counterexample](../latvia-domains/paired-ar/context-followup/construction-audit/) · [1978 midpoint generalization](national-1978-midpoints.md) · [Matched student-score studies](official-scores/)
+
+## Ten flagged translations and the complete pilot
+
+Source comparisons, exact checks and fresh guarded drawings produced three qualified candidates and seven exclusions for a prospective whole-problem benchmark. All ten pilot texts also received an AI-assisted comparison with the official source. Of 1,222 built drawings, 758 satisfied the recorded source guards and distinctness conditions. All 1,222 satisfied their encoded goals. [Decisions and pilot by item](translation-adjudication/)

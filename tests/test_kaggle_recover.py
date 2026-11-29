@@ -206,3 +206,26 @@ def test_cpu_ag1_archive_keeps_device_and_problem_identity(tmp_path):
     recovery.validate_archive(archive_path, plan_path)
     with pytest.raises(recovery.RecoveryError):
         recovery.validate_archive(archive_path, recovery.PILOT_PLAN)
+
+
+def test_hosted_ag1_verifier_requires_both_model_assets():
+    from bench.verify_hosted_comparison import ROOT, load, validate_report
+
+    plan = load(ROOT / "kaggle/cloud_ag1_pilot_plan.json")
+    report = load(ROOT / "results/compare-cloud/ag1-cpu/full.json")
+    del report["inputs"]["file_sha256"]["models/ag1/ag_ckpt_vocab/geometry.757.model"]
+    with pytest.raises(ValueError, match="required model asset"):
+        validate_report(plan, "ag1-cpu", "full", report, False)
+
+
+def test_checkout_only_verifier_detects_a_raw_member_change(tmp_path):
+    from shutil import copyfile
+    from bench.verify_hosted_comparison import ROOT, verify
+
+    for path in (ROOT / "results/compare-cloud/ag1-cpu").glob("*.json"):
+        copyfile(path, tmp_path / path.name)
+    verify("ag1-cpu", None, tmp_path, False, published_only=True)
+    raw = tmp_path / "circles.json"
+    raw.write_bytes(raw.read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="Verified summary"):
+        verify("ag1-cpu", None, tmp_path, False, published_only=True)
