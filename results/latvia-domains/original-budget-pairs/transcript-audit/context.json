@@ -1,0 +1,753 @@
+{
+  "latvia/national/1998-99_49/grade12/p2": {
+    "357750588ef903568b07bb8173d48c7635df0025c46ed8a9a51ce56261a423e6": {
+      "direct": [
+        {
+          "step": 0,
+          "label": "0",
+          "goal": "AO₂ = O₂Z",
+          "premises": [
+            "AO₂ = BO₂",
+            "O₂T = O₂Z"
+          ],
+          "premise_labels": [
+            "C2",
+            "C3"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 4,
+          "label": "4",
+          "goal": "∠(AT,AZ) = ∠(MO₂,O₂Z)",
+          "premises": [
+            "∠(AO₂,AT) = ∠(AT,O₂T)",
+            "∠(AO₂,AZ) = ∠(AZ,O₂Z)"
+          ],
+          "premise_labels": [
+            "2",
+            "3"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 6,
+          "label": "6",
+          "goal": "BO₁ = O₁X",
+          "premises": [
+            "AO₁ = O₁X"
+          ],
+          "premise_labels": [
+            "C5"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 11,
+          "label": "11",
+          "goal": "O₁Y = BO₁",
+          "premises": [
+            "O₁Y = O₁X"
+          ],
+          "premise_labels": [
+            "C6"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 14,
+          "label": "14",
+          "goal": "∠(BX,BY) = ∠(O₁X,MO₁)",
+          "premises": [
+            "∠(AB,AO₁) = ∠(BO₁,AB)",
+            "∠(AO₁,AX) = ∠(AX,O₁X)",
+            "∠(BO₁,BX) = ∠(BX,O₁X)",
+            "∠(BO₁,BY) = ∠(BY,O₁Y)",
+            "∠(O₁X,XY) = ∠(XY,O₁Y)"
+          ],
+          "premise_labels": [
+            "8",
+            "9",
+            "10",
+            "12",
+            "13"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 18,
+          "label": "18",
+          "goal": "XY = TZ",
+          "premises": [
+            "MT:MX = TZ:XY"
+          ],
+          "premise_labels": [
+            "17"
+          ],
+          "status": "outside_span",
+          "weights": null
+        }
+      ],
+      "context": {
+        "steps": [
+          {
+            "step": 0,
+            "goal": "AO₂ = O₂Z",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "O₂T = O₂Z",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "AO₂ = O₂T",
+                "origin": "J20 cong a o2 o2 t",
+                "weight": "1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 4,
+            "goal": "∠(AT,AZ) = ∠(MO₂,O₂Z)",
+            "status": "requires_angle_branch",
+            "support": null,
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 6,
+            "goal": "BO₁ = O₁X",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "AO₁ = O₁X",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "AO₁ = BO₁",
+                "origin": "J3 cong a o1 b o1",
+                "weight": "-1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 11,
+            "goal": "O₁Y = BO₁",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "O₁Y = O₁X",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "AO₁ = BO₁",
+                "origin": "J3 cong a o1 b o1",
+                "weight": "1"
+              },
+              {
+                "equation": "AO₁ = O₁X",
+                "origin": "J11 cong a o1 o1 x",
+                "weight": "-1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 14,
+            "goal": "∠(BX,BY) = ∠(O₁X,MO₁)",
+            "status": "requires_angle_branch",
+            "support": null,
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 18,
+            "goal": "XY = TZ",
+            "status": "outside_span",
+            "support": null,
+            "period": null,
+            "prior": "outside_span"
+          }
+        ],
+        "source": {
+          "J1": {
+            "predicate": "O₁ ≠ O₂",
+            "clause": 4,
+            "constructor": "reflect b a o1 o2",
+            "primitive": "diff o1 o2"
+          },
+          "J2": {
+            "predicate": "A, O₁, O₂ are not collinear",
+            "clause": 4,
+            "constructor": "reflect b a o1 o2",
+            "primitive": "ncoll a o1 o2"
+          },
+          "J3": {
+            "predicate": "AO₁ = BO₁",
+            "clause": 4,
+            "constructor": "reflect b a o1 o2",
+            "primitive": "cong a o1 b o1"
+          },
+          "J4": {
+            "predicate": "AO₂ = BO₂",
+            "clause": 4,
+            "constructor": "reflect b a o1 o2",
+            "primitive": "cong a o2 b o2"
+          },
+          "J5": {
+            "predicate": "AB ⟂ O₁O₂",
+            "clause": 4,
+            "constructor": "reflect b a o1 o2",
+            "primitive": "perp a b o1 o2"
+          },
+          "J6": {
+            "predicate": "A ≠ B",
+            "clause": 5,
+            "constructor": "on_line m a b",
+            "primitive": "diff a b"
+          },
+          "J7": {
+            "predicate": "A, B, M are collinear",
+            "clause": 5,
+            "constructor": "on_line m a b",
+            "primitive": "coll a b m"
+          },
+          "J8": {
+            "predicate": "M ≠ O₁",
+            "clause": 6,
+            "constructor": "on_tline x m o1 m",
+            "primitive": "diff m o1"
+          },
+          "J9": {
+            "predicate": "MO₁ ⟂ MX",
+            "clause": 6,
+            "constructor": "on_tline x m o1 m",
+            "primitive": "perp m o1 m x"
+          },
+          "J10": {
+            "predicate": "A ≠ O₁",
+            "clause": 6,
+            "constructor": "on_circle x o1 a",
+            "primitive": "diff a o1"
+          },
+          "J11": {
+            "predicate": "AO₁ = O₁X",
+            "clause": 6,
+            "constructor": "on_circle x o1 a",
+            "primitive": "cong a o1 o1 x"
+          },
+          "J12": {
+            "predicate": "M ≠ X",
+            "clause": 7,
+            "constructor": "intersection_lc y m o1 x",
+            "primitive": "diff m x"
+          },
+          "J13": {
+            "predicate": "O₁ ≠ X",
+            "clause": 7,
+            "constructor": "intersection_lc y m o1 x",
+            "primitive": "diff o1 x"
+          },
+          "J14": {
+            "predicate": "MX ⟂̸ O₁X",
+            "clause": 7,
+            "constructor": "intersection_lc y m o1 x",
+            "primitive": "nperp m x o1 x"
+          },
+          "J15": {
+            "predicate": "M, X, Y are collinear",
+            "clause": 7,
+            "constructor": "intersection_lc y m o1 x",
+            "primitive": "coll m x y"
+          },
+          "J16": {
+            "predicate": "O₁X = O₁Y",
+            "clause": 7,
+            "constructor": "intersection_lc y m o1 x",
+            "primitive": "cong o1 x o1 y"
+          },
+          "J17": {
+            "predicate": "M ≠ O₂",
+            "clause": 8,
+            "constructor": "on_tline t m o2 m",
+            "primitive": "diff m o2"
+          },
+          "J18": {
+            "predicate": "MO₂ ⟂ MT",
+            "clause": 8,
+            "constructor": "on_tline t m o2 m",
+            "primitive": "perp m o2 m t"
+          },
+          "J19": {
+            "predicate": "A ≠ O₂",
+            "clause": 8,
+            "constructor": "on_circle t o2 a",
+            "primitive": "diff a o2"
+          },
+          "J20": {
+            "predicate": "AO₂ = O₂T",
+            "clause": 8,
+            "constructor": "on_circle t o2 a",
+            "primitive": "cong a o2 o2 t"
+          },
+          "J21": {
+            "predicate": "M ≠ T",
+            "clause": 9,
+            "constructor": "intersection_lc z m o2 t",
+            "primitive": "diff m t"
+          },
+          "J22": {
+            "predicate": "O₂ ≠ T",
+            "clause": 9,
+            "constructor": "intersection_lc z m o2 t",
+            "primitive": "diff o2 t"
+          },
+          "J23": {
+            "predicate": "MT ⟂̸ O₂T",
+            "clause": 9,
+            "constructor": "intersection_lc z m o2 t",
+            "primitive": "nperp m t o2 t"
+          },
+          "J24": {
+            "predicate": "M, T, Z are collinear",
+            "clause": 9,
+            "constructor": "intersection_lc z m o2 t",
+            "primitive": "coll m t z"
+          },
+          "J25": {
+            "predicate": "O₂T = O₂Z",
+            "clause": 9,
+            "constructor": "intersection_lc z m o2 t",
+            "primitive": "cong o2 t o2 z"
+          }
+        }
+      }
+    }
+  },
+  "latvia/national/2001-02_52/grade12/p4": {
+    "6b36f00d3791b5f1af1c2c9b0d5133d4553a74d8a1ef4387741fbed99fb7bd06": {
+      "direct": [
+        {
+          "step": 0,
+          "label": "0",
+          "goal": "∠(AB,A₁B) = ∠(BC₁,BC)",
+          "premises": [
+            "∠(AB,AC₁) = 2pi/3",
+            "∠(AB,BC₁) = 1pi/3",
+            "∠(BC,A₁B) = 2pi/3"
+          ],
+          "premise_labels": [
+            "C0",
+            "C1",
+            "C2"
+          ],
+          "status": "certified",
+          "weights": {
+            "1": "1",
+            "2": "1",
+            "whole_pi": "1"
+          }
+        },
+        {
+          "step": 1,
+          "label": "1",
+          "goal": "∠(AB,AC₁) = ∠(A₁B,A₁C)",
+          "premises": [
+            "∠(AB,AC₁) = 2pi/3",
+            "∠(BC,A₁C) = 1pi/3"
+          ],
+          "premise_labels": [
+            "C0",
+            "C3"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 2,
+          "label": "2",
+          "goal": "∠(AB,BC₁) = ∠(A₁B,BC)",
+          "premises": [
+            "∠(AB,AC₁) = 2pi/3",
+            "∠(AB,BC₁) = 1pi/3",
+            "∠(BC,A₁B) = 2pi/3"
+          ],
+          "premise_labels": [
+            "C0",
+            "C1",
+            "C2"
+          ],
+          "status": "certified",
+          "weights": {
+            "1": "1",
+            "2": "1",
+            "whole_pi": "1"
+          }
+        },
+        {
+          "step": 7,
+          "label": "7",
+          "goal": "∠(AB,AB₁) = ∠(AC₁,AC)",
+          "premises": [
+            "∠(AB,AC₁) = 2pi/3",
+            "∠(AC,AB₁) = 1pi/3"
+          ],
+          "premise_labels": [
+            "C0",
+            "C4"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "1",
+            "1": "1",
+            "whole_pi": "1"
+          }
+        },
+        {
+          "step": 8,
+          "label": "8",
+          "goal": "∠(AB,AC₁) = ∠(AB₁,AC)",
+          "premises": [
+            "∠(AB,AC₁) = 2pi/3",
+            "∠(AC,AB₁) = 1pi/3"
+          ],
+          "premise_labels": [
+            "C0",
+            "C4"
+          ],
+          "status": "certified",
+          "weights": {
+            "0": "1",
+            "1": "1",
+            "whole_pi": "1"
+          }
+        },
+        {
+          "step": 9,
+          "label": "9",
+          "goal": "∠(AB,BC₁) = ∠(AB₁,B₁C)",
+          "premises": [
+            "∠(AB,AC₁) = 2pi/3",
+            "∠(AB,BC₁) = 1pi/3",
+            "∠(AC,AB₁) = 1pi/3",
+            "∠(AC,B₁C) = 2pi/3"
+          ],
+          "premise_labels": [
+            "C0",
+            "C1",
+            "C4",
+            "C5"
+          ],
+          "status": "certified",
+          "weights": {
+            "1": "1",
+            "2": "1",
+            "3": "-1"
+          }
+        },
+        {
+          "step": 16,
+          "label": "16",
+          "goal": "∠(AC₁,AS) = ∠(BC₁,BS)",
+          "premises": [
+            "∠(AB,BC₁) = 1pi/3",
+            "∠(AB₁,BB₁) = ∠(AC,CC₁)",
+            "AS ∥ AA₁",
+            "BS ∥ BB₁"
+          ],
+          "premise_labels": [
+            "C1",
+            "13",
+            "14",
+            "15"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 19,
+          "label": "19",
+          "goal": "CC₁ ∥ C₁S",
+          "premises": [
+            "∠(AA₁,A₁B) = ∠(CC₁,BC)",
+            "∠(AB,AS) = ∠(BC₁,C₁S)"
+          ],
+          "premise_labels": [
+            "6",
+            "18"
+          ],
+          "status": "outside_span",
+          "weights": null
+        },
+        {
+          "step": 22,
+          "label": "22",
+          "goal": "∠(AB₁,AC) = ∠(AS,B₁S)",
+          "premises": [
+            "∠(AC,AB₁) = 1pi/3",
+            "∠(AB₁,BB₁) = ∠(AC,CC₁)",
+            "AS ∥ AA₁",
+            "B₁S ∥ BB₁"
+          ],
+          "premise_labels": [
+            "C4",
+            "13",
+            "14",
+            "21"
+          ],
+          "status": "outside_span",
+          "weights": null
+        }
+      ],
+      "context": {
+        "steps": [
+          {
+            "step": 1,
+            "goal": "∠(AB,AC₁) = ∠(A₁B,A₁C)",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "∠(AB,AC₁) = 2pi/3",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(BC,A₁C) = 1pi/3",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(AB,BC₁) = 1pi/3",
+                "origin": "J10 aconst a b b c1 1pi/3",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(AB,A₁B) = ∠(BC₁,BC)",
+                "origin": "step 0",
+                "weight": "1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 16,
+            "goal": "∠(AC₁,AS) = ∠(BC₁,BS)",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "∠(AB,BC₁) = 1pi/3",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(AB₁,BB₁) = ∠(AC,CC₁)",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "AS ∥ AA₁",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "BS ∥ BB₁",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(AC,AB₁) = 1pi/3",
+                "origin": "J4 aconst a c a b1 1pi/3",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(BC,A₁B) = 2pi/3",
+                "origin": "J8 aconst b c a1 b 2pi/3",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(AB,AC₁) = 2pi/3",
+                "origin": "J9 aconst a b a c1 2pi/3",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(AA₁,A₁B) = ∠(CC₁,BC)",
+                "origin": "step 6",
+                "weight": "-1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 19,
+            "goal": "CC₁ ∥ C₁S",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "∠(AA₁,A₁B) = ∠(CC₁,BC)",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "∠(AB,AS) = ∠(BC₁,C₁S)",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "AA₁ ∥ AS",
+                "origin": "J12 coll a a1 s (collinearity)",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(AB,A₁B) = ∠(BC₁,BC)",
+                "origin": "step 0",
+                "weight": "1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          },
+          {
+            "step": 22,
+            "goal": "∠(AB₁,AC) = ∠(AS,B₁S)",
+            "status": "certified",
+            "support": [
+              {
+                "equation": "∠(AC,AB₁) = 1pi/3",
+                "origin": "cited",
+                "weight": "-2"
+              },
+              {
+                "equation": "∠(AB₁,BB₁) = ∠(AC,CC₁)",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "AS ∥ AA₁",
+                "origin": "cited",
+                "weight": "-1"
+              },
+              {
+                "equation": "B₁S ∥ BB₁",
+                "origin": "cited",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(BC,A₁B) = 2pi/3",
+                "origin": "J8 aconst b c a1 b 2pi/3",
+                "weight": "1"
+              },
+              {
+                "equation": "∠(AA₁,A₁B) = ∠(CC₁,BC)",
+                "origin": "step 6",
+                "weight": "-1"
+              }
+            ],
+            "period": null,
+            "prior": "outside_span"
+          }
+        ],
+        "source": {
+          "J1": {
+            "predicate": "A ≠ B",
+            "clause": 2,
+            "constructor": "on_line c a b",
+            "primitive": "diff a b"
+          },
+          "J2": {
+            "predicate": "A, B, C are collinear",
+            "clause": 2,
+            "constructor": "on_line c a b",
+            "primitive": "coll a b c"
+          },
+          "J3": {
+            "predicate": "A ≠ C",
+            "clause": 3,
+            "constructor": "s_angle c a b1 60o",
+            "primitive": "diff a c"
+          },
+          "J4": {
+            "predicate": "∠(AC,AB₁) = 1pi/3",
+            "clause": 3,
+            "constructor": "s_angle c a b1 60o",
+            "primitive": "aconst a c a b1 1pi/3"
+          },
+          "J5": {
+            "predicate": "∠(AC,B₁C) = 2pi/3",
+            "clause": 3,
+            "constructor": "s_angle a c b1 120o",
+            "primitive": "aconst a c b1 c 2pi/3"
+          },
+          "J6": {
+            "predicate": "B ≠ C",
+            "clause": 4,
+            "constructor": "s_angle b c a1 60o",
+            "primitive": "diff b c"
+          },
+          "J7": {
+            "predicate": "∠(BC,A₁C) = 1pi/3",
+            "clause": 4,
+            "constructor": "s_angle b c a1 60o",
+            "primitive": "aconst b c a1 c 1pi/3"
+          },
+          "J8": {
+            "predicate": "∠(BC,A₁B) = 2pi/3",
+            "clause": 4,
+            "constructor": "s_angle c b a1 120o",
+            "primitive": "aconst b c a1 b 2pi/3"
+          },
+          "J9": {
+            "predicate": "∠(AB,AC₁) = 2pi/3",
+            "clause": 5,
+            "constructor": "s_angle b a c1 120o",
+            "primitive": "aconst a b a c1 2pi/3"
+          },
+          "J10": {
+            "predicate": "∠(AB,BC₁) = 1pi/3",
+            "clause": 5,
+            "constructor": "s_angle a b c1 60o",
+            "primitive": "aconst a b b c1 1pi/3"
+          },
+          "J11": {
+            "predicate": "A ≠ A₁",
+            "clause": 6,
+            "constructor": "on_line s a a1",
+            "primitive": "diff a a1"
+          },
+          "J12": {
+            "predicate": "A, A₁, S are collinear",
+            "clause": 6,
+            "constructor": "on_line s a a1",
+            "primitive": "coll a a1 s"
+          },
+          "J13": {
+            "predicate": "B ≠ B₁",
+            "clause": 6,
+            "constructor": "on_line s b b1",
+            "primitive": "diff b b1"
+          },
+          "J14": {
+            "predicate": "B, B₁, S are collinear",
+            "clause": 6,
+            "constructor": "on_line s b b1",
+            "primitive": "coll b b1 s"
+          }
+        }
+      }
+    }
+  }
+}
