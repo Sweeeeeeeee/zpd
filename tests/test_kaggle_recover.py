@@ -182,3 +182,27 @@ def test_download_only_publishes_valid_signed_output(tmp_path, benchmark_output,
     assert recovery.download(location, destination) == "saved"
     assert destination.read_bytes() == raw
     assert recovery.download(location, destination) == "already_saved"
+
+
+def test_cpu_ag1_archive_keeps_device_and_problem_identity(tmp_path):
+    plan_path = recovery.ROOT / "kaggle/cloud_ag1_pilot_plan.json"
+    plan = json.loads(plan_path.read_text())
+    name = plan["problem_ids"][0]
+    receipt = tmp_path / "receipt.json"
+    receipt.write_text(json.dumps({"job": "owner/cpu-study", "version": 3, "archive": plan["archive"]}))
+    assert recovery.job_reference(None, None, receipt, plan["archive"]) == ("owner", "cpu-study", 3)
+    with pytest.raises(recovery.RecoveryError):
+        recovery.job_reference(None, None, receipt)
+
+    manifest = {"plan": plan, "status": "time_limit_paused", "completed_domains": [],
+                "measured_cells": {"deduction": 1, "ag1": 1}}
+    measured = {"solved": False, "proof": None, "failure_reason": "time limit (60s)"}
+    report = {"inputs": {"domain": "full", "problem_ids": plan["problem_ids"]},
+              "rows": {json.dumps([name, policy]): measured for policy in ("ddar", "ag1")}}
+    archive_path = tmp_path / plan["archive"]
+    with ZipFile(archive_path, "w") as archive:
+        archive.writestr("zpd-results-cpu/benchmark-manifest.json", json.dumps(manifest))
+        archive.writestr("zpd-results-cpu/comparison/full.partial.json", json.dumps(report))
+    recovery.validate_archive(archive_path, plan_path)
+    with pytest.raises(recovery.RecoveryError):
+        recovery.validate_archive(archive_path, recovery.PILOT_PLAN)

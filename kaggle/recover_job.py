@@ -28,12 +28,12 @@ class RecoveryError(Exception):
     pass
 
 
-def job_reference(slug, job_version, receipt):
+def job_reference(slug, job_version, receipt, archive_name=ARCHIVE):
     if slug is None:
         if not receipt.is_file():
             raise RecoveryError(f"Supply an owner/notebook slug or the ignored .kaggle/{receipt.name} receipt.")
         saved = json.loads(receipt.read_text())
-        if not isinstance(saved, dict) or saved.get("archive", ARCHIVE) != ARCHIVE:
+        if not isinstance(saved, dict) or saved.get("archive", archive_name) != archive_name:
             raise RecoveryError("The receipt does not identify the benchmark archive.")
         slug = saved.get("job")
         if job_version is None:
@@ -90,12 +90,12 @@ def bind(request, job):
     return request
 
 
-def archive_url(service, request):
+def archive_url(service, request, archive_name=ARCHIVE):
     request.page_size = 100
     seen = set()
     while True:
         response = service.list_kernel_session_output(request)
-        matches = [item.url for item in response.files or [] if item and item.file_name == ARCHIVE]
+        matches = [item.url for item in response.files or [] if item and item.file_name == archive_name]
         if len(matches) == 1:
             return matches[0]
         if len(matches) > 1:
@@ -109,7 +109,11 @@ def archive_url(service, request):
 
 
 def validate_archive(path, plan_path=PLAN):
-    root = "zpd-results-cuda/"
+    plan = json.loads(plan_path.read_text())
+    device = plan["device"]
+    if device not in {"cpu", "cuda"} or plan["archive"] != f"zpd-results-{device}.zip":
+        raise RecoveryError("Unexpected benchmark device or archive name.")
+    root = f"zpd-results-{device}/"
     manifest = root + "benchmark-manifest.json"
     allowed = {manifest}
     for domain in ("full", "circles", "no_similarity"):
@@ -125,7 +129,7 @@ def validate_archive(path, plan_path=PLAN):
         try:
             # Read every permitted member so ZipFile verifies its CRC.
             documents = {name: json.loads(archive.read(name)) for name in names}
-            validate_counts(documents.pop(manifest), documents, root, json.loads(plan_path.read_text()))
+            validate_counts(documents.pop(manifest), documents, root, plan)
         except (BadZipFile, TypeError, ValueError, KeyError, AttributeError):
             raise RecoveryError("The benchmark ZIP has invalid JSON or inconsistent measurement counts.") from None
 
@@ -227,6 +231,9 @@ def recover(job, download_requested, local_directory, plan_path=PLAN):
         ApiGetKernelSessionStatusRequest, ApiListKernelSessionOutputRequest,
     )
 
+    archive_name = json.loads(plan_path.read_text())["archive"]
+    if archive_name not in {"zpd-results-cpu.zip", ARCHIVE}:
+        raise RecoveryError("Unexpected archive name.")
     credential = local_directory / "access_token"
     if credential.resolve() != credential or not credential.is_file():
         raise RecoveryError("The repository .kaggle/access_token file is required.")
@@ -241,14 +248,14 @@ def recover(job, download_requested, local_directory, plan_path=PLAN):
         if not download_requested or state != "COMPLETE":
             return
         owner, name, job_version = job
-        target = local_directory / "outputs" / owner / name / f"v{job_version}" / ARCHIVE
+        target = local_directory / "outputs" / owner / name / f"v{job_version}" / archive_name
         if not target.resolve().is_relative_to(local_directory):
             raise RecoveryError("The local archive destination escapes the ignored output directory.")
         if target.exists():
             validate_archive(target, plan_path)
             print(json.dumps({"archive": "already_saved"}))
             return
-        location = archive_url(service, bind(ApiListKernelSessionOutputRequest(), job))
+        location = archive_url(service, bind(ApiListKernelSessionOutputRequest(), job), archive_name)
     print(json.dumps({"archive": download(location, target, plan_path)}))
 
 
@@ -257,13 +264,30 @@ def main():
     parser.add_argument("job", nargs="?", help="owner/notebook, or use the saved local receipt")
     parser.add_argument("--version", type=int, help="Kaggle notebook version")
     parser.add_argument("--download", action="store_true", help="save the known archive after completion")
-    parser.add_argument("--pilot", action="store_true", help="use the four-case external pilot plan and receipt")
+    pilots = parser.add_mutually_exclusive_group()
+    pilots.add_argument("--cpu-large-sixty", action="store_true", help="use the larger-model 60-case CPU plan and receipt")
+    pilots.add_argument("--cpu-sixty", action="store_true", help="use the 60-case parallel CPU benchmark plan and receipt")
+    pilots.add_argument("--ag1-pilot", action="store_true", help="use the private CPU AG1 pilot plan and receipt")
+    pilots.add_argument("--memory-pilot", action="store_true", help="use the larger-memory pilot plan and receipt")
+    pilots.add_argument("--pilot", action="store_true", help="use the four-case external pilot plan and receipt")
     args = parser.parse_args()
     local_directory = ROOT / ".kaggle"
     plan_path = PILOT_PLAN if args.pilot else PLAN
     receipt = local_directory / ("external-pilot-job.json" if args.pilot else "jobs.json")
+    if args.memory_pilot:
+        plan_path = ROOT / "kaggle/cloud_memory_pilot_plan.json"
+        receipt = local_directory / "memory-pilot-job.json"
+    if args.cpu_large_sixty:
+        plan_path = ROOT / "kaggle/cloud_cpu_large_sixty_plan.json"
+        receipt = local_directory / "cpu-large-sixty-job.json"
+    if args.cpu_sixty:
+        plan_path = ROOT / "kaggle/cloud_cpu_sixty_plan.json"
+        receipt = local_directory / "cpu-sixty-job.json"
+    if args.ag1_pilot:
+        plan_path = ROOT / "kaggle/cloud_ag1_pilot_plan.json"
+        receipt = local_directory / "ag1-pilot-job.json"
     try:
-        job = job_reference(args.job, args.version, receipt)
+        job = job_reference(args.job, args.version, receipt, json.loads(plan_path.read_text())["archive"])
         if args.download and job[2] is None:
             raise RecoveryError("Supply an exact notebook version when saving a benchmark archive.")
         recover(job, args.download, local_directory, plan_path)
