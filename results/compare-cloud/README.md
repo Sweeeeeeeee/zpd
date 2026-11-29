@@ -33,3 +33,11 @@ The archived JSON members preserve the downloaded bytes. The checks reconciled t
 ```
 
 The recovery utility selects the saved pilot version from its private local receipt. It validates the archive against the exact pilot plan and case IDs, checks each ZIP member's CRC, and reconciles the declared cell counts with the complete or partial domain records. [Recovery setup](../../kaggle/README.md#recover-a-hosted-benchmark-after-reboot)
+
+## AlphaGeometry CPU comparison and sixty-case extensions
+
+A separate private CPU run completed all four problems in all three domains with AlphaGeometry. Its 12 deduction controls agreed with the local stop reasons. All model attempts finished loading, eleven reached the search time limit and one exceeded its host memory cap. [AlphaGeometry CPU measurements](ag1-cpu/)
+
+The subsequent hosted CPU studies use all 60 fixed JGEX cases. One runs the two SmolLM2 models, the other runs GenesisGeo followed by the two Qwen models. Each measures its own initial deduction controls. Each can save a partial archive when its time window ends. Hardware, engine and per-process limits are recorded for each host. [SmolLM2 plan](../../kaggle/cloud_cpu_sixty_plan.json) · [GenesisGeo and Qwen plan](../../kaggle/cloud_cpu_large_sixty_plan.json) · [Local six-model comparison](../compare-external/jgex-sixty/)
+
+The higher-host-memory GPU repeat was still queued after its latest permissible start. Its submitted code contains the verified late-start exit. It adds zero measurements. [Allocation and plan](memory-pilot/)
