@@ -1,0 +1,573 @@
+{
+  "inputs": {
+    "driver_sha256": "770582034b85beb130e175ed5a346b5018c08b27f2720b6bb56b436674a2b169",
+    "protocol_sha256": "c991461f2c6528eefd6451d5d6ba83f211d9c1625aace8bf8483d318e509c92d",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/national/1988-89_39/grade08/p3",
+    "cpu": 10,
+    "repeat": 1,
+    "augmented": true,
+    "input_sha256": "6c55094c183df10d0f4c78ad85f2ae1013a4fc38b07e50ea8e9af8863686f7eb",
+    "native_record_sha256": "c27ca52ef6ff82571ce25dc37ec168a6227530a3089ea14313d7aa2fbf69341e",
+    "native_proof_sha256": "ea2565ee573708872b09ecf4580b778916295635e0ba991b8e97774f9f4e3707"
+  },
+  "result": {
+    "outcome": "no_transcript",
+    "native_steps": 33,
+    "checked_steps": 29,
+    "checked_rule_steps": 19,
+    "guidance_s": 0.383,
+    "extraction_s": 0.0,
+    "initial_facts": 11,
+    "final_facts": 47,
+    "goal": false,
+    "proof": null,
+    "extraction_error": "TypeError: unhashable type: 'LineMerge'",
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "coll a b m",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "m",
+            "A": "a",
+            "B": "b"
+          },
+          "candidates": 5,
+          "premises": [
+            "M is the midpoint of AB"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "para a m a b",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "a",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, M are collinear"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "coll a d n",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "n",
+            "A": "a",
+            "B": "d"
+          },
+          "candidates": 5,
+          "premises": [
+            "N is the midpoint of AD"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "para a n a d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "n",
+            "B": "a",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, D, N are collinear"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a d a m a n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "rconst a b a m 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "m",
+            "A": "a",
+            "B": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "M is the midpoint of AB"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "rconst a d a n 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "n",
+            "A": "a",
+            "B": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "N is the midpoint of AD"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a d a m a n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "simtri a b d a m n",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "C": "d",
+            "P": "m",
+            "Q": "a",
+            "R": "n"
+          },
+          "candidates": 5,
+          "premises": [
+            "A ≠ B",
+            "A ≠ D",
+            "A ≠ M",
+            "A ≠ N",
+            "A, B, D are not collinear",
+            "AB:AD = AM:AN",
+            "B ≠ D",
+            "M ≠ N",
+            "∠(AB,AD) = ∠(AM,AN)",
+            "▲ABD has the same orientation as ▲AMN"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b d a m m n",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "a",
+            "C": "d",
+            "Q": "m",
+            "P": "a",
+            "R": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ D",
+            "A ≠ M",
+            "A ≠ N",
+            "B ≠ D",
+            "M ≠ N",
+            "▲ABD ≅ ▲AMN"
+          ]
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "coll a c e",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "e",
+            "A": "a",
+            "B": "c"
+          },
+          "candidates": 5,
+          "premises": [
+            "E is the midpoint of AC"
+          ]
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "para a c a e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, E are collinear"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "para a e c e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "e",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, E are collinear"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a c a m a e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "rconst a c a e 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "e",
+            "A": "a",
+            "B": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "E is the midpoint of AC"
+          ]
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a c a m a e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "simtri a b c a m e",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "C": "c",
+            "P": "m",
+            "Q": "a",
+            "R": "e"
+          },
+          "candidates": 5,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ E",
+            "A ≠ M",
+            "A, B, C are not collinear",
+            "AB:AC = AM:AE",
+            "B ≠ C",
+            "E ≠ M",
+            "∠(AB,AC) = ∠(AM,AE)",
+            "▲ABC has the same orientation as ▲AME"
+          ]
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b c a m e m",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "a",
+            "C": "c",
+            "Q": "m",
+            "P": "a",
+            "R": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ E",
+            "A ≠ M",
+            "B ≠ C",
+            "E ≠ M",
+            "▲ABC ≅ ▲AME"
+          ]
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "perp e m n x",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c a d a e a n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c a d a e a n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "simtri a c d a e n",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "d",
+            "P": "e",
+            "Q": "a",
+            "R": "n"
+          },
+          "candidates": 5,
+          "premises": [
+            "A ≠ C",
+            "A ≠ D",
+            "A ≠ E",
+            "A ≠ N",
+            "A, C, D are not collinear",
+            "AC:AD = AE:AN",
+            "C ≠ D",
+            "E ≠ N",
+            "∠(AC,AD) = ∠(AE,AN)",
+            "▲ACD has the same orientation as ▲AEN"
+          ]
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a d c d a n e n",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "d",
+            "A": "a",
+            "C": "c",
+            "Q": "n",
+            "P": "a",
+            "R": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ C",
+            "A ≠ D",
+            "A ≠ E",
+            "A ≠ N",
+            "C ≠ D",
+            "E ≠ N",
+            "▲ACD ≅ ▲AEN"
+          ]
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "perp e n m x",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "perp e x m n",
+          "native_rule": "r43 Orthocenter theorem",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "D": "x",
+            "B": "m",
+            "C": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "E, M, N are not collinear",
+            "EM ⟂ NX",
+            "EN ⟂ MX"
+          ]
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "para a e e x",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "coll a e x",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "a",
+            "C": "x"
+          },
+          "candidates": 3,
+          "premises": [
+            "AE ∥ EX"
+          ]
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "para a x e x",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "x",
+            "C": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, E, X are collinear"
+          ]
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "para e x c e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "29": [
+        {
+          "sweep": 1,
+          "expression": "coll c e x",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "engine_error",
+          "error": "TypeError",
+          "detail": "unhashable type: 'LineMerge'"
+        },
+        {
+          "sweep": 2,
+          "expression": "coll c e x",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "engine_error",
+          "error": "TypeError",
+          "detail": "unhashable type: 'LineMerge'"
+        }
+      ],
+      "30": [
+        {
+          "sweep": 1,
+          "expression": "para c e c x",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "engine_error",
+          "error": "TypeError",
+          "detail": "unhashable type: 'LineMerge'"
+        },
+        {
+          "sweep": 2,
+          "expression": "para c e c x",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "engine_error",
+          "error": "TypeError",
+          "detail": "unhashable type: 'LineMerge'"
+        }
+      ],
+      "31": [
+        {
+          "sweep": 1,
+          "expression": "para a x c x",
+          "native_rule": "AR Deduction",
+          "status": "no_named_rule_or_algebra_check"
+        },
+        {
+          "sweep": 2,
+          "expression": "para a x c x",
+          "native_rule": "AR Deduction",
+          "status": "no_named_rule_or_algebra_check"
+        }
+      ],
+      "32": [
+        {
+          "sweep": 1,
+          "expression": "coll a c x",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "engine_error",
+          "error": "TypeError",
+          "detail": "unhashable type: 'LineMerge'"
+        },
+        {
+          "sweep": 2,
+          "expression": "coll a c x",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "engine_error",
+          "error": "TypeError",
+          "detail": "unhashable type: 'LineMerge'"
+        }
+      ]
+    }
+  },
+  "peak_mib": 185.75
+}

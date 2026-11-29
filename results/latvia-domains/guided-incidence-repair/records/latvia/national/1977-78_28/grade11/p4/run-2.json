@@ -1,0 +1,1286 @@
+{
+  "inputs": {
+    "driver_sha256": "334bc8927137e92451ede2e4cf0c88fcda7da202d41048e876859419754d2d88",
+    "protocol_sha256": "5c3c98096c730c3fe019cf5b2ce88d684ee165c891fb6f0d331e2feb58e054d9",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/national/1977-78_28/grade11/p4",
+    "cpu": 3,
+    "repeat": 2,
+    "augmented": false,
+    "input_sha256": "c4a05cd78d268579472f99393a0857935603415ed84bf8c6bbad1d0a6280ec37",
+    "native_record_sha256": "a382f032ecf18e2f1331bfae549326b62000fb8b541a11ed65b09339c9f9b6bd",
+    "native_proof_sha256": "f245e522c99a45791b5ef35e05a20b5119fdf2b5c35cca310d4b39fd3f48bc2a"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 74,
+    "checked_steps": 74,
+    "checked_rule_steps": 47,
+    "guidance_s": 0.677,
+    "extraction_s": 0.059,
+    "initial_facts": 23,
+    "final_facts": 135,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(-0.8211, -0.4537)\n- B(-1.4110, -1.1396)\n- C(-0.5220, -1.3075)\n- D(-1.2656, -0.3698)\n- E(-1.5605, -0.7127)\n- K(-0.6716, -0.8806)\n- L(-0.9665, -1.2236)\n- P(-1.0178, -0.6823)\n- Q(-1.2144, -0.9110)\n\n## Assumptions:\n\n[C0] : C, D, P are collinear\n[C1] : A, B, P are collinear\n[C2] : K is the midpoint of AC\n[C3] : AB = BC\n[C4] : BK = BD\n[C5] : BL = BE\n[C6] : AB ⟂ DK\n[C7] : A, B, Q are collinear\n[C8] : L is the midpoint of BC\n[C9] : C, E, Q are collinear\n\n## Numerical checks\n\n[N0] : A, C, P are not collinear\n[N1] : C ≠ D\n[N2] : C ≠ E\n[N3] : C ≠ P\n[N4] : C ≠ Q\n[N5] : D ≠ E\n[N6] : P ≠ Q\n[N7] : D ≠ K\n[N8] : D ≠ L\n[N9] : E ≠ K\n[N10] : K ≠ L\n[N11] : B ≠ D\n[N12] : B ≠ E\n[N13] : B ≠ K\n[N14] : B ≠ L\n[N15] : A, B, C are not collinear\n[N16] : B, D, K are not collinear\n[N17] : ▲BDK has the same orientation as ▲BDK\n[N18] : E ≠ L\n[N19] : B, E, L are not collinear\n[N20] : ▲BEL has the same orientation as ▲BEL\n[N21] : B, D, L are not collinear\n[N22] : ▲BDL has the same orientation as ▲BEK\n[N23] : D, E, K are not collinear\n[N24] : ▲DEK has the same orientation as ▲DLK\n[N25] : A ≠ B\n[N26] : C, D, E are not collinear\n[N27] : ▲CDE has the same orientation as ▲CPQ\n\n\n# Goals\n\nAP = PQ : Proved [38]\nPQ = BQ : Proved [40]\n\n\n# Proof:\n\n000. | A, B, P are collinear [C1] =(r82 Parallel from collinear)> AP ∥ AB [0]\n001. | K is the midpoint of AC [C2] =(r56 Properties of midpoint (coll))> A, C, K are collinear [1]\n002. | A, C, K are collinear [1] =(r82 Parallel from collinear)> CK ∥ AK [2]\n003. | AP ∥ AB [0], CK ∥ AK [2] =(AR Deduction)> ∠(AC,AD) = ∠(AD,AP) [3]\n004. | C, D, P are collinear [C0], ∠(AC,AD) = ∠(AD,AP) [3], A, C, P are not collinear [N0] =(r12 Bisector theorem II)> AC:AP = CD:DP [4]\n005. | K is the midpoint of AC [C2] =(r51 Midpoint splits in two)> AC:AK = 2/1 [5]\n006. | K is the midpoint of AC [C2] =(r51 Midpoint splits in two)> AC:CK = 2/1 [6]\n007. | AB = BC [C3], AC:AK = 2/1 [5], AC:CK = 2/1 [6] =(AR Deduction)> AB:AK = BC:CK [7]\n008. | A, C, K are collinear [1], AB:AK = BC:CK [7], A, B, C are not collinear [N15] =(r11 Bisector theorem I)> ∠(AB,BK) = ∠(BK,BC) [8]\n009. |  =(AR Deduction)> ∠(BD,BK) = ∠(BD,BK) [9]\n010. | BK = BD [C4] =(AR Deduction)> BD:BK = BK:BD [10]\n011. | B ≠ D [N11], B ≠ K [N13], D ≠ K [N7], ∠(BD,BK) = ∠(BD,BK) [9], BD:BK = BK:BD [10], B, D, K are not collinear [N16], ▲BDK has the same orientation as ▲BDK [N17] =(r63 SAS Similarity of triangles (Reverse))> ▲BDK ≅ ▲BKD [11]\n012. | B ≠ D [N11], B ≠ K [N13], D ≠ K [N7], ▲BDK ≅ ▲BKD [11] =(r53 Properties of similar triangles (Reverse))> ∠(BD,DK) = ∠(DK,BK) [12]\n013. |  =(AR Deduction)> ∠(BE,BL) = ∠(BE,BL) [13]\n014. | BL = BE [C5] =(AR Deduction)> BE:BL = BL:BE [14]\n015. | B ≠ E [N12], B ≠ L [N14], E ≠ L [N18], ∠(BE,BL) = ∠(BE,BL) [13], BE:BL = BL:BE [14], B, E, L are not collinear [N19], ▲BEL has the same orientation as ▲BEL [N20] =(r63 SAS Similarity of triangles (Reverse))> ▲BEL ≅ ▲BLE [15]\n016. | B ≠ E [N12], B ≠ L [N14], E ≠ L [N18], ▲BEL ≅ ▲BLE [15] =(r53 Properties of similar triangles (Reverse))> ∠(BE,EL) = ∠(EL,BL) [16]\n017. | ∠(AB,BK) = ∠(BK,BC) [8], ∠(BD,DK) = ∠(DK,BK) [12], ∠(BE,EL) = ∠(EL,BL) [16] =(AR Deduction)> ∠(BD,BL) = ∠(BE,BK) [17]\n018. | BK = BD [C4], BL = BE [C5] =(AR Deduction)> BD:BK = BL:BE [18]\n019. | B ≠ D [N11], B ≠ E [N12], B ≠ K [N13], B ≠ L [N14], D ≠ L [N8], E ≠ K [N9], ∠(BD,BL) = ∠(BE,BK) [17], BD:BK = BL:BE [18], B, D, L are not collinear [N21], ▲BDL has the same orientation as ▲BEK [N22] =(r63 SAS Similarity of triangles (Reverse))> ▲BDL ≅ ▲BKE [19]\n020. | B ≠ D [N11], B ≠ E [N12], B ≠ K [N13], B ≠ L [N14], D ≠ L [N8], E ≠ K [N9], ▲BDL ≅ ▲BKE [19] =(r53 Properties of similar triangles (Reverse))> ∠(BD,DL) = ∠(EK,BK) [20]\n021. | ∠(BD,DL) = ∠(EK,BK) [20], AB ⟂ DK [C6] =(AR Deduction)> ∠(DK,DL) = ∠(EK,DK) [21]\n022. | B ≠ D [N11], B ≠ E [N12], B ≠ K [N13], B ≠ L [N14], D ≠ L [N8], E ≠ K [N9], ▲BDL ≅ ▲BKE [19] =(r53 Properties of similar triangles (Reverse))> BE:BL = EK:DL [22]\n023. | BE:BL = EK:DL [22] =(AR Deduction)> DK:DK = EK:DL [23]\n024. | D ≠ E [N5], D ≠ K [N7], D ≠ L [N8], E ≠ K [N9], K ≠ L [N10], ∠(DK,DL) = ∠(EK,DK) [21], DK:DK = EK:DL [23], D, E, K are not collinear [N23], ▲DEK has the same orientation as ▲DLK [N24] =(r63 SAS Similarity of triangles (Reverse))> ▲DEK ≅ ▲KLD [24]\n025. | D ≠ E [N5], D ≠ K [N7], D ≠ L [N8], E ≠ K [N9], K ≠ L [N10], ▲DEK ≅ ▲KLD [24] =(r53 Properties of similar triangles (Reverse))> ∠(DE,DK) = ∠(DK,KL) [25]\n026. | A, B, Q are collinear, A, B, P are collinear, A ≠ B =(Direct consequence)> B, P, Q are collinear [26]\n027. | B, P, Q are collinear [26] =(r82 Parallel from collinear)> BP ∥ PQ [27]\n028. | L is the midpoint of BC [C8] =(r56 Properties of midpoint (coll))> B, C, L are collinear [28]\n029. | B, C, L are collinear [28] =(r82 Parallel from collinear)> CL ∥ BL [29]\n030. | C, D, P are collinear [C0] =(r82 Parallel from collinear)> CP ∥ CD [30]\n031. | C, D, P are collinear [C0] =(r82 Parallel from collinear)> CP ∥ DP [31]\n032. | ∠(DE,DK) = ∠(DK,KL) [25], BP ∥ PQ [27], CL ∥ BL [29], CP ∥ CD [30], CP ∥ DP [31] =(AR Deduction)> ∠(CD,DE) = ∠(CP,PQ) [32]\n033. | C, E, Q are collinear [C9] =(r82 Parallel from collinear)> CQ ∥ CE [33]\n034. | ∠(DE,DK) = ∠(DK,KL) [25], BP ∥ PQ [27], CL ∥ BL [29], CQ ∥ CE [33] =(AR Deduction)> ∠(CE,DE) = ∠(CQ,PQ) [34]\n035. | C ≠ D [N1], C ≠ E [N2], C ≠ P [N3], C ≠ Q [N4], D ≠ E [N5], P ≠ Q [N6], ∠(CD,DE) = ∠(CP,PQ) [32], ∠(CE,DE) = ∠(CQ,PQ) [34], C, D, E are not collinear [N26], ▲CDE has the same orientation as ▲CPQ [N27] =(r34 AA Similarity of triangles (Direct))> ▲CDE ≅ ▲CPQ [35]\n036. | C ≠ D [N1], C ≠ E [N2], C ≠ P [N3], C ≠ Q [N4], D ≠ E [N5], P ≠ Q [N6], ▲CDE ≅ ▲CPQ [35] =(r52 Properties of similar triangles (Direct))> CD:CP = DE:PQ [36]\n037. | D ≠ E [N5], D ≠ K [N7], D ≠ L [N8], E ≠ K [N9], K ≠ L [N10], ▲DEK ≅ ▲KLD [24] =(r53 Properties of similar triangles (Reverse))> DE:DK = KL:DK [37]\n038. | AC:AP = CD:DP [4], CD:CP = DE:PQ [36], DE:DK = KL:DK [37] =(AR Deduction)> AP = PQ [38]\n039. | C ≠ D [N1], C ≠ E [N2], C ≠ P [N3], C ≠ Q [N4], D ≠ E [N5], P ≠ Q [N6], ▲CDE ≅ ▲CPQ [35] =(r52 Properties of similar triangles (Direct))> CE:CQ = DE:PQ [39]\n040. | CD:CP = DE:PQ [36], CE:CQ = DE:PQ [39] =(AR Deduction)> PQ = BQ [40]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Angle Chasing to prove ∠(AC,AD) = ∠(AD,AP):\n| Premise AP ∥ AB gives a linear equation with coefficients {}\n| Premise CK ∥ AK gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,AD) = ∠(AD,AP)\n\n\n\n007. | Ratio Chasing to prove AB:AK = BC:CK:\n| Premise AB = BC gives a linear equation with coefficients {}\n| Premise AC:AK = 2/1 gives a linear equation with coefficients {}\n| Premise AC:CK = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:AK = BC:CK\n\n\n\n009. | Angle Chasing to prove ∠(BD,BK) = ∠(BD,BK):\nWe are left with a linear equation with coefficients {} that gives ∠(BD,BK) = ∠(BD,BK)\n\n\n\n010. | Ratio Chasing to prove BD:BK = BK:BD:\n| Premise BK = BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BD:BK = BK:BD\n\n\n\n013. | Angle Chasing to prove ∠(BE,BL) = ∠(BE,BL):\nWe are left with a linear equation with coefficients {} that gives ∠(BE,BL) = ∠(BE,BL)\n\n\n\n014. | Ratio Chasing to prove BE:BL = BL:BE:\n| Premise BL = BE gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BE:BL = BL:BE\n\n\n\n017. | Angle Chasing to prove ∠(BD,BL) = ∠(BE,BK):\n| Premise ∠(AB,BK) = ∠(BK,BC) gives a linear equation with coefficients {}\n| Premise ∠(BD,DK) = ∠(DK,BK) gives a linear equation with coefficients {}\n| Premise ∠(BE,EL) = ∠(EL,BL) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BD,BL) = ∠(BE,BK)\n\n\n\n018. | Ratio Chasing to prove BD:BK = BL:BE:\n| Premise BK = BD gives a linear equation with coefficients {}\n| Premise BL = BE gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BD:BK = BL:BE\n\n\n\n021. | Angle Chasing to prove ∠(DK,DL) = ∠(EK,DK):\n| Premise ∠(BD,DL) = ∠(EK,BK) gives a linear equation with coefficients {}\n| Premise AB ⟂ DK gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(DK,DL) = ∠(EK,DK)\n\n\n\n023. | Ratio Chasing to prove DK:DK = EK:DL:\n| Premise BE:BL = EK:DL gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives DK:DK = EK:DL\n\n\n\n032. | Angle Chasing to prove ∠(CD,DE) = ∠(CP,PQ):\n| Premise ∠(DE,DK) = ∠(DK,KL) gives a linear equation with coefficients {}\n| Premise BP ∥ PQ gives a linear equation with coefficients {}\n| Premise CL ∥ BL gives a linear equation with coefficients {}\n| Premise CP ∥ CD gives a linear equation with coefficients {}\n| Premise CP ∥ DP gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(CD,DE) = ∠(CP,PQ)\n\n\n\n034. | Angle Chasing to prove ∠(CE,DE) = ∠(CQ,PQ):\n| Premise ∠(DE,DK) = ∠(DK,KL) gives a linear equation with coefficients {}\n| Premise BP ∥ PQ gives a linear equation with coefficients {}\n| Premise CL ∥ BL gives a linear equation with coefficients {}\n| Premise CQ ∥ CE gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(CE,DE) = ∠(CQ,PQ)\n\n\n\n038. | Ratio Chasing to prove AP = PQ:\n| Premise AC:AP = CD:DP gives a linear equation with coefficients {}\n| Premise CD:CP = DE:PQ gives a linear equation with coefficients {}\n| Premise DE:DK = KL:DK gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AP = PQ\n\n\n\n040. | Ratio Chasing to prove PQ = BQ:\n| Premise CD:CP = DE:PQ gives a linear equation with coefficients {}\n| Premise CE:CQ = DE:PQ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives PQ = BQ\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "coll a c k",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "k",
+            "A": "a",
+            "B": "c"
+          },
+          "candidates": 5,
+          "premises": [
+            "K is the midpoint of AC"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "rconst a c a k 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "k",
+            "A": "a",
+            "B": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "K is the midpoint of AC"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "rconst a c c k 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "k",
+            "A": "c",
+            "B": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "K is the midpoint of AC"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a k b c c k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b k b k b c",
+          "native_rule": "r11 Bisector theorem I",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "D": "k",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, C are not collinear",
+            "A, C, K are collinear",
+            "AB:AK = BC:CK"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b d b k b k b d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b d k b k d",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "b",
+            "C": "k",
+            "P": "k",
+            "Q": "b",
+            "R": "d"
+          },
+          "candidates": 3,
+          "premises": [
+            "B ≠ D",
+            "B ≠ K",
+            "B, D, K are not collinear",
+            "BD:BK = BK:BD",
+            "D ≠ K",
+            "∠(BD,BK) = ∠(BD,BK)",
+            "▲BDK has the same orientation as ▲BDK"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b d d k d k b k",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "d",
+            "A": "b",
+            "C": "k",
+            "Q": "k",
+            "R": "d",
+            "P": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ D",
+            "B ≠ K",
+            "D ≠ K",
+            "▲BDK ≅ ▲BKD"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b d b c b k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b b c b d b k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "simtri a b d c b k",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "b",
+            "C": "d",
+            "P": "c",
+            "Q": "b",
+            "R": "k"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ D",
+            "A, B, D are not collinear",
+            "AB:BC = BD:BK",
+            "B ≠ C",
+            "B ≠ D",
+            "B ≠ K",
+            "C ≠ K",
+            "∠(AB,BD) = ∠(BC,BK)",
+            "▲ABD has the same orientation as ▲BKC"
+          ]
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a d b d c k b k",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "d",
+            "A": "a",
+            "C": "b",
+            "Q": "k",
+            "P": "c",
+            "R": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ D",
+            "B ≠ C",
+            "B ≠ D",
+            "B ≠ K",
+            "C ≠ K",
+            "▲ABD ≅ ▲CBK"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a d a k a k a d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a d k a k d",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "a",
+            "C": "k",
+            "P": "k",
+            "Q": "a",
+            "R": "d"
+          },
+          "candidates": 3,
+          "premises": [
+            "A ≠ D",
+            "A ≠ K",
+            "A, D, K are not collinear",
+            "AD:AK = AK:AD",
+            "D ≠ K",
+            "∠(AD,AK) = ∠(AD,AK)",
+            "▲ADK has the same orientation as ▲ADK"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a d d k d k a k",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "d",
+            "A": "a",
+            "C": "k",
+            "Q": "k",
+            "R": "d",
+            "P": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ D",
+            "A ≠ K",
+            "D ≠ K",
+            "▲ADK ≅ ▲AKD"
+          ]
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "para c k a k",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "k",
+            "C": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, K are collinear"
+          ]
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "perp b k c k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "cong b l k l",
+          "native_rule": "r19 Hypotenuse is diameter",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "M": "l",
+            "B": "k",
+            "C": "c"
+          },
+          "candidates": 2,
+          "premises": [
+            "BK ⟂ CK",
+            "L is the midpoint of BC"
+          ]
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "para a p a b",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "p",
+            "B": "a",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, P are collinear"
+          ]
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "para a p b p",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "p",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, P are collinear"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b d b p b p b k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b d b k b p b p",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b d p b k p",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "b",
+            "C": "p",
+            "P": "k",
+            "Q": "b",
+            "R": "p"
+          },
+          "candidates": 5,
+          "premises": [
+            "B ≠ D",
+            "B ≠ K",
+            "B ≠ P",
+            "B, D, P are not collinear",
+            "BD:BK = BP:BP",
+            "D ≠ P",
+            "K ≠ P",
+            "∠(BD,BP) = ∠(BP,BK)",
+            "▲BDP has the same orientation as ▲BPK"
+          ]
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b p d p k p b p",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "p",
+            "A": "b",
+            "C": "d",
+            "Q": "p",
+            "R": "k",
+            "P": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ D",
+            "B ≠ K",
+            "B ≠ P",
+            "D ≠ P",
+            "K ≠ P",
+            "▲BDP ≅ ▲BKP"
+          ]
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "para c p d p",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "p",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, D, P are collinear"
+          ]
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a p c p k p a p",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c a k c p k p",
+          "native_rule": "r12 Bisector theorem II",
+          "status": "checked_rule",
+          "binding": {
+            "D": "a",
+            "B": "c",
+            "C": "k",
+            "A": "p"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, K are collinear",
+            "C, K, P are not collinear",
+            "∠(AP,CP) = ∠(KP,AP)"
+          ]
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c a d a d a p",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c a p c d d p",
+          "native_rule": "r12 Bisector theorem II",
+          "status": "checked_rule",
+          "binding": {
+            "D": "d",
+            "B": "c",
+            "C": "p",
+            "A": "a"
+          },
+          "candidates": 7,
+          "premises": [
+            "A, C, P are not collinear",
+            "C, D, P are collinear",
+            "∠(AC,AD) = ∠(AD,AP)"
+          ]
+        }
+      ],
+      "29": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b p b p d p k p",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "p",
+            "A": "b",
+            "C": "d",
+            "Q": "p",
+            "P": "b",
+            "R": "k"
+          },
+          "candidates": 3,
+          "premises": [
+            "B ≠ D",
+            "B ≠ K",
+            "B ≠ P",
+            "D ≠ P",
+            "K ≠ P",
+            "▲BDP ≅ ▲BKP"
+          ]
+        }
+      ],
+      "30": [
+        {
+          "sweep": 1,
+          "expression": "para c p c d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "p",
+            "B": "c",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, D, P are collinear"
+          ]
+        }
+      ],
+      "31": [
+        {
+          "sweep": 1,
+          "expression": "para c q c e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "q",
+            "B": "c",
+            "C": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, E, Q are collinear"
+          ]
+        }
+      ],
+      "32": [
+        {
+          "sweep": 1,
+          "expression": "eqangle c d c e c p c q",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "33": [
+        {
+          "sweep": 1,
+          "expression": "coll b c l",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "l",
+            "A": "b",
+            "B": "c"
+          },
+          "candidates": 5,
+          "premises": [
+            "L is the midpoint of BC"
+          ]
+        }
+      ],
+      "34": [
+        {
+          "sweep": 1,
+          "expression": "rconst b c b l 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "l",
+            "A": "b",
+            "B": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "L is the midpoint of BC"
+          ]
+        }
+      ],
+      "35": [
+        {
+          "sweep": 1,
+          "expression": "rconst b c c l 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "l",
+            "A": "c",
+            "B": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "L is the midpoint of BC"
+          ]
+        }
+      ],
+      "36": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a c b l c l",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "37": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a l a l a c",
+          "native_rule": "r11 Bisector theorem I",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "b",
+            "D": "l",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, C are not collinear",
+            "AB:AC = BL:CL",
+            "B, C, L are collinear"
+          ]
+        }
+      ],
+      "38": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a e a l a l a e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "39": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a e l a l e",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "a",
+            "C": "l",
+            "P": "l",
+            "Q": "a",
+            "R": "e"
+          },
+          "candidates": 3,
+          "premises": [
+            "A ≠ E",
+            "A ≠ L",
+            "A, E, L are not collinear",
+            "AE:AL = AL:AE",
+            "E ≠ L",
+            "∠(AE,AL) = ∠(AE,AL)",
+            "▲AEL has the same orientation as ▲AEL"
+          ]
+        }
+      ],
+      "40": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a e e l e l a l",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "e",
+            "A": "a",
+            "C": "l",
+            "Q": "l",
+            "R": "e",
+            "P": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ E",
+            "A ≠ L",
+            "E ≠ L",
+            "▲AEL ≅ ▲ALE"
+          ]
+        }
+      ],
+      "41": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a e a c a l",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "42": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a c a e a l",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "43": [
+        {
+          "sweep": 1,
+          "expression": "simtri a b e a c l",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "C": "e",
+            "P": "c",
+            "Q": "a",
+            "R": "l"
+          },
+          "candidates": 5,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ E",
+            "A ≠ L",
+            "A, B, E are not collinear",
+            "AB:AC = AE:AL",
+            "B ≠ E",
+            "C ≠ L",
+            "∠(AB,AE) = ∠(AC,AL)",
+            "▲ABE has the same orientation as ▲ACL"
+          ]
+        }
+      ],
+      "44": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a e b e a l c l",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "e",
+            "A": "a",
+            "C": "b",
+            "Q": "l",
+            "P": "a",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ E",
+            "A ≠ L",
+            "B ≠ E",
+            "C ≠ L",
+            "▲ABE ≅ ▲ACL"
+          ]
+        }
+      ],
+      "45": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b e b l b l b e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "46": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b e l b l e",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "b",
+            "C": "l",
+            "P": "l",
+            "Q": "b",
+            "R": "e"
+          },
+          "candidates": 3,
+          "premises": [
+            "B ≠ E",
+            "B ≠ L",
+            "B, E, L are not collinear",
+            "BE:BL = BL:BE",
+            "E ≠ L",
+            "∠(BE,BL) = ∠(BE,BL)",
+            "▲BEL has the same orientation as ▲BEL"
+          ]
+        }
+      ],
+      "47": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b e e l e l b l",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "e",
+            "A": "b",
+            "C": "l",
+            "Q": "l",
+            "R": "e",
+            "P": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ E",
+            "B ≠ L",
+            "E ≠ L",
+            "▲BEL ≅ ▲BLE"
+          ]
+        }
+      ],
+      "48": [
+        {
+          "sweep": 1,
+          "expression": "cong c k c l",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "49": [
+        {
+          "sweep": 1,
+          "expression": "eqangle c k k l k l c l",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "c",
+            "A": "k",
+            "B": "l"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, K, L are not collinear",
+            "CK = CL"
+          ]
+        }
+      ],
+      "50": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b d b l b e b k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "51": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b d b k b l b e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "52": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b d l b k e",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "b",
+            "C": "l",
+            "P": "k",
+            "Q": "b",
+            "R": "e"
+          },
+          "candidates": 5,
+          "premises": [
+            "B ≠ D",
+            "B ≠ E",
+            "B ≠ K",
+            "B ≠ L",
+            "B, D, L are not collinear",
+            "BD:BK = BL:BE",
+            "D ≠ L",
+            "E ≠ K",
+            "∠(BD,BL) = ∠(BE,BK)",
+            "▲BDL has the same orientation as ▲BEK"
+          ]
+        }
+      ],
+      "53": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b d d l e k b k",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "d",
+            "A": "b",
+            "C": "l",
+            "Q": "k",
+            "R": "e",
+            "P": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ D",
+            "B ≠ E",
+            "B ≠ K",
+            "B ≠ L",
+            "D ≠ L",
+            "E ≠ K",
+            "▲BDL ≅ ▲BKE"
+          ]
+        }
+      ],
+      "54": [
+        {
+          "sweep": 1,
+          "expression": "eqangle d k d l e k d k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "55": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b e b l e k d l",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "e",
+            "A": "b",
+            "C": "k",
+            "Q": "l",
+            "P": "b",
+            "R": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ D",
+            "B ≠ E",
+            "B ≠ K",
+            "B ≠ L",
+            "D ≠ L",
+            "E ≠ K",
+            "▲BDL ≅ ▲BKE"
+          ]
+        }
+      ],
+      "56": [
+        {
+          "sweep": 1,
+          "expression": "eqratio d k d k d l e k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "57": [
+        {
+          "sweep": 1,
+          "expression": "simtrir d e k k l d",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "k",
+            "C": "e",
+            "P": "k",
+            "Q": "d",
+            "R": "l"
+          },
+          "candidates": 2,
+          "premises": [
+            "D ≠ E",
+            "D ≠ K",
+            "D ≠ L",
+            "D, E, K are not collinear",
+            "DK:DK = EK:DL",
+            "E ≠ K",
+            "K ≠ L",
+            "∠(DK,DL) = ∠(EK,DK)",
+            "▲DEK has the same orientation as ▲DLK"
+          ]
+        }
+      ],
+      "58": [
+        {
+          "sweep": 1,
+          "expression": "eqangle d e d k d k k l",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "d",
+            "A": "e",
+            "C": "k",
+            "Q": "k",
+            "R": "d",
+            "P": "l"
+          },
+          "candidates": 1,
+          "premises": [
+            "D ≠ E",
+            "D ≠ K",
+            "D ≠ L",
+            "E ≠ K",
+            "K ≠ L",
+            "▲DEK ≅ ▲KLD"
+          ]
+        }
+      ],
+      "59": [
+        {
+          "sweep": 1,
+          "expression": "para a b a q",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "C": "q"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, Q are collinear"
+          ]
+        }
+      ],
+      "60": [
+        {
+          "sweep": 1,
+          "expression": "para a q b q",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "q",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, Q are collinear"
+          ]
+        }
+      ],
+      "61": [
+        {
+          "sweep": 1,
+          "expression": "para b p b q",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "62": [
+        {
+          "sweep": 1,
+          "expression": "coll b p q",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "state_check"
+        }
+      ],
+      "63": [
+        {
+          "sweep": 1,
+          "expression": "para b p p q",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "p",
+            "C": "q"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, P, Q are collinear"
+          ]
+        }
+      ],
+      "64": [
+        {
+          "sweep": 1,
+          "expression": "para c l b l",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "l",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, L are collinear"
+          ]
+        }
+      ],
+      "65": [
+        {
+          "sweep": 1,
+          "expression": "eqangle c d d e c p p q",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "66": [
+        {
+          "sweep": 1,
+          "expression": "simtri c d e c p q",
+          "native_rule": "r34 AA Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "d",
+            "C": "e",
+            "P": "c",
+            "Q": "p",
+            "R": "q"
+          },
+          "candidates": 1,
+          "premises": [
+            "C ≠ D",
+            "C ≠ E",
+            "C ≠ P",
+            "C ≠ Q",
+            "C, D, E are not collinear",
+            "D ≠ E",
+            "P ≠ Q",
+            "∠(CD,DE) = ∠(CP,PQ)",
+            "∠(CE,DE) = ∠(CQ,PQ)",
+            "▲CDE has the same orientation as ▲CPQ"
+          ]
+        }
+      ],
+      "67": [
+        {
+          "sweep": 1,
+          "expression": "eqratio c d c p d e p q",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "d",
+            "A": "c",
+            "C": "e",
+            "Q": "p",
+            "P": "c",
+            "R": "q"
+          },
+          "candidates": 1,
+          "premises": [
+            "C ≠ D",
+            "C ≠ E",
+            "C ≠ P",
+            "C ≠ Q",
+            "D ≠ E",
+            "P ≠ Q",
+            "▲CDE ≅ ▲CPQ"
+          ]
+        }
+      ],
+      "68": [
+        {
+          "sweep": 1,
+          "expression": "eqratio d e d k k l d k",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "d",
+            "A": "e",
+            "C": "k",
+            "Q": "k",
+            "P": "l",
+            "R": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "D ≠ E",
+            "D ≠ K",
+            "D ≠ L",
+            "E ≠ K",
+            "K ≠ L",
+            "▲DEK ≅ ▲KLD"
+          ]
+        }
+      ],
+      "69": [
+        {
+          "sweep": 1,
+          "expression": "cong a p p q",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "70": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b c b e b q b c",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "71": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b e b q c e c q",
+          "native_rule": "r12 Bisector theorem II",
+          "status": "checked_rule",
+          "binding": {
+            "D": "c",
+            "B": "e",
+            "C": "q",
+            "A": "b"
+          },
+          "candidates": 7,
+          "premises": [
+            "B, E, Q are not collinear",
+            "C, E, Q are collinear",
+            "∠(BC,BE) = ∠(BQ,BC)"
+          ]
+        }
+      ],
+      "72": [
+        {
+          "sweep": 1,
+          "expression": "eqratio c e c q d e p q",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "e",
+            "A": "c",
+            "C": "d",
+            "Q": "q",
+            "P": "c",
+            "R": "p"
+          },
+          "candidates": 1,
+          "premises": [
+            "C ≠ D",
+            "C ≠ E",
+            "C ≠ P",
+            "C ≠ Q",
+            "D ≠ E",
+            "P ≠ Q",
+            "▲CDE ≅ ▲CPQ"
+          ]
+        }
+      ],
+      "73": [
+        {
+          "sweep": 1,
+          "expression": "cong p q b q",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ]
+    }
+  },
+  "peak_mib": 196.55
+}

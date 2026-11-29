@@ -1,0 +1,445 @@
+{
+  "inputs": {
+    "driver_sha256": "334bc8927137e92451ede2e4cf0c88fcda7da202d41048e876859419754d2d88",
+    "protocol_sha256": "5c3c98096c730c3fe019cf5b2ce88d684ee165c891fb6f0d331e2feb58e054d9",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/national/2017-18_68/grade11/p2",
+    "cpu": 8,
+    "repeat": 2,
+    "augmented": false,
+    "input_sha256": "696e97483a6d5baa64066d1322386f82fbe83ad9b15735d3edf8fcb76f11bc86",
+    "native_record_sha256": "bc856b138520b009c3bb41fb779de99795c1be2de5cf9cfec790e349cdb51047",
+    "native_proof_sha256": "711a027f60b0cd29675227c47e37bb697271af30f51e63d043e878313fceaa44"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 24,
+    "checked_steps": 24,
+    "checked_rule_steps": 17,
+    "guidance_s": 0.169,
+    "extraction_s": 0.047,
+    "initial_facts": 9,
+    "final_facts": 48,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.5580, 1.0860)\n- B(0.3723, 0.6193)\n- C(0.9493, 0.7712)\n- E(0.8112, 0.8823)\n- H(0.6608, 0.6953)\n- O(0.7360, 0.7888)\n\n## Assumptions:\n\n[C0] : H is the midpoint of BC\n[C1] : AC = AB\n[C2] : A, C, E are collinear\n[C3] : O is the midpoint of EH\n[C4] : ∠(AB,BC) = ∠(BC,AC)\n[C5] : AC ⟂ EH\n\n## Numerical checks\n\n[N0] : A ≠ H\n[N1] : A ≠ O\n[N2] : B ≠ C\n[N3] : B ≠ E\n[N4] : C ≠ E\n[N5] : H ≠ O\n[N6] : A, B, C are not collinear\n[N7] : A ≠ B\n[N8] : B ≠ H\n[N9] : C ≠ H\n[N10] : E ≠ H\n[N11] : A ≠ C\n[N12] : A, B, H are not collinear\n[N13] : ▲ABH has the same orientation as ▲AHC\n[N14] : ▲ABH has the same orientation as ▲CEH\n[N15] : A, H, O are not collinear\n[N16] : ▲AHO has the same orientation as ▲BCE\n\n\n# Goals\n\nAO ⟂ BE : Proved [21]\n\n\n# Proof:\n\n000. | H is the midpoint of BC [C0] =(r56 Properties of midpoint (coll))> B, C, H are collinear [0]\n001. | H is the midpoint of BC [C0] =(r51 Midpoint splits in two)> BC:CH = 2/1 [1]\n002. | AC = AB [C1], BC:CH = 2/1 [1] =(AR Deduction)> AB:AC = BH:CH [2]\n003. | B, C, H are collinear [0], AB:AC = BH:CH [2], A, B, C are not collinear [N6] =(r11 Bisector theorem I)> ∠(AB,AH) = ∠(AH,AC) [3]\n004. | A, C, E are collinear [C2] =(r82 Parallel from collinear)> AE ∥ CE [4]\n005. | O is the midpoint of EH [C3] =(r56 Properties of midpoint (coll))> E, H, O are collinear [5]\n006. | E, H, O are collinear [5] =(r82 Parallel from collinear)> EO ∥ HO [6]\n007. | ∠(AB,AH) = ∠(AH,AC) [3], AE ∥ CE [4], EO ∥ HO [6] =(AR Deduction)> ∠(AH,HO) = ∠(BC,CE) [7]\n008. | AC = AB [C1] =(AR Deduction)> AB:AC = AH:AH [8]\n009. | A ≠ B [N7], A ≠ C [N11], A ≠ H [N0], B ≠ H [N8], C ≠ H [N9], ∠(AB,AH) = ∠(AH,AC) [3], AB:AC = AH:AH [8], A, B, H are not collinear [N12], ▲ABH has the same orientation as ▲AHC [N13] =(r63 SAS Similarity of triangles (Reverse))> ▲ABH ≅ ▲ACH [9]\n010. | A ≠ B [N7], A ≠ C [N11], A ≠ H [N0], B ≠ H [N8], C ≠ H [N9], ▲ABH ≅ ▲ACH [9] =(r53 Properties of similar triangles (Reverse))> ∠(AH,BH) = ∠(CH,AH) [10]\n011. | ∠(AB,BC) = ∠(BC,AC) [C4], ∠(AH,BH) = ∠(CH,AH) [10], AE ∥ CE [4] =(AR Deduction)> ∠(AB,BH) = ∠(CH,CE) [11]\n012. | B, C, H are collinear [0] =(r82 Parallel from collinear)> CH ∥ BH [12]\n013. | ∠(AB,AH) = ∠(AH,AC) [3], ∠(AH,BH) = ∠(CH,AH) [10], AE ∥ CE [4], CH ∥ BH [12], AC ⟂ EH [C5] =(AR Deduction)> ∠(AH,BH) = ∠(EH,CE) [13]\n014. | A ≠ B [N7], A ≠ H [N0], B ≠ H [N8], C ≠ E [N4], C ≠ H [N9], E ≠ H [N10], ∠(AB,BH) = ∠(CH,CE) [11], ∠(AH,BH) = ∠(EH,CE) [13], A, B, H are not collinear [N12], ▲ABH has the same orientation as ▲CEH [N14] =(r34 AA Similarity of triangles (Direct))> ▲ABH ≅ ▲HCE [14]\n015. | A ≠ B [N7], A ≠ H [N0], B ≠ H [N8], C ≠ E [N4], C ≠ H [N9], E ≠ H [N10], ▲ABH ≅ ▲HCE [14] =(r52 Properties of similar triangles (Direct))> AH:BH = EH:CE [15]\n016. | H is the midpoint of BC [C0] =(r51 Midpoint splits in two)> BC:BH = 2/1 [16]\n017. | O is the midpoint of EH [C3] =(r51 Midpoint splits in two)> EH:HO = 2/1 [17]\n018. | AH:BH = EH:CE [15], BC:BH = 2/1 [16], EH:HO = 2/1 [17] =(AR Deduction)> AH:BC = HO:CE [18]\n019. | A ≠ H [N0], A ≠ O [N1], B ≠ C [N2], B ≠ E [N3], C ≠ E [N4], H ≠ O [N5], ∠(AH,HO) = ∠(BC,CE) [7], AH:BC = HO:CE [18], A, H, O are not collinear [N15], ▲AHO has the same orientation as ▲BCE [N16] =(r62 SAS Similarity of triangles (Direct))> ▲AHO ≅ ▲BCE [19]\n020. | A ≠ H [N0], A ≠ O [N1], B ≠ C [N2], B ≠ E [N3], C ≠ E [N4], H ≠ O [N5], ▲AHO ≅ ▲BCE [19] =(r52 Properties of similar triangles (Direct))> ∠(AO,HO) = ∠(BE,CE) [20]\n021. | ∠(AO,HO) = ∠(BE,CE) [20] =(AR Deduction)> AO ⟂ BE [21]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Ratio Chasing to prove AB:AC = BH:CH:\n| Premise AC = AB gives a linear equation with coefficients {}\n| Premise BC:CH = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:AC = BH:CH\n\n\n\n007. | Angle Chasing to prove ∠(AH,HO) = ∠(BC,CE):\n| Premise ∠(AB,AH) = ∠(AH,AC) gives a linear equation with coefficients {}\n| Premise AE ∥ CE gives a linear equation with coefficients {}\n| Premise EO ∥ HO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AH,HO) = ∠(BC,CE)\n\n\n\n008. | Ratio Chasing to prove AB:AC = AH:AH:\n| Premise AC = AB gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:AC = AH:AH\n\n\n\n011. | Angle Chasing to prove ∠(AB,BH) = ∠(CH,CE):\n| Premise ∠(AB,BC) = ∠(BC,AC) gives a linear equation with coefficients {}\n| Premise ∠(AH,BH) = ∠(CH,AH) gives a linear equation with coefficients {}\n| Premise AE ∥ CE gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BH) = ∠(CH,CE)\n\n\n\n013. | Angle Chasing to prove ∠(AH,BH) = ∠(EH,CE):\n| Premise ∠(AB,AH) = ∠(AH,AC) gives a linear equation with coefficients {}\n| Premise ∠(AH,BH) = ∠(CH,AH) gives a linear equation with coefficients {}\n| Premise AE ∥ CE gives a linear equation with coefficients {}\n| Premise CH ∥ BH gives a linear equation with coefficients {}\n| Premise AC ⟂ EH gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AH,BH) = ∠(EH,CE)\n\n\n\n018. | Ratio Chasing to prove AH:BC = HO:CE:\n| Premise AH:BH = EH:CE gives a linear equation with coefficients {}\n| Premise BC:BH = 2/1 gives a linear equation with coefficients {}\n| Premise EH:HO = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AH:BC = HO:CE\n\n\n\n021. | Angle Chasing to prove AO ⟂ BE:\n| Premise ∠(AO,HO) = ∠(BE,CE) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AO ⟂ BE\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "coll b c h",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "h",
+            "A": "b",
+            "B": "c"
+          },
+          "candidates": 5,
+          "premises": [
+            "H is the midpoint of BC"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "rconst b c b h 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "h",
+            "A": "b",
+            "B": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "H is the midpoint of BC"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "rconst b c c h 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "h",
+            "A": "c",
+            "B": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "H is the midpoint of BC"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a c b h c h",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a h a h a c",
+          "native_rule": "r11 Bisector theorem I",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "b",
+            "D": "h",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, C are not collinear",
+            "AB:AC = BH:CH",
+            "B, C, H are collinear"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "para a c a e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, E are collinear"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "para a e c e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "e",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, E are collinear"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "coll e h o",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "o",
+            "A": "e",
+            "B": "h"
+          },
+          "candidates": 5,
+          "premises": [
+            "O is the midpoint of EH"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "para e o e h",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "o",
+            "B": "e",
+            "C": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "E, H, O are collinear"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "para e o h o",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "o",
+            "C": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "E, H, O are collinear"
+          ]
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a h h o b c c e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a c a h a h",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a b h a c h",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "C": "h",
+            "P": "c",
+            "Q": "a",
+            "R": "h"
+          },
+          "candidates": 5,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ H",
+            "A, B, H are not collinear",
+            "AB:AC = AH:AH",
+            "B ≠ H",
+            "C ≠ H",
+            "∠(AB,AH) = ∠(AH,AC)",
+            "▲ABH has the same orientation as ▲AHC"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a h b h c h a h",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "h",
+            "A": "a",
+            "C": "b",
+            "Q": "h",
+            "R": "c",
+            "P": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ H",
+            "B ≠ H",
+            "C ≠ H",
+            "▲ABH ≅ ▲ACH"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "para c h b h",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "h",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, H are collinear"
+          ]
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a h c h e h",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a h b h e h c e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "simtri a b h h c e",
+          "native_rule": "r34 AA Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "b",
+            "C": "h",
+            "P": "h",
+            "Q": "c",
+            "R": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ H",
+            "A, B, H are not collinear",
+            "B ≠ H",
+            "C ≠ E",
+            "C ≠ H",
+            "E ≠ H",
+            "∠(AB,BH) = ∠(CH,CE)",
+            "∠(AH,BH) = ∠(EH,CE)",
+            "▲ABH has the same orientation as ▲CEH"
+          ]
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a h b h e h c e",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "h",
+            "A": "a",
+            "C": "b",
+            "Q": "e",
+            "P": "h",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ H",
+            "B ≠ H",
+            "C ≠ E",
+            "C ≠ H",
+            "E ≠ H",
+            "▲ABH ≅ ▲HCE"
+          ]
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "rconst e h h o 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "o",
+            "A": "h",
+            "B": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "O is the midpoint of EH"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a h b c h o c e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "simtri a h o b c e",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "h",
+            "C": "o",
+            "P": "b",
+            "Q": "c",
+            "R": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ H",
+            "A ≠ O",
+            "A, H, O are not collinear",
+            "AH:BC = HO:CE",
+            "B ≠ C",
+            "B ≠ E",
+            "C ≠ E",
+            "H ≠ O",
+            "∠(AH,HO) = ∠(BC,CE)",
+            "▲AHO has the same orientation as ▲BCE"
+          ]
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a o h o b e c e",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "o",
+            "A": "a",
+            "C": "h",
+            "Q": "e",
+            "P": "b",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ H",
+            "A ≠ O",
+            "B ≠ C",
+            "B ≠ E",
+            "C ≠ E",
+            "H ≠ O",
+            "▲AHO ≅ ▲BCE"
+          ]
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "perp a o b e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ]
+    }
+  },
+  "peak_mib": 190.04
+}

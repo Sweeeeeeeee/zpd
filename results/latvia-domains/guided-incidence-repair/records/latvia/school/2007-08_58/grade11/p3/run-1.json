@@ -1,0 +1,481 @@
+{
+  "inputs": {
+    "driver_sha256": "334bc8927137e92451ede2e4cf0c88fcda7da202d41048e876859419754d2d88",
+    "protocol_sha256": "5c3c98096c730c3fe019cf5b2ce88d684ee165c891fb6f0d331e2feb58e054d9",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/school/2007-08_58/grade11/p3",
+    "cpu": 8,
+    "repeat": 1,
+    "augmented": true,
+    "input_sha256": "eac94bcf7783ccffc14841e9d3206428e94347a3864e8f2ca2a62d0473577de0",
+    "native_record_sha256": "aade858e744159c876363be38df949618e987cef30c403ed4faab0fc1ad983ed",
+    "native_proof_sha256": "c23f42de3307448c44d7e9faeaee2248cad9d97e89c0cb4bf356162fe9f571b5"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 27,
+    "checked_steps": 27,
+    "checked_rule_steps": 18,
+    "guidance_s": 0.236,
+    "extraction_s": 0.028,
+    "initial_facts": 18,
+    "final_facts": 55,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- D(0.1306, 0.9974)\n- E(0.6311, 0.5878)\n- H(0.5748, 1.0513)\n- K(0.4704, 0.8539)\n- M(0.6947, 0.0633)\n\n## Assumptions:\n\n[C0] : A, D, M are collinear\n[C1] : AD ∥ BC\n[C2] : B, D, K are collinear\n[C3] : A, C, K are collinear\n[C4] : C, E, M are collinear\n[C5] : BC ∥ EK\n[C6] : C, E, H are collinear\n[C7] : CE ⟂ DH\n\n## Numerical checks\n\n[N0] : A ≠ D\n[N1] : A ≠ K\n[N2] : B ≠ C\n[N3] : B ≠ K\n[N4] : C ≠ K\n[N5] : D ≠ K\n[N6] : A, D, K are not collinear\n[N7] : ▲ADK has the same orientation as ▲BKC\n[N8] : B, C, M are not collinear\n[N9] : C ≠ E\n\n\n# Goals\n\nAD = AH : Proved [14]\n\n\n# Proof:\n\n000. | B, D, K are collinear [C2] =(r82 Parallel from collinear)> BK ∥ DK [0]\n001. | AD ∥ BC [C1], BK ∥ DK [0] =(AR Deduction)> ∠(AD,DK) = ∠(BC,BK) [1]\n002. | A, C, K are collinear [C3] =(r82 Parallel from collinear)> CK ∥ AK [2]\n003. | BK ∥ DK [0], CK ∥ AK [2] =(AR Deduction)> ∠(AK,DK) = ∠(CK,BK) [3]\n004. | A ≠ D [N0], A ≠ K [N1], B ≠ C [N2], B ≠ K [N3], C ≠ K [N4], D ≠ K [N5], ∠(AD,DK) = ∠(BC,BK) [1], ∠(AK,DK) = ∠(CK,BK) [3], A, D, K are not collinear [N6], ▲ADK has the same orientation as ▲BKC [N7] =(r34 AA Similarity of triangles (Direct))> ▲ADK ≅ ▲CBK [4]\n005. | A ≠ D [N0], A ≠ K [N1], B ≠ C [N2], B ≠ K [N3], C ≠ K [N4], D ≠ K [N5], ▲ADK ≅ ▲CBK [4] =(r52 Properties of similar triangles (Direct))> AD:AK = BC:CK [5]\n006. | A, D, M are collinear [C0] =(r82 Parallel from collinear)> AD ∥ DM [6]\n007. | AD ∥ BC [C1], AD ∥ DM [6] =(AR Deduction)> BC ∥ DM [7]\n008. | B, D, K are collinear [C2], C, E, M are collinear [C4], B, C, M are not collinear [N8], BC ∥ DM [7], BC ∥ EK [C5] =(r42 Thales theorem IV)> BK:CE = DK:EM [8]\n009. | AD:AK = BC:CK [5], BK:CE = DK:EM [8] =(AR Deduction)> AM = AD [9]\n010. | A, D, M are collinear [C0], AM = AD [9] =(r54 Definition of midpoint)> A is the midpoint of DM [10]\n011. | C, E, M are collinear, C, E, H are collinear, C ≠ E =(Direct consequence)> E, H, M are collinear [11]\n012. | E, H, M are collinear [11] =(r82 Parallel from collinear)> HM ∥ EH [12]\n013. | HM ∥ EH [12], CE ⟂ DH [C7] =(AR Deduction)> DH ⟂ HM [13]\n014. | A is the midpoint of DM [10], DH ⟂ HM [13] =(r19 Hypotenuse is diameter)> AD = AH [14]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Angle Chasing to prove ∠(AD,DK) = ∠(BC,BK):\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise BK ∥ DK gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AD,DK) = ∠(BC,BK)\n\n\n\n003. | Angle Chasing to prove ∠(AK,DK) = ∠(CK,BK):\n| Premise BK ∥ DK gives a linear equation with coefficients {}\n| Premise CK ∥ AK gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AK,DK) = ∠(CK,BK)\n\n\n\n007. | Angle Chasing to prove BC ∥ DM:\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AD ∥ DM gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BC ∥ DM\n\n\n\n009. | Ratio Chasing to prove AM = AD:\n| Premise AD:AK = BC:CK gives a linear equation with coefficients {}\n| Premise BK:CE = DK:EM gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AM = AD\n\n\n\n013. | Angle Chasing to prove DH ⟂ HM:\n| Premise HM ∥ EH gives a linear equation with coefficients {}\n| Premise CE ⟂ DH gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives DH ⟂ HM\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "para b k d k",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "k",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, D, K are collinear"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a d d k b c b k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "para c k a k",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "k",
+            "C": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, K are collinear"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a k d k c k b k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "simtri a d k c b k",
+          "native_rule": "r34 AA Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "d",
+            "C": "k",
+            "P": "c",
+            "Q": "b",
+            "R": "k"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ D",
+            "A ≠ K",
+            "A, D, K are not collinear",
+            "B ≠ C",
+            "B ≠ K",
+            "C ≠ K",
+            "D ≠ K",
+            "∠(AD,DK) = ∠(BC,BK)",
+            "∠(AK,DK) = ∠(CK,BK)",
+            "▲ADK has the same orientation as ▲BKC"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a d a k b c c k",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "d",
+            "C": "k",
+            "Q": "c",
+            "P": "b",
+            "R": "k"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ D",
+            "A ≠ K",
+            "B ≠ C",
+            "B ≠ K",
+            "C ≠ K",
+            "D ≠ K",
+            "▲ADK ≅ ▲CBK"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "para a e b e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "e",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, E are collinear"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "para e m c e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "e",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, E, M are collinear"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a e e m b e c e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "para a m a d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "a",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, D, M are collinear"
+          ]
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a m e m b c c e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "simtri a e m b e c",
+          "native_rule": "r34 AA Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "e",
+            "C": "m",
+            "P": "b",
+            "Q": "e",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ E",
+            "A ≠ M",
+            "A, E, M are not collinear",
+            "B ≠ C",
+            "B ≠ E",
+            "C ≠ E",
+            "E ≠ M",
+            "∠(AE,EM) = ∠(BE,CE)",
+            "∠(AM,EM) = ∠(BC,CE)",
+            "▲AEM has the same orientation as ▲BEC"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a e a m b e b c",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "e",
+            "C": "m",
+            "Q": "b",
+            "P": "e",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ E",
+            "A ≠ M",
+            "B ≠ C",
+            "B ≠ E",
+            "C ≠ E",
+            "E ≠ M",
+            "▲AEM ≅ ▲BEC"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a e b e e m c e",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "e",
+            "A": "a",
+            "C": "m",
+            "Q": "e",
+            "P": "b",
+            "R": "c"
+          },
+          "candidates": 2,
+          "premises": [
+            "A ≠ E",
+            "A ≠ M",
+            "B ≠ C",
+            "B ≠ E",
+            "C ≠ E",
+            "E ≠ M",
+            "▲AEM ≅ ▲BEC"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a k c k d k b k",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "k",
+            "A": "a",
+            "C": "d",
+            "Q": "k",
+            "P": "c",
+            "R": "b"
+          },
+          "candidates": 2,
+          "premises": [
+            "A ≠ D",
+            "A ≠ K",
+            "B ≠ C",
+            "B ≠ K",
+            "C ≠ K",
+            "D ≠ K",
+            "▲ADK ≅ ▲CBK"
+          ]
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "para a d d m",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "d",
+            "C": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, D, M are collinear"
+          ]
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "para d m e k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b k c e d k e m",
+          "native_rule": "r42 Thales theorem IV",
+          "status": "checked_rule",
+          "binding": {
+            "M": "k",
+            "A": "b",
+            "D": "d",
+            "N": "e",
+            "B": "c",
+            "C": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, M are not collinear",
+            "B, D, K are collinear",
+            "BC ∥ DM",
+            "BC ∥ EK",
+            "C, E, M are collinear"
+          ]
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "cong a m a d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "midp a d m",
+          "native_rule": "r54 Definition of midpoint",
+          "status": "checked_rule",
+          "binding": {
+            "M": "a",
+            "A": "d",
+            "B": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, D, M are collinear",
+            "AM = AD"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "para c h c e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "h",
+            "B": "c",
+            "C": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, E, H are collinear"
+          ]
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "para c h e h",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "h",
+            "C": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, E, H are collinear"
+          ]
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "para e m e h",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "coll e h m",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "state_check"
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "para h m e h",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "h",
+            "C": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "E, H, M are collinear"
+          ]
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "perp d h h m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "cong a d a h",
+          "native_rule": "r19 Hypotenuse is diameter",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "M": "a",
+            "B": "h",
+            "C": "m"
+          },
+          "candidates": 4,
+          "premises": [
+            "A is the midpoint of DM",
+            "DH ⟂ HM"
+          ]
+        }
+      ]
+    }
+  },
+  "peak_mib": 190.07
+}

@@ -1,0 +1,684 @@
+{
+  "inputs": {
+    "driver_sha256": "334bc8927137e92451ede2e4cf0c88fcda7da202d41048e876859419754d2d88",
+    "protocol_sha256": "5c3c98096c730c3fe019cf5b2ce88d684ee165c891fb6f0d331e2feb58e054d9",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/tst/2024_imo/day3/p3",
+    "cpu": 1,
+    "repeat": 1,
+    "augmented": false,
+    "input_sha256": "3b565bebbf64a8f895d1b277ab07274bd2caa1122f3e470c00dfd4b91b9d4f9f",
+    "native_record_sha256": "d7143dfdcd74e4c4363be72f3462c5df646558a9f77d94ad26bcdbfa8c9ae708",
+    "native_proof_sha256": "1b6409b16c2ecd8e08b705d8b6a6b9325797671cefe29e1c6efb26fec242b2f3"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 37,
+    "checked_steps": 37,
+    "checked_rule_steps": 25,
+    "guidance_s": 0.316,
+    "extraction_s": 0.059,
+    "initial_facts": 28,
+    "final_facts": 90,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- D(0.3620, 0.5604)\n- E(0.3164, 0.5977)\n- I(0.6404, 0.7773)\n- M(0.6916, 0.5017)\n- N(0.4889, 1.2715)\n- O(0.5902, 0.8866)\n- P(0.4200, 0.5712)\n- Q(0.3186, 0.9561)\n- S(0.4295, 0.5348)\n\n## Assumptions:\n\n[C0] : ∠(AB,BI) = ∠(BI,BC)\n[C1] : O is the circumcenter of the circle ●ABC\n[C2] : ABCD are cyclic\n[C3] : CP = BC\n[C4] : NO = MO\n[C5] : NO = PQ\n[C6] : OP = NQ\n[C7] : C, I, M are collinear\n[C8] : M, N, O are collinear\n[C9] : ABCM are cyclic\n[C10] : B, D, P are collinear\n[C11] : AE ⟂ CQ\n[C12] : BE ⟂ DQ\n\n## Numerical checks\n\n[N0] : B ≠ M\n[N1] : B ≠ O\n[N2] : D ≠ O\n[N3] : D ≠ Q\n[N4] : M ≠ O\n[N5] : O ≠ Q\n[N6] : A, D, O are not collinear\n[N7] : C ≠ O\n[N8] : C ≠ Q\n[N9] : B, D, O are not collinear\n[N10] : B ≠ C\n[N11] : C ≠ P\n[N12] : P ≠ Q\n[N13] : B ≠ P\n[N14] : B, C, P are not collinear\n[N15] : ▲BCP has the same orientation as ▲BCP\n[N16] : N ≠ O\n[N17] : N ≠ P\n[N18] : N ≠ Q\n[N19] : O ≠ P\n[N20] : N, O, P are not collinear\n[N21] : ▲NOP has the same orientation as ▲NPQ\n[N22] : B, C, O are not collinear\n[N23] : ▲BCO has the same orientation as ▲CQP\n[N24] : C, M, O are not collinear\n[N25] : B, M, O are not collinear\n[N26] : ▲BMO has the same orientation as ▲COQ\n[N27] : ▲BMO has the same orientation as ▲DQO\n[N28] : A, B, C, E are not collinear\n\n\n# Goals\n\nABCE are cyclic : Proved [34]\n\n\n# Proof:\n\n000. | O is the circumcenter of the circle ●ABC [C1], ABCD are cyclic [C2] =(r49 Recognize center of circle (cyclic))> BO = DO [0]\n001. | BO = DO [0] =(AR Deduction)> DO = AO [1]\n002. | DO = AO [1], A, D, O are not collinear [N6] =(r13 Isosceles triangle equal angles)> ∠(AD,AO) = ∠(DO,AD) [2]\n003. | BO = DO [0], B, D, O are not collinear [N9] =(r13 Isosceles triangle equal angles)> ∠(BD,BO) = ∠(DO,BD) [3]\n004. |  =(AR Deduction)> ∠(BC,CP) = ∠(BC,CP) [4]\n005. | CP = BC [C3] =(AR Deduction)> BC:CP = CP:BC [5]\n006. | B ≠ C [N10], B ≠ P [N13], C ≠ P [N11], ∠(BC,CP) = ∠(BC,CP) [4], BC:CP = CP:BC [5], B, C, P are not collinear [N14], ▲BCP has the same orientation as ▲BCP [N15] =(r63 SAS Similarity of triangles (Reverse))> ▲BCP ≅ ▲PCB [6]\n007. | B ≠ C [N10], B ≠ P [N13], C ≠ P [N11], ▲BCP ≅ ▲PCB [6] =(r53 Properties of similar triangles (Reverse))> ∠(BC,BP) = ∠(BP,CP) [7]\n008. | NO = MO [C4], NO = PQ [C5], OP = NQ [C6] =(AR Deduction)> NO:OP = PQ:NQ [8]\n009. | OP = NQ [C6] =(AR Deduction)> NP:NP = OP:NQ [9]\n010. | N ≠ O [N16], N ≠ P [N17], N ≠ Q [N18], O ≠ P [N19], P ≠ Q [N12], NO:OP = PQ:NQ [8], NP:NP = OP:NQ [9], N, O, P are not collinear [N20], ▲NOP has the same orientation as ▲NPQ [N21] =(r60 SSS Similarity of triangles (Direct))> ▲NOP ≅ ▲PQN [10]\n011. | N ≠ O [N16], N ≠ P [N17], N ≠ Q [N18], O ≠ P [N19], P ≠ Q [N12], ▲NOP ≅ ▲PQN [10] =(r52 Properties of similar triangles (Direct))> ∠(NO,NP) = ∠(PQ,NP) [11]\n012. | C, I, M are collinear [C7] =(r82 Parallel from collinear)> CI ∥ CM [12]\n013. | M, N, O are collinear [C8] =(r82 Parallel from collinear)> NO ∥ MO [13]\n014. | ∠(AB,BI) = ∠(BI,BC) [C0], ∠(BC,BP) = ∠(BP,CP) [7], ∠(BD,BO) = ∠(DO,BD) [3], ∠(NO,NP) = ∠(PQ,NP) [11], CI ∥ CM [12], NO ∥ MO [13] =(AR Deduction)> ∠(BC,BO) = ∠(CP,PQ) [14]\n015. | O is the circumcenter of the circle ●ABC [C1] =(r72 Disassembling a circle)> BO = AO [15]\n016. | O is the circumcenter of the circle ●ABC [C1], ABCM are cyclic [C9] =(r49 Recognize center of circle (cyclic))> CO = MO [16]\n017. | BO = AO [15], CO = MO [16], CP = BC [C3], NO = PQ [C5] =(AR Deduction)> BC:BO = CP:PQ [17]\n018. | B ≠ C [N10], B ≠ O [N1], C ≠ O [N7], C ≠ P [N11], C ≠ Q [N8], P ≠ Q [N12], ∠(BC,BO) = ∠(CP,PQ) [14], BC:BO = CP:PQ [17], B, C, O are not collinear [N22], ▲BCO has the same orientation as ▲CQP [N23] =(r62 SAS Similarity of triangles (Direct))> ▲BCO ≅ ▲PCQ [18]\n019. | B ≠ C [N10], B ≠ O [N1], C ≠ O [N7], C ≠ P [N11], C ≠ Q [N8], P ≠ Q [N12], ▲BCO ≅ ▲PCQ [18] =(r52 Properties of similar triangles (Direct))> ∠(BO,CO) = ∠(PQ,CQ) [19]\n020. | CO = MO [16], C, M, O are not collinear [N24] =(r13 Isosceles triangle equal angles)> ∠(CM,CO) = ∠(MO,CM) [20]\n021. | ∠(BD,BO) = ∠(DO,BD) [3], ∠(BO,CO) = ∠(PQ,CQ) [19], ∠(CM,CO) = ∠(MO,CM) [20], CI ∥ CM [12], NO ∥ MO [13] =(AR Deduction)> ∠(BO,MO) = ∠(CO,CQ) [21]\n022. | O is the circumcenter of the circle ●ABC [C1] =(r72 Disassembling a circle)> CO = BO [22]\n023. | B ≠ C [N10], B ≠ O [N1], C ≠ O [N7], C ≠ P [N11], C ≠ Q [N8], P ≠ Q [N12], ▲BCO ≅ ▲PCQ [18] =(r52 Properties of similar triangles (Direct))> BO:CO = PQ:CQ [23]\n024. | BO = AO [15], CO = BO [22], BO:CO = PQ:CQ [23] =(AR Deduction)> BO:CO = MO:CQ [24]\n025. | B ≠ M [N0], B ≠ O [N1], C ≠ O [N7], C ≠ Q [N8], M ≠ O [N4], O ≠ Q [N5], ∠(BO,MO) = ∠(CO,CQ) [21], BO:CO = MO:CQ [24], B, M, O are not collinear [N25], ▲BMO has the same orientation as ▲COQ [N26] =(r62 SAS Similarity of triangles (Direct))> ▲BMO ≅ ▲OQC [25]\n026. | B ≠ M [N0], B ≠ O [N1], C ≠ O [N7], C ≠ Q [N8], M ≠ O [N4], O ≠ Q [N5], ▲BMO ≅ ▲OQC [25] =(r52 Properties of similar triangles (Direct))> ∠(BM,MO) = ∠(OQ,CQ) [26]\n027. | B, D, P are collinear [C10] =(r82 Parallel from collinear)> BP ∥ BD [27]\n028. | ∠(AD,AO) = ∠(DO,AD) [2], ∠(BM,MO) = ∠(OQ,CQ) [26], ∠(BO,CO) = ∠(PQ,CQ) [19], ∠(CM,CO) = ∠(MO,CM) [20], BP ∥ BD [27], NO ∥ MO [13] =(AR Deduction)> ∠(BM,MO) = ∠(OQ,DO) [28]\n029. | B ≠ M [N0], B ≠ O [N1], C ≠ O [N7], C ≠ Q [N8], M ≠ O [N4], O ≠ Q [N5], ▲BMO ≅ ▲OQC [25] =(r52 Properties of similar triangles (Direct))> BM:MO = OQ:CQ [29]\n030. | BO = DO [0], CO = MO [16], BM:MO = OQ:CQ [29] =(AR Deduction)> BM:MO = OQ:DO [30]\n031. | B ≠ M [N0], B ≠ O [N1], D ≠ O [N2], D ≠ Q [N3], M ≠ O [N4], O ≠ Q [N5], ∠(BM,MO) = ∠(OQ,DO) [28], BM:MO = OQ:DO [30], B, M, O are not collinear [N25], ▲BMO has the same orientation as ▲DQO [N27] =(r62 SAS Similarity of triangles (Direct))> ▲BMO ≅ ▲QOD [31]\n032. | B ≠ M [N0], B ≠ O [N1], D ≠ O [N2], D ≠ Q [N3], M ≠ O [N4], O ≠ Q [N5], ▲BMO ≅ ▲QOD [31] =(r52 Properties of similar triangles (Direct))> ∠(BM,BO) = ∠(OQ,DQ) [32]\n033. | ∠(AB,BI) = ∠(BI,BC) [C0], ∠(BM,BO) = ∠(OQ,DQ) [32], BP ∥ BD [27], CI ∥ CM [12], AE ⟂ CQ [C11], BE ⟂ DQ [C12] =(AR Deduction)> ∠(AC,BC) = ∠(AE,BE) [33]\n034. | ∠(AC,BC) = ∠(AE,BE) [33], A, B, C, E are not collinear [N28] =(r04 Congruent angles are in a cyclic)> ABCE are cyclic [34]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Ratio Chasing to prove DO = AO:\n| Premise BO = DO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives DO = AO\n\n\n\n004. | Angle Chasing to prove ∠(BC,CP) = ∠(BC,CP):\nWe are left with a linear equation with coefficients {} that gives ∠(BC,CP) = ∠(BC,CP)\n\n\n\n005. | Ratio Chasing to prove BC:CP = CP:BC:\n| Premise CP = BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BC:CP = CP:BC\n\n\n\n008. | Ratio Chasing to prove NO:OP = PQ:NQ:\n| Premise NO = MO gives a linear equation with coefficients {}\n| Premise NO = PQ gives a linear equation with coefficients {}\n| Premise OP = NQ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives NO:OP = PQ:NQ\n\n\n\n009. | Ratio Chasing to prove NP:NP = OP:NQ:\n| Premise OP = NQ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives NP:NP = OP:NQ\n\n\n\n014. | Angle Chasing to prove ∠(BC,BO) = ∠(CP,PQ):\n| Premise ∠(AB,BI) = ∠(BI,BC) gives a linear equation with coefficients {}\n| Premise ∠(BC,BP) = ∠(BP,CP) gives a linear equation with coefficients {}\n| Premise ∠(BD,BO) = ∠(DO,BD) gives a linear equation with coefficients {}\n| Premise ∠(NO,NP) = ∠(PQ,NP) gives a linear equation with coefficients {}\n| Premise CI ∥ CM gives a linear equation with coefficients {}\n| Premise NO ∥ MO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BC,BO) = ∠(CP,PQ)\n\n\n\n017. | Ratio Chasing to prove BC:BO = CP:PQ:\n| Premise BO = AO gives a linear equation with coefficients {}\n| Premise CO = MO gives a linear equation with coefficients {}\n| Premise CP = BC gives a linear equation with coefficients {}\n| Premise NO = PQ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BC:BO = CP:PQ\n\n\n\n021. | Angle Chasing to prove ∠(BO,MO) = ∠(CO,CQ):\n| Premise ∠(BD,BO) = ∠(DO,BD) gives a linear equation with coefficients {}\n| Premise ∠(BO,CO) = ∠(PQ,CQ) gives a linear equation with coefficients {}\n| Premise ∠(CM,CO) = ∠(MO,CM) gives a linear equation with coefficients {}\n| Premise CI ∥ CM gives a linear equation with coefficients {}\n| Premise NO ∥ MO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BO,MO) = ∠(CO,CQ)\n\n\n\n024. | Ratio Chasing to prove BO:CO = MO:CQ:\n| Premise BO = AO gives a linear equation with coefficients {}\n| Premise CO = BO gives a linear equation with coefficients {}\n| Premise BO:CO = PQ:CQ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BO:CO = MO:CQ\n\n\n\n028. | Angle Chasing to prove ∠(BM,MO) = ∠(OQ,DO):\n| Premise ∠(AD,AO) = ∠(DO,AD) gives a linear equation with coefficients {}\n| Premise ∠(BM,MO) = ∠(OQ,CQ) gives a linear equation with coefficients {}\n| Premise ∠(BO,CO) = ∠(PQ,CQ) gives a linear equation with coefficients {}\n| Premise ∠(CM,CO) = ∠(MO,CM) gives a linear equation with coefficients {}\n| Premise BP ∥ BD gives a linear equation with coefficients {}\n| Premise NO ∥ MO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BM,MO) = ∠(OQ,DO)\n\n\n\n030. | Ratio Chasing to prove BM:MO = OQ:DO:\n| Premise BO = DO gives a linear equation with coefficients {}\n| Premise CO = MO gives a linear equation with coefficients {}\n| Premise BM:MO = OQ:CQ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BM:MO = OQ:DO\n\n\n\n033. | Angle Chasing to prove ∠(AC,BC) = ∠(AE,BE):\n| Premise ∠(AB,BI) = ∠(BI,BC) gives a linear equation with coefficients {}\n| Premise ∠(BM,BO) = ∠(OQ,DQ) gives a linear equation with coefficients {}\n| Premise BP ∥ BD gives a linear equation with coefficients {}\n| Premise CI ∥ CM gives a linear equation with coefficients {}\n| Premise AE ⟂ CQ gives a linear equation with coefficients {}\n| Premise BE ⟂ DQ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,BC) = ∠(AE,BE)\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c a d b c b d",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "checked_rule",
+          "binding": {
+            "P": "a",
+            "A": "c",
+            "B": "d",
+            "Q": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "ABCD are cyclic"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "cong b o a o",
+          "native_rule": "r72 Disassembling a circle",
+          "status": "checked_rule",
+          "binding": {
+            "O": "o",
+            "A": "b",
+            "B": "a",
+            "C": "c"
+          },
+          "candidates": 3,
+          "premises": [
+            "O is the circumcenter of the circle ●ABC"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "cong c o b o",
+          "native_rule": "r72 Disassembling a circle",
+          "status": "checked_rule",
+          "binding": {
+            "O": "o",
+            "A": "c",
+            "B": "b",
+            "C": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "O is the circumcenter of the circle ●ABC"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "cong c o a o",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c a o c o a c",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "o",
+            "A": "a",
+            "B": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, O are not collinear",
+            "CO = AO"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "cong b o d o",
+          "native_rule": "r49 Recognize center of circle (cyclic)",
+          "status": "checked_rule",
+          "binding": {
+            "O": "o",
+            "A": "b",
+            "D": "d",
+            "B": "a",
+            "C": "c"
+          },
+          "candidates": 3,
+          "premises": [
+            "ABCD are cyclic",
+            "O is the circumcenter of the circle ●ABC"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "cong d o a o",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a d a o d o a d",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "o",
+            "A": "a",
+            "B": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, D, O are not collinear",
+            "DO = AO"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b d b o d o b d",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "o",
+            "A": "b",
+            "B": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, D, O are not collinear",
+            "BO = DO"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b c c p c p b c",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b c p p c b",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "c",
+            "C": "p",
+            "P": "p",
+            "Q": "c",
+            "R": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ C",
+            "B ≠ P",
+            "B, C, P are not collinear",
+            "BC:CP = CP:BC",
+            "C ≠ P",
+            "∠(BC,CP) = ∠(BC,CP)",
+            "▲BCP has the same orientation as ▲BCP"
+          ]
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b c b p b p c p",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "c",
+            "C": "p",
+            "Q": "p",
+            "R": "b",
+            "P": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ C",
+            "B ≠ P",
+            "C ≠ P",
+            "▲BCP ≅ ▲PCB"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "cong c o m o",
+          "native_rule": "r49 Recognize center of circle (cyclic)",
+          "status": "checked_rule",
+          "binding": {
+            "O": "o",
+            "A": "c",
+            "D": "m",
+            "B": "a",
+            "C": "b"
+          },
+          "candidates": 2,
+          "premises": [
+            "ABCM are cyclic",
+            "O is the circumcenter of the circle ●ABC"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "eqangle c m c o m o c m",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "o",
+            "A": "c",
+            "B": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, M, O are not collinear",
+            "CO = MO"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "eqratio n o o p p q n q",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "eqratio n p n p o p n q",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "simtri n o p p q n",
+          "native_rule": "r60 SSS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "n",
+            "B": "o",
+            "C": "p",
+            "P": "p",
+            "Q": "q",
+            "R": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "N ≠ O",
+            "N ≠ P",
+            "N ≠ Q",
+            "N, O, P are not collinear",
+            "NO:OP = PQ:NQ",
+            "NP:NP = OP:NQ",
+            "O ≠ P",
+            "P ≠ Q",
+            "▲NOP has the same orientation as ▲NPQ"
+          ]
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "eqangle n o n p p q n p",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "n",
+            "A": "o",
+            "C": "p",
+            "Q": "p",
+            "P": "q",
+            "R": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "N ≠ O",
+            "N ≠ P",
+            "N ≠ Q",
+            "O ≠ P",
+            "P ≠ Q",
+            "▲NOP ≅ ▲PQN"
+          ]
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "para c i c m",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "i",
+            "B": "c",
+            "C": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, I, M are collinear"
+          ]
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "para n o m o",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "n",
+            "B": "o",
+            "C": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "M, N, O are collinear"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b c b o c p p q",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b c b o c p p q",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "simtri b c o p c q",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "b",
+            "C": "o",
+            "P": "c",
+            "Q": "p",
+            "R": "q"
+          },
+          "candidates": 3,
+          "premises": [
+            "B ≠ C",
+            "B ≠ O",
+            "B, C, O are not collinear",
+            "BC:BO = CP:PQ",
+            "C ≠ O",
+            "C ≠ P",
+            "C ≠ Q",
+            "P ≠ Q",
+            "∠(BC,BO) = ∠(CP,PQ)",
+            "▲BCO has the same orientation as ▲CQP"
+          ]
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b o c o p q c q",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "o",
+            "A": "b",
+            "C": "c",
+            "Q": "q",
+            "P": "p",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ C",
+            "B ≠ O",
+            "C ≠ O",
+            "C ≠ P",
+            "C ≠ Q",
+            "P ≠ Q",
+            "▲BCO ≅ ▲PCQ"
+          ]
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b o m o c o c q",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b o c o p q c q",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "o",
+            "A": "b",
+            "C": "c",
+            "Q": "q",
+            "P": "p",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ C",
+            "B ≠ O",
+            "C ≠ O",
+            "C ≠ P",
+            "C ≠ Q",
+            "P ≠ Q",
+            "▲BCO ≅ ▲PCQ"
+          ]
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b o c o m o c q",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "simtri b m o o q c",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "o",
+            "C": "m",
+            "P": "o",
+            "Q": "c",
+            "R": "q"
+          },
+          "candidates": 2,
+          "premises": [
+            "B ≠ M",
+            "B ≠ O",
+            "B, M, O are not collinear",
+            "BO:CO = MO:CQ",
+            "C ≠ O",
+            "C ≠ Q",
+            "M ≠ O",
+            "O ≠ Q",
+            "∠(BO,MO) = ∠(CO,CQ)",
+            "▲BMO has the same orientation as ▲COQ"
+          ]
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b m m o o q c q",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "m",
+            "A": "b",
+            "C": "o",
+            "Q": "q",
+            "P": "o",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ M",
+            "B ≠ O",
+            "C ≠ O",
+            "C ≠ Q",
+            "M ≠ O",
+            "O ≠ Q",
+            "▲BMO ≅ ▲OQC"
+          ]
+        }
+      ],
+      "29": [
+        {
+          "sweep": 1,
+          "expression": "para b p b d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "p",
+            "B": "b",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, D, P are collinear"
+          ]
+        }
+      ],
+      "30": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b m m o o q d o",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "31": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b m m o o q c q",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "m",
+            "A": "b",
+            "C": "o",
+            "Q": "q",
+            "P": "o",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ M",
+            "B ≠ O",
+            "C ≠ O",
+            "C ≠ Q",
+            "M ≠ O",
+            "O ≠ Q",
+            "▲BMO ≅ ▲OQC"
+          ]
+        }
+      ],
+      "32": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b m m o o q d o",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "33": [
+        {
+          "sweep": 1,
+          "expression": "simtri b m o q o d",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "m",
+            "C": "o",
+            "P": "q",
+            "Q": "o",
+            "R": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ M",
+            "B ≠ O",
+            "B, M, O are not collinear",
+            "BM:MO = OQ:DO",
+            "D ≠ O",
+            "D ≠ Q",
+            "M ≠ O",
+            "O ≠ Q",
+            "∠(BM,MO) = ∠(OQ,DO)",
+            "▲BMO has the same orientation as ▲DQO"
+          ]
+        }
+      ],
+      "34": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b m b o o q d q",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "m",
+            "C": "o",
+            "Q": "q",
+            "P": "o",
+            "R": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ M",
+            "B ≠ O",
+            "D ≠ O",
+            "D ≠ Q",
+            "M ≠ O",
+            "O ≠ Q",
+            "▲BMO ≅ ▲QOD"
+          ]
+        }
+      ],
+      "35": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c a e b c b e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "36": [
+        {
+          "sweep": 1,
+          "expression": "cyclic a b c e",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "b",
+            "P": "c",
+            "Q": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, C, E are not collinear",
+            "∠(AC,BC) = ∠(AE,BE)"
+          ]
+        }
+      ]
+    }
+  },
+  "peak_mib": 191.03
+}

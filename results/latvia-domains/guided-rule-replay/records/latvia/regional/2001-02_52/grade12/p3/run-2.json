@@ -1,0 +1,596 @@
+{
+  "inputs": {
+    "driver_sha256": "770582034b85beb130e175ed5a346b5018c08b27f2720b6bb56b436674a2b169",
+    "protocol_sha256": "c991461f2c6528eefd6451d5d6ba83f211d9c1625aace8bf8483d318e509c92d",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/regional/2001-02_52/grade12/p3",
+    "cpu": 3,
+    "repeat": 2,
+    "augmented": false,
+    "input_sha256": "2e2fa17bd769905d1c23f8588d04bfebcb7ad0f98f66fbd5092370b715ab67f5",
+    "native_record_sha256": "56597eaa8a5499e8f31ca5a6e20cbf7ba651a248272a20bb1d9ac2cf0ecbc919",
+    "native_proof_sha256": "535857930287bcbbe990409879ac10eaa90df13fabed41b86238e951bf9ede17"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 34,
+    "checked_steps": 34,
+    "checked_rule_steps": 19,
+    "guidance_s": 0.117,
+    "extraction_s": 0.045,
+    "initial_facts": 20,
+    "final_facts": 72,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-1.0754, -2.2525)\n- D(0.1166, -1.7460)\n- X(0.2120, -0.9661)\n- Y(-0.2568, -1.1654)\n- Z(-0.3523, -1.9452)\n\n## Assumptions:\n\n[C0] : ∠(AB,AD) = ∠(AD,BD)\n[C1] : ∠(AB,AD) = ∠(BD,AB)\n[C2] : A, D, X are collinear\n[C3] : C, D, Z are collinear\n[C4] : AB = BD\n[C5] : AD ∥ YZ\n[C6] : XY ∥ CD\n[C7] : A, C, Y are collinear\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ X\n[N2] : B ≠ D\n[N3] : B ≠ X\n[N4] : B ≠ Z\n[N5] : D ≠ Z\n[N6] : A ≠ Y\n[N7] : C ≠ Y\n[N8] : C ≠ Z\n[N9] : X ≠ Y\n[N10] : Y ≠ Z\n[N11] : C, Y, Z are not collinear\n[N12] : A, X, Y are not collinear\n[N13] : ▲AXY has the same orientation as ▲CYZ\n[N14] : A, B, X are not collinear\n[N15] : ▲ABX has the same orientation as ▲BZD\n[N16] : A ≠ D\n[N17] : X ≠ Z\n[N18] : A, B, D are not collinear\n[N19] : ▲ABD has the same orientation as ▲BZX\n\n\n# Goals\n\nBX = BZ : Proved [17]\nBX = XZ : Proved [23]\n\n\n# Proof:\n\n000. | A, D, X are collinear [C2] =(r82 Parallel from collinear)> AD ∥ AX [0]\n001. | C, D, Z are collinear [C3] =(r82 Parallel from collinear)> CZ ∥ DZ [1]\n002. | ∠(AB,AD) = ∠(AD,BD) [C0], ∠(AB,AD) = ∠(BD,AB) [C1], AD ∥ AX [0], CZ ∥ DZ [1] =(AR Deduction)> ∠(AB,AX) = ∠(BD,DZ) [2]\n003. | C, D, Z are collinear [C3] =(r82 Parallel from collinear)> CZ ∥ CD [3]\n004. | AD ∥ AX [0], AD ∥ YZ [C5], CZ ∥ CD [3], XY ∥ CD [C6] =(AR Deduction)> ∠(AX,XY) = ∠(YZ,CZ) [4]\n005. | A, C, Y are collinear [C7] =(r82 Parallel from collinear)> AY ∥ CY [5]\n006. | AD ∥ YZ [C5], AY ∥ CY [5], CZ ∥ CD [3] =(AR Deduction)> ∠(CY,CZ) = ∠(YZ,CY) [6]\n007. | ∠(CY,CZ) = ∠(YZ,CY) [6], C, Y, Z are not collinear [N11] =(r14 Equal base angles imply isosceles)> CZ = YZ [7]\n008. | A, C, Y are collinear [C7] =(r82 Parallel from collinear)> AC ∥ AY [8]\n009. | AC ∥ AY [8], AD ∥ AX [0], XY ∥ CD [C6] =(AR Deduction)> ∠(AX,AY) = ∠(AY,XY) [9]\n010. | ∠(AX,AY) = ∠(AY,XY) [9], A, X, Y are not collinear [N12] =(r14 Equal base angles imply isosceles)> XY = AX [10]\n011. | CZ = YZ [7], XY = AX [10] =(AR Deduction)> AX:XY = YZ:CZ [11]\n012. | A ≠ X [N1], A ≠ Y [N6], C ≠ Y [N7], C ≠ Z [N8], X ≠ Y [N9], Y ≠ Z [N10], ∠(AX,XY) = ∠(YZ,CZ) [4], AX:XY = YZ:CZ [11], A, X, Y are not collinear [N12], ▲AXY has the same orientation as ▲CYZ [N13] =(r62 SAS Similarity of triangles (Direct))> ▲AXY ≅ ▲YZC [12]\n013. | A ≠ X [N1], A ≠ Y [N6], C ≠ Y [N7], C ≠ Z [N8], X ≠ Y [N9], Y ≠ Z [N10], ▲AXY ≅ ▲YZC [12] =(r52 Properties of similar triangles (Direct))> AX:AY = YZ:CY [13]\n014. | AB = BD [C4], AX:AY = YZ:CY [13] =(AR Deduction)> AB:AX = BD:DZ [14]\n015. | A ≠ B [N0], A ≠ X [N1], B ≠ D [N2], B ≠ X [N3], B ≠ Z [N4], D ≠ Z [N5], ∠(AB,AX) = ∠(BD,DZ) [2], AB:AX = BD:DZ [14], A, B, X are not collinear [N14], ▲ABX has the same orientation as ▲BZD [N15] =(r62 SAS Similarity of triangles (Direct))> ▲ABX ≅ ▲DBZ [15]\n016. | A ≠ B [N0], A ≠ X [N1], B ≠ D [N2], B ≠ X [N3], B ≠ Z [N4], D ≠ Z [N5], ▲ABX ≅ ▲DBZ [15] =(r52 Properties of similar triangles (Direct))> AX:BX = DZ:BZ [16]\n017. | AX:BX = DZ:BZ [16] =(AR Deduction)> BX = BZ [17]\n018. | A ≠ B [N0], A ≠ X [N1], B ≠ D [N2], B ≠ X [N3], B ≠ Z [N4], D ≠ Z [N5], ▲ABX ≅ ▲DBZ [15] =(r52 Properties of similar triangles (Direct))> ∠(AX,BX) = ∠(DZ,BZ) [18]\n019. | ∠(AB,AD) = ∠(AD,BD) [C0], ∠(AB,AD) = ∠(BD,AB) [C1], ∠(AX,BX) = ∠(DZ,BZ) [18] =(AR Deduction)> ∠(AB,BD) = ∠(BX,BZ) [19]\n020. | AB = BD [C4], AX:BX = DZ:BZ [16] =(AR Deduction)> AB:BD = BZ:BX [20]\n021. | A ≠ B [N0], A ≠ D [N16], B ≠ D [N2], B ≠ X [N3], B ≠ Z [N4], X ≠ Z [N17], ∠(AB,BD) = ∠(BX,BZ) [19], AB:BD = BZ:BX [20], A, B, D are not collinear [N18], ▲ABD has the same orientation as ▲BZX [N19] =(r63 SAS Similarity of triangles (Reverse))> ▲ABD ≅ ▲ZBX [21]\n022. | A ≠ B [N0], A ≠ D [N16], B ≠ D [N2], B ≠ X [N3], B ≠ Z [N4], X ≠ Z [N17], ▲ABD ≅ ▲ZBX [21] =(r53 Properties of similar triangles (Reverse))> AB:AD = BZ:XZ [22]\n023. | AB:AD = BZ:XZ [22], AX:BX = DZ:BZ [16] =(AR Deduction)> BX = XZ [23]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove ∠(AB,AX) = ∠(BD,DZ):\n| Premise ∠(AB,AD) = ∠(AD,BD) gives a linear equation with coefficients {}\n| Premise ∠(AB,AD) = ∠(BD,AB) gives a linear equation with coefficients {}\n| Premise AD ∥ AX gives a linear equation with coefficients {}\n| Premise CZ ∥ DZ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AX) = ∠(BD,DZ)\n\n\n\n004. | Angle Chasing to prove ∠(AX,XY) = ∠(YZ,CZ):\n| Premise AD ∥ AX gives a linear equation with coefficients {}\n| Premise AD ∥ YZ gives a linear equation with coefficients {}\n| Premise CZ ∥ CD gives a linear equation with coefficients {}\n| Premise XY ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AX,XY) = ∠(YZ,CZ)\n\n\n\n006. | Angle Chasing to prove ∠(CY,CZ) = ∠(YZ,CY):\n| Premise AD ∥ YZ gives a linear equation with coefficients {}\n| Premise AY ∥ CY gives a linear equation with coefficients {}\n| Premise CZ ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(CY,CZ) = ∠(YZ,CY)\n\n\n\n009. | Angle Chasing to prove ∠(AX,AY) = ∠(AY,XY):\n| Premise AC ∥ AY gives a linear equation with coefficients {}\n| Premise AD ∥ AX gives a linear equation with coefficients {}\n| Premise XY ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AX,AY) = ∠(AY,XY)\n\n\n\n011. | Ratio Chasing to prove AX:XY = YZ:CZ:\n| Premise CZ = YZ gives a linear equation with coefficients {}\n| Premise XY = AX gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AX:XY = YZ:CZ\n\n\n\n014. | Ratio Chasing to prove AB:AX = BD:DZ:\n| Premise AB = BD gives a linear equation with coefficients {}\n| Premise AX:AY = YZ:CY gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:AX = BD:DZ\n\n\n\n017. | Ratio Chasing to prove BX = BZ:\n| Premise AX:BX = DZ:BZ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BX = BZ\n\n\n\n019. | Angle Chasing to prove ∠(AB,BD) = ∠(BX,BZ):\n| Premise ∠(AB,AD) = ∠(AD,BD) gives a linear equation with coefficients {}\n| Premise ∠(AB,AD) = ∠(BD,AB) gives a linear equation with coefficients {}\n| Premise ∠(AX,BX) = ∠(DZ,BZ) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BD) = ∠(BX,BZ)\n\n\n\n020. | Ratio Chasing to prove AB:BD = BZ:BX:\n| Premise AB = BD gives a linear equation with coefficients {}\n| Premise AX:BX = DZ:BZ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:BD = BZ:BX\n\n\n\n023. | Ratio Chasing to prove BX = XZ:\n| Premise AB:AD = BZ:XZ gives a linear equation with coefficients {}\n| Premise AX:BX = DZ:BZ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BX = XZ\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b c c d a d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a d b c c d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a b c a d c",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "b",
+            "C": "c",
+            "P": "a",
+            "Q": "d",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ D",
+            "A, B, C are not collinear",
+            "AB:AD = BC:CD",
+            "B ≠ C",
+            "C ≠ D",
+            "∠(AB,BC) = ∠(CD,AD)",
+            "▲ABC has the same orientation as ▲ACD"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a c a c a d",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "b",
+            "C": "c",
+            "Q": "a",
+            "R": "c",
+            "P": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ D",
+            "B ≠ C",
+            "C ≠ D",
+            "▲ABC ≅ ▲ADC"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "para a c a y",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "y"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, Y are collinear"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "para a y c y",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "y",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, Y are collinear"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "para c z c d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "z",
+            "B": "c",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, D, Z are collinear"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "eqangle c y c z y z c y",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "cong c z y z",
+          "native_rule": "r14 Equal base angles imply isosceles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "z",
+            "A": "c",
+            "B": "y"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, Y, Z are not collinear",
+            "∠(CY,CZ) = ∠(YZ,CY)"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a d c d y z c z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a d c d c z y z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a c d c y z",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "d",
+            "C": "c",
+            "P": "c",
+            "Q": "z",
+            "R": "y"
+          },
+          "candidates": 2,
+          "premises": [
+            "A ≠ C",
+            "A ≠ D",
+            "A, C, D are not collinear",
+            "AD:CD = CZ:YZ",
+            "C ≠ D",
+            "C ≠ Y",
+            "C ≠ Z",
+            "Y ≠ Z",
+            "∠(AD,CD) = ∠(YZ,CZ)",
+            "▲ACD has the same orientation as ▲CZY"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c c d c y y z",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "c",
+            "A": "a",
+            "C": "d",
+            "Q": "y",
+            "P": "c",
+            "R": "z"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ C",
+            "A ≠ D",
+            "C ≠ D",
+            "C ≠ Y",
+            "C ≠ Z",
+            "Y ≠ Z",
+            "▲ACD ≅ ▲CYZ"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c c d c y c z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c a y c d d z",
+          "native_rule": "r71 Resolution of ratios",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "y",
+            "D": "c",
+            "E": "d",
+            "F": "z"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, Y are collinear",
+            "AC:CD = CY:CZ",
+            "C is to the same side of A->Y as C is to D->Z",
+            "C, D, Z are collinear"
+          ]
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "para a d a x",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "a",
+            "C": "x"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, D, X are collinear"
+          ]
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a x x y y z c z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a x a y a y x y",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "cong x y a x",
+          "native_rule": "r14 Equal base angles imply isosceles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "x",
+            "A": "y",
+            "B": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, X, Y are not collinear",
+            "∠(AX,AY) = ∠(AY,XY)"
+          ]
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a x x y y z c z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "simtri a x y y z c",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "x",
+            "C": "y",
+            "P": "y",
+            "Q": "z",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ X",
+            "A ≠ Y",
+            "A, X, Y are not collinear",
+            "AX:XY = YZ:CZ",
+            "C ≠ Y",
+            "C ≠ Z",
+            "X ≠ Y",
+            "Y ≠ Z",
+            "∠(AX,XY) = ∠(YZ,CZ)",
+            "▲AXY has the same orientation as ▲CYZ"
+          ]
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a x a y y z c y",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "x",
+            "C": "y",
+            "Q": "y",
+            "P": "z",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ X",
+            "A ≠ Y",
+            "C ≠ Y",
+            "C ≠ Z",
+            "X ≠ Y",
+            "Y ≠ Z",
+            "▲AXY ≅ ▲YZC"
+          ]
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "para c z d z",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "z",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, D, Z are collinear"
+          ]
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a x b d d z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a x b d d z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "simtri a b x d b z",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "C": "x",
+            "P": "b",
+            "Q": "d",
+            "R": "z"
+          },
+          "candidates": 3,
+          "premises": [
+            "A ≠ B",
+            "A ≠ X",
+            "A, B, X are not collinear",
+            "AB:AX = BD:DZ",
+            "B ≠ D",
+            "B ≠ X",
+            "B ≠ Z",
+            "D ≠ Z",
+            "∠(AB,AX) = ∠(BD,DZ)",
+            "▲ABX has the same orientation as ▲BZD"
+          ]
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a x b x d z b z",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "x",
+            "A": "a",
+            "C": "b",
+            "Q": "z",
+            "P": "d",
+            "R": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ X",
+            "B ≠ D",
+            "B ≠ X",
+            "B ≠ Z",
+            "D ≠ Z",
+            "▲ABX ≅ ▲DBZ"
+          ]
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "cong b x b z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a x b x d z b z",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "x",
+            "A": "a",
+            "C": "b",
+            "Q": "z",
+            "P": "d",
+            "R": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ X",
+            "B ≠ D",
+            "B ≠ X",
+            "B ≠ Z",
+            "D ≠ Z",
+            "▲ABX ≅ ▲DBZ"
+          ]
+        }
+      ],
+      "29": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b d b x b z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "30": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b b d b z b x",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "31": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a b d z b x",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "b",
+            "C": "d",
+            "P": "z",
+            "Q": "b",
+            "R": "x"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ D",
+            "A, B, D are not collinear",
+            "AB:BD = BZ:BX",
+            "B ≠ D",
+            "B ≠ X",
+            "B ≠ Z",
+            "X ≠ Z",
+            "∠(AB,BD) = ∠(BX,BZ)",
+            "▲ABD has the same orientation as ▲BZX"
+          ]
+        }
+      ],
+      "32": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a d b z x z",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "b",
+            "C": "d",
+            "Q": "z",
+            "P": "b",
+            "R": "x"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ D",
+            "B ≠ D",
+            "B ≠ X",
+            "B ≠ Z",
+            "X ≠ Z",
+            "▲ABD ≅ ▲ZBX"
+          ]
+        }
+      ],
+      "33": [
+        {
+          "sweep": 1,
+          "expression": "cong b x x z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ]
+    }
+  },
+  "peak_mib": 187.83
+}

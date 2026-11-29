@@ -1,0 +1,975 @@
+{
+  "inputs": {
+    "driver_sha256": "770582034b85beb130e175ed5a346b5018c08b27f2720b6bb56b436674a2b169",
+    "protocol_sha256": "c991461f2c6528eefd6451d5d6ba83f211d9c1625aace8bf8483d318e509c92d",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/national/1992-93_43/extra/grade11/p1",
+    "cpu": 1,
+    "repeat": 1,
+    "augmented": true,
+    "input_sha256": "6c4012346bf94ac8de94a47f03528242a209cdf3359b3e736f7c4f949f89af36",
+    "native_record_sha256": "5708611dc0d4479bac869e6369d02ab0fe823a2fec963d0bef1b652e00d2b583",
+    "native_proof_sha256": "2e387ff930fd0fe1fb73081e4bedc3b2fadb7254965863581381a79ca41f65d1"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 56,
+    "checked_steps": 56,
+    "checked_rule_steps": 36,
+    "guidance_s": 0.387,
+    "extraction_s": 0.078,
+    "initial_facts": 18,
+    "final_facts": 117,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(1.2510, -1.1853)\n- B(2.2391, 0.6277)\n- C(-3.2284, 3.1681)\n- D(-0.6458, -4.6661)\n- E(1.0950, -1.0337)\n- F(1.8989, -0.3627)\n- I(1.0365, 0.2312)\n- O(-0.8492, 1.1349)\n- W(-0.2823, -2.6070)\n\n## Assumptions:\n\n[C0] : F is the circumcenter of the circle ●ABI\n[C1] : O is the circumcenter of the circle ●ABC\n[C2] : BC = BD\n[C3] : EI = BI\n[C4] : ∠(AB,AI) = ∠(AI,AC)\n[C5] : BC = CE\n[C6] : BE ⟂ CI\n[C7] : ∠(AB,BI) = ∠(BI,BC)\n[C8] : W is the circumcenter of the circle ●ADE\n\n## Numerical checks\n\n[N0] : B ≠ D\n[N1] : B ≠ E\n[N2] : D ≠ E\n[N3] : F ≠ I\n[N4] : F ≠ O\n[N5] : I ≠ O\n[N6] : A ≠ F\n[N7] : A ≠ O\n[N8] : B ≠ F\n[N9] : B ≠ O\n[N10] : A, F, O are not collinear\n[N11] : ▲AFO has the same orientation as ▲BOF\n[N12] : B ≠ C\n[N13] : C ≠ D\n[N14] : B, C, D are not collinear\n[N15] : ▲BCD has the same orientation as ▲BCD\n[N16] : C ≠ E\n[N17] : B, C, E are not collinear\n[N18] : ▲BCE has the same orientation as ▲BCE\n[N19] : A, B, E, I are not collinear\n[N20] : AI ⟂̸ BE\n[N21] : B, E, F are not collinear\n[N22] : B, F, I are not collinear\n[N23] : A, F, I are not collinear\n[N24] : B, C, O are not collinear\n[N25] : ▲AFO has the same orientation as ▲BCE\n[N26] : D ≠ W\n[N27] : E ≠ F\n[N28] : E ≠ W\n[N29] : A ≠ D\n[N30] : A ≠ W\n[N31] : A, D, W are not collinear\n[N32] : ▲ADW has the same orientation as ▲ADW\n[N33] : A, E, W are not collinear\n[N34] : E, F, I are not collinear\n[N35] : ▲BEF has the same orientation as ▲DEW\n[N36] : B, D, E are not collinear\n[N37] : ▲BDE has the same orientation as ▲FOI\n\n\n# Goals\n\nAW = IO : Proved [53]\n\n\n# Proof:\n\n000. | F is the circumcenter of the circle ●ABI [C0] =(r72 Disassembling a circle)> AF = FI [0]\n001. | F is the circumcenter of the circle ●ABI [C0] =(r72 Disassembling a circle)> BF = AF [1]\n002. | AF = FI [0], BF = AF [1] =(AR Deduction)> AF:BF = FO:FO [2]\n003. | O is the circumcenter of the circle ●ABC [C1] =(r72 Disassembling a circle)> BO = AO [3]\n004. | BO = AO [3] =(AR Deduction)> AO:BO = FO:FO [4]\n005. | A ≠ F [N6], A ≠ O [N7], B ≠ F [N8], B ≠ O [N9], F ≠ O [N4], AF:BF = FO:FO [2], AO:BO = FO:FO [4], A, F, O are not collinear [N10], ▲AFO has the same orientation as ▲BOF [N11] =(r61 SSS Similarity of triangles (Reverse))> ▲AFO ≅ ▲BFO [5]\n006. | A ≠ F [N6], A ≠ O [N7], B ≠ F [N8], B ≠ O [N9], F ≠ O [N4], ▲AFO ≅ ▲BFO [5] =(r53 Properties of similar triangles (Reverse))> ∠(AO,FO) = ∠(FO,BO) [6]\n007. |  =(AR Deduction)> ∠(BC,BD) = ∠(BC,BD) [7]\n008. | BC = BD [C2] =(AR Deduction)> BC:BD = BD:BC [8]\n009. | B ≠ C [N12], B ≠ D [N0], C ≠ D [N13], ∠(BC,BD) = ∠(BC,BD) [7], BC:BD = BD:BC [8], B, C, D are not collinear [N14], ▲BCD has the same orientation as ▲BCD [N15] =(r63 SAS Similarity of triangles (Reverse))> ▲BCD ≅ ▲BDC [9]\n010. | B ≠ C [N12], B ≠ D [N0], C ≠ D [N13], ▲BCD ≅ ▲BDC [9] =(r53 Properties of similar triangles (Reverse))> ∠(BC,CD) = ∠(CD,BD) [10]\n011. |  =(AR Deduction)> ∠(BC,CE) = ∠(BC,CE) [11]\n012. | BC = BD [C2], BC = CE [C5] =(AR Deduction)> BC:CE = CE:BC [12]\n013. | B ≠ C [N12], B ≠ E [N1], C ≠ E [N16], ∠(BC,CE) = ∠(BC,CE) [11], BC:CE = CE:BC [12], B, C, E are not collinear [N17], ▲BCE has the same orientation as ▲BCE [N18] =(r63 SAS Similarity of triangles (Reverse))> ▲BCE ≅ ▲ECB [13]\n014. | B ≠ C [N12], B ≠ E [N1], C ≠ E [N16], ▲BCE ≅ ▲ECB [13] =(r53 Properties of similar triangles (Reverse))> ∠(BC,BE) = ∠(BE,CE) [14]\n015. | ∠(BC,BE) = ∠(BE,CE) [14] =(AR Deduction)> AC ∥ CE [15]\n016. | AC ∥ CE [15] =(r28 Overlapping parallels)> A, C, E are collinear [16]\n017. | A, C, E are collinear [16] =(r82 Parallel from collinear)> AE ∥ CE [17]\n018. | ∠(AB,AI) = ∠(AI,AC) [C4], AE ∥ CE [17] =(AR Deduction)> ∠(AB,AI) = ∠(AI,AE) [18]\n019. | EI = BI [C3], ∠(AB,AI) = ∠(AI,AE) [18], A, B, E, I are not collinear [N19], AI ⟂̸ BE [N20] =(r74 Intersection of angle bisector and perpendicular bisector)> ABEI are cyclic [19]\n020. | F is the circumcenter of the circle ●ABI [C0], ABEI are cyclic [19] =(r49 Recognize center of circle (cyclic))> BF = EF [20]\n021. | BF = EF [20], B, E, F are not collinear [N21] =(r13 Isosceles triangle equal angles)> ∠(BE,BF) = ∠(EF,BE) [21]\n022. | BF = AF [1] =(AR Deduction)> BF = FI [22]\n023. | BF = FI [22], B, F, I are not collinear [N22] =(r13 Isosceles triangle equal angles)> ∠(BF,BI) = ∠(BI,FI) [23]\n024. | ∠(BC,CD) = ∠(CD,BD) [10] =(AR Deduction)> AB ∥ BD [24]\n025. | AB ∥ BD [24] =(r28 Overlapping parallels)> A, B, D are collinear [25]\n026. | A, B, D are collinear [25] =(r82 Parallel from collinear)> AD ∥ BD [26]\n027. | ∠(AO,FO) = ∠(FO,BO) [6], ∠(BC,CD) = ∠(CD,BD) [10], ∠(BE,BF) = ∠(EF,BE) [21], ∠(BF,BI) = ∠(BI,FI) [23], AD ∥ BD [26], BE ⟂ CI [C6] =(AR Deduction)> ∠(BD,BE) = ∠(FO,FI) [27]\n028. | AF = FI [0], A, F, I are not collinear [N23] =(r13 Isosceles triangle equal angles)> ∠(AF,AI) = ∠(AI,FI) [28]\n029. | ∠(AF,AI) = ∠(AI,FI) [28], ∠(AO,FO) = ∠(FO,BO) [6], ∠(BC,BE) = ∠(BE,CE) [14], AD ∥ BD [26], BE ⟂ CI [C6] =(AR Deduction)> ∠(AF,FO) = ∠(CE,BE) [29]\n030. | A ≠ F [N6], A ≠ O [N7], B ≠ F [N8], B ≠ O [N9], F ≠ O [N4], ▲AFO ≅ ▲BFO [5] =(r53 Properties of similar triangles (Reverse))> ∠(AF,AO) = ∠(BO,BF) [30]\n031. | O is the circumcenter of the circle ●ABC [C1] =(r72 Disassembling a circle)> CO = BO [31]\n032. | CO = BO [31], B, C, O are not collinear [N24] =(r13 Isosceles triangle equal angles)> ∠(BC,BO) = ∠(CO,BC) [32]\n033. | ∠(AB,BI) = ∠(BI,BC) [C7], ∠(AF,AO) = ∠(BO,BF) [30], ∠(AO,FO) = ∠(FO,BO) [6], ∠(BC,BE) = ∠(BE,CE) [14], ∠(BC,BO) = ∠(CO,BC) [32], ∠(BE,BF) = ∠(EF,BE) [21], AD ∥ BD [26] =(AR Deduction)> ∠(AO,FO) = ∠(CE,BC) [33]\n034. | A ≠ F [N6], A ≠ O [N7], B ≠ C [N12], B ≠ E [N1], C ≠ E [N16], F ≠ O [N4], ∠(AF,FO) = ∠(CE,BE) [29], ∠(AO,FO) = ∠(CE,BC) [33], A, F, O are not collinear [N10], ▲AFO has the same orientation as ▲BCE [N25] =(r35 AA Similarity of triangles (Reverse))> ▲AFO ≅ ▲BEC [34]\n035. | A ≠ F [N6], A ≠ O [N7], B ≠ C [N12], B ≠ E [N1], C ≠ E [N16], F ≠ O [N4], ▲AFO ≅ ▲BEC [34] =(r53 Properties of similar triangles (Reverse))> AF:BE = FO:CE [35]\n036. |  =(AR Deduction)> ∠(AW,DW) = ∠(AW,DW) [36]\n037. | W is the circumcenter of the circle ●ADE [C8] =(r72 Disassembling a circle)> AW = DW [37]\n038. | AW = DW [37] =(AR Deduction)> AW:DW = DW:AW [38]\n039. | A ≠ D [N29], A ≠ W [N30], D ≠ W [N26], ∠(AW,DW) = ∠(AW,DW) [36], AW:DW = DW:AW [38], A, D, W are not collinear [N31], ▲ADW has the same orientation as ▲ADW [N32] =(r63 SAS Similarity of triangles (Reverse))> ▲ADW ≅ ▲DAW [39]\n040. | A ≠ D [N29], A ≠ W [N30], D ≠ W [N26], ▲ADW ≅ ▲DAW [39] =(r53 Properties of similar triangles (Reverse))> ∠(AD,AW) = ∠(DW,AD) [40]\n041. | W is the circumcenter of the circle ●ADE [C8] =(r72 Disassembling a circle)> EW = DW [41]\n042. | EW = DW [41] =(AR Deduction)> AW = EW [42]\n043. | AW = EW [42], A, E, W are not collinear [N33] =(r13 Isosceles triangle equal angles)> ∠(AE,AW) = ∠(EW,AE) [43]\n044. | BF = EF [20] =(AR Deduction)> EF = FI [44]\n045. | EF = FI [44], E, F, I are not collinear [N34] =(r13 Isosceles triangle equal angles)> ∠(EF,EI) = ∠(EI,FI) [45]\n046. | ∠(AD,AW) = ∠(DW,AD) [40], ∠(AE,AW) = ∠(EW,AE) [43], ∠(EF,EI) = ∠(EI,FI) [45], AD ∥ BD [26], AE ∥ CE [17] =(AR Deduction)> ∠(BF,EF) = ∠(DW,EW) [46]\n047. | AW = DW [37], BF = AF [1], BF = EF [20], EW = DW [41] =(AR Deduction)> BF:DW = EF:EW [47]\n048. | B ≠ E [N1], B ≠ F [N8], D ≠ E [N2], D ≠ W [N26], E ≠ F [N27], E ≠ W [N28], ∠(BF,EF) = ∠(DW,EW) [46], BF:DW = EF:EW [47], B, E, F are not collinear [N21], ▲BEF has the same orientation as ▲DEW [N35] =(r62 SAS Similarity of triangles (Direct))> ▲BEF ≅ ▲DEW [48]\n049. | B ≠ E [N1], B ≠ F [N8], D ≠ E [N2], D ≠ W [N26], E ≠ F [N27], E ≠ W [N28], ▲BEF ≅ ▲DEW [48] =(r52 Properties of similar triangles (Direct))> BE:BF = DE:DW [49]\n050. | AF:BE = FO:CE [35], BE:BF = DE:DW [49] =(AR Deduction)> BD:BE = FO:FI [50]\n051. | B ≠ D [N0], B ≠ E [N1], D ≠ E [N2], F ≠ I [N3], F ≠ O [N4], I ≠ O [N5], ∠(BD,BE) = ∠(FO,FI) [27], BD:BE = FO:FI [50], B, D, E are not collinear [N36], ▲BDE has the same orientation as ▲FOI [N37] =(r62 SAS Similarity of triangles (Direct))> ▲BDE ≅ ▲FOI [51]\n052. | B ≠ D [N0], B ≠ E [N1], D ≠ E [N2], F ≠ I [N3], F ≠ O [N4], I ≠ O [N5], ▲BDE ≅ ▲FOI [51] =(r52 Properties of similar triangles (Direct))> BE:DE = FI:IO [52]\n053. | BE:DE = FI:IO [52] =(AR Deduction)> AW = IO [53]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Ratio Chasing to prove AF:BF = FO:FO:\n| Premise AF = FI gives a linear equation with coefficients {}\n| Premise BF = AF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AF:BF = FO:FO\n\n\n\n004. | Ratio Chasing to prove AO:BO = FO:FO:\n| Premise BO = AO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AO:BO = FO:FO\n\n\n\n007. | Angle Chasing to prove ∠(BC,BD) = ∠(BC,BD):\nWe are left with a linear equation with coefficients {} that gives ∠(BC,BD) = ∠(BC,BD)\n\n\n\n008. | Ratio Chasing to prove BC:BD = BD:BC:\n| Premise BC = BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BC:BD = BD:BC\n\n\n\n011. | Angle Chasing to prove ∠(BC,CE) = ∠(BC,CE):\nWe are left with a linear equation with coefficients {} that gives ∠(BC,CE) = ∠(BC,CE)\n\n\n\n012. | Ratio Chasing to prove BC:CE = CE:BC:\n| Premise BC = BD gives a linear equation with coefficients {}\n| Premise BC = CE gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BC:CE = CE:BC\n\n\n\n015. | Angle Chasing to prove AC ∥ CE:\n| Premise ∠(BC,BE) = ∠(BE,CE) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AC ∥ CE\n\n\n\n018. | Angle Chasing to prove ∠(AB,AI) = ∠(AI,AE):\n| Premise ∠(AB,AI) = ∠(AI,AC) gives a linear equation with coefficients {}\n| Premise AE ∥ CE gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AI) = ∠(AI,AE)\n\n\n\n022. | Ratio Chasing to prove BF = FI:\n| Premise BF = AF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BF = FI\n\n\n\n024. | Angle Chasing to prove AB ∥ BD:\n| Premise ∠(BC,CD) = ∠(CD,BD) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB ∥ BD\n\n\n\n027. | Angle Chasing to prove ∠(BD,BE) = ∠(FO,FI):\n| Premise ∠(AO,FO) = ∠(FO,BO) gives a linear equation with coefficients {}\n| Premise ∠(BC,CD) = ∠(CD,BD) gives a linear equation with coefficients {}\n| Premise ∠(BE,BF) = ∠(EF,BE) gives a linear equation with coefficients {}\n| Premise ∠(BF,BI) = ∠(BI,FI) gives a linear equation with coefficients {}\n| Premise AD ∥ BD gives a linear equation with coefficients {}\n| Premise BE ⟂ CI gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BD,BE) = ∠(FO,FI)\n\n\n\n029. | Angle Chasing to prove ∠(AF,FO) = ∠(CE,BE):\n| Premise ∠(AF,AI) = ∠(AI,FI) gives a linear equation with coefficients {}\n| Premise ∠(AO,FO) = ∠(FO,BO) gives a linear equation with coefficients {}\n| Premise ∠(BC,BE) = ∠(BE,CE) gives a linear equation with coefficients {}\n| Premise AD ∥ BD gives a linear equation with coefficients {}\n| Premise BE ⟂ CI gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AF,FO) = ∠(CE,BE)\n\n\n\n033. | Angle Chasing to prove ∠(AO,FO) = ∠(CE,BC):\n| Premise ∠(AB,BI) = ∠(BI,BC) gives a linear equation with coefficients {}\n| Premise ∠(AF,AO) = ∠(BO,BF) gives a linear equation with coefficients {}\n| Premise ∠(AO,FO) = ∠(FO,BO) gives a linear equation with coefficients {}\n| Premise ∠(BC,BE) = ∠(BE,CE) gives a linear equation with coefficients {}\n| Premise ∠(BC,BO) = ∠(CO,BC) gives a linear equation with coefficients {}\n| Premise ∠(BE,BF) = ∠(EF,BE) gives a linear equation with coefficients {}\n| Premise AD ∥ BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AO,FO) = ∠(CE,BC)\n\n\n\n036. | Angle Chasing to prove ∠(AW,DW) = ∠(AW,DW):\nWe are left with a linear equation with coefficients {} that gives ∠(AW,DW) = ∠(AW,DW)\n\n\n\n038. | Ratio Chasing to prove AW:DW = DW:AW:\n| Premise AW = DW gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AW:DW = DW:AW\n\n\n\n042. | Ratio Chasing to prove AW = EW:\n| Premise EW = DW gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AW = EW\n\n\n\n044. | Ratio Chasing to prove EF = FI:\n| Premise BF = EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives EF = FI\n\n\n\n046. | Angle Chasing to prove ∠(BF,EF) = ∠(DW,EW):\n| Premise ∠(AD,AW) = ∠(DW,AD) gives a linear equation with coefficients {}\n| Premise ∠(AE,AW) = ∠(EW,AE) gives a linear equation with coefficients {}\n| Premise ∠(EF,EI) = ∠(EI,FI) gives a linear equation with coefficients {}\n| Premise AD ∥ BD gives a linear equation with coefficients {}\n| Premise AE ∥ CE gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BF,EF) = ∠(DW,EW)\n\n\n\n047. | Ratio Chasing to prove BF:DW = EF:EW:\n| Premise AW = DW gives a linear equation with coefficients {}\n| Premise BF = AF gives a linear equation with coefficients {}\n| Premise BF = EF gives a linear equation with coefficients {}\n| Premise EW = DW gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BF:DW = EF:EW\n\n\n\n050. | Ratio Chasing to prove BD:BE = FO:FI:\n| Premise AF:BE = FO:CE gives a linear equation with coefficients {}\n| Premise BE:BF = DE:DW gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BD:BE = FO:FI\n\n\n\n053. | Ratio Chasing to prove AW = IO:\n| Premise BE:DE = FI:IO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AW = IO\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "cong a f f i",
+          "native_rule": "r72 Disassembling a circle",
+          "status": "checked_rule",
+          "binding": {
+            "O": "f",
+            "A": "a",
+            "B": "i",
+            "C": "b"
+          },
+          "candidates": 2,
+          "premises": [
+            "F is the circumcenter of the circle ●ABI"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "cong a w d w",
+          "native_rule": "r72 Disassembling a circle",
+          "status": "checked_rule",
+          "binding": {
+            "O": "w",
+            "A": "a",
+            "B": "d",
+            "C": "e"
+          },
+          "candidates": 3,
+          "premises": [
+            "W is the circumcenter of the circle ●ADE"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "cong b f a f",
+          "native_rule": "r72 Disassembling a circle",
+          "status": "checked_rule",
+          "binding": {
+            "O": "f",
+            "A": "b",
+            "B": "a",
+            "C": "i"
+          },
+          "candidates": 4,
+          "premises": [
+            "F is the circumcenter of the circle ●ABI"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a w d w d w a w",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a d w d a w",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "w",
+            "C": "d",
+            "P": "d",
+            "Q": "w",
+            "R": "a"
+          },
+          "candidates": 2,
+          "premises": [
+            "A ≠ D",
+            "A ≠ W",
+            "A, D, W are not collinear",
+            "AW:DW = DW:AW",
+            "D ≠ W",
+            "∠(AW,DW) = ∠(AW,DW)",
+            "▲ADW has the same orientation as ▲ADW"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a d a w d w a d",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "d",
+            "C": "w",
+            "Q": "d",
+            "R": "w",
+            "P": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ D",
+            "A ≠ W",
+            "D ≠ W",
+            "▲ADW ≅ ▲DAW"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "cong e w d w",
+          "native_rule": "r72 Disassembling a circle",
+          "status": "checked_rule",
+          "binding": {
+            "O": "w",
+            "A": "e",
+            "B": "d",
+            "C": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "W is the circumcenter of the circle ●ADE"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "cong a w e w",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a e a w e w a e",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "w",
+            "A": "a",
+            "B": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, E, W are not collinear",
+            "AW = EW"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b c c e c e b c",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b c e e c b",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "c",
+            "C": "e",
+            "P": "e",
+            "Q": "c",
+            "R": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ C",
+            "B ≠ E",
+            "B, C, E are not collinear",
+            "BC:CE = CE:BC",
+            "C ≠ E",
+            "∠(BC,CE) = ∠(BC,CE)",
+            "▲BCE has the same orientation as ▲BCE"
+          ]
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b c b e b e c e",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "c",
+            "C": "e",
+            "Q": "e",
+            "R": "b",
+            "P": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ C",
+            "B ≠ E",
+            "C ≠ E",
+            "▲BCE ≅ ▲ECB"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b c b d b d b c",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b c d b d c",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "b",
+            "C": "d",
+            "P": "d",
+            "Q": "b",
+            "R": "c"
+          },
+          "candidates": 3,
+          "premises": [
+            "B ≠ C",
+            "B ≠ D",
+            "B, C, D are not collinear",
+            "BC:BD = BD:BC",
+            "C ≠ D",
+            "∠(BC,BD) = ∠(BC,BD)",
+            "▲BCD has the same orientation as ▲BCD"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b c c d c d b d",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "c",
+            "A": "b",
+            "C": "d",
+            "Q": "d",
+            "R": "c",
+            "P": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ C",
+            "B ≠ D",
+            "C ≠ D",
+            "▲BCD ≅ ▲BDC"
+          ]
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b i e i e i b i",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b e i e b i",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "i",
+            "C": "e",
+            "P": "e",
+            "Q": "i",
+            "R": "b"
+          },
+          "candidates": 2,
+          "premises": [
+            "B ≠ E",
+            "B ≠ I",
+            "B, E, I are not collinear",
+            "BI:EI = EI:BI",
+            "E ≠ I",
+            "∠(BI,EI) = ∠(BI,EI)",
+            "▲BEI has the same orientation as ▲BEI"
+          ]
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b e b i e i b e",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "e",
+            "C": "i",
+            "Q": "e",
+            "R": "i",
+            "P": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ E",
+            "B ≠ I",
+            "E ≠ I",
+            "▲BEI ≅ ▲EBI"
+          ]
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "cong b f f i",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b f b i b i f i",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "f",
+            "A": "b",
+            "B": "i"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, F, I are not collinear",
+            "BF = FI"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "para a c c e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "coll a c e",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "e"
+          },
+          "candidates": 3,
+          "premises": [
+            "AC ∥ CE"
+          ]
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "para a e c e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "e",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, E are collinear"
+          ]
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a i a i a e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "cyclic a b e i",
+          "native_rule": "r74 Intersection of angle bisector and perpendicular bisector",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "e",
+            "C": "a",
+            "D": "i"
+          },
+          "candidates": 9,
+          "premises": [
+            "A, B, E, I are not collinear",
+            "AI ⟂̸ BE",
+            "EI = BI",
+            "∠(AB,AI) = ∠(AI,AE)"
+          ]
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "cong b f e f",
+          "native_rule": "r49 Recognize center of circle (cyclic)",
+          "status": "checked_rule",
+          "binding": {
+            "O": "f",
+            "A": "b",
+            "D": "e",
+            "B": "a",
+            "C": "i"
+          },
+          "candidates": 5,
+          "premises": [
+            "ABEI are cyclic",
+            "F is the circumcenter of the circle ●ABI"
+          ]
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "cong e f f i",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "eqangle e f e i e i f i",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "f",
+            "A": "e",
+            "B": "i"
+          },
+          "candidates": 1,
+          "premises": [
+            "E, F, I are not collinear",
+            "EF = FI"
+          ]
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "para a b b d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "29": [
+        {
+          "sweep": 1,
+          "expression": "coll a b d",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "C": "d"
+          },
+          "candidates": 3,
+          "premises": [
+            "AB ∥ BD"
+          ]
+        }
+      ],
+      "30": [
+        {
+          "sweep": 1,
+          "expression": "para a d b d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "d",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, D are collinear"
+          ]
+        }
+      ],
+      "31": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b f e f d w e w",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "32": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b f d w e f e w",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "33": [
+        {
+          "sweep": 1,
+          "expression": "simtri b e f d e w",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "f",
+            "C": "e",
+            "P": "d",
+            "Q": "w",
+            "R": "e"
+          },
+          "candidates": 2,
+          "premises": [
+            "B ≠ E",
+            "B ≠ F",
+            "B, E, F are not collinear",
+            "BF:DW = EF:EW",
+            "D ≠ E",
+            "D ≠ W",
+            "E ≠ F",
+            "E ≠ W",
+            "∠(BF,EF) = ∠(DW,EW)",
+            "▲BEF has the same orientation as ▲DEW"
+          ]
+        }
+      ],
+      "34": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b e b f d e d w",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "e",
+            "C": "f",
+            "Q": "d",
+            "P": "e",
+            "R": "w"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ E",
+            "B ≠ F",
+            "D ≠ E",
+            "D ≠ W",
+            "E ≠ F",
+            "E ≠ W",
+            "▲BEF ≅ ▲DEW"
+          ]
+        }
+      ],
+      "35": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a f a i a i f i",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "f",
+            "A": "a",
+            "B": "i"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, F, I are not collinear",
+            "AF = FI"
+          ]
+        }
+      ],
+      "36": [
+        {
+          "sweep": 1,
+          "expression": "cong b o a o",
+          "native_rule": "r72 Disassembling a circle",
+          "status": "checked_rule",
+          "binding": {
+            "O": "o",
+            "A": "b",
+            "B": "a",
+            "C": "c"
+          },
+          "candidates": 3,
+          "premises": [
+            "O is the circumcenter of the circle ●ABC"
+          ]
+        }
+      ],
+      "37": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a f a o b f b o",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "38": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a f b f f o f o",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "39": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a f o b f o",
+          "native_rule": "r61 SSS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "f",
+            "C": "o",
+            "P": "b",
+            "Q": "f",
+            "R": "o"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ F",
+            "A ≠ O",
+            "A, F, O are not collinear",
+            "AF:BF = FO:FO",
+            "AO:BO = FO:FO",
+            "B ≠ F",
+            "B ≠ O",
+            "F ≠ O",
+            "▲AFO has the same orientation as ▲BOF"
+          ]
+        }
+      ],
+      "40": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a f a o b o b f",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "f",
+            "C": "o",
+            "Q": "b",
+            "R": "o",
+            "P": "f"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ F",
+            "A ≠ O",
+            "B ≠ F",
+            "B ≠ O",
+            "F ≠ O",
+            "▲AFO ≅ ▲BFO"
+          ]
+        }
+      ],
+      "41": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a o f o f o b o",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "o",
+            "A": "a",
+            "C": "f",
+            "Q": "o",
+            "R": "f",
+            "P": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ F",
+            "A ≠ O",
+            "B ≠ F",
+            "B ≠ O",
+            "F ≠ O",
+            "▲AFO ≅ ▲BFO"
+          ]
+        }
+      ],
+      "42": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b e b f e f b e",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "f",
+            "A": "b",
+            "B": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, E, F are not collinear",
+            "BF = EF"
+          ]
+        }
+      ],
+      "43": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b d b e f o f i",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "44": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a f f o c e b e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "45": [
+        {
+          "sweep": 1,
+          "expression": "cong c o b o",
+          "native_rule": "r72 Disassembling a circle",
+          "status": "checked_rule",
+          "binding": {
+            "O": "o",
+            "A": "c",
+            "B": "b",
+            "C": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "O is the circumcenter of the circle ●ABC"
+          ]
+        }
+      ],
+      "46": [
+        {
+          "sweep": 1,
+          "expression": "cong c o a o",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "47": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c a o c o a c",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "o",
+            "A": "a",
+            "B": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, O are not collinear",
+            "CO = AO"
+          ]
+        }
+      ],
+      "48": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b c b o c o b c",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "o",
+            "A": "b",
+            "B": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, O are not collinear",
+            "CO = BO"
+          ]
+        }
+      ],
+      "49": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a o f o c e b c",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "50": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a f o b e c",
+          "native_rule": "r35 AA Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "f",
+            "C": "o",
+            "P": "b",
+            "Q": "e",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ F",
+            "A ≠ O",
+            "A, F, O are not collinear",
+            "B ≠ C",
+            "B ≠ E",
+            "C ≠ E",
+            "F ≠ O",
+            "∠(AF,FO) = ∠(CE,BE)",
+            "∠(AO,FO) = ∠(CE,BC)",
+            "▲AFO has the same orientation as ▲BCE"
+          ]
+        }
+      ],
+      "51": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a f b e f o c e",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "f",
+            "A": "a",
+            "C": "o",
+            "Q": "e",
+            "P": "b",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ F",
+            "A ≠ O",
+            "B ≠ C",
+            "B ≠ E",
+            "C ≠ E",
+            "F ≠ O",
+            "▲AFO ≅ ▲BEC"
+          ]
+        }
+      ],
+      "52": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b d b e f o f i",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "53": [
+        {
+          "sweep": 1,
+          "expression": "simtri b d e f o i",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "b",
+            "C": "e",
+            "P": "o",
+            "Q": "f",
+            "R": "i"
+          },
+          "candidates": 3,
+          "premises": [
+            "B ≠ D",
+            "B ≠ E",
+            "B, D, E are not collinear",
+            "BD:BE = FO:FI",
+            "D ≠ E",
+            "F ≠ I",
+            "F ≠ O",
+            "I ≠ O",
+            "∠(BD,BE) = ∠(FO,FI)",
+            "▲BDE has the same orientation as ▲FOI"
+          ]
+        }
+      ],
+      "54": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b e d e f i i o",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "e",
+            "A": "b",
+            "C": "d",
+            "Q": "i",
+            "P": "f",
+            "R": "o"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ D",
+            "B ≠ E",
+            "D ≠ E",
+            "F ≠ I",
+            "F ≠ O",
+            "I ≠ O",
+            "▲BDE ≅ ▲FOI"
+          ]
+        }
+      ],
+      "55": [
+        {
+          "sweep": 1,
+          "expression": "cong a w i o",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ]
+    }
+  },
+  "peak_mib": 188.89
+}

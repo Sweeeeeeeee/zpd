@@ -1,0 +1,376 @@
+{
+  "inputs": {
+    "driver_sha256": "770582034b85beb130e175ed5a346b5018c08b27f2720b6bb56b436674a2b169",
+    "protocol_sha256": "c991461f2c6528eefd6451d5d6ba83f211d9c1625aace8bf8483d318e509c92d",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/tst/2024_imo/day2/p1",
+    "cpu": 10,
+    "repeat": 1,
+    "augmented": true,
+    "input_sha256": "4ca106b5baf7f5f4de1cc7cb28d275d4fe2a127b054c20dd4ebad7eaca081004",
+    "native_record_sha256": "849be586a35d2a3b5135e59290217a1e7c0e4bf2e6a4f48f0e5aea8173c58e08",
+    "native_proof_sha256": "a0e05781b69485f908ec27e401c629493dc71eca29ad19766b2350d669e2ccbf"
+  },
+  "result": {
+    "outcome": "no_transcript",
+    "native_steps": 22,
+    "checked_steps": 10,
+    "checked_rule_steps": 8,
+    "guidance_s": 0.437,
+    "extraction_s": 0.0,
+    "initial_facts": 18,
+    "final_facts": 29,
+    "goal": false,
+    "proof": null,
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "para b x b c",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "x",
+            "B": "b",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, X are collinear"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "para f k k x",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "f",
+            "B": "k",
+            "C": "x"
+          },
+          "candidates": 1,
+          "premises": [
+            "F, K, X are collinear"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b x a k k x",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "cyclic a b k x",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "x",
+            "P": "b",
+            "Q": "k"
+          },
+          "candidates": 5,
+          "premises": [
+            "A, B, K, X are not collinear",
+            "∠(AB,BX) = ∠(AK,KX)"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a k a x b k b x",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "checked_rule",
+          "binding": {
+            "P": "a",
+            "A": "k",
+            "B": "x",
+            "Q": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "ABKX are cyclic"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "para b x c x",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "x",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, X are collinear"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "para c d b d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "d",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, D are collinear"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "para b c b d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "b",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, D are collinear"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "para c d c x",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "coll c d x",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "engine_error",
+          "error": "TypeError",
+          "detail": "unhashable type: 'LineMerge'"
+        },
+        {
+          "sweep": 2,
+          "expression": "coll c d x",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "engine_error",
+          "error": "TypeError",
+          "detail": "unhashable type: 'LineMerge'"
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "para d x c d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "engine_error",
+          "error": "TypeError",
+          "detail": "unhashable type: 'LineMerge'"
+        },
+        {
+          "sweep": 2,
+          "expression": "para d x c d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "engine_error",
+          "error": "TypeError",
+          "detail": "unhashable type: 'LineMerge'"
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "para f x f k",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "x",
+            "B": "f",
+            "C": "k"
+          },
+          "candidates": 1,
+          "premises": [
+            "F, K, X are collinear"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "eqangle d e d x e f f x",
+          "native_rule": "AR Deduction",
+          "status": "no_named_rule_or_algebra_check"
+        },
+        {
+          "sweep": 2,
+          "expression": "eqangle d e d x e f f x",
+          "native_rule": "AR Deduction",
+          "status": "no_named_rule_or_algebra_check"
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "cyclic d e f x",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "no_checked_binding",
+          "candidates": 24
+        },
+        {
+          "sweep": 2,
+          "expression": "cyclic d e f x",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "no_checked_binding",
+          "candidates": 24
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "eqangle d f d x e f e x",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "no_checked_binding",
+          "candidates": 16
+        },
+        {
+          "sweep": 2,
+          "expression": "eqangle d f d x e f e x",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "no_checked_binding",
+          "candidates": 16
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "para e x e l",
+          "native_rule": "AR Deduction",
+          "status": "no_named_rule_or_algebra_check"
+        },
+        {
+          "sweep": 2,
+          "expression": "para e x e l",
+          "native_rule": "AR Deduction",
+          "status": "no_named_rule_or_algebra_check"
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "coll e l x",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "no_checked_binding",
+          "candidates": 6
+        },
+        {
+          "sweep": 2,
+          "expression": "coll e l x",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "no_checked_binding",
+          "candidates": 6
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "para l x e l",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "no_checked_binding",
+          "candidates": 4
+        },
+        {
+          "sweep": 2,
+          "expression": "para l x e l",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "no_checked_binding",
+          "candidates": 4
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c c x a l l x",
+          "native_rule": "AR Deduction",
+          "status": "no_named_rule_or_algebra_check"
+        },
+        {
+          "sweep": 2,
+          "expression": "eqangle a c c x a l l x",
+          "native_rule": "AR Deduction",
+          "status": "no_named_rule_or_algebra_check"
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "cyclic a c l x",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "no_checked_binding",
+          "candidates": 24
+        },
+        {
+          "sweep": 2,
+          "expression": "cyclic a c l x",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "no_checked_binding",
+          "candidates": 24
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a l a x c l c x",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "no_checked_binding",
+          "candidates": 16
+        },
+        {
+          "sweep": 2,
+          "expression": "eqangle a l a x c l c x",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "no_checked_binding",
+          "candidates": 16
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a k b k a l c l",
+          "native_rule": "AR Deduction",
+          "status": "no_named_rule_or_algebra_check"
+        },
+        {
+          "sweep": 2,
+          "expression": "eqangle a k b k a l c l",
+          "native_rule": "AR Deduction",
+          "status": "no_named_rule_or_algebra_check"
+        }
+      ]
+    }
+  },
+  "peak_mib": 186.04
+}
