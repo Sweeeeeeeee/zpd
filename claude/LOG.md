@@ -4,6 +4,12 @@ What was done in each working session with Claude Code, why, and what was
 verified. Newest first. Times are UTC. The current state and next steps are in
 [STATE.md](STATE.md); this file is history.
 
+## 2026-11-29 · Historical failure attribution and sixty-case measurements
+
+Indexed all 43 historical failures, audited 318 recorded algebra-step occurrences, and traced seven distinct timeouts to proof extraction. The seventh, a chord-and-tangents case, reproduced twice and has an independent exact identity. Tested 36 explicit assignments to the historical matcher and all 18 eligible continuations. All 13 paired continuations ended without a final goal. A corrected matcher recovered a 25-step transcript on the supplied 1988–89 midpoint construction. [Case evidence](../results/latvia-domains/failure-audit/attribution.md) · [Paired continuations](../results/latvia-domains/frontier-continuation/)
+
+The sixty-problem local extension measured all 180 deduction controls and 275 of 978 eligible model attempts. Deduction produced 17 proofs. The measured model attempts produced 0 additional proofs after adding a point. Across the verified CPU archives and the local run, 521 distinct conditions on the local eligibility list have at least one measurement. The hosted studies recorded 265 SmolLM2 and 88 GenesisGeo attempts. The local run supplied all Qwen measurements in these 60-problem CPU comparisons. The private AlphaGeometry CPU pilot recorded eleven search timeouts and one host-memory stop after successful loading. [Recovered hosted studies](../results/compare-cloud/) · [Local study and reproduction](../results/compare-external/jgex-sixty/)
+
 ## 2026-11-29 · Latvian constructions, matched CPU and hosted experiments
 
 Starting from `6988603`, diagnosed the missing SAS ratio substitution and checked a 25-step Python proof (`056ccf3`). Tested all 13 stock Yuclid saturations, screened new drawings against printed position conditions, recovered transcripts for 12 with automatic or source-guided constructions, and gave the pentagon a separate signed-area certificate (`914a4a7`). On four residual drawings all 1,795 production single-point candidates saturated (`859337f`). Both archived Python engines returned no proof in 48 measurements testing the twelve native interventions (`47c4bd2`). [Native studies](../results/latvia-domains/yuclid-midpoint-sweep/) · [Python comparison](../results/latvia-domains/python-construction-transfer/)
