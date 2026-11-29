@@ -1,0 +1,5 @@
+# Stage of termination on the original 43 unproved inputs
+
+Select all 43 contest IDs with no returned proof in the original scan or in the merge retry. Use each original formalization, including its original construction assumptions. Check the problem-text hash against the frozen scan. Run the original full-rule deduction-only pipeline once per ID, with the historical seed, rules, engine, time and memory budget. Pin this replay to logical CPU 9, niceness 10 and one numerical-library thread. A separate model benchmark may run on other cores.
+
+Record the worker's observed stage boundaries and its full normal result. On a timeout, report the most recent stage that began without ending. On a solver exception, preserve its message and the observed stage. Compare the final stopping categories with the archived full-rule deduction outcomes. A replay locates an observed stop in this environment. It cannot establish which missing rule or change of budget would have been sufficient to prove the original problem.

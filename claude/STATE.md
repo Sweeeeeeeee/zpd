@@ -2,7 +2,7 @@
 
 Updated 29 November 2026. The original roadmap counts 35 of 39 top-level milestones complete. Its open items are the joint pilot review, independent human translation decisions, the remaining external CPU model comparison, and causal attribution for the historical failures that are still censored. [Roadmap](../docs/tasks.md) · [Review workflow](../docs/human_review.md)
 
-The remaining 703 eligible local model attempts would take about eight more compute hours at the 87.5 attempts/hour observed in this window. This extrapolation includes pauses and depends on load and case order. The two milestones requiring human judgments and the unresolved historical causes have no measured finish time.
+The remaining 703 eligible local model attempts at the 29 November snapshot represented about eight compute hours at the observed 87.5 attempts/hour. The overnight run resumed at 17:52 Riga time. A separate single-core replay is tracing the historical solver on all 43 original figures. The local report service waits for the completed matrix before verifying it and rebuilding both papers. [Replay protocol](../results/latvia-domains/original-input-stages/protocol.md) This extrapolation includes pauses and depends on load and case order. The two milestones requiring human judgments and the unresolved historical causes have no measured finish time.
 
 ## Research results
 
