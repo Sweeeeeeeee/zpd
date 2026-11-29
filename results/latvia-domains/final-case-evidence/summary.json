@@ -1,0 +1,2404 @@
+{
+  "sources": {
+    "original-input-stages/summary.json": "9e536afc9ae06482b700376e4b10d9547fecb321bd39829e4593544e5c35e560",
+    "guided-rule-replay/summary.json": "b4425a6b2e45729ceeaed95fa0fe6639c4e798790f99c2755aa2306731321a4a",
+    "guided-incidence-repair/summary.json": "431a92bcd7bbae7b529e97a67a7a1983935861f16be01b2e0ddece040bbc1106",
+    "guided-incidence-repair/pairs.json": "5c22e7c399c0e57375fa206967cd6dec74e15ae404d3a095de073791e7ba56f4",
+    "guided-incidence-repair/transcript-audit.json": "978fc8c79fbb1d6778a7d55529cce42114ecf71345dcca4da5335c8a2f9f5aeb",
+    "guided-incidence-repair/exact-steps.json": "d188b254f9a5c959f53a56c39fb461c0d128ef3ee578172b2317d25d72bf3f56",
+    "guided-incidence-repair/drawing-checks.json": "12fccdd22dd1731ddb07f2a42eaee5b0886c4258d42b34f279eefdc0a3eb2fc2",
+    "guided-incidence-repair/branch-witness.json": "4f5b88227957a33939c8dc610591df038675fba50297fd4fd5eb9e982334d001",
+    "affine-incidence/certificate.json": "23583dd56759714d507a5a5392f81b214639a65f1cca0a6e10ac29bfef766f2e",
+    "native-rule-replay/summary.json": "34202cb8ead2e2015ef7cd99b06ce5bffc8b126a37f0f1a33076ce6bf398d876",
+    "unguided-controls/summary.json": "c609ad05d13802293f967d1e9b1db23581effa557ca91f9842a52672791872ff"
+  },
+  "counts": {
+    "entries": 43,
+    "guided": 42,
+    "root": 30,
+    "aux": 12,
+    "before": 27,
+    "after": 42,
+    "repeated": 42,
+    "steps": 431,
+    "printed": 163,
+    "with_context": 369,
+    "exact": 29,
+    "drawing_flags": 1,
+    "unchecked": 33,
+    "unique_transcripts": 41,
+    "unique_algebra": {
+      "algebra_steps": 417,
+      "equation_support": 357,
+      "additional_exact": 27,
+      "algebra_unverified": 33
+    },
+    "automatic_outcomes": {
+      "original": {
+        "goal_only": 9,
+        "no_transcript": 33
+      },
+      "revised": {
+        "goal_only": 10,
+        "no_transcript": 30,
+        "watchdog_wall": 2
+      }
+    },
+    "automatic": {
+      "original": 0,
+      "revised": 0
+    }
+  },
+  "cases": {
+    "latvia/national/1977-78_28/grade08/p3": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "0e59b62661c1956bed295082229898e9e4008f526dc611f3813306fc7bfd9b9e"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/national/1977-78_28/grade08/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/1977-78_28/grade08/p3/run-1.json",
+      "algebra_steps": 2,
+      "equation_support": 1,
+      "additional_exact": 1,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "b6a99c684bf651d8e2ffe3d9b0dc37f293985d9c1deb9fade5cd673af1e94e8c"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "722164dcb70e6f9a8ad94e09bc80577cddad4a800b548a95e663a037d46e27f7"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/1977-78_28/grade11/p4": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "6cfc05fd401a6ec603cc85b8bef7cfd6b3235696ff6fcc9d2fb1bef9fce85448"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 4
+      },
+      "original_record": "guided-rule-replay/records/latvia/national/1977-78_28/grade11/p4/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/1977-78_28/grade11/p4/run-1.json",
+      "algebra_steps": 14,
+      "equation_support": 12,
+      "additional_exact": 2,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "33319b136f3e59de8d5a5b7f6fb527a7c5bc1f698c6eb2bf0083ec8f25582376"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "543138fe6b004fc3725e0c92fbf535895278f517cfd22a7b5d7a521fa4c1ad35"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/1984-85_35/extra/grade08-09/p4": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "e6af13f768edeb02bce090791a340465c23618e2b2f865330cb40a47fb2770f7"
+      },
+      "route": "affine",
+      "certificate": "affine-incidence/certificate.json"
+    },
+    "latvia/national/1985-86_36/extra/grade08-09/p2": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "487ca2a9ca38753d624d22ebbc7c5adaaef9223c7967fb1259fcf9a0589e456a"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/national/1985-86_36/extra/grade08-09/p2/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/1985-86_36/extra/grade08-09/p2/run-1.json",
+      "algebra_steps": 7,
+      "equation_support": 5,
+      "additional_exact": 2,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "54933e491cfab6ece6f6d9d28b4aaa749ad1ad1531003224dda11afcf27620cc"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "e864f26cebf300daef232460e58a3c049dae4b5a2f4a875e0fd8ba543304ebdf"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/1988-89_39/grade08/p3": {
+      "historical": {
+        "archive": "deduction_exhausted",
+        "replay": "deduction_exhausted",
+        "stage": "deduction exhausted",
+        "sha256": "3eff26deed3628ad76d10e0621d2e95d75b5b6bc50abe6f23c3718eff320a85a"
+      },
+      "route": "guided",
+      "augmented": true,
+      "full_60s": "time limit (60s)",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 6
+      },
+      "original_record": "guided-rule-replay/records/latvia/national/1988-89_39/grade08/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/1988-89_39/grade08/p3/run-1.json",
+      "algebra_steps": 7,
+      "equation_support": 7,
+      "additional_exact": 0,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": true,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "f2838dbf938b4dd907393a628f32a40fdb6c095b8ba460451c3017705a2cf3cd"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "658b25bf9930fcd320782e8305ff50a7ba28386dfef9b174a868a469306dba9d"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/1992-93_43/extra/grade11/p1": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "d61332b65fb6918eb02d38e3b04874c17d96a5fb97228619c6bcf47aeb694919"
+      },
+      "route": "guided",
+      "augmented": true,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/national/1992-93_43/extra/grade11/p1/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/1992-93_43/extra/grade11/p1/run-1.json",
+      "algebra_steps": 21,
+      "equation_support": 19,
+      "additional_exact": 0,
+      "algebra_unverified": 2,
+      "automatic": {
+        "augmented": true,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "63b3276244261e20a91557d9c183bc556382613d5743234ebd81c97d30fdb357"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "af1c31870add36cc0eebbb33b46cd27f87ee47616cdca8be5587d182788599e8"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/1992-93_43/grade10/p4": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "cb20a3a33d2ab80bb2978ad3cef50517038321cafbbcbb187d4487284be75605"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 12
+      },
+      "original_record": "guided-rule-replay/records/latvia/national/1992-93_43/grade10/p4/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/1992-93_43/grade10/p4/run-1.json",
+      "algebra_steps": 22,
+      "equation_support": 19,
+      "additional_exact": 0,
+      "algebra_unverified": 3,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "c977f3712baa300f75a160e429faf51662efefa2456f6fd4a1be2c9bf85c46e5"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "0c9a875854768b4a19e51ce95d528a997e47323dea73ebc666f5d0bb5009696d"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/1998-99_49/grade09/p2": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "extract_proof_dependencies",
+        "sha256": "2d2bda03b0ba2ce9876441b8d0d8a2f6d5f083a9b530703dbaaf2bc95848cbb7"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/national/1998-99_49/grade09/p2/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/1998-99_49/grade09/p2/run-1.json",
+      "algebra_steps": 2,
+      "equation_support": 2,
+      "additional_exact": 0,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "e39537e09a77904696e16b7f516e2b1b8fd9185801c302cc58fee598f40fe91a"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "23578e1c752b7eac96d715d0d42c483784984b75fecb09e6fa366713f2985175"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/1998-99_49/grade12/p2": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "2d974b160786f383ddd7e068d24848d0e53b6fce616cf9dae568c2d1540a0649"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/national/1998-99_49/grade12/p2/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/1998-99_49/grade12/p2/run-1.json",
+      "algebra_steps": 18,
+      "equation_support": 17,
+      "additional_exact": 0,
+      "algebra_unverified": 1,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "e128a38251900d03fd976b7cc28807698de9e6ec89a2c20d230cc783bd12d229"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "3a232905a454ccac97b1e504f294564ee862110b40c3315735aeb2fbdb9ac5a6"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/2001-02_52/grade12/p4": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "be35f8825e1a730e0141c0d5294072db6adeadeaff029d3fe54fb178b86c995d"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/national/2001-02_52/grade12/p4/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/2001-02_52/grade12/p4/run-1.json",
+      "algebra_steps": 9,
+      "equation_support": 8,
+      "additional_exact": 1,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "051379c516df491bc4c0115326d1b56abde6cd866327b4366999831e33c0cf2d"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "ef484d5991e5f8297244ebc2a66178bac948befaadd37e2854c9970dde2f6062"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/2008-09_59/grade10/p4": {
+      "historical": {
+        "archive": "line_merge_error",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "18699e2776b1f32bfece4ffba42f7cfbbbaae860060af19ebaefd72d5ec82508"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/national/2008-09_59/grade10/p4/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/2008-09_59/grade10/p4/run-1.json",
+      "algebra_steps": 15,
+      "equation_support": 14,
+      "additional_exact": 1,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_error",
+              "error": "TypeError: unhashable type: 'LineMerge'",
+              "sha256": "90558d1b17e3980f8fe5c14ba8adf93555d4f84d11c9565cbb8f2f3a0e24c0e1"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "4502c20392ad570e599c43ff549a1159aff6a2a48831444b453e67bcbfdf4250"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/2017-18_68/grade11/p2": {
+      "historical": {
+        "archive": "deduction_exhausted",
+        "replay": "deduction_exhausted",
+        "stage": "deduction exhausted",
+        "sha256": "7e5e6e145101dddf3c8196539de2e5652df5f5249218d12be937491c41a2188c"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "DDAR saturated and no proposer tools are enabled",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/national/2017-18_68/grade11/p2/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/2017-18_68/grade11/p2/run-1.json",
+      "algebra_steps": 7,
+      "equation_support": 7,
+      "additional_exact": 0,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "exhausted",
+              "error": null,
+              "sha256": "5a2f6ae8010c2c5df5daeb8c9e8beff3b2e36c3c33035d24855be65e1b8ed9eb"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "exhausted",
+              "error": null,
+              "sha256": "a545795c97263a30f0085a8a14813aab196bfef03f23ea5c80b4f19182c15481"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/2017-18_68/grade12/p2": {
+      "historical": {
+        "archive": "line_merge_error",
+        "replay": "line_merge_error",
+        "stage": "deduction",
+        "sha256": "a809868d0a0f4cdf02ec034d028308c91cbc4914a4af4d76b11dc978ab26b2b7"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 12
+      },
+      "original_record": "guided-rule-replay/records/latvia/national/2017-18_68/grade12/p2/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/2017-18_68/grade12/p2/run-1.json",
+      "algebra_steps": 17,
+      "equation_support": 14,
+      "additional_exact": 3,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_error",
+              "error": "TypeError: unhashable type: 'LineMerge'",
+              "sha256": "f5e115d92621c7a9de589eab36cc1aeabd758054563577c3b61e93e76ba17f75"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "4a6fcb3418bccda255e3ed8c82e9932599931ea1de465551a92ad33ed0f82cbd"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/2020-21_71/grade09/p4": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "extract_proof_dependencies",
+        "sha256": "3ead0ed2c1f070115702262216c3b7c360cea4a2c53243015f95eac74fab982e"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/national/2020-21_71/grade09/p4/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/2020-21_71/grade09/p4/run-1.json",
+      "algebra_steps": 8,
+      "equation_support": 6,
+      "additional_exact": 0,
+      "algebra_unverified": 2,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "37a65232d949179069d1bd59a77d1863868a7703be55bda0ea3e6a5e579e6e19"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "3d8bc802d533a66c900197b94191f01d9dcbbfa1f07798c3b7c65b8931ed8747"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/2021-22_72/grade10/p2": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "500d989f5f6a92b8db38f3c651ced11f33b75b2c91a8880d6ffad27bf3660b64"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 4
+      },
+      "original_record": "guided-rule-replay/records/latvia/national/2021-22_72/grade10/p2/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/2021-22_72/grade10/p2/run-1.json",
+      "algebra_steps": 14,
+      "equation_support": 12,
+      "additional_exact": 2,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "bcc5efdcae95e3ad3ff0a81f853534033aa1b1afb2ff3b9b79ee1b5ea2555bc1"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "41067ebf44ef75453f6404b4ec07e8c2eaa706b2c81fac52acb77c533b353a09"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/2021-22_72/grade11/p2": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "bfe3c783990e5dcbfadcf1b003ee7a6f3a7e87503e2727583854f53b5b8e1e5a"
+      },
+      "route": "guided",
+      "augmented": true,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/national/2021-22_72/grade11/p2/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/2021-22_72/grade11/p2/run-1.json",
+      "algebra_steps": 14,
+      "equation_support": 13,
+      "additional_exact": 0,
+      "algebra_unverified": 1,
+      "automatic": {
+        "augmented": true,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "8ffb99d93568f332e08138e2c81e496be8ff447d977a3c602d1044c1db812b3e"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "09eaab2fe33fc08655fa723269511065d286c72f33669e4d432692c062c295df"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/national/2022-23_73/grade11/p3": {
+      "historical": {
+        "archive": "line_merge_error",
+        "replay": "line_merge_error",
+        "stage": "deduction",
+        "sha256": "95bd3e5ca900942668cec1278db1a45b661f9a6be92828fe7224d841323195a3"
+      },
+      "route": "guided",
+      "augmented": true,
+      "full_60s": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 4
+      },
+      "original_record": "guided-rule-replay/records/latvia/national/2022-23_73/grade11/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/national/2022-23_73/grade11/p3/run-1.json",
+      "algebra_steps": 13,
+      "equation_support": 11,
+      "additional_exact": 2,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": true,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "e73aaeb9d2ab98f2ffe3bc64b6fa6afc8e92d86b7489b327621056853a02035b"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_error",
+              "error": "TypeError: unhashable type: 'LineMerge'",
+              "sha256": "50b216133f11e399f0a2591013c61e139cd52ff65d8f38668c6a300c3d40274c"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/open/1988-89_16/grade08/p4": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "39c0891efa17f3ce97cfa296211f01d7bcb70aa84e3636490ddade0778e6845d"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 2
+      },
+      "original_record": "guided-rule-replay/records/latvia/open/1988-89_16/grade08/p4/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/open/1988-89_16/grade08/p4/run-1.json",
+      "algebra_steps": 6,
+      "equation_support": 4,
+      "additional_exact": 0,
+      "algebra_unverified": 2,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "1d79bc6cef26bca8a43f6fe3ddfbd13325891b2921fc5d8b56fdab40667689be"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "ed623b1ce1f910a76aa5005a03c99e9a06e2689e33c9dc0e77ce6e8b560e5ae1"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/open/2003-04_31/grade09/p3": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "fa3aa2d299babef58774bca78950bc02dbdba1a1cb860cc4120894a3ceebd2f3"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/open/2003-04_31/grade09/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/open/2003-04_31/grade09/p3/run-1.json",
+      "algebra_steps": 6,
+      "equation_support": 4,
+      "additional_exact": 2,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "3c7375a02322313941658fa04da1a9d1141f42763273df628652e76feed12b64"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "d90d48efe49fcc4a9924a53dad79d460a0b17d9a30dd66334634882f3d370233"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/open/2008-09_36/grade11/p4": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "16e3b3d622592749a8fd9d554f9b1107180c73101ecd420e2617b4f9aac9176f"
+      },
+      "route": "guided",
+      "augmented": true,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/open/2008-09_36/grade11/p4/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/open/2008-09_36/grade11/p4/run-1.json",
+      "algebra_steps": 29,
+      "equation_support": 25,
+      "additional_exact": 0,
+      "algebra_unverified": 4,
+      "automatic": {
+        "augmented": true,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "302a80fd58b02c37b7dd0fa1d474d7ed1c2ce8ce6f267a484fa9ad1ebcf65960"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "f611ce955606f36bf6962e47e1e0b77e2836c6e7e6eff9020c3071bd85616d32"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/open/2015-16_43/grade09/p3": {
+      "historical": {
+        "archive": "line_merge_error",
+        "replay": "line_merge_error",
+        "stage": "deduction",
+        "sha256": "f6855a6670ee9451c38076a25ceecf0126f6ee992e11aa73775baee27249f56d"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/open/2015-16_43/grade09/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/open/2015-16_43/grade09/p3/run-1.json",
+      "algebra_steps": 18,
+      "equation_support": 17,
+      "additional_exact": 1,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_error",
+              "error": "TypeError: unhashable type: 'LineMerge'",
+              "sha256": "17798aec481ec4693cf286153880aac04c717dbe46c8e323a240d6780258fb4f"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "1dd6ee65479b715896f111fb6f0c87aa087936b5e1ba5748f2b5d74c087b9d40"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/open/2018-19_46/grade07/p3": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "extract_proof_dependencies",
+        "sha256": "fe1a203d2b95e5e1f2cc07c6e95f3beac471b113039e817c8674870e74b03167"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/open/2018-19_46/grade07/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/open/2018-19_46/grade07/p3/run-1.json",
+      "algebra_steps": 3,
+      "equation_support": 2,
+      "additional_exact": 0,
+      "algebra_unverified": 1,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "213cc41c92d2d5045598cfe9fc1a1b39434567d9cda7812e36c1d72145331706"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "b08bfc89a5a74b242eaf4726cffb029bb9ea730cd55ddccdae0bd4432b9e162a"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/open/2021-22_47/grade11/p3": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "65b67dab604a1d38442fe9d7bfcfb1f832edf084141b436ba3a1a93cd860d039"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/open/2021-22_47/grade11/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/open/2021-22_47/grade11/p3/run-1.json",
+      "algebra_steps": 5,
+      "equation_support": 5,
+      "additional_exact": 0,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "861b8b1bb7081c95ea25018b7ec2cc09a0d4405e03e642749feaec097ddf87e9"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "eeea9b4580f1c252ad9c41e490dfc951ecdd21c39e30b71c094d54737de600e3"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/regional/1975-76_26/grade09/p3": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "extract_proof_dependencies",
+        "sha256": "b38c8883c99866cb2fc163d05da6b9e4fda7cf0848c9b519250cf9e9d9172b08"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/regional/1975-76_26/grade09/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/regional/1975-76_26/grade09/p3/run-1.json",
+      "algebra_steps": 6,
+      "equation_support": 4,
+      "additional_exact": 2,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "c32ef86dd5f00b49cc96a1cc9dd75fa458713ad60cc059a5c6a287ff76be9769"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "d1eb2c1ace9bec0ff25c09b0c0d8513f93c11638e9feae68db4f34103c056e57"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/regional/1997-98_48/grade10/p4": {
+      "historical": {
+        "archive": "line_merge_error",
+        "replay": "line_merge_error",
+        "stage": "deduction",
+        "sha256": "41e0dd6071cd6b02331fb1cec74d4ce88c7a3931800e595c719ce5024d867867"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 20
+      },
+      "original_record": "guided-rule-replay/records/latvia/regional/1997-98_48/grade10/p4/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/regional/1997-98_48/grade10/p4/run-1.json",
+      "algebra_steps": 4,
+      "equation_support": 2,
+      "additional_exact": 2,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "fa2f5793fee995d79b74d3fd910c04d16750d5dacf278105e1d7f30f03894203"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_error",
+              "error": "TypeError: unhashable type: 'LineMerge'",
+              "sha256": "fc13e21eb79575a307e1ea509943125f15950cf09decd0c512276af6b2bf5f36"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/regional/1997-98_48/grade11/p3": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "extract_proof_dependencies",
+        "sha256": "2137b233993ffdcf919eb18c37b7ee7b79e8eac9a61b21b8e13b11ddc64b2da7"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/regional/1997-98_48/grade11/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/regional/1997-98_48/grade11/p3/run-1.json",
+      "algebra_steps": 4,
+      "equation_support": 2,
+      "additional_exact": 2,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "c82663daf677f5ac8397363ea1f9802f6b6625ceec14d236490cf291c99e3186"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "94967f7134c57b9f258a23da4058fd4a797e9bf8a405ce99f6280d3b9369c756"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/regional/2001-02_52/grade12/p3": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "dd3e911102ec68847a08c2879251abfa2cba070719989dc86d32ebece39cf830"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/regional/2001-02_52/grade12/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/regional/2001-02_52/grade12/p3/run-1.json",
+      "algebra_steps": 10,
+      "equation_support": 9,
+      "additional_exact": 1,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "8f0ac05b719ab8242f20dd96aa94393fdd7f5f9af5e39880114bfa9d38383b00"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "5f455daee0758ae90a2b04686f40a5ea23f33643f288528d4c62b31600ceb246"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/regional/2016-17_67/grade07/p4": {
+      "historical": {
+        "archive": "line_merge_error",
+        "replay": "line_merge_error",
+        "stage": "deduction",
+        "sha256": "a3619a18ed9fdc4dd7b18b8410b7d16182a892ccd1d614013f424589c8bd2ede"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/regional/2016-17_67/grade07/p4/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/regional/2016-17_67/grade07/p4/run-1.json",
+      "algebra_steps": 3,
+      "equation_support": 3,
+      "additional_exact": 0,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_error",
+              "error": "TypeError: unhashable type: 'LineMerge'",
+              "sha256": "62c9e65023a4d44fd5b3a13891d2d49536ae5b3f2eab2bf2e5be2d094cbb86b7"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "0806d30ddd8d6e9d2ae49a866f7a589318368d21af230801fc027cabf55356a3"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/regional/2024-25_75/grade07/p3": {
+      "historical": {
+        "archive": "line_merge_error",
+        "replay": "line_merge_error",
+        "stage": "deduction",
+        "sha256": "a926713c1ab0a9bb0a3cf1423acfd7c631b03989cb63bebbd5e97d851fdf3a55"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/regional/2024-25_75/grade07/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/regional/2024-25_75/grade07/p3/run-1.json",
+      "algebra_steps": 5,
+      "equation_support": 5,
+      "additional_exact": 0,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_error",
+              "error": "TypeError: unhashable type: 'LineMerge'",
+              "sha256": "ca8bbbb52e0999e9fb064411f4dfac3f2b66ad857a4194b5b342deb6432fcba9"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "0be81405863721211803dfa4905cae9ccd17ff52c140cd0d6fab4acc9b55a9f8"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/school/1993-94_44/grade11/p1": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "extract_proof_dependencies",
+        "sha256": "222fb64b2f54155e079812c33e66d39a5a8f1fa93eaf73a55bc7442bd9d1a624"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/school/1993-94_44/grade11/p1/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/school/1993-94_44/grade11/p1/run-1.json",
+      "algebra_steps": 2,
+      "equation_support": 2,
+      "additional_exact": 0,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "ffe823a7ca896b952ff68804cdc9a8f1849c1a236a22c5be436d979402d69d65"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "ecc3401f8b50d2dc84db294c8247932e2bea5f8a1445d884515597c6152311db"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/school/1999-00_50/grade09/p4": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "extract_proof_dependencies",
+        "sha256": "d3e2d01cb1ad81819b7cc22e3b552f6eca650e5fb3055261e0b5b16ad81b1b84"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/school/1999-00_50/grade09/p4/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/school/1999-00_50/grade09/p4/run-1.json",
+      "algebra_steps": 7,
+      "equation_support": 3,
+      "additional_exact": 0,
+      "algebra_unverified": 4,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "594892c0579b9fa67f9fc64992dd61e0948218d263d904402438af853529015c"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "2afe683681deebf772f72e6f81bc3769ace1cfe42b3039d9b406de38c023ee92"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/school/2007-08_58/grade11/p3": {
+      "historical": {
+        "archive": "deduction_exhausted",
+        "replay": "deduction_exhausted",
+        "stage": "deduction exhausted",
+        "sha256": "a02609c9021f74395cb05f69344c8ab836dfd11f6fcae57b65ebb69d14a227fc"
+      },
+      "route": "guided",
+      "augmented": true,
+      "full_60s": "time limit (60s)",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 4
+      },
+      "original_record": "guided-rule-replay/records/latvia/school/2007-08_58/grade11/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/school/2007-08_58/grade11/p3/run-1.json",
+      "algebra_steps": 5,
+      "equation_support": 4,
+      "additional_exact": 1,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": true,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "watchdog_wall",
+              "stage": null,
+              "error": null,
+              "sha256": "4da56b5b82172df55eabc5e4e949459dc49cae79f1559f68ef6268e3c03c395b"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "8421bcf0ad5c12034ab4bbcbdeedf9c6dc6dc16c35fdb507d6cef0f1bd04c955"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/school/2015-16_66/grade07/p2": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "extract_proof_dependencies",
+        "sha256": "f2bf490a949d04c7af23083ac6e6e747890fd9d017fdf75a81e4cd33a1e53c00"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/school/2015-16_66/grade07/p2/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/school/2015-16_66/grade07/p2/run-1.json",
+      "algebra_steps": 1,
+      "equation_support": 0,
+      "additional_exact": 0,
+      "algebra_unverified": 1,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "5e3c7e7899b2b4b2f4842c379e37b5ce852e2bb00c88ce53e264cc270dad1d00"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "goal_only",
+              "stage": "goal",
+              "error": null,
+              "sha256": "2b363e0fee44adf5fc2b8362e050c995a2a80a5c65c36ad8ff7ada867841a4df"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/tst/2021_bw/p10": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "39edcb2076d93c77f3145be9bbded55b2b14b2117546105c40d5afa1f25dab20"
+      },
+      "route": "guided",
+      "augmented": true,
+      "full_60s": "time limit (60s)",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 8
+      },
+      "original_record": "guided-rule-replay/records/latvia/tst/2021_bw/p10/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/tst/2021_bw/p10/run-1.json",
+      "algebra_steps": 12,
+      "equation_support": 11,
+      "additional_exact": 1,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": true,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "d0e509deae0f4f57a88eecab441048fc3f398f41fedbe978accead29539b048c"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "03b03f6970ceee55601babc4468c961dc05a3cd3ed902765b24b2ec7e2b5ee43"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/tst/2022_bw/p9": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "a613121d3dc2c965de6c897f9e81d8f6fe1f38be8332c5529c362c8ca8273e3f"
+      },
+      "route": "guided",
+      "augmented": true,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/tst/2022_bw/p9/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/tst/2022_bw/p9/run-1.json",
+      "algebra_steps": 15,
+      "equation_support": 14,
+      "additional_exact": 0,
+      "algebra_unverified": 1,
+      "automatic": {
+        "augmented": true,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "d7cefefb5d15f046e414fe7129137e10a47ad708773b1978864c326849a019ff"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "553bf53b9d388c729f357d565afe86e1a09df30a2f17d3e833520717aa0f24fc"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/tst/2022_imo/day4/p4": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "f0bf070cbed9144e100f65289a9ef031ddae10e0c5f708637160494e90d911e5"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 8
+      },
+      "original_record": "guided-rule-replay/records/latvia/tst/2022_imo/day4/p4/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/tst/2022_imo/day4/p4/run-1.json",
+      "algebra_steps": 3,
+      "equation_support": 2,
+      "additional_exact": 1,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "d87b991e431fd2b1dc6f637ff6096a49e887c83d761fd14bb61fc5f51c83db90"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "13fed91c521ce963fe2e18ada8c5ce51cf8ba4fa163f82311f9c4ef5e81e73f5"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/tst/2023_bw/p12": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "0a995984610e3ff5dd821c921d774310d972dd921cddf0aaf18dfde086c9e302"
+      },
+      "route": "guided",
+      "augmented": true,
+      "full_60s": "time limit (60s)",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 8
+      },
+      "original_record": "guided-rule-replay/records/latvia/tst/2023_bw/p12/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/tst/2023_bw/p12/run-1.json",
+      "algebra_steps": 30,
+      "equation_support": 26,
+      "additional_exact": 0,
+      "algebra_unverified": 4,
+      "automatic": {
+        "augmented": true,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "a25049fd3c685a045e4a78c455b9f989914d6fb677034fcc548cb588ddb38b6a"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "watchdog_wall",
+              "stage": null,
+              "error": null,
+              "sha256": "8a60ddfa5c9c4b56ecc5d0abb7b2415fc6a5e365e15549fe02a71d917eaeac91"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/tst/2023_imo/day2/p5": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "0888c3f74ea9e5e4a654d539ecfa69b759111b11eac743cbaa13a950f5dfe305"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/tst/2023_imo/day2/p5/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/tst/2023_imo/day2/p5/run-1.json",
+      "algebra_steps": 7,
+      "equation_support": 6,
+      "additional_exact": 0,
+      "algebra_unverified": 1,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "573507dc2c9389cda1c8c2ab82dd3a8045a3e1416d98ef3e535161f6775c62ad"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "6cde1f95196933d70a63e5cf414bc8f6394db817a158a04564c5b1bee9e19fc6"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/tst/2023_imo/day3/p3": {
+      "historical": {
+        "archive": "line_merge_error",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "3cab2853d0e15e751c6df067dbc684782f65a9f368fece1cfa958d5991279de7"
+      },
+      "route": "guided",
+      "augmented": true,
+      "full_60s": "time limit (60s)",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 8
+      },
+      "original_record": "guided-rule-replay/records/latvia/tst/2023_imo/day3/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/tst/2023_imo/day3/p3/run-1.json",
+      "algebra_steps": 35,
+      "equation_support": 32,
+      "additional_exact": 0,
+      "algebra_unverified": 3,
+      "automatic": {
+        "augmented": true,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "1d4476bd35451a53e1d9aed3572da9de36ee29eef286c70481103acf10f9ee99"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "4a0c903f451e083644fe8e793cc2ce42cf48a1f054a319682101660eba0f4219"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/tst/2024_bw/day2/p10": {
+      "historical": {
+        "archive": "line_merge_error",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "182e90967cc559f841f9ea880ebef4b336c9446046d9d3c30a68561ad0d1737e"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 6
+      },
+      "original_record": "guided-rule-replay/records/latvia/tst/2024_bw/day2/p10/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/tst/2024_bw/day2/p10/run-1.json",
+      "algebra_steps": 4,
+      "equation_support": 2,
+      "additional_exact": 2,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": false,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "f42a97eeb469253132c807df3e51179f2de2653f1daea89d9f0f1c8c66636178"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "904e49989083fed8aff848e29dde1a0b4b5cfaff674f76378b7f1cd3827fae8c"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/tst/2024_imo/day2/p1": {
+      "historical": {
+        "archive": "deduction_exhausted",
+        "replay": "deduction_exhausted",
+        "stage": "deduction exhausted",
+        "sha256": "cd3199bff1f809b12d289c9ec6623a550e43bb3cf1a67fade654a76ca68d8fb3"
+      },
+      "route": "guided",
+      "augmented": true,
+      "full_60s": "deduction engine failed: TypeError: unhashable type: 'LineMerge'",
+      "original_guided": false,
+      "repaired_guided": true,
+      "repeats": [
+        false,
+        true
+      ],
+      "original_guided_errors": {
+        "unhashable type: 'LineMerge'": 4
+      },
+      "original_record": "guided-rule-replay/records/latvia/tst/2024_imo/day2/p1/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/tst/2024_imo/day2/p1/run-1.json",
+      "algebra_steps": 5,
+      "equation_support": 5,
+      "additional_exact": 0,
+      "algebra_unverified": 0,
+      "automatic": {
+        "augmented": true,
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "96308bceebe70a1718da0b66c10dfd0695e9fb426154c8ce786260ad34e6fd38"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_error",
+              "error": "TypeError: unhashable type: 'LineMerge'",
+              "sha256": "297125eaabe7bc015481db081f9e14615454b5108544748a5fc497142bc5fb5f"
+            }
+          ],
+          "guided": false,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/tst/2024_imo/day3/p3": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "90d182c7cacec49d3096da3c944c9f4718f11e29eda1adb70198c16473de18ac"
+      },
+      "route": "guided",
+      "augmented": false,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/tst/2024_imo/day3/p3/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/tst/2024_imo/day3/p3/run-1.json",
+      "algebra_steps": 12,
+      "equation_support": 11,
+      "additional_exact": 0,
+      "algebra_unverified": 1,
+      "automatic": {
+        "augmented": false,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "1583a1ec3e0e3811048f102fedb5ed1d83b4eaa7ac2de138abda1f4c8132d251"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "5ce973eb874acee7e6be17c4717b2b93c1ce7d972e9be3f53f4005e6ec723a6c"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    },
+    "latvia/tst/2025_bw/day2/p11": {
+      "historical": {
+        "archive": "wall_time_limit",
+        "replay": "wall_time_limit",
+        "stage": "deduction",
+        "sha256": "d30a857acaa03007953803782a2933024e3cf4441c1cb274456bd31425dbf294"
+      },
+      "route": "guided",
+      "augmented": true,
+      "full_60s": "time limit (60s)",
+      "original_guided": true,
+      "repaired_guided": true,
+      "repeats": [
+        true,
+        true
+      ],
+      "original_guided_errors": {},
+      "original_record": "guided-rule-replay/records/latvia/tst/2025_bw/day2/p11/run-1.json",
+      "revised_record": "guided-incidence-repair/records/latvia/tst/2025_bw/day2/p11/run-1.json",
+      "algebra_steps": 4,
+      "equation_support": 2,
+      "additional_exact": 0,
+      "algebra_unverified": 2,
+      "automatic": {
+        "augmented": true,
+        "original": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "27d874ec2d104454de3cf1879811efb253d8c1b6bd060262dd983c8db29856a1"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        },
+        "revised": {
+          "runs": [
+            {
+              "returned": false,
+              "proof_sha256": null,
+              "outcome": "no_transcript",
+              "stage": "deduction_limit",
+              "error": null,
+              "sha256": "611a7ff1ad6035f2bb921e5fe960526c1a478a9718d1e0c0ef44bd48842a7535"
+            }
+          ],
+          "guided": true,
+          "repeat_identical": false
+        }
+      }
+    }
+  }
+}

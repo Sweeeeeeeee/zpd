@@ -192,7 +192,7 @@ Atsevišķajā viena līmeņa JGEX eksperimentā pilnā Python dedukcija pierād
 
 Papildu pārbaudē vienam no četriem JGEX uzdevumiem SmolLM2-360M divas reizes ielādes laikā sasniedza 2 GiB limitu. Palielinot tikai šo limitu līdz 4 GiB, abos atkārtojumos modelis piedāvāja divas lietojamas konstrukcijas. Dedukcija pārbaudīja abas un izsmēla pirmo meklēšanas līmeni. Qwen3-0.6B abos atkārtojumos pārsniedza 60 s ģenerēšanas laikā. Ar 180 s meklēšanas budžetu abas prognozes tika pabeigtas pēc aptuveni 162 s, bet neviens piedāvājums nebija lietojams. [Vienas robežas maiņa katram modelim](../results/compare-external/budget-controls/)
 
-Ārējo modeļu 60 JGEX uzdevumu izlasē vietējā CPU pārbaudē dedukcija ieguva izdruku 17 no 180 uzdevuma un jomas pāriem. Pārējiem 163 pāriem bija paredzēti 978 sešu modeļu mēģinājumi. Līdz mērījumu termiņam pabeidza 275, no tiem 0 deva pierādījumu ar pievienotu palīgpunktu. Kaggle CPU vidē atsevišķi veica 265 SmolLM2 un 88 GenesisGeo mēģinājumus. Līdz termiņam Qwen pārbaudes tur nesākās. Daļa konfigurāciju atkārtojās dažādās vidēs. [Vietējie mērījumi un pārklājums](../results/compare-external/jgex-sixty/) · [Kaggle mērījumi](../results/compare-cloud/)
+Ārējo modeļu 60 JGEX uzdevumu izlasē vietējā CPU vidē pabeidza visas 180 dedukcijas kontroles un visus 978 paredzētos modeļu mēģinājumus. Ar pievienotu palīgpunktu izdruku ieguva 0 mēģinājumos. Kaggle CPU vidē atsevišķi veica 265 SmolLM2 un 88 GenesisGeo mēģinājumus. Līdz termiņam Qwen pārbaudes tur nesākās. Daļa konfigurāciju atkārtojās dažādās vidēs. [Vietējie mērījumi un pārklājums](../results/compare-external/jgex-sixty/) · [Kaggle mērījumi](../results/compare-cloud/)
 
 ## Secinājumi
 
@@ -203,3 +203,7 @@ Papildu pārbaudē vienam no četriem JGEX uzdevumiem SmolLM2-360M divas reizes 
 5. Trijos IMO pāros ar atšķirīgiem dedukcijas iznākumiem dalībnieku vidējais vērtējums bija augstāks pierādītajam uzdevumam. Divās atsevišķās Latvijas grupās pilnā dedukcija nesniedza pierādījumu nevienam no pārbaudītajiem uzdevumiem, lai gan skolēnu vidējie punkti atšķīrās.
 
 Skenēšanas un publicēto tabulu atjaunošanas komandas ir [jomu dokumentācijā](domains.md#scan-the-accepted-latvian-translations) un [rezultātu arhīvā](../results/latvia-domains/#complete-scan).
+
+## 30. novembra papildu pārbaudes
+
+Izdrukas veidošanā 600 s limits beidzās 3 sākotnējām figūrām. Visu mērķu pamatojumu atjaunoja 2 figūrām. Izlaižot bieži lietoto likumu r79, mērķi sasniedza 4 no 8 citiem ierakstiem, bet izdruku neieguva. Vadoties pēc Yuclid risinājuma soļiem, sākotnējais Python dzinējs ieguva 27 izdrukas no 42, bet pēc taišņu sapludināšanas labojuma ieguva visas 42. Bez dotajiem soļiem tajos pašos ievaddatos 80 s meklēšanā abas versijas ieguva attiecīgi 0 un 0 izdrukas (izdrukai vēl 15 s). No 431 algebras soļiem 369 pamatoja ar vienādojumiem un vēl 29 ar koordinātām. Vienam no pārējiem 33 soļiem atrada izliektu četrstūri, kurā visi seši norādītie pieņēmumi izpildās, bet leņķu vienādība neizpildās. Uzdevuma galīgā malu vienādība saglabājas. [Katras figūras pārbaude](../results/latvia-domains/original-input-stages/followups.md) · [Publiskā darba versija](https://zpd.aniwe.me/paper.pdf)

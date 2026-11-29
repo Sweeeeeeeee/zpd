@@ -1,0 +1,1119 @@
+{
+  "inputs": {
+    "driver": "65e6115536d8e2903aea2d59f92d7dfbf45d38092af060c1f4c294e48980478f",
+    "protocol": "f01965e9bb351bff8e7f5875344bfa05adc03c3d4e25be3f71f596d2ea059a22",
+    "graph_driver": "5558f116f9d41a718802f44d2f57c31f527ea141d1f6abc40312fce0a9d5cc41",
+    "observer": "44e5e91b2cd95da8dfae9599e3c8d023aef7a47cc3f09f0bebd20dcca95f677d",
+    "restoration": "8c8501260300a847a2d8ee1c38afdbc008cb4b893c2893e6b05e840e109e21b3",
+    "profile": "400cbfc61dd6e3157c2ab9478e716873c8fcf99a5d7aa517cb8382f3f48c05ac",
+    "long_driver": "7e8a543c2daf47221d9a3d2c1295d221064c538b2e79e366a1727758a0ed2caf",
+    "name": "latvia/national/1985-86_36/extra/grade08-09/p2",
+    "rule": "r79",
+    "reference_sha256": "70b816913f0024efebcb878d7d8204e8c7b82f0d8d1b645bea9110b4193126d4",
+    "original_sha256": "f78bf8754aea5c7792db4a186dc0e70062464b76a244fd93a12ccf35b3b67dcc",
+    "cpu": 5
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "assumptions": [
+      "A, A₁, S are collinear",
+      "A, B, C₂ are collinear",
+      "A, B₂, C are collinear",
+      "AB ⟂ C₂S",
+      "AC ⟂ B₂S",
+      "A₁O = AO",
+      "A₂, B, C are collinear",
+      "A₂S ⟂ BC",
+      "B, B₁, S are collinear",
+      "BO = AO",
+      "BO = B₁O",
+      "C, C₁, S are collinear",
+      "CO = AO",
+      "CO = C₁O"
+    ],
+    "goals": [
+      "▲A₁B₁C₁ ≅ ▲A₂B₂C₂"
+    ],
+    "nodes": {
+      "▲A₁B₁C₁ ≅ ▲A₂B₂C₂": {
+        "expression": "simtri a1 b1 c1 a2 b2 c2",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r34",
+        "parents": [
+          "A₁ ≠ B₁",
+          "A₁ ≠ C₁",
+          "A₂ ≠ B₂",
+          "A₂ ≠ C₂",
+          "B₁ ≠ C₁",
+          "B₂ ≠ C₂",
+          "∠(A₁B₁,A₁C₁) = ∠(A₂B₂,A₂C₂)",
+          "∠(A₁C₁,B₁C₁) = ∠(A₂C₂,B₂C₂)",
+          "A₁, B₁, C₁ are not collinear",
+          "▲A₁B₁C₁ has the same orientation as ▲A₂B₂C₂"
+        ]
+      },
+      "A₁ ≠ B₁": {
+        "expression": "diff a1 b1",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A₁ ≠ C₁": {
+        "expression": "diff a1 c1",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A₂ ≠ B₂": {
+        "expression": "diff a2 b2",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A₂ ≠ C₂": {
+        "expression": "diff a2 c2",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B₁ ≠ C₁": {
+        "expression": "diff b1 c1",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B₂ ≠ C₂": {
+        "expression": "diff b2 c2",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(A₁B₁,A₁C₁) = ∠(A₂B₂,A₂C₂)": {
+        "expression": "eqangle a1 b1 a1 c1 a2 b2 a2 c2",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(A₁B₁,A₁O) = ∠(B₁O,A₁B₁)",
+          "∠(A₁C₁,A₁O) = ∠(C₁O,A₁C₁)",
+          "∠(A₂B,BS) = ∠(A₂C₂,C₂S)",
+          "∠(A₂B₂,A₂S) = ∠(B₂C,CS)"
+        ]
+      },
+      "∠(A₁C₁,B₁C₁) = ∠(A₂C₂,B₂C₂)": {
+        "expression": "eqangle a1 c1 b1 c1 a2 c2 b2 c2",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB₂,AS) = ∠(B₂C₂,C₂S)",
+          "∠(A₁C₁,A₁O) = ∠(C₁O,A₁C₁)",
+          "∠(A₂B,BS) = ∠(A₂C₂,C₂S)",
+          "∠(B₁C₁,B₁O) = ∠(C₁O,B₁C₁)"
+        ]
+      },
+      "A₁, B₁, C₁ are not collinear": {
+        "expression": "ncoll a1 b1 c1",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲A₁B₁C₁ has the same orientation as ▲A₂B₂C₂": {
+        "expression": "sameclock a1 b1 c1 a2 b2 c2",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(A₁B₁,A₁O) = ∠(B₁O,A₁B₁)": {
+        "expression": "eqangle a1 b1 a1 o b1 o a1 b1",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "A₁O = B₁O",
+          "A₁, B₁, O are not collinear"
+        ]
+      },
+      "∠(A₁C₁,A₁O) = ∠(C₁O,A₁C₁)": {
+        "expression": "eqangle a1 c1 a1 o c1 o a1 c1",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "A₁O = C₁O",
+          "A₁, C₁, O are not collinear"
+        ]
+      },
+      "∠(A₂B,BS) = ∠(A₂C₂,C₂S)": {
+        "expression": "eqangle a2 b b s a2 c2 c2 s",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r03",
+        "parents": [
+          "A₂BC₂S are cyclic"
+        ]
+      },
+      "∠(A₂B₂,A₂S) = ∠(B₂C,CS)": {
+        "expression": "eqangle a2 b2 a2 s b2 c c s",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r03",
+        "parents": [
+          "A₂B₂CS are cyclic"
+        ]
+      },
+      "∠(AB₂,AS) = ∠(B₂C₂,C₂S)": {
+        "expression": "eqangle a b2 a s b2 c2 c2 s",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r03",
+        "parents": [
+          "AB₂C₂S are cyclic"
+        ]
+      },
+      "∠(B₁C₁,B₁O) = ∠(C₁O,B₁C₁)": {
+        "expression": "eqangle b1 c1 b1 o c1 o b1 c1",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "C₁O = B₁O",
+          "B₁, C₁, O are not collinear"
+        ]
+      },
+      "A₁O = B₁O": {
+        "expression": "cong a1 o b1 o",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "A₁O = AO",
+          "BO = B₁O"
+        ]
+      },
+      "A₁, B₁, O are not collinear": {
+        "expression": "ncoll a1 b1 o",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A₁O = C₁O": {
+        "expression": "cong a1 o c1 o",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "A₁O = AO",
+          "CO = C₁O"
+        ]
+      },
+      "A₁, C₁, O are not collinear": {
+        "expression": "ncoll a1 c1 o",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A₂BC₂S are cyclic": {
+        "expression": "cyclic a2 b c2 s",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r04",
+        "parents": [
+          "∠(A₂B,BC₂) = ∠(A₂S,C₂S)",
+          "A₂, B, C₂, S are not collinear"
+        ]
+      },
+      "A₂B₂CS are cyclic": {
+        "expression": "cyclic a2 b2 c s",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r04",
+        "parents": [
+          "∠(A₂C,B₂C) = ∠(A₂S,B₂S)",
+          "A₂, B₂, C, S are not collinear"
+        ]
+      },
+      "AB₂C₂S are cyclic": {
+        "expression": "cyclic a b2 c2 s",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r04",
+        "parents": [
+          "∠(AB₂,AC₂) = ∠(B₂S,C₂S)",
+          "A, B₂, C₂, S are not collinear"
+        ]
+      },
+      "C₁O = B₁O": {
+        "expression": "cong c1 o b1 o",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "BO = B₁O",
+          "CO = C₁O"
+        ]
+      },
+      "B₁, C₁, O are not collinear": {
+        "expression": "ncoll b1 c1 o",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A₁O = AO": {
+        "expression": "cong a1 o a o",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "BO = B₁O": {
+        "expression": "cong b o b1 o",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "CO = C₁O": {
+        "expression": "cong c o c1 o",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(A₂B,BC₂) = ∠(A₂S,C₂S)": {
+        "expression": "eqangle a2 b b c2 a2 s c2 s",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "A₂B ⟂ A₂S",
+          "BC₂ ⟂ C₂S"
+        ]
+      },
+      "A₂, B, C₂, S are not collinear": {
+        "expression": "ncoll a2 b c2 s",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(A₂C,B₂C) = ∠(A₂S,B₂S)": {
+        "expression": "eqangle a2 c b2 c a2 s b2 s",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AC ⟂ B₂S",
+          "A₂C ⟂ A₂S",
+          "B₂C ⟂ B₂S"
+        ]
+      },
+      "A₂, B₂, C, S are not collinear": {
+        "expression": "ncoll a2 b2 c s",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AB₂,AC₂) = ∠(B₂S,C₂S)": {
+        "expression": "eqangle a b2 a c2 b2 s c2 s",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AB₂ ⟂ B₂S",
+          "AC ⟂ B₂S",
+          "AC₂ ⟂ C₂S"
+        ]
+      },
+      "A, B₂, C₂, S are not collinear": {
+        "expression": "ncoll a b2 c2 s",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A₂B ⟂ A₂S": {
+        "expression": "perp a2 b a2 s",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "A₂B ⟂ A₂S"
+        ]
+      },
+      "BC₂ ⟂ C₂S": {
+        "expression": "perp b c2 c2 s",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "BC₂ ⟂ C₂S"
+        ]
+      },
+      "AC ⟂ B₂S": {
+        "expression": "perp a c b2 s",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A₂C ⟂ A₂S": {
+        "expression": "perp a2 c a2 s",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "A₂C ⟂ A₂S"
+        ]
+      },
+      "B₂C ⟂ B₂S": {
+        "expression": "perp b2 c b2 s",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AC ⟂ B₂S",
+          "B₂C ⟂ B₂S"
+        ]
+      },
+      "AB₂ ⟂ B₂S": {
+        "expression": "perp a b2 b2 s",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AB₂ ⟂ B₂S",
+          "AC ⟂ B₂S"
+        ]
+      },
+      "AC₂ ⟂ C₂S": {
+        "expression": "perp a c2 c2 s",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AC₂ ⟂ C₂S"
+        ]
+      }
+    },
+    "cycles": [
+      [
+        "A₂B ⟂ A₂S"
+      ],
+      [
+        "BC₂ ⟂ C₂S"
+      ],
+      [
+        "A₂C ⟂ A₂S"
+      ],
+      [
+        "B₂C ⟂ B₂S"
+      ],
+      [
+        "AB₂ ⟂ B₂S"
+      ],
+      [
+        "AC₂ ⟂ C₂S"
+      ]
+    ],
+    "timings": {
+      "deduction_s": 94.2105,
+      "inspect_s": 0.0582
+    },
+    "extraction": "complete"
+  },
+  "reconstruction": {
+    "assumptions": [
+      "A, A₁, S are collinear",
+      "A, B, C₂ are collinear",
+      "A, B₂, C are collinear",
+      "AB ⟂ C₂S",
+      "AC ⟂ B₂S",
+      "A₁O = AO",
+      "A₂, B, C are collinear",
+      "A₂S ⟂ BC",
+      "B, B₁, S are collinear",
+      "BO = AO",
+      "BO = B₁O",
+      "C, C₁, S are collinear",
+      "CO = AO",
+      "CO = C₁O"
+    ],
+    "goals": {
+      "▲A₁B₁C₁ ≅ ▲A₂B₂C₂": true
+    },
+    "chain": [
+      {
+        "fact": "A₁ ≠ B₁",
+        "expression": "diff a1 b1",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A₁ ≠ C₁",
+        "expression": "diff a1 c1",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A₂ ≠ B₂",
+        "expression": "diff a2 b2",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A₂ ≠ C₂",
+        "expression": "diff a2 c2",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B₁ ≠ C₁",
+        "expression": "diff b1 c1",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B₂ ≠ C₂",
+        "expression": "diff b2 c2",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A₁, B₁, C₁ are not collinear",
+        "expression": "ncoll a1 b1 c1",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "▲A₁B₁C₁ has the same orientation as ▲A₂B₂C₂",
+        "expression": "sameclock a1 b1 c1 a2 b2 c2",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A₁O = B₁O",
+        "expression": "cong a1 o b1 o",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "A₁O = AO",
+            "origin": "source 5",
+            "coefficient": "1"
+          },
+          {
+            "equation": "BO = AO",
+            "origin": "source 9",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "BO = B₁O",
+            "origin": "source 10",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A₁, B₁, O are not collinear",
+        "expression": "ncoll a1 b1 o",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A₁O = C₁O",
+        "expression": "cong a1 o c1 o",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "A₁O = AO",
+            "origin": "source 5",
+            "coefficient": "1"
+          },
+          {
+            "equation": "CO = AO",
+            "origin": "source 12",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "CO = C₁O",
+            "origin": "source 13",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A₁, C₁, O are not collinear",
+        "expression": "ncoll a1 c1 o",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "C₁O = B₁O",
+        "expression": "cong c1 o b1 o",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "BO = AO",
+            "origin": "source 9",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "BO = B₁O",
+            "origin": "source 10",
+            "coefficient": "1"
+          },
+          {
+            "equation": "CO = AO",
+            "origin": "source 12",
+            "coefficient": "1"
+          },
+          {
+            "equation": "CO = C₁O",
+            "origin": "source 13",
+            "coefficient": "-1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "B₁, C₁, O are not collinear",
+        "expression": "ncoll b1 c1 o",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "∠(A₂B,BC₂) = ∠(A₂S,C₂S)",
+        "expression": "eqangle a2 b b c2 a2 s c2 s",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ BC₂",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AB ⟂ C₂S",
+            "origin": "source 3",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "A₂B ∥ BC",
+            "origin": "source 6 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "A₂S ⟂ BC",
+            "origin": "source 7",
+            "coefficient": "-1"
+          }
+        ],
+        "whole_pi": "-1"
+      },
+      {
+        "fact": "A₂, B, C₂, S are not collinear",
+        "expression": "ncoll a2 b c2 s",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "∠(A₂C,B₂C) = ∠(A₂S,B₂S)",
+        "expression": "eqangle a2 c b2 c a2 s b2 s",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ BC₂",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB₂ ∥ AC",
+            "origin": "source 2 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB₂ ∥ B₂C",
+            "origin": "source 2 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AB ⟂ C₂S",
+            "origin": "source 3",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AC ⟂ B₂S",
+            "origin": "source 4",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "A₂B ∥ A₂C",
+            "origin": "source 6 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(A₂B,BC₂) = ∠(A₂S,C₂S)",
+            "origin": "step 14",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A₂, B₂, C, S are not collinear",
+        "expression": "ncoll a2 b2 c s",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "∠(AB₂,AC₂) = ∠(B₂S,C₂S)",
+        "expression": "eqangle a b2 a c2 b2 s c2 s",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ AC₂",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AB₂ ∥ AC",
+            "origin": "source 2 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AB ⟂ C₂S",
+            "origin": "source 3",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ⟂ B₂S",
+            "origin": "source 4",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A, B₂, C₂, S are not collinear",
+        "expression": "ncoll a b2 c2 s",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A₂B ⟂ A₂S",
+        "expression": "perp a2 b a2 s",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ BC₂",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB ⟂ C₂S",
+            "origin": "source 3",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(A₂B,BC₂) = ∠(A₂S,C₂S)",
+            "origin": "step 14",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "BC₂ ⟂ C₂S",
+        "expression": "perp b c2 c2 s",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ BC₂",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB ⟂ C₂S",
+            "origin": "source 3",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A₂C ⟂ A₂S",
+        "expression": "perp a2 c a2 s",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ BC₂",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB ⟂ C₂S",
+            "origin": "source 3",
+            "coefficient": "1"
+          },
+          {
+            "equation": "A₂B ∥ A₂C",
+            "origin": "source 6 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(A₂B,BC₂) = ∠(A₂S,C₂S)",
+            "origin": "step 14",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "B₂C ⟂ B₂S",
+        "expression": "perp b2 c b2 s",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB₂ ∥ AC",
+            "origin": "source 2 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AB₂ ∥ B₂C",
+            "origin": "source 2 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ⟂ B₂S",
+            "origin": "source 4",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "AB₂ ⟂ B₂S",
+        "expression": "perp a b2 b2 s",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB₂ ∥ AC",
+            "origin": "source 2 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AC ⟂ B₂S",
+            "origin": "source 4",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "AC₂ ⟂ C₂S",
+        "expression": "perp a c2 c2 s",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ AC₂",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB ⟂ C₂S",
+            "origin": "source 3",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "∠(A₁B₁,A₁O) = ∠(B₁O,A₁B₁)",
+        "expression": "eqangle a1 b1 a1 o b1 o a1 b1",
+        "original_kind": "Rule Application",
+        "rule": "r13",
+        "parents": [
+          "A₁O = B₁O",
+          "A₁, B₁, O are not collinear"
+        ]
+      },
+      {
+        "fact": "∠(A₁C₁,A₁O) = ∠(C₁O,A₁C₁)",
+        "expression": "eqangle a1 c1 a1 o c1 o a1 c1",
+        "original_kind": "Rule Application",
+        "rule": "r13",
+        "parents": [
+          "A₁O = C₁O",
+          "A₁, C₁, O are not collinear"
+        ]
+      },
+      {
+        "fact": "∠(B₁C₁,B₁O) = ∠(C₁O,B₁C₁)",
+        "expression": "eqangle b1 c1 b1 o c1 o b1 c1",
+        "original_kind": "Rule Application",
+        "rule": "r13",
+        "parents": [
+          "C₁O = B₁O",
+          "B₁, C₁, O are not collinear"
+        ]
+      },
+      {
+        "fact": "A₂BC₂S are cyclic",
+        "expression": "cyclic a2 b c2 s",
+        "original_kind": "Rule Application",
+        "rule": "r04",
+        "parents": [
+          "∠(A₂B,BC₂) = ∠(A₂S,C₂S)",
+          "A₂, B, C₂, S are not collinear"
+        ]
+      },
+      {
+        "fact": "A₂B₂CS are cyclic",
+        "expression": "cyclic a2 b2 c s",
+        "original_kind": "Rule Application",
+        "rule": "r04",
+        "parents": [
+          "∠(A₂C,B₂C) = ∠(A₂S,B₂S)",
+          "A₂, B₂, C, S are not collinear"
+        ]
+      },
+      {
+        "fact": "AB₂C₂S are cyclic",
+        "expression": "cyclic a b2 c2 s",
+        "original_kind": "Rule Application",
+        "rule": "r04",
+        "parents": [
+          "∠(AB₂,AC₂) = ∠(B₂S,C₂S)",
+          "A, B₂, C₂, S are not collinear"
+        ]
+      },
+      {
+        "fact": "∠(A₁B₁,A₁C₁) = ∠(A₂B₂,A₂C₂)",
+        "expression": "eqangle a1 b1 a1 c1 a2 b2 a2 c2",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ BC₂",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB₂ ∥ AC",
+            "origin": "source 2 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB₂ ∥ B₂C",
+            "origin": "source 2 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "BB₁ ∥ BS",
+            "origin": "source 8 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "CC₁ ∥ CS",
+            "origin": "source 11 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(BA,BA₁) = ∠(B₁A,B₁A₁)",
+            "origin": "source 5,source 9,source 10 (common_circle)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(A₁A,A₁B) = ∠(B₁A,B₁B)",
+            "origin": "source 5,source 9,source 10 (common_circle)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(BA,BA₁) = ∠(CA,CA₁)",
+            "origin": "source 5,source 9,source 12 (common_circle)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(BA,BA₁) = ∠(C₁A,C₁A₁)",
+            "origin": "source 5,source 9,source 12,source 13 (common_circle)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(A₁A,A₁C) = ∠(C₁A,C₁C)",
+            "origin": "source 5,source 12,source 13 (common_circle)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(C₂A₂,C₂B) = ∠(SA₂,SB)",
+            "origin": "step 29 (inscribed_angle)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(B₂A₂,B₂C) = ∠(SA₂,SC)",
+            "origin": "step 30 (inscribed_angle)",
+            "coefficient": "-1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "∠(A₁C₁,B₁C₁) = ∠(A₂C₂,B₂C₂)",
+        "expression": "eqangle a1 c1 b1 c1 a2 c2 b2 c2",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AA₁ ∥ AS",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AB ∥ AC₂",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB ⟂ C₂S",
+            "origin": "source 3",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AC ⟂ B₂S",
+            "origin": "source 4",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "A₂B ∥ BC",
+            "origin": "source 6 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "BB₁ ∥ BS",
+            "origin": "source 8 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(BA,BA₁) = ∠(B₁A,B₁A₁)",
+            "origin": "source 5,source 9,source 10 (common_circle)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(A₁A,A₁B) = ∠(B₁A,B₁B)",
+            "origin": "source 5,source 9,source 10 (common_circle)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(A₁A,A₁B) = ∠(CA,CB)",
+            "origin": "source 5,source 9,source 12 (common_circle)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(BA,BA₁) = ∠(C₁A,C₁A₁)",
+            "origin": "source 5,source 9,source 12,source 13 (common_circle)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(A₁A,A₁B₁) = ∠(C₁A,C₁B₁)",
+            "origin": "source 5,source 9,source 10,source 12,source 13 (common_circle)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(A₂B,BC₂) = ∠(A₂S,C₂S)",
+            "origin": "step 14",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(C₂A₂,C₂B) = ∠(SA₂,SB)",
+            "origin": "step 29 (inscribed_angle)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(C₂A,C₂B₂) = ∠(SA,SB₂)",
+            "origin": "step 31 (inscribed_angle)",
+            "coefficient": "-1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "∠(A₂B,BS) = ∠(A₂C₂,C₂S)",
+        "expression": "eqangle a2 b b s a2 c2 c2 s",
+        "original_kind": "Rule Application",
+        "rule": "r03",
+        "parents": [
+          "A₂BC₂S are cyclic"
+        ]
+      },
+      {
+        "fact": "∠(A₂B₂,A₂S) = ∠(B₂C,CS)",
+        "expression": "eqangle a2 b2 a2 s b2 c c s",
+        "original_kind": "Rule Application",
+        "rule": "r03",
+        "parents": [
+          "A₂B₂CS are cyclic"
+        ]
+      },
+      {
+        "fact": "∠(AB₂,AS) = ∠(B₂C₂,C₂S)",
+        "expression": "eqangle a b2 a s b2 c2 c2 s",
+        "original_kind": "Rule Application",
+        "rule": "r03",
+        "parents": [
+          "AB₂C₂S are cyclic"
+        ]
+      },
+      {
+        "fact": "▲A₁B₁C₁ ≅ ▲A₂B₂C₂",
+        "expression": "simtri a1 b1 c1 a2 b2 c2",
+        "original_kind": "Rule Application",
+        "rule": "r34",
+        "parents": [
+          "A₁ ≠ B₁",
+          "A₁ ≠ C₁",
+          "A₂ ≠ B₂",
+          "A₂ ≠ C₂",
+          "B₁ ≠ C₁",
+          "B₂ ≠ C₂",
+          "∠(A₁B₁,A₁C₁) = ∠(A₂B₂,A₂C₂)",
+          "∠(A₁C₁,B₁C₁) = ∠(A₂C₂,B₂C₂)",
+          "A₁, B₁, C₁ are not collinear",
+          "▲A₁B₁C₁ has the same orientation as ▲A₂B₂C₂"
+        ]
+      }
+    ],
+    "unresolved": {},
+    "cycles": [
+      [
+        "A₂B ⟂ A₂S"
+      ],
+      [
+        "BC₂ ⟂ C₂S"
+      ],
+      [
+        "A₂C ⟂ A₂S"
+      ],
+      [
+        "B₂C ⟂ B₂S"
+      ],
+      [
+        "AB₂ ⟂ B₂S"
+      ],
+      [
+        "AC₂ ⟂ C₂S"
+      ]
+    ]
+  },
+  "peak_mib": 294.43
+}

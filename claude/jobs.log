@@ -227,3 +227,57 @@ for rid,d in [('HuggingFaceTB/SmolLM2-135M-Instruct','SmolLM2-135M-Instruct'),('
 2026-11-29 15:17:45 END external-sixty-extension-recovered exit=0 dur=38min
 2026-11-29 15:21:25 START external-sixty-final-window pid=2 cwd=/home/ani/Documents/projects/zpd cmd=nice -n 8 bash /tmp/zpd-current.sh python -m bench.compare_external_sixty --until 2026-11-29T15:25:45+00:00
 2026-11-29 15:26:31 END external-sixty-final-window exit=0 dur=5min
+2026-11-29 15:50:22 START external-overnight-1129 pid=416053 cwd=/home/ani/Documents/projects/zpd cmd=/bin/bash /tmp/zpd-current.sh python -m bench.compare_external_sixty --until 2026-11-30T09:00:00+00:00
+2026-11-29 15:50:29 END external-overnight-1129 exit=1 dur=0min
+2026-11-29 15:51:59 START external-overnight-1129 pid=417403 cwd=/home/ani/Documents/projects/zpd cmd=/bin/bash /tmp/zpd-current.sh python -m bench.compare_external_sixty --until 2026-11-30T09:00:00+00:00
+2026-11-29 15:53:41 START original-input-stages pid=418998 cwd=/home/ani/Documents/projects/zpd cmd=/bin/bash /tmp/zpd-current.sh python bench/latvia/original_input_stages.py --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 15:56:05 START finish-reports-1129 pid=421236 cwd=/home/ani/Documents/projects/zpd cmd=/bin/bash /tmp/zpd-finish-overnight-1129.sh
+2026-11-29 16:16:42 START original-budget-pairs pid=441569 cwd=/home/ani/Documents/projects/zpd cmd=/bin/bash /tmp/zpd-original-budget-pairs-1129.sh
+2026-11-29 16:30:34 END original-input-stages exit=0 dur=36min
+2026-11-29 16:30:56 START final-replay-report-1129 pid=458574 cwd=/home/ani cmd=/bin/bash /tmp/zpd-late-report-1129.sh
+2026-11-29 20:30:27 END original-budget-pairs exit=0 dur=253min
+2026-11-29 20:59:15 END final-replay-report-1129 exit=signal-TERM dur=268min
+2026-11-29 20:59:15 START final-replay-report-1129 pid=728495 cwd=/home/ani cmd=/bin/bash /tmp/zpd-late-report-1129.sh
+2026-11-29 22:29:42 START release-graph-1130 pid=813025 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/long_budget_extraction.py --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 22:32:50 START release-rule-1-1130 pid=816319 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/persistent_timeouts.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 22:32:52 START release-rule-0-1130 pid=816388 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/persistent_timeouts.py --lane 0 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 22:38:03 START release-long-0-1130 pid=826277 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/persistent_long_omissions.py --lane 0 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 22:38:05 START release-long-1-1130 pid=826302 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/persistent_long_omissions.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 22:38:05 START release-long-2-1130 pid=826326 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/persistent_long_omissions.py --lane 2 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 22:40:31 END release-graph-1130 exit=0 dur=10min
+2026-11-29 22:45:16 END release-rule-1-1130 exit=0 dur=12min
+2026-11-29 22:46:15 END release-rule-0-1130 exit=0 dur=13min
+2026-11-29 22:49:18 START release-omitgraph-1130 pid=838776 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/omission_extraction.py --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 22:52:15 START release-orthocenter-1130 pid=841887 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/orthocenter_control.py --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 22:56:06 END release-long-2-1130 exit=0 dur=18min
+2026-11-29 22:58:36 END release-long-1-1130 exit=0 dur=20min
+2026-11-29 22:59:07 END release-long-0-1130 exit=0 dur=21min
+2026-11-29 23:01:43 END external-overnight-1129 exit=0 dur=429min
+2026-11-29 23:03:22 END finish-reports-1129 exit=0 dur=427min
+2026-11-29 23:03:32 END final-replay-report-1129 exit=0 dur=124min
+2026-11-29 23:05:59 START release-guide-3-1130 pid=856192 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/guided_rule_replay.py --lane 3 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 23:06:00 START release-guide-2-1130 pid=856239 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/guided_rule_replay.py --lane 2 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 23:06:00 START release-guide-1-1130 pid=856262 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/guided_rule_replay.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 23:06:00 START release-guide-0-1130 pid=856285 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/guided_rule_replay.py --lane 0 --checkout /home/ani/.local/share/zpd-runtime/scan-c5ae501
+2026-11-29 23:06:42 END release-guide-0-1130 exit=0 dur=0min
+2026-11-29 23:06:45 END release-guide-1-1130 exit=0 dur=0min
+2026-11-29 23:06:50 END release-guide-3-1130 exit=0 dur=0min
+2026-11-29 23:07:06 END release-guide-2-1130 exit=0 dur=1min
+2026-11-29 23:08:22 START release-guided-repair-2-1130 pid=858695 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/guided_incidence_repair.py --lane 2 --checkout /home/ani/.local/share/zpd-runtime/latvia-revised-e905648
+2026-11-29 23:08:23 START release-guided-repair-0-1130 pid=858758 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/guided_incidence_repair.py --lane 0 --checkout /home/ani/.local/share/zpd-runtime/latvia-revised-e905648
+2026-11-29 23:08:23 START release-guided-repair-3-1130 pid=858780 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/guided_incidence_repair.py --lane 3 --checkout /home/ani/.local/share/zpd-runtime/latvia-revised-e905648
+2026-11-29 23:08:23 START release-guided-repair-1-1130 pid=858803 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/guided_incidence_repair.py --lane 1 --checkout /home/ani/.local/share/zpd-runtime/latvia-revised-e905648
+2026-11-29 23:09:10 END release-guided-repair-0-1130 exit=0 dur=0min
+2026-11-29 23:09:18 END release-guided-repair-1-1130 exit=0 dur=0min
+2026-11-29 23:09:32 END release-guided-repair-3-1130 exit=0 dur=1min
+2026-11-29 23:09:40 END release-guided-repair-2-1130 exit=0 dur=1min
+2026-11-29 23:11:42 END release-omitgraph-1130 exit=0 dur=22min
+2026-11-29 23:12:54 START release-unguided-1-1130 pid=862925 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/unguided_controls.py --lane 1 --original /home/ani/.local/share/zpd-runtime/scan-c5ae501 --revised /home/ani/.local/share/zpd-runtime/latvia-revised-e905648
+2026-11-29 23:12:54 START release-unguided-0-1130 pid=862913 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/unguided_controls.py --lane 0 --original /home/ani/.local/share/zpd-runtime/scan-c5ae501 --revised /home/ani/.local/share/zpd-runtime/latvia-revised-e905648
+2026-11-29 23:12:54 START release-unguided-2-1130 pid=862942 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/unguided_controls.py --lane 2 --original /home/ani/.local/share/zpd-runtime/scan-c5ae501 --revised /home/ani/.local/share/zpd-runtime/latvia-revised-e905648
+2026-11-29 23:12:54 START release-unguided-3-1130 pid=862958 cwd=/home/ani/Documents/projects/zpd cmd=bash /tmp/zpd-current.sh python bench/latvia/unguided_controls.py --lane 3 --original /home/ani/.local/share/zpd-runtime/scan-c5ae501 --revised /home/ani/.local/share/zpd-runtime/latvia-revised-e905648
+2026-11-29 23:14:27 END release-orthocenter-1130 exit=0 dur=22min
+2026-11-29 23:32:06 END release-unguided-3-1130 exit=0 dur=19min
+2026-11-29 23:36:15 END release-unguided-0-1130 exit=0 dur=23min
+2026-11-29 23:38:43 END release-unguided-2-1130 exit=0 dur=25min
+2026-11-29 23:41:10 END release-unguided-1-1130 exit=0 dur=28min

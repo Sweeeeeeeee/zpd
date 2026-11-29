@@ -1,8 +1,7 @@
 # ZPD darbs
 
 Everything for the written ZPD paper: the official guidelines, a LaTeX
-template that follows them, a preliminary version filled with this project's
-content, and the scripts that build its figures and tables from `results/`.
+template that follows them, the written research paper, and the scripts that build its figures and tables from `results/`.
 
 | path | what |
 |---|---|
@@ -16,6 +15,8 @@ content, and the scripts that build its figures and tables from `results/`.
 | `scripts/make_figures.py` | builds `figures/*.pdf` and `tables/*.tex` from `results/` |
 | [prezentacija/](prezentacija/) | eight-slide Latvian talk, timed notes, editable diagrams and generated data |
 | `figures/`, `tables/` | generated; rebuild with `make figures` |
+
+[Read the published paper](https://zpd.aniwe.me/paper.pdf) or open the [archived public edition](preliminary/template_preliminary.pdf). The named submission edition is built locally.
 
 ## Build
 
@@ -35,6 +36,7 @@ To use an activated local Python environment, pass `make PY="$(command -v python
 make PY="$(command -v python)" figures publication
 docker build -t zpd-paper-local - < Dockerfile
 docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  -e SOURCE_DATE_EPOCH=1795989600 -e FORCE_SOURCE_DATE=1 \
   -v "$PWD:/paper" -w /paper/preliminary zpd-paper-local \
   latexmk -lualatex -interaction=nonstopmode -halt-on-error template_preliminary.tex
 ```
@@ -52,7 +54,7 @@ docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
 
 ## Public research draft
 
-The 29 November public build has 19 A4 pages, with 16 pages through the bibliography and three one-page appendices, and embeds TeX Gyre Termes. The public title page omits the author and supervisor names. The second appendix works through the perpendicular foot recovered on the 2021 Baltic Way selection problem and draws the geometry of its source-compatible replay. The third appendix lists all 13 native deduction saturations with their midpoint counts, winning ranks and a construction or signed-area proof for each case. The local replication paragraph comes from `tables/local_eval.tex`. Regenerate it with `python -m bench.publish` at the repository root before rebuilding the PDF after changes to the archived results.
+The 30 November public release has 19 A4 pages, with 16 pages through the bibliography and three one-page appendices, and embeds TeX Gyre Termes. The public title page omits the author and supervisor names. The second appendix works through the perpendicular foot recovered on the 2021 Baltic Way selection problem and draws the geometry of its source-compatible replay. The third appendix lists all 13 native deduction saturations with their midpoint counts, winning ranks and a construction or signed-area proof for each case. The local replication paragraph comes from `tables/local_eval.tex`. Regenerate it with `python -m bench.publish` at the repository root before rebuilding the PDF after changes to the archived results.
 
 ## Submission PDF
 

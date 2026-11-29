@@ -1,0 +1,59 @@
+{
+  "lane": "x86",
+  "domain": "full",
+  "name": "examples/complete2/001/complete_017_ex-gao_gao_L_L189-1.gex",
+  "policy": "ddar",
+  "manifest_sha256": "a2399e94a3661536960ba609204337114a599fd062bbbd2597ea4a5000bafc51",
+  "plan_sha256": "f2de51c1f450d4abed8b8a24714682b0c8fce91c4adf71e3c5ab308fe92d843f",
+  "worker_sha256": "4287943d62d14f02ac28244dd704c70ae1d8acb00a01470f07cf501eb9bae668",
+  "environment_sha256": "d29ba7dd61208d43994b45b03f0b06968eda8032321aa73cdb5efb8642ecc923",
+  "saved_utc": "2026-11-29T22:22:40.945275+00:00",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-1.1271, -0.4749)\n- D(0.0649, 0.0316)\n- E(-0.5311, -0.2217)\n- F(-1.0226, -0.7209)\n- G(-0.3221, -0.7137)\n- H(0.1694, -0.2144)\n\n## Assumptions:\n\n[C0] : G is the midpoint of AB\n[C1] : H is the midpoint of AD\n[C2] : F is the midpoint of BC\n[C3] : E is the midpoint of CD\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ D\n[N2] : A ≠ G\n[N3] : A ≠ H\n[N4] : B ≠ D\n[N5] : G ≠ H\n[N6] : A, B, D are not collinear\n[N7] : B ≠ F\n[N8] : B ≠ G\n[N9] : D ≠ E\n[N10] : D ≠ H\n[N11] : E ≠ H\n[N12] : F ≠ G\n[N13] : B, F, G are not collinear\n[N14] : ▲BFG has the same orientation as ▲DHE\n\n\n# Goals\n\nGH = EH : Proved [17]\n\n\n# Proof:\n\n000. | G is the midpoint of AB [C0] =(r56 Properties of midpoint (coll))> A, B, G are collinear [0]\n001. | H is the midpoint of AD [C1] =(r56 Properties of midpoint (coll))> A, D, H are collinear [1]\n002. | G is the midpoint of AB [C0], H is the midpoint of AD [C1] =(r06 Base of half triangle)> GH ∥ BD [2]\n003. | A, B, G are collinear [0], A, D, H are collinear [1], A, B, D are not collinear [N6], GH ∥ BD [2] =(r07 Thales Theorem I)> ▲ABD ≅ ▲AGH [3]\n004. | A ≠ B [N0], A ≠ D [N1], A ≠ G [N2], A ≠ H [N3], B ≠ D [N4], G ≠ H [N5], ▲ABD ≅ ▲AGH [3] =(r52 Properties of similar triangles (Direct))> AD:AH = BD:GH [4]\n005. | F is the midpoint of BC [C2] =(r56 Properties of midpoint (coll))> B, C, F are collinear [5]\n006. | B, C, F are collinear [5] =(r82 Parallel from collinear)> BF ∥ BC [6]\n007. | A, B, G are collinear [0] =(r82 Parallel from collinear)> BG ∥ AB [7]\n008. | E is the midpoint of CD [C3] =(r56 Properties of midpoint (coll))> C, D, E are collinear [8]\n009. | C, D, E are collinear [8] =(r82 Parallel from collinear)> DE ∥ CE [9]\n010. | A, D, H are collinear [1] =(r82 Parallel from collinear)> DH ∥ AH [10]\n011. | BF ∥ BC [6], BG ∥ AB [7], DE ∥ CE [9], DH ∥ AH [10] =(AR Deduction)> ∠(BF,BG) = ∠(DH,DE) [11]\n012. | E is the midpoint of CD [C3], H is the midpoint of AD [C1] =(r06 Base of half triangle)> AC ∥ EH [12]\n013. | F is the midpoint of BC [C2], G is the midpoint of AB [C0] =(r06 Base of half triangle)> AC ∥ FG [13]\n014. | AC ∥ EH [12], AC ∥ FG [13], BF ∥ BC [6], DH ∥ AH [10] =(AR Deduction)> ∠(BF,FG) = ∠(DH,EH) [14]\n015. | B ≠ F [N7], B ≠ G [N8], D ≠ E [N9], D ≠ H [N10], E ≠ H [N11], F ≠ G [N12], ∠(BF,BG) = ∠(DH,DE) [11], ∠(BF,FG) = ∠(DH,EH) [14], B, F, G are not collinear [N13], ▲BFG has the same orientation as ▲DHE [N14] =(r34 AA Similarity of triangles (Direct))> ▲BFG ≅ ▲DHE [15]\n016. | B ≠ F [N7], B ≠ G [N8], D ≠ E [N9], D ≠ H [N10], E ≠ H [N11], F ≠ G [N12], ▲BFG ≅ ▲DHE [15] =(r52 Properties of similar triangles (Direct))> BF:DH = FG:EH [16]\n017. | AD:AH = BD:GH [4], BF:DH = FG:EH [16] =(AR Deduction)> GH = EH [17]\n\n\n# Appendix: AR deductions:\n\n\n\n011. | Angle Chasing to prove ∠(BF,BG) = ∠(DH,DE):\n| Premise BF ∥ BC gives a linear equation with coefficients {}\n| Premise BG ∥ AB gives a linear equation with coefficients {}\n| Premise DE ∥ CE gives a linear equation with coefficients {}\n| Premise DH ∥ AH gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BF,BG) = ∠(DH,DE)\n\n\n\n014. | Angle Chasing to prove ∠(BF,FG) = ∠(DH,EH):\n| Premise AC ∥ EH gives a linear equation with coefficients {}\n| Premise AC ∥ FG gives a linear equation with coefficients {}\n| Premise BF ∥ BC gives a linear equation with coefficients {}\n| Premise DH ∥ AH gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BF,FG) = ∠(DH,EH)\n\n\n\n017. | Ratio Chasing to prove GH = EH:\n| Premise AD:AH = BD:GH gives a linear equation with coefficients {}\n| Premise BF:DH = FG:EH gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives GH = EH\n\nEnd of proof.",
+    "wall_time": 61.084,
+    "peak_memory_mb": 277.1,
+    "cpu_time": 60.52,
+    "depth": 0,
+    "rules_fired": {
+      "AR:angle": 2757,
+      "r04": 1,
+      "r06": 4,
+      "r21": 4,
+      "r35": 16,
+      "r51": 8,
+      "r53": 18,
+      "r55": 4,
+      "r56": 4,
+      "r79": 147,
+      "r82": 12,
+      "AR:ratio": 552,
+      "r07": 4,
+      "r34": 8,
+      "r36": 4,
+      "r37": 8,
+      "r41": 2,
+      "r52": 21
+    },
+    "rules_in_proof": {
+      "r56": 4,
+      "r06": 3,
+      "r07": 1,
+      "r52": 2,
+      "r82": 4,
+      "AR:angle": 2,
+      "r34": 1,
+      "AR:ratio": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 1.681
+  }
+}

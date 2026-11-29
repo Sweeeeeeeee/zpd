@@ -6,6 +6,7 @@
 \graphicspath{{../template/}{../figures/}}
 \input{../tables/bench_meta.tex}
 \input{../tables/training_meta.tex}
+\InputIfFileExists{../tables/external_final_meta.tex}{}{}
 
 \nosaukums{Vieglu ģeometrijas risinājumu skeneris}
 \ifdefined\ZpdSetSubmissionTitle
@@ -31,7 +32,7 @@
 \zpdabstractauthor
 \noindent\textit{Vieglu ģeometrijas risinājumu skeneris}
 
-Izveidots rīks, kas olimpiāžu uzdevumu formalizācijās meklē pierādījumus ar noteiktu likumu kopu, resursu limitu un palīgpunktu skaitu. Etalonkopā JGEX dedukcija pierādīja \jgexSolved{} no \jgexTotal{} uzdevumiem. Apvienojot arī heiristiku un divu transformera modeļu meklējumu rezultātus, pierādīti \jgexBest{} uzdevumi. Latvijas izlasē 1170 mēģinājumos dzinējs izdrukāja pierādījumus 21 no 65 ierakstiem. Pēc labojuma 190 atkārtojumos ieguva vēl vienu. Vienai sekmīgai formalizācijai atrasts pretpiemērs. No 318 algebriskajiem soļiem 99 izrietēja no pašā solī norādītajiem vienādojumiem. Riņķa līniju likumi ar algebrisko spriešanu deva 10 dedukcijas izdrukas, ar heiristikām 11 un ar modeli un heiristikām 12. Bez algebriskās spriešanas izdruku nebija. Atsevišķā Yuclid pētījumā no 13 uzdevumiem, kuros dedukcija izsmēla likumus, 12 izdevās pierādīt ar automātiski atrastām vai no avota izvēlētām palīgkonstrukcijām. Trijos Starptautiskās matemātikas olimpiādes pāros, kuros dedukcija pierādīja tieši vienu uzdevumu, tam bija augstāks dalībnieku vidējais vērtējums. Ar šiem datiem skolēnu rezultātus vēl nevar prognozēt.
+Izveidots rīks, kas olimpiāžu uzdevumu formalizācijās meklē pierādījumus ar noteiktu likumu kopu, resursu limitu un palīgpunktu skaitu. Etalonkopā JGEX dedukcija pierādīja \jgexSolved{} no \jgexTotal{} uzdevumiem. Apvienojot arī heiristiku un divu transformera modeļu meklējumu rezultātus, pierādīti \jgexBest{} uzdevumi. Latvijas izlasē 1170 mēģinājumos dzinējs izdrukāja pierādījumus 21 no 65 ierakstiem. Pēc labojuma 190 atkārtojumos ieguva vēl vienu. Vienai sekmīgai formalizācijai atrasts pretpiemērs. No 318 algebriskajiem soļiem 99 izrietēja no pašā solī norādītajiem vienādojumiem. Riņķa līniju jomā ar algebrisko spriešanu palīgpunkti palielināja sekmīgo ierakstu skaitu no 10 līdz 12.\ifdefined\localExternalAttempts{} Atsevišķā 60 JGEX uzdevumu izlasē sešu ārējo modeļu pārbaudē pēc palīgkonstrukcijas pievienošanas pierādījumu ieguva \localExternalAuxProofs{} no \localExternalAttempts{} mēģinājumiem.\fi{} Atsevišķā Yuclid pētījumā no 13 uzdevumiem, kuros dedukcija izsmēla likumus, 12 izdevās pierādīt ar automātiski atrastām vai no avota izvēlētām palīgkonstrukcijām. Izmantojot Yuclid risinājumus kā norādes, labotais Python dzinējs atkārtoti izdeva izdrukas 30 sākotnējām un 12 papildinātām figūrām. Trijos Starptautiskās matemātikas olimpiādes pāros, kuros dedukcija pierādīja tieši vienu uzdevumu, tam bija augstāks dalībnieku vidējais vērtējums. Ar šiem datiem skolēnu rezultātus vēl nevar prognozēt.
 
 \atslegvardi{automātiskā teorēmu pierādīšana, deduktīvā datubāze, palīgkonstrukcija, transformeris, olimpiāžu matemātika}
 \end{anotacija}
@@ -40,7 +41,7 @@ Izveidots rīks, kas olimpiāžu uzdevumu formalizācijās meklē pierādījumus
 \zpdabstractauthor
 \noindent\textit{Scanner for Easy Geometry Proofs}
 
-We built a tool that searches formalizations of olympiad problems for proofs under fixed rules, resource limits and a limited number of auxiliary points. In the JGEX benchmark, deduction proved \jgexSolved{} of \jgexTotal{} problems. Searches with heuristics and two transformer models raised coverage to \jgexBest{}. In 1,170 Latvian runs, the engine printed proofs for 21 of 65 entries. An engine repair and 190 reruns added one entry. One successful formalization admits a counterexample. Of 318 algebraic steps in the positive transcripts, 99 follow from their displayed equations alone. With circle rules and algebraic reasoning, deduction produced 10 proofs, heuristics raised the count to 11, and the model with heuristics to 12. Disabling algebraic reasoning yielded none. In a separate Yuclid study, automatically found or source-guided constructions recovered proofs on 12 of 13 problems where deduction had exhausted its rules. In the three International Mathematical Olympiad pairs where deduction proved exactly one problem, that problem had a higher mean contestant score. These data are insufficient to predict student scores.
+We built a tool that searches formalizations of olympiad problems for proofs under fixed rules, resource limits and a limited number of auxiliary points. In the JGEX benchmark, deduction proved \jgexSolved{} of \jgexTotal{} problems. Searches with heuristics and two transformer models raised coverage to \jgexBest{}. In 1,170 Latvian runs, the engine printed proofs for 21 of 65 entries. An engine repair and 190 reruns added one entry. One successful formalization admits a counterexample. Of 318 algebraic steps in the positive transcripts, 99 follow from their displayed equations alone. With circle rules and algebraic reasoning, auxiliary points raised coverage from 10 to 12 entries.\ifdefined\localExternalAttempts{} On a separate 60-problem JGEX sample, six external models returned \localExternalAuxProofs{} proofs after adding a construction in \localExternalAttempts{} attempts.\fi{} In a separate Yuclid study, automatically found or source-guided constructions recovered proofs on 12 of 13 problems where deduction had exhausted its rules. Given reference steps from Yuclid, the repaired Python engine reproduced transcripts on 30 original figures and 12 with supplied constructions. In the three International Mathematical Olympiad pairs where deduction proved exactly one problem, that problem had a higher mean contestant score. These data are insufficient to predict student scores.
 
 \atslegvardi[Keywords]{automated theorem proving, deductive database, auxiliary construction, transformer, olympiad mathematics}
 \end{anotacija}
@@ -314,10 +315,29 @@ Deviņos Latvijas izmēģinājuma uzdevumos neviens no 162 mēģinājumiem nedev
 
 
 
-Atsevišķā 60 JGEX uzdevumu izlasē vienus un tos pašus uzdevumus pārbaudīja ar Python dzinēju trijās likumu kopās un ar 60~s budžetu. Pilnajā jomā dedukcija ieguva izdrukas 6 uzdevumiem, riņķa līniju jomā 8, bet jomā bez līdzības 4. Kopā tie bija 10 dažādi uzdevumi. No 180 mēģinājumiem 104 sasniedza laika limitu un 58 izsmēla dedukciju. Četrām stratēģijām atkārtojot meklēšanu visos 162 neveiksmīgajos pāros, tikai modelis \texttt{mini} pilnajā jomā pierādīja vēl vienu uzdevumu. Tas piedāvāja $AB$ viduspunktu uzdevumam \texttt{L058-9}. Kopā izdruka bija 11 no 60 uzdevumiem. No 648 papildu mēģinājumiem 606 sasniedza laika limitu, nesaglabājot piedāvātāju izsaukumu skaitītājus. Atkārtojot arī 18 sekmīgos kontroles pārus ar četrām stratēģijām, visas 72 izdrukas ieguva sākotnējā dedukcijā. Tādējādi pabeigtas visas 900 kombinācijas.
+Tiem pašiem 60 JGEX uzdevumiem četru vietējo stratēģiju pētījumā dedukciju mērīja atsevišķi, katrā no trim likumu kopām atvēlot 60~s. Pilnajā jomā dedukcija ieguva izdrukas 6 uzdevumiem, riņķa līniju jomā 8, bet jomā bez līdzības 4. Kopā tie bija 10 dažādi uzdevumi. No 180 mēģinājumiem 104 sasniedza laika limitu un 58 izsmēla dedukciju. Četrām stratēģijām atkārtojot meklēšanu visos 162 neveiksmīgajos pāros, tikai modelis \texttt{mini} pilnajā jomā pierādīja vēl vienu uzdevumu. Tas piedāvāja $AB$ viduspunktu uzdevumam \texttt{L058-9}. Kopā izdruka bija 11 no 60 uzdevumiem. No 648 papildu mēģinājumiem 606 sasniedza laika limitu, nesaglabājot piedāvātāju izsaukumu skaitītājus. Atkārtojot arī 18 sekmīgos kontroles pārus ar četrām stratēģijām, visas 72 izdrukas ieguva sākotnējā dedukcijā. Tādējādi pabeigtas visas 900 kombinācijas.
 
 \subsection{Rezultātu interpretācijas robežas}
-Visās 139 sekmīgajās Python izdrukās bija 318 algebrisko soļu lietojumi. No norādītajiem vienādojumiem izrietēja 99, bet ar konstrukciju un agrāko soļu faktiem pamatoja vēl 165. Vēl 36 apstiprināja ģeometriskas vai koordinātu identitātes. Atlikušajos 18 lietojumos trīs soļiem divos uzdevumos atrasti pretpiemēri uz pieļaujama zīmējuma zara. Izdrukas ietver atkārtojumus dažādās konfigurācijās.
+Vēsturiskā skenējuma 139 sekmīgajās Python izdrukās bija 318 algebrisko soļu lietojumi. No norādītajiem vienādojumiem izrietēja 99, bet ar konstrukciju un agrāko soļu faktiem pamatoja vēl 165. Vēl 36 apstiprināja ģeometriskas vai koordinātu identitātes. Atlikušajos 18 lietojumos trīs soļiem divos uzdevumos atrasti pretpiemēri uz pieļaujama zīmējuma zara. Izdrukas ietver atkārtojumus dažādās konfigurācijās.
+
+\InputIfFileExists{../tables/final_failure_evidence.tex}{}{}
+
+\IfFileExists{../tables/guided_control_rows.tex}{%
+Abu dzinēju rezultāti sākotnējām un papildinātām figūrām apkopoti \ref{tab:guided-controls}.~tabulā.
+\begin{table}[H]
+  \caption{Python izdrukas, meklējot patstāvīgi vai sekojot Yuclid risinājuma soļiem}\label{tab:guided-controls}
+  \centering\small
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    & & \multicolumn{2}{c}{Sākotnējais dzinējs} & \multicolumn{2}{c}{Labotais dzinējs} \\
+    \cmidrule(lr){3-4}\cmidrule(l){5-6}
+    Figūra & Ieraksti & Patstāvīgi & Ar norādēm & Patstāvīgi & Ar norādēm \\
+    \midrule
+    \csname @@input\endcsname ../tables/guided_control_rows.tex
+    \bottomrule
+  \end{tabular}
+\end{table}
+}{}
 
 2024./25.~gada valsts olimpiādes 9.~klases 2.~uzdevumā 73 dalībnieku vidējais bija 4,92 no 10, ceturtais augstākais klasē \atsauce{LU NMS, 2025, Rezultāti}. Labotais dzinējs ieguva pierādījumu. Latvijas skenējuma trīs ar punktiem salāgotie ieraksti aptver atšķirīgas grupas.
 
@@ -333,9 +353,9 @@ Latvijas komandas punktus salīdzināja sešos IMO uzdevumu pāros, katru vienas
 \begin{secinajumi}
   \item Risinātājs reģistrē pierādījumus, palīgpunktus un resursu patēriņu. Sākotnējā JGEX etalonpārbaudē dedukcija pierādīja \jgexSolved{} no \jgexTotal{} uzdevumiem. Heiristiku un divu transformera modeļu meklējumi kopā deva vēl 12 uzdevumu pierādījumus.
   \item Ar riņķa līniju likumiem un AR dzinējs reģistrēja 12 sekmīgus iznākumus ar ne vairāk kā vienu meklēšanā pievienotu punktu. Vienā gadījumā plašākās likumu kopas sasniedza laika limitu. Bez AR 60~s skenējumā sekmīgu iznākumu nebija.
-  \item Modelim \texttt{small} pēc 20~000 soļiem validācijas izlasē etalona konstrukcija bija starp četriem piedāvājumiem 143 no 200 gadījumiem. Ar šā kontrolpunkta piedāvājumiem pierādīja 6 no 26 sākotnēji nepierādītajiem JGEX uzdevumiem un 0 no 14 IMO uzdevumiem. Etalona atbilstība un iegūtie pierādījumi mēra atšķirīgus palīgpunkta derīguma aspektus.
-  \item No 80 Latvijas kandidātiem skenējumā iekļāva 65. Dzinējs reģistrēja izdrukas 21 ierakstam un pēc labojuma vēl vienam. Viena sekmīga ieraksta leņķa formalizācijai atrasts pretpiemērs. Desmit strīdīgo tulkojumu atsevišķā pārbaudē ar Codex septiņus noraidīja un trim precizēja mērķi vai nosacījumus. Divu MI recenzentu vērtējumi un to pamatojumi saglabāti projekta datnēs.
-  \item Atsevišķajā Yuclid pārbaudē palīgkonstrukcijas deva izdrukas 12 no 13 sākotnēji nepierādītajiem uzdevumiem. Pārbaudot 603 atšķirīgus viduspunktus pa vienam, atrada 16 pietiekamus viduspunktus septiņiem uzdevumiem. Tikai vienā no šiem septiņiem pirmais pietiekamais viduspunkts bija starp pirmajiem četriem piedāvājumiem.
+  \item Modelim \texttt{small} pēc 20~000 soļiem validācijas izlasē etalona konstrukcija bija starp četriem piedāvājumiem 143 no 200 gadījumiem. Ar šā kontrolpunkta piedāvājumiem pierādīja 6 no 26 sākotnēji nepierādītajiem JGEX uzdevumiem un 0 no 14 IMO uzdevumiem. Etalona atbilstība un iegūtie pierādījumi mēra atšķirīgus palīgpunkta derīguma aspektus.\ifdefined\localExternalAttempts{} Atsevišķā 60 JGEX uzdevumu pārbaudē \texttt{mini} vienu uzdevumu pierādīja ar nogriežņa viduspunktu. Sešiem ārējiem modeļiem pierādījumu pēc palīgkonstrukcijas pievienošanas ieguva \localExternalAuxProofs{} no \localExternalAttempts{} mēģinājumiem.\fi{}
+  \item No 80 Latvijas kandidātiem skenējumā iekļāva 65. Dzinējs reģistrēja izdrukas 21 ierakstam un pēc labojuma vēl vienam. Viena sekmīga ieraksta leņķa formalizācijai atrasts pretpiemērs. Desmit strīdīgo tulkojumu atsevišķā pārbaudē ar Codex septiņus noraidīja un trim precizēja mērķi vai nosacījumus. Divu MI recenzentu vērtējumi saglabāti projekta datnēs. No 25 figūrām, kuru dedukcija sasniedza 60~s limitu, divām 600~s budžets abos atkārtojumos deva izdruku. Citos gadījumos dzinējs mērķi sasniedza, bet laiks beidzās, izgūstot pierādījuma soļus.
+  \item Atsevišķajā Yuclid pārbaudē palīgkonstrukcijas deva izdrukas 12 no 13 sākotnēji nepierādītajiem uzdevumiem. Pārbaudot 603 atšķirīgus viduspunktus pa vienam, atrada 16 pietiekamus viduspunktus septiņiem uzdevumiem. Tikai vienā no šiem septiņiem pirmais pietiekamais viduspunkts bija starp pirmajiem četriem piedāvājumiem. Sekojot zināmam risinājumam, labotais Python dzinējs atkārtoti ieguva izdrukas 30 sākotnējās figūrās un 12 figūrās ar dotu palīgkonstrukciju. Atlikušajā piecstūrī četru orientēto laukumu sakarība pierādīja prasīto kolinearitāti.
   \item Samazinātajā 59 likumu kopā atrasti trīs alternatīvi pierādījumi. Riņķa līniju kopā divus papildu pierādījumus deva heiristikas atrasts riņķa līnijas centrs un modeļa piedāvāts viduspunkts. Visos trijos IMO pāros ar atšķirīgu dedukcijas iznākumu dalībnieku vidējais bija augstāks pierādītajā uzdevumā. Latvijas dati un nelielais IMO pāru skaits sakarību ar skolēnu grūtībām vēl neļauj vispārināt.
 \end{secinajumi}
 

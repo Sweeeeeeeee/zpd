@@ -1,0 +1,56 @@
+{
+  "lane": "x86",
+  "domain": "no_similarity",
+  "name": "examples/complete2/001/complete_017_ex-gao_gao_L_L189-1.gex",
+  "policy": "ag1",
+  "manifest_sha256": "a2399e94a3661536960ba609204337114a599fd062bbbd2597ea4a5000bafc51",
+  "plan_sha256": "f2de51c1f450d4abed8b8a24714682b0c8fce91c4adf71e3c5ab308fe92d843f",
+  "worker_sha256": "4287943d62d14f02ac28244dd704c70ae1d8acb00a01470f07cf501eb9bae668",
+  "environment_sha256": "d29ba7dd61208d43994b45b03f0b06968eda8032321aa73cdb5efb8642ecc923",
+  "saved_utc": "2026-11-29T22:29:13.914438+00:00",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-1.1271, -0.4749)\n- D(0.0649, 0.0316)\n- E(-0.5311, -0.2217)\n- F(-1.0226, -0.7209)\n- G(-0.3221, -0.7137)\n- H(0.1694, -0.2144)\n\n## Assumptions:\n\n[C0] : H is the midpoint of AD\n[C1] : G is the midpoint of AB\n[C2] : E is the midpoint of CD\n[C3] : AB ⟂ AD\n[C4] : AB ⟂ BC\n[C5] : BC ⟂ CD\n\n## Numerical checks\n\n[N0] : A ≠ G\n[N1] : A ≠ H\n[N2] : D ≠ E\n[N3] : D ≠ H\n[N4] : E ≠ H\n[N5] : G ≠ H\n[N6] : A, B, C, D are not collinear\n[N7] : A, G, H are not collinear\n[N8] : ▲AGH has the same orientation as ▲DHE\n\n\n# Goals\n\nGH = EH : Proved [16]\n\n\n# Proof:\n\n000. | H is the midpoint of AD [C0] =(r55 Properties of midpoint (cong))> DH = AH [0]\n001. | G is the midpoint of AB [C1] =(r56 Properties of midpoint (coll))> A, B, G are collinear [1]\n002. | A, B, G are collinear [1] =(r82 Parallel from collinear)> AB ∥ AG [2]\n003. | H is the midpoint of AD [C0] =(r56 Properties of midpoint (coll))> A, D, H are collinear [3]\n004. | A, D, H are collinear [3] =(r82 Parallel from collinear)> AD ∥ AH [4]\n005. | E is the midpoint of CD [C2] =(r56 Properties of midpoint (coll))> C, D, E are collinear [5]\n006. | C, D, E are collinear [5] =(r82 Parallel from collinear)> DE ∥ CE [6]\n007. | A, D, H are collinear [3] =(r82 Parallel from collinear)> DH ∥ AH [7]\n008. | AB ∥ AG [2], AD ∥ AH [4], DE ∥ CE [6], DH ∥ AH [7] =(AR Deduction)> ∠(AG,AH) = ∠(DH,DE) [8]\n009. | AB ⟂ AD [C3], AB ⟂ BC [C4], BC ⟂ CD [C5] =(AR Deduction)> ∠(AB,AD) = ∠(BC,CD) [9]\n010. | ∠(AB,AD) = ∠(BC,CD) [9], A, B, C, D are not collinear [N6] =(r04 Congruent angles are in a cyclic)> ABCD are cyclic [10]\n011. | AB ⟂ BC [C4] =(AR Deduction)> AD ∥ BC [11]\n012. | ABCD are cyclic [10], AD ∥ BC [11] =(r21 Cyclic trapezoid)> ∠(AC,AD) = ∠(AD,BD) [12]\n013. | E is the midpoint of CD [C2], H is the midpoint of AD [C0] =(r06 Base of half triangle)> AC ∥ EH [13]\n014. | ∠(AC,AD) = ∠(AD,BD) [12], AB ∥ AG [2], AC ∥ EH [13], DE ∥ CE [6] =(AR Deduction)> ∠(AG,GH) = ∠(EH,DE) [14]\n015. | DH = AH [0], A ≠ G [N0], A ≠ H [N1], D ≠ E [N2], D ≠ H [N3], E ≠ H [N4], G ≠ H [N5], ∠(AG,AH) = ∠(DH,DE) [8], ∠(AG,GH) = ∠(EH,DE) [14], A, G, H are not collinear [N7], ▲AGH has the same orientation as ▲DHE [N8] =(r37 ASA Congruence of triangles (Reverse))> ▲AGH ≡ ▲DEH [15]\n016. | ▲AGH ≡ ▲DEH [15] =(r78 Properties of congruent triangles (Reverse))> GH = EH [16]\n\n\n# Appendix: AR deductions:\n\n\n\n008. | Angle Chasing to prove ∠(AG,AH) = ∠(DH,DE):\n| Premise AB ∥ AG gives a linear equation with coefficients {}\n| Premise AD ∥ AH gives a linear equation with coefficients {}\n| Premise DE ∥ CE gives a linear equation with coefficients {}\n| Premise DH ∥ AH gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AG,AH) = ∠(DH,DE)\n\n\n\n009. | Angle Chasing to prove ∠(AB,AD) = ∠(BC,CD):\n| Premise AB ⟂ AD gives a linear equation with coefficients {}\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\n| Premise BC ⟂ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AD) = ∠(BC,CD)\n\n\n\n011. | Angle Chasing to prove AD ∥ BC:\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AD ∥ BC\n\n\n\n014. | Angle Chasing to prove ∠(AG,GH) = ∠(EH,DE):\n| Premise ∠(AC,AD) = ∠(AD,BD) gives a linear equation with coefficients {}\n| Premise AB ∥ AG gives a linear equation with coefficients {}\n| Premise AC ∥ EH gives a linear equation with coefficients {}\n| Premise DE ∥ CE gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AG,GH) = ∠(EH,DE)\n\nEnd of proof.",
+    "wall_time": 77.985,
+    "peak_memory_mb": 2749.4,
+    "cpu_time": 77.0,
+    "depth": 0,
+    "rules_fired": {
+      "AR:angle": 2761,
+      "r04": 1,
+      "r06": 4,
+      "r21": 4,
+      "r51": 8,
+      "r55": 4,
+      "r56": 4,
+      "r79": 147,
+      "r82": 12,
+      "AR:ratio": 40,
+      "r37": 4,
+      "r41": 2,
+      "r78": 12
+    },
+    "rules_in_proof": {
+      "r55": 1,
+      "r56": 3,
+      "r82": 4,
+      "AR:angle": 4,
+      "r04": 1,
+      "r21": 1,
+      "r06": 1,
+      "r37": 1,
+      "r78": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1,
+      "ag1": 0
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 25.945
+  }
+}

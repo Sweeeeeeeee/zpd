@@ -48,6 +48,8 @@ def case_index(domain: Path):
     source = domain / "original-input-stages/summary.json"
     if not source.is_file():
         return
+    from bench.latvia.release_failures import links
+    final_details = links(domain)
     stage_rows = read(source)["cases"]
     summaries = {}
     for study in ("original-extraction", "original-budget-pairs"):
@@ -67,7 +69,7 @@ def case_index(domain: Path):
     for name, stage in stage_rows.items():
         stop = stage["replay"]
         label = stage["stage"]
-        detail = "Outside both follow-up cohorts"
+        detail = "Outside both follow-up cohorts." if name not in final_details else ""
         if stop == "wall_time_limit" and label == "deduction":
             study = "original-budget-pairs"
             row = summaries[study].get(name)
@@ -87,5 +89,5 @@ def case_index(domain: Path):
                 detail = f"[{status}, {row['cycles']} cyclic components, every goal reconstructed {restored}](../{study}/records/{name}.json)"
             else:
                 detail = "Selected for goal-ancestor inspection"
-        lines.append(f"| [{name.removeprefix('latvia/')}](records/{name}.json) | {stage['archive']} | {stop} / {label} | {detail} |")
+        lines.append(f"| [{name.removeprefix('latvia/')}](records/{name}.json) | {stage['archive']} | {stop} / {label} | {detail}{final_details.get(name, '')} |")
     (source.parent / "followups.md").write_text("\n".join(lines) + "\n")
