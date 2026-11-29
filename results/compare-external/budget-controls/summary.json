@@ -1,0 +1,203 @@
+[
+  {
+    "plan_sha256": "cbb7f703e480fd5b1ed8df398ba46c8d4070481a360d64759e6078140c9c4d6e",
+    "model": "ddar",
+    "arm": "control",
+    "repeat": 1,
+    "record_sha256": "c151d3c3e1989bab5953644b55ef1ace550437e59b4a283caa9b57f34ed91023",
+    "outcome": "DDAR saturated and no proposer tools are enabled",
+    "events": [],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "ddar_calls": 1
+  },
+  {
+    "plan_sha256": "cbb7f703e480fd5b1ed8df398ba46c8d4070481a360d64759e6078140c9c4d6e",
+    "model": "smollm2_360m",
+    "arm": "control",
+    "repeat": 1,
+    "record_sha256": "774b46b9a9c90726af2b6eb6367e5df742ba42473cfc4260f5b3daec65add489",
+    "outcome": "memory limit (2048 MB)",
+    "events": [
+      {
+        "event": "load_started"
+      }
+    ],
+    "tool_calls": {},
+    "ddar_calls": 0
+  },
+  {
+    "plan_sha256": "cbb7f703e480fd5b1ed8df398ba46c8d4070481a360d64759e6078140c9c4d6e",
+    "model": "smollm2_360m",
+    "arm": "raised",
+    "repeat": 1,
+    "record_sha256": "f4aaffcda6b690e9eabf15a7bf916d02d994e89ead68a74d297018e275d9b8ec",
+    "outcome": "not solved within depth 1",
+    "events": [
+      {
+        "event": "load_started"
+      },
+      {
+        "event": "load_completed"
+      },
+      {
+        "event": "invocation_started"
+      },
+      {
+        "event": "invocation_returned",
+        "proposals": 2,
+        "seconds": 23.16
+      }
+    ],
+    "tool_calls": {
+      "ddar": 3,
+      "smollm2_360m": 1
+    },
+    "ddar_calls": 3
+  },
+  {
+    "plan_sha256": "cbb7f703e480fd5b1ed8df398ba46c8d4070481a360d64759e6078140c9c4d6e",
+    "model": "smollm2_360m",
+    "arm": "raised",
+    "repeat": 2,
+    "record_sha256": "757e3132e5422f38327d2acbb3337a4882704fe82e294d411f984e36945464c9",
+    "outcome": "not solved within depth 1",
+    "events": [
+      {
+        "event": "load_started"
+      },
+      {
+        "event": "load_completed"
+      },
+      {
+        "event": "invocation_started"
+      },
+      {
+        "event": "invocation_returned",
+        "proposals": 2,
+        "seconds": 23.372
+      }
+    ],
+    "tool_calls": {
+      "ddar": 3,
+      "smollm2_360m": 1
+    },
+    "ddar_calls": 3
+  },
+  {
+    "plan_sha256": "cbb7f703e480fd5b1ed8df398ba46c8d4070481a360d64759e6078140c9c4d6e",
+    "model": "smollm2_360m",
+    "arm": "control",
+    "repeat": 2,
+    "record_sha256": "4fa534a5b6a7dc834998108e705c7624a2910c404e95f7269363886b03222bf6",
+    "outcome": "memory limit (2048 MB)",
+    "events": [
+      {
+        "event": "load_started"
+      }
+    ],
+    "tool_calls": {},
+    "ddar_calls": 0
+  },
+  {
+    "plan_sha256": "cbb7f703e480fd5b1ed8df398ba46c8d4070481a360d64759e6078140c9c4d6e",
+    "model": "qwen3_0_6b_base",
+    "arm": "control",
+    "repeat": 1,
+    "record_sha256": "09d520873c59e1d813da8dd9c787de260ec7946134a2afe3161c80e0e2d86f7c",
+    "outcome": "time limit (60s)",
+    "events": [
+      {
+        "event": "load_started"
+      },
+      {
+        "event": "load_completed"
+      },
+      {
+        "event": "invocation_started"
+      }
+    ],
+    "tool_calls": {},
+    "ddar_calls": 0
+  },
+  {
+    "plan_sha256": "cbb7f703e480fd5b1ed8df398ba46c8d4070481a360d64759e6078140c9c4d6e",
+    "model": "qwen3_0_6b_base",
+    "arm": "raised",
+    "repeat": 1,
+    "record_sha256": "3ef2584025a91f472b2a9308ec79740735990583d91900b148e8a2e65e487bef",
+    "outcome": "no usable proposals",
+    "events": [
+      {
+        "event": "load_started"
+      },
+      {
+        "event": "load_completed"
+      },
+      {
+        "event": "invocation_started"
+      },
+      {
+        "event": "invocation_returned",
+        "proposals": 0,
+        "seconds": 162.418
+      }
+    ],
+    "tool_calls": {
+      "ddar": 1,
+      "qwen3_0_6b_base": 1
+    },
+    "ddar_calls": 1
+  },
+  {
+    "plan_sha256": "cbb7f703e480fd5b1ed8df398ba46c8d4070481a360d64759e6078140c9c4d6e",
+    "model": "qwen3_0_6b_base",
+    "arm": "raised",
+    "repeat": 2,
+    "record_sha256": "d1dd8433877cc7140a7ef5d1dd262bfa482a426911ce611b28d9cd61c5887c4b",
+    "outcome": "no usable proposals",
+    "events": [
+      {
+        "event": "load_started"
+      },
+      {
+        "event": "load_completed"
+      },
+      {
+        "event": "invocation_started"
+      },
+      {
+        "event": "invocation_returned",
+        "proposals": 0,
+        "seconds": 161.326
+      }
+    ],
+    "tool_calls": {
+      "ddar": 1,
+      "qwen3_0_6b_base": 1
+    },
+    "ddar_calls": 1
+  },
+  {
+    "plan_sha256": "cbb7f703e480fd5b1ed8df398ba46c8d4070481a360d64759e6078140c9c4d6e",
+    "model": "qwen3_0_6b_base",
+    "arm": "control",
+    "repeat": 2,
+    "record_sha256": "21ebd7249e649a0ea6ad8a858996895e4de964d070bd6014449a7f0de4a9e087",
+    "outcome": "time limit (60s)",
+    "events": [
+      {
+        "event": "load_started"
+      },
+      {
+        "event": "load_completed"
+      },
+      {
+        "event": "invocation_started"
+      }
+    ],
+    "tool_calls": {},
+    "ddar_calls": 0
+  }
+]
