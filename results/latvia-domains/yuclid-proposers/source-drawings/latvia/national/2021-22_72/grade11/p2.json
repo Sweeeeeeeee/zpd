@@ -1,0 +1,301 @@
+{
+  "case": "latvia/national/2021-22_72/grade11/p2",
+  "policy": "mid",
+  "original_record_sha256": "ff7497ffce8d17e3d073c53b4010b5911470ac5cfe872c36610c4cd50e25d5ab",
+  "seed": 1,
+  "screened": [
+    {
+      "seed": 0,
+      "checks": {
+        "root": {
+          "ABCD_strictly_convex_in_order": false
+        },
+        "supplied": {
+          "ABCD_strictly_convex_in_order": false
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "checks": {
+        "root": {
+          "ABCD_strictly_convex_in_order": true
+        },
+        "supplied": {
+          "ABCD_strictly_convex_in_order": true
+        }
+      }
+    }
+  ],
+  "drawings": {
+    "root": {
+      "points": {
+        "a": [
+          0.023643249400513433,
+          0.9009273926518706
+        ],
+        "b": [
+          -0.7116807745607325,
+          0.8972988942744877
+        ],
+        "c": [
+          -0.5774175183914149,
+          -1.2377266740175583
+        ],
+        "d": [
+          0.15256808066391192,
+          -1.1492076851684419
+        ],
+        "e": [
+          -0.11188450765755859,
+          -0.6512773936116453
+        ],
+        "f": [
+          -0.2795563469484103,
+          -0.12595439544697706
+        ],
+        "m": [
+          -0.34401876258010955,
+          0.8991131434631792
+        ],
+        "n": [
+          -0.21242471886375147,
+          -1.193467179593
+        ],
+        "o": [
+          -0.3763370959790291,
+          -0.1533471020548487
+        ]
+      },
+      "checks": {
+        "ABCD_strictly_convex_in_order": true
+      }
+    },
+    "supplied": {
+      "points": {
+        "a": [
+          0.023643249400513433,
+          0.9009273926518706
+        ],
+        "b": [
+          -0.7116807745607325,
+          0.8972988942744877
+        ],
+        "c": [
+          -0.5774175183914149,
+          -1.2377266740175583
+        ],
+        "d": [
+          0.15256808066391192,
+          -1.1492076851684419
+        ],
+        "e": [
+          -0.11188450765755859,
+          -0.6512773936116453
+        ],
+        "f": [
+          -0.2795563469484103,
+          -0.12595439544697706
+        ],
+        "g": [
+          -0.5440089352698809,
+          0.37197589610981957
+        ],
+        "m": [
+          -0.34401876258010955,
+          0.8991131434631792
+        ],
+        "n": [
+          -0.21242471886375147,
+          -1.193467179593
+        ],
+        "o": [
+          -0.3763370959790291,
+          -0.1533471020548487
+        ]
+      },
+      "checks": {
+        "ABCD_strictly_convex_in_order": true
+      }
+    }
+  },
+  "cells": {
+    "root": {
+      "config": "deduction",
+      "problem": "a b = segment a b; m = midpoint m a b; o = free o; d = on_circle d o a; e = midpoint e o d; f = midpoint f d b; n = on_circle n o m, on_circle n e f; c = mirror c d n ? cong a b c d",
+      "result": {
+        "solved": false,
+        "proof": null,
+        "wall_time": 2.324,
+        "peak_memory_mb": 183.1,
+        "cpu_time": 2.25,
+        "depth": 0,
+        "rules_fired": {},
+        "rules_in_proof": {},
+        "tools_used": [
+          "ddar"
+        ],
+        "tool_calls": {
+          "ddar": 1
+        },
+        "aux": [],
+        "ddar_calls": 1,
+        "failure_reason": "DDAR saturated and no proposer tools are enabled",
+        "load_time": 1.878
+      }
+    },
+    "automatic": {
+      "config": "mid",
+      "problem": "a b = segment a b; m = midpoint m a b; o = free o; d = on_circle d o a; e = midpoint e o d; f = midpoint f d b; n = on_circle n o m, on_circle n e f; c = mirror c d n ? cong a b c d",
+      "result": {
+        "solved": true,
+        "proof": "# Problem setup:\n\n## Points\n\n- A(0.0236, 0.9009)\n- B(-0.7117, 0.8973)\n- C(-0.5774, -1.2377)\n- D(0.1526, -1.1492)\n- E(-0.1119, -0.6513)\n- F(-0.2796, -0.1260)\n- G(-0.5440, 0.3720)\n- M(-0.3440, 0.8991)\n- N(-0.2124, -1.1935)\n- O(-0.3763, -0.1533)\n\n## Assumptions:\n\n[C0] : EN = EF\n[C1] : M is the midpoint of AB\n[C2] : B, G, O are collinear\n[C3] : BG = GO\n[C4] : F is the midpoint of BD\n[C5] : DO = AO\n[C6] : ∠(BG,BO) = ∠(BO,GO)\n[C7] : E is the midpoint of DO\n[C8] : NO = MO\n[C9] : C, D, N are collinear\n[C10] : CN = DN\n\n## Numerical checks\n\n[N0] : G is to the same side of B->O as M is to A->B\n[N1] : ▲ABO has the same orientation as ▲DEN\n[N2] : ▲ADO has the same orientation as ▲FGM\n[N3] : ▲ABD has the same orientation as ▲BFM\n[N4] : A ≠ B\n[N5] : A ≠ M\n[N6] : B ≠ M\n[N7] : B ≠ D\n[N8] : B ≠ F\n[N9] : D ≠ F\n[N10] : ▲ADO has the same orientation as ▲ADO\n[N11] : ▲BDO has the same orientation as ▲BFG\n[N12] : B ≠ G\n[N13] : B ≠ O\n[N14] : G ≠ O\n[N15] : ▲ENO has the same orientation as ▲GMO\n[N16] : ▲BFG has the same orientation as ▲DEF\n[N17] : D ≠ E\n[N18] : D ≠ O\n[N19] : E ≠ O\n[N20] : G is to the same side of B->O as N is to C->D\n\n\n# Goals\n\nAB = CD : Proved [50]\n\n\n# Proof:\n\n000. | M is the midpoint of AB [C1] =(r56 Properties of midpoint (coll))> A, B, M are collinear [0]\n001. | M is the midpoint of AB [C1] =(r51 Midpoint splits in two)> AB:AM = 2/1 [1]\n002. | M is the midpoint of AB [C1] =(r51 Midpoint splits in two)> AB:BM = 2/1 [2]\n003. | BG = GO [C3], AB:AM = 2/1 [1], AB:BM = 2/1 [2] =(AR Deduction)> AM:BG = BM:GO [3]\n004. | A, B, M are collinear [0], B, G, O are collinear [C2], AM:BG = BM:GO [3], G is to the same side of B->O as M is to A->B [N0] =(r71 Resolution of ratios)> AB:BM = BO:GO [4]\n005. | A, B, M are collinear [0], A ≠ B [N4], A ≠ M [N5], B ≠ M [N6] =(r82 Parallel from collinear)> AM ∥ AB [5]\n006. | A, B, M are collinear [0], A ≠ B [N4], A ≠ M [N5], B ≠ M [N6] =(r82 Parallel from collinear)> AM ∥ BM [6]\n007. | F is the midpoint of BD [C4] =(r56 Properties of midpoint (coll))> B, D, F are collinear [7]\n008. | B, D, F are collinear [7], B ≠ D [N7], B ≠ F [N8], D ≠ F [N9] =(r82 Parallel from collinear)> BF ∥ BD [8]\n009. | AM ∥ AB [5], AM ∥ BM [6], BF ∥ BD [8] =(AR Deduction)> ∠(AB,BD) = ∠(BM,BF) [9]\n010. | F is the midpoint of BD [C4] =(r51 Midpoint splits in two)> BD:BF = 2/1 [10]\n011. | AB:BM = 2/1 [2], BD:BF = 2/1 [10] =(AR Deduction)> AB:BD = BM:BF [11]\n012. | ∠(AB,BD) = ∠(BM,BF) [9], AB:BD = BM:BF [11], ▲ABD has the same orientation as ▲BFM [N3] =(r62 SAS Similarity of triangles (Direct))> ▲ABD ≅ ▲MBF [12]\n013. | ▲ABD has the same orientation as ▲BFM [N3], ▲ABD ≅ ▲MBF [12] =(r52 Properties of similar triangles (Direct))> ∠(AB,AD) = ∠(BM,FM) [13]\n014. | DO = AO [C5] =(AR Deduction)> AO:DO = DO:AO [14]\n015. | ∠(AO,DO) = ∠(AO,DO) [T0], AO:DO = DO:AO [14], ▲ADO has the same orientation as ▲ADO [N10] =(r63 SAS Similarity of triangles (Reverse))> ▲ADO ≅ ▲DAO [15]\n016. | ▲ADO has the same orientation as ▲ADO [N10], ▲ADO ≅ ▲DAO [15] =(r53 Properties of similar triangles (Reverse))> ∠(AD,AO) = ∠(DO,AD) [16]\n017. | B, G, O are collinear [C2], B ≠ G [N12], B ≠ O [N13], G ≠ O [N14] =(r82 Parallel from collinear)> BG ∥ GO [17]\n018. | ∠(BG,BO) = ∠(BO,GO) [C6], BF ∥ BD [8], BG ∥ GO [17] =(AR Deduction)> ∠(BD,BO) = ∠(BF,BG) [18]\n019. | BG = GO [C3], AB:BM = BO:GO [4], AB:BM = 2/1 [2], BD:BF = 2/1 [10] =(AR Deduction)> BD:BF = BO:BG [19]\n020. | ∠(BD,BO) = ∠(BF,BG) [18], BD:BF = BO:BG [19], ▲BDO has the same orientation as ▲BFG [N11] =(r62 SAS Similarity of triangles (Direct))> ▲BDO ≅ ▲BFG [20]\n021. | ▲BDO has the same orientation as ▲BFG [N11], ▲BDO ≅ ▲BFG [20] =(r52 Properties of similar triangles (Direct))> ∠(BG,FG) = ∠(BO,DO) [21]\n022. | ∠(AB,AD) = ∠(BM,FM) [13], ∠(AD,AO) = ∠(DO,AD) [16], ∠(BG,BO) = ∠(BO,GO) [C6], ∠(BG,FG) = ∠(BO,DO) [21], AM ∥ AB [5], AM ∥ BM [6], BG ∥ GO [17] =(AR Deduction)> ∠(AD,AO) = ∠(FG,FM) [22]\n023. | ▲ABD has the same orientation as ▲BFM [N3], ▲ABD ≅ ▲MBF [12] =(r52 Properties of similar triangles (Direct))> AB:AD = BM:FM [23]\n024. | ▲BDO has the same orientation as ▲BFG [N11], ▲BDO ≅ ▲BFG [20] =(r52 Properties of similar triangles (Direct))> BG:BO = FG:DO [24]\n025. | BG = GO [C3], DO = AO [C5], AB:AD = BM:FM [23], AB:BM = BO:GO [4], BG:BO = FG:DO [24] =(AR Deduction)> AD:AO = FM:FG [25]\n026. | ∠(AD,AO) = ∠(FG,FM) [22], AD:AO = FM:FG [25], ▲ADO has the same orientation as ▲FGM [N2] =(r63 SAS Similarity of triangles (Reverse))> ▲ADO ≅ ▲FMG [26]\n027. | ▲ADO has the same orientation as ▲FGM [N2], ▲ADO ≅ ▲FMG [26] =(r53 Properties of similar triangles (Reverse))> ∠(AO,DO) = ∠(GM,FG) [27]\n028. | ▲ADO has the same orientation as ▲FGM [N2], ▲ADO ≅ ▲FMG [26] =(r53 Properties of similar triangles (Reverse))> AO:DO = FG:GM [28]\n029. | B, D, F are collinear [7], B ≠ D [N7], B ≠ F [N8], D ≠ F [N9] =(r82 Parallel from collinear)> BF ∥ DF [29]\n030. | E is the midpoint of DO [C7] =(r56 Properties of midpoint (coll))> D, E, O are collinear [30]\n031. | D, E, O are collinear [30], D ≠ E [N17], D ≠ O [N18], E ≠ O [N19] =(r82 Parallel from collinear)> DE ∥ DO [31]\n032. | ∠(BG,BO) = ∠(BO,GO) [C6], ∠(BG,FG) = ∠(BO,DO) [21], BF ∥ DF [29], BG ∥ GO [17], DE ∥ DO [31] =(AR Deduction)> ∠(BF,FG) = ∠(DF,DE) [32]\n033. | F is the midpoint of BD [C4] =(r51 Midpoint splits in two)> BD:DF = 2/1 [33]\n034. | E is the midpoint of DO [C7] =(r51 Midpoint splits in two)> DE:DO = 1/2 [34]\n035. | BG = GO [C3], AB:BM = BO:GO [4], BG:BO = FG:DO [24], AB:BM = 2/1 [2], BD:BF = 2/1 [10], BD:DF = 2/1 [33], DE:DO = 1/2 [34] =(AR Deduction)> BF:DF = FG:DE [35]\n036. | ∠(BF,FG) = ∠(DF,DE) [32], BF:DF = FG:DE [35], ▲BFG has the same orientation as ▲DEF [N16] =(r62 SAS Similarity of triangles (Direct))> ▲BFG ≅ ▲FDE [36]\n037. | ▲BFG has the same orientation as ▲DEF [N16], ▲BFG ≅ ▲FDE [36] =(r52 Properties of similar triangles (Direct))> BG:EF = FG:DE [37]\n038. | E is the midpoint of DO [C7] =(r51 Midpoint splits in two)> DO:EO = 2/1 [38]\n039. | BG = GO [C3], DO = AO [C5], EN = EF [C0], AO:DO = FG:GM [28], BG:EF = FG:DE [37], DE:DO = 1/2 [34], DO:EO = 2/1 [38] =(AR Deduction)> EN:EO = GO:GM [39]\n040. | EN = EF [C0], NO = MO [C8], AB:BM = BO:GO [4], BG:BO = FG:DO [24], BG:EF = FG:DE [37], AB:BM = 2/1 [2], DE:DO = 1/2 [34] =(AR Deduction)> EN:GO = NO:MO [40]\n041. | EN:EO = GO:GM [39], EN:GO = NO:MO [40], ▲ENO has the same orientation as ▲GMO [N15] =(r61 SSS Similarity of triangles (Reverse))> ▲ENO ≅ ▲GOM [41]\n042. | ▲ENO has the same orientation as ▲GMO [N15], ▲ENO ≅ ▲GOM [41] =(r53 Properties of similar triangles (Reverse))> ∠(EN,EO) = ∠(GM,GO) [42]\n043. | D, E, O are collinear [30], D ≠ E [N17], D ≠ O [N18], E ≠ O [N19] =(r82 Parallel from collinear)> EO ∥ DE [43]\n044. | ∠(AO,DO) = ∠(GM,FG) [27], ∠(BG,FG) = ∠(BO,DO) [21], ∠(EN,EO) = ∠(GM,GO) [42], BG ∥ GO [17], EO ∥ DE [43] =(AR Deduction)> ∠(AO,BO) = ∠(EN,DE) [44]\n045. | DO = AO [C5], EN = EF [C0], BG:BO = FG:DO [24], BG:EF = FG:DE [37] =(AR Deduction)> AO:BO = DE:EN [45]\n046. | ∠(AO,BO) = ∠(EN,DE) [44], AO:BO = DE:EN [45], ▲ABO has the same orientation as ▲DEN [N1] =(r63 SAS Similarity of triangles (Reverse))> ▲ABO ≅ ▲DNE [46]\n047. | ▲ABO has the same orientation as ▲DEN [N1], ▲ABO ≅ ▲DNE [46] =(r53 Properties of similar triangles (Reverse))> AB:BO = DN:EN [47]\n048. | BG = GO [C3], CN = DN [C10] =(AR Deduction)> BG:CN = GO:DN [48]\n049. | B, G, O are collinear [C2], C, D, N are collinear [C9], BG:CN = GO:DN [48], G is to the same side of B->O as N is to C->D [N20] =(r71 Resolution of ratios)> BO:CD = GO:DN [49]\n050. | EN = EF [C0], AB:BM = BO:GO [4], AB:BO = DN:EN [47], BG:BO = FG:DO [24], BG:EF = FG:DE [37], BO:CD = GO:DN [49], AB:BM = 2/1 [2], DE:DO = 1/2 [34] =(AR Deduction)> AB = CD [50]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Ratio Chasing to prove AM:BG = BM:GO:\n| Premise BG = GO gives a linear equation with coefficients {BG²: 1, GO²: -1}\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {AB²: 1, AM²: -1}\n| Then {BG²: -1, GO²: 1} + -1 x {AB²: 1, AM²: -1}\n|    = {BG²: -1, GO²: 1, AB²: -1, AM²: 1}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Then {BG²: -1, GO²: 1, AB²: -1, AM²: 1} + 1 x {AB²: 1, BM²: -1}\n|    = {BG²: -1, GO²: 1, AM²: 1, BM²: -1}\nWe are left with a linear equation with coefficients {BG²: -1, GO²: 1, AM²: 1, BM²: -1} that gives AM:BG = BM:GO\n\n\n\n009. | Angle Chasing to prove ∠(AB,BD) = ∠(BM,BF):\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Premise AM ∥ BM gives a linear equation with coefficients {AM: 1, BM: -1}\n| Then {AB: -1, AM: 1} + -1 x {AM: 1, BM: -1}\n|    = {AB: -1, BM: 1}\n| Premise BF ∥ BD gives a linear equation with coefficients {BD: 1, BF: -1}\n| Then {AB: -1, BM: 1} + 1 x {BD: 1, BF: -1}\n|    = {AB: -1, BM: 1, BD: 1, BF: -1}\nWe are left with a linear equation with coefficients {AB: -1, BM: 1, BD: 1, BF: -1} that gives ∠(AB,BD) = ∠(BM,BF)\n\n\n\n011. | Ratio Chasing to prove AB:BD = BM:BF:\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Premise BD:BF = 2/1 gives a linear equation with coefficients {BD²: 1, BF²: -1}\n| Then {AB²: 1, BM²: -1} + -1 x {BD²: 1, BF²: -1}\n|    = {AB²: 1, BM²: -1, BD²: -1, BF²: 1}\nWe are left with a linear equation with coefficients {AB²: 1, BM²: -1, BD²: -1, BF²: 1} that gives AB:BD = BM:BF\n\n\n\n014. | Ratio Chasing to prove AO:DO = DO:AO:\n| Premise DO = AO gives a linear equation with coefficients {AO²: 1, DO²: -1}\nWe are left with a linear equation with coefficients {AO²: 2, DO²: -2} that gives AO:DO = DO:AO\n\n\n\n018. | Angle Chasing to prove ∠(BD,BO) = ∠(BF,BG):\n| Premise ∠(BG,BO) = ∠(BO,GO) gives a linear equation with coefficients {BG: -1, BO: 2, GO: -1}\n| Premise BF ∥ BD gives a linear equation with coefficients {BD: 1, BF: -1}\n| Then {BG: -1/2, BO: 1, GO: -1/2} + -1 x {BD: 1, BF: -1}\n|    = {BG: -1/2, BO: 1, GO: -1/2, BD: -1, BF: 1}\n| Premise BG ∥ GO gives a linear equation with coefficients {BG: 1, GO: -1}\n| Then {BG: -1/2, BO: 1, GO: -1/2, BD: -1, BF: 1} + -1/2 x {BG: 1, GO: -1}\n|    = {BG: -1, BO: 1, BD: -1, BF: 1}\nWe are left with a linear equation with coefficients {BG: -1, BO: 1, BD: -1, BF: 1} that gives ∠(BD,BO) = ∠(BF,BG)\n\n\n\n019. | Ratio Chasing to prove BD:BF = BO:BG:\n| Premise BG = GO gives a linear equation with coefficients {BG²: 1, GO²: -1}\n| Premise AB:BM = BO:GO gives a linear equation with coefficients {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n| Then {BG²: 1, GO²: -1} + 1 x {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n|    = {BG²: 1, AB²: 1, BM²: -1, BO²: -1}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Then {BG²: 1, AB²: 1, BM²: -1, BO²: -1} + -1 x {AB²: 1, BM²: -1}\n|    = {BG²: 1, BO²: -1}\n| Premise BD:BF = 2/1 gives a linear equation with coefficients {BD²: 1, BF²: -1}\n| Then {BG²: 1, BO²: -1} + 1 x {BD²: 1, BF²: -1}\n|    = {BG²: 1, BO²: -1, BD²: 1, BF²: -1}\nWe are left with a linear equation with coefficients {BG²: 1, BO²: -1, BD²: 1, BF²: -1} that gives BD:BF = BO:BG\n\n\n\n022. | Angle Chasing to prove ∠(AD,AO) = ∠(FG,FM):\n| Premise ∠(AB,AD) = ∠(BM,FM) gives a linear equation with coefficients {AB: -1, AD: 1, BM: 1, FM: -1}\n| Premise ∠(AD,AO) = ∠(DO,AD) gives a linear equation with coefficients {AD: -2, AO: 1, DO: 1}\n| Then {AB: -1, AD: 1, BM: 1, FM: -1} + 1 x {AD: -2, AO: 1, DO: 1}\n|    = {AB: -1, AD: -1, BM: 1, FM: -1, AO: 1, DO: 1}\n| Premise ∠(BG,BO) = ∠(BO,GO) gives a linear equation with coefficients {BG: -1, BO: 2, GO: -1}\n| Then {AB: -1, AD: -1, BM: 1, FM: -1, AO: 1, DO: 1} + -1/2 x {BG: -1, BO: 2, GO: -1}\n|    = {AB: -1, AD: -1, BM: 1, FM: -1, AO: 1, DO: 1, BG: 1/2, BO: -1, GO: 1/2}\n| Premise ∠(BG,FG) = ∠(BO,DO) gives a linear equation with coefficients {BG: -1, BO: 1, DO: -1, FG: 1}\n| Then {AB: -1, AD: -1, BM: 1, FM: -1, AO: 1, DO: 1, BG: 1/2, BO: -1, GO: 1/2} + 1 x {BG: -1, BO: 1, DO: -1, FG: 1}\n|    = {AB: -1, AD: -1, BM: 1, FM: -1, AO: 1, BG: -1/2, GO: 1/2, FG: 1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AB: -1, AD: -1, BM: 1, FM: -1, AO: 1, BG: -1/2, GO: 1/2, FG: 1} + 1 x {AB: 1, AM: -1}\n|    = {AD: -1, BM: 1, FM: -1, AO: 1, BG: -1/2, GO: 1/2, FG: 1, AM: -1}\n| Premise AM ∥ BM gives a linear equation with coefficients {AM: 1, BM: -1}\n| Then {AD: -1, BM: 1, FM: -1, AO: 1, BG: -1/2, GO: 1/2, FG: 1, AM: -1} + 1 x {AM: 1, BM: -1}\n|    = {AD: -1, FM: -1, AO: 1, BG: -1/2, GO: 1/2, FG: 1}\n| Premise BG ∥ GO gives a linear equation with coefficients {BG: 1, GO: -1}\n| Then {AD: -1, FM: -1, AO: 1, BG: -1/2, GO: 1/2, FG: 1} + 1/2 x {BG: 1, GO: -1}\n|    = {AD: -1, FM: -1, AO: 1, FG: 1}\nWe are left with a linear equation with coefficients {AD: -1, FM: -1, AO: 1, FG: 1} that gives ∠(AD,AO) = ∠(FG,FM)\n\n\n\n025. | Ratio Chasing to prove AD:AO = FM:FG:\n| Premise BG = GO gives a linear equation with coefficients {BG²: 1, GO²: -1}\n| Premise DO = AO gives a linear equation with coefficients {AO²: 1, DO²: -1}\n| Then {BG²: 1, GO²: -1} + -1 x {AO²: 1, DO²: -1}\n|    = {BG²: 1, GO²: -1, AO²: -1, DO²: 1}\n| Premise AB:AD = BM:FM gives a linear equation with coefficients {AB²: 1, AD²: -1, BM²: -1, FM²: 1}\n| Then {BG²: 1, GO²: -1, AO²: -1, DO²: 1} + -1 x {AB²: 1, AD²: -1, BM²: -1, FM²: 1}\n|    = {BG²: 1, GO²: -1, AO²: -1, DO²: 1, AB²: -1, AD²: 1, BM²: 1, FM²: -1}\n| Premise AB:BM = BO:GO gives a linear equation with coefficients {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n| Then {BG²: 1, GO²: -1, AO²: -1, DO²: 1, AB²: -1, AD²: 1, BM²: 1, FM²: -1} + 1 x {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n|    = {BG²: 1, AO²: -1, DO²: 1, AD²: 1, FM²: -1, BO²: -1}\n| Premise BG:BO = FG:DO gives a linear equation with coefficients {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n| Then {BG²: 1, AO²: -1, DO²: 1, AD²: 1, FM²: -1, BO²: -1} + -1 x {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n|    = {AO²: -1, AD²: 1, FM²: -1, FG²: 1}\nWe are left with a linear equation with coefficients {AO²: -1, AD²: 1, FM²: -1, FG²: 1} that gives AD:AO = FM:FG\n\n\n\n032. | Angle Chasing to prove ∠(BF,FG) = ∠(DF,DE):\n| Premise ∠(BG,BO) = ∠(BO,GO) gives a linear equation with coefficients {BG: -1, BO: 2, GO: -1}\n| Premise ∠(BG,FG) = ∠(BO,DO) gives a linear equation with coefficients {BG: -1, BO: 1, DO: -1, FG: 1}\n| Then {BG: 1/2, BO: -1, GO: 1/2} + 1 x {BG: -1, BO: 1, DO: -1, FG: 1}\n|    = {BG: -1/2, GO: 1/2, DO: -1, FG: 1}\n| Premise BF ∥ DF gives a linear equation with coefficients {BF: 1, DF: -1}\n| Then {BG: -1/2, GO: 1/2, DO: -1, FG: 1} + -1 x {BF: 1, DF: -1}\n|    = {BG: -1/2, GO: 1/2, DO: -1, FG: 1, BF: -1, DF: 1}\n| Premise BG ∥ GO gives a linear equation with coefficients {BG: 1, GO: -1}\n| Then {BG: -1/2, GO: 1/2, DO: -1, FG: 1, BF: -1, DF: 1} + 1/2 x {BG: 1, GO: -1}\n|    = {DO: -1, FG: 1, BF: -1, DF: 1}\n| Premise DE ∥ DO gives a linear equation with coefficients {DE: 1, DO: -1}\n| Then {DO: -1, FG: 1, BF: -1, DF: 1} + -1 x {DE: 1, DO: -1}\n|    = {FG: 1, BF: -1, DF: 1, DE: -1}\nWe are left with a linear equation with coefficients {FG: 1, BF: -1, DF: 1, DE: -1} that gives ∠(BF,FG) = ∠(DF,DE)\n\n\n\n035. | Ratio Chasing to prove BF:DF = FG:DE:\n| Premise BG = GO gives a linear equation with coefficients {BG²: 1, GO²: -1}\n| Premise AB:BM = BO:GO gives a linear equation with coefficients {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n| Then {BG²: -1, GO²: 1} + -1 x {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n|    = {BG²: -1, AB²: -1, BM²: 1, BO²: 1}\n| Premise BG:BO = FG:DO gives a linear equation with coefficients {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n| Then {BG²: -1, AB²: -1, BM²: 1, BO²: 1} + 1 x {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n|    = {AB²: -1, BM²: 1, DO²: 1, FG²: -1}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Then {AB²: -1, BM²: 1, DO²: 1, FG²: -1} + 1 x {AB²: 1, BM²: -1}\n|    = {DO²: 1, FG²: -1}\n| Premise BD:BF = 2/1 gives a linear equation with coefficients {BD²: 1, BF²: -1}\n| Then {DO²: 1, FG²: -1} + -1 x {BD²: 1, BF²: -1}\n|    = {DO²: 1, FG²: -1, BD²: -1, BF²: 1}\n| Premise BD:DF = 2/1 gives a linear equation with coefficients {BD²: 1, DF²: -1}\n| Then {DO²: 1, FG²: -1, BD²: -1, BF²: 1} + 1 x {BD²: 1, DF²: -1}\n|    = {DO²: 1, FG²: -1, BF²: 1, DF²: -1}\n| Premise DE:DO = 1/2 gives a linear equation with coefficients {DE²: 1, DO²: -1}\n| Then {DO²: 1, FG²: -1, BF²: 1, DF²: -1} + 1 x {DE²: 1, DO²: -1}\n|    = {FG²: -1, BF²: 1, DF²: -1, DE²: 1}\nWe are left with a linear equation with coefficients {FG²: -1, BF²: 1, DF²: -1, DE²: 1} that gives BF:DF = FG:DE\n\n\n\n039. | Ratio Chasing to prove EN:EO = GO:GM:\n| Premise BG = GO gives a linear equation with coefficients {BG²: 1, GO²: -1}\n| Premise DO = AO gives a linear equation with coefficients {AO²: 1, DO²: -1}\n| Then {BG²: 1, GO²: -1} + -1 x {AO²: 1, DO²: -1}\n|    = {BG²: 1, GO²: -1, AO²: -1, DO²: 1}\n| Premise EN = EF gives a linear equation with coefficients {EF²: 1, EN²: -1}\n| Then {BG²: 1, GO²: -1, AO²: -1, DO²: 1} + -1 x {EF²: 1, EN²: -1}\n|    = {BG²: 1, GO²: -1, AO²: -1, DO²: 1, EF²: -1, EN²: 1}\n| Premise AO:DO = FG:GM gives a linear equation with coefficients {AO²: 1, DO²: -1, FG²: -1, GM²: 1}\n| Then {BG²: 1, GO²: -1, AO²: -1, DO²: 1, EF²: -1, EN²: 1} + 1 x {AO²: 1, DO²: -1, FG²: -1, GM²: 1}\n|    = {BG²: 1, GO²: -1, EF²: -1, EN²: 1, FG²: -1, GM²: 1}\n| Premise BG:EF = FG:DE gives a linear equation with coefficients {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n| Then {BG²: 1, GO²: -1, EF²: -1, EN²: 1, FG²: -1, GM²: 1} + -1 x {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n|    = {GO²: -1, EN²: 1, GM²: 1, DE²: -1}\n| Premise DE:DO = 1/2 gives a linear equation with coefficients {DE²: 1, DO²: -1}\n| Then {GO²: -1, EN²: 1, GM²: 1, DE²: -1} + 1 x {DE²: 1, DO²: -1}\n|    = {GO²: -1, DO²: -1, EN²: 1, GM²: 1}\n| Premise DO:EO = 2/1 gives a linear equation with coefficients {DO²: 1, EO²: -1}\n| Then {GO²: -1, DO²: -1, EN²: 1, GM²: 1} + 1 x {DO²: 1, EO²: -1}\n|    = {GO²: -1, EN²: 1, GM²: 1, EO²: -1}\nWe are left with a linear equation with coefficients {GO²: -1, EN²: 1, GM²: 1, EO²: -1} that gives EN:EO = GO:GM\n\n\n\n040. | Ratio Chasing to prove EN:GO = NO:MO:\n| Premise EN = EF gives a linear equation with coefficients {EF²: 1, EN²: -1}\n| Premise NO = MO gives a linear equation with coefficients {MO²: 1, NO²: -1}\n| Then {EF²: -1, EN²: 1} + 1 x {MO²: 1, NO²: -1}\n|    = {EF²: -1, EN²: 1, MO²: 1, NO²: -1}\n| Premise AB:BM = BO:GO gives a linear equation with coefficients {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n| Then {EF²: -1, EN²: 1, MO²: 1, NO²: -1} + -1 x {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n|    = {EF²: -1, EN²: 1, MO²: 1, NO²: -1, AB²: -1, BM²: 1, BO²: 1, GO²: -1}\n| Premise BG:BO = FG:DO gives a linear equation with coefficients {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n| Then {EF²: -1, EN²: 1, MO²: 1, NO²: -1, AB²: -1, BM²: 1, BO²: 1, GO²: -1} + 1 x {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n|    = {EF²: -1, EN²: 1, MO²: 1, NO²: -1, AB²: -1, BM²: 1, GO²: -1, BG²: 1, DO²: 1, FG²: -1}\n| Premise BG:EF = FG:DE gives a linear equation with coefficients {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n| Then {EF²: -1, EN²: 1, MO²: 1, NO²: -1, AB²: -1, BM²: 1, GO²: -1, BG²: 1, DO²: 1, FG²: -1} + -1 x {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n|    = {EN²: 1, MO²: 1, NO²: -1, AB²: -1, BM²: 1, GO²: -1, DO²: 1, DE²: -1}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Then {EN²: 1, MO²: 1, NO²: -1, AB²: -1, BM²: 1, GO²: -1, DO²: 1, DE²: -1} + 1 x {AB²: 1, BM²: -1}\n|    = {EN²: 1, MO²: 1, NO²: -1, GO²: -1, DO²: 1, DE²: -1}\n| Premise DE:DO = 1/2 gives a linear equation with coefficients {DE²: 1, DO²: -1}\n| Then {EN²: 1, MO²: 1, NO²: -1, GO²: -1, DO²: 1, DE²: -1} + 1 x {DE²: 1, DO²: -1}\n|    = {EN²: 1, MO²: 1, NO²: -1, GO²: -1}\nWe are left with a linear equation with coefficients {EN²: 1, MO²: 1, NO²: -1, GO²: -1} that gives EN:GO = NO:MO\n\n\n\n044. | Angle Chasing to prove ∠(AO,BO) = ∠(EN,DE):\n| Premise ∠(AO,DO) = ∠(GM,FG) gives a linear equation with coefficients {AO: -1, DO: 1, FG: -1, GM: 1}\n| Premise ∠(BG,FG) = ∠(BO,DO) gives a linear equation with coefficients {BG: -1, BO: 1, DO: -1, FG: 1}\n| Then {AO: -1, DO: 1, FG: -1, GM: 1} + 1 x {BG: -1, BO: 1, DO: -1, FG: 1}\n|    = {AO: -1, GM: 1, BG: -1, BO: 1}\n| Premise ∠(EN,EO) = ∠(GM,GO) gives a linear equation with coefficients {EN: 1, EO: -1, GM: -1, GO: 1}\n| Then {AO: -1, GM: 1, BG: -1, BO: 1} + 1 x {EN: 1, EO: -1, GM: -1, GO: 1}\n|    = {AO: -1, BG: -1, BO: 1, EN: 1, EO: -1, GO: 1}\n| Premise BG ∥ GO gives a linear equation with coefficients {BG: 1, GO: -1}\n| Then {AO: -1, BG: -1, BO: 1, EN: 1, EO: -1, GO: 1} + 1 x {BG: 1, GO: -1}\n|    = {AO: -1, BO: 1, EN: 1, EO: -1}\n| Premise EO ∥ DE gives a linear equation with coefficients {DE: 1, EO: -1}\n| Then {AO: -1, BO: 1, EN: 1, EO: -1} + -1 x {DE: 1, EO: -1}\n|    = {AO: -1, BO: 1, EN: 1, DE: -1}\nWe are left with a linear equation with coefficients {AO: -1, BO: 1, EN: 1, DE: -1} that gives ∠(AO,BO) = ∠(EN,DE)\n\n\n\n045. | Ratio Chasing to prove AO:BO = DE:EN:\n| Premise DO = AO gives a linear equation with coefficients {AO²: 1, DO²: -1}\n| Premise EN = EF gives a linear equation with coefficients {EF²: 1, EN²: -1}\n| Then {AO²: 1, DO²: -1} + -1 x {EF²: 1, EN²: -1}\n|    = {AO²: 1, DO²: -1, EF²: -1, EN²: 1}\n| Premise BG:BO = FG:DO gives a linear equation with coefficients {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n| Then {AO²: 1, DO²: -1, EF²: -1, EN²: 1} + 1 x {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n|    = {AO²: 1, EF²: -1, EN²: 1, BG²: 1, BO²: -1, FG²: -1}\n| Premise BG:EF = FG:DE gives a linear equation with coefficients {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n| Then {AO²: 1, EF²: -1, EN²: 1, BG²: 1, BO²: -1, FG²: -1} + -1 x {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n|    = {AO²: 1, EN²: 1, BO²: -1, DE²: -1}\nWe are left with a linear equation with coefficients {AO²: 1, EN²: 1, BO²: -1, DE²: -1} that gives AO:BO = DE:EN\n\n\n\n048. | Ratio Chasing to prove BG:CN = GO:DN:\n| Premise BG = GO gives a linear equation with coefficients {BG²: 1, GO²: -1}\n| Premise CN = DN gives a linear equation with coefficients {CN²: 1, DN²: -1}\n| Then {BG²: 1, GO²: -1} + -1 x {CN²: 1, DN²: -1}\n|    = {BG²: 1, GO²: -1, CN²: -1, DN²: 1}\nWe are left with a linear equation with coefficients {BG²: 1, GO²: -1, CN²: -1, DN²: 1} that gives BG:CN = GO:DN\n\n\n\n050. | Ratio Chasing to prove AB = CD:\n| Premise EN = EF gives a linear equation with coefficients {EF²: 1, EN²: -1}\n| Premise AB:BM = BO:GO gives a linear equation with coefficients {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n| Then {EF²: 1, EN²: -1} + 1 x {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n|    = {EF²: 1, EN²: -1, AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n| Premise AB:BO = DN:EN gives a linear equation with coefficients {AB²: 1, BO²: -1, DN²: -1, EN²: 1}\n| Then {EF²: 1, EN²: -1, AB²: 1, BM²: -1, BO²: -1, GO²: 1} + 1 x {AB²: 1, BO²: -1, DN²: -1, EN²: 1}\n|    = {EF²: 1, AB²: 2, BM²: -1, BO²: -2, GO²: 1, DN²: -1}\n| Premise BG:BO = FG:DO gives a linear equation with coefficients {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n| Then {EF²: 1, AB²: 2, BM²: -1, BO²: -2, GO²: 1, DN²: -1} + -1 x {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n|    = {EF²: 1, AB²: 2, BM²: -1, BO²: -1, GO²: 1, DN²: -1, BG²: -1, DO²: -1, FG²: 1}\n| Premise BG:EF = FG:DE gives a linear equation with coefficients {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n| Then {EF²: 1, AB²: 2, BM²: -1, BO²: -1, GO²: 1, DN²: -1, BG²: -1, DO²: -1, FG²: 1} + 1 x {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n|    = {AB²: 2, BM²: -1, BO²: -1, GO²: 1, DN²: -1, DO²: -1, DE²: 1}\n| Premise BO:CD = GO:DN gives a linear equation with coefficients {BO²: 1, CD²: -1, DN²: 1, GO²: -1}\n| Then {AB²: 2, BM²: -1, BO²: -1, GO²: 1, DN²: -1, DO²: -1, DE²: 1} + 1 x {BO²: 1, CD²: -1, DN²: 1, GO²: -1}\n|    = {AB²: 2, BM²: -1, DO²: -1, DE²: 1, CD²: -1}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Then {AB²: 2, BM²: -1, DO²: -1, DE²: 1, CD²: -1} + -1 x {AB²: 1, BM²: -1}\n|    = {AB²: 1, DO²: -1, DE²: 1, CD²: -1}\n| Premise DE:DO = 1/2 gives a linear equation with coefficients {DE²: 1, DO²: -1}\n| Then {AB²: 1, DO²: -1, DE²: 1, CD²: -1} + -1 x {DE²: 1, DO²: -1}\n|    = {AB²: 1, CD²: -1}\nWe are left with a linear equation with coefficients {AB²: 1, CD²: -1} that gives AB = CD\n\nEnd of proof.",
+        "wall_time": 6.567,
+        "peak_memory_mb": 469.8,
+        "cpu_time": 6.46,
+        "depth": 1,
+        "rules_fired": {
+          "AR:ratio": 11,
+          "r63": 3,
+          "r53": 5,
+          "r51": 6,
+          "r56": 3,
+          "r82": 7,
+          "r71": 2,
+          "AR:angle": 5,
+          "r62": 3,
+          "r52": 5,
+          "r61": 1
+        },
+        "rules_in_proof": {
+          "r56": 3,
+          "r51": 6,
+          "AR:ratio": 11,
+          "r71": 2,
+          "r82": 7,
+          "AR:angle": 5,
+          "r62": 3,
+          "r52": 5,
+          "r63": 3,
+          "r53": 5,
+          "r61": 1
+        },
+        "tools_used": [
+          "ddar",
+          "transformer"
+        ],
+        "tool_calls": {
+          "ddar": 3,
+          "transformer": 1
+        },
+        "aux": [
+          {
+            "clauses": [
+              "g = on_line g b o, on_bline g b o"
+            ],
+            "source": "transformer",
+            "note": "j : coll b d j, cong b j d j"
+          }
+        ],
+        "ddar_calls": 3,
+        "failure_reason": null,
+        "load_time": 3.718
+      },
+      "winning_drawing": {
+        "points": {
+          "a": [
+            0.023643249400513433,
+            0.9009273926518706
+          ],
+          "b": [
+            -0.7116807745607325,
+            0.8972988942744877
+          ],
+          "c": [
+            -0.5774175183914149,
+            -1.2377266740175583
+          ],
+          "d": [
+            0.15256808066391192,
+            -1.1492076851684419
+          ],
+          "e": [
+            -0.11188450765755859,
+            -0.6512773936116453
+          ],
+          "f": [
+            -0.2795563469484103,
+            -0.12595439544697706
+          ],
+          "g": [
+            -0.5440089352698809,
+            0.37197589610981957
+          ],
+          "m": [
+            -0.34401876258010955,
+            0.8991131434631792
+          ],
+          "n": [
+            -0.21242471886375147,
+            -1.193467179593
+          ],
+          "o": [
+            -0.3763370959790291,
+            -0.1533471020548487
+          ]
+        },
+        "checks": {
+          "ABCD_strictly_convex_in_order": true
+        }
+      }
+    },
+    "supplied": {
+      "config": "deduction",
+      "problem": "a b = segment a b; m = midpoint m a b; o = free o; d = on_circle d o a; e = midpoint e o d; f = midpoint f d b; n = on_circle n o m, on_circle n e f; c = mirror c d n; g = on_line g b o, on_bline g b o ? cong a b c d",
+      "result": {
+        "solved": true,
+        "proof": "# Problem setup:\n\n## Points\n\n- A(0.0236, 0.9009)\n- B(-0.7117, 0.8973)\n- C(-0.5774, -1.2377)\n- D(0.1526, -1.1492)\n- E(-0.1119, -0.6513)\n- F(-0.2796, -0.1260)\n- G(-0.5440, 0.3720)\n- M(-0.3440, 0.8991)\n- N(-0.2124, -1.1935)\n- O(-0.3763, -0.1533)\n\n## Assumptions:\n\n[C0] : EN = EF\n[C1] : M is the midpoint of AB\n[C2] : B, G, O are collinear\n[C3] : BG = GO\n[C4] : F is the midpoint of BD\n[C5] : DO = AO\n[C6] : ∠(BG,BO) = ∠(BO,GO)\n[C7] : E is the midpoint of DO\n[C8] : NO = MO\n[C9] : C, D, N are collinear\n[C10] : CN = DN\n\n## Numerical checks\n\n[N0] : G is to the same side of B->O as M is to A->B\n[N1] : ▲ABO has the same orientation as ▲DEN\n[N2] : ▲ADO has the same orientation as ▲FGM\n[N3] : ▲ABD has the same orientation as ▲BFM\n[N4] : A ≠ B\n[N5] : A ≠ M\n[N6] : B ≠ M\n[N7] : B ≠ D\n[N8] : B ≠ F\n[N9] : D ≠ F\n[N10] : ▲ADO has the same orientation as ▲ADO\n[N11] : ▲BDO has the same orientation as ▲BFG\n[N12] : B ≠ G\n[N13] : B ≠ O\n[N14] : G ≠ O\n[N15] : ▲ENO has the same orientation as ▲GMO\n[N16] : ▲BFG has the same orientation as ▲DEF\n[N17] : D ≠ E\n[N18] : D ≠ O\n[N19] : E ≠ O\n[N20] : G is to the same side of B->O as N is to C->D\n\n\n# Goals\n\nAB = CD : Proved [50]\n\n\n# Proof:\n\n000. | M is the midpoint of AB [C1] =(r56 Properties of midpoint (coll))> A, B, M are collinear [0]\n001. | M is the midpoint of AB [C1] =(r51 Midpoint splits in two)> AB:AM = 2/1 [1]\n002. | M is the midpoint of AB [C1] =(r51 Midpoint splits in two)> AB:BM = 2/1 [2]\n003. | BG = GO [C3], AB:AM = 2/1 [1], AB:BM = 2/1 [2] =(AR Deduction)> AM:BG = BM:GO [3]\n004. | A, B, M are collinear [0], B, G, O are collinear [C2], AM:BG = BM:GO [3], G is to the same side of B->O as M is to A->B [N0] =(r71 Resolution of ratios)> AB:BM = BO:GO [4]\n005. | A, B, M are collinear [0], A ≠ B [N4], A ≠ M [N5], B ≠ M [N6] =(r82 Parallel from collinear)> AM ∥ AB [5]\n006. | A, B, M are collinear [0], A ≠ B [N4], A ≠ M [N5], B ≠ M [N6] =(r82 Parallel from collinear)> AM ∥ BM [6]\n007. | F is the midpoint of BD [C4] =(r56 Properties of midpoint (coll))> B, D, F are collinear [7]\n008. | B, D, F are collinear [7], B ≠ D [N7], B ≠ F [N8], D ≠ F [N9] =(r82 Parallel from collinear)> BF ∥ BD [8]\n009. | AM ∥ AB [5], AM ∥ BM [6], BF ∥ BD [8] =(AR Deduction)> ∠(AB,BD) = ∠(BM,BF) [9]\n010. | F is the midpoint of BD [C4] =(r51 Midpoint splits in two)> BD:BF = 2/1 [10]\n011. | AB:BM = 2/1 [2], BD:BF = 2/1 [10] =(AR Deduction)> AB:BD = BM:BF [11]\n012. | ∠(AB,BD) = ∠(BM,BF) [9], AB:BD = BM:BF [11], ▲ABD has the same orientation as ▲BFM [N3] =(r62 SAS Similarity of triangles (Direct))> ▲ABD ≅ ▲MBF [12]\n013. | ▲ABD has the same orientation as ▲BFM [N3], ▲ABD ≅ ▲MBF [12] =(r52 Properties of similar triangles (Direct))> ∠(AB,AD) = ∠(BM,FM) [13]\n014. | DO = AO [C5] =(AR Deduction)> AO:DO = DO:AO [14]\n015. | ∠(AO,DO) = ∠(AO,DO) [T0], AO:DO = DO:AO [14], ▲ADO has the same orientation as ▲ADO [N10] =(r63 SAS Similarity of triangles (Reverse))> ▲ADO ≅ ▲DAO [15]\n016. | ▲ADO has the same orientation as ▲ADO [N10], ▲ADO ≅ ▲DAO [15] =(r53 Properties of similar triangles (Reverse))> ∠(AD,AO) = ∠(DO,AD) [16]\n017. | B, G, O are collinear [C2], B ≠ G [N12], B ≠ O [N13], G ≠ O [N14] =(r82 Parallel from collinear)> BG ∥ GO [17]\n018. | ∠(BG,BO) = ∠(BO,GO) [C6], BF ∥ BD [8], BG ∥ GO [17] =(AR Deduction)> ∠(BD,BO) = ∠(BF,BG) [18]\n019. | BG = GO [C3], AB:BM = BO:GO [4], AB:BM = 2/1 [2], BD:BF = 2/1 [10] =(AR Deduction)> BD:BF = BO:BG [19]\n020. | ∠(BD,BO) = ∠(BF,BG) [18], BD:BF = BO:BG [19], ▲BDO has the same orientation as ▲BFG [N11] =(r62 SAS Similarity of triangles (Direct))> ▲BDO ≅ ▲BFG [20]\n021. | ▲BDO has the same orientation as ▲BFG [N11], ▲BDO ≅ ▲BFG [20] =(r52 Properties of similar triangles (Direct))> ∠(BG,FG) = ∠(BO,DO) [21]\n022. | ∠(AB,AD) = ∠(BM,FM) [13], ∠(AD,AO) = ∠(DO,AD) [16], ∠(BG,BO) = ∠(BO,GO) [C6], ∠(BG,FG) = ∠(BO,DO) [21], AM ∥ AB [5], AM ∥ BM [6], BG ∥ GO [17] =(AR Deduction)> ∠(AD,AO) = ∠(FG,FM) [22]\n023. | ▲ABD has the same orientation as ▲BFM [N3], ▲ABD ≅ ▲MBF [12] =(r52 Properties of similar triangles (Direct))> AB:AD = BM:FM [23]\n024. | ▲BDO has the same orientation as ▲BFG [N11], ▲BDO ≅ ▲BFG [20] =(r52 Properties of similar triangles (Direct))> BG:BO = FG:DO [24]\n025. | BG = GO [C3], DO = AO [C5], AB:AD = BM:FM [23], AB:BM = BO:GO [4], BG:BO = FG:DO [24] =(AR Deduction)> AD:AO = FM:FG [25]\n026. | ∠(AD,AO) = ∠(FG,FM) [22], AD:AO = FM:FG [25], ▲ADO has the same orientation as ▲FGM [N2] =(r63 SAS Similarity of triangles (Reverse))> ▲ADO ≅ ▲FMG [26]\n027. | ▲ADO has the same orientation as ▲FGM [N2], ▲ADO ≅ ▲FMG [26] =(r53 Properties of similar triangles (Reverse))> ∠(AO,DO) = ∠(GM,FG) [27]\n028. | ▲ADO has the same orientation as ▲FGM [N2], ▲ADO ≅ ▲FMG [26] =(r53 Properties of similar triangles (Reverse))> AO:DO = FG:GM [28]\n029. | B, D, F are collinear [7], B ≠ D [N7], B ≠ F [N8], D ≠ F [N9] =(r82 Parallel from collinear)> BF ∥ DF [29]\n030. | E is the midpoint of DO [C7] =(r56 Properties of midpoint (coll))> D, E, O are collinear [30]\n031. | D, E, O are collinear [30], D ≠ E [N17], D ≠ O [N18], E ≠ O [N19] =(r82 Parallel from collinear)> DE ∥ DO [31]\n032. | ∠(BG,BO) = ∠(BO,GO) [C6], ∠(BG,FG) = ∠(BO,DO) [21], BF ∥ DF [29], BG ∥ GO [17], DE ∥ DO [31] =(AR Deduction)> ∠(BF,FG) = ∠(DF,DE) [32]\n033. | F is the midpoint of BD [C4] =(r51 Midpoint splits in two)> BD:DF = 2/1 [33]\n034. | E is the midpoint of DO [C7] =(r51 Midpoint splits in two)> DE:DO = 1/2 [34]\n035. | BG = GO [C3], AB:BM = BO:GO [4], BG:BO = FG:DO [24], AB:BM = 2/1 [2], BD:BF = 2/1 [10], BD:DF = 2/1 [33], DE:DO = 1/2 [34] =(AR Deduction)> BF:DF = FG:DE [35]\n036. | ∠(BF,FG) = ∠(DF,DE) [32], BF:DF = FG:DE [35], ▲BFG has the same orientation as ▲DEF [N16] =(r62 SAS Similarity of triangles (Direct))> ▲BFG ≅ ▲FDE [36]\n037. | ▲BFG has the same orientation as ▲DEF [N16], ▲BFG ≅ ▲FDE [36] =(r52 Properties of similar triangles (Direct))> BG:EF = FG:DE [37]\n038. | E is the midpoint of DO [C7] =(r51 Midpoint splits in two)> DO:EO = 2/1 [38]\n039. | BG = GO [C3], DO = AO [C5], EN = EF [C0], AO:DO = FG:GM [28], BG:EF = FG:DE [37], DE:DO = 1/2 [34], DO:EO = 2/1 [38] =(AR Deduction)> EN:EO = GO:GM [39]\n040. | EN = EF [C0], NO = MO [C8], AB:BM = BO:GO [4], BG:BO = FG:DO [24], BG:EF = FG:DE [37], AB:BM = 2/1 [2], DE:DO = 1/2 [34] =(AR Deduction)> EN:GO = NO:MO [40]\n041. | EN:EO = GO:GM [39], EN:GO = NO:MO [40], ▲ENO has the same orientation as ▲GMO [N15] =(r61 SSS Similarity of triangles (Reverse))> ▲ENO ≅ ▲GOM [41]\n042. | ▲ENO has the same orientation as ▲GMO [N15], ▲ENO ≅ ▲GOM [41] =(r53 Properties of similar triangles (Reverse))> ∠(EN,EO) = ∠(GM,GO) [42]\n043. | D, E, O are collinear [30], D ≠ E [N17], D ≠ O [N18], E ≠ O [N19] =(r82 Parallel from collinear)> EO ∥ DE [43]\n044. | ∠(AO,DO) = ∠(GM,FG) [27], ∠(BG,FG) = ∠(BO,DO) [21], ∠(EN,EO) = ∠(GM,GO) [42], BG ∥ GO [17], EO ∥ DE [43] =(AR Deduction)> ∠(AO,BO) = ∠(EN,DE) [44]\n045. | DO = AO [C5], EN = EF [C0], BG:BO = FG:DO [24], BG:EF = FG:DE [37] =(AR Deduction)> AO:BO = DE:EN [45]\n046. | ∠(AO,BO) = ∠(EN,DE) [44], AO:BO = DE:EN [45], ▲ABO has the same orientation as ▲DEN [N1] =(r63 SAS Similarity of triangles (Reverse))> ▲ABO ≅ ▲DNE [46]\n047. | ▲ABO has the same orientation as ▲DEN [N1], ▲ABO ≅ ▲DNE [46] =(r53 Properties of similar triangles (Reverse))> AB:BO = DN:EN [47]\n048. | BG = GO [C3], CN = DN [C10] =(AR Deduction)> BG:CN = GO:DN [48]\n049. | B, G, O are collinear [C2], C, D, N are collinear [C9], BG:CN = GO:DN [48], G is to the same side of B->O as N is to C->D [N20] =(r71 Resolution of ratios)> BO:CD = GO:DN [49]\n050. | EN = EF [C0], AB:BM = BO:GO [4], AB:BO = DN:EN [47], BG:BO = FG:DO [24], BG:EF = FG:DE [37], BO:CD = GO:DN [49], AB:BM = 2/1 [2], DE:DO = 1/2 [34] =(AR Deduction)> AB = CD [50]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Ratio Chasing to prove AM:BG = BM:GO:\n| Premise BG = GO gives a linear equation with coefficients {BG²: 1, GO²: -1}\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {AB²: 1, AM²: -1}\n| Then {BG²: -1, GO²: 1} + -1 x {AB²: 1, AM²: -1}\n|    = {BG²: -1, GO²: 1, AB²: -1, AM²: 1}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Then {BG²: -1, GO²: 1, AB²: -1, AM²: 1} + 1 x {AB²: 1, BM²: -1}\n|    = {BG²: -1, GO²: 1, AM²: 1, BM²: -1}\nWe are left with a linear equation with coefficients {BG²: -1, GO²: 1, AM²: 1, BM²: -1} that gives AM:BG = BM:GO\n\n\n\n009. | Angle Chasing to prove ∠(AB,BD) = ∠(BM,BF):\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Premise AM ∥ BM gives a linear equation with coefficients {AM: 1, BM: -1}\n| Then {AB: -1, AM: 1} + -1 x {AM: 1, BM: -1}\n|    = {AB: -1, BM: 1}\n| Premise BF ∥ BD gives a linear equation with coefficients {BD: 1, BF: -1}\n| Then {AB: -1, BM: 1} + 1 x {BD: 1, BF: -1}\n|    = {AB: -1, BM: 1, BD: 1, BF: -1}\nWe are left with a linear equation with coefficients {AB: -1, BM: 1, BD: 1, BF: -1} that gives ∠(AB,BD) = ∠(BM,BF)\n\n\n\n011. | Ratio Chasing to prove AB:BD = BM:BF:\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Premise BD:BF = 2/1 gives a linear equation with coefficients {BD²: 1, BF²: -1}\n| Then {AB²: 1, BM²: -1} + -1 x {BD²: 1, BF²: -1}\n|    = {AB²: 1, BM²: -1, BD²: -1, BF²: 1}\nWe are left with a linear equation with coefficients {AB²: 1, BM²: -1, BD²: -1, BF²: 1} that gives AB:BD = BM:BF\n\n\n\n014. | Ratio Chasing to prove AO:DO = DO:AO:\n| Premise DO = AO gives a linear equation with coefficients {AO²: 1, DO²: -1}\nWe are left with a linear equation with coefficients {AO²: 2, DO²: -2} that gives AO:DO = DO:AO\n\n\n\n018. | Angle Chasing to prove ∠(BD,BO) = ∠(BF,BG):\n| Premise ∠(BG,BO) = ∠(BO,GO) gives a linear equation with coefficients {BG: -1, BO: 2, GO: -1}\n| Premise BF ∥ BD gives a linear equation with coefficients {BD: 1, BF: -1}\n| Then {BG: -1/2, BO: 1, GO: -1/2} + -1 x {BD: 1, BF: -1}\n|    = {BG: -1/2, BO: 1, GO: -1/2, BD: -1, BF: 1}\n| Premise BG ∥ GO gives a linear equation with coefficients {BG: 1, GO: -1}\n| Then {BG: -1/2, BO: 1, GO: -1/2, BD: -1, BF: 1} + -1/2 x {BG: 1, GO: -1}\n|    = {BG: -1, BO: 1, BD: -1, BF: 1}\nWe are left with a linear equation with coefficients {BG: -1, BO: 1, BD: -1, BF: 1} that gives ∠(BD,BO) = ∠(BF,BG)\n\n\n\n019. | Ratio Chasing to prove BD:BF = BO:BG:\n| Premise BG = GO gives a linear equation with coefficients {BG²: 1, GO²: -1}\n| Premise AB:BM = BO:GO gives a linear equation with coefficients {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n| Then {BG²: 1, GO²: -1} + 1 x {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n|    = {BG²: 1, AB²: 1, BM²: -1, BO²: -1}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Then {BG²: 1, AB²: 1, BM²: -1, BO²: -1} + -1 x {AB²: 1, BM²: -1}\n|    = {BG²: 1, BO²: -1}\n| Premise BD:BF = 2/1 gives a linear equation with coefficients {BD²: 1, BF²: -1}\n| Then {BG²: 1, BO²: -1} + 1 x {BD²: 1, BF²: -1}\n|    = {BG²: 1, BO²: -1, BD²: 1, BF²: -1}\nWe are left with a linear equation with coefficients {BG²: 1, BO²: -1, BD²: 1, BF²: -1} that gives BD:BF = BO:BG\n\n\n\n022. | Angle Chasing to prove ∠(AD,AO) = ∠(FG,FM):\n| Premise ∠(AB,AD) = ∠(BM,FM) gives a linear equation with coefficients {AB: -1, AD: 1, BM: 1, FM: -1}\n| Premise ∠(AD,AO) = ∠(DO,AD) gives a linear equation with coefficients {AD: -2, AO: 1, DO: 1}\n| Then {AB: -1, AD: 1, BM: 1, FM: -1} + 1 x {AD: -2, AO: 1, DO: 1}\n|    = {AB: -1, AD: -1, BM: 1, FM: -1, AO: 1, DO: 1}\n| Premise ∠(BG,BO) = ∠(BO,GO) gives a linear equation with coefficients {BG: -1, BO: 2, GO: -1}\n| Then {AB: -1, AD: -1, BM: 1, FM: -1, AO: 1, DO: 1} + -1/2 x {BG: -1, BO: 2, GO: -1}\n|    = {AB: -1, AD: -1, BM: 1, FM: -1, AO: 1, DO: 1, BG: 1/2, BO: -1, GO: 1/2}\n| Premise ∠(BG,FG) = ∠(BO,DO) gives a linear equation with coefficients {BG: -1, BO: 1, DO: -1, FG: 1}\n| Then {AB: -1, AD: -1, BM: 1, FM: -1, AO: 1, DO: 1, BG: 1/2, BO: -1, GO: 1/2} + 1 x {BG: -1, BO: 1, DO: -1, FG: 1}\n|    = {AB: -1, AD: -1, BM: 1, FM: -1, AO: 1, BG: -1/2, GO: 1/2, FG: 1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AB: -1, AD: -1, BM: 1, FM: -1, AO: 1, BG: -1/2, GO: 1/2, FG: 1} + 1 x {AB: 1, AM: -1}\n|    = {AD: -1, BM: 1, FM: -1, AO: 1, BG: -1/2, GO: 1/2, FG: 1, AM: -1}\n| Premise AM ∥ BM gives a linear equation with coefficients {AM: 1, BM: -1}\n| Then {AD: -1, BM: 1, FM: -1, AO: 1, BG: -1/2, GO: 1/2, FG: 1, AM: -1} + 1 x {AM: 1, BM: -1}\n|    = {AD: -1, FM: -1, AO: 1, BG: -1/2, GO: 1/2, FG: 1}\n| Premise BG ∥ GO gives a linear equation with coefficients {BG: 1, GO: -1}\n| Then {AD: -1, FM: -1, AO: 1, BG: -1/2, GO: 1/2, FG: 1} + 1/2 x {BG: 1, GO: -1}\n|    = {AD: -1, FM: -1, AO: 1, FG: 1}\nWe are left with a linear equation with coefficients {AD: -1, FM: -1, AO: 1, FG: 1} that gives ∠(AD,AO) = ∠(FG,FM)\n\n\n\n025. | Ratio Chasing to prove AD:AO = FM:FG:\n| Premise BG = GO gives a linear equation with coefficients {BG²: 1, GO²: -1}\n| Premise DO = AO gives a linear equation with coefficients {AO²: 1, DO²: -1}\n| Then {BG²: 1, GO²: -1} + -1 x {AO²: 1, DO²: -1}\n|    = {BG²: 1, GO²: -1, AO²: -1, DO²: 1}\n| Premise AB:AD = BM:FM gives a linear equation with coefficients {AB²: 1, AD²: -1, BM²: -1, FM²: 1}\n| Then {BG²: 1, GO²: -1, AO²: -1, DO²: 1} + -1 x {AB²: 1, AD²: -1, BM²: -1, FM²: 1}\n|    = {BG²: 1, GO²: -1, AO²: -1, DO²: 1, AB²: -1, AD²: 1, BM²: 1, FM²: -1}\n| Premise AB:BM = BO:GO gives a linear equation with coefficients {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n| Then {BG²: 1, GO²: -1, AO²: -1, DO²: 1, AB²: -1, AD²: 1, BM²: 1, FM²: -1} + 1 x {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n|    = {BG²: 1, AO²: -1, DO²: 1, AD²: 1, FM²: -1, BO²: -1}\n| Premise BG:BO = FG:DO gives a linear equation with coefficients {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n| Then {BG²: 1, AO²: -1, DO²: 1, AD²: 1, FM²: -1, BO²: -1} + -1 x {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n|    = {AO²: -1, AD²: 1, FM²: -1, FG²: 1}\nWe are left with a linear equation with coefficients {AO²: -1, AD²: 1, FM²: -1, FG²: 1} that gives AD:AO = FM:FG\n\n\n\n032. | Angle Chasing to prove ∠(BF,FG) = ∠(DF,DE):\n| Premise ∠(BG,BO) = ∠(BO,GO) gives a linear equation with coefficients {BG: -1, BO: 2, GO: -1}\n| Premise ∠(BG,FG) = ∠(BO,DO) gives a linear equation with coefficients {BG: -1, BO: 1, DO: -1, FG: 1}\n| Then {BG: 1/2, BO: -1, GO: 1/2} + 1 x {BG: -1, BO: 1, DO: -1, FG: 1}\n|    = {BG: -1/2, GO: 1/2, DO: -1, FG: 1}\n| Premise BF ∥ DF gives a linear equation with coefficients {BF: 1, DF: -1}\n| Then {BG: -1/2, GO: 1/2, DO: -1, FG: 1} + -1 x {BF: 1, DF: -1}\n|    = {BG: -1/2, GO: 1/2, DO: -1, FG: 1, BF: -1, DF: 1}\n| Premise BG ∥ GO gives a linear equation with coefficients {BG: 1, GO: -1}\n| Then {BG: -1/2, GO: 1/2, DO: -1, FG: 1, BF: -1, DF: 1} + 1/2 x {BG: 1, GO: -1}\n|    = {DO: -1, FG: 1, BF: -1, DF: 1}\n| Premise DE ∥ DO gives a linear equation with coefficients {DE: 1, DO: -1}\n| Then {DO: -1, FG: 1, BF: -1, DF: 1} + -1 x {DE: 1, DO: -1}\n|    = {FG: 1, BF: -1, DF: 1, DE: -1}\nWe are left with a linear equation with coefficients {FG: 1, BF: -1, DF: 1, DE: -1} that gives ∠(BF,FG) = ∠(DF,DE)\n\n\n\n035. | Ratio Chasing to prove BF:DF = FG:DE:\n| Premise BG = GO gives a linear equation with coefficients {BG²: 1, GO²: -1}\n| Premise AB:BM = BO:GO gives a linear equation with coefficients {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n| Then {BG²: -1, GO²: 1} + -1 x {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n|    = {BG²: -1, AB²: -1, BM²: 1, BO²: 1}\n| Premise BG:BO = FG:DO gives a linear equation with coefficients {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n| Then {BG²: -1, AB²: -1, BM²: 1, BO²: 1} + 1 x {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n|    = {AB²: -1, BM²: 1, DO²: 1, FG²: -1}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Then {AB²: -1, BM²: 1, DO²: 1, FG²: -1} + 1 x {AB²: 1, BM²: -1}\n|    = {DO²: 1, FG²: -1}\n| Premise BD:BF = 2/1 gives a linear equation with coefficients {BD²: 1, BF²: -1}\n| Then {DO²: 1, FG²: -1} + -1 x {BD²: 1, BF²: -1}\n|    = {DO²: 1, FG²: -1, BD²: -1, BF²: 1}\n| Premise BD:DF = 2/1 gives a linear equation with coefficients {BD²: 1, DF²: -1}\n| Then {DO²: 1, FG²: -1, BD²: -1, BF²: 1} + 1 x {BD²: 1, DF²: -1}\n|    = {DO²: 1, FG²: -1, BF²: 1, DF²: -1}\n| Premise DE:DO = 1/2 gives a linear equation with coefficients {DE²: 1, DO²: -1}\n| Then {DO²: 1, FG²: -1, BF²: 1, DF²: -1} + 1 x {DE²: 1, DO²: -1}\n|    = {FG²: -1, BF²: 1, DF²: -1, DE²: 1}\nWe are left with a linear equation with coefficients {FG²: -1, BF²: 1, DF²: -1, DE²: 1} that gives BF:DF = FG:DE\n\n\n\n039. | Ratio Chasing to prove EN:EO = GO:GM:\n| Premise BG = GO gives a linear equation with coefficients {BG²: 1, GO²: -1}\n| Premise DO = AO gives a linear equation with coefficients {AO²: 1, DO²: -1}\n| Then {BG²: 1, GO²: -1} + -1 x {AO²: 1, DO²: -1}\n|    = {BG²: 1, GO²: -1, AO²: -1, DO²: 1}\n| Premise EN = EF gives a linear equation with coefficients {EF²: 1, EN²: -1}\n| Then {BG²: 1, GO²: -1, AO²: -1, DO²: 1} + -1 x {EF²: 1, EN²: -1}\n|    = {BG²: 1, GO²: -1, AO²: -1, DO²: 1, EF²: -1, EN²: 1}\n| Premise AO:DO = FG:GM gives a linear equation with coefficients {AO²: 1, DO²: -1, FG²: -1, GM²: 1}\n| Then {BG²: 1, GO²: -1, AO²: -1, DO²: 1, EF²: -1, EN²: 1} + 1 x {AO²: 1, DO²: -1, FG²: -1, GM²: 1}\n|    = {BG²: 1, GO²: -1, EF²: -1, EN²: 1, FG²: -1, GM²: 1}\n| Premise BG:EF = FG:DE gives a linear equation with coefficients {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n| Then {BG²: 1, GO²: -1, EF²: -1, EN²: 1, FG²: -1, GM²: 1} + -1 x {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n|    = {GO²: -1, EN²: 1, GM²: 1, DE²: -1}\n| Premise DE:DO = 1/2 gives a linear equation with coefficients {DE²: 1, DO²: -1}\n| Then {GO²: -1, EN²: 1, GM²: 1, DE²: -1} + 1 x {DE²: 1, DO²: -1}\n|    = {GO²: -1, DO²: -1, EN²: 1, GM²: 1}\n| Premise DO:EO = 2/1 gives a linear equation with coefficients {DO²: 1, EO²: -1}\n| Then {GO²: -1, DO²: -1, EN²: 1, GM²: 1} + 1 x {DO²: 1, EO²: -1}\n|    = {GO²: -1, EN²: 1, GM²: 1, EO²: -1}\nWe are left with a linear equation with coefficients {GO²: -1, EN²: 1, GM²: 1, EO²: -1} that gives EN:EO = GO:GM\n\n\n\n040. | Ratio Chasing to prove EN:GO = NO:MO:\n| Premise EN = EF gives a linear equation with coefficients {EF²: 1, EN²: -1}\n| Premise NO = MO gives a linear equation with coefficients {MO²: 1, NO²: -1}\n| Then {EF²: -1, EN²: 1} + 1 x {MO²: 1, NO²: -1}\n|    = {EF²: -1, EN²: 1, MO²: 1, NO²: -1}\n| Premise AB:BM = BO:GO gives a linear equation with coefficients {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n| Then {EF²: -1, EN²: 1, MO²: 1, NO²: -1} + -1 x {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n|    = {EF²: -1, EN²: 1, MO²: 1, NO²: -1, AB²: -1, BM²: 1, BO²: 1, GO²: -1}\n| Premise BG:BO = FG:DO gives a linear equation with coefficients {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n| Then {EF²: -1, EN²: 1, MO²: 1, NO²: -1, AB²: -1, BM²: 1, BO²: 1, GO²: -1} + 1 x {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n|    = {EF²: -1, EN²: 1, MO²: 1, NO²: -1, AB²: -1, BM²: 1, GO²: -1, BG²: 1, DO²: 1, FG²: -1}\n| Premise BG:EF = FG:DE gives a linear equation with coefficients {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n| Then {EF²: -1, EN²: 1, MO²: 1, NO²: -1, AB²: -1, BM²: 1, GO²: -1, BG²: 1, DO²: 1, FG²: -1} + -1 x {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n|    = {EN²: 1, MO²: 1, NO²: -1, AB²: -1, BM²: 1, GO²: -1, DO²: 1, DE²: -1}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Then {EN²: 1, MO²: 1, NO²: -1, AB²: -1, BM²: 1, GO²: -1, DO²: 1, DE²: -1} + 1 x {AB²: 1, BM²: -1}\n|    = {EN²: 1, MO²: 1, NO²: -1, GO²: -1, DO²: 1, DE²: -1}\n| Premise DE:DO = 1/2 gives a linear equation with coefficients {DE²: 1, DO²: -1}\n| Then {EN²: 1, MO²: 1, NO²: -1, GO²: -1, DO²: 1, DE²: -1} + 1 x {DE²: 1, DO²: -1}\n|    = {EN²: 1, MO²: 1, NO²: -1, GO²: -1}\nWe are left with a linear equation with coefficients {EN²: 1, MO²: 1, NO²: -1, GO²: -1} that gives EN:GO = NO:MO\n\n\n\n044. | Angle Chasing to prove ∠(AO,BO) = ∠(EN,DE):\n| Premise ∠(AO,DO) = ∠(GM,FG) gives a linear equation with coefficients {AO: -1, DO: 1, FG: -1, GM: 1}\n| Premise ∠(BG,FG) = ∠(BO,DO) gives a linear equation with coefficients {BG: -1, BO: 1, DO: -1, FG: 1}\n| Then {AO: -1, DO: 1, FG: -1, GM: 1} + 1 x {BG: -1, BO: 1, DO: -1, FG: 1}\n|    = {AO: -1, GM: 1, BG: -1, BO: 1}\n| Premise ∠(EN,EO) = ∠(GM,GO) gives a linear equation with coefficients {EN: 1, EO: -1, GM: -1, GO: 1}\n| Then {AO: -1, GM: 1, BG: -1, BO: 1} + 1 x {EN: 1, EO: -1, GM: -1, GO: 1}\n|    = {AO: -1, BG: -1, BO: 1, EN: 1, EO: -1, GO: 1}\n| Premise BG ∥ GO gives a linear equation with coefficients {BG: 1, GO: -1}\n| Then {AO: -1, BG: -1, BO: 1, EN: 1, EO: -1, GO: 1} + 1 x {BG: 1, GO: -1}\n|    = {AO: -1, BO: 1, EN: 1, EO: -1}\n| Premise EO ∥ DE gives a linear equation with coefficients {DE: 1, EO: -1}\n| Then {AO: -1, BO: 1, EN: 1, EO: -1} + -1 x {DE: 1, EO: -1}\n|    = {AO: -1, BO: 1, EN: 1, DE: -1}\nWe are left with a linear equation with coefficients {AO: -1, BO: 1, EN: 1, DE: -1} that gives ∠(AO,BO) = ∠(EN,DE)\n\n\n\n045. | Ratio Chasing to prove AO:BO = DE:EN:\n| Premise DO = AO gives a linear equation with coefficients {AO²: 1, DO²: -1}\n| Premise EN = EF gives a linear equation with coefficients {EF²: 1, EN²: -1}\n| Then {AO²: 1, DO²: -1} + -1 x {EF²: 1, EN²: -1}\n|    = {AO²: 1, DO²: -1, EF²: -1, EN²: 1}\n| Premise BG:BO = FG:DO gives a linear equation with coefficients {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n| Then {AO²: 1, DO²: -1, EF²: -1, EN²: 1} + 1 x {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n|    = {AO²: 1, EF²: -1, EN²: 1, BG²: 1, BO²: -1, FG²: -1}\n| Premise BG:EF = FG:DE gives a linear equation with coefficients {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n| Then {AO²: 1, EF²: -1, EN²: 1, BG²: 1, BO²: -1, FG²: -1} + -1 x {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n|    = {AO²: 1, EN²: 1, BO²: -1, DE²: -1}\nWe are left with a linear equation with coefficients {AO²: 1, EN²: 1, BO²: -1, DE²: -1} that gives AO:BO = DE:EN\n\n\n\n048. | Ratio Chasing to prove BG:CN = GO:DN:\n| Premise BG = GO gives a linear equation with coefficients {BG²: 1, GO²: -1}\n| Premise CN = DN gives a linear equation with coefficients {CN²: 1, DN²: -1}\n| Then {BG²: 1, GO²: -1} + -1 x {CN²: 1, DN²: -1}\n|    = {BG²: 1, GO²: -1, CN²: -1, DN²: 1}\nWe are left with a linear equation with coefficients {BG²: 1, GO²: -1, CN²: -1, DN²: 1} that gives BG:CN = GO:DN\n\n\n\n050. | Ratio Chasing to prove AB = CD:\n| Premise EN = EF gives a linear equation with coefficients {EF²: 1, EN²: -1}\n| Premise AB:BM = BO:GO gives a linear equation with coefficients {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n| Then {EF²: 1, EN²: -1} + 1 x {AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n|    = {EF²: 1, EN²: -1, AB²: 1, BM²: -1, BO²: -1, GO²: 1}\n| Premise AB:BO = DN:EN gives a linear equation with coefficients {AB²: 1, BO²: -1, DN²: -1, EN²: 1}\n| Then {EF²: 1, EN²: -1, AB²: 1, BM²: -1, BO²: -1, GO²: 1} + 1 x {AB²: 1, BO²: -1, DN²: -1, EN²: 1}\n|    = {EF²: 1, AB²: 2, BM²: -1, BO²: -2, GO²: 1, DN²: -1}\n| Premise BG:BO = FG:DO gives a linear equation with coefficients {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n| Then {EF²: 1, AB²: 2, BM²: -1, BO²: -2, GO²: 1, DN²: -1} + -1 x {BG²: 1, BO²: -1, DO²: 1, FG²: -1}\n|    = {EF²: 1, AB²: 2, BM²: -1, BO²: -1, GO²: 1, DN²: -1, BG²: -1, DO²: -1, FG²: 1}\n| Premise BG:EF = FG:DE gives a linear equation with coefficients {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n| Then {EF²: 1, AB²: 2, BM²: -1, BO²: -1, GO²: 1, DN²: -1, BG²: -1, DO²: -1, FG²: 1} + 1 x {BG²: 1, DE²: 1, EF²: -1, FG²: -1}\n|    = {AB²: 2, BM²: -1, BO²: -1, GO²: 1, DN²: -1, DO²: -1, DE²: 1}\n| Premise BO:CD = GO:DN gives a linear equation with coefficients {BO²: 1, CD²: -1, DN²: 1, GO²: -1}\n| Then {AB²: 2, BM²: -1, BO²: -1, GO²: 1, DN²: -1, DO²: -1, DE²: 1} + 1 x {BO²: 1, CD²: -1, DN²: 1, GO²: -1}\n|    = {AB²: 2, BM²: -1, DO²: -1, DE²: 1, CD²: -1}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Then {AB²: 2, BM²: -1, DO²: -1, DE²: 1, CD²: -1} + -1 x {AB²: 1, BM²: -1}\n|    = {AB²: 1, DO²: -1, DE²: 1, CD²: -1}\n| Premise DE:DO = 1/2 gives a linear equation with coefficients {DE²: 1, DO²: -1}\n| Then {AB²: 1, DO²: -1, DE²: 1, CD²: -1} + -1 x {DE²: 1, DO²: -1}\n|    = {AB²: 1, CD²: -1}\nWe are left with a linear equation with coefficients {AB²: 1, CD²: -1} that gives AB = CD\n\nEnd of proof.",
+        "wall_time": 2.576,
+        "peak_memory_mb": 188.7,
+        "cpu_time": 2.52,
+        "depth": 0,
+        "rules_fired": {
+          "AR:ratio": 11,
+          "r63": 3,
+          "r53": 5,
+          "r51": 6,
+          "r56": 3,
+          "r82": 7,
+          "r71": 2,
+          "AR:angle": 5,
+          "r62": 3,
+          "r52": 5,
+          "r61": 1
+        },
+        "rules_in_proof": {
+          "r56": 3,
+          "r51": 6,
+          "AR:ratio": 11,
+          "r71": 2,
+          "r82": 7,
+          "AR:angle": 5,
+          "r62": 3,
+          "r52": 5,
+          "r63": 3,
+          "r53": 5,
+          "r61": 1
+        },
+        "tools_used": [
+          "ddar"
+        ],
+        "tool_calls": {
+          "ddar": 1
+        },
+        "aux": [],
+        "ddar_calls": 1,
+        "failure_reason": null,
+        "load_time": 1.788
+      }
+    }
+  }
+}

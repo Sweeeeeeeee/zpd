@@ -1,0 +1,269 @@
+{
+  "inputs": {
+    "sweep_sha256": "3dc33693a2764b6453b24fb0207d390847d2d617d5f821ab3ff9dda03022e5a9",
+    "protocol_sha256": "c8930a9c6cde123854577047f40bed9ca737cec9859d19ad2e228f3d312373a9",
+    "config": {
+      "tools": {
+        "ddar": {
+          "enabled": true,
+          "options": {
+            "config": "ddar/configs/yuclid.json",
+            "seed": 6
+          }
+        },
+        "transformer": {
+          "enabled": false
+        },
+        "heuristics": {
+          "enabled": false
+        }
+      },
+      "proposer_order": [],
+      "search": {
+        "max_depth": 0
+      },
+      "strict_tools": true
+    },
+    "budget": {
+      "time_s": 8,
+      "memory_mb": 2048,
+      "cpu_s": 0.0,
+      "load_s": 15
+    },
+    "screened": [
+      {
+        "root": {
+          "ABCD_strictly_convex_in_order": false
+        },
+        "rank-001": {
+          "ABCD_strictly_convex_in_order": false
+        }
+      },
+      {
+        "root": {
+          "ABCD_strictly_convex_in_order": false
+        },
+        "rank-001": {
+          "ABCD_strictly_convex_in_order": false
+        }
+      },
+      {
+        "root": {
+          "ABCD_strictly_convex_in_order": false
+        },
+        "rank-001": {
+          "ABCD_strictly_convex_in_order": false
+        }
+      },
+      {
+        "root": {
+          "ABCD_strictly_convex_in_order": false
+        },
+        "rank-001": {
+          "ABCD_strictly_convex_in_order": false
+        }
+      },
+      {
+        "root": {
+          "ABCD_strictly_convex_in_order": false
+        },
+        "rank-001": {
+          "ABCD_strictly_convex_in_order": false
+        }
+      },
+      {
+        "root": {
+          "ABCD_strictly_convex_in_order": true
+        },
+        "rank-001": {
+          "ABCD_strictly_convex_in_order": true
+        }
+      }
+    ],
+    "drawings": {
+      "root": {
+        "points": {
+          "a": [
+            1.6316973171677216,
+            0.2084643847722757
+          ],
+          "b": [
+            0.9094312670649133,
+            0.9866896175816647
+          ],
+          "c": [
+            0.38354135688616486,
+            -0.39861636671106404
+          ],
+          "d": [
+            1.5543242074890797,
+            -0.3392080745575853
+          ],
+          "m": [
+            1.2705642921163174,
+            0.5975770011769702
+          ],
+          "n": [
+            1.5930107623284007,
+            -0.0653718448926548
+          ],
+          "x": [
+            1.298531382248038,
+            0.04641842851688476
+          ]
+        },
+        "checks": {
+          "ABCD_strictly_convex_in_order": true
+        }
+      },
+      "rank-001": {
+        "points": {
+          "a": [
+            1.6316973171677216,
+            0.2084643847722757
+          ],
+          "b": [
+            0.9094312670649133,
+            0.9866896175816647
+          ],
+          "c": [
+            0.38354135688616486,
+            -0.39861636671106404
+          ],
+          "d": [
+            1.5543242074890797,
+            -0.3392080745575853
+          ],
+          "e": [
+            1.0076193370269433,
+            -0.09507599096939418
+          ],
+          "m": [
+            1.2705642921163174,
+            0.5975770011769702
+          ],
+          "n": [
+            1.5930107623284007,
+            -0.0653718448926548
+          ],
+          "x": [
+            1.298531382248038,
+            0.04641842851688476
+          ]
+        },
+        "checks": {
+          "ABCD_strictly_convex_in_order": true
+        }
+      }
+    },
+    "texts": {
+      "root": "a b c = triangle a b c; d = on_tline d b a c; m = midpoint m a b; n = midpoint n a d; x = on_tline x m c d, on_tline x n b c ? coll x a c",
+      "rank-001": "a b c = triangle a b c; d = on_tline d b a c; m = midpoint m a b; n = midpoint n a d; x = on_tline x m c d, on_tline x n b c; e = midpoint e a c ? coll x a c"
+    },
+    "seed": 6
+  },
+  "cells": {
+    "root": {
+      "solved": false,
+      "proof": null,
+      "wall_time": 2.736,
+      "peak_memory_mb": 182.3,
+      "cpu_time": 2.68,
+      "depth": 0,
+      "rules_fired": {},
+      "rules_in_proof": {},
+      "tools_used": [
+        "ddar"
+      ],
+      "tool_calls": {
+        "ddar": 1
+      },
+      "aux": [],
+      "ddar_calls": 1,
+      "failure_reason": "DDAR saturated and no proposer tools are enabled",
+      "load_time": 2.279
+    },
+    "rank-001": {
+      "solved": true,
+      "proof": "# Problem setup:\n\n## Points\n\n- A(1.6317, 0.2085)\n- B(0.9094, 0.9867)\n- C(0.3835, -0.3986)\n- D(1.5543, -0.3392)\n- E(1.0076, -0.0951)\n- M(1.2706, 0.5976)\n- N(1.5930, -0.0654)\n- X(1.2985, 0.0464)\n\n## Assumptions:\n\n[C0] : M is the midpoint of AB\n[C1] : N is the midpoint of AD\n[C2] : E is the midpoint of AC\n[C3] : AC ⟂ BD\n[C4] : BC ⟂ NX\n[C5] : CD ⟂ MX\n\n## Numerical checks\n\n[N0] : ▲ABD has the same orientation as ▲AMN\n[N1] : A ≠ B\n[N2] : A ≠ M\n[N3] : B ≠ M\n[N4] : A ≠ D\n[N5] : A ≠ N\n[N6] : D ≠ N\n[N7] : A ≠ C\n[N8] : A ≠ E\n[N9] : C ≠ E\n[N10] : ▲ABC has the same orientation as ▲AME\n[N11] : ▲ACD has the same orientation as ▲AEN\n[N12] : A ≠ X\n[N13] : E ≠ X\n[N14] : C ≠ X\n\n\n# Goals\n\nA, C, X are collinear : Proved [32]\n\n\n# Proof:\n\n000. | M is the midpoint of AB [C0] =(r56 Properties of midpoint (coll))> A, B, M are collinear [0]\n001. | A, B, M are collinear [0], A ≠ B [N1], A ≠ M [N2], B ≠ M [N3] =(r82 Parallel from collinear)> AM ∥ AB [1]\n002. | N is the midpoint of AD [C1] =(r56 Properties of midpoint (coll))> A, D, N are collinear [2]\n003. | A, D, N are collinear [2], A ≠ D [N4], A ≠ N [N5], D ≠ N [N6] =(r82 Parallel from collinear)> AN ∥ AD [3]\n004. | AM ∥ AB [1], AN ∥ AD [3] =(AR Deduction)> ∠(AB,AD) = ∠(AM,AN) [4]\n005. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:AM = 2/1 [5]\n006. | N is the midpoint of AD [C1] =(r51 Midpoint splits in two)> AD:AN = 2/1 [6]\n007. | AB:AM = 2/1 [5], AD:AN = 2/1 [6] =(AR Deduction)> AB:AD = AM:AN [7]\n008. | ∠(AB,AD) = ∠(AM,AN) [4], AB:AD = AM:AN [7], ▲ABD has the same orientation as ▲AMN [N0] =(r62 SAS Similarity of triangles (Direct))> ▲ABD ≅ ▲AMN [8]\n009. | ▲ABD has the same orientation as ▲AMN [N0], ▲ABD ≅ ▲AMN [8] =(r52 Properties of similar triangles (Direct))> ∠(AB,BD) = ∠(AM,MN) [9]\n010. | E is the midpoint of AC [C2] =(r56 Properties of midpoint (coll))> A, C, E are collinear [10]\n011. | A, C, E are collinear [10], A ≠ C [N7], A ≠ E [N8], C ≠ E [N9] =(r82 Parallel from collinear)> AC ∥ AE [11]\n012. | A, C, E are collinear [10], A ≠ C [N7], A ≠ E [N8], C ≠ E [N9] =(r82 Parallel from collinear)> AE ∥ CE [12]\n013. | AC ∥ AE [11], AM ∥ AB [1] =(AR Deduction)> ∠(AB,AC) = ∠(AM,AE) [13]\n014. | E is the midpoint of AC [C2] =(r51 Midpoint splits in two)> AC:AE = 2/1 [14]\n015. | AB:AM = 2/1 [5], AC:AE = 2/1 [14] =(AR Deduction)> AB:AC = AM:AE [15]\n016. | ∠(AB,AC) = ∠(AM,AE) [13], AB:AC = AM:AE [15], ▲ABC has the same orientation as ▲AME [N10] =(r62 SAS Similarity of triangles (Direct))> ▲ABC ≅ ▲AME [16]\n017. | ▲ABC has the same orientation as ▲AME [N10], ▲ABC ≅ ▲AME [16] =(r52 Properties of similar triangles (Direct))> ∠(AC,BC) = ∠(AE,EM) [17]\n018. | ∠(AC,BC) = ∠(AE,EM) [17], AC ∥ AE [11], BC ⟂ NX [C4] =(AR Deduction)> EM ⟂ NX [18]\n019. | AC ∥ AE [11], AN ∥ AD [3] =(AR Deduction)> ∠(AC,AD) = ∠(AE,AN) [19]\n020. | AC:AE = 2/1 [14], AD:AN = 2/1 [6] =(AR Deduction)> AC:AD = AE:AN [20]\n021. | ∠(AC,AD) = ∠(AE,AN) [19], AC:AD = AE:AN [20], ▲ACD has the same orientation as ▲AEN [N11] =(r62 SAS Similarity of triangles (Direct))> ▲ACD ≅ ▲AEN [21]\n022. | ▲ACD has the same orientation as ▲AEN [N11], ▲ACD ≅ ▲AEN [21] =(r52 Properties of similar triangles (Direct))> ∠(AD,CD) = ∠(AN,EN) [22]\n023. | ∠(AD,CD) = ∠(AN,EN) [22], AN ∥ AD [3], CD ⟂ MX [C5] =(AR Deduction)> EN ⟂ MX [23]\n024. | EM ⟂ NX [18], EN ⟂ MX [23] =(r43 Orthocenter theorem)> EX ⟂ MN [24]\n025. | ∠(AB,BD) = ∠(AM,MN) [9], AC ∥ AE [11], AM ∥ AB [1], AC ⟂ BD [C3], EX ⟂ MN [24] =(AR Deduction)> AE ∥ EX [25]\n026. | AE ∥ EX [25] =(r28 Overlapping parallels)> A, E, X are collinear [26]\n027. | A, E, X are collinear [26], A ≠ E [N8], A ≠ X [N12], E ≠ X [N13] =(r82 Parallel from collinear)> AX ∥ EX [27]\n028. | ∠(AB,BD) = ∠(AM,MN) [9], AC ∥ AE [11], AE ∥ CE [12], AM ∥ AB [1], AC ⟂ BD [C3], EX ⟂ MN [24] =(AR Deduction)> EX ∥ CE [28]\n029. | EX ∥ CE [28] =(r28 Overlapping parallels)> C, E, X are collinear [29]\n030. | C, E, X are collinear [29], C ≠ E [N9], C ≠ X [N14], E ≠ X [N13] =(r82 Parallel from collinear)> CE ∥ CX [30]\n031. | ∠(AB,BD) = ∠(AM,MN) [9], AC ∥ AE [11], AE ∥ CE [12], AM ∥ AB [1], AX ∥ EX [27], CE ∥ CX [30], AC ⟂ BD [C3], EX ⟂ MN [24] =(AR Deduction)> AX ∥ CX [31]\n032. | AX ∥ CX [31] =(r28 Overlapping parallels)> A, C, X are collinear [32]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove ∠(AB,AD) = ∠(AM,AN):\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Premise AN ∥ AD gives a linear equation with coefficients {AD: 1, AN: -1}\n| Then {AB: -1, AM: 1} + 1 x {AD: 1, AN: -1}\n|    = {AB: -1, AM: 1, AD: 1, AN: -1}\nWe are left with a linear equation with coefficients {AB: -1, AM: 1, AD: 1, AN: -1} that gives ∠(AB,AD) = ∠(AM,AN)\n\n\n\n007. | Ratio Chasing to prove AB:AD = AM:AN:\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {AB²: 1, AM²: -1}\n| Premise AD:AN = 2/1 gives a linear equation with coefficients {AD²: 1, AN²: -1}\n| Then {AB²: 1, AM²: -1} + -1 x {AD²: 1, AN²: -1}\n|    = {AB²: 1, AM²: -1, AD²: -1, AN²: 1}\nWe are left with a linear equation with coefficients {AB²: 1, AM²: -1, AD²: -1, AN²: 1} that gives AB:AD = AM:AN\n\n\n\n013. | Angle Chasing to prove ∠(AB,AC) = ∠(AM,AE):\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AC: 1, AE: -1} + -1 x {AB: 1, AM: -1}\n|    = {AC: 1, AE: -1, AB: -1, AM: 1}\nWe are left with a linear equation with coefficients {AC: 1, AE: -1, AB: -1, AM: 1} that gives ∠(AB,AC) = ∠(AM,AE)\n\n\n\n015. | Ratio Chasing to prove AB:AC = AM:AE:\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {AB²: 1, AM²: -1}\n| Premise AC:AE = 2/1 gives a linear equation with coefficients {AC²: 1, AE²: -1}\n| Then {AB²: 1, AM²: -1} + -1 x {AC²: 1, AE²: -1}\n|    = {AB²: 1, AM²: -1, AC²: -1, AE²: 1}\nWe are left with a linear equation with coefficients {AB²: 1, AM²: -1, AC²: -1, AE²: 1} that gives AB:AC = AM:AE\n\n\n\n018. | Angle Chasing to prove EM ⟂ NX:\n| Premise ∠(AC,BC) = ∠(AE,EM) gives a linear equation with coefficients {AC: -1, AE: 1, BC: 1, EM: -1}\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Then {AC: 1, AE: -1, BC: -1, EM: 1} + -1 x {AC: 1, AE: -1}\n|    = {BC: -1, EM: 1}\n| Premise BC ⟂ NX gives a linear equation with coefficients {BC: 1, NX: -1}\n| Then {BC: -1, EM: 1} + 1 x {BC: 1, NX: -1}\n|    = {EM: 1, NX: -1}\nWe are left with a linear equation with coefficients {EM: 1, NX: -1} that gives EM ⟂ NX\n\n\n\n019. | Angle Chasing to prove ∠(AC,AD) = ∠(AE,AN):\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Premise AN ∥ AD gives a linear equation with coefficients {AD: 1, AN: -1}\n| Then {AC: -1, AE: 1} + 1 x {AD: 1, AN: -1}\n|    = {AC: -1, AE: 1, AD: 1, AN: -1}\nWe are left with a linear equation with coefficients {AC: -1, AE: 1, AD: 1, AN: -1} that gives ∠(AC,AD) = ∠(AE,AN)\n\n\n\n020. | Ratio Chasing to prove AC:AD = AE:AN:\n| Premise AC:AE = 2/1 gives a linear equation with coefficients {AC²: 1, AE²: -1}\n| Premise AD:AN = 2/1 gives a linear equation with coefficients {AD²: 1, AN²: -1}\n| Then {AC²: 1, AE²: -1} + -1 x {AD²: 1, AN²: -1}\n|    = {AC²: 1, AE²: -1, AD²: -1, AN²: 1}\nWe are left with a linear equation with coefficients {AC²: 1, AE²: -1, AD²: -1, AN²: 1} that gives AC:AD = AE:AN\n\n\n\n023. | Angle Chasing to prove EN ⟂ MX:\n| Premise ∠(AD,CD) = ∠(AN,EN) gives a linear equation with coefficients {AD: -1, AN: 1, CD: 1, EN: -1}\n| Premise AN ∥ AD gives a linear equation with coefficients {AD: 1, AN: -1}\n| Then {AD: 1, AN: -1, CD: -1, EN: 1} + -1 x {AD: 1, AN: -1}\n|    = {CD: -1, EN: 1}\n| Premise CD ⟂ MX gives a linear equation with coefficients {CD: 1, MX: -1}\n| Then {CD: -1, EN: 1} + 1 x {CD: 1, MX: -1}\n|    = {EN: 1, MX: -1}\nWe are left with a linear equation with coefficients {EN: 1, MX: -1} that gives EN ⟂ MX\n\n\n\n025. | Angle Chasing to prove AE ∥ EX:\n| Premise ∠(AB,BD) = ∠(AM,MN) gives a linear equation with coefficients {AB: -1, AM: 1, BD: 1, MN: -1}\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Then {AB: -1, AM: 1, BD: 1, MN: -1} + -1 x {AC: 1, AE: -1}\n|    = {AB: -1, AM: 1, BD: 1, MN: -1, AC: -1, AE: 1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AB: -1, AM: 1, BD: 1, MN: -1, AC: -1, AE: 1} + 1 x {AB: 1, AM: -1}\n|    = {BD: 1, MN: -1, AC: -1, AE: 1}\n| Premise AC ⟂ BD gives a linear equation with coefficients {AC: 1, BD: -1}\n| Then {BD: 1, MN: -1, AC: -1, AE: 1} + 1 x {AC: 1, BD: -1}\n|    = {MN: -1, AE: 1}\n| Premise EX ⟂ MN gives a linear equation with coefficients {EX: 1, MN: -1}\n| Then {MN: -1, AE: 1} + -1 x {EX: 1, MN: -1}\n|    = {AE: 1, EX: -1}\nWe are left with a linear equation with coefficients {AE: 1, EX: -1} that gives AE ∥ EX\n\n\n\n028. | Angle Chasing to prove EX ∥ CE:\n| Premise ∠(AB,BD) = ∠(AM,MN) gives a linear equation with coefficients {AB: -1, AM: 1, BD: 1, MN: -1}\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Then {AB: -1, AM: 1, BD: 1, MN: -1} + -1 x {AC: 1, AE: -1}\n|    = {AB: -1, AM: 1, BD: 1, MN: -1, AC: -1, AE: 1}\n| Premise AE ∥ CE gives a linear equation with coefficients {AE: 1, CE: -1}\n| Then {AB: -1, AM: 1, BD: 1, MN: -1, AC: -1, AE: 1} + -1 x {AE: 1, CE: -1}\n|    = {AB: -1, AM: 1, BD: 1, MN: -1, AC: -1, CE: 1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AB: -1, AM: 1, BD: 1, MN: -1, AC: -1, CE: 1} + 1 x {AB: 1, AM: -1}\n|    = {BD: 1, MN: -1, AC: -1, CE: 1}\n| Premise AC ⟂ BD gives a linear equation with coefficients {AC: 1, BD: -1}\n| Then {BD: 1, MN: -1, AC: -1, CE: 1} + 1 x {AC: 1, BD: -1}\n|    = {MN: -1, CE: 1}\n| Premise EX ⟂ MN gives a linear equation with coefficients {EX: 1, MN: -1}\n| Then {MN: -1, CE: 1} + -1 x {EX: 1, MN: -1}\n|    = {CE: 1, EX: -1}\nWe are left with a linear equation with coefficients {CE: 1, EX: -1} that gives EX ∥ CE\n\n\n\n031. | Angle Chasing to prove AX ∥ CX:\n| Premise ∠(AB,BD) = ∠(AM,MN) gives a linear equation with coefficients {AB: -1, AM: 1, BD: 1, MN: -1}\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Then {AB: 1, AM: -1, BD: -1, MN: 1} + 1 x {AC: 1, AE: -1}\n|    = {AB: 1, AM: -1, BD: -1, MN: 1, AC: 1, AE: -1}\n| Premise AE ∥ CE gives a linear equation with coefficients {AE: 1, CE: -1}\n| Then {AB: 1, AM: -1, BD: -1, MN: 1, AC: 1, AE: -1} + 1 x {AE: 1, CE: -1}\n|    = {AB: 1, AM: -1, BD: -1, MN: 1, AC: 1, CE: -1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AB: 1, AM: -1, BD: -1, MN: 1, AC: 1, CE: -1} + -1 x {AB: 1, AM: -1}\n|    = {BD: -1, MN: 1, AC: 1, CE: -1}\n| Premise AX ∥ EX gives a linear equation with coefficients {AX: 1, EX: -1}\n| Then {BD: -1, MN: 1, AC: 1, CE: -1} + 1 x {AX: 1, EX: -1}\n|    = {BD: -1, MN: 1, AC: 1, CE: -1, AX: 1, EX: -1}\n| Premise CE ∥ CX gives a linear equation with coefficients {CE: 1, CX: -1}\n| Then {BD: -1, MN: 1, AC: 1, CE: -1, AX: 1, EX: -1} + 1 x {CE: 1, CX: -1}\n|    = {BD: -1, MN: 1, AC: 1, AX: 1, EX: -1, CX: -1}\n| Premise AC ⟂ BD gives a linear equation with coefficients {AC: 1, BD: -1}\n| Then {BD: -1, MN: 1, AC: 1, AX: 1, EX: -1, CX: -1} + -1 x {AC: 1, BD: -1}\n|    = {MN: 1, AX: 1, EX: -1, CX: -1}\n| Premise EX ⟂ MN gives a linear equation with coefficients {EX: 1, MN: -1}\n| Then {MN: 1, AX: 1, EX: -1, CX: -1} + 1 x {EX: 1, MN: -1}\n|    = {AX: 1, CX: -1}\nWe are left with a linear equation with coefficients {AX: 1, CX: -1} that gives AX ∥ CX\n\nEnd of proof.",
+      "wall_time": 2.735,
+      "peak_memory_mb": 183.3,
+      "cpu_time": 2.67,
+      "depth": 0,
+      "rules_fired": {
+        "r51": 3,
+        "r56": 3,
+        "AR:ratio": 3,
+        "r82": 6,
+        "AR:angle": 8,
+        "r62": 3,
+        "r52": 3,
+        "r43": 1,
+        "r28": 3
+      },
+      "rules_in_proof": {
+        "r56": 3,
+        "r82": 6,
+        "AR:angle": 8,
+        "r51": 3,
+        "AR:ratio": 3,
+        "r62": 3,
+        "r52": 3,
+        "r43": 1,
+        "r28": 3
+      },
+      "tools_used": [
+        "ddar"
+      ],
+      "tool_calls": {
+        "ddar": 1
+      },
+      "aux": [],
+      "ddar_calls": 1,
+      "failure_reason": null,
+      "load_time": 2.205
+    }
+  },
+  "replays": {
+    "rank-001": {
+      "solved": true,
+      "proof": "# Problem setup:\n\n## Points\n\n- A(1.6317, 0.2085)\n- B(0.9094, 0.9867)\n- C(0.3835, -0.3986)\n- D(1.5543, -0.3392)\n- E(1.0076, -0.0951)\n- M(1.2706, 0.5976)\n- N(1.5930, -0.0654)\n- X(1.2985, 0.0464)\n\n## Assumptions:\n\n[C0] : M is the midpoint of AB\n[C1] : N is the midpoint of AD\n[C2] : E is the midpoint of AC\n[C3] : AC ⟂ BD\n[C4] : BC ⟂ NX\n[C5] : CD ⟂ MX\n\n## Numerical checks\n\n[N0] : ▲ABD has the same orientation as ▲AMN\n[N1] : A ≠ B\n[N2] : A ≠ M\n[N3] : B ≠ M\n[N4] : A ≠ D\n[N5] : A ≠ N\n[N6] : D ≠ N\n[N7] : A ≠ C\n[N8] : A ≠ E\n[N9] : C ≠ E\n[N10] : ▲ABC has the same orientation as ▲AME\n[N11] : ▲ACD has the same orientation as ▲AEN\n[N12] : A ≠ X\n[N13] : E ≠ X\n[N14] : C ≠ X\n\n\n# Goals\n\nA, C, X are collinear : Proved [32]\n\n\n# Proof:\n\n000. | M is the midpoint of AB [C0] =(r56 Properties of midpoint (coll))> A, B, M are collinear [0]\n001. | A, B, M are collinear [0], A ≠ B [N1], A ≠ M [N2], B ≠ M [N3] =(r82 Parallel from collinear)> AM ∥ AB [1]\n002. | N is the midpoint of AD [C1] =(r56 Properties of midpoint (coll))> A, D, N are collinear [2]\n003. | A, D, N are collinear [2], A ≠ D [N4], A ≠ N [N5], D ≠ N [N6] =(r82 Parallel from collinear)> AN ∥ AD [3]\n004. | AM ∥ AB [1], AN ∥ AD [3] =(AR Deduction)> ∠(AB,AD) = ∠(AM,AN) [4]\n005. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:AM = 2/1 [5]\n006. | N is the midpoint of AD [C1] =(r51 Midpoint splits in two)> AD:AN = 2/1 [6]\n007. | AB:AM = 2/1 [5], AD:AN = 2/1 [6] =(AR Deduction)> AB:AD = AM:AN [7]\n008. | ∠(AB,AD) = ∠(AM,AN) [4], AB:AD = AM:AN [7], ▲ABD has the same orientation as ▲AMN [N0] =(r62 SAS Similarity of triangles (Direct))> ▲ABD ≅ ▲AMN [8]\n009. | ▲ABD has the same orientation as ▲AMN [N0], ▲ABD ≅ ▲AMN [8] =(r52 Properties of similar triangles (Direct))> ∠(AB,BD) = ∠(AM,MN) [9]\n010. | E is the midpoint of AC [C2] =(r56 Properties of midpoint (coll))> A, C, E are collinear [10]\n011. | A, C, E are collinear [10], A ≠ C [N7], A ≠ E [N8], C ≠ E [N9] =(r82 Parallel from collinear)> AC ∥ AE [11]\n012. | A, C, E are collinear [10], A ≠ C [N7], A ≠ E [N8], C ≠ E [N9] =(r82 Parallel from collinear)> AE ∥ CE [12]\n013. | AC ∥ AE [11], AM ∥ AB [1] =(AR Deduction)> ∠(AB,AC) = ∠(AM,AE) [13]\n014. | E is the midpoint of AC [C2] =(r51 Midpoint splits in two)> AC:AE = 2/1 [14]\n015. | AB:AM = 2/1 [5], AC:AE = 2/1 [14] =(AR Deduction)> AB:AC = AM:AE [15]\n016. | ∠(AB,AC) = ∠(AM,AE) [13], AB:AC = AM:AE [15], ▲ABC has the same orientation as ▲AME [N10] =(r62 SAS Similarity of triangles (Direct))> ▲ABC ≅ ▲AME [16]\n017. | ▲ABC has the same orientation as ▲AME [N10], ▲ABC ≅ ▲AME [16] =(r52 Properties of similar triangles (Direct))> ∠(AC,BC) = ∠(AE,EM) [17]\n018. | ∠(AC,BC) = ∠(AE,EM) [17], AC ∥ AE [11], BC ⟂ NX [C4] =(AR Deduction)> EM ⟂ NX [18]\n019. | AC ∥ AE [11], AN ∥ AD [3] =(AR Deduction)> ∠(AC,AD) = ∠(AE,AN) [19]\n020. | AC:AE = 2/1 [14], AD:AN = 2/1 [6] =(AR Deduction)> AC:AD = AE:AN [20]\n021. | ∠(AC,AD) = ∠(AE,AN) [19], AC:AD = AE:AN [20], ▲ACD has the same orientation as ▲AEN [N11] =(r62 SAS Similarity of triangles (Direct))> ▲ACD ≅ ▲AEN [21]\n022. | ▲ACD has the same orientation as ▲AEN [N11], ▲ACD ≅ ▲AEN [21] =(r52 Properties of similar triangles (Direct))> ∠(AD,CD) = ∠(AN,EN) [22]\n023. | ∠(AD,CD) = ∠(AN,EN) [22], AN ∥ AD [3], CD ⟂ MX [C5] =(AR Deduction)> EN ⟂ MX [23]\n024. | EM ⟂ NX [18], EN ⟂ MX [23] =(r43 Orthocenter theorem)> EX ⟂ MN [24]\n025. | ∠(AB,BD) = ∠(AM,MN) [9], AC ∥ AE [11], AM ∥ AB [1], AC ⟂ BD [C3], EX ⟂ MN [24] =(AR Deduction)> AE ∥ EX [25]\n026. | AE ∥ EX [25] =(r28 Overlapping parallels)> A, E, X are collinear [26]\n027. | A, E, X are collinear [26], A ≠ E [N8], A ≠ X [N12], E ≠ X [N13] =(r82 Parallel from collinear)> AX ∥ EX [27]\n028. | ∠(AB,BD) = ∠(AM,MN) [9], AC ∥ AE [11], AE ∥ CE [12], AM ∥ AB [1], AC ⟂ BD [C3], EX ⟂ MN [24] =(AR Deduction)> EX ∥ CE [28]\n029. | EX ∥ CE [28] =(r28 Overlapping parallels)> C, E, X are collinear [29]\n030. | C, E, X are collinear [29], C ≠ E [N9], C ≠ X [N14], E ≠ X [N13] =(r82 Parallel from collinear)> CE ∥ CX [30]\n031. | ∠(AB,BD) = ∠(AM,MN) [9], AC ∥ AE [11], AE ∥ CE [12], AM ∥ AB [1], AX ∥ EX [27], CE ∥ CX [30], AC ⟂ BD [C3], EX ⟂ MN [24] =(AR Deduction)> AX ∥ CX [31]\n032. | AX ∥ CX [31] =(r28 Overlapping parallels)> A, C, X are collinear [32]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove ∠(AB,AD) = ∠(AM,AN):\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Premise AN ∥ AD gives a linear equation with coefficients {AD: 1, AN: -1}\n| Then {AB: -1, AM: 1} + 1 x {AD: 1, AN: -1}\n|    = {AB: -1, AM: 1, AD: 1, AN: -1}\nWe are left with a linear equation with coefficients {AB: -1, AM: 1, AD: 1, AN: -1} that gives ∠(AB,AD) = ∠(AM,AN)\n\n\n\n007. | Ratio Chasing to prove AB:AD = AM:AN:\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {AB²: 1, AM²: -1}\n| Premise AD:AN = 2/1 gives a linear equation with coefficients {AD²: 1, AN²: -1}\n| Then {AB²: 1, AM²: -1} + -1 x {AD²: 1, AN²: -1}\n|    = {AB²: 1, AM²: -1, AD²: -1, AN²: 1}\nWe are left with a linear equation with coefficients {AB²: 1, AM²: -1, AD²: -1, AN²: 1} that gives AB:AD = AM:AN\n\n\n\n013. | Angle Chasing to prove ∠(AB,AC) = ∠(AM,AE):\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AC: 1, AE: -1} + -1 x {AB: 1, AM: -1}\n|    = {AC: 1, AE: -1, AB: -1, AM: 1}\nWe are left with a linear equation with coefficients {AC: 1, AE: -1, AB: -1, AM: 1} that gives ∠(AB,AC) = ∠(AM,AE)\n\n\n\n015. | Ratio Chasing to prove AB:AC = AM:AE:\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {AB²: 1, AM²: -1}\n| Premise AC:AE = 2/1 gives a linear equation with coefficients {AC²: 1, AE²: -1}\n| Then {AB²: 1, AM²: -1} + -1 x {AC²: 1, AE²: -1}\n|    = {AB²: 1, AM²: -1, AC²: -1, AE²: 1}\nWe are left with a linear equation with coefficients {AB²: 1, AM²: -1, AC²: -1, AE²: 1} that gives AB:AC = AM:AE\n\n\n\n018. | Angle Chasing to prove EM ⟂ NX:\n| Premise ∠(AC,BC) = ∠(AE,EM) gives a linear equation with coefficients {AC: -1, AE: 1, BC: 1, EM: -1}\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Then {AC: 1, AE: -1, BC: -1, EM: 1} + -1 x {AC: 1, AE: -1}\n|    = {BC: -1, EM: 1}\n| Premise BC ⟂ NX gives a linear equation with coefficients {BC: 1, NX: -1}\n| Then {BC: -1, EM: 1} + 1 x {BC: 1, NX: -1}\n|    = {EM: 1, NX: -1}\nWe are left with a linear equation with coefficients {EM: 1, NX: -1} that gives EM ⟂ NX\n\n\n\n019. | Angle Chasing to prove ∠(AC,AD) = ∠(AE,AN):\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Premise AN ∥ AD gives a linear equation with coefficients {AD: 1, AN: -1}\n| Then {AC: -1, AE: 1} + 1 x {AD: 1, AN: -1}\n|    = {AC: -1, AE: 1, AD: 1, AN: -1}\nWe are left with a linear equation with coefficients {AC: -1, AE: 1, AD: 1, AN: -1} that gives ∠(AC,AD) = ∠(AE,AN)\n\n\n\n020. | Ratio Chasing to prove AC:AD = AE:AN:\n| Premise AC:AE = 2/1 gives a linear equation with coefficients {AC²: 1, AE²: -1}\n| Premise AD:AN = 2/1 gives a linear equation with coefficients {AD²: 1, AN²: -1}\n| Then {AC²: 1, AE²: -1} + -1 x {AD²: 1, AN²: -1}\n|    = {AC²: 1, AE²: -1, AD²: -1, AN²: 1}\nWe are left with a linear equation with coefficients {AC²: 1, AE²: -1, AD²: -1, AN²: 1} that gives AC:AD = AE:AN\n\n\n\n023. | Angle Chasing to prove EN ⟂ MX:\n| Premise ∠(AD,CD) = ∠(AN,EN) gives a linear equation with coefficients {AD: -1, AN: 1, CD: 1, EN: -1}\n| Premise AN ∥ AD gives a linear equation with coefficients {AD: 1, AN: -1}\n| Then {AD: 1, AN: -1, CD: -1, EN: 1} + -1 x {AD: 1, AN: -1}\n|    = {CD: -1, EN: 1}\n| Premise CD ⟂ MX gives a linear equation with coefficients {CD: 1, MX: -1}\n| Then {CD: -1, EN: 1} + 1 x {CD: 1, MX: -1}\n|    = {EN: 1, MX: -1}\nWe are left with a linear equation with coefficients {EN: 1, MX: -1} that gives EN ⟂ MX\n\n\n\n025. | Angle Chasing to prove AE ∥ EX:\n| Premise ∠(AB,BD) = ∠(AM,MN) gives a linear equation with coefficients {AB: -1, AM: 1, BD: 1, MN: -1}\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Then {AB: -1, AM: 1, BD: 1, MN: -1} + -1 x {AC: 1, AE: -1}\n|    = {AB: -1, AM: 1, BD: 1, MN: -1, AC: -1, AE: 1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AB: -1, AM: 1, BD: 1, MN: -1, AC: -1, AE: 1} + 1 x {AB: 1, AM: -1}\n|    = {BD: 1, MN: -1, AC: -1, AE: 1}\n| Premise AC ⟂ BD gives a linear equation with coefficients {AC: 1, BD: -1}\n| Then {BD: 1, MN: -1, AC: -1, AE: 1} + 1 x {AC: 1, BD: -1}\n|    = {MN: -1, AE: 1}\n| Premise EX ⟂ MN gives a linear equation with coefficients {EX: 1, MN: -1}\n| Then {MN: -1, AE: 1} + -1 x {EX: 1, MN: -1}\n|    = {AE: 1, EX: -1}\nWe are left with a linear equation with coefficients {AE: 1, EX: -1} that gives AE ∥ EX\n\n\n\n028. | Angle Chasing to prove EX ∥ CE:\n| Premise ∠(AB,BD) = ∠(AM,MN) gives a linear equation with coefficients {AB: -1, AM: 1, BD: 1, MN: -1}\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Then {AB: -1, AM: 1, BD: 1, MN: -1} + -1 x {AC: 1, AE: -1}\n|    = {AB: -1, AM: 1, BD: 1, MN: -1, AC: -1, AE: 1}\n| Premise AE ∥ CE gives a linear equation with coefficients {AE: 1, CE: -1}\n| Then {AB: -1, AM: 1, BD: 1, MN: -1, AC: -1, AE: 1} + -1 x {AE: 1, CE: -1}\n|    = {AB: -1, AM: 1, BD: 1, MN: -1, AC: -1, CE: 1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AB: -1, AM: 1, BD: 1, MN: -1, AC: -1, CE: 1} + 1 x {AB: 1, AM: -1}\n|    = {BD: 1, MN: -1, AC: -1, CE: 1}\n| Premise AC ⟂ BD gives a linear equation with coefficients {AC: 1, BD: -1}\n| Then {BD: 1, MN: -1, AC: -1, CE: 1} + 1 x {AC: 1, BD: -1}\n|    = {MN: -1, CE: 1}\n| Premise EX ⟂ MN gives a linear equation with coefficients {EX: 1, MN: -1}\n| Then {MN: -1, CE: 1} + -1 x {EX: 1, MN: -1}\n|    = {CE: 1, EX: -1}\nWe are left with a linear equation with coefficients {CE: 1, EX: -1} that gives EX ∥ CE\n\n\n\n031. | Angle Chasing to prove AX ∥ CX:\n| Premise ∠(AB,BD) = ∠(AM,MN) gives a linear equation with coefficients {AB: -1, AM: 1, BD: 1, MN: -1}\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Then {AB: 1, AM: -1, BD: -1, MN: 1} + 1 x {AC: 1, AE: -1}\n|    = {AB: 1, AM: -1, BD: -1, MN: 1, AC: 1, AE: -1}\n| Premise AE ∥ CE gives a linear equation with coefficients {AE: 1, CE: -1}\n| Then {AB: 1, AM: -1, BD: -1, MN: 1, AC: 1, AE: -1} + 1 x {AE: 1, CE: -1}\n|    = {AB: 1, AM: -1, BD: -1, MN: 1, AC: 1, CE: -1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AB: 1, AM: -1, BD: -1, MN: 1, AC: 1, CE: -1} + -1 x {AB: 1, AM: -1}\n|    = {BD: -1, MN: 1, AC: 1, CE: -1}\n| Premise AX ∥ EX gives a linear equation with coefficients {AX: 1, EX: -1}\n| Then {BD: -1, MN: 1, AC: 1, CE: -1} + 1 x {AX: 1, EX: -1}\n|    = {BD: -1, MN: 1, AC: 1, CE: -1, AX: 1, EX: -1}\n| Premise CE ∥ CX gives a linear equation with coefficients {CE: 1, CX: -1}\n| Then {BD: -1, MN: 1, AC: 1, CE: -1, AX: 1, EX: -1} + 1 x {CE: 1, CX: -1}\n|    = {BD: -1, MN: 1, AC: 1, AX: 1, EX: -1, CX: -1}\n| Premise AC ⟂ BD gives a linear equation with coefficients {AC: 1, BD: -1}\n| Then {BD: -1, MN: 1, AC: 1, AX: 1, EX: -1, CX: -1} + -1 x {AC: 1, BD: -1}\n|    = {MN: 1, AX: 1, EX: -1, CX: -1}\n| Premise EX ⟂ MN gives a linear equation with coefficients {EX: 1, MN: -1}\n| Then {MN: 1, AX: 1, EX: -1, CX: -1} + 1 x {EX: 1, MN: -1}\n|    = {AX: 1, CX: -1}\nWe are left with a linear equation with coefficients {AX: 1, CX: -1} that gives AX ∥ CX\n\nEnd of proof.",
+      "wall_time": 2.781,
+      "peak_memory_mb": 183.5,
+      "cpu_time": 2.75,
+      "depth": 0,
+      "rules_fired": {
+        "r51": 3,
+        "r56": 3,
+        "AR:ratio": 3,
+        "r82": 6,
+        "AR:angle": 8,
+        "r62": 3,
+        "r52": 3,
+        "r43": 1,
+        "r28": 3
+      },
+      "rules_in_proof": {
+        "r56": 3,
+        "r82": 6,
+        "AR:angle": 8,
+        "r51": 3,
+        "AR:ratio": 3,
+        "r62": 3,
+        "r52": 3,
+        "r43": 1,
+        "r28": 3
+      },
+      "tools_used": [
+        "ddar"
+      ],
+      "tool_calls": {
+        "ddar": 1
+      },
+      "aux": [],
+      "ddar_calls": 1,
+      "failure_reason": null,
+      "load_time": 2.243
+    }
+  }
+}

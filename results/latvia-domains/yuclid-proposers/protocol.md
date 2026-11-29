@@ -1,0 +1,7 @@
+# Automatic auxiliary proposals on the 13 stock Yuclid saturations
+
+Protocol recorded on 29 November 2026 before running any new cell. Include every ID with a saturated outcome in the archived 43-case native diagnostic. Use the unchanged contest input and goals on all runs. No reference construction is supplied to either proposer.
+
+In lexical case order, test stock deduction at depth zero, then the two standalone policies (heuristics and Geo-LM mid), alternating their order between successive cases. Keep the same stock native backend, geometry and hash seeds 0, one CPU and one computational thread. Give each policy 60 seconds after loading, 30 seconds to load and 2,048 MiB. The search can try the first four distinct proposals at depth one, with a maximum of five deduction calls including the root. Each proposal may contain multiple clauses. The standard model uses four beams and up to 64 new tokens. The heuristic returns up to eight ordered proposals before the common branch limit. Count a search gain only when the fresh control saturates and a policy returns a transcript using an added construction.
+
+With each winning construction appended to the frozen setup, replay deduction alone at the same budget. Preserve the full transcript and record whether it reproduces. Report all 13 controls, policy outcomes and terminations, including timeouts. Compare the successful constructions with the earlier manually supplied interventions where applicable. These 13 cases were selected on previous failure and do not estimate overall corpus accuracy.
