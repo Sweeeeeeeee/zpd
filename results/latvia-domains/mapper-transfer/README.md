@@ -1,0 +1,28 @@
+# What changed when two Python rule-matching errors were corrected?
+
+The study covered all 25 of the 42 known native-positive inputs whose selected rule lists included the midpoint-ratio rule r51 or direct SAS similarity r62. On the same drawing and restricted rule set, r51 was changed to preserve its numerical literal 1/2, and r62 was changed to recognize an equivalent ordering of ratios. Every applicable combination was tested. The 78 runs used the archived post-line-merge-repair engine and a 60-second deduction budget. [Protocol](protocol.md) · [Case-level results, outcomes and hashes](summary.json)
+
+| Matcher variant | Inputs | Deduction reached all goals | Returned transcript | Deduction exhausted | Time-limited, including external watchdog |
+|---|---:|---:|---:|---:|---:|
+| Unchanged | 25 | 2 | 2 | 6 | 17 |
+| Preserve the midpoint ratio | 18 | 1 | 1 | 4 | 13 |
+| Include the alternative SAS ratio | 21 | 3 | 2 | 4 | 14 |
+| Both changes | 14 | 2 | 1 | 0 | 12 |
+
+Different rows include different eligible cases. The conclusions below compare arms on the same input. In 17 cases some altered arm stored more r51 facts than the control. In 11 cases some altered arm stored more r62 facts. The external 125-second watchdog stopped one SAS arm during the broader measurement. [Individual records](records/)
+
+- **1988–89 national, grade 8 P3.** With the midpoint of AC supplied, the unchanged matcher and SAS-only matcher both exhausted deduction. Preserving the 1/2 literal recovered a 25-step transcript. Enabling both changes returned the identical transcript. Four of its seven algebra steps follow from the printed premises alone, and all three others have exact witnesses from preceding steps or construction facts. An independent vector argument proves the final collinearity on the nondegenerate construction. [Four matched trials](records/latvia/national/1988-89_39/grade08/p3/) · [Transcript algebra](transcript-audit.json) · [Vector derivation](../exact-coordinates/README.md)
+- **2017–18 national, grade 11 P2.** The combined change reached the goal. The three other arms exhausted deduction. The proof exporter could not complete its dependency list. A separate reconstruction of this example retains the limitations of its printed algebra steps. [Four matched trials](records/latvia/national/2017-18_68/grade11/p2/) · [Earlier reconstructed transcript](../sas-ratio-matching/)
+- **2023 IMO selection, day 2 P5.** SAS ratio matching reached the goal on the original figure. The control timed out and the successful goal check did not yield an exportable transcript. [Both trials](records/latvia/tst/2023_imo/day2/p5/)
+
+The two other inputs with transcripts were already successful under rule restriction. Across the restricted-rule, repair and matcher studies, ten returned records represent three distinct transcripts. The 2001–02 national grade 12 P4 transcript has nine algebra steps, all supported directly or with preceding facts. The 1992–93 national additional grade 11 P1 transcript has ten. Seven admit equation witnesses using the printed or preceding facts. [All distinct transcripts and their copies](transcript-audit.json)
+
+For the remaining three steps of the 1992–93 transcript, normalize its incircle to radius one, tangent to BC at the origin, with I=(0,1), B=(−u,0) and C=(v,0). The other tangents from B and C determine A. Reflect C in BI and B in CI to obtain D and E. Construct the three circumcenters from perpendicular bisectors. Under the printed acute-triangle and side-order conditions, the two directed-angle residuals and the difference of squared lengths AW²−IO² simplify identically to zero. The saved control displaces the two affected centers and breaks all three identities. This supplies a geometric justification for each missing equality. The original transcript still omits those dependencies. [Expanded rational expressions and checks](circumcenter-certificate.json) · [Independent argument using Euler’s formula](../exact-coordinates/extra-proofs.md)
+
+Run `python bench/latvia/mapper_transfer.py`, `python -m bench.latvia.replay_proof_audit` and `python -m bench.latvia.circumcenter_replay_certificate` from the repository root to verify the raw arms and reconstruct the algebra checks.
+
+## Recovering the two goal checks whose exporters timed out
+
+Both goal checks reproduced on the original, unaugmented contest figures. Walking each dependency once found two self-references on the 2017–18 case and six on the 2023 case. For the 2017–18 perpendicularity, exact linear algebra using earlier facts in the graph restored every goal. In the 2023 IMO selection problem the unassisted graph reconstruction stopped at AB:AC = BE:CF. [Traversal protocol](export-protocol.md) · [2017–18 restored derivation](exports/latvia/national/2017-18_68/grade11/p2/both-restored.json) · [2023 unresolved dependency chain](exports/latvia/tst/2023_imo/day2/p5/sas-restored.json)
+
+The frozen 2023 construction places X at the intersection of BC and the internal angle bisector at A. Put A at the origin and AX on the horizontal axis. If b=AB and c=AC, the equal-angle symmetry makes X=(cB+bC)/(b+c). Hence BX:CX=b:c. The reconstructed earlier facts already give BX=BE and CX=CF. Adding the verified bisector consequence AB:AC=BX:CX restores the remaining five dependencies and yields the concyclicity of A, D, E and F. A control moving X to the midpoint of an unequal-sided sample breaks the ratio. The ordinary Python run had no such additional certificate. [Exact parametric check and final derivation](exports/latvia/tst/2023_imo/day2/p5/sas-geometric-restoration.json) · [Original geometry and branch conditions](../exact-coordinates/tst-notes.md)

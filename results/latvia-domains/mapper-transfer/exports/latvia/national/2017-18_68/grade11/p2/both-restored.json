@@ -1,0 +1,568 @@
+{
+  "source_sha256": "0d199fb2bf0c94526798dc9e1a3593fa6ba4590736743fc14aeeffd8767cf649",
+  "assumptions": [
+    "A, C, E are collinear",
+    "AC = AB",
+    "AC ⟂ EH",
+    "H is the midpoint of BC",
+    "O is the midpoint of EH",
+    "∠(AB,BC) = ∠(BC,AC)"
+  ],
+  "goals": {
+    "AO ⟂ BE": true
+  },
+  "chain": [
+    {
+      "fact": "A ≠ H",
+      "expression": "diff a h",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A ≠ O",
+      "expression": "diff a o",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "B ≠ C",
+      "expression": "diff b c",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "B ≠ E",
+      "expression": "diff b e",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "C ≠ E",
+      "expression": "diff c e",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "H ≠ O",
+      "expression": "diff h o",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "∠(AH,HO) = ∠(BC,CE)",
+      "expression": "eqangle a h h o b c c e",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AC ∥ CE",
+          "origin": "source 0 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AC ⟂ EH",
+          "origin": "source 2",
+          "coefficient": "1"
+        },
+        {
+          "equation": "HO ∥ EH",
+          "origin": "source 4 (midpoint)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AH ⟂ BC",
+          "origin": "source 1,source 3 (perpendicular_bisector)",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": "1"
+    },
+    {
+      "fact": "B, C, E are not collinear",
+      "expression": "ncoll b c e",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "▲AHO has the same orientation as ▲BCE",
+      "expression": "sameclock a h o b c e",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "CE ⟂ EH",
+      "expression": "perp c e e h",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AC ∥ CE",
+          "origin": "source 0 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AC ⟂ EH",
+          "origin": "source 2",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "BC:CH = 2/1",
+      "expression": "rconst b c c h 2/1",
+      "original_kind": "Rule Application",
+      "rule": "r51",
+      "parents": [
+        "H is the midpoint of BC"
+      ]
+    },
+    {
+      "fact": "EH:HO = 2/1",
+      "expression": "rconst e h h o 2/1",
+      "original_kind": "Rule Application",
+      "rule": "r51",
+      "parents": [
+        "O is the midpoint of EH"
+      ]
+    },
+    {
+      "fact": "B, C, H are collinear",
+      "expression": "coll b c h",
+      "original_kind": "Rule Application",
+      "rule": "r56",
+      "parents": [
+        "H is the midpoint of BC"
+      ]
+    },
+    {
+      "fact": "AB:AC = BH:CH",
+      "expression": "eqratio a b a c b h c h",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AC = AB",
+          "origin": "source 1",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "BH = CH",
+          "origin": "source 3 (midpoint)",
+          "coefficient": "-1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "A, B, C are not collinear",
+      "expression": "ncoll a b c",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "E, H, O are collinear",
+      "expression": "coll e h o",
+      "original_kind": "Rule Application",
+      "rule": "r56",
+      "parents": [
+        "O is the midpoint of EH"
+      ]
+    },
+    {
+      "fact": "A ≠ B",
+      "expression": "diff a b",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "B ≠ H",
+      "expression": "diff b h",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "C ≠ H",
+      "expression": "diff c h",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "E ≠ H",
+      "expression": "diff e h",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "A ≠ E",
+      "expression": "diff a e",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "BC:BH = 2/1",
+      "expression": "rconst b c b h 2/1",
+      "original_kind": "Rule Application",
+      "rule": "r51",
+      "parents": [
+        "H is the midpoint of BC"
+      ]
+    },
+    {
+      "fact": "∠(AB,AH) = ∠(CH,EH)",
+      "expression": "eqangle a b a h c h e h",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AC ∥ CE",
+          "origin": "source 0 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "CH ∥ BC",
+          "origin": "source 3 (midpoint)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "HO ∥ EH",
+          "origin": "source 4 (midpoint)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "∠(AB,BC) = ∠(BC,AC)",
+          "origin": "source 5",
+          "coefficient": "1"
+        },
+        {
+          "equation": "∠(AH,HO) = ∠(BC,CE)",
+          "origin": "step 6",
+          "coefficient": "-1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "∠(AH,BH) = ∠(EH,CE)",
+      "expression": "eqangle a h b h e h c e",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "BH ∥ BC",
+          "origin": "source 3 (midpoint)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "HO ∥ EH",
+          "origin": "source 4 (midpoint)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "∠(AH,HO) = ∠(BC,CE)",
+          "origin": "step 6",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "C, E, H are not collinear",
+      "expression": "ncoll c e h",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "▲ABH has the same orientation as ▲CEH",
+      "expression": "sameclock a b h c e h",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "∠(AE,AH) = ∠(EH,CH)",
+      "expression": "eqangle a e a h e h c h",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AC ∥ AE",
+          "origin": "source 0 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AC ⟂ EH",
+          "origin": "source 2",
+          "coefficient": "1"
+        },
+        {
+          "equation": "CH ∥ BC",
+          "origin": "source 3 (midpoint)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "AH ⟂ BC",
+          "origin": "source 1,source 3 (perpendicular_bisector)",
+          "coefficient": "-1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "∠(AE,EH) = ∠(EH,CE)",
+      "expression": "eqangle a e e h e h c e",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AC ∥ AE",
+          "origin": "source 0 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AC ⟂ EH",
+          "origin": "source 2",
+          "coefficient": "1"
+        },
+        {
+          "equation": "HO ∥ EH",
+          "origin": "source 4 (midpoint)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "AH ⟂ BC",
+          "origin": "source 1,source 3 (perpendicular_bisector)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "∠(AH,HO) = ∠(BC,CE)",
+          "origin": "step 6",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "A, E, H are not collinear",
+      "expression": "ncoll a e h",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "▲AEH has the same orientation as ▲CHE",
+      "expression": "sameclock a e h c h e",
+      "original_kind": "Numerical Check",
+      "drawing_or_reflexivity": "Numerical Check"
+    },
+    {
+      "fact": "CH ∥ BC",
+      "expression": "para c h b c",
+      "original_kind": "Rule Application",
+      "rule": "r82",
+      "parents": [
+        "B, C, H are collinear"
+      ]
+    },
+    {
+      "fact": "BH ∥ BC",
+      "expression": "para b h b c",
+      "original_kind": "Rule Application",
+      "rule": "r82",
+      "parents": [
+        "B, C, H are collinear"
+      ]
+    },
+    {
+      "fact": "AE ⟂ EH",
+      "expression": "perp a e e h",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AC ∥ AE",
+          "origin": "source 0 (collinearity)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AC ⟂ EH",
+          "origin": "source 2",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "∠(AB,AH) = ∠(AH,AC)",
+      "expression": "eqangle a b a h a h a c",
+      "original_kind": "Rule Application",
+      "rule": "r11",
+      "parents": [
+        "B, C, H are collinear",
+        "AB:AC = BH:CH",
+        "A, B, C are not collinear"
+      ]
+    },
+    {
+      "fact": "HO ∥ EH",
+      "expression": "para h o e h",
+      "original_kind": "Rule Application",
+      "rule": "r82",
+      "parents": [
+        "E, H, O are collinear"
+      ]
+    },
+    {
+      "fact": "▲ABH ≅ ▲HCE",
+      "expression": "simtri a b h h c e",
+      "original_kind": "Rule Application",
+      "rule": "r34",
+      "parents": [
+        "A ≠ B",
+        "A ≠ H",
+        "B ≠ H",
+        "C ≠ E",
+        "C ≠ H",
+        "E ≠ H",
+        "∠(AB,AH) = ∠(CH,EH)",
+        "∠(AH,BH) = ∠(EH,CE)",
+        "C, E, H are not collinear",
+        "▲ABH has the same orientation as ▲CEH"
+      ]
+    },
+    {
+      "fact": "▲AEH ≅ ▲HEC",
+      "expression": "simtri a e h h e c",
+      "original_kind": "Rule Application",
+      "rule": "r34",
+      "parents": [
+        "A ≠ E",
+        "A ≠ H",
+        "C ≠ E",
+        "C ≠ H",
+        "E ≠ H",
+        "∠(AE,AH) = ∠(EH,CH)",
+        "∠(AE,EH) = ∠(EH,CE)",
+        "A, E, H are not collinear",
+        "▲AEH has the same orientation as ▲CHE"
+      ]
+    },
+    {
+      "fact": "AH:BC = HO:CE",
+      "expression": "eqratio a h b c h o c e",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "BH:BC = 1/2",
+          "origin": "source 3 (midpoint)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "EO = HO",
+          "origin": "source 4 (midpoint)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "EO:EH = 1/2",
+          "origin": "source 4 (midpoint)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AB:AH = CH:EH",
+          "origin": "step 35 (corresponding sides)",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "AB:BH = CH:CE",
+          "origin": "step 35 (corresponding sides)",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    },
+    {
+      "fact": "AB:BH = CH:CE",
+      "expression": "eqratio a b b h c h c e",
+      "original_kind": "Rule Application",
+      "rule": "r52",
+      "parents": [
+        "A ≠ B",
+        "A ≠ H",
+        "B ≠ H",
+        "C ≠ E",
+        "C ≠ H",
+        "E ≠ H",
+        "▲ABH ≅ ▲HCE"
+      ]
+    },
+    {
+      "fact": "AH:CH = EH:CE",
+      "expression": "eqratio a h c h e h c e",
+      "original_kind": "Rule Application",
+      "rule": "r52",
+      "parents": [
+        "A ≠ E",
+        "A ≠ H",
+        "C ≠ E",
+        "C ≠ H",
+        "E ≠ H",
+        "▲AEH ≅ ▲HEC"
+      ]
+    },
+    {
+      "fact": "▲AHO ≅ ▲BCE",
+      "expression": "simtri a h o b c e",
+      "original_kind": "Rule Application",
+      "rule": "r62",
+      "parents": [
+        "A ≠ H",
+        "A ≠ O",
+        "B ≠ C",
+        "B ≠ E",
+        "C ≠ E",
+        "H ≠ O",
+        "∠(AH,HO) = ∠(BC,CE)",
+        "AH:BC = HO:CE",
+        "B, C, E are not collinear",
+        "▲AHO has the same orientation as ▲BCE"
+      ]
+    },
+    {
+      "fact": "∠(AO,HO) = ∠(BE,CE)",
+      "expression": "eqangle a o h o b e c e",
+      "original_kind": "Rule Application",
+      "rule": "r52",
+      "parents": [
+        "A ≠ H",
+        "A ≠ O",
+        "B ≠ C",
+        "B ≠ E",
+        "C ≠ E",
+        "H ≠ O",
+        "▲AHO ≅ ▲BCE"
+      ]
+    },
+    {
+      "fact": "AO ⟂ BE",
+      "expression": "perp a o b e",
+      "original_kind": "AR Deduction",
+      "algebra": [
+        {
+          "equation": "AH ⟂ BC",
+          "origin": "source 1,source 3 (perpendicular_bisector)",
+          "coefficient": "1"
+        },
+        {
+          "equation": "∠(AH,HO) = ∠(BC,CE)",
+          "origin": "step 6",
+          "coefficient": "-1"
+        },
+        {
+          "equation": "∠(AO,HO) = ∠(BE,CE)",
+          "origin": "step 41",
+          "coefficient": "1"
+        }
+      ],
+      "whole_pi": null
+    }
+  ],
+  "unresolved": {},
+  "cycles": [
+    [
+      "CE ⟂ EH"
+    ],
+    [
+      "AE ⟂ EH"
+    ]
+  ]
+}

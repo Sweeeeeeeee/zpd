@@ -45,3 +45,5 @@ cmp /tmp/latvia-failure-audit/problem-outcomes.jsonl results/latvia-domains/fail
 ```
 
 The script reads the completed JSONL files, verifies original and retry manifests, validates matches using the archived record hashes, and checks the counts against the completion report. The summary includes 45 original outcome comparisons matched by problem ID, each varying one of the rule set, AR setting or proposer policy. The JSONL has one row per frozen problem. An absent configuration in a follow-up field means that follow-up did not sample it. [Summary data](failure-summary.json) · [Audit code](../../../bench/latvia/failure_audit.py)
+
+The [subsequent attribution index](attribution.md) joins all 43 unproved contest IDs to controlled search changes, unavailable steps from compatible native proofs, proof-extraction timings and separately checked geometric certificates.

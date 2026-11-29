@@ -1,0 +1,459 @@
+{
+  "inputs": {
+    "name": "latvia/tst/2023_imo/day2/p5",
+    "arm": "sas",
+    "cpu": 7,
+    "reference_sha256": "b4d612a30367946f55d328086d7ae0ded563f2423de3ae351aa9d84ef393c5ba",
+    "code_sha256": "2902f63224653d01e8c13c2f46eb1669f79e3f4eecd563650299b1acc6904bc8",
+    "protocol_sha256": "91dc4b17cf15c82543cb1d9313a8c4d2c1a51c1757c4e07a25b59a86f6f51d0e"
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "elapsed_s": 34.3729,
+    "export_error": "Expired: ",
+    "ordinary_transcript": null,
+    "goals": [
+      "ADEF are cyclic"
+    ],
+    "assumptions": [
+      "A, J, X are collinear",
+      "AB = CD",
+      "AD ∥ BC",
+      "B, C, X are collinear",
+      "B, D, E are collinear",
+      "BI ∥ EX",
+      "C, D, F are collinear",
+      "CI ∥ FX",
+      "∠(AB,AJ) = ∠(AJ,AC)",
+      "∠(AB,BJ) = ∠(BJ,BC)",
+      "∠(AC,CJ) = ∠(CJ,BC)",
+      "∠(BC,BI) = ∠(BI,BD)",
+      "∠(BC,CI) = ∠(CI,CD)",
+      "∠(BD,DI) = ∠(DI,CD)"
+    ],
+    "nodes": {
+      "ADEF are cyclic": {
+        "expression": "cyclic a d e f",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r04",
+        "parents": [
+          "∠(AE,DE) = ∠(AF,DF)",
+          "A, D, E, F are not collinear"
+        ]
+      },
+      "∠(AE,DE) = ∠(AF,DF)": {
+        "expression": "eqangle a e d e a f d f",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,AC) = ∠(BD,CD)",
+          "∠(AB,AE) = ∠(AC,AF)",
+          "∠(AD,BI) = ∠(EX,DE)",
+          "∠(BC,CD) = ∠(BC,CF)"
+        ]
+      },
+      "A, D, E, F are not collinear": {
+        "expression": "ncoll a d e f",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AB,AC) = ∠(BD,CD)": {
+        "expression": "eqangle a b a c b d c d",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r03",
+        "parents": [
+          "ABCD are cyclic"
+        ]
+      },
+      "∠(AB,AE) = ∠(AC,AF)": {
+        "expression": "eqangle a b a e a c a f",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r52",
+        "parents": [
+          "A ≠ B",
+          "A ≠ C",
+          "A ≠ E",
+          "A ≠ F",
+          "B ≠ E",
+          "C ≠ F",
+          "▲ABE ≅ ▲ACF"
+        ]
+      },
+      "∠(AD,BI) = ∠(EX,DE)": {
+        "expression": "eqangle a d b i e x d e",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AD,BI) = ∠(EX,DE)",
+          "∠(BC,BI) = ∠(BI,BD)",
+          "AD ∥ BC",
+          "BI ∥ EX"
+        ]
+      },
+      "∠(BC,CD) = ∠(BC,CF)": {
+        "expression": "eqangle b c c d b c c f",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BC,CD) = ∠(BC,CF)",
+          "∠(BC,CF) = ∠(BC,DF)"
+        ]
+      },
+      "ABCD are cyclic": {
+        "expression": "cyclic a b c d",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r04",
+        "parents": [
+          "∠(AC,AD) = ∠(BC,BD)",
+          "A, B, C, D are not collinear"
+        ]
+      },
+      "A ≠ B": {
+        "expression": "diff a b",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A ≠ C": {
+        "expression": "diff a c",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A ≠ E": {
+        "expression": "diff a e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A ≠ F": {
+        "expression": "diff a f",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ E": {
+        "expression": "diff b e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "C ≠ F": {
+        "expression": "diff c f",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲ABE ≅ ▲ACF": {
+        "expression": "simtri a b e a c f",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r62",
+        "parents": [
+          "A ≠ B",
+          "A ≠ C",
+          "A ≠ E",
+          "A ≠ F",
+          "B ≠ E",
+          "C ≠ F",
+          "∠(AB,BE) = ∠(AC,CF)",
+          "AB:AC = BE:CF",
+          "A, C, F are not collinear",
+          "▲ABE has the same orientation as ▲ACF"
+        ]
+      },
+      "∠(BC,BI) = ∠(BI,BD)": {
+        "expression": "eqangle b c b i b i b d",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "AD ∥ BC": {
+        "expression": "para a d b c",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "BI ∥ EX": {
+        "expression": "para b i e x",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BC,CF) = ∠(BC,DF)": {
+        "expression": "eqangle b c c f b c d f",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BC,CF) = ∠(BC,DF)"
+        ]
+      },
+      "∠(AC,AD) = ∠(BC,BD)": {
+        "expression": "eqangle a c a d b c b d",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AC,BC) = ∠(BC,BD)",
+          "AD ∥ BC"
+        ]
+      },
+      "A, B, C, D are not collinear": {
+        "expression": "ncoll a b c d",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AB,BE) = ∠(AC,CF)": {
+        "expression": "eqangle a b b e a c c f",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,AC) = ∠(BD,CD)",
+          "∠(AB,AJ) = ∠(AJ,AC)",
+          "∠(AD,BI) = ∠(EX,BE)",
+          "∠(BC,CD) = ∠(BC,CF)",
+          "∠(BC,CF) = ∠(BC,DF)"
+        ]
+      },
+      "AB:AC = BE:CF": {
+        "expression": "eqratio a b a c b e c f",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "BX = BE",
+          "CX = CF",
+          "AC:AJ = CX:JX"
+        ]
+      },
+      "A, C, F are not collinear": {
+        "expression": "ncoll a c f",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲ABE has the same orientation as ▲ACF": {
+        "expression": "sameclock a b e a c f",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AC,BC) = ∠(BC,BD)": {
+        "expression": "eqangle a c b c b c b d",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r91",
+        "parents": [
+          "AB = CD",
+          "AB ∦ CD",
+          "AD ∥ BC"
+        ]
+      },
+      "∠(AB,AJ) = ∠(AJ,AC)": {
+        "expression": "eqangle a b a j a j a c",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AD,BI) = ∠(EX,BE)": {
+        "expression": "eqangle a d b i e x b e",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AD,BI) = ∠(EX,BE)",
+          "∠(BC,BI) = ∠(BI,BD)",
+          "AD ∥ BC",
+          "BI ∥ EX"
+        ]
+      },
+      "BX = BE": {
+        "expression": "cong b x b e",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r14",
+        "parents": [
+          "∠(BE,EX) = ∠(EX,BX)",
+          "B, E, X are not collinear"
+        ]
+      },
+      "CX = CF": {
+        "expression": "cong c x c f",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r14",
+        "parents": [
+          "∠(CF,FX) = ∠(FX,CX)",
+          "C, F, X are not collinear"
+        ]
+      },
+      "AC:AJ = CX:JX": {
+        "expression": "eqratio a c a j c x j x",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r12",
+        "parents": [
+          "A, J, X are collinear",
+          "∠(AC,CJ) = ∠(CJ,CX)",
+          "A, C, X are not collinear"
+        ]
+      },
+      "AB = CD": {
+        "expression": "cong a b c d",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "AB ∦ CD": {
+        "expression": "npara a b c d",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BE,EX) = ∠(EX,BX)": {
+        "expression": "eqangle b e e x e x b x",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AD,BI) = ∠(EX,BE)",
+          "BI ∥ EX",
+          "BX ∥ AD"
+        ]
+      },
+      "B, E, X are not collinear": {
+        "expression": "ncoll b e x",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(CF,FX) = ∠(FX,CX)": {
+        "expression": "eqangle c f f x f x c x",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BC,CD) = ∠(BC,CF)",
+          "∠(BC,CF) = ∠(BC,DF)",
+          "AD ∥ CX",
+          "CI ∥ FX"
+        ]
+      },
+      "C, F, X are not collinear": {
+        "expression": "ncoll c f x",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A, J, X are collinear": {
+        "expression": "coll a j x",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AC,CJ) = ∠(CJ,CX)": {
+        "expression": "eqangle a c c j c j c x",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AC,CJ) = ∠(CJ,BC)",
+          "AD ∥ CX"
+        ]
+      },
+      "A, C, X are not collinear": {
+        "expression": "ncoll a c x",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "BX ∥ AD": {
+        "expression": "para b x a d",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AD ∥ BC",
+          "BX ∥ AD"
+        ]
+      },
+      "AD ∥ CX": {
+        "expression": "para a d c x",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AD ∥ BC",
+          "AD ∥ CX"
+        ]
+      },
+      "CI ∥ FX": {
+        "expression": "para c i f x",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AC,CJ) = ∠(CJ,BC)": {
+        "expression": "eqangle a c c j c j b c",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      }
+    },
+    "cycles": [
+      [
+        "∠(AD,BI) = ∠(EX,BE)"
+      ],
+      [
+        "∠(BC,CF) = ∠(BC,DF)"
+      ],
+      [
+        "∠(BC,CD) = ∠(BC,CF)"
+      ],
+      [
+        "BX ∥ AD"
+      ],
+      [
+        "AD ∥ CX"
+      ],
+      [
+        "∠(AD,BI) = ∠(EX,DE)"
+      ]
+    ],
+    "extraction": "complete"
+  },
+  "peak_mib": 223.0
+}
