@@ -132,8 +132,14 @@ def reports(domain):
         if "automatic" in c:
             english += (f" Automatic search with the same inputs and limits returned {c['automatic']['original']} transcripts "
                         f"with the original engine and {c['automatic']['revised']} with the repaired engine.")
-        automatic_lv=(f" Bez dotajiem soļiem tajos pašos ievaddatos 80~s meklēšanā abas versijas ieguva attiecīgi "
-                      f"{c['automatic']['original']} un {c['automatic']['revised']} izdrukas (izdrukai vēl 15~s)." if "automatic" in c else "")
+        automatic_lv = ""
+        if "automatic" in c:
+            if any(c["automatic"].values()):
+                automatic_lv = (f" Patstāvīgā meklēšanā tie paši ievaddati deva {c['automatic']['original']} izdrukas "
+                                f"ar sākotnējo dzinēju un {c['automatic']['revised']} ar laboto dzinēju.")
+            else:
+                automatic_lv = " Patstāvīgā meklēšanā neviena no abām versijām izdruku neieguva."
+            automatic_lv += " Meklēšanai atvēlēja 80~s, mērķa pārbaudei un izdrukai vēl 15~s."
         latvian = (
             f"Izdrukas veidošanā 600~s limits beidzās {n} sākotnējām figūrām. Visu mērķu pamatojumu atjaunoja {restored} figūrām. "
             f"Izlaižot bieži lietoto likumu r79, mērķi sasniedza {goals} no {tested} citiem ierakstiem, bet izdruku neieguva. "
