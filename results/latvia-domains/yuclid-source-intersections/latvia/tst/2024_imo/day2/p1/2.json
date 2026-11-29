@@ -1,0 +1,445 @@
+{
+  "inputs": {
+    "protocol_sha256": "bff3c457984001f588a5189150febe3275708b63e71e252e585e67e513df0bc1",
+    "source_sha256": "0131ff09c4ff16c6dc63ebd9ae7a1d8352e17c74d21d72ed13d13d801c517e7e",
+    "texts": {
+      "root": "a b c = triangle a b c; d = on_line d b c; e = on_line e a c; f = on_line f a b; k = on_aline k f e b d e, eqangle3 k a f b a c; l = on_aline l e f c d f, eqangle3 l a e c a b ? eqangle k a k b l a l c",
+      "kf_bc": "a b c = triangle a b c; d = on_line d b c; e = on_line e a c; f = on_line f a b; k = on_aline k f e b d e, eqangle3 k a f b a c; l = on_aline l e f c d f, eqangle3 l a e c a b; x = on_line x k f, on_line x b c ? eqangle k a k b l a l c",
+      "le_bc": "a b c = triangle a b c; d = on_line d b c; e = on_line e a c; f = on_line f a b; k = on_aline k f e b d e, eqangle3 k a f b a c; l = on_aline l e f c d f, eqangle3 l a e c a b; x = on_line x l e, on_line x b c ? eqangle k a k b l a l c"
+    },
+    "budget": {
+      "time_s": 8,
+      "memory_mb": 2048,
+      "cpu_s": 0.0,
+      "load_s": 15
+    },
+    "screened": [
+      {
+        "seed": 0,
+        "root": {
+          "D_inside_BC": true,
+          "E_inside_AC": true,
+          "F_inside_AB": true,
+          "K_A_same_FE": true,
+          "L_A_same_FE": true,
+          "K_C_opposite_AB": true,
+          "B_L_opposite_AC": true,
+          "four_ordinary_angles": true
+        },
+        "variants": {
+          "root": {
+            "D_inside_BC": true,
+            "E_inside_AC": true,
+            "F_inside_AB": true,
+            "K_A_same_FE": true,
+            "L_A_same_FE": true,
+            "K_C_opposite_AB": true,
+            "B_L_opposite_AC": true,
+            "four_ordinary_angles": true
+          },
+          "kf_bc": {
+            "D_inside_BC": true,
+            "E_inside_AC": true,
+            "F_inside_AB": true,
+            "K_A_same_FE": true,
+            "L_A_same_FE": true,
+            "K_C_opposite_AB": true,
+            "B_L_opposite_AC": true,
+            "four_ordinary_angles": true
+          },
+          "le_bc": {
+            "D_inside_BC": true,
+            "E_inside_AC": true,
+            "F_inside_AB": true,
+            "K_A_same_FE": true,
+            "L_A_same_FE": true,
+            "K_C_opposite_AB": true,
+            "B_L_opposite_AC": true,
+            "four_ordinary_angles": true
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "root": {
+          "D_inside_BC": true,
+          "E_inside_AC": false,
+          "F_inside_AB": false,
+          "K_A_same_FE": true,
+          "L_A_same_FE": true,
+          "K_C_opposite_AB": false,
+          "B_L_opposite_AC": false,
+          "four_ordinary_angles": true
+        }
+      },
+      {
+        "seed": 2,
+        "root": {
+          "D_inside_BC": true,
+          "E_inside_AC": true,
+          "F_inside_AB": true,
+          "K_A_same_FE": true,
+          "L_A_same_FE": true,
+          "K_C_opposite_AB": true,
+          "B_L_opposite_AC": true,
+          "four_ordinary_angles": true
+        },
+        "variants": {
+          "root": {
+            "D_inside_BC": true,
+            "E_inside_AC": true,
+            "F_inside_AB": true,
+            "K_A_same_FE": true,
+            "L_A_same_FE": true,
+            "K_C_opposite_AB": true,
+            "B_L_opposite_AC": true,
+            "four_ordinary_angles": true
+          },
+          "kf_bc": {
+            "D_inside_BC": true,
+            "E_inside_AC": true,
+            "F_inside_AB": true,
+            "K_A_same_FE": true,
+            "L_A_same_FE": true,
+            "K_C_opposite_AB": true,
+            "B_L_opposite_AC": true,
+            "four_ordinary_angles": true
+          },
+          "le_bc": {
+            "D_inside_BC": true,
+            "E_inside_AC": true,
+            "F_inside_AB": true,
+            "K_A_same_FE": true,
+            "L_A_same_FE": true,
+            "K_C_opposite_AB": true,
+            "B_L_opposite_AC": true,
+            "four_ordinary_angles": true
+          }
+        }
+      }
+    ],
+    "seed": 2,
+    "config": {
+      "tools": {
+        "ddar": {
+          "enabled": true,
+          "options": {
+            "config": "ddar/configs/yuclid.json",
+            "seed": 2
+          }
+        },
+        "transformer": {
+          "enabled": false
+        },
+        "heuristics": {
+          "enabled": false
+        }
+      },
+      "proposer_order": [],
+      "search": {
+        "max_depth": 0
+      },
+      "strict_tools": true
+    },
+    "drawings": {
+      "root": {
+        "checks": {
+          "D_inside_BC": true,
+          "E_inside_AC": true,
+          "F_inside_AB": true,
+          "K_A_same_FE": true,
+          "L_A_same_FE": true,
+          "K_C_opposite_AB": true,
+          "B_L_opposite_AC": true,
+          "four_ordinary_angles": true
+        },
+        "points": {
+          "a": [
+            0.07298884978833797,
+            0.6481688083269969
+          ],
+          "b": [
+            -0.17749052288348827,
+            0.06153160100855165
+          ],
+          "c": [
+            -0.49610148269877363,
+            0.6616627515352193
+          ],
+          "d": [
+            -0.3694623904075357,
+            0.42312712739204955
+          ],
+          "e": [
+            -0.18473828448061072,
+            0.6542798861550881
+          ],
+          "f": [
+            -0.0678189260163567,
+            0.31838883688394737
+          ],
+          "k": [
+            0.3211945218356314,
+            0.2897268414380023
+          ],
+          "l": [
+            -0.09153768789024747,
+            0.8666429448921191
+          ]
+        }
+      },
+      "kf_bc": {
+        "checks": {
+          "D_inside_BC": true,
+          "E_inside_AC": true,
+          "F_inside_AB": true,
+          "K_A_same_FE": true,
+          "L_A_same_FE": true,
+          "K_C_opposite_AB": true,
+          "B_L_opposite_AC": true,
+          "four_ordinary_angles": true
+        },
+        "points": {
+          "a": [
+            0.07298884978833797,
+            0.6481688083269969
+          ],
+          "b": [
+            -0.17749052288348827,
+            0.06153160100855165
+          ],
+          "c": [
+            -0.49610148269877363,
+            0.6616627515352193
+          ],
+          "d": [
+            -0.3694623904075357,
+            0.42312712739204955
+          ],
+          "e": [
+            -0.18473828448061072,
+            0.6542798861550881
+          ],
+          "f": [
+            -0.0678189260163567,
+            0.31838883688394737
+          ],
+          "k": [
+            0.3211945218356314,
+            0.2897268414380023
+          ],
+          "l": [
+            -0.09153768789024747,
+            0.8666429448921191
+          ],
+          "x": [
+            -0.32387243255181064,
+            0.3372545200081713
+          ]
+        }
+      },
+      "le_bc": {
+        "checks": {
+          "D_inside_BC": true,
+          "E_inside_AC": true,
+          "F_inside_AB": true,
+          "K_A_same_FE": true,
+          "L_A_same_FE": true,
+          "K_C_opposite_AB": true,
+          "B_L_opposite_AC": true,
+          "four_ordinary_angles": true
+        },
+        "points": {
+          "a": [
+            0.07298884978833797,
+            0.6481688083269969
+          ],
+          "b": [
+            -0.17749052288348827,
+            0.06153160100855165
+          ],
+          "c": [
+            -0.49610148269877363,
+            0.6616627515352193
+          ],
+          "d": [
+            -0.3694623904075357,
+            0.42312712739204955
+          ],
+          "e": [
+            -0.18473828448061072,
+            0.6542798861550881
+          ],
+          "f": [
+            -0.0678189260163567,
+            0.31838883688394737
+          ],
+          "k": [
+            0.3211945218356314,
+            0.2897268414380023
+          ],
+          "l": [
+            -0.09153768789024747,
+            0.8666429448921191
+          ],
+          "x": [
+            -0.3238724325518106,
+            0.3372545200081713
+          ]
+        }
+      }
+    }
+  },
+  "cells": {
+    "root": {
+      "solved": false,
+      "proof": null,
+      "wall_time": 2.936,
+      "peak_memory_mb": 184.9,
+      "cpu_time": 2.88,
+      "depth": 0,
+      "rules_fired": {},
+      "rules_in_proof": {},
+      "tools_used": [
+        "ddar"
+      ],
+      "tool_calls": {
+        "ddar": 1
+      },
+      "aux": [],
+      "ddar_calls": 1,
+      "failure_reason": "DDAR saturated and no proposer tools are enabled",
+      "load_time": 2.491
+    },
+    "kf_bc": {
+      "solved": true,
+      "proof": "# Problem setup:\n\n## Points\n\n- A(0.0730, 0.6482)\n- B(-0.1775, 0.0615)\n- C(-0.4961, 0.6617)\n- D(-0.3695, 0.4231)\n- E(-0.1847, 0.6543)\n- F(-0.0678, 0.3184)\n- K(0.3212, 0.2897)\n- L(-0.0915, 0.8666)\n- X(-0.3239, 0.3373)\n\n## Assumptions:\n\n[C0] : ∠(AB,BC) = ∠(AK,FK)\n[C1] : B, C, X are collinear\n[C2] : F, K, X are collinear\n[C3] : ∠(AC,BC) = ∠(AL,EL)\n[C4] : ∠(CD,DF) = ∠(EL,EF)\n[C5] : ∠(BD,DE) = ∠(FK,EF)\n[C6] : B, C, D are collinear\n\n## Numerical checks\n\n[N0] : B ≠ C\n[N1] : B ≠ X\n[N2] : C ≠ X\n[N3] : F ≠ K\n[N4] : F ≠ X\n[N5] : K ≠ X\n[N6] : A, B, X are not collinear\n[N7] : B ≠ D\n[N8] : C ≠ D\n[N9] : D ≠ X\n[N10] : D, E, X are not collinear\n[N11] : E ≠ L\n[N12] : E ≠ X\n[N13] : L ≠ X\n[N14] : A, C, X are not collinear\n\n\n# Goals\n\n∠(AK,BK) = ∠(AL,CL) : Proved [21]\n\n\n# Proof:\n\n000. | B, C, X are collinear [C1], B ≠ C [N0], B ≠ X [N1], C ≠ X [N2] =(r82 Parallel from collinear)> BX ∥ BC [0]\n001. | F, K, X are collinear [C2], F ≠ K [N3], F ≠ X [N4], K ≠ X [N5] =(r82 Parallel from collinear)> FK ∥ KX [1]\n002. | ∠(AB,BC) = ∠(AK,FK) [C0], BX ∥ BC [0], FK ∥ KX [1] =(AR Deduction)> ∠(AB,BX) = ∠(AK,KX) [2]\n003. | ∠(AB,BX) = ∠(AK,KX) [2], A, B, X are not collinear [N6] =(r04 Congruent angles are in a cyclic)> ABKX are cyclic [3]\n004. | ABKX are cyclic [3] =(r03 Arc determines internal angles)> ∠(AK,AX) = ∠(BK,BX) [4]\n005. | B, C, X are collinear [C1], B ≠ C [N0], B ≠ X [N1], C ≠ X [N2] =(r82 Parallel from collinear)> BX ∥ CX [5]\n006. | B, C, D are collinear [C6], B ≠ C [N0], B ≠ D [N7], C ≠ D [N8] =(r82 Parallel from collinear)> BC ∥ BD [6]\n007. | BC ∥ BD [6], BX ∥ BC [0] =(AR Deduction)> BX ∥ BD [7]\n008. | BX ∥ BD [7] =(r28 Overlapping parallels)> B, D, X are collinear [8]\n009. | B, D, X are collinear [8], B ≠ D [N7], B ≠ X [N1], D ≠ X [N9] =(r82 Parallel from collinear)> DX ∥ BD [9]\n010. | F, K, X are collinear [C2], F ≠ K [N3], F ≠ X [N4], K ≠ X [N5] =(r82 Parallel from collinear)> FX ∥ FK [10]\n011. | ∠(BD,DE) = ∠(FK,EF) [C5], DX ∥ BD [9], FX ∥ FK [10] =(AR Deduction)> ∠(DE,DX) = ∠(EF,FX) [11]\n012. | ∠(DE,DX) = ∠(EF,FX) [11], D, E, X are not collinear [N10] =(r04 Congruent angles are in a cyclic)> DEFX are cyclic [12]\n013. | DEFX are cyclic [12] =(r03 Arc determines internal angles)> ∠(DF,DX) = ∠(EF,EX) [13]\n014. | B, C, D are collinear [C6], B ≠ C [N0], B ≠ D [N7], C ≠ D [N8] =(r82 Parallel from collinear)> CD ∥ BD [14]\n015. | ∠(CD,DF) = ∠(EL,EF) [C4], ∠(DF,DX) = ∠(EF,EX) [13], CD ∥ BD [14], DX ∥ BD [9] =(AR Deduction)> EX ∥ EL [15]\n016. | EX ∥ EL [15] =(r28 Overlapping parallels)> E, L, X are collinear [16]\n017. | E, L, X are collinear [16], E ≠ L [N11], E ≠ X [N12], L ≠ X [N13] =(r82 Parallel from collinear)> LX ∥ EL [17]\n018. | ∠(AC,BC) = ∠(AL,EL) [C3], BX ∥ BC [0], BX ∥ CX [5], LX ∥ EL [17] =(AR Deduction)> ∠(AC,CX) = ∠(AL,LX) [18]\n019. | ∠(AC,CX) = ∠(AL,LX) [18], A, C, X are not collinear [N14] =(r04 Congruent angles are in a cyclic)> ACLX are cyclic [19]\n020. | ACLX are cyclic [19] =(r03 Arc determines internal angles)> ∠(AL,AX) = ∠(CL,CX) [20]\n021. | ∠(AK,AX) = ∠(BK,BX) [4], ∠(AL,AX) = ∠(CL,CX) [20], BX ∥ CX [5] =(AR Deduction)> ∠(AK,BK) = ∠(AL,CL) [21]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove ∠(AB,BX) = ∠(AK,KX):\n| Premise ∠(AB,BC) = ∠(AK,FK) gives a linear equation with coefficients {AB: -1, AK: 1, BC: 1, FK: -1}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {AB: -1, AK: 1, BC: 1, FK: -1} + -1 x {BC: 1, BX: -1}\n|    = {AB: -1, AK: 1, FK: -1, BX: 1}\n| Premise FK ∥ KX gives a linear equation with coefficients {FK: 1, KX: -1}\n| Then {AB: -1, AK: 1, FK: -1, BX: 1} + 1 x {FK: 1, KX: -1}\n|    = {AB: -1, AK: 1, BX: 1, KX: -1}\nWe are left with a linear equation with coefficients {AB: -1, AK: 1, BX: 1, KX: -1} that gives ∠(AB,BX) = ∠(AK,KX)\n\n\n\n007. | Angle Chasing to prove BX ∥ BD:\n| Premise BC ∥ BD gives a linear equation with coefficients {BC: 1, BD: -1}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {BC: -1, BD: 1} + 1 x {BC: 1, BX: -1}\n|    = {BD: 1, BX: -1}\nWe are left with a linear equation with coefficients {BD: 1, BX: -1} that gives BX ∥ BD\n\n\n\n011. | Angle Chasing to prove ∠(DE,DX) = ∠(EF,FX):\n| Premise ∠(BD,DE) = ∠(FK,EF) gives a linear equation with coefficients {BD: -1, DE: 1, EF: -1, FK: 1}\n| Premise DX ∥ BD gives a linear equation with coefficients {BD: 1, DX: -1}\n| Then {BD: 1, DE: -1, EF: 1, FK: -1} + -1 x {BD: 1, DX: -1}\n|    = {DE: -1, EF: 1, FK: -1, DX: 1}\n| Premise FX ∥ FK gives a linear equation with coefficients {FK: 1, FX: -1}\n| Then {DE: -1, EF: 1, FK: -1, DX: 1} + 1 x {FK: 1, FX: -1}\n|    = {DE: -1, EF: 1, DX: 1, FX: -1}\nWe are left with a linear equation with coefficients {DE: -1, EF: 1, DX: 1, FX: -1} that gives ∠(DE,DX) = ∠(EF,FX)\n\n\n\n015. | Angle Chasing to prove EX ∥ EL:\n| Premise ∠(CD,DF) = ∠(EL,EF) gives a linear equation with coefficients {CD: -1, DF: 1, EF: -1, EL: 1}\n| Premise ∠(DF,DX) = ∠(EF,EX) gives a linear equation with coefficients {DF: -1, DX: 1, EF: 1, EX: -1}\n| Then {CD: -1, DF: 1, EF: -1, EL: 1} + 1 x {DF: -1, DX: 1, EF: 1, EX: -1}\n|    = {CD: -1, EL: 1, DX: 1, EX: -1}\n| Premise CD ∥ BD gives a linear equation with coefficients {BD: 1, CD: -1}\n| Then {CD: -1, EL: 1, DX: 1, EX: -1} + -1 x {BD: 1, CD: -1}\n|    = {EL: 1, DX: 1, EX: -1, BD: -1}\n| Premise DX ∥ BD gives a linear equation with coefficients {BD: 1, DX: -1}\n| Then {EL: 1, DX: 1, EX: -1, BD: -1} + 1 x {BD: 1, DX: -1}\n|    = {EL: 1, EX: -1}\nWe are left with a linear equation with coefficients {EL: 1, EX: -1} that gives EX ∥ EL\n\n\n\n018. | Angle Chasing to prove ∠(AC,CX) = ∠(AL,LX):\n| Premise ∠(AC,BC) = ∠(AL,EL) gives a linear equation with coefficients {AC: -1, AL: 1, BC: 1, EL: -1}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {AC: -1, AL: 1, BC: 1, EL: -1} + -1 x {BC: 1, BX: -1}\n|    = {AC: -1, AL: 1, EL: -1, BX: 1}\n| Premise BX ∥ CX gives a linear equation with coefficients {BX: 1, CX: -1}\n| Then {AC: -1, AL: 1, EL: -1, BX: 1} + -1 x {BX: 1, CX: -1}\n|    = {AC: -1, AL: 1, EL: -1, CX: 1}\n| Premise LX ∥ EL gives a linear equation with coefficients {EL: 1, LX: -1}\n| Then {AC: -1, AL: 1, EL: -1, CX: 1} + 1 x {EL: 1, LX: -1}\n|    = {AC: -1, AL: 1, CX: 1, LX: -1}\nWe are left with a linear equation with coefficients {AC: -1, AL: 1, CX: 1, LX: -1} that gives ∠(AC,CX) = ∠(AL,LX)\n\n\n\n021. | Angle Chasing to prove ∠(AK,BK) = ∠(AL,CL):\n| Premise ∠(AK,AX) = ∠(BK,BX) gives a linear equation with coefficients {AK: -1, AX: 1, BK: 1, BX: -1}\n| Premise ∠(AL,AX) = ∠(CL,CX) gives a linear equation with coefficients {AL: -1, AX: 1, CL: 1, CX: -1}\n| Then {AK: -1, AX: 1, BK: 1, BX: -1} + -1 x {AL: -1, AX: 1, CL: 1, CX: -1}\n|    = {AK: -1, BK: 1, BX: -1, AL: 1, CL: -1, CX: 1}\n| Premise BX ∥ CX gives a linear equation with coefficients {BX: 1, CX: -1}\n| Then {AK: -1, BK: 1, BX: -1, AL: 1, CL: -1, CX: 1} + 1 x {BX: 1, CX: -1}\n|    = {AK: -1, BK: 1, AL: 1, CL: -1}\nWe are left with a linear equation with coefficients {AK: -1, BK: 1, AL: 1, CL: -1} that gives ∠(AK,BK) = ∠(AL,CL)\n\nEnd of proof.",
+      "wall_time": 3.304,
+      "peak_memory_mb": 184.9,
+      "cpu_time": 2.98,
+      "depth": 0,
+      "rules_fired": {
+        "r82": 8,
+        "AR:angle": 6,
+        "r28": 2,
+        "r04": 3,
+        "r03": 3
+      },
+      "rules_in_proof": {
+        "r82": 8,
+        "AR:angle": 6,
+        "r04": 3,
+        "r03": 3,
+        "r28": 2
+      },
+      "tools_used": [
+        "ddar"
+      ],
+      "tool_calls": {
+        "ddar": 1
+      },
+      "aux": [],
+      "ddar_calls": 1,
+      "failure_reason": null,
+      "load_time": 2.761
+    },
+    "le_bc": {
+      "solved": true,
+      "proof": "# Problem setup:\n\n## Points\n\n- A(0.0730, 0.6482)\n- B(-0.1775, 0.0615)\n- C(-0.4961, 0.6617)\n- D(-0.3695, 0.4231)\n- E(-0.1847, 0.6543)\n- F(-0.0678, 0.3184)\n- K(0.3212, 0.2897)\n- L(-0.0915, 0.8666)\n- X(-0.3239, 0.3373)\n\n## Assumptions:\n\n[C0] : ∠(AB,BC) = ∠(AK,FK)\n[C1] : B, C, X are collinear\n[C2] : ∠(BD,DE) = ∠(FK,EF)\n[C3] : ∠(CD,DF) = ∠(EL,EF)\n[C4] : B, C, D are collinear\n[C5] : E, L, X are collinear\n[C6] : ∠(AC,BC) = ∠(AL,EL)\n\n## Numerical checks\n\n[N0] : B ≠ C\n[N1] : B ≠ X\n[N2] : C ≠ X\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : D ≠ X\n[N6] : E ≠ L\n[N7] : E ≠ X\n[N8] : L ≠ X\n[N9] : E, F, X are not collinear\n[N10] : F ≠ K\n[N11] : F ≠ X\n[N12] : K ≠ X\n[N13] : A, B, X are not collinear\n[N14] : A, C, X are not collinear\n\n\n# Goals\n\n∠(AK,BK) = ∠(AL,CL) : Proved [21]\n\n\n# Proof:\n\n000. | B, C, X are collinear [C1], B ≠ C [N0], B ≠ X [N1], C ≠ X [N2] =(r82 Parallel from collinear)> BX ∥ BC [0]\n001. | B, C, D are collinear [C4], B ≠ C [N0], B ≠ D [N3], C ≠ D [N4] =(r82 Parallel from collinear)> CD ∥ BD [1]\n002. | B, C, D are collinear [C4], B ≠ C [N0], B ≠ D [N3], C ≠ D [N4] =(r82 Parallel from collinear)> BC ∥ BD [2]\n003. | BC ∥ BD [2], BX ∥ BC [0] =(AR Deduction)> BX ∥ BD [3]\n004. | BX ∥ BD [3] =(r28 Overlapping parallels)> B, D, X are collinear [4]\n005. | B, D, X are collinear [4], B ≠ D [N3], B ≠ X [N1], D ≠ X [N5] =(r82 Parallel from collinear)> DX ∥ BD [5]\n006. | E, L, X are collinear [C5], E ≠ L [N6], E ≠ X [N7], L ≠ X [N8] =(r82 Parallel from collinear)> EX ∥ EL [6]\n007. | ∠(CD,DF) = ∠(EL,EF) [C3], CD ∥ BD [1], DX ∥ BD [5], EX ∥ EL [6] =(AR Deduction)> ∠(DF,DX) = ∠(EF,EX) [7]\n008. | ∠(DF,DX) = ∠(EF,EX) [7], E, F, X are not collinear [N9] =(r04 Congruent angles are in a cyclic)> DEFX are cyclic [8]\n009. | DEFX are cyclic [8] =(r03 Arc determines internal angles)> ∠(DE,EX) = ∠(DF,FX) [9]\n010. | ∠(BD,DE) = ∠(FK,EF) [C2], ∠(CD,DF) = ∠(EL,EF) [C3], ∠(DE,EX) = ∠(DF,FX) [9], CD ∥ BD [1], EX ∥ EL [6] =(AR Deduction)> FX ∥ FK [10]\n011. | FX ∥ FK [10] =(r28 Overlapping parallels)> F, K, X are collinear [11]\n012. | F, K, X are collinear [11], F ≠ K [N10], F ≠ X [N11], K ≠ X [N12] =(r82 Parallel from collinear)> FK ∥ KX [12]\n013. | ∠(AB,BC) = ∠(AK,FK) [C0], BX ∥ BC [0], FK ∥ KX [12] =(AR Deduction)> ∠(AB,BX) = ∠(AK,KX) [13]\n014. | ∠(AB,BX) = ∠(AK,KX) [13], A, B, X are not collinear [N13] =(r04 Congruent angles are in a cyclic)> ABKX are cyclic [14]\n015. | ABKX are cyclic [14] =(r03 Arc determines internal angles)> ∠(AK,AX) = ∠(BK,BX) [15]\n016. | B, C, X are collinear [C1], B ≠ C [N0], B ≠ X [N1], C ≠ X [N2] =(r82 Parallel from collinear)> BX ∥ CX [16]\n017. | E, L, X are collinear [C5], E ≠ L [N6], E ≠ X [N7], L ≠ X [N8] =(r82 Parallel from collinear)> LX ∥ EL [17]\n018. | ∠(AC,BC) = ∠(AL,EL) [C6], BX ∥ BC [0], BX ∥ CX [16], LX ∥ EL [17] =(AR Deduction)> ∠(AC,CX) = ∠(AL,LX) [18]\n019. | ∠(AC,CX) = ∠(AL,LX) [18], A, C, X are not collinear [N14] =(r04 Congruent angles are in a cyclic)> ACLX are cyclic [19]\n020. | ACLX are cyclic [19] =(r03 Arc determines internal angles)> ∠(AL,AX) = ∠(CL,CX) [20]\n021. | ∠(AK,AX) = ∠(BK,BX) [15], ∠(AL,AX) = ∠(CL,CX) [20], BX ∥ CX [16] =(AR Deduction)> ∠(AK,BK) = ∠(AL,CL) [21]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Angle Chasing to prove BX ∥ BD:\n| Premise BC ∥ BD gives a linear equation with coefficients {BC: 1, BD: -1}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {BC: -1, BD: 1} + 1 x {BC: 1, BX: -1}\n|    = {BD: 1, BX: -1}\nWe are left with a linear equation with coefficients {BD: 1, BX: -1} that gives BX ∥ BD\n\n\n\n007. | Angle Chasing to prove ∠(DF,DX) = ∠(EF,EX):\n| Premise ∠(CD,DF) = ∠(EL,EF) gives a linear equation with coefficients {CD: -1, DF: 1, EF: -1, EL: 1}\n| Premise CD ∥ BD gives a linear equation with coefficients {BD: 1, CD: -1}\n| Then {CD: 1, DF: -1, EF: 1, EL: -1} + 1 x {BD: 1, CD: -1}\n|    = {DF: -1, EF: 1, EL: -1, BD: 1}\n| Premise DX ∥ BD gives a linear equation with coefficients {BD: 1, DX: -1}\n| Then {DF: -1, EF: 1, EL: -1, BD: 1} + -1 x {BD: 1, DX: -1}\n|    = {DF: -1, EF: 1, EL: -1, DX: 1}\n| Premise EX ∥ EL gives a linear equation with coefficients {EL: 1, EX: -1}\n| Then {DF: -1, EF: 1, EL: -1, DX: 1} + 1 x {EL: 1, EX: -1}\n|    = {DF: -1, EF: 1, DX: 1, EX: -1}\nWe are left with a linear equation with coefficients {DF: -1, EF: 1, DX: 1, EX: -1} that gives ∠(DF,DX) = ∠(EF,EX)\n\n\n\n010. | Angle Chasing to prove FX ∥ FK:\n| Premise ∠(BD,DE) = ∠(FK,EF) gives a linear equation with coefficients {BD: -1, DE: 1, EF: -1, FK: 1}\n| Premise ∠(CD,DF) = ∠(EL,EF) gives a linear equation with coefficients {CD: -1, DF: 1, EF: -1, EL: 1}\n| Then {BD: -1, DE: 1, EF: -1, FK: 1} + -1 x {CD: -1, DF: 1, EF: -1, EL: 1}\n|    = {BD: -1, DE: 1, FK: 1, CD: 1, DF: -1, EL: -1}\n| Premise ∠(DE,EX) = ∠(DF,FX) gives a linear equation with coefficients {DE: -1, DF: 1, EX: 1, FX: -1}\n| Then {BD: -1, DE: 1, FK: 1, CD: 1, DF: -1, EL: -1} + 1 x {DE: -1, DF: 1, EX: 1, FX: -1}\n|    = {BD: -1, FK: 1, CD: 1, EL: -1, EX: 1, FX: -1}\n| Premise CD ∥ BD gives a linear equation with coefficients {BD: 1, CD: -1}\n| Then {BD: -1, FK: 1, CD: 1, EL: -1, EX: 1, FX: -1} + 1 x {BD: 1, CD: -1}\n|    = {FK: 1, EL: -1, EX: 1, FX: -1}\n| Premise EX ∥ EL gives a linear equation with coefficients {EL: 1, EX: -1}\n| Then {FK: 1, EL: -1, EX: 1, FX: -1} + 1 x {EL: 1, EX: -1}\n|    = {FK: 1, FX: -1}\nWe are left with a linear equation with coefficients {FK: 1, FX: -1} that gives FX ∥ FK\n\n\n\n013. | Angle Chasing to prove ∠(AB,BX) = ∠(AK,KX):\n| Premise ∠(AB,BC) = ∠(AK,FK) gives a linear equation with coefficients {AB: -1, AK: 1, BC: 1, FK: -1}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {AB: -1, AK: 1, BC: 1, FK: -1} + -1 x {BC: 1, BX: -1}\n|    = {AB: -1, AK: 1, FK: -1, BX: 1}\n| Premise FK ∥ KX gives a linear equation with coefficients {FK: 1, KX: -1}\n| Then {AB: -1, AK: 1, FK: -1, BX: 1} + 1 x {FK: 1, KX: -1}\n|    = {AB: -1, AK: 1, BX: 1, KX: -1}\nWe are left with a linear equation with coefficients {AB: -1, AK: 1, BX: 1, KX: -1} that gives ∠(AB,BX) = ∠(AK,KX)\n\n\n\n018. | Angle Chasing to prove ∠(AC,CX) = ∠(AL,LX):\n| Premise ∠(AC,BC) = ∠(AL,EL) gives a linear equation with coefficients {AC: -1, AL: 1, BC: 1, EL: -1}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {AC: -1, AL: 1, BC: 1, EL: -1} + -1 x {BC: 1, BX: -1}\n|    = {AC: -1, AL: 1, EL: -1, BX: 1}\n| Premise BX ∥ CX gives a linear equation with coefficients {BX: 1, CX: -1}\n| Then {AC: -1, AL: 1, EL: -1, BX: 1} + -1 x {BX: 1, CX: -1}\n|    = {AC: -1, AL: 1, EL: -1, CX: 1}\n| Premise LX ∥ EL gives a linear equation with coefficients {EL: 1, LX: -1}\n| Then {AC: -1, AL: 1, EL: -1, CX: 1} + 1 x {EL: 1, LX: -1}\n|    = {AC: -1, AL: 1, CX: 1, LX: -1}\nWe are left with a linear equation with coefficients {AC: -1, AL: 1, CX: 1, LX: -1} that gives ∠(AC,CX) = ∠(AL,LX)\n\n\n\n021. | Angle Chasing to prove ∠(AK,BK) = ∠(AL,CL):\n| Premise ∠(AK,AX) = ∠(BK,BX) gives a linear equation with coefficients {AK: -1, AX: 1, BK: 1, BX: -1}\n| Premise ∠(AL,AX) = ∠(CL,CX) gives a linear equation with coefficients {AL: -1, AX: 1, CL: 1, CX: -1}\n| Then {AK: -1, AX: 1, BK: 1, BX: -1} + -1 x {AL: -1, AX: 1, CL: 1, CX: -1}\n|    = {AK: -1, BK: 1, BX: -1, AL: 1, CL: -1, CX: 1}\n| Premise BX ∥ CX gives a linear equation with coefficients {BX: 1, CX: -1}\n| Then {AK: -1, BK: 1, BX: -1, AL: 1, CL: -1, CX: 1} + 1 x {BX: 1, CX: -1}\n|    = {AK: -1, BK: 1, AL: 1, CL: -1}\nWe are left with a linear equation with coefficients {AK: -1, BK: 1, AL: 1, CL: -1} that gives ∠(AK,BK) = ∠(AL,CL)\n\nEnd of proof.",
+      "wall_time": 2.931,
+      "peak_memory_mb": 184.9,
+      "cpu_time": 2.85,
+      "depth": 0,
+      "rules_fired": {
+        "r82": 8,
+        "AR:angle": 6,
+        "r28": 2,
+        "r04": 3,
+        "r03": 3
+      },
+      "rules_in_proof": {
+        "r82": 8,
+        "AR:angle": 6,
+        "r28": 2,
+        "r04": 3,
+        "r03": 3
+      },
+      "tools_used": [
+        "ddar"
+      ],
+      "tool_calls": {
+        "ddar": 1
+      },
+      "aux": [],
+      "ddar_calls": 1,
+      "failure_reason": null,
+      "load_time": 2.36
+    }
+  },
+  "replays": {
+    "kf_bc": {
+      "solved": true,
+      "proof": "# Problem setup:\n\n## Points\n\n- A(0.0730, 0.6482)\n- B(-0.1775, 0.0615)\n- C(-0.4961, 0.6617)\n- D(-0.3695, 0.4231)\n- E(-0.1847, 0.6543)\n- F(-0.0678, 0.3184)\n- K(0.3212, 0.2897)\n- L(-0.0915, 0.8666)\n- X(-0.3239, 0.3373)\n\n## Assumptions:\n\n[C0] : ∠(AB,BC) = ∠(AK,FK)\n[C1] : B, C, X are collinear\n[C2] : F, K, X are collinear\n[C3] : ∠(AC,BC) = ∠(AL,EL)\n[C4] : ∠(CD,DF) = ∠(EL,EF)\n[C5] : ∠(BD,DE) = ∠(FK,EF)\n[C6] : B, C, D are collinear\n\n## Numerical checks\n\n[N0] : B ≠ C\n[N1] : B ≠ X\n[N2] : C ≠ X\n[N3] : F ≠ K\n[N4] : F ≠ X\n[N5] : K ≠ X\n[N6] : A, B, X are not collinear\n[N7] : B ≠ D\n[N8] : C ≠ D\n[N9] : D ≠ X\n[N10] : D, E, X are not collinear\n[N11] : E ≠ L\n[N12] : E ≠ X\n[N13] : L ≠ X\n[N14] : A, C, X are not collinear\n\n\n# Goals\n\n∠(AK,BK) = ∠(AL,CL) : Proved [21]\n\n\n# Proof:\n\n000. | B, C, X are collinear [C1], B ≠ C [N0], B ≠ X [N1], C ≠ X [N2] =(r82 Parallel from collinear)> BX ∥ BC [0]\n001. | F, K, X are collinear [C2], F ≠ K [N3], F ≠ X [N4], K ≠ X [N5] =(r82 Parallel from collinear)> FK ∥ KX [1]\n002. | ∠(AB,BC) = ∠(AK,FK) [C0], BX ∥ BC [0], FK ∥ KX [1] =(AR Deduction)> ∠(AB,BX) = ∠(AK,KX) [2]\n003. | ∠(AB,BX) = ∠(AK,KX) [2], A, B, X are not collinear [N6] =(r04 Congruent angles are in a cyclic)> ABKX are cyclic [3]\n004. | ABKX are cyclic [3] =(r03 Arc determines internal angles)> ∠(AK,AX) = ∠(BK,BX) [4]\n005. | B, C, X are collinear [C1], B ≠ C [N0], B ≠ X [N1], C ≠ X [N2] =(r82 Parallel from collinear)> BX ∥ CX [5]\n006. | B, C, D are collinear [C6], B ≠ C [N0], B ≠ D [N7], C ≠ D [N8] =(r82 Parallel from collinear)> BC ∥ BD [6]\n007. | BC ∥ BD [6], BX ∥ BC [0] =(AR Deduction)> BX ∥ BD [7]\n008. | BX ∥ BD [7] =(r28 Overlapping parallels)> B, D, X are collinear [8]\n009. | B, D, X are collinear [8], B ≠ D [N7], B ≠ X [N1], D ≠ X [N9] =(r82 Parallel from collinear)> DX ∥ BD [9]\n010. | F, K, X are collinear [C2], F ≠ K [N3], F ≠ X [N4], K ≠ X [N5] =(r82 Parallel from collinear)> FX ∥ FK [10]\n011. | ∠(BD,DE) = ∠(FK,EF) [C5], DX ∥ BD [9], FX ∥ FK [10] =(AR Deduction)> ∠(DE,DX) = ∠(EF,FX) [11]\n012. | ∠(DE,DX) = ∠(EF,FX) [11], D, E, X are not collinear [N10] =(r04 Congruent angles are in a cyclic)> DEFX are cyclic [12]\n013. | DEFX are cyclic [12] =(r03 Arc determines internal angles)> ∠(DF,DX) = ∠(EF,EX) [13]\n014. | B, C, D are collinear [C6], B ≠ C [N0], B ≠ D [N7], C ≠ D [N8] =(r82 Parallel from collinear)> CD ∥ BD [14]\n015. | ∠(CD,DF) = ∠(EL,EF) [C4], ∠(DF,DX) = ∠(EF,EX) [13], CD ∥ BD [14], DX ∥ BD [9] =(AR Deduction)> EX ∥ EL [15]\n016. | EX ∥ EL [15] =(r28 Overlapping parallels)> E, L, X are collinear [16]\n017. | E, L, X are collinear [16], E ≠ L [N11], E ≠ X [N12], L ≠ X [N13] =(r82 Parallel from collinear)> LX ∥ EL [17]\n018. | ∠(AC,BC) = ∠(AL,EL) [C3], BX ∥ BC [0], BX ∥ CX [5], LX ∥ EL [17] =(AR Deduction)> ∠(AC,CX) = ∠(AL,LX) [18]\n019. | ∠(AC,CX) = ∠(AL,LX) [18], A, C, X are not collinear [N14] =(r04 Congruent angles are in a cyclic)> ACLX are cyclic [19]\n020. | ACLX are cyclic [19] =(r03 Arc determines internal angles)> ∠(AL,AX) = ∠(CL,CX) [20]\n021. | ∠(AK,AX) = ∠(BK,BX) [4], ∠(AL,AX) = ∠(CL,CX) [20], BX ∥ CX [5] =(AR Deduction)> ∠(AK,BK) = ∠(AL,CL) [21]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove ∠(AB,BX) = ∠(AK,KX):\n| Premise ∠(AB,BC) = ∠(AK,FK) gives a linear equation with coefficients {AB: -1, AK: 1, BC: 1, FK: -1}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {AB: -1, AK: 1, BC: 1, FK: -1} + -1 x {BC: 1, BX: -1}\n|    = {AB: -1, AK: 1, FK: -1, BX: 1}\n| Premise FK ∥ KX gives a linear equation with coefficients {FK: 1, KX: -1}\n| Then {AB: -1, AK: 1, FK: -1, BX: 1} + 1 x {FK: 1, KX: -1}\n|    = {AB: -1, AK: 1, BX: 1, KX: -1}\nWe are left with a linear equation with coefficients {AB: -1, AK: 1, BX: 1, KX: -1} that gives ∠(AB,BX) = ∠(AK,KX)\n\n\n\n007. | Angle Chasing to prove BX ∥ BD:\n| Premise BC ∥ BD gives a linear equation with coefficients {BC: 1, BD: -1}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {BC: -1, BD: 1} + 1 x {BC: 1, BX: -1}\n|    = {BD: 1, BX: -1}\nWe are left with a linear equation with coefficients {BD: 1, BX: -1} that gives BX ∥ BD\n\n\n\n011. | Angle Chasing to prove ∠(DE,DX) = ∠(EF,FX):\n| Premise ∠(BD,DE) = ∠(FK,EF) gives a linear equation with coefficients {BD: -1, DE: 1, EF: -1, FK: 1}\n| Premise DX ∥ BD gives a linear equation with coefficients {BD: 1, DX: -1}\n| Then {BD: 1, DE: -1, EF: 1, FK: -1} + -1 x {BD: 1, DX: -1}\n|    = {DE: -1, EF: 1, FK: -1, DX: 1}\n| Premise FX ∥ FK gives a linear equation with coefficients {FK: 1, FX: -1}\n| Then {DE: -1, EF: 1, FK: -1, DX: 1} + 1 x {FK: 1, FX: -1}\n|    = {DE: -1, EF: 1, DX: 1, FX: -1}\nWe are left with a linear equation with coefficients {DE: -1, EF: 1, DX: 1, FX: -1} that gives ∠(DE,DX) = ∠(EF,FX)\n\n\n\n015. | Angle Chasing to prove EX ∥ EL:\n| Premise ∠(CD,DF) = ∠(EL,EF) gives a linear equation with coefficients {CD: -1, DF: 1, EF: -1, EL: 1}\n| Premise ∠(DF,DX) = ∠(EF,EX) gives a linear equation with coefficients {DF: -1, DX: 1, EF: 1, EX: -1}\n| Then {CD: -1, DF: 1, EF: -1, EL: 1} + 1 x {DF: -1, DX: 1, EF: 1, EX: -1}\n|    = {CD: -1, EL: 1, DX: 1, EX: -1}\n| Premise CD ∥ BD gives a linear equation with coefficients {BD: 1, CD: -1}\n| Then {CD: -1, EL: 1, DX: 1, EX: -1} + -1 x {BD: 1, CD: -1}\n|    = {EL: 1, DX: 1, EX: -1, BD: -1}\n| Premise DX ∥ BD gives a linear equation with coefficients {BD: 1, DX: -1}\n| Then {EL: 1, DX: 1, EX: -1, BD: -1} + 1 x {BD: 1, DX: -1}\n|    = {EL: 1, EX: -1}\nWe are left with a linear equation with coefficients {EL: 1, EX: -1} that gives EX ∥ EL\n\n\n\n018. | Angle Chasing to prove ∠(AC,CX) = ∠(AL,LX):\n| Premise ∠(AC,BC) = ∠(AL,EL) gives a linear equation with coefficients {AC: -1, AL: 1, BC: 1, EL: -1}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {AC: -1, AL: 1, BC: 1, EL: -1} + -1 x {BC: 1, BX: -1}\n|    = {AC: -1, AL: 1, EL: -1, BX: 1}\n| Premise BX ∥ CX gives a linear equation with coefficients {BX: 1, CX: -1}\n| Then {AC: -1, AL: 1, EL: -1, BX: 1} + -1 x {BX: 1, CX: -1}\n|    = {AC: -1, AL: 1, EL: -1, CX: 1}\n| Premise LX ∥ EL gives a linear equation with coefficients {EL: 1, LX: -1}\n| Then {AC: -1, AL: 1, EL: -1, CX: 1} + 1 x {EL: 1, LX: -1}\n|    = {AC: -1, AL: 1, CX: 1, LX: -1}\nWe are left with a linear equation with coefficients {AC: -1, AL: 1, CX: 1, LX: -1} that gives ∠(AC,CX) = ∠(AL,LX)\n\n\n\n021. | Angle Chasing to prove ∠(AK,BK) = ∠(AL,CL):\n| Premise ∠(AK,AX) = ∠(BK,BX) gives a linear equation with coefficients {AK: -1, AX: 1, BK: 1, BX: -1}\n| Premise ∠(AL,AX) = ∠(CL,CX) gives a linear equation with coefficients {AL: -1, AX: 1, CL: 1, CX: -1}\n| Then {AK: -1, AX: 1, BK: 1, BX: -1} + -1 x {AL: -1, AX: 1, CL: 1, CX: -1}\n|    = {AK: -1, BK: 1, BX: -1, AL: 1, CL: -1, CX: 1}\n| Premise BX ∥ CX gives a linear equation with coefficients {BX: 1, CX: -1}\n| Then {AK: -1, BK: 1, BX: -1, AL: 1, CL: -1, CX: 1} + 1 x {BX: 1, CX: -1}\n|    = {AK: -1, BK: 1, AL: 1, CL: -1}\nWe are left with a linear equation with coefficients {AK: -1, BK: 1, AL: 1, CL: -1} that gives ∠(AK,BK) = ∠(AL,CL)\n\nEnd of proof.",
+      "wall_time": 2.985,
+      "peak_memory_mb": 184.9,
+      "cpu_time": 2.92,
+      "depth": 0,
+      "rules_fired": {
+        "r82": 8,
+        "AR:angle": 6,
+        "r28": 2,
+        "r04": 3,
+        "r03": 3
+      },
+      "rules_in_proof": {
+        "r82": 8,
+        "AR:angle": 6,
+        "r04": 3,
+        "r03": 3,
+        "r28": 2
+      },
+      "tools_used": [
+        "ddar"
+      ],
+      "tool_calls": {
+        "ddar": 1
+      },
+      "aux": [],
+      "ddar_calls": 1,
+      "failure_reason": null,
+      "load_time": 2.449
+    },
+    "le_bc": {
+      "solved": true,
+      "proof": "# Problem setup:\n\n## Points\n\n- A(0.0730, 0.6482)\n- B(-0.1775, 0.0615)\n- C(-0.4961, 0.6617)\n- D(-0.3695, 0.4231)\n- E(-0.1847, 0.6543)\n- F(-0.0678, 0.3184)\n- K(0.3212, 0.2897)\n- L(-0.0915, 0.8666)\n- X(-0.3239, 0.3373)\n\n## Assumptions:\n\n[C0] : ∠(AB,BC) = ∠(AK,FK)\n[C1] : B, C, X are collinear\n[C2] : ∠(BD,DE) = ∠(FK,EF)\n[C3] : ∠(CD,DF) = ∠(EL,EF)\n[C4] : B, C, D are collinear\n[C5] : E, L, X are collinear\n[C6] : ∠(AC,BC) = ∠(AL,EL)\n\n## Numerical checks\n\n[N0] : B ≠ C\n[N1] : B ≠ X\n[N2] : C ≠ X\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : D ≠ X\n[N6] : E ≠ L\n[N7] : E ≠ X\n[N8] : L ≠ X\n[N9] : E, F, X are not collinear\n[N10] : F ≠ K\n[N11] : F ≠ X\n[N12] : K ≠ X\n[N13] : A, B, X are not collinear\n[N14] : A, C, X are not collinear\n\n\n# Goals\n\n∠(AK,BK) = ∠(AL,CL) : Proved [21]\n\n\n# Proof:\n\n000. | B, C, X are collinear [C1], B ≠ C [N0], B ≠ X [N1], C ≠ X [N2] =(r82 Parallel from collinear)> BX ∥ BC [0]\n001. | B, C, D are collinear [C4], B ≠ C [N0], B ≠ D [N3], C ≠ D [N4] =(r82 Parallel from collinear)> CD ∥ BD [1]\n002. | B, C, D are collinear [C4], B ≠ C [N0], B ≠ D [N3], C ≠ D [N4] =(r82 Parallel from collinear)> BC ∥ BD [2]\n003. | BC ∥ BD [2], BX ∥ BC [0] =(AR Deduction)> BX ∥ BD [3]\n004. | BX ∥ BD [3] =(r28 Overlapping parallels)> B, D, X are collinear [4]\n005. | B, D, X are collinear [4], B ≠ D [N3], B ≠ X [N1], D ≠ X [N5] =(r82 Parallel from collinear)> DX ∥ BD [5]\n006. | E, L, X are collinear [C5], E ≠ L [N6], E ≠ X [N7], L ≠ X [N8] =(r82 Parallel from collinear)> EX ∥ EL [6]\n007. | ∠(CD,DF) = ∠(EL,EF) [C3], CD ∥ BD [1], DX ∥ BD [5], EX ∥ EL [6] =(AR Deduction)> ∠(DF,DX) = ∠(EF,EX) [7]\n008. | ∠(DF,DX) = ∠(EF,EX) [7], E, F, X are not collinear [N9] =(r04 Congruent angles are in a cyclic)> DEFX are cyclic [8]\n009. | DEFX are cyclic [8] =(r03 Arc determines internal angles)> ∠(DE,EX) = ∠(DF,FX) [9]\n010. | ∠(BD,DE) = ∠(FK,EF) [C2], ∠(CD,DF) = ∠(EL,EF) [C3], ∠(DE,EX) = ∠(DF,FX) [9], CD ∥ BD [1], EX ∥ EL [6] =(AR Deduction)> FX ∥ FK [10]\n011. | FX ∥ FK [10] =(r28 Overlapping parallels)> F, K, X are collinear [11]\n012. | F, K, X are collinear [11], F ≠ K [N10], F ≠ X [N11], K ≠ X [N12] =(r82 Parallel from collinear)> FK ∥ KX [12]\n013. | ∠(AB,BC) = ∠(AK,FK) [C0], BX ∥ BC [0], FK ∥ KX [12] =(AR Deduction)> ∠(AB,BX) = ∠(AK,KX) [13]\n014. | ∠(AB,BX) = ∠(AK,KX) [13], A, B, X are not collinear [N13] =(r04 Congruent angles are in a cyclic)> ABKX are cyclic [14]\n015. | ABKX are cyclic [14] =(r03 Arc determines internal angles)> ∠(AK,AX) = ∠(BK,BX) [15]\n016. | B, C, X are collinear [C1], B ≠ C [N0], B ≠ X [N1], C ≠ X [N2] =(r82 Parallel from collinear)> BX ∥ CX [16]\n017. | E, L, X are collinear [C5], E ≠ L [N6], E ≠ X [N7], L ≠ X [N8] =(r82 Parallel from collinear)> LX ∥ EL [17]\n018. | ∠(AC,BC) = ∠(AL,EL) [C6], BX ∥ BC [0], BX ∥ CX [16], LX ∥ EL [17] =(AR Deduction)> ∠(AC,CX) = ∠(AL,LX) [18]\n019. | ∠(AC,CX) = ∠(AL,LX) [18], A, C, X are not collinear [N14] =(r04 Congruent angles are in a cyclic)> ACLX are cyclic [19]\n020. | ACLX are cyclic [19] =(r03 Arc determines internal angles)> ∠(AL,AX) = ∠(CL,CX) [20]\n021. | ∠(AK,AX) = ∠(BK,BX) [15], ∠(AL,AX) = ∠(CL,CX) [20], BX ∥ CX [16] =(AR Deduction)> ∠(AK,BK) = ∠(AL,CL) [21]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Angle Chasing to prove BX ∥ BD:\n| Premise BC ∥ BD gives a linear equation with coefficients {BC: 1, BD: -1}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {BC: -1, BD: 1} + 1 x {BC: 1, BX: -1}\n|    = {BD: 1, BX: -1}\nWe are left with a linear equation with coefficients {BD: 1, BX: -1} that gives BX ∥ BD\n\n\n\n007. | Angle Chasing to prove ∠(DF,DX) = ∠(EF,EX):\n| Premise ∠(CD,DF) = ∠(EL,EF) gives a linear equation with coefficients {CD: -1, DF: 1, EF: -1, EL: 1}\n| Premise CD ∥ BD gives a linear equation with coefficients {BD: 1, CD: -1}\n| Then {CD: 1, DF: -1, EF: 1, EL: -1} + 1 x {BD: 1, CD: -1}\n|    = {DF: -1, EF: 1, EL: -1, BD: 1}\n| Premise DX ∥ BD gives a linear equation with coefficients {BD: 1, DX: -1}\n| Then {DF: -1, EF: 1, EL: -1, BD: 1} + -1 x {BD: 1, DX: -1}\n|    = {DF: -1, EF: 1, EL: -1, DX: 1}\n| Premise EX ∥ EL gives a linear equation with coefficients {EL: 1, EX: -1}\n| Then {DF: -1, EF: 1, EL: -1, DX: 1} + 1 x {EL: 1, EX: -1}\n|    = {DF: -1, EF: 1, DX: 1, EX: -1}\nWe are left with a linear equation with coefficients {DF: -1, EF: 1, DX: 1, EX: -1} that gives ∠(DF,DX) = ∠(EF,EX)\n\n\n\n010. | Angle Chasing to prove FX ∥ FK:\n| Premise ∠(BD,DE) = ∠(FK,EF) gives a linear equation with coefficients {BD: -1, DE: 1, EF: -1, FK: 1}\n| Premise ∠(CD,DF) = ∠(EL,EF) gives a linear equation with coefficients {CD: -1, DF: 1, EF: -1, EL: 1}\n| Then {BD: -1, DE: 1, EF: -1, FK: 1} + -1 x {CD: -1, DF: 1, EF: -1, EL: 1}\n|    = {BD: -1, DE: 1, FK: 1, CD: 1, DF: -1, EL: -1}\n| Premise ∠(DE,EX) = ∠(DF,FX) gives a linear equation with coefficients {DE: -1, DF: 1, EX: 1, FX: -1}\n| Then {BD: -1, DE: 1, FK: 1, CD: 1, DF: -1, EL: -1} + 1 x {DE: -1, DF: 1, EX: 1, FX: -1}\n|    = {BD: -1, FK: 1, CD: 1, EL: -1, EX: 1, FX: -1}\n| Premise CD ∥ BD gives a linear equation with coefficients {BD: 1, CD: -1}\n| Then {BD: -1, FK: 1, CD: 1, EL: -1, EX: 1, FX: -1} + 1 x {BD: 1, CD: -1}\n|    = {FK: 1, EL: -1, EX: 1, FX: -1}\n| Premise EX ∥ EL gives a linear equation with coefficients {EL: 1, EX: -1}\n| Then {FK: 1, EL: -1, EX: 1, FX: -1} + 1 x {EL: 1, EX: -1}\n|    = {FK: 1, FX: -1}\nWe are left with a linear equation with coefficients {FK: 1, FX: -1} that gives FX ∥ FK\n\n\n\n013. | Angle Chasing to prove ∠(AB,BX) = ∠(AK,KX):\n| Premise ∠(AB,BC) = ∠(AK,FK) gives a linear equation with coefficients {AB: -1, AK: 1, BC: 1, FK: -1}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {AB: -1, AK: 1, BC: 1, FK: -1} + -1 x {BC: 1, BX: -1}\n|    = {AB: -1, AK: 1, FK: -1, BX: 1}\n| Premise FK ∥ KX gives a linear equation with coefficients {FK: 1, KX: -1}\n| Then {AB: -1, AK: 1, FK: -1, BX: 1} + 1 x {FK: 1, KX: -1}\n|    = {AB: -1, AK: 1, BX: 1, KX: -1}\nWe are left with a linear equation with coefficients {AB: -1, AK: 1, BX: 1, KX: -1} that gives ∠(AB,BX) = ∠(AK,KX)\n\n\n\n018. | Angle Chasing to prove ∠(AC,CX) = ∠(AL,LX):\n| Premise ∠(AC,BC) = ∠(AL,EL) gives a linear equation with coefficients {AC: -1, AL: 1, BC: 1, EL: -1}\n| Premise BX ∥ BC gives a linear equation with coefficients {BC: 1, BX: -1}\n| Then {AC: -1, AL: 1, BC: 1, EL: -1} + -1 x {BC: 1, BX: -1}\n|    = {AC: -1, AL: 1, EL: -1, BX: 1}\n| Premise BX ∥ CX gives a linear equation with coefficients {BX: 1, CX: -1}\n| Then {AC: -1, AL: 1, EL: -1, BX: 1} + -1 x {BX: 1, CX: -1}\n|    = {AC: -1, AL: 1, EL: -1, CX: 1}\n| Premise LX ∥ EL gives a linear equation with coefficients {EL: 1, LX: -1}\n| Then {AC: -1, AL: 1, EL: -1, CX: 1} + 1 x {EL: 1, LX: -1}\n|    = {AC: -1, AL: 1, CX: 1, LX: -1}\nWe are left with a linear equation with coefficients {AC: -1, AL: 1, CX: 1, LX: -1} that gives ∠(AC,CX) = ∠(AL,LX)\n\n\n\n021. | Angle Chasing to prove ∠(AK,BK) = ∠(AL,CL):\n| Premise ∠(AK,AX) = ∠(BK,BX) gives a linear equation with coefficients {AK: -1, AX: 1, BK: 1, BX: -1}\n| Premise ∠(AL,AX) = ∠(CL,CX) gives a linear equation with coefficients {AL: -1, AX: 1, CL: 1, CX: -1}\n| Then {AK: -1, AX: 1, BK: 1, BX: -1} + -1 x {AL: -1, AX: 1, CL: 1, CX: -1}\n|    = {AK: -1, BK: 1, BX: -1, AL: 1, CL: -1, CX: 1}\n| Premise BX ∥ CX gives a linear equation with coefficients {BX: 1, CX: -1}\n| Then {AK: -1, BK: 1, BX: -1, AL: 1, CL: -1, CX: 1} + 1 x {BX: 1, CX: -1}\n|    = {AK: -1, BK: 1, AL: 1, CL: -1}\nWe are left with a linear equation with coefficients {AK: -1, BK: 1, AL: 1, CL: -1} that gives ∠(AK,BK) = ∠(AL,CL)\n\nEnd of proof.",
+      "wall_time": 3.037,
+      "peak_memory_mb": 184.9,
+      "cpu_time": 2.96,
+      "depth": 0,
+      "rules_fired": {
+        "r82": 8,
+        "AR:angle": 6,
+        "r28": 2,
+        "r04": 3,
+        "r03": 3
+      },
+      "rules_in_proof": {
+        "r82": 8,
+        "AR:angle": 6,
+        "r28": 2,
+        "r04": 3,
+        "r03": 3
+      },
+      "tools_used": [
+        "ddar"
+      ],
+      "tool_calls": {
+        "ddar": 1
+      },
+      "aux": [],
+      "ddar_calls": 1,
+      "failure_reason": null,
+      "load_time": 2.475
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "runtime": {
+    "cpu_affinity": [
+      11
+    ],
+    "python": "3.12.1",
+    "newclid": "3.0.1",
+    "py_yuclid": "3.0.0",
+    "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "sympy": "1.14.0",
+    "pydantic": "2.14.3"
+  },
+  "budget": {
+    "time_s": 60,
+    "memory_mb": 2048,
+    "cpu_s": 0.0,
+    "load_s": 30
+  },
+  "configurations": {
+    "deduction": {
+      "tools": {
+        "ddar": {
+          "enabled": true,
+          "options": {
+            "config": "ddar/configs/yuclid.json",
+            "seed": 0
+          }
+        },
+        "transformer": {
+          "enabled": false
+        },
+        "heuristics": {
+          "enabled": false
+        }
+      },
+      "proposer_order": [],
+      "search": {
+        "max_depth": 0
+      },
+      "strict_tools": true
+    },
+    "heuristics": {
+      "tools": {
+        "ddar": {
+          "enabled": true,
+          "options": {
+            "config": "ddar/configs/yuclid.json",
+            "seed": 0
+          }
+        },
+        "transformer": {
+          "enabled": false
+        },
+        "heuristics": {
+          "enabled": true,
+          "options": {
+            "kinds": [
+              "midpoint",
+              "circumcenter",
+              "foot"
+            ],
+            "max_candidates": 8
+          }
+        }
+      },
+      "proposer_order": [
+        "heuristics"
+      ],
+      "search": {
+        "max_depth": 1,
+        "branching": 4,
+        "max_frontier": 4,
+        "max_ddar_calls": 5
+      },
+      "strict_tools": true
+    },
+    "mid": {
+      "tools": {
+        "ddar": {
+          "enabled": true,
+          "options": {
+            "config": "ddar/configs/yuclid.json",
+            "seed": 0
+          }
+        },
+        "transformer": {
+          "enabled": true,
+          "options": {
+            "checkpoint": "geo-lm/runs/mid/best.pt",
+            "beam_size": 4,
+            "max_candidates": 4,
+            "max_new_tokens": 64
+          }
+        },
+        "heuristics": {
+          "enabled": false
+        }
+      },
+      "proposer_order": [
+        "transformer"
+      ],
+      "search": {
+        "max_depth": 1,
+        "branching": 4,
+        "max_frontier": 4,
+        "max_ddar_calls": 5
+      },
+      "strict_tools": true
+    }
+  },
+  "cases": {
+    "latvia/national/1984-85_35/extra/grade08-09/p4": "a b c d = quadrangle a b c d; b1 = midpoint b1 a c; c1 = midpoint c1 b d; o = on_line o b b1, on_line o c c1; p = mirror p b a; q = mirror q b o; r = mirror r c d; s = mirror s c o; e = on_line e p q, on_line e r s; e1 = midpoint e1 d a ? coll e e1 o",
+    "latvia/national/1988-89_39/grade08/p3": "a b c = triangle a b c; d = on_tline d b a c; m = midpoint m a b; n = midpoint n a d; x = on_tline x m c d, on_tline x n b c ? coll x a c",
+    "latvia/national/1992-93_43/extra/grade11/p1": "a b c = acute_triangle a b c; i = incenter i a b c; o = circle o a b c; d = reflect d c b i; e = reflect e b c i; w = circle w a d e ? cong w a o i",
+    "latvia/national/2021-22_72/grade11/p2": "a b = segment a b; m = midpoint m a b; o = free o; d = on_circle d o a; e = midpoint e o d; f = midpoint f d b; n = on_circle n o m, on_circle n e f; c = mirror c d n ? cong a b c d",
+    "latvia/national/2022-23_73/grade11/p3": "a b c d = iso_trapezoid a b c d; x = on_line x a c, on_line x b d; m = midpoint m a d; y = on_pline y x a b, on_line y a d ? cyclic b c m y",
+    "latvia/open/2008-09_36/grade11/p4": "a b c d = quadrangle a b c d; k = shift k a c d; f = on_circle f a k; h = shift h f c b; g = shift g d a b; e = on_circle e d g, on_circle e f h; a1 = midpoint a1 a c; b1 = midpoint b1 b d; c1 = midpoint c1 c e; d1 = midpoint d1 d f; e1 = midpoint e1 e a; f1 = midpoint f1 f b; x = on_line x a1 d1, on_line x b1 e1 ? coll x c1 f1",
+    "latvia/school/2007-08_58/grade11/p3": "a b c = triangle a b c; d = on_pline d a b c; k = on_line k a c, on_line k b d; e = on_line e a b, on_pline e k b c; h = foot h d c e ? cong a h a d",
+    "latvia/tst/2021_bw/p10": "m = free m; x = free x; y = mirror y x m; a = on_circle a m x; b = on_line b x m; c = mirror c b m; z = mirror z a m; p = intersection_lc p c m z; q = intersection_lc q b m z; s = on_line s p q, on_line s x y ? perp a s a m",
+    "latvia/tst/2022_bw/p9": "o = free o; a = free a; b = on_circle b o a; c = on_circle c o a; d = on_circle d o a; p = on_line p a b, on_line p c d; q = on_line q a d, on_line q b c; w = circle w a p q; r = intersection_cc r o w a; k = midpoint k p q ? coll c r k",
+    "latvia/tst/2023_bw/p12": "b c = segment b c; m = midpoint m b c; t = on_circle t m b; u = psquare u t m; w = reflect w b t u; a = on_line a t u, on_line a c w; k = on_tline k a t u, on_line k b c; l = on_line l a k, on_circum l a b c; o1 = circle o1 k m l; x = mirror x m o1 ? cong m x m b; cong o1 x o1 k",
+    "latvia/tst/2023_imo/day3/p3": "a b c = triangle a b c; f = foot f a b c; p = on_line p a f; d = on_pline d p a c, on_line d b c; e = on_pline e p a b, on_line e b c; u = circle u a b d; v = circle v a c e; x = reflect x a d u; y = reflect y a e v ? cyclic b c x y",
+    "latvia/tst/2024_imo/day2/p1": "a b c = triangle a b c; d = on_line d b c; e = on_line e a c; f = on_line f a b; k = on_aline k f e b d e, eqangle3 k a f b a c; l = on_aline l e f c d f, eqangle3 l a e c a b ? eqangle k a k b l a l c",
+    "latvia/tst/2025_bw/day2/p11": "o = free o; b = free b; m = eq_triangle m o b; c = reflect c b o m; z = mirror z m o; v = on_dia v b c; t = foot t v b c; a = intersection_lc a t o z; p = on_tline p a o a, on_tline p b o b; q = on_tline q a o a, on_tline q c o c; h = orthocenter h o p q; i = incenter i o p q; n = midpoint n o i; d = intersection_lc d n o m ? perp a d h i"
+  },
+  "hash_seed": 0,
+  "geometry_seed": 0,
+  "sources": {
+    "results/latvia-domains/yuclid-followup/summary.json": "7ba33566fd865d837d183eb3fc8a98695c9ead6474159c6a1c707ab8428b77b2",
+    "results/latvia-domains/yuclid-proposers/protocol.md": "7fb9b84e5a1ca3f683d0a7333e05976fde4aafeb960f48f78f32360df48017d2",
+    "ddar/configs/yuclid.json": "cb63a382197bb5c224695024b7456bde0f8c32d434c1798b2e40292dedcf96a4",
+    "geo-lm/runs/mid/best.pt": "5a03d8ecb072f3188a28af284515f55f556d639ec03ff818789c3b3c271678de",
+    "geo-lm/geo_lm/__init__.py": "304b6f56fa7ecaa9b73ee491c9431360ff6857d1d56d9715c2fa87a1f8515004",
+    "geo-lm/geo_lm/checkpoint.py": "d6c4c820059f05b87b31ed800ec33981565cea0e57b98c787b701f3dda598ed3",
+    "geo-lm/geo_lm/config.py": "2b8b730a87a98f96cfd1613506d27d0d32e9a726810d19a74109a8cf5f6385da",
+    "geo-lm/geo_lm/model.py": "76c4a982790265ee5d9554d08d5f6dba2af5a75769b6eb3917a9036bde0371ca",
+    "geo-lm/geo_lm/tokenizer.py": "f5406077389356667e2dbfb8a2747c9420024e1cc7711f84bec1aa141d9e1c72",
+    "geo-lm/geo_lm/train.py": "535d33594b48908e3017dbe593f82cd97fc0978059933b472031910291562d8b",
+    "ddar/__init__.py": "54a273116089d1dd4e474f94217262e16c8c99a6d649ecc723b85a82228f7910",
+    "ddar/compare_rules.py": "1e99f6283a382bcbcf9fde5868159c9c345ff6a535320bd9c7da2c4dc92c34d8",
+    "ddar/engine.py": "44a31f87d0e80f36b552f4a869e9f01c2d45400411c51cfe01ed2fc22d4be7d9",
+    "ddar/incidence.py": "f93f6f8a39b824a0c4e54e590dc0a9284c20a8d056cd37e353fd324213c5fdfa",
+    "ddar/list_rules.py": "b445b82d92c96a542441d5abf9cd1f85e9e41f239207a62f100693b425e505e4",
+    "ddar/rule_config.py": "63f057d0aeb998cbcb95cb998f3a1ff319e3b4e3e6c3a137c182c9309d132f7d",
+    "ddar/run_examples.py": "3312931931e78c8decc6e1980952d0346598ebd5b4f131b0fe28be5cb5b98456",
+    "ddar/runner.py": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988",
+    "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/ag1_server.py": "bcd2a126e1399d1f07b33cd7b7f4a6a5109d50b8682ccfabd0dcf70b1d59ef1d",
+    "pipeline/ag1_slim_ckpt.py": "7e367a7552c9d63952b233ba09e195afcbd48791c839655077809e9454912a99",
+    "pipeline/ag1_tool.py": "8ef2238575a6327842d6fc1f54fee07b831a25c5b6ae35f32adb3119201036bf",
+    "pipeline/check_figure.py": "4420581652295f8651e84fc6b0d01ff62b1be6e80458c55c65a690d1d2ee622b",
+    "pipeline/dof.py": "093308cdbe8a3c5801f0ce09ab00296db2a26010eda8a745cefe53a4ccf21464",
+    "pipeline/hf_tool.py": "07f2e637659e40ad3b587b39ab43a714ce7212e8a107717f7363f3b5dc47f63b",
+    "pipeline/run_folder.py": "28ba5c9c070a0a404f28294c3c826291e58d5fad1f1b3dbedbe071404f9fb78e",
+    "pipeline/search.py": "4dbbad9e1dd82b78019726426b41cf5a593d335fbd0d2550341303670abfb746",
+    "pipeline/solve.py": "ff1eabb935ace7597aabafb3615a9a9e4ab34b6d37ae92717df03ebe07d22380",
+    "pipeline/tools.py": "07bf2c39d0b0b169b85bd5c3aa3a979a84fafa1f0a92277d77d784e238492baa",
+    "pipeline/transformer_tool.py": "18e7b6bc149d6f0ea8ef2b6fe5c49d82f4e08e794327063472b4328a39f02351",
+    "pipeline/translate.py": "329593988d2413aa245c87f83b7231107c3c7405e9f3d42711c04c9b081626ed"
+  }
+}
