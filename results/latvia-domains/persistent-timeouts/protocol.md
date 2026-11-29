@@ -1,0 +1,7 @@
+# Rule activity on original figures still in deduction at 600 seconds
+
+Include every unchanged contest figure whose 600-second arm in the original time-budget experiment timed out inside deduction. On the original engine, run the ordinary 60-second full-rule configuration with stack sampling every 0.5 seconds. Save the closest active numbered rule in a solver frame and the active Python module and function. The Python signal can be delayed during native calls, so counts describe observed samples. They are neither independent observations nor exact CPU durations.
+
+For each figure with at least five observations of one rule, choose the most sampled rule (tie by ascending rule ID string). In fresh processes compare all rules against all rules except that one, each for 60 seconds after loading and 2 GiB. Both comparison arms use stage instrumentation without sampling. Keep the original rule order, seed, figure, engine and thread settings. Alternate arm order by index in the sorted case list. Repeat both arms in reverse order when only the omission produced a transcript. Report absence of a gain or a change of termination as observed. A rule on the stack need not be the reason a proof is unavailable.
+
+The two single-threaded workers use CPUs 7 and 11, niceness 10, with sorted cases distributed alternately. Record the original formalization, 600-second outcome, frozen engine plan and driver fingerprints. Keep every case, including runs without an identifiable rule. The same committed driver regenerates the table and verifies the stored outcomes.
