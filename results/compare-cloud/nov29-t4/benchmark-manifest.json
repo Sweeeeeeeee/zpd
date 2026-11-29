@@ -1,0 +1,69 @@
+{
+  "plan": {
+    "public_revision": "678137aebd488782e04ba09b98388022bbe6f333",
+    "dataset": "bench/compare_problems.txt",
+    "expected_problem_ids": 4,
+    "selection_source": "results/compare-light/circles.json",
+    "problem_ids": [
+      "examples/complete2/unsolved1/complete_010_Other_gao_Y_yL182-1.gex",
+      "examples/complete2/unsolved1/complete_011_7_Book_00EE_04_E051-2.gex",
+      "examples/complete2/003/complete_013_7_Book_00EE_10_E074-20.gex",
+      "examples/complete2/013/complete_001_6_GDD_FULL_61-80_67.gex"
+    ],
+    "domains": [
+      "full",
+      "circles",
+      "no_similarity"
+    ],
+    "baseline": "ddar",
+    "proposers": [
+      "smollm2_360m",
+      "qwen3_0_6b_base",
+      "qwen25_1_5b",
+      "genesisgeo"
+    ],
+    "external_models": {
+      "smollm2_360m": {
+        "source": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+        "dtype": "float16"
+      },
+      "qwen3_0_6b_base": {
+        "source": "Qwen/Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "dtype": "float16"
+      },
+      "qwen25_1_5b": {
+        "source": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "dtype": "float16"
+      },
+      "genesisgeo": {
+        "source": "ZJUVAI/GenesisGeo",
+        "revision": "40c2685a1e96f483a370afce058330839ecedd59",
+        "dtype": "float16"
+      }
+    },
+    "device": "cuda",
+    "deduction_device": "cpu",
+    "search_seconds": 60,
+    "load_seconds": 120,
+    "batch_size": 8,
+    "session_seconds": 5400,
+    "save_margin_seconds": 600,
+    "archive": "zpd-results-cuda.zip"
+  },
+  "status": "complete",
+  "measured_cells": {
+    "deduction": 12,
+    "smollm2_360m": 12,
+    "qwen3_0_6b_base": 12,
+    "qwen25_1_5b": 12,
+    "genesisgeo": 12
+  },
+  "completed_domains": [
+    "full",
+    "circles",
+    "no_similarity"
+  ]
+}

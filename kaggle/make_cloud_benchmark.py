@@ -38,7 +38,8 @@ def unattended_notebook(plan_path=PLAN):
     source(by_id["fetch-and-verify"], "".join(by_id["fetch-and-verify"]["source"])
            .replace('SOURCE = WORKSPACE / ', 'SOURCE = Path("/tmp") / '))
     source(by_id["dependencies"], "".join(by_id["dependencies"]["source"]) + """
-subprocess.run([str(SOLVER_PY), '-m', 'pip', 'install', 'accelerate==1.8.1'], cwd=SOURCE, env=RUN_ENV, check=True)
+subprocess.run([sys.executable, '-m', 'pip', '--python', str(SOLVER_PY), 'install', 'accelerate==1.8.1'],
+               cwd=SOURCE, env=RUN_ENV, check=True)
 """)
     source(by_id["run-guide"], "## Automatic comparison\n\nThe hosted runtime processes batches and publishes the saved JSON reports or partial checkpoint files in the output ZIP.\n")
     source(by_id["run"], '''

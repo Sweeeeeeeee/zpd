@@ -153,7 +153,8 @@ def notebook():
         cell("markdown", "prepare", "## Prepare the hosted solver\n\nThe runtime must provide PyTorch. A CUDA selection must pass the actual device probe in the smoke step. Enable Internet access for setup and any optional public model downloads.\n"),
         cell("code", "dependencies", '''
         SOLVER_PY = SOURCE / ".venv-newclid/bin/python"
-        setup_env = {**os.environ, "PYTHON": sys.executable, "ZPD_VENV": str(SOLVER_PY.parent.parent)}
+        setup_env = {**os.environ, "PYTHON": sys.executable, "ZPD_VENV": str(SOLVER_PY.parent.parent),
+                     "ZPD_USE_HOST_PIP": "1"}
         subprocess.run(["bash", "kaggle/setup_benchmark.sh"], cwd=SOURCE, env=setup_env, check=True)
         RUN_ENV = {**os.environ, "PYTHON": str(SOLVER_PY), "PYTHONPATH": str(SOURCE / "kaggle"),
                    "PYTHONHASHSEED": "0", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}

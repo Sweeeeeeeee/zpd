@@ -83,6 +83,25 @@ def test_known_archive_layout_and_extra_member_rejection(tmp_path, benchmark_out
         recovery.validate_archive(archive_path)
 
 
+def test_external_pilot_archive_requires_its_plan_and_exact_case_ids(tmp_path):
+    plan = json.loads(recovery.PILOT_PLAN.read_text())
+    archive_path = tmp_path / recovery.ARCHIVE
+    manifest = {"plan": plan, "status": "time_limit_paused", "completed_domains": [],
+                "measured_cells": {"deduction": 1, **dict.fromkeys(plan["proposers"], 0)}}
+    problems = plan["problem_ids"].copy()
+    report = {"inputs": {"domain": "circles", "problem_ids": problems},
+              "rows": {json.dumps([problems[0], "ddar"]):
+                       {"solved": False, "proof": None, "failure_reason": "time limit (60s)"}}}
+    write_benchmark(archive_path, json.dumps(manifest), report)
+    recovery.validate_archive(archive_path, recovery.PILOT_PLAN)
+    with pytest.raises(recovery.RecoveryError):
+        recovery.validate_archive(archive_path)
+    problems[-1] = "foreign-case-with-same-count"
+    write_benchmark(archive_path, json.dumps(manifest), report)
+    with pytest.raises(recovery.RecoveryError):
+        recovery.validate_archive(archive_path, recovery.PILOT_PLAN)
+
+
 @pytest.mark.parametrize("defect", ["damaged_manifest", "incorrect_count", "no_measurements", "bad_crc"])
 def test_rejects_benchmark_without_verified_measurements(tmp_path, benchmark_output, defect):
     archive_path = tmp_path / recovery.ARCHIVE
