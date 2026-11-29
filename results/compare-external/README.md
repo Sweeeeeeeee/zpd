@@ -4,6 +4,8 @@ This diagnostic uses local checkpoints for all five Hugging Face models listed i
 
 The 29 November follow-up completed four held-out examples apiece for SmolLM2-360M, Qwen3-0.6B Base and GenesisGeo. It also recorded where the six external policies stopped during a matched JGEX proof search. [Validation scores and solver traces](nov29/)
 
+A subsequent four-problem JGEX run completed 12 local deduction controls and 72 external-policy runs across three rule sets. None yielded a proof under the configured limits. Of the 72 proposer runs, 48 timed out, 17 hit a memory limit, six returned no usable proposals and one exhausted depth one. [All measurements by policy](jgex-four/)
+
 ## Compared inputs and metrics
 
 - The JGEX search uses the first case in the light pilot where the Circle Rules deduction baseline saturated. It repeats the deduction control in the external-model environment, then tests each requested proposer on the same case. A solution can be found during initial deduction or after one proposal level. The archived limits are 60 seconds after load, 120 seconds for load, and the per-policy memory limit. A watchdog-stopped worker supplies no final tool-call counters. Search results cannot show whether a missing counter conceals an attempted invocation. [Light comparison](../compare-light/)
