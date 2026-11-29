@@ -1,0 +1,49 @@
+{
+  "inputs": {
+    "case": "latvia/open/2015-16_43/grade09/p3",
+    "cpu": 7,
+    "order": [
+      "control",
+      "add"
+    ],
+    "base_sha256": "8f010741780c4b3d434397e8259010184a8216a9637053ebdb921c7bba369df7",
+    "code_sha256": "72f674157e710781f08f9cd3364ed1d99ce257d6cd9365c7a5d4ecb9b4ac8a3b",
+    "protocol_sha256": "1c70e8f8aa4490f0e0c533046d12ffbf23da43c4dc076a963152332ad1628084"
+  },
+  "result": {
+    "initial": "TypeError: unhashable type: 'LineMerge'",
+    "initial_s": 56.2352,
+    "initial_size": 805,
+    "rule": "r71",
+    "target": "AB:BM = NN₂:BN₂",
+    "arms": {
+      "control": {
+        "start_size": 806,
+        "applied": false,
+        "target_stored": false,
+        "stop": "time_limit",
+        "elapsed_s": 60.0001,
+        "end_size": 1795,
+        "proof": null
+      },
+      "add": {
+        "start_size": 806,
+        "applied": true,
+        "target_stored": true,
+        "stop": "time_limit",
+        "elapsed_s": 60.0,
+        "end_size": 1803,
+        "proof": null
+      }
+    },
+    "status": "paired",
+    "pre_fork_size": 806,
+    "premises": [
+      "A, B, M are collinear",
+      "B, N, N₂ are collinear",
+      "AM:BM = BN:BN₂",
+      "B is to the same side of N->N₂ as M is to A->B"
+    ]
+  },
+  "peak_mib": 383.86
+}
