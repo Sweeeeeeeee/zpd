@@ -4,6 +4,20 @@ import json
 import pytest
 
 from bench.latvia.domain_proofs import ROOT, analyze, index_proof
+from bench.latvia import attribution_index
+
+
+def test_every_displayed_failure_row_names_its_contest_case(tmp_path, monkeypatch):
+    history = "problem-outcomes.jsonl"
+    (tmp_path / history).write_bytes((attribution_index.AUDIT / history).read_bytes())
+    monkeypatch.setattr(attribution_index, "AUDIT", tmp_path)
+    attribution_index.main()
+    expected = sorted(json.loads((tmp_path / "attribution.json").read_text())["cases"])
+    lines = (tmp_path / "attribution.md").read_text().splitlines()
+    header = next(i for i, line in enumerate(lines) if line.startswith("| Contest ID"))
+    labels = [line.split("|")[1].strip().removeprefix("[").split("]")[0]
+              for line in lines[header + 2:] if line.startswith("|")]
+    assert ["latvia/" + label for label in labels] == expected
 
 
 @pytest.fixture(scope="module")

@@ -1,0 +1,5 @@
+# Matched checks of two unexplained matcher omissions
+
+Select both cases where an ordinary rule call previously returned without a target, a supplied assignment returned that target on repeat, and the assignment was compatible with every inspected premise index. Freeze the case list and existing point assignment before this experiment. Repeat each case twice, on its assigned CPU and with the archived full-rule Python engine, seed zero and a 60-second deduction budget.
+
+After the initial search, fork three separate copies of exactly the same state. One copy inspects the original premise indices. Another observes assignments yielded by the historical mapper while the historical checker consumes them. The third supplies the known assignment to that same checker. Allow 15 seconds per check, and record partial enumeration when an alarm interrupts it. Record whether the goal of this one inference was already stored before the fork and distinguish this from a newly returned rule result. Use reverse arm order on the second capture. These checks concern one inference on a timed replay. They do not establish how the original end-to-end proof search would have continued.

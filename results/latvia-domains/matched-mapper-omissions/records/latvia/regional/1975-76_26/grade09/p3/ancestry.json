@@ -1,0 +1,239 @@
+{
+  "inputs": {
+    "name": "latvia/regional/1975-76_26/grade09/p3",
+    "cpu": 5,
+    "code_sha256": "44e5e91b2cd95da8dfae9599e3c8d023aef7a47cc3f09f0bebd20dcca95f677d",
+    "pipeline_records": [
+      "6f5d4b4dd36720418bd48a78172c4f1dc3d5cbdf3a458d9cbf9e38d2469c9e0b",
+      "5665d8952e86bef2d8fc71e013fe3aca8caa1eeeea4581af70b460312926e4c3"
+    ]
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "assumptions": [
+      "A, B, D are collinear",
+      "A, C, E are collinear",
+      "AB ⟂ DP",
+      "AC ⟂ AO",
+      "AC ⟂ EP",
+      "B, C, F are collinear",
+      "BC ⟂ BO",
+      "BC ⟂ FP",
+      "BO = AO",
+      "OP = AO"
+    ],
+    "goals": [
+      "DP:EP = FP:DP"
+    ],
+    "nodes": {
+      "DP:EP = FP:DP": {
+        "expression": "eqratio d p e p f p d p",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AP:BP = DP:FP"
+        ]
+      },
+      "AP:BP = DP:FP": {
+        "expression": "eqratio a p b p d p f p",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r52",
+        "parents": [
+          "A ≠ D",
+          "A ≠ P",
+          "B ≠ F",
+          "B ≠ P",
+          "D ≠ P",
+          "F ≠ P",
+          "▲ADP ≅ ▲BFP"
+        ]
+      },
+      "A ≠ D": {
+        "expression": "diff a d",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A ≠ P": {
+        "expression": "diff a p",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ F": {
+        "expression": "diff b f",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ P": {
+        "expression": "diff b p",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "D ≠ P": {
+        "expression": "diff d p",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "F ≠ P": {
+        "expression": "diff f p",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲ADP ≅ ▲BFP": {
+        "expression": "simtri a d p b f p",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r34",
+        "parents": [
+          "A ≠ D",
+          "A ≠ P",
+          "B ≠ F",
+          "B ≠ P",
+          "D ≠ P",
+          "F ≠ P",
+          "∠(AD,AP) = ∠(BF,BP)",
+          "∠(AP,DP) = ∠(BP,FP)",
+          "B, F, P are not collinear",
+          "▲ADP has the same orientation as ▲BFP"
+        ]
+      },
+      "∠(AD,AP) = ∠(BF,BP)": {
+        "expression": "eqangle a d a p b f b p",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,AO) = ∠(BO,AB)",
+          "∠(AO,AP) = ∠(AP,OP)",
+          "AD ⟂ DP",
+          "BF ⟂ FP"
+        ]
+      },
+      "∠(AP,DP) = ∠(BP,FP)": {
+        "expression": "eqangle a p d p b p f p",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,AO) = ∠(BO,AB)",
+          "∠(AO,AP) = ∠(AP,OP)",
+          "BC ⟂ FP"
+        ]
+      },
+      "B, F, P are not collinear": {
+        "expression": "ncoll b f p",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲ADP has the same orientation as ▲BFP": {
+        "expression": "sameclock a d p b f p",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AB,AO) = ∠(BO,AB)": {
+        "expression": "eqangle a b a o b o a b",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "BO = AO",
+          "A, B, O are not collinear"
+        ]
+      },
+      "∠(AO,AP) = ∠(AP,OP)": {
+        "expression": "eqangle a o a p a p o p",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "OP = AO",
+          "A, O, P are not collinear"
+        ]
+      },
+      "AD ⟂ DP": {
+        "expression": "perp a d d p",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AD ⟂ DP"
+        ]
+      },
+      "BF ⟂ FP": {
+        "expression": "perp b f f p",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "BC ⟂ FP",
+          "BF ⟂ FP"
+        ]
+      },
+      "BC ⟂ FP": {
+        "expression": "perp b c f p",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "BO = AO": {
+        "expression": "cong b o a o",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A, B, O are not collinear": {
+        "expression": "ncoll a b o",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "OP = AO": {
+        "expression": "cong o p a o",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A, O, P are not collinear": {
+        "expression": "ncoll a o p",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      }
+    },
+    "cycles": [
+      [
+        "AD ⟂ DP"
+      ],
+      [
+        "BF ⟂ FP"
+      ]
+    ],
+    "timings": {
+      "deduction_s": 49.2154,
+      "inspect_s": 0.0215
+    },
+    "extraction": "complete"
+  }
+}

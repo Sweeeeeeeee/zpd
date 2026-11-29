@@ -66,6 +66,16 @@ def main():
     transfers = source("mapper-transfer/summary.json")["cases"]
     direct = source("explicit-rule-witnesses/index-analysis.json")["cases"]
     continuations = source("frontier-continuation/summary.json")["cases"]
+    forked_checks = source("matched-mapper-omissions/summary.json")
+    chord = "latvia/regional/1975-76_26/grade09/p3"
+    chord_dir = f"matched-mapper-omissions/records/{chord}"
+    chord_certificate = source(f"{chord_dir}/certificate.json")
+    for i in (1, 2):
+        pipeline = source(f"{chord_dir}/pipeline-{i}.json")
+        last = pipeline["events"][-1]
+        if (pipeline["result"]["solved"] or last["stage"] != "extract_proof_dependencies"
+                or last["phase"] != "begin" or not any(e.get("goal_check") for e in pipeline["events"])):
+            raise ValueError("Chord pipeline stage evidence changed")
     expected = {
         n
         for n, r in checks.items()
@@ -136,14 +146,14 @@ def main():
         if sum(stops.values()) != 18 or set(stops) - set(STOPS):
             raise ValueError(name)
         counts = " / ".join(str(stops[k]) for k in STOPS)
-        label = name.removeprefix("latvia/")
+        case_label = name.removeprefix("latvia/")
         if name == PENTAGON:
             rows[name] = {
                 "original_counts": dict(stops),
                 "signed_area_certificate": True,
             }
             lines.append(
-                f"| {label} | {counts} | — | — | — | — | [Exact signed-area identity](../yuclid-source-intersections/pentagon/). At two convex seeds all eight midpoint-subset trials exhausted deduction. |"
+                f"| {case_label} | {counts} | — | — | — | — | [Exact signed-area identity](../yuclid-source-intersections/pentagon/). At two convex seeds all eight midpoint-subset trials exhausted deduction. |"
             )
             continue
         case, state = replay[name], frontier[name]
@@ -226,6 +236,13 @@ def main():
             ]
             if gained:
                 facts.append("Transcript with " + ", ".join(gained) + " correction.")
+        matched = [forked_checks[f"{name}/{i}"] for i in (1, 2) if f"{name}/{i}" in forked_checks]
+        if matched:
+            if len(matched) != 2 or not all(r["stored"] and r["arms"]["ordinary"]["exact_assignment"] == 1 for r in matched):
+                raise ValueError(f"The paired enumeration findings changed for {name}")
+            facts.append(f"[Two forked replays](../matched-mapper-omissions/records/{name}/) found the target already stored and enumerated the exact assignment.")
+        if name == chord:
+            facts.append(f"Two full pipeline runs timed out extracting the proof. [The two circular perpendiculars and an exact final identity](../{chord_dir}/certificate.json) follow from the given construction.")
         if name in recovered_mapper_goals:
             recovery = recovered_mapper_goals[name]
             addition = (
@@ -249,8 +266,15 @@ def main():
             restored_after_matcher_change=recovered_mapper_goals.get(name),
             extraction=restored.get(name),
         )
+        if matched:
+            rows[name]["matched_mapper_repeats"] = matched
+        if name == chord:
+            rows[name]["additional_extraction_repeats"] = 2
+            rows[name]["chord_certificate_sha256"] = inputs[f"{chord_dir}/certificate.json"]
+            if chord_certificate["identity_remainder"] != "0":
+                raise ValueError("Chord identity failed")
         lines.append(
-            f"| [{label}](../native-rule-replay/records/{name}/) | {counts} | {reference} | {paired} | {budget} | {repair} | {' '.join(facts)} |"
+            f"| [{case_label}](../native-rule-replay/records/{name}/) | {counts} | {reference} | {paired} | {budget} | {repair} | {' '.join(facts)} |"
         )
     lines.extend(
         [
