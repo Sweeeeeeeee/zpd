@@ -1,0 +1,1063 @@
+{
+  "inputs": {
+    "driver": "65e6115536d8e2903aea2d59f92d7dfbf45d38092af060c1f4c294e48980478f",
+    "protocol": "f01965e9bb351bff8e7f5875344bfa05adc03c3d4e25be3f71f596d2ea059a22",
+    "graph_driver": "5558f116f9d41a718802f44d2f57c31f527ea141d1f6abc40312fce0a9d5cc41",
+    "observer": "44e5e91b2cd95da8dfae9599e3c8d023aef7a47cc3f09f0bebd20dcca95f677d",
+    "restoration": "8c8501260300a847a2d8ee1c38afdbc008cb4b893c2893e6b05e840e109e21b3",
+    "profile": "400cbfc61dd6e3157c2ab9478e716873c8fcf99a5d7aa517cb8382f3f48c05ac",
+    "long_driver": "7e8a543c2daf47221d9a3d2c1295d221064c538b2e79e366a1727758a0ed2caf",
+    "name": "latvia/national/1977-78_28/grade11/p4",
+    "rule": "r79",
+    "reference_sha256": "3f5bfde32d59cdac299e886b6729ad1e3a18e05aad494096c501288030486275",
+    "original_sha256": "c4a05cd78d268579472f99393a0857935603415ed84bf8c6bbad1d0a6280ec37",
+    "cpu": 5
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "assumptions": [
+      "A, B, P are collinear",
+      "A, B, Q are collinear",
+      "AB = BC",
+      "AB ⟂ DK",
+      "AB ⟂ EL",
+      "AC = BC",
+      "AD = AK",
+      "AE = AL",
+      "BK = BD",
+      "BL = BE",
+      "C, D, P are collinear",
+      "C, E, Q are collinear",
+      "K is the midpoint of AC",
+      "L is the midpoint of BC",
+      "∠(AB,AC) = ∠(AC,BC)",
+      "∠(AB,BC) = ∠(BC,AC)"
+    ],
+    "goals": [
+      "AP = PQ",
+      "PQ = BQ"
+    ],
+    "nodes": {
+      "AP = PQ": {
+        "expression": "cong a p p q",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AD:AP = CD:CP",
+          "CD:CE = DP:EQ",
+          "CE:CQ = DE:PQ"
+        ]
+      },
+      "PQ = BQ": {
+        "expression": "cong p q b q",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "CE:CQ = DE:PQ"
+        ]
+      },
+      "AD:AP = CD:CP": {
+        "expression": "eqratio a d a p c d c p",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r12",
+        "parents": [
+          "C, D, P are collinear",
+          "∠(AC,AD) = ∠(AP,AC)",
+          "A, D, P are not collinear"
+        ]
+      },
+      "CD:CE = DP:EQ": {
+        "expression": "eqratio c d c e d p e q",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r07",
+        "parents": [
+          "C, D, P are collinear",
+          "C, E, Q are collinear",
+          "C, P, Q are not collinear",
+          "DE ∥ PQ"
+        ]
+      },
+      "CE:CQ = DE:PQ": {
+        "expression": "eqratio c e c q d e p q",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r52",
+        "parents": [
+          "C ≠ D",
+          "C ≠ E",
+          "C ≠ P",
+          "C ≠ Q",
+          "D ≠ E",
+          "P ≠ Q",
+          "▲CDE ≅ ▲CPQ"
+        ]
+      },
+      "C, D, P are collinear": {
+        "expression": "coll c d p",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AC,AD) = ∠(AP,AC)": {
+        "expression": "eqangle a c a d a p a c",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,BC) = ∠(BC,AC)",
+          "∠(AD,DK) = ∠(DK,AK)",
+          "CK ∥ AC",
+          "AP ⟂ EL"
+        ]
+      },
+      "A, D, P are not collinear": {
+        "expression": "ncoll a d p",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "C, E, Q are collinear": {
+        "expression": "coll c e q",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "C, P, Q are not collinear": {
+        "expression": "ncoll c p q",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "DE ∥ PQ": {
+        "expression": "para d e p q",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AL,KL) = ∠(KL,BK)",
+          "∠(DE,EL) = ∠(EL,KL)",
+          "CL ∥ BL",
+          "EL ⟂ PQ"
+        ]
+      },
+      "C ≠ D": {
+        "expression": "diff c d",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "C ≠ E": {
+        "expression": "diff c e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "C ≠ P": {
+        "expression": "diff c p",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "C ≠ Q": {
+        "expression": "diff c q",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "D ≠ E": {
+        "expression": "diff d e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "P ≠ Q": {
+        "expression": "diff p q",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲CDE ≅ ▲CPQ": {
+        "expression": "simtri c d e c p q",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r07",
+        "parents": [
+          "C, D, P are collinear",
+          "C, E, Q are collinear",
+          "C, D, E are not collinear",
+          "DE ∥ PQ"
+        ]
+      },
+      "∠(AB,BC) = ∠(BC,AC)": {
+        "expression": "eqangle a b b c b c a c",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AD,DK) = ∠(DK,AK)": {
+        "expression": "eqangle a d d k d k a k",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "AD = AK",
+          "A, D, K are not collinear"
+        ]
+      },
+      "CK ∥ AC": {
+        "expression": "para c k a c",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r82",
+        "parents": [
+          "A, C, K are collinear"
+        ]
+      },
+      "AP ⟂ EL": {
+        "expression": "perp a p e l",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AB ⟂ EL",
+          "AP ⟂ EL"
+        ]
+      },
+      "∠(AL,KL) = ∠(KL,BK)": {
+        "expression": "eqangle a l k l k l b k",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r21",
+        "parents": [
+          "ABKL are cyclic",
+          "AB ∥ KL"
+        ]
+      },
+      "∠(DE,EL) = ∠(EL,KL)": {
+        "expression": "eqangle d e e l e l k l",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r91",
+        "parents": [
+          "DL = EK",
+          "DL ∦ EK",
+          "DK ∥ EL"
+        ]
+      },
+      "CL ∥ BL": {
+        "expression": "para c l b l",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r82",
+        "parents": [
+          "B, C, L are collinear"
+        ]
+      },
+      "EL ⟂ PQ": {
+        "expression": "perp e l p q",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AB ⟂ EL",
+          "EL ⟂ PQ"
+        ]
+      },
+      "C, D, E are not collinear": {
+        "expression": "ncoll c d e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "AD = AK": {
+        "expression": "cong a d a k",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A, D, K are not collinear": {
+        "expression": "ncoll a d k",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A, C, K are collinear": {
+        "expression": "coll a c k",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r56",
+        "parents": [
+          "K is the midpoint of AC"
+        ]
+      },
+      "AB ⟂ EL": {
+        "expression": "perp a b e l",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "ABKL are cyclic": {
+        "expression": "cyclic a b k l",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r04",
+        "parents": [
+          "∠(AB,AK) = ∠(BL,KL)",
+          "A, B, K, L are not collinear"
+        ]
+      },
+      "AB ∥ KL": {
+        "expression": "para a b k l",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r06",
+        "parents": [
+          "K is the midpoint of AC",
+          "L is the midpoint of BC"
+        ]
+      },
+      "DL = EK": {
+        "expression": "cong d l e k",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r78",
+        "parents": [
+          "▲BDL ≡ ▲BKE"
+        ]
+      },
+      "DL ∦ EK": {
+        "expression": "npara d l e k",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "DK ∥ EL": {
+        "expression": "para d k e l",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AB ⟂ DK",
+          "AB ⟂ EL"
+        ]
+      },
+      "B, C, L are collinear": {
+        "expression": "coll b c l",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r56",
+        "parents": [
+          "L is the midpoint of BC"
+        ]
+      },
+      "K is the midpoint of AC": {
+        "expression": "midp k a c",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AB,AK) = ∠(BL,KL)": {
+        "expression": "eqangle a b a k b l k l",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,AC) = ∠(AC,BC)",
+          "∠(AB,BC) = ∠(BC,AC)",
+          "∠(BE,EL) = ∠(EL,BL)",
+          "AB ∥ KL",
+          "CK ∥ AC",
+          "CL ∥ BL"
+        ]
+      },
+      "A, B, K, L are not collinear": {
+        "expression": "ncoll a b k l",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "L is the midpoint of BC": {
+        "expression": "midp l b c",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲BDL ≡ ▲BKE": {
+        "expression": "contrir b d l b k e",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r67",
+        "parents": [
+          "BK = BD",
+          "BL = BE",
+          "B ≠ D",
+          "B ≠ E",
+          "B ≠ K",
+          "B ≠ L",
+          "D ≠ L",
+          "E ≠ K",
+          "∠(BD,BL) = ∠(BE,BK)",
+          "B, D, L are not collinear",
+          "▲BDL has the same orientation as ▲BEK"
+        ]
+      },
+      "AB ⟂ DK": {
+        "expression": "perp a b d k",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AB,AC) = ∠(AC,BC)": {
+        "expression": "eqangle a b a c a c b c",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BE,EL) = ∠(EL,BL)": {
+        "expression": "eqangle b e e l e l b l",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "BL = BE",
+          "B, E, L are not collinear"
+        ]
+      },
+      "BK = BD": {
+        "expression": "cong b k b d",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "BL = BE": {
+        "expression": "cong b l b e",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ D": {
+        "expression": "diff b d",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ E": {
+        "expression": "diff b e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ K": {
+        "expression": "diff b k",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ L": {
+        "expression": "diff b l",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "D ≠ L": {
+        "expression": "diff d l",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "E ≠ K": {
+        "expression": "diff e k",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BD,BL) = ∠(BE,BK)": {
+        "expression": "eqangle b d b l b e b k",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BD,DK) = ∠(DK,BK)",
+          "∠(BE,EL) = ∠(EL,BL)"
+        ]
+      },
+      "B, D, L are not collinear": {
+        "expression": "ncoll b d l",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲BDL has the same orientation as ▲BEK": {
+        "expression": "sameclock b d l b e k",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B, E, L are not collinear": {
+        "expression": "ncoll b e l",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BD,DK) = ∠(DK,BK)": {
+        "expression": "eqangle b d d k d k b k",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "BK = BD",
+          "B, D, K are not collinear"
+        ]
+      },
+      "B, D, K are not collinear": {
+        "expression": "ncoll b d k",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      }
+    },
+    "cycles": [
+      [
+        "AP ⟂ EL"
+      ],
+      [
+        "EL ⟂ PQ"
+      ]
+    ],
+    "timings": {
+      "deduction_s": 317.8058,
+      "inspect_s": 0.0469
+    },
+    "extraction": "complete"
+  },
+  "reconstruction": {
+    "assumptions": [
+      "A, B, P are collinear",
+      "A, B, Q are collinear",
+      "AB = BC",
+      "AB ⟂ DK",
+      "AB ⟂ EL",
+      "AC = BC",
+      "AD = AK",
+      "AE = AL",
+      "BK = BD",
+      "BL = BE",
+      "C, D, P are collinear",
+      "C, E, Q are collinear",
+      "K is the midpoint of AC",
+      "L is the midpoint of BC",
+      "∠(AB,AC) = ∠(AC,BC)",
+      "∠(AB,BC) = ∠(BC,AC)"
+    ],
+    "goals": {
+      "AP = PQ": false,
+      "PQ = BQ": false
+    },
+    "chain": [
+      {
+        "fact": "∠(AC,AD) = ∠(AP,AC)",
+        "expression": "eqangle a c a d a p a c",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ AP",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AB ⟂ DK",
+            "origin": "source 3",
+            "coefficient": "2"
+          },
+          {
+            "equation": "AK ∥ AC",
+            "origin": "source 12 (midpoint)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(AB,AC) = ∠(AC,BC)",
+            "origin": "source 14",
+            "coefficient": "-2"
+          },
+          {
+            "equation": "∠(AB,BC) = ∠(BC,AC)",
+            "origin": "source 15",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(AD,DK) = ∠(DK,AK)",
+            "origin": "source 6 (isosceles)",
+            "coefficient": "-1"
+          }
+        ],
+        "whole_pi": "1"
+      },
+      {
+        "fact": "A, D, P are not collinear",
+        "expression": "ncoll a d p",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "C, P, Q are not collinear",
+        "expression": "ncoll c p q",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "C ≠ D",
+        "expression": "diff c d",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "C ≠ E",
+        "expression": "diff c e",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "C ≠ P",
+        "expression": "diff c p",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "C ≠ Q",
+        "expression": "diff c q",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "D ≠ E",
+        "expression": "diff d e",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "P ≠ Q",
+        "expression": "diff p q",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "AP ⟂ EL",
+        "expression": "perp a p e l",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ AP",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB ⟂ EL",
+            "origin": "source 4",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "C, D, E are not collinear",
+        "expression": "ncoll c d e",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A, D, K are not collinear",
+        "expression": "ncoll a d k",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A, C, K are collinear",
+        "expression": "coll a c k",
+        "original_kind": "Rule Application",
+        "rule": "r56",
+        "parents": [
+          "K is the midpoint of AC"
+        ]
+      },
+      {
+        "fact": "AB ∥ KL",
+        "expression": "para a b k l",
+        "original_kind": "Rule Application",
+        "rule": "r06",
+        "parents": [
+          "K is the midpoint of AC",
+          "L is the midpoint of BC"
+        ]
+      },
+      {
+        "fact": "DL ∦ EK",
+        "expression": "npara d l e k",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "DK ∥ EL",
+        "expression": "para d k e l",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ⟂ DK",
+            "origin": "source 3",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB ⟂ EL",
+            "origin": "source 4",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "B, C, L are collinear",
+        "expression": "coll b c l",
+        "original_kind": "Rule Application",
+        "rule": "r56",
+        "parents": [
+          "L is the midpoint of BC"
+        ]
+      },
+      {
+        "fact": "∠(AB,AK) = ∠(BL,KL)",
+        "expression": "eqangle a b a k b l k l",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AK ∥ AC",
+            "origin": "source 12 (midpoint)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "BL ∥ BC",
+            "origin": "source 13 (midpoint)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(AB,AC) = ∠(AC,BC)",
+            "origin": "source 14",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(AB,BC) = ∠(BC,AC)",
+            "origin": "source 15",
+            "coefficient": "1"
+          },
+          {
+            "equation": "KL ∥ AB",
+            "origin": "source 12,source 13 (midsegment)",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A, B, K, L are not collinear",
+        "expression": "ncoll a b k l",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B ≠ D",
+        "expression": "diff b d",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B ≠ E",
+        "expression": "diff b e",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B ≠ K",
+        "expression": "diff b k",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B ≠ L",
+        "expression": "diff b l",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "D ≠ L",
+        "expression": "diff d l",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "E ≠ K",
+        "expression": "diff e k",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "∠(BD,BL) = ∠(BE,BK)",
+        "expression": "eqangle b d b l b e b k",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ⟂ DK",
+            "origin": "source 3",
+            "coefficient": "-2"
+          },
+          {
+            "equation": "AB ⟂ EL",
+            "origin": "source 4",
+            "coefficient": "2"
+          },
+          {
+            "equation": "∠(BD,DK) = ∠(DK,BK)",
+            "origin": "source 8 (isosceles)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(BE,EL) = ∠(EL,BL)",
+            "origin": "source 9 (isosceles)",
+            "coefficient": "-1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "B, D, L are not collinear",
+        "expression": "ncoll b d l",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "▲BDL has the same orientation as ▲BEK",
+        "expression": "sameclock b d l b e k",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B, E, L are not collinear",
+        "expression": "ncoll b e l",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B, D, K are not collinear",
+        "expression": "ncoll b d k",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "AD:AP = CD:CP",
+        "expression": "eqratio a d a p c d c p",
+        "original_kind": "Rule Application",
+        "rule": "r12",
+        "parents": [
+          "C, D, P are collinear",
+          "∠(AC,AD) = ∠(AP,AC)",
+          "A, D, P are not collinear"
+        ]
+      },
+      {
+        "fact": "∠(AD,DK) = ∠(DK,AK)",
+        "expression": "eqangle a d d k d k a k",
+        "original_kind": "Rule Application",
+        "rule": "r13",
+        "parents": [
+          "AD = AK",
+          "A, D, K are not collinear"
+        ]
+      },
+      {
+        "fact": "CK ∥ AC",
+        "expression": "para c k a c",
+        "original_kind": "Rule Application",
+        "rule": "r82",
+        "parents": [
+          "A, C, K are collinear"
+        ]
+      },
+      {
+        "fact": "CL ∥ BL",
+        "expression": "para c l b l",
+        "original_kind": "Rule Application",
+        "rule": "r82",
+        "parents": [
+          "B, C, L are collinear"
+        ]
+      },
+      {
+        "fact": "ABKL are cyclic",
+        "expression": "cyclic a b k l",
+        "original_kind": "Rule Application",
+        "rule": "r04",
+        "parents": [
+          "∠(AB,AK) = ∠(BL,KL)",
+          "A, B, K, L are not collinear"
+        ]
+      },
+      {
+        "fact": "▲BDL ≡ ▲BKE",
+        "expression": "contrir b d l b k e",
+        "original_kind": "Rule Application",
+        "rule": "r67",
+        "parents": [
+          "BK = BD",
+          "BL = BE",
+          "B ≠ D",
+          "B ≠ E",
+          "B ≠ K",
+          "B ≠ L",
+          "D ≠ L",
+          "E ≠ K",
+          "∠(BD,BL) = ∠(BE,BK)",
+          "B, D, L are not collinear",
+          "▲BDL has the same orientation as ▲BEK"
+        ]
+      },
+      {
+        "fact": "∠(BE,EL) = ∠(EL,BL)",
+        "expression": "eqangle b e e l e l b l",
+        "original_kind": "Rule Application",
+        "rule": "r13",
+        "parents": [
+          "BL = BE",
+          "B, E, L are not collinear"
+        ]
+      },
+      {
+        "fact": "∠(BD,DK) = ∠(DK,BK)",
+        "expression": "eqangle b d d k d k b k",
+        "original_kind": "Rule Application",
+        "rule": "r13",
+        "parents": [
+          "BK = BD",
+          "B, D, K are not collinear"
+        ]
+      },
+      {
+        "fact": "∠(AL,KL) = ∠(KL,BK)",
+        "expression": "eqangle a l k l k l b k",
+        "original_kind": "Rule Application",
+        "rule": "r21",
+        "parents": [
+          "ABKL are cyclic",
+          "AB ∥ KL"
+        ]
+      },
+      {
+        "fact": "DL = EK",
+        "expression": "cong d l e k",
+        "original_kind": "Rule Application",
+        "rule": "r78",
+        "parents": [
+          "▲BDL ≡ ▲BKE"
+        ]
+      },
+      {
+        "fact": "∠(DE,EL) = ∠(EL,KL)",
+        "expression": "eqangle d e e l e l k l",
+        "original_kind": "Rule Application",
+        "rule": "r91",
+        "parents": [
+          "DL = EK",
+          "DL ∦ EK",
+          "DK ∥ EL"
+        ]
+      }
+    ],
+    "unresolved": {
+      "AP = PQ": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "CD:CE = DP:EQ",
+          "CE:CQ = DE:PQ"
+        ]
+      },
+      "PQ = BQ": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "CE:CQ = DE:PQ"
+        ]
+      },
+      "CD:CE = DP:EQ": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "DE ∥ PQ"
+        ]
+      },
+      "CE:CQ = DE:PQ": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "▲CDE ≅ ▲CPQ"
+        ]
+      },
+      "DE ∥ PQ": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "EL ⟂ PQ"
+        ]
+      },
+      "▲CDE ≅ ▲CPQ": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "DE ∥ PQ"
+        ]
+      },
+      "EL ⟂ PQ": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "EL ⟂ PQ"
+        ]
+      }
+    },
+    "cycles": [
+      [
+        "AP ⟂ EL"
+      ],
+      [
+        "EL ⟂ PQ"
+      ]
+    ]
+  },
+  "peak_mib": 448.54
+}
