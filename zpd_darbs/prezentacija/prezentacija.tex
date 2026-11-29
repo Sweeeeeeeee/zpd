@@ -70,7 +70,7 @@
 \bg{paper}
 \labelt{48}{30}{sea}{LATVIJAS UZDEVUMI}
 \head{ink}{Kad palīdzēja palīgpunktu meklēšana?}
-\type{48}{135}{860}{dim}{\sizef{23}{28}}{Pierādīto uzdevumu skaits no \talkCases{}. Algebriskā spriešana ieslēgta.}
+\type{48}{135}{860}{dim}{\sizef{23}{28}}{Uzdevumi ar pierādījuma izdruku (no \talkCases{}). Algebriskā spriešana ieslēgta.}
 \foreach \x/\name in {456/Dedukcija,640/Ar heiristikām,907/Ar modeli un heiristikām}{
     \node[anchor=east,text=dim,inner sep=0] at (\x,205) {\sizef{21}{26}\bfseries \name};
 }
@@ -81,7 +81,7 @@
         \node[anchor=east,inner sep=0,text=sea] at (\x,\y) {\sizef{32}{37}\bfseries\n};
     }
 }
-\type{48}{424}{865}{ink}{\sizef{22}{28}}{Visās konfigurācijās kopā pierādīts \talkCovered{} uzdevums. Izslēdzot algebrisko spriešanu, pierādīto uzdevumu skaits bija \talkOffWins{}.}
+\type{48}{424}{865}{ink}{\sizef{22}{28}}{Izdruka iegūta \talkCovered{} uzdevumam. Vienā formalizācijā atklājās leņķa kļūda. Bez algebriskās spriešanas izdruku bija \talkOffWins{}.}
 \foot{linec}{dim}{\source{\repo/tree/main/results/latvia-domains/completed}{\talkRuns{} sākotnējie mēģinājumi ar trim likumu kopām}}{3}
 \end{tikzpicture}
 % 4. The original geometry problem, before introducing the extra point.
@@ -126,20 +126,20 @@
 \begin{tikzpicture}[canvas]
 \bg{paper}
 \labelt{48}{30}{sea}{PIERĀDĪJUMU PĀRBAUDE}
-\head{ink}{Cik soļu pamatojums ir redzams?}
+\head{ink}{Ko var pārbaudīt pierādījuma izdrukā?}
 \type{48}{137}{860}{dim}{\sizef{27}{34}}{\talkTranscripts{} sākotnējos pierādījumos pārbaudīti \talkSteps{} algebriskie soļi.}
 \pgfmathsetmacro{\cutA}{48+(864/\talkSteps)*\talkExplicit}
-\pgfmathsetmacro{\cutB}{48+(864/\talkSteps)*(\talkExplicit+\talkReconstructed)}
+\pgfmathsetmacro{\cutB}{48+(864/\talkSteps)*(\talkExplicit+\talkWithContext)}
 \fill[sea] (48,215) rectangle (\cutA,284);
-\fill[clay] (\cutA,215) rectangle (\cutB,284);
-\fill[pale] (\cutB,215) rectangle (912,284);
+\fill[pale] (\cutA,215) rectangle (\cutB,284);
+\fill[clay] (\cutB,215) rectangle (912,284);
 \node[text=white] at ({(48+\cutA)/2},249) {\sizef{33}{38}\bfseries\talkExplicit};
-\node[text=white] at ({(\cutA+\cutB)/2},249) {\sizef{33}{38}\bfseries\talkReconstructed};
-\node[text=ink] at ({(\cutB+912)/2},249) {\sizef{33}{38}\bfseries\talkUnresolved};
+\node[text=ink] at ({(\cutA+\cutB)/2},249) {\sizef{33}{38}\bfseries\talkWithContext};
+\node[text=white] at ({(\cutB+912)/2},249) {\sizef{33}{38}\bfseries\talkBranchOnly};
 \type{48}{314}{251}{sea}{\sizef{23}{30}\bfseries}{Solī dotie vienādojumi ir pietiekami.}
-\type{330}{314}{255}{clay}{\sizef{23}{30}\bfseries}{Pamatojumam pietiek, pievienojot konstrukcijas faktus.}
-\type{626}{314}{285}{ink}{\sizef{23}{30}\bfseries}{Pamatojumam vajag vēl citus faktus.}
-\foot{linec}{dim}{\source{\repo/tree/main/results/latvia-domains/paired-ar}{Katram solim pārbaudītās sakarības un iztrūkstošās premisas}}{7}
+\type{330}{314}{255}{ink}{\sizef{23}{30}\bfseries}{Soli pamato konstrukcija vai agrāki fakti.}
+\type{626}{314}{285}{clay}{\sizef{23}{30}\bfseries}{Citā pieļautā zīmējumā solim ir pretpiemērs.}
+\foot{linec}{dim}{\source{\repo/tree/main/results/latvia-domains/paired-ar/context-followup/construction-audit}{Precīzie pamatojumi un trīs zaru pretpiemēri}}{7}
 \end{tikzpicture}
 % 8. Human scores and the limits of the conclusion.
 \begin{tikzpicture}[canvas]

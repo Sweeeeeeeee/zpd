@@ -14,7 +14,7 @@ No 80 Latvijas olimpiāžu kandidātiem eksperimentā iekļāvu 65 ar pieņemtu 
 
 ### 3. Tie paši 65 uzdevumi · 1:20–2:05
 
-Katrā šūnā risināja tos pašus 65 uzdevumus ar ieslēgtu algebrisko spriešanu. Ar pilno likumu kopu visas stratēģijas pierādīja tos pašus 20 uzdevumus. Bez līdzības likumiem ar dedukciju izdevās pierādīt 15, ar abām pārējām stratēģijām – 14. Palīgpunkti palīdzēja riņķa līniju likumu kopā. Heiristika atrada trijstūra apvilktās riņķa līnijas centru, bet modelis citā uzdevumā piedāvāja nogriežņa viduspunktu. Abi punkti ļāva pabeigt pierādījumu. Visās 18 konfigurācijās kopā sākotnējais risinātājs pierādīja 21 atšķirīgu uzdevumu. Ar izslēgtu algebrisko spriešanu pierādījumu nebija. [Pilnā salīdzinājuma dati](../../results/latvia-domains/completed/)
+Katrā šūnā risināja tos pašus 65 uzdevumus ar ieslēgtu algebrisko spriešanu. Ar pilno likumu kopu visas stratēģijas pierādīja tos pašus 20 uzdevumus. Bez līdzības likumiem ar dedukciju izdevās pierādīt 15, ar abām pārējām stratēģijām – 14. Palīgpunkti palīdzēja riņķa līniju likumu kopā. Heiristika atrada trijstūra apvilktās riņķa līnijas centru, bet modelis citā uzdevumā piedāvāja nogriežņa viduspunktu. Abi punkti ļāva pabeigt pierādījumu. Visās 18 konfigurācijās kopā sākotnējais risinātājs izdrukāja pierādījumu 21 ierakstam. Vienā no tiem leņķa konstrukcija pieļāva arī zīmējumu, kurā abi mērķi ir aplami. Ar izslēgtu algebrisko spriešanu pierādījumu nebija. [Pilnā salīdzinājuma dati](../../results/latvia-domains/completed/)
 
 ### 4. Olimpiādes uzdevums · 2:05–2:40
 
@@ -30,7 +30,7 @@ Kreisajā pusē vērtēta modeļa prognoze 200 atliktos piemēros. 143 gadījumo
 
 ### 7. Vai pierādījumu var izsekot · 4:35–5:25
 
-Pārbaudīju arī to, ko lasītājs var secināt no izdrukātā pamatojuma. Divdesmit sākotnējo pierādījumu algebriskajā daļā bija 48 soļi. Četrpadsmit gadījumos secinājums izriet jau no pašā solī uzrakstītajiem vienādojumiem. Vēl desmit izdodas pamatot, pievienojot ziņas no sākotnējās konstrukcijas. Atlikušajiem 24 pārbaudē pietrūka konteksta. Tas ierobežo iespēju patstāvīgi pārbaudīt izdruku. Turpinājumā katram šādam solim būtu jāsaglabā arī iepriekšējo faktu identifikatori. [Soļu pārbaude un precīzas kategorijas](../../results/latvia-domains/paired-ar/)
+Divdesmit sākotnējo pierādījumu izdrukās pārbaudīju 48 algebriskos soļus. Četrpadsmit soļiem pietika ar pašā solī dotajiem vienādojumiem. Vēl 31 pamatojumam vajadzēja papildu ziņas. Desmit soļiem pietika ar konstrukcijas vienādojumiem, sešiem palīdzēja agrāki fakti, bet 15 soļiem bija jāizvērš konstrukciju nosacījumi. Atlikušie trīs bija patiesi izvēlētajā zīmējumā. Katram atrada precīzu citu pieļautu zīmējumu, kurā secinājums ir aplams. Tas parāda, kāpēc ģeometriskā pierādījumā jānorāda izmantotie novietojuma un leņķu nosacījumi. [Soļu pārbaude](../../results/latvia-domains/paired-ar/context-followup/) · [Precīzie pretpiemēri](../../results/latvia-domains/paired-ar/context-followup/construction-audit/)
 
 ### 8. Ko var secināt par grūtību · 5:25–6:20
 
@@ -38,12 +38,14 @@ Vai pēc risinātāja iznākuma varam spriest, cik grūti bija skolēniem? Salī
 
 ## Iespējamie jautājumi
 
-- **Kāpēc 1170 mēģinājumi un 65 uzdevumi?** Katram uzdevumam pārbaudīja trīs likumu kopas, divus algebriskās spriešanas režīmus un trīs meklēšanas stratēģijas. Tas dod 65 × 3 × 2 × 3. Atsevišķi atkārtoja 190 mēģinājumus, kuros sākotnējam dzinējam radās kļūda. Labotais dzinējs trīs konfigurācijās pierādīja vienu un to pašu jaunu uzdevumu. Abu versiju rezultātos kopā ir 22 atšķirīgi pierādīti uzdevumi.
+- **Kāpēc 1170 mēģinājumi un 65 uzdevumi?** Katram uzdevumam pārbaudīja trīs likumu kopas, divus algebriskās spriešanas režīmus un trīs meklēšanas stratēģijas. Tas dod 65 × 3 × 2 × 3. Atsevišķi atkārtoja 190 mēģinājumus, kuros sākotnējam dzinējam radās kļūda. Labotais dzinējs trīs konfigurācijās pierādīja vienu un to pašu jaunu uzdevumu. Abās versijās kopā izdruka iegūta 22 ierakstiem. Izslēdzot ierakstu ar precīzu leņķa pretpiemēru, paliek 21 no 64 ierakstiem.
 - **Ko nozīmē nulle?** Šajos uzdevumos ar dotajiem punktiem, noteikumiem, dziļumu un laiku nevienā mēģinājumā pierādījums netika atrasts. Citi pierādīšanas paņēmieni un ilgāks meklēšanas laiks jāpārbauda atsevišķi.
 - **Vai ir arī Latvijas skolēnu vērtējumi?** Diviem 2015./16. gada 9. klases uzdevumiem tie ir zināmi. Valsts olimpiādē vidējais bija 3,92 no desmit un risinātājs ieguva pierādījumu. Atklātajā olimpiādē vidējais bija 5,69, bet labotajam risinātājam beidzās laiks. Šīm sacensībām bija atšķirīgas dalībnieku grupas. [Avoti un mērījumi](../../results/latvia-audit/#official-item-scores-for-two-grade-9-problems)
 - **Kurš atrada T?** Tas bija ietverts formalizācijas sākotnējā konstrukcijā. Mediānas galapunkts slaidā nosaukts par E un palīgpunkts par T, lai zīmējumu varētu lasīt kopā ar olimpiādes tekstu. Oficiālā pirmā risinājuma autori izvēlas citu palīgpunktu – nogriežņa CD viduspunktu G.
 - **Kur modelis deva papildu pierādījumu?** Riņķa līniju likumu kopā tikai kombinētā stratēģija pierādīja 1999./2000. gada skolas olimpiādes 10. klases 4. uzdevumu. Modelis `mid` piedāvāja nogriežņa AB viduspunktu. Ievadot šo punktu sākumā, dedukcija viena pati atkārtoja to pašu pierādījumu. Ar pilno likumu kopu uzdevumu varēja pierādīt jau no sākotnējiem punktiem. Sestajā slaidā vērtēts cits modelis – `small`. [Abu palīgpunktu pārbaudes](../../results/latvia-domains/circle-replays.json)
-- **Kā pārbaudīta formalizācija?** Katrā no 65 uzdevumiem mēģināja uzbūvēt 64 zīmējumus ar jaunām nejaušības sēklām. Visos 3 940 sekmīgi uzbūvētajos zīmējumos mērķis izpildījās. Vēl 220 gadījumos konstrukciju neizdevās uzbūvēt. Atbilstība oficiālajam tekstam padziļināti pārbaudīta sešu uzdevumu izlasē. [Pārbaudes un atlases apraksts](../../results/latvia-audit/)
+- **Kā pārbaudīta formalizācija?** Katrā no 65 uzdevumiem mēģināja uzbūvēt 64 zīmējumus ar jaunām nejaušības sēklām. Visos 3 940 sekmīgi uzbūvētajos zīmējumos mērķis izpildījās. Vēl 220 gadījumos konstrukciju neizdevās uzbūvēt. Vēlāk vienā pieņemtajā formalizācijā, būvējot figūru bez mērķa pārbaudes, ieguva arī pretpiemēru. Sešus iepriekš atlasītus pierakstus ar mākslīgā intelekta atbalstu salīdzināja ar oficiālo tekstu. Neatkarīga cilvēka pārbaude vēl jāveic. [Pārbaudes un atlases apraksts](../../results/latvia-audit/)
+
+- **Kas notika, kad pārbaudīja vairāk palīgpunktu?** Atsevišķajā Yuclid pētījumā dedukcija 13 uzdevumiem bija izsmēlusi savus likumus. Pārbaudot visus 603 atšķirīgos viduspunktu kandidātus, atrada 16 pietiekamus viduspunktus septiņiem uzdevumiem. Tikai vienā no septiņiem uzdevumiem pietiekams viduspunkts bija starp pirmajiem četriem piedāvājumiem. [Visu 13 uzdevumu rezultāti](../../results/latvia-domains/yuclid-midpoint-sweep/)
 
 ## Būvēšana
 
