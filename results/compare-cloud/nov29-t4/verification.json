@@ -1,0 +1,102 @@
+{
+  "archive_sha256": "6dfd65c8fe49e174c2382f4a0bcfe3b0e984cc49e9f7d237e3ddaccbaaac2c32",
+  "archive_member_sha256": {
+    "benchmark-manifest.json": "1dba0c4556ae9d4603927739f7992dcb77b1780b676ef1c74f7ec3dae83770fd",
+    "circles.json": "006ed50b3be948d0d0641daf73362b56244578ec40f9775bda8dc62130cf1e9f",
+    "full.json": "29da29b66027deaff9cd4aa0662e2712bedc7e0b8556c7050e3cec8a2b1153f3",
+    "no_similarity.json": "8cc6dbc7b424e5225075ac1f55591763d09ef95287b34153f1f764529fa322ed"
+  },
+  "public_source_revision": "678137aebd488782e04ba09b98388022bbe6f333",
+  "verified_source_file_sha256": {
+    "bench/compare_problems.txt": "de253605830bb3a2df4c427343bfd78acd14b1819dba8c34eb2b4f6f56ee86ca",
+    "ddar/engine.py": "646057aea0bcd11a67facd684bd483bef448145202c794ba5d32c06dfe9b70f0",
+    "pipeline/solve.py": "ff1eabb935ace7597aabafb3615a9a9e4ab34b6d37ae92717df03ebe07d22380",
+    "pipeline/hf_tool.py": "07f2e637659e40ad3b587b39ab43a714ce7212e8a107717f7363f3b5dc47f63b"
+  },
+  "notebook_overlay_sha256": {
+    "bench/measurement_cache.py": "ae3781f98ecfe0c973dc18ab15ee8b14932dbffad3f8adedd9593ac4467d6e09",
+    "kaggle/compare.sh": "f5106669a082858e1354a31d1eb4fb70f94f98c6f49ed653f50884a757a1d656",
+    "kaggle/setup_benchmark.sh": "664b835d0083216a947613082c481500d7af5ee3a3a2366b1a0a5345cf8dd8a2",
+    "kaggle/zpd_accel/__init__.py": "9d0caa4e4f10f8385913e5df3703b92c765f46bcd36adc3c50aa857439b28464",
+    "kaggle/zpd_accel/comparison.py": "29f4d23441edcb47ae5d7e6fa30947ec212d1bde6dc64442d6a3f28044e80ebd",
+    "kaggle/zpd_accel/devices.py": "504e6549a93de5983207da3fe54f9d39ea3d0ab496d1cfcd7fb12659c931fa08"
+  },
+  "files_matched_to_verified_model_revisions": 16,
+  "runtime": {
+    "python": "3.13.16",
+    "packages": {
+      "newclid": "3.0.1",
+      "numpy": "2.1.3",
+      "sympy": "1.14.0",
+      "pydantic": "2.14.1",
+      "torch": "2.11.0+cu130",
+      "transformers": "4.52.4",
+      "safetensors": "0.8.0"
+    },
+    "machine": "x86_64",
+    "cpu_models": [
+      "Intel(R) Xeon(R) CPU @ 2.00GHz"
+    ],
+    "cuda": {
+      "torch_cuda": "13.0",
+      "device": "cuda:0",
+      "gpu": "Tesla T4",
+      "compute_capability": [
+        7,
+        5
+      ],
+      "device_memory_mib": 14911,
+      "native_bfloat16": false
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1
+    },
+    "python_hash_seed": 0
+  },
+  "baseline_outcomes": {
+    "full": {
+      "time limit (60s)": 2,
+      "DDAR saturated and no proposer tools are enabled": 2
+    },
+    "circles": {
+      "time limit (60s)": 2,
+      "DDAR saturated and no proposer tools are enabled": 2
+    },
+    "no_similarity": {
+      "time limit (60s)": 2,
+      "DDAR saturated and no proposer tools are enabled": 2
+    }
+  },
+  "cuda_proposer_load_limit_outcomes": {
+    "smollm2_360m": {
+      "rows": 12,
+      "limit_mib": 2048,
+      "min_peak_rss_mib": 2049.5,
+      "max_peak_rss_mib": 2128.6,
+      "median_elapsed_s": 10.396
+    },
+    "qwen3_0_6b_base": {
+      "rows": 12,
+      "limit_mib": 3072,
+      "min_peak_rss_mib": 3076.8,
+      "max_peak_rss_mib": 3117.1,
+      "median_elapsed_s": 11.204
+    },
+    "qwen25_1_5b": {
+      "rows": 12,
+      "limit_mib": 4096,
+      "min_peak_rss_mib": 4098.7,
+      "max_peak_rss_mib": 4168.6,
+      "median_elapsed_s": 11.887
+    },
+    "genesisgeo": {
+      "rows": 12,
+      "limit_mib": 3072,
+      "min_peak_rss_mib": 3078.7,
+      "max_peak_rss_mib": 3144.7,
+      "median_elapsed_s": 11.305
+    }
+  }
+}

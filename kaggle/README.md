@@ -59,7 +59,7 @@ preselected four-case JGEX sample from the light comparison. It repeats
 deduction in each domain and compares the pinned SmolLM2-360M, Qwen3-0.6B
 Base, Qwen2.5-1.5B Instruct, and GenesisGeo proposals in FP16. Generate that
 separate notebook with `--plan kaggle/cloud_external_pilot_plan.json` and
-use a four-hour cap. Its sample and model set differ from the 60-case run.
+use a 90-minute cap. Its sample and model set differ from the 60-case run.
 
 ## Set up the solver
 
@@ -67,6 +67,8 @@ From the root of either a checkout or the extracted benchmark bundle, use
 Python 3.11–3.13. On Kaggle, first select a GPU accelerator and use the
 runtime Python that already has CUDA-enabled PyTorch. The script inherits
 that PyTorch in a virtual environment and unpacks the few-shot prompt data.
+The hosted notebooks use the runtime's pip to install into that environment
+without invoking `ensurepip`. [pip interpreter selection](https://pip.pypa.io/en/stable/topics/python-option/)
 
 ```sh
 PYTHON="$(command -v python)" bash kaggle/setup_benchmark.sh
@@ -206,6 +208,7 @@ The hosted Kaggle notebook runs independently of the local client. From this rep
 ```sh
 .kaggle/sdk/bin/python kaggle/recover_job.py
 .kaggle/sdk/bin/python kaggle/recover_job.py --download
+.kaggle/sdk/bin/python kaggle/recover_job.py --pilot --download
 ```
 
 If the local SDK environment needs to be recreated, install the pinned [official Kaggle SDK](https://pypi.org/project/kagglesdk/0.1.38/) with Python 3.11 or newer.
@@ -215,4 +218,4 @@ python -m venv .kaggle/sdk
 .kaggle/sdk/bin/python -m pip install 'kagglesdk==0.1.38'
 ```
 
-The receipt has the fields `job` (an `owner/notebook` slug), `version` (a positive integer) and `archive` (`zpd-results-cuda.zip`). To supply the reference on the command line, pass `owner/notebook --version 1`. The utility reads authentication from this repository's ignored `.kaggle/access_token` file. Once the version is complete, `--download` saves the ZIP under `.kaggle/outputs/<owner>/<notebook>/v<version>/`. The utility verifies each member's checksum and reconciles the manifest with the completed or partial measurements before saving the ZIP.
+The receipt has the fields `job` (an `owner/notebook` slug), `version` (a positive integer) and `archive` (`zpd-results-cuda.zip`). The external pilot uses its own ignored `.kaggle/external-pilot-job.json` receipt and checks the four exact case IDs. To supply the reference on the command line, pass `owner/notebook --version 1`. The utility reads authentication from this repository's ignored `.kaggle/access_token` file. Once the version is complete, `--download` saves the ZIP under `.kaggle/outputs/<owner>/<notebook>/v<version>/`. The utility verifies each member's checksum and reconciles the manifest with the completed or partial measurements before saving the ZIP.

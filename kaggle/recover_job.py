@@ -17,6 +17,8 @@ from zipfile import BadZipFile, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 SDK_VERSION = "0.1.38"
 ARCHIVE = "zpd-results-cuda.zip"
+PLAN = ROOT / "kaggle/cloud_benchmark_plan.json"
+PILOT_PLAN = ROOT / "kaggle/cloud_external_pilot_plan.json"
 API_HOST = "api.kaggle.com"
 MAX_BYTES = 64 * 1024 * 1024
 STATES = {"QUEUED", "RUNNING", "COMPLETE", "ERROR", "CANCEL_REQUESTED", "CANCEL_ACKNOWLEDGED", "NEW_SCRIPT"}
@@ -29,7 +31,7 @@ class RecoveryError(Exception):
 def job_reference(slug, job_version, receipt):
     if slug is None:
         if not receipt.is_file():
-            raise RecoveryError("Supply an owner/notebook slug or the ignored .kaggle/jobs.json receipt.")
+            raise RecoveryError(f"Supply an owner/notebook slug or the ignored .kaggle/{receipt.name} receipt.")
         saved = json.loads(receipt.read_text())
         if not isinstance(saved, dict) or saved.get("archive", ARCHIVE) != ARCHIVE:
             raise RecoveryError("The receipt does not identify the benchmark archive.")
@@ -106,7 +108,7 @@ def archive_url(service, request):
         request.page_token = response.next_page_token
 
 
-def validate_archive(path):
+def validate_archive(path, plan_path=PLAN):
     root = "zpd-results-cuda/"
     manifest = root + "benchmark-manifest.json"
     allowed = {manifest}
@@ -123,13 +125,12 @@ def validate_archive(path):
         try:
             # Read every permitted member so ZipFile verifies its CRC.
             documents = {name: json.loads(archive.read(name)) for name in names}
-            validate_counts(documents.pop(manifest), documents, root)
+            validate_counts(documents.pop(manifest), documents, root, json.loads(plan_path.read_text()))
         except (BadZipFile, TypeError, ValueError, KeyError, AttributeError):
             raise RecoveryError("The benchmark ZIP has invalid JSON or inconsistent measurement counts.") from None
 
 
-def validate_counts(manifest, files, root):
-    plan = json.loads((ROOT / "kaggle" / "cloud_benchmark_plan.json").read_text())
+def validate_counts(manifest, files, root, plan):
     if manifest["plan"] != plan:
         raise ValueError("Unexpected benchmark plan")
     domains, baseline, proposers = plan["domains"], plan["baseline"], plan["proposers"]
@@ -153,8 +154,9 @@ def validate_counts(manifest, files, root):
         problems = set(problem_ids)
         if (report["inputs"]["domain"] != domain or not isinstance(problem_ids, list)
                 or len(problem_ids) != len(problems) or len(problems) != plan["expected_problem_ids"]
-                or not all(isinstance(name, str) and name for name in problems)):
-            raise ValueError("Domain or problem count differs from the benchmark plan")
+                or not all(isinstance(name, str) and name for name in problems)
+                or ("problem_ids" in plan and problems != set(plan["problem_ids"]))):
+            raise ValueError("Domain or problem IDs differ from the benchmark plan")
         indexed = dict(rows)
         if len(indexed) != len(rows):
             raise ValueError("Duplicate measured cell")
@@ -183,7 +185,7 @@ def validate_counts(manifest, files, root):
         raise ValueError("Measured cells or completed domains disagree with the manifest")
 
 
-def download(url, destination):
+def download(url, destination, plan_path=PLAN):
     import requests
 
     def storage_host(host):
@@ -195,7 +197,7 @@ def download(url, destination):
         raise RecoveryError("Kaggle returned an unexpected archive download endpoint.")
     destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     if destination.exists():
-        validate_archive(destination)
+        validate_archive(destination, plan_path)
         return "already_saved"
     with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as stream:
         temporary = Path(stream.name)
@@ -213,14 +215,14 @@ def download(url, destination):
                             raise RecoveryError("The benchmark archive exceeds the download size limit.")
                         stream.write(chunk)
             stream.flush()
-            validate_archive(temporary)
+            validate_archive(temporary, plan_path)
             os.link(temporary, destination)
         finally:
             temporary.unlink(missing_ok=True)
     return "saved"
 
 
-def recover(job, download_requested, local_directory):
+def recover(job, download_requested, local_directory, plan_path=PLAN):
     from kagglesdk.kernels.types.kernels_api_service import (
         ApiGetKernelSessionStatusRequest, ApiListKernelSessionOutputRequest,
     )
@@ -243,25 +245,28 @@ def recover(job, download_requested, local_directory):
         if not target.resolve().is_relative_to(local_directory):
             raise RecoveryError("The local archive destination escapes the ignored output directory.")
         if target.exists():
-            validate_archive(target)
+            validate_archive(target, plan_path)
             print(json.dumps({"archive": "already_saved"}))
             return
         location = archive_url(service, bind(ApiListKernelSessionOutputRequest(), job))
-    print(json.dumps({"archive": download(location, target)}))
+    print(json.dumps({"archive": download(location, target, plan_path)}))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("job", nargs="?", help="owner/notebook, or use .kaggle/jobs.json")
+    parser.add_argument("job", nargs="?", help="owner/notebook, or use the saved local receipt")
     parser.add_argument("--version", type=int, help="Kaggle notebook version")
     parser.add_argument("--download", action="store_true", help="save the known archive after completion")
+    parser.add_argument("--pilot", action="store_true", help="use the four-case external pilot plan and receipt")
     args = parser.parse_args()
     local_directory = ROOT / ".kaggle"
+    plan_path = PILOT_PLAN if args.pilot else PLAN
+    receipt = local_directory / ("external-pilot-job.json" if args.pilot else "jobs.json")
     try:
-        job = job_reference(args.job, args.version, local_directory / "jobs.json")
+        job = job_reference(args.job, args.version, receipt)
         if args.download and job[2] is None:
             raise RecoveryError("Supply an exact notebook version when saving a benchmark archive.")
-        recover(job, args.download, local_directory)
+        recover(job, args.download, local_directory, plan_path)
     except RecoveryError as error:
         print(str(error), file=sys.stderr)
         raise SystemExit(1) from None
