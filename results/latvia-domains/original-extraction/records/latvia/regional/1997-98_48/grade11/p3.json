@@ -1,0 +1,531 @@
+{
+  "inputs": {
+    "source": {
+      "results/latvia-domains/original-input-stages/summary.json": "9e536afc9ae06482b700376e4b10d9547fecb321bd39829e4593544e5c35e560",
+      "results/latvia-domains/original-extraction/protocol.md": "d70f4c7adad1f663df56d0b19436bbb521ff64e3bf8f0ebb360cf42db71f2564",
+      "bench/latvia/original_extraction.py": "0cf461e579a3eda23992abd3d03551a61f4887cd10c37dd9aa1517b4e981b187",
+      "bench/latvia/historical_trace_cycles.py": "44e5e91b2cd95da8dfae9599e3c8d023aef7a47cc3f09f0bebd20dcca95f677d",
+      "bench/latvia/restore_historical_algebra.py": "8c8501260300a847a2d8ee1c38afdbc008cb4b893c2893e6b05e840e109e21b3",
+      "results/latvia-domains/python-construction-transfer/plan.json": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b"
+    },
+    "name": "latvia/regional/1997-98_48/grade11/p3",
+    "original_line_sha256": "96dfb72981135fd3ead8897d78542d0337bf9a084c7616a36af31eee65892952",
+    "stage_record_sha256": "2137b233993ffdcf919eb18c37b7ee7b79e8eac9a61b21b8e13b11ddc64b2da7",
+    "cpu": 5
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "assumptions": [
+      "A, C, N are collinear",
+      "AC ⟂ BN",
+      "AM ⟂ BC",
+      "B, C, M are collinear",
+      "S is the midpoint of AB",
+      "∠(AC,BC) = 1pi/4"
+    ],
+    "goals": [
+      "MS = NS",
+      "MS ⟂ NS"
+    ],
+    "nodes": {
+      "MS = NS": {
+        "expression": "cong m s n s",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r50",
+        "parents": [
+          "BS = NS",
+          "MS = AS",
+          "ABMN are cyclic",
+          "AM ∦ BN"
+        ]
+      },
+      "MS ⟂ NS": {
+        "expression": "perp m s n s",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AM,AS) = ∠(MS,AM)",
+          "∠(MN,MS) = ∠(NS,MN)"
+        ]
+      },
+      "BS = NS": {
+        "expression": "cong b s n s",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r19",
+        "parents": [
+          "S is the midpoint of AB",
+          "AN ⟂ BN"
+        ]
+      },
+      "MS = AS": {
+        "expression": "cong m s a s",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r19",
+        "parents": [
+          "S is the midpoint of AB",
+          "AM ⟂ BM"
+        ]
+      },
+      "ABMN are cyclic": {
+        "expression": "cyclic a b m n",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r04",
+        "parents": [
+          "∠(AM,AN) = ∠(BM,BN)",
+          "A, B, M, N are not collinear"
+        ]
+      },
+      "AM ∦ BN": {
+        "expression": "npara a m b n",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AM,AS) = ∠(MS,AM)": {
+        "expression": "eqangle a m a s m s a m",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "MS = AS",
+          "A, M, S are not collinear"
+        ]
+      },
+      "∠(MN,MS) = ∠(NS,MN)": {
+        "expression": "eqangle m n m s n s m n",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "MS = NS",
+          "M, N, S are not collinear"
+        ]
+      },
+      "S is the midpoint of AB": {
+        "expression": "midp s a b",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "AN ⟂ BN": {
+        "expression": "perp a n b n",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BC,AN) = 3pi/4",
+          "AC ⟂ BN"
+        ]
+      },
+      "AM ⟂ BM": {
+        "expression": "perp a m b m",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BM,CN) = 3pi/4",
+          "AM ⟂ BC"
+        ]
+      },
+      "∠(AM,AN) = ∠(BM,BN)": {
+        "expression": "eqangle a m a n b m b n",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BC,AN) = 3pi/4",
+          "∠(BM,CN) = 3pi/4",
+          "AC ⟂ BN",
+          "AM ⟂ BC"
+        ]
+      },
+      "A, B, M, N are not collinear": {
+        "expression": "ncoll a b m n",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A, M, S are not collinear": {
+        "expression": "ncoll a m s",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "M, N, S are not collinear": {
+        "expression": "ncoll m n s",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BC,AN) = 3pi/4": {
+        "expression": "aconst b c a n 3pi/4",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BC,AN) = 3pi/4"
+        ]
+      },
+      "AC ⟂ BN": {
+        "expression": "perp a c b n",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BM,CN) = 3pi/4": {
+        "expression": "aconst b m c n 3pi/4",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BC,CN) = 3pi/4",
+          "∠(BM,CN) = 3pi/4"
+        ]
+      },
+      "AM ⟂ BC": {
+        "expression": "perp a m b c",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BC,CN) = 3pi/4": {
+        "expression": "aconst b c c n 3pi/4",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BC,CN) = 3pi/4"
+        ]
+      }
+    },
+    "cycles": [
+      [
+        "∠(BC,AN) = 3pi/4"
+      ],
+      [
+        "∠(BC,CN) = 3pi/4"
+      ],
+      [
+        "∠(BM,CN) = 3pi/4"
+      ]
+    ],
+    "timings": {
+      "deduction_s": 28.4956,
+      "inspect_s": 0.0311
+    },
+    "extraction": "complete"
+  },
+  "reconstruction": {
+    "assumptions": [
+      "A, C, N are collinear",
+      "AC ⟂ BN",
+      "AM ⟂ BC",
+      "B, C, M are collinear",
+      "S is the midpoint of AB",
+      "∠(AC,BC) = 1pi/4"
+    ],
+    "goals": {
+      "MS = NS": true,
+      "MS ⟂ NS": true
+    },
+    "chain": [
+      {
+        "fact": "AM ∦ BN",
+        "expression": "npara a m b n",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "AN ⟂ BN",
+        "expression": "perp a n b n",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AC ∥ AN",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ⟂ BN",
+            "origin": "source 1",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "AM ⟂ BM",
+        "expression": "perp a m b m",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AM ⟂ BC",
+            "origin": "source 2",
+            "coefficient": "1"
+          },
+          {
+            "equation": "BC ∥ BM",
+            "origin": "source 3 (collinearity)",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "∠(AM,AN) = ∠(BM,BN)",
+        "expression": "eqangle a m a n b m b n",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AC ∥ AN",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AC ⟂ BN",
+            "origin": "source 1",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AM ⟂ BC",
+            "origin": "source 2",
+            "coefficient": "1"
+          },
+          {
+            "equation": "BC ∥ BM",
+            "origin": "source 3 (collinearity)",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A, B, M, N are not collinear",
+        "expression": "ncoll a b m n",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A, M, S are not collinear",
+        "expression": "ncoll a m s",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "M, N, S are not collinear",
+        "expression": "ncoll m n s",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "∠(BC,AN) = 3pi/4",
+        "expression": "aconst b c a n 3pi/4",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AC ∥ AN",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(AC,BC) = 1pi/4",
+            "origin": "source 5",
+            "coefficient": "-1"
+          }
+        ],
+        "whole_pi": "-1"
+      },
+      {
+        "fact": "∠(BM,CN) = 3pi/4",
+        "expression": "aconst b m c n 3pi/4",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AC ∥ AN",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ∥ CN",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "BC ∥ BM",
+            "origin": "source 3 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(BC,AN) = 3pi/4",
+            "origin": "step 7",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "∠(BC,CN) = 3pi/4",
+        "expression": "aconst b c c n 3pi/4",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AC ∥ AN",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ∥ CN",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(BC,AN) = 3pi/4",
+            "origin": "step 7",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "BS = NS",
+        "expression": "cong b s n s",
+        "original_kind": "Rule Application",
+        "rule": "r19",
+        "parents": [
+          "S is the midpoint of AB",
+          "AN ⟂ BN"
+        ]
+      },
+      {
+        "fact": "MS = AS",
+        "expression": "cong m s a s",
+        "original_kind": "Rule Application",
+        "rule": "r19",
+        "parents": [
+          "S is the midpoint of AB",
+          "AM ⟂ BM"
+        ]
+      },
+      {
+        "fact": "ABMN are cyclic",
+        "expression": "cyclic a b m n",
+        "original_kind": "Rule Application",
+        "rule": "r04",
+        "parents": [
+          "∠(AM,AN) = ∠(BM,BN)",
+          "A, B, M, N are not collinear"
+        ]
+      },
+      {
+        "fact": "∠(AM,AS) = ∠(MS,AM)",
+        "expression": "eqangle a m a s m s a m",
+        "original_kind": "Rule Application",
+        "rule": "r13",
+        "parents": [
+          "MS = AS",
+          "A, M, S are not collinear"
+        ]
+      },
+      {
+        "fact": "MS = NS",
+        "expression": "cong m s n s",
+        "original_kind": "Rule Application",
+        "rule": "r50",
+        "parents": [
+          "BS = NS",
+          "MS = AS",
+          "ABMN are cyclic",
+          "AM ∦ BN"
+        ]
+      },
+      {
+        "fact": "∠(MN,MS) = ∠(NS,MN)",
+        "expression": "eqangle m n m s n s m n",
+        "original_kind": "Rule Application",
+        "rule": "r13",
+        "parents": [
+          "MS = NS",
+          "M, N, S are not collinear"
+        ]
+      },
+      {
+        "fact": "MS ⟂ NS",
+        "expression": "perp m s n s",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AC ∥ AN",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "3"
+          },
+          {
+            "equation": "AM ⟂ BC",
+            "origin": "source 2",
+            "coefficient": "4"
+          },
+          {
+            "equation": "BC ∥ BM",
+            "origin": "source 3 (collinearity)",
+            "coefficient": "2"
+          },
+          {
+            "equation": "AS ∥ AB",
+            "origin": "source 4 (midpoint)",
+            "coefficient": "-2"
+          },
+          {
+            "equation": "∠(AC,BC) = 1pi/4",
+            "origin": "source 5",
+            "coefficient": "-3"
+          },
+          {
+            "equation": "∠(BC,AN) = 3pi/4",
+            "origin": "step 7",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(BA,BM) = ∠(NA,NM)",
+            "origin": "step 12 (inscribed_angle)",
+            "coefficient": "-2"
+          },
+          {
+            "equation": "∠(AM,AS) = ∠(MS,AM)",
+            "origin": "step 13",
+            "coefficient": "-2"
+          },
+          {
+            "equation": "∠(MN,MS) = ∠(NS,MN)",
+            "origin": "step 15",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      }
+    ],
+    "unresolved": {},
+    "cycles": [
+      [
+        "∠(BC,AN) = 3pi/4"
+      ],
+      [
+        "∠(BC,CN) = 3pi/4"
+      ],
+      [
+        "∠(BM,CN) = 3pi/4"
+      ]
+    ]
+  },
+  "peak_mib": 199.11
+}

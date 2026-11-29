@@ -1,0 +1,144 @@
+{
+  "inputs": {
+    "source": {
+      "results/latvia-domains/original-input-stages/summary.json": "9e536afc9ae06482b700376e4b10d9547fecb321bd39829e4593544e5c35e560",
+      "results/latvia-domains/original-extraction/protocol.md": "d70f4c7adad1f663df56d0b19436bbb521ff64e3bf8f0ebb360cf42db71f2564",
+      "bench/latvia/original_extraction.py": "0cf461e579a3eda23992abd3d03551a61f4887cd10c37dd9aa1517b4e981b187",
+      "bench/latvia/historical_trace_cycles.py": "44e5e91b2cd95da8dfae9599e3c8d023aef7a47cc3f09f0bebd20dcca95f677d",
+      "bench/latvia/restore_historical_algebra.py": "8c8501260300a847a2d8ee1c38afdbc008cb4b893c2893e6b05e840e109e21b3",
+      "results/latvia-domains/python-construction-transfer/plan.json": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b"
+    },
+    "name": "latvia/school/1993-94_44/grade11/p1",
+    "original_line_sha256": "479d4a073ad369e5c6d89f24397a38fd16bb0a08f9385941e9d4393dec357176",
+    "stage_record_sha256": "222fb64b2f54155e079812c33e66d39a5a8f1fa93eaf73a55bc7442bd9d1a624",
+    "cpu": 5
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "assumptions": [
+      "B, D, U are collinear",
+      "BU = AB",
+      "∠(AB,BU) = ∠(AC,CD)"
+    ],
+    "goals": [
+      "∠(AC,BC) = ∠(AD,BD)"
+    ],
+    "nodes": {
+      "∠(AC,BC) = ∠(AD,BD)": {
+        "expression": "eqangle a c b c a d b d",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r03",
+        "parents": [
+          "ABCD are cyclic"
+        ]
+      },
+      "ABCD are cyclic": {
+        "expression": "cyclic a b c d",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r04",
+        "parents": [
+          "∠(AB,BD) = ∠(AC,CD)",
+          "A, B, C, D are not collinear"
+        ]
+      },
+      "∠(AB,BD) = ∠(AC,CD)": {
+        "expression": "eqangle a b b d a c c d",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,BD) = ∠(AC,CD)",
+          "∠(AB,BU) = ∠(AC,CD)"
+        ]
+      },
+      "A, B, C, D are not collinear": {
+        "expression": "ncoll a b c d",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AB,BU) = ∠(AC,CD)": {
+        "expression": "eqangle a b b u a c c d",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      }
+    },
+    "cycles": [
+      [
+        "∠(AB,BD) = ∠(AC,CD)"
+      ]
+    ],
+    "timings": {
+      "deduction_s": 2.2028,
+      "inspect_s": 0.008
+    },
+    "extraction": "complete"
+  },
+  "reconstruction": {
+    "assumptions": [
+      "B, D, U are collinear",
+      "BU = AB",
+      "∠(AB,BU) = ∠(AC,CD)"
+    ],
+    "goals": {
+      "∠(AC,BC) = ∠(AD,BD)": true
+    },
+    "chain": [
+      {
+        "fact": "∠(AB,BD) = ∠(AC,CD)",
+        "expression": "eqangle a b b d a c c d",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "BD ∥ BU",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(AB,BU) = ∠(AC,CD)",
+            "origin": "source 2",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A, B, C, D are not collinear",
+        "expression": "ncoll a b c d",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "ABCD are cyclic",
+        "expression": "cyclic a b c d",
+        "original_kind": "Rule Application",
+        "rule": "r04",
+        "parents": [
+          "∠(AB,BD) = ∠(AC,CD)",
+          "A, B, C, D are not collinear"
+        ]
+      },
+      {
+        "fact": "∠(AC,BC) = ∠(AD,BD)",
+        "expression": "eqangle a c b c a d b d",
+        "original_kind": "Rule Application",
+        "rule": "r03",
+        "parents": [
+          "ABCD are cyclic"
+        ]
+      }
+    ],
+    "unresolved": {},
+    "cycles": [
+      [
+        "∠(AB,BD) = ∠(AC,CD)"
+      ]
+    ]
+  },
+  "peak_mib": 191.35
+}
