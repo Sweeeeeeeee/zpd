@@ -30,7 +30,7 @@ Kreisajā pusē vērtēta modeļa prognoze 200 atliktos piemēros. 143 gadījumo
 
 ### 7. Vai pierādījumu var izsekot · 4:35–5:25
 
-Divdesmit sākotnējo pierādījumu izdrukās pārbaudīju 48 algebriskos soļus. Četrpadsmit soļiem pietika ar pašā solī dotajiem vienādojumiem. Vēl 31 pamatojumam vajadzēja papildu ziņas. Desmit soļiem pietika ar konstrukcijas vienādojumiem, sešiem palīdzēja agrāki fakti, bet 15 soļiem bija jāizvērš konstrukciju nosacījumi. Atlikušie trīs bija patiesi izvēlētajā zīmējumā. Katram atrada precīzu citu pieļautu zīmējumu, kurā secinājums ir aplams. Tas parāda, kāpēc ģeometriskā pierādījumā jānorāda izmantotie novietojuma un leņķu nosacījumi. [Soļu pārbaude](../../results/latvia-domains/paired-ar/context-followup/) · [Precīzie pretpiemēri](../../results/latvia-domains/paired-ar/context-followup/construction-audit/)
+Sākotnējā eksperimenta un kļūdas labojuma 139 sekmīgajos mēģinājumos bija 27 atšķirīgas pierādījumu izdrukas. Tajās saskaitīju 318 algebrisko soļu lietojumus. No tiem 99 pamatošanai pietika ar pašā solī norādītajiem vienādojumiem. Vēl 201 gadījumā pamatojumu deva agrāki fakti vai konstrukcijas ģeometrija. Atlikušie 18 lietojumi atkārto trīs dažādus apgalvojumus divos uzdevumos. Katram ir precīzs pretpiemērs citā novietojumā, ko formalizācija pieļauj. Vienā uzdevumā tad ir aplams arī gala secinājums. [Visu soļu pārbaude](../../results/latvia-domains/printed-ar-audit/) · [Precīzie pretpiemēri](../../results/latvia-domains/paired-ar/context-followup/construction-audit/)
 
 ### 8. Ko var secināt par grūtību · 5:25–6:20
 
@@ -52,3 +52,5 @@ Vai pēc risinātāja iznākuma varam spriest, cik grūti bija skolēniem? Salī
 No repozitorija saknes palaid `make -C zpd_darbs PY="$(command -v python)" presentation` pēc projekta Python vides aktivizēšanas. Komanda atjauno [skaitliskos datus](dati.tex) no saglabātajiem mērījumiem un kompilē [rediģējamo avotu](prezentacija.tex) ar LuaLaTeX. Trijstūra [vektoru zīmējuma avots](../figures/median-diagram.tex) ir kopīgs slaidiem un darba pielikumam. Vajadzīgs fonts Liberation Sans. [TeX konteinera instrukcija](../README.md#build)
 
 Lai pirms uzstāšanās pievienotu vārdu un darba vadītāju, blakus avotam izveido lokālu failu `tituldati.local.tex` ar komandām `\renewcommand{\autors}{...}` un `\renewcommand{\vaditajs}{...}`, pēc tam vēlreiz būvē PDF. Publicētā versija ietver skolu, pilsētu un gadu.
+
+**Ja jautā, vai laika limits vienmēr nozīmēja nepabeigtu dedukciju.** Sešos atsevišķi atkārtotos gadījumos dzinējs mērķi sasniedza 0,05–36,03 sekundēs. Visos sešos laiks beidzās, mēģinot izdrukāt pierādījumu. Atrastas 18 atsauces uz pašu secinājumu. [Mērījumi un atjaunotie pamatojumi](../../results/latvia-domains/historical-stage-timing/)

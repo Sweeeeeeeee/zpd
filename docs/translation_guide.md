@@ -171,6 +171,12 @@ The intended point is the orthocenter, but `on_line h b a` puts H on side AB
 instead of on the altitude from B. The check reports
 `'perp a h b c' fails in every drawing`.
 
+## Position conditions from the ten-case pilot
+
+A goal-blind first drawing can satisfy the translated conclusion while missing the source conditions. In 1,280 fresh attempts on the ten pilot texts, 1,222 drawings built. Every one satisfied the encoded goal. Only 758 passed the recorded source guards and distinctness checks. Test convex order, internal rays, side of a line and strict betweenness using the givens before evaluating the goal. When a source allows endpoints, verify them separately before rewriting a product as a ratio with nonzero denominators. [Per-item pilot analysis](../results/latvia-audit/translation-adjudication/pilot.md)
+
+For the 2001–02 open problem with exterior isosceles triangles, both apexes must lie on the specified exterior sides. Check orientation signs relative to the original triangle. Of 128 new drawings, 27 met both exterior conditions. In all 27 the solution's perpendicular angle at K held and the stated conclusion at N failed. In the national squares problem the printed segment CD likewise differs from DG in the worked solution. Preserve both readings and an explicit correction when publishing a benchmark item. [Source pages, exact counterexamples and guarded candidates](../results/latvia-audit/translation-adjudication/)
+
 ## Numerical check
 
 ```bash
