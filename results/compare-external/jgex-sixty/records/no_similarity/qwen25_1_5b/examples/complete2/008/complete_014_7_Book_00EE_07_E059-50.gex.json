@@ -1,0 +1,49 @@
+{
+  "inputs_sha256": "a2399e94a3661536960ba609204337114a599fd062bbbd2597ea4a5000bafc51",
+  "cpu": 4,
+  "domain": "no_similarity",
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.7753, -1.6546)\n- D(1.3793, -1.1354)\n- E(0.7176, -0.9765)\n- F(0.2034, -1.4223)\n\n## Assumptions:\n\n[C0] : E is the circumcenter of the circle ●ACD\n[C1] : AE = EF\n[C2] : B, C, F are collinear\n\n## Numerical checks\n\n[N0] : C, D, E are not collinear\n[N1] : C, E, F are not collinear\n[N2] : D, E, F are not collinear\n[N3] : B, D, F are not collinear\n\n\n# Goals\n\nBF = DF : Proved [9]\n\n\n# Proof:\n\n000. | E is the circumcenter of the circle ●ACD [C0] =(r72 Disassembling a circle)> DE = CE [0]\n001. | DE = CE [0], C, D, E are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(CD,CE) = ∠(DE,CD) [1]\n002. | E is the circumcenter of the circle ●ACD [C0] =(r72 Disassembling a circle)> AE = CE [2]\n003. | AE = CE [2], AE = EF [C1] =(AR Deduction)> EF = CE [3]\n004. | EF = CE [3], C, E, F are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(CE,CF) = ∠(CF,EF) [4]\n005. | AE = EF [C1], DE = CE [0] =(AR Deduction)> DE = EF [5]\n006. | DE = EF [5], D, E, F are not collinear [N2] =(r13 Isosceles triangle equal angles)> ∠(DE,DF) = ∠(DF,EF) [6]\n007. | B, C, F are collinear [C2] =(r82 Parallel from collinear)> BF ∥ CF [7]\n008. | ∠(CD,CE) = ∠(DE,CD) [1], ∠(CE,CF) = ∠(CF,EF) [4], ∠(DE,DF) = ∠(DF,EF) [6], BF ∥ CF [7] =(AR Deduction)> ∠(BD,BF) = ∠(DF,BD) [8]\n009. | ∠(BD,BF) = ∠(DF,BD) [8], B, D, F are not collinear [N3] =(r14 Equal base angles imply isosceles)> BF = DF [9]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Ratio Chasing to prove EF = CE:\n| Premise AE = CE gives a linear equation with coefficients {}\n| Premise AE = EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives EF = CE\n\n\n\n005. | Ratio Chasing to prove DE = EF:\n| Premise AE = EF gives a linear equation with coefficients {}\n| Premise DE = CE gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives DE = EF\n\n\n\n008. | Angle Chasing to prove ∠(BD,BF) = ∠(DF,BD):\n| Premise ∠(CD,CE) = ∠(DE,CD) gives a linear equation with coefficients {}\n| Premise ∠(CE,CF) = ∠(CF,EF) gives a linear equation with coefficients {}\n| Premise ∠(DE,DF) = ∠(DF,EF) gives a linear equation with coefficients {}\n| Premise BF ∥ CF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BD,BF) = ∠(DF,BD)\n\nEnd of proof.",
+    "wall_time": 52.733,
+    "peak_memory_mb": 510.1,
+    "cpu_time": 52.44,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 112,
+      "r13": 9,
+      "r37": 9,
+      "r72": 3,
+      "r73": 4,
+      "r78": 17,
+      "r79": 223,
+      "r82": 3,
+      "AR:angle": 225,
+      "r64": 1,
+      "r77": 1,
+      "r04": 1,
+      "r14": 1
+    },
+    "rules_in_proof": {
+      "r72": 2,
+      "r13": 3,
+      "AR:ratio": 2,
+      "r82": 1,
+      "AR:angle": 1,
+      "r14": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1,
+      "qwen25_1_5b": 0
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 4.585,
+    "policy": "qwen25_1_5b",
+    "name": "examples/complete2/008/complete_014_7_Book_00EE_07_E059-50.gex"
+  }
+}
