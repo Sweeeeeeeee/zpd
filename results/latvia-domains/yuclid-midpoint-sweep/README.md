@@ -2,23 +2,23 @@
 
 A midpoint sufficed on **7 of 13** Latvian problems where stock Yuclid deduction had exhausted its rules. Of the 603 different literal midpoint constructions tested, 16 returned a proof and 587 exhausted deduction. All 13 fresh controls exhausted deduction. All 16 successful inputs returned the same complete transcript when repeated. Each input had its own 8-second post-load budget. No case reached its time limit. [Protocol](protocol.md) · [Recorded candidate lists](inputs.json) · [Summary with record hashes](summary.json)
 
-For each seed-zero problem, the heuristic considered every unordered pair of existing named points. Its existing position filter removed candidates that coincided with a named point or an already retained midpoint. Of 644 pairs, 603 survived. Ranks are one-based within the filtered midpoint-only list. Each row links to the root, every candidate and all positive replays.
+For each seed-zero problem, the heuristic considered every unordered pair of existing named points. Its existing position filter removed candidates that coincided with a named point or an already retained midpoint. Of 644 pairs, 603 survived. Ranks are one-based within the filtered midpoint-only list. Each row links to the root, every candidate and all positive replays. The last column links results from the other studies on the same input.
 
-| Contest entry | Pairs | Tested | Successful segment midpoints and ranks |
-| --- | ---: | ---: | --- |
-| [National 1984–85, extra, gr. 8–9, p4](records/latvia/national/1984-85_35/extra/grade08-09/p4/) | 78 | 71 | — |
-| [National 1988–89, gr. 8, p3](records/latvia/national/1988-89_39/grade08/p3/) | 21 | 19 | AC (1) |
-| [National 1992–93, extra, gr. 11, p1](records/latvia/national/1992-93_43/extra/grade11/p1/) | 28 | 28 | — |
-| [National 2021–22, gr. 11, p2](records/latvia/national/2021-22_72/grade11/p2/) | 36 | 32 | AO (8), BO (13) |
-| [National 2022–23, gr. 11, p3](records/latvia/national/2022-23_73/grade11/p3/) | 21 | 20 | AB (7), AC (8), BD (11), CD (13) |
-| [Open 2008–09, gr. 11, p4](records/latvia/open/2008-09_36/grade11/p4/) | 120 | 105 | — |
-| [School 2007–08, gr. 11, p3](records/latvia/school/2007-08_58/grade11/p3/) | 21 | 21 | — |
-| [Baltic Way selection 2021, p10](records/latvia/tst/2021_bw/p10/) | 45 | 42 | PQ (34) |
-| [Baltic Way selection 2022, p9](records/latvia/tst/2022_bw/p9/) | 45 | 44 | CP (12), CQ (13), PR (22), QR (23) |
-| [Baltic Way selection 2023, p12](records/latvia/tst/2023_bw/p12/) | 55 | 50 | BW (41), CW (45) |
-| [IMO selection 2023, day 3, p3](records/latvia/tst/2023_imo/day3/p3/) | 55 | 55 | — |
-| [IMO selection 2024, day 2, p1](records/latvia/tst/2024_imo/day2/p1/) | 28 | 28 | — |
-| [Baltic Way selection 2025, day 2, p11](records/latvia/tst/2025_bw/day2/p11/) | 91 | 88 | OP (74), OQ (75) |
+| Contest entry | Pairs | Tested | Successful segment midpoints and ranks | Other recorded interventions |
+| --- | ---: | ---: | --- | --- |
+| [National 1984–85, extra, gr. 8–9, p4](records/latvia/national/1984-85_35/extra/grade08-09/p4/) | 78 | 71 | — | [Signed-area certificate](../yuclid-source-intersections/pentagon/) outside the native solver |
+| [National 1988–89, gr. 8, p3](records/latvia/national/1988-89_39/grade08/p3/) | 21 | 19 | AC (1) | The restricted heuristic offered AC first |
+| [National 1992–93, extra, gr. 11, p1](records/latvia/national/1992-93_43/extra/grade11/p1/) | 28 | 28 | — | [Circumcenter of ABI](../yuclid-proposers/families/source-position.json) |
+| [National 2021–22, gr. 11, p2](records/latvia/national/2021-22_72/grade11/p2/) | 36 | 32 | AO (8), BO (13) | Geo-LM constructed the BO midpoint |
+| [National 2022–23, gr. 11, p3](records/latvia/national/2022-23_73/grade11/p3/) | 21 | 20 | AB (7), AC (8), BD (11), CD (13) | — |
+| [Open 2008–09, gr. 11, p4](records/latvia/open/2008-09_36/grade11/p4/) | 120 | 105 | — | [Three source midpoints together](../yuclid-saturation-control/open2009/) |
+| [School 2007–08, gr. 11, p3](records/latvia/school/2007-08_58/grade11/p3/) | 21 | 21 | — | [CE intersected with AD](../yuclid-source-intersections/) |
+| [Baltic Way selection 2021, p10](records/latvia/tst/2021_bw/p10/) | 45 | 42 | PQ (34) | Heuristic foot from A to MS |
+| [Baltic Way selection 2022, p9](records/latvia/tst/2022_bw/p9/) | 45 | 44 | CP (12), CQ (13), PR (22), QR (23) | Geo-LM constructed the CQ midpoint; a [supplied parallelogram vertex](../yuclid-saturation-control/bw2022/) also worked |
+| [Baltic Way selection 2023, p12](records/latvia/tst/2023_bw/p12/) | 55 | 50 | BW (41), CW (45) | — |
+| [IMO selection 2023, day 3, p3](records/latvia/tst/2023_imo/day3/p3/) | 55 | 55 | — | [Two source-selected points together](../yuclid-source-intersections/) |
+| [IMO selection 2024, day 2, p1](records/latvia/tst/2024_imo/day2/p1/) | 28 | 28 | — | [KF or LE intersected with BC](../yuclid-source-intersections/) |
+| [Baltic Way selection 2025, day 2, p11](records/latvia/tst/2025_bw/day2/p11/) | 91 | 88 | OP (74), OQ (75) | — |
 
 
 ## What the ranks explain
