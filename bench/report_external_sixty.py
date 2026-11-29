@@ -298,15 +298,25 @@ def paper_snapshot(rows):
     successes = sum(bool(r["solved"] and r["aux"]) for r in attempts)
     if len(controls) != 180 or len(attempts) > expected:
         raise ValueError("Invalid local study count for the paper")
+    n = len(attempts)
+    controls_solved = sum(r["solved"] for r in controls)
+    initial = sum(bool(r["solved"] and not r["aux"] and r["depth"] == 0) for r in attempts)
+    if successes + initial != sum(r["solved"] for r in attempts):
+        raise ValueError("A local proof has an unclassified construction history")
+    completion = "Vietējā datorā pabeidza" if n == expected else "Līdz mērījumu termiņam veica"
     paragraphs = [
-        f"Ārējo modeļu 60 uzdevumu izlasē dedukcija deva izdruku {sum(r['solved'] for r in controls)} no 180 uzdevuma un jomas pāriem. "
-        f"Līdz mērījumu termiņam veica {len(attempts)} no {expected} paredzētajiem modeļu mēģinājumiem pēc neveiksmīgas dedukcijas. "
-        + (
-            f"Ar pievienotu palīgpunktu izdruku ieguva {successes} mēģinājumos."
-            if successes
-            else "Nevienā pabeigtajā mēģinājumā palīgpunkts nedeva pierādījumu."
-        )
+        f"Ārējo modeļu 60 JGEX uzdevumu izlasē dedukcija deva izdruku {controls_solved} no 180 uzdevuma un jomas pāriem. "
+        f"{completion} {n} no {expected} paredzētajiem modeļu mēģinājumiem pēc neveiksmīgas dedukcijas. "
+        f"Atkārtotā sākotnējā dedukcija deva {initial} izdrukas. "
+        + (f"Ar modeļa piedāvātu palīgpunktu pierādījumu ieguva {successes} mēģinājumos." if successes
+           else "Pēc modeļa piedāvāta palīgpunkta pievienošanas pierādījumu neieguva nevienā mēģinājumā.")
     ]
+    if n == expected:
+        macros = ROOT / "zpd_darbs/tables/external_final_meta.tex"
+        macros.write_text(
+            f"\\newcommand{{\\localExternalAttempts}}{{{n}}}\n"
+            f"\\newcommand{{\\localExternalAuxProofs}}{{{successes}}}\n"
+        )
     hosted = []
     qwen_unmeasured = False
     for tag in ("cpu-sixty", "cpu-large-sixty"):
