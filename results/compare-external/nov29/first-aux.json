@@ -1,0 +1,456 @@
+{
+  "format": "first_aux_offline",
+  "sample": [
+    {
+      "index": 0,
+      "problem_sha256": "00e24aa3bb4be6c7ac4f31312f63c75dc9047bb6a5317543ee180298ba773499",
+      "reference": "n : coll e f n"
+    },
+    {
+      "index": 1,
+      "problem_sha256": "3c13f306da26dd20c92ae471585ba7133b97efd5385e000d47b1c4c5977da97a",
+      "reference": "j : coll a b j, perp a b j d"
+    },
+    {
+      "index": 2,
+      "problem_sha256": "f0d719a21f495c43a392a31cdc74993e8ad9bb5dcba84bd78579d811517fd922",
+      "reference": "g : "
+    },
+    {
+      "index": 3,
+      "problem_sha256": "132ee054856edea52da51217615df5b055c5e1afd5c4c7546870a6f0e0caa4c6",
+      "reference": "f : coll a c f, perp a c f e"
+    }
+  ],
+  "beam": 4,
+  "call_s": 180,
+  "load_s": 120,
+  "minimum_host_reserve_mib": 768,
+  "specs": {
+    "smollm2_360m": {
+      "dtype": "float32",
+      "rss_limit_mib": 2560
+    },
+    "qwen3_0_6b_base": {
+      "dtype": "bfloat16",
+      "rss_limit_mib": 2560
+    },
+    "genesisgeo": {
+      "dtype": "bfloat16",
+      "rss_limit_mib": 3072
+    },
+    "qwen25_1_5b": {
+      "dtype": "bfloat16",
+      "rss_limit_mib": 3584
+    }
+  },
+  "runtime": {
+    "python": "3.12.1",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "affinity": [
+      2
+    ],
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "transformers": "4.52.4",
+      "safetensors": "0.8.0",
+      "numpy": "2.5.4",
+      "newclid": "3.0.1",
+      "huggingface_hub": "0.36.2"
+    },
+    "ag1": {
+      "status": "package_metadata_available",
+      "python": "3.10.9",
+      "versions": {
+        "jax": "0.4.6",
+        "jaxlib": "0.4.6",
+        "tensorflow": "2.13.0",
+        "numpy": "1.23.5",
+        "flax": "0.5.3",
+        "sentencepiece": "0.1.99"
+      }
+    }
+  },
+  "files_sha256": {
+    "models/registry.json": "6b8547df43b78a348fc5f9282f6151aff03f7f1735a6e68a16b5061dad35b4e0",
+    "data/genesisgeo/val.txt": "cec70419113e8af86572aeb92d05a239af7a932a260c417310f7997b17ad773a",
+    "data/genesisgeo/train.txt": "1b889cc1eda322f7521624ad9f8a050e296460de82f03ed819c88b67a8f43e03",
+    "bench/eval_proposers.py": "6a99b47dc292747f00945977c34cacf869fa893bd3f5bd42033d23aa219987ac",
+    "pipeline/hf_tool.py": "07f2e637659e40ad3b587b39ab43a714ce7212e8a107717f7363f3b5dc47f63b",
+    "models/hf/SmolLM2-360M-Instruct/model.safetensors": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
+    "models/hf/SmolLM2-360M-Instruct/config.json": "224f72354f10d617a359cc82ad15a3c96e866b9b2ffadb81997eeea9e88e22ee",
+    "models/hf/SmolLM2-360M-Instruct/tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "models/hf/SmolLM2-360M-Instruct/tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+    "models/hf/Qwen3-0.6B-Base/model.safetensors": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
+    "models/hf/Qwen3-0.6B-Base/config.json": "504a6b58c4271583724e66584b6b7698aea18450209df6b2f7582df0e89cee59",
+    "models/hf/Qwen3-0.6B-Base/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "models/hf/Qwen3-0.6B-Base/tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5",
+    "models/hf/GenesisGeo/model.safetensors": "77406d21e84699b3d0d123653e40b7f48f3642beae10c0b608f58249223b8099",
+    "models/hf/GenesisGeo/config.json": "652a8ed3ccf114594c97cfacf7234a138bafee231a4e1bd173373838d77ad90a",
+    "models/hf/GenesisGeo/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "models/hf/GenesisGeo/tokenizer_config.json": "67e5a0a11cd35f9c00ee52e0af4cdc0baa75fea0cb5fce7d1beb251b4621d15c",
+    "models/hf/Qwen2.5-1.5B-Instruct/model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "models/hf/Qwen2.5-1.5B-Instruct/config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "models/hf/Qwen2.5-1.5B-Instruct/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "models/hf/Qwen2.5-1.5B-Instruct/tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+  },
+  "results": {
+    "smollm2_360m": {
+      "memory_available_at_start_mib": 5856.4,
+      "peak_tree_rss_mib": 2331.8,
+      "stop_reason": null,
+      "stop_phase": "finished",
+      "worker_exit_code": 0,
+      "load_s": 3.721,
+      "rows": [
+        {
+          "index": 0,
+          "status": "measured",
+          "beams": [
+            "n : coll b c n, cong b n c n",
+            "n : coll c e n, cong c n e n",
+            "n : coll b c n, perp b c n",
+            "n : "
+          ],
+          "newclid_clauses": [
+            [
+              "n = on_line n b c, on_bline n b c"
+            ],
+            [
+              "n = on_line n c e, on_bline n c e"
+            ],
+            null,
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 22.519
+        },
+        {
+          "index": 1,
+          "status": "measured",
+          "beams": [
+            "j : coll a e j, cong a j e j",
+            "j : coll b c g, cong b g c g",
+            "j : coll a e j, cong a e j",
+            "j : coll b c g, cong b g c g"
+          ],
+          "newclid_clauses": [
+            [
+              "j = on_line j a e, on_bline j a e"
+            ],
+            null,
+            null,
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 20.308
+        },
+        {
+          "index": 2,
+          "status": "measured",
+          "beams": [
+            "g : coll b c g, cong b g c g",
+            "g : coll b c g, perp b c g",
+            "g : coll c d g, cong c d g f",
+            "g : "
+          ],
+          "newclid_clauses": [
+            [
+              "g = on_line g b c, on_bline g b c"
+            ],
+            null,
+            [
+              "g = on_line g c d, eqdistance g f c d"
+            ],
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 18.307
+        },
+        {
+          "index": 3,
+          "status": "measured",
+          "beams": [
+            "f : coll b c f, cong b f c f",
+            "f : coll a b b f, cong a b b f",
+            "f : coll b c f, cong b c f f",
+            "f : coll b c f, cong b c f c f b c f e b c f e b"
+          ],
+          "newclid_clauses": [
+            [
+              "f = on_line f b c, on_bline f b c"
+            ],
+            null,
+            null,
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 21.378
+        }
+      ],
+      "wall_s": 88.186
+    },
+    "qwen3_0_6b_base": {
+      "memory_available_at_start_mib": 6568.0,
+      "peak_tree_rss_mib": 2385.4,
+      "stop_reason": null,
+      "stop_phase": "finished",
+      "worker_exit_code": 0,
+      "load_s": 3.57,
+      "rows": [
+        {
+          "index": 0,
+          "status": "measured",
+          "beams": [
+            "n : coll c d n, cong c n d n ◆ ◆ ◆ �",
+            "n : coll c d n, cong c n d n.linkedin",
+            "n : coll c d n, cong c n d n ♃ ♃ ♃ �",
+            "n : coll c d n, cong c n d n ⚇"
+          ],
+          "newclid_clauses": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 158.291
+        },
+        {
+          "index": 1,
+          "status": "measured",
+          "beams": [
+            "j : coll a b j, cong a j b j",
+            "j : coll a c j, cong a j c j",
+            "j : coll a c j, cong a j c c.linkedin",
+            "j : coll a b j, cong a j b j.linkedin"
+          ],
+          "newclid_clauses": [
+            [
+              "j = on_line j a b, on_bline j a b"
+            ],
+            [
+              "j = on_line j a c, on_bline j a c"
+            ],
+            null,
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 139.351
+        },
+        {
+          "index": 2,
+          "status": "measured",
+          "beams": [
+            "g : perp a b g, cong a g b g坚定不",
+            "g : coll c d g, cong c g d g ⚐�",
+            "g : coll c d g, cong c g d g ⚐�",
+            "g : "
+          ],
+          "newclid_clauses": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 123.734
+        },
+        {
+          "index": 3,
+          "status": "measured",
+          "beams": [
+            "f : perp a b f, cong a f b f ⚇�",
+            "f : perp a b f, cong a f b f ⚇�",
+            "f : perp a b f, cong a f b f ⚐�",
+            "f : perp a b f, cong a f b f ⚇ major"
+          ],
+          "newclid_clauses": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 135.357
+        }
+      ],
+      "wall_s": 562.208
+    },
+    "genesisgeo": {
+      "memory_available_at_start_mib": 6664.1,
+      "peak_tree_rss_mib": 2064.1,
+      "stop_reason": null,
+      "stop_phase": "finished",
+      "worker_exit_code": 0,
+      "load_s": 3.836,
+      "rows": [
+        {
+          "index": 0,
+          "status": "measured",
+          "beams": [
+            "n : coll e f l",
+            "n : coll c d j",
+            "n : coll e f g",
+            "n : coll c d f"
+          ],
+          "newclid_clauses": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 42.716
+        },
+        {
+          "index": 1,
+          "status": "measured",
+          "beams": [
+            "j : coll a c j, perp a c j d",
+            "j : coll a c j, perp a c j d",
+            "j : coll a c j, perp a c j d",
+            "j : coll a c j, perp a c j d"
+          ],
+          "newclid_clauses": [
+            [
+              "j = on_line j a c, on_tline j d a c"
+            ],
+            [
+              "j = on_line j a c, on_tline j d a c"
+            ],
+            [
+              "j = on_line j a c, on_tline j d a c"
+            ],
+            [
+              "j = on_line j a c, on_tline j d a c"
+            ]
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 39.877
+        },
+        {
+          "index": 2,
+          "status": "measured",
+          "beams": [
+            "g : cyclic a b c g",
+            "g : perp a g c g",
+            "g : cyclic a b d g",
+            "g : "
+          ],
+          "newclid_clauses": [
+            [
+              "g = on_circum g a b c"
+            ],
+            [
+              "g = on_dia g a c"
+            ],
+            [
+              "g = on_circum g a b d"
+            ],
+            null
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inference_s": 23.903
+        },
+        {
+          "index": 3,
+          "status": "measured",
+          "beams": [
+            "f : coll b c f, perp b c f e",
+            "f : coll a b f, perp a b f e",
+            "f : coll b c f, perp b c f e",
+            "f : coll a c f, perp a c f e"
+          ],
+          "newclid_clauses": [
+            [
+              "f = on_line f b c, on_tline f e b c"
+            ],
+            [
+              "f = on_line f a b, on_tline f e a b"
+            ],
+            [
+              "f = on_line f b c, on_tline f e b c"
+            ],
+            [
+              "f = on_line f a c, on_tline f e a c"
+            ]
+          ],
+          "strict_matches": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "inference_s": 29.745
+        }
+      ],
+      "wall_s": 141.948
+    },
+    "qwen25_1_5b": {
+      "memory_available_at_start_mib": 6478.1,
+      "peak_tree_rss_mib": 1812.7,
+      "stop_reason": "case_time_limit",
+      "stop_phase": "problem_0",
+      "worker_exit_code": -9,
+      "load_s": 4.072,
+      "rows": [],
+      "wall_s": 185.266
+    }
+  }
+}

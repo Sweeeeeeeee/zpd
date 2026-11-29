@@ -1,0 +1,104 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "python": "3.12.1",
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.52.4",
+    "safetensors": "0.8.0",
+    "numpy": "2.5.4",
+    "newclid": "3.0.1",
+    "huggingface_hub": "0.36.2"
+  },
+  "ag1_python": {
+    "status": "package_metadata_available",
+    "python": "3.10.9",
+    "versions": {
+      "jax": "0.4.6",
+      "jaxlib": "0.4.6",
+      "tensorflow": "2.13.0",
+      "numpy": "1.23.5",
+      "flax": "0.5.3",
+      "sentencepiece": "0.1.99"
+    }
+  },
+  "models": {
+    "smollm2_360m": {
+      "registry": {
+        "group": "light, general",
+        "params": "0.36B",
+        "kind": "hf",
+        "path": "models/hf/SmolLM2-360M-Instruct",
+        "source": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "prompt": "fewshot"
+      },
+      "cpu_dtype": "float32",
+      "resident_budget_mib": 2560,
+      "files": {
+        "models/hf/SmolLM2-360M-Instruct/model.safetensors": 723674912,
+        "models/hf/SmolLM2-360M-Instruct/config.json": 846,
+        "models/hf/SmolLM2-360M-Instruct/tokenizer.json": 2104556,
+        "models/hf/SmolLM2-360M-Instruct/tokenizer_config.json": 3764
+      }
+    },
+    "qwen3_0_6b_base": {
+      "registry": {
+        "group": "control",
+        "params": "0.6B",
+        "kind": "hf",
+        "path": "models/hf/Qwen3-0.6B-Base",
+        "source": "Qwen/Qwen3-0.6B-Base",
+        "prompt": "fewshot",
+        "note": "GenesisGeo's base model without geometry fine-tuning"
+      },
+      "cpu_dtype": "bfloat16",
+      "resident_budget_mib": 2560,
+      "files": {
+        "models/hf/Qwen3-0.6B-Base/model.safetensors": 1192135096,
+        "models/hf/Qwen3-0.6B-Base/config.json": 727,
+        "models/hf/Qwen3-0.6B-Base/tokenizer.json": 7031645,
+        "models/hf/Qwen3-0.6B-Base/tokenizer_config.json": 9678
+      }
+    },
+    "genesisgeo": {
+      "registry": {
+        "group": "big, specialist",
+        "params": "0.6B",
+        "kind": "hf",
+        "path": "models/hf/GenesisGeo",
+        "source": "ZJUVAI/GenesisGeo",
+        "prompt": "genesisgeo"
+      },
+      "cpu_dtype": "bfloat16",
+      "resident_budget_mib": 3072,
+      "files": {
+        "models/hf/GenesisGeo/model.safetensors": 1503300328,
+        "models/hf/GenesisGeo/config.json": 754,
+        "models/hf/GenesisGeo/tokenizer.json": 11422654,
+        "models/hf/GenesisGeo/tokenizer_config.json": 5407
+      }
+    },
+    "qwen25_1_5b": {
+      "registry": {
+        "group": "big, general",
+        "params": "1.5B",
+        "kind": "hf",
+        "path": "models/hf/Qwen2.5-1.5B-Instruct",
+        "source": "Qwen/Qwen2.5-1.5B-Instruct",
+        "prompt": "fewshot"
+      },
+      "cpu_dtype": "bfloat16",
+      "resident_budget_mib": 3584,
+      "files": {
+        "models/hf/Qwen2.5-1.5B-Instruct/model.safetensors": 3087467144,
+        "models/hf/Qwen2.5-1.5B-Instruct/config.json": 660,
+        "models/hf/Qwen2.5-1.5B-Instruct/tokenizer.json": 7031645,
+        "models/hf/Qwen2.5-1.5B-Instruct/tokenizer_config.json": 7305
+      }
+    }
+  },
+  "disk_available_bytes": 38700679168,
+  "mem_available_mib": 5694.7,
+  "affinity": [
+    2
+  ]
+}
