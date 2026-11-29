@@ -1,0 +1,126 @@
+{
+  "inputs": {
+    "source_summary_sha256": "9e536afc9ae06482b700376e4b10d9547fecb321bd39829e4593544e5c35e560",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "observer_sha256": "de14a77986408b7cb6428a6e1a2b03c158127a084cc3786430a4f2eee20dab33",
+    "stage_driver_sha256": "48539f3305e268fdd81b1d9f419b4c92a0710adb854f69176f35b18775d932d3",
+    "driver_sha256": "37fac0d9b9c33ff85572d5823f2598047bd1e3325e46fac5b8c1c8994fa0d816",
+    "protocol_sha256": "0d362170a718ee20f3b03f7aa958fb96486f0b3f4a8b02b971143876fd60ca26",
+    "name": "latvia/national/1998-99_49/grade12/p2",
+    "cpu": 9,
+    "repeat": 2,
+    "seconds": 600,
+    "original_sha256": "8eda6614307f7a4e016fbc5e8f8b502951874d59dd6db09c07110698cf4479c7",
+    "stage_sha256": "2d974b160786f383ddd7e068d24848d0e53b6fce616cf9dae568c2d1540a0649"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.6265, 0.8255)\n- B(1.4444, -1.0991)\n- M(0.9882, -0.0256)\n- T(0.5283, 0.9057)\n- X(0.4481, 0.8615)\n- Y(1.5283, -0.9127)\n- Z(1.4481, -0.9568)\n- O₁(0.2739, -0.4604)\n- O₂(-0.9181, -0.9669)\n\n## Assumptions:\n\n[C0] : M, T, Z are collinear\n[C1] : M, X, Y are collinear\n[C2] : AO₂ = BO₂\n[C3] : O₂T = O₂Z\n[C4] : O₂T = AO₂\n[C5] : AO₁ = O₁X\n[C6] : O₁Y = O₁X\n[C7] : AO₁ = BO₁\n\n## Numerical checks\n\n[N0] : M, Y, Z are not collinear\n[N1] : A, O₂, T are not collinear\n[N2] : A, O₂, Z are not collinear\n[N3] : A, B, O₁ are not collinear\n[N4] : A, O₁, X are not collinear\n[N5] : B, O₁, X are not collinear\n[N6] : B, O₁, Y are not collinear\n[N7] : O₁, X, Y are not collinear\n\n\n# Goals\n\nXY = TZ : Proved [18]\nM is the midpoint of TZ : Proved [5]\nM is the midpoint of XY : Proved [15]\n\n\n# Proof:\n\n000. | AO₂ = BO₂ [C2], O₂T = O₂Z [C3] =(AR Deduction)> AO₂ = O₂Z [0]\n001. | AO₂ = O₂Z [0], O₂T = O₂Z [C3] =(r73 Definition of circle)> O₂ is the circumcenter of the circle ●ATZ [1]\n002. | O₂T = AO₂ [C4], A, O₂, T are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(AO₂,AT) = ∠(AT,O₂T) [2]\n003. | AO₂ = O₂Z [0], A, O₂, Z are not collinear [N2] =(r13 Isosceles triangle equal angles)> ∠(AO₂,AZ) = ∠(AZ,O₂Z) [3]\n004. | ∠(AO₂,AT) = ∠(AT,O₂T) [2], ∠(AO₂,AZ) = ∠(AZ,O₂Z) [3] =(AR Deduction)> ∠(AT,AZ) = ∠(MO₂,O₂Z) [4]\n005. | O₂ is the circumcenter of the circle ●ATZ [1], M, T, Z are collinear [C0], ∠(AT,AZ) = ∠(MO₂,O₂Z) [4] =(r18 Central angle vs inscribed angle II)> M is the midpoint of TZ [5]\n006. | AO₁ = O₁X [C5] =(AR Deduction)> BO₁ = O₁X [6]\n007. | BO₁ = O₁X [6], O₁Y = O₁X [C6] =(r73 Definition of circle)> O₁ is the circumcenter of the circle ●BXY [7]\n008. | AO₁ = BO₁ [C7], A, B, O₁ are not collinear [N3] =(r13 Isosceles triangle equal angles)> ∠(AB,AO₁) = ∠(BO₁,AB) [8]\n009. | AO₁ = O₁X [C5], A, O₁, X are not collinear [N4] =(r13 Isosceles triangle equal angles)> ∠(AO₁,AX) = ∠(AX,O₁X) [9]\n010. | BO₁ = O₁X [6], B, O₁, X are not collinear [N5] =(r13 Isosceles triangle equal angles)> ∠(BO₁,BX) = ∠(BX,O₁X) [10]\n011. | O₁Y = O₁X [C6] =(AR Deduction)> O₁Y = BO₁ [11]\n012. | O₁Y = BO₁ [11], B, O₁, Y are not collinear [N6] =(r13 Isosceles triangle equal angles)> ∠(BO₁,BY) = ∠(BY,O₁Y) [12]\n013. | O₁Y = O₁X [C6], O₁, X, Y are not collinear [N7] =(r13 Isosceles triangle equal angles)> ∠(O₁X,XY) = ∠(XY,O₁Y) [13]\n014. | ∠(AB,AO₁) = ∠(BO₁,AB) [8], ∠(AO₁,AX) = ∠(AX,O₁X) [9], ∠(BO₁,BX) = ∠(BX,O₁X) [10], ∠(BO₁,BY) = ∠(BY,O₁Y) [12], ∠(O₁X,XY) = ∠(XY,O₁Y) [13] =(AR Deduction)> ∠(BX,BY) = ∠(O₁X,MO₁) [14]\n015. | O₁ is the circumcenter of the circle ●BXY [7], M, X, Y are collinear [C1], ∠(BX,BY) = ∠(O₁X,MO₁) [14] =(r18 Central angle vs inscribed angle II)> M is the midpoint of XY [15]\n016. | M is the midpoint of TZ [5], M is the midpoint of XY [15] =(r25 Diagonals of parallelogram I)> TX ∥ YZ [16]\n017. | M, T, Z are collinear [C0], M, X, Y are collinear [C1], M, Y, Z are not collinear [N0], TX ∥ YZ [16] =(r07 Thales Theorem I)> MT:MX = TZ:XY [17]\n018. | MT:MX = TZ:XY [17] =(AR Deduction)> XY = TZ [18]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove AO₂ = O₂Z:\n| Premise AO₂ = BO₂ gives a linear equation with coefficients {}\n| Premise O₂T = O₂Z gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AO₂ = O₂Z\n\n\n\n004. | Angle Chasing to prove ∠(AT,AZ) = ∠(MO₂,O₂Z):\n| Premise ∠(AO₂,AT) = ∠(AT,O₂T) gives a linear equation with coefficients {}\n| Premise ∠(AO₂,AZ) = ∠(AZ,O₂Z) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AT,AZ) = ∠(MO₂,O₂Z)\n\n\n\n006. | Ratio Chasing to prove BO₁ = O₁X:\n| Premise AO₁ = O₁X gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BO₁ = O₁X\n\n\n\n011. | Ratio Chasing to prove O₁Y = BO₁:\n| Premise O₁Y = O₁X gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives O₁Y = BO₁\n\n\n\n014. | Angle Chasing to prove ∠(BX,BY) = ∠(O₁X,MO₁):\n| Premise ∠(AB,AO₁) = ∠(BO₁,AB) gives a linear equation with coefficients {}\n| Premise ∠(AO₁,AX) = ∠(AX,O₁X) gives a linear equation with coefficients {}\n| Premise ∠(BO₁,BX) = ∠(BX,O₁X) gives a linear equation with coefficients {}\n| Premise ∠(BO₁,BY) = ∠(BY,O₁Y) gives a linear equation with coefficients {}\n| Premise ∠(O₁X,XY) = ∠(XY,O₁Y) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BX,BY) = ∠(O₁X,MO₁)\n\n\n\n018. | Ratio Chasing to prove XY = TZ:\n| Premise MT:MX = TZ:XY gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives XY = TZ\n\nEnd of proof.",
+    "wall_time": 566.023,
+    "peak_memory_mb": 230.0,
+    "cpu_time": 562.51,
+    "depth": 0,
+    "rules_fired": {
+      "AR:angle": 967,
+      "AR:ratio": 633,
+      "r13": 12,
+      "r35": 19,
+      "r37": 15,
+      "r53": 50,
+      "r73": 8,
+      "r78": 14,
+      "r79": 1075,
+      "r04": 2,
+      "r12": 2,
+      "r18": 2,
+      "r25": 2,
+      "r55": 2,
+      "r66": 2,
+      "r77": 4,
+      "r07": 4
+    },
+    "rules_in_proof": {
+      "AR:ratio": 4,
+      "r73": 2,
+      "r13": 7,
+      "AR:angle": 2,
+      "r18": 2,
+      "r25": 1,
+      "r07": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 1.331
+  },
+  "events": [
+    {
+      "stage": "figure",
+      "phase": "begin",
+      "elapsed_s": 0.0039
+    },
+    {
+      "stage": "figure",
+      "phase": "end",
+      "elapsed_s": 0.0094
+    },
+    {
+      "stage": "create_solver",
+      "phase": "begin",
+      "elapsed_s": 0.0094
+    },
+    {
+      "stage": "create_solver",
+      "phase": "end",
+      "elapsed_s": 0.0538
+    },
+    {
+      "stage": "deduction",
+      "phase": "begin",
+      "elapsed_s": 0.0538
+    },
+    {
+      "stage": "deduction",
+      "phase": "end",
+      "elapsed_s": 564.3432,
+      "goal_check": true,
+      "graph_size": 2916
+    },
+    {
+      "stage": "prepare_traceback",
+      "phase": "begin",
+      "elapsed_s": 564.3433
+    },
+    {
+      "stage": "prepare_traceback",
+      "phase": "end",
+      "elapsed_s": 564.3434
+    },
+    {
+      "stage": "extract_proof_dependencies",
+      "phase": "begin",
+      "elapsed_s": 564.3462
+    },
+    {
+      "stage": "extract_proof_dependencies",
+      "phase": "end",
+      "elapsed_s": 564.3708
+    },
+    {
+      "stage": "render_proof",
+      "phase": "begin",
+      "elapsed_s": 564.3709
+    },
+    {
+      "stage": "render_proof",
+      "phase": "end",
+      "elapsed_s": 564.3752
+    }
+  ]
+}
