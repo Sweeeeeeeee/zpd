@@ -34,6 +34,7 @@ def reports(domain: Path):
             if count != result["all_goals_reconstructed"]:
                 raise ValueError("Inconsistent goal reconstruction count")
             en.append(f"A separate inspection captured {result['complete_graphs']} complete goal graphs and reconstructed every goal on {count} original figures.")
+            lv.append(f"Atsevišķā pārbaudē ieguva {result['complete_graphs']} pilnus pamatojumu grafus un {count} figūrām atjaunoja visu mērķu pamatojumu.")
         else:
             gains = {k for k, row in result["cases"].items() if row["reproduced"]}
             if gains != set(result["reproduced"]):

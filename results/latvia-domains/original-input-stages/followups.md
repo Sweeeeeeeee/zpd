@@ -11,13 +11,13 @@ The first two columns compare the archived full-rule run with the replay of the 
 | [national/1988-89_39/grade08/p3](records/latvia/national/1988-89_39/grade08/p3.json) | deduction_exhausted | deduction_exhausted / deduction exhausted | Outside both follow-up cohorts |
 | [national/1992-93_43/extra/grade11/p1](records/latvia/national/1992-93_43/extra/grade11/p1.json) | wall_time_limit | wall_time_limit / deduction | Selected for the 60/600-second comparison |
 | [national/1992-93_43/grade10/p4](records/latvia/national/1992-93_43/grade10/p4.json) | wall_time_limit | wall_time_limit / deduction | Selected for the 60/600-second comparison |
-| [national/1998-99_49/grade09/p2](records/latvia/national/1998-99_49/grade09/p2.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | Selected for goal-ancestor inspection |
+| [national/1998-99_49/grade09/p2](records/latvia/national/1998-99_49/grade09/p2.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | [complete, 1 cyclic components, every goal reconstructed yes](../original-extraction/records/latvia/national/1998-99_49/grade09/p2.json) |
 | [national/1998-99_49/grade12/p2](records/latvia/national/1998-99_49/grade12/p2.json) | wall_time_limit | wall_time_limit / deduction | Selected for the 60/600-second comparison |
 | [national/2001-02_52/grade12/p4](records/latvia/national/2001-02_52/grade12/p4.json) | wall_time_limit | wall_time_limit / deduction | Selected for the 60/600-second comparison |
 | [national/2008-09_59/grade10/p4](records/latvia/national/2008-09_59/grade10/p4.json) | line_merge_error | wall_time_limit / deduction | Selected for the 60/600-second comparison |
 | [national/2017-18_68/grade11/p2](records/latvia/national/2017-18_68/grade11/p2.json) | deduction_exhausted | deduction_exhausted / deduction exhausted | Outside both follow-up cohorts |
 | [national/2017-18_68/grade12/p2](records/latvia/national/2017-18_68/grade12/p2.json) | line_merge_error | line_merge_error / deduction | Outside both follow-up cohorts |
-| [national/2020-21_71/grade09/p4](records/latvia/national/2020-21_71/grade09/p4.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | Selected for goal-ancestor inspection |
+| [national/2020-21_71/grade09/p4](records/latvia/national/2020-21_71/grade09/p4.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | [complete, 5 cyclic components, every goal reconstructed no](../original-extraction/records/latvia/national/2020-21_71/grade09/p4.json) |
 | [national/2021-22_72/grade10/p2](records/latvia/national/2021-22_72/grade10/p2.json) | wall_time_limit | wall_time_limit / deduction | Selected for the 60/600-second comparison |
 | [national/2021-22_72/grade11/p2](records/latvia/national/2021-22_72/grade11/p2.json) | wall_time_limit | wall_time_limit / deduction | Selected for the 60/600-second comparison |
 | [national/2022-23_73/grade11/p3](records/latvia/national/2022-23_73/grade11/p3.json) | line_merge_error | line_merge_error / deduction | Outside both follow-up cohorts |
@@ -25,18 +25,18 @@ The first two columns compare the archived full-rule run with the replay of the 
 | [open/2003-04_31/grade09/p3](records/latvia/open/2003-04_31/grade09/p3.json) | wall_time_limit | wall_time_limit / deduction | Selected for the 60/600-second comparison |
 | [open/2008-09_36/grade11/p4](records/latvia/open/2008-09_36/grade11/p4.json) | wall_time_limit | wall_time_limit / deduction | Selected for the 60/600-second comparison |
 | [open/2015-16_43/grade09/p3](records/latvia/open/2015-16_43/grade09/p3.json) | line_merge_error | line_merge_error / deduction | Outside both follow-up cohorts |
-| [open/2018-19_46/grade07/p3](records/latvia/open/2018-19_46/grade07/p3.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | Selected for goal-ancestor inspection |
+| [open/2018-19_46/grade07/p3](records/latvia/open/2018-19_46/grade07/p3.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | [time_limit, 0 cyclic components, every goal reconstructed no](../original-extraction/records/latvia/open/2018-19_46/grade07/p3.json) |
 | [open/2021-22_47/grade11/p3](records/latvia/open/2021-22_47/grade11/p3.json) | wall_time_limit | wall_time_limit / deduction | Selected for the 60/600-second comparison |
-| [regional/1975-76_26/grade09/p3](records/latvia/regional/1975-76_26/grade09/p3.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | Selected for goal-ancestor inspection |
+| [regional/1975-76_26/grade09/p3](records/latvia/regional/1975-76_26/grade09/p3.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | [time_limit, 0 cyclic components, every goal reconstructed no](../original-extraction/records/latvia/regional/1975-76_26/grade09/p3.json) |
 | [regional/1997-98_48/grade10/p4](records/latvia/regional/1997-98_48/grade10/p4.json) | line_merge_error | line_merge_error / deduction | Outside both follow-up cohorts |
-| [regional/1997-98_48/grade11/p3](records/latvia/regional/1997-98_48/grade11/p3.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | Selected for goal-ancestor inspection |
+| [regional/1997-98_48/grade11/p3](records/latvia/regional/1997-98_48/grade11/p3.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | [complete, 3 cyclic components, every goal reconstructed yes](../original-extraction/records/latvia/regional/1997-98_48/grade11/p3.json) |
 | [regional/2001-02_52/grade12/p3](records/latvia/regional/2001-02_52/grade12/p3.json) | wall_time_limit | wall_time_limit / deduction | Selected for the 60/600-second comparison |
 | [regional/2016-17_67/grade07/p4](records/latvia/regional/2016-17_67/grade07/p4.json) | line_merge_error | line_merge_error / deduction | Outside both follow-up cohorts |
 | [regional/2024-25_75/grade07/p3](records/latvia/regional/2024-25_75/grade07/p3.json) | line_merge_error | line_merge_error / deduction | Outside both follow-up cohorts |
-| [school/1993-94_44/grade11/p1](records/latvia/school/1993-94_44/grade11/p1.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | Selected for goal-ancestor inspection |
-| [school/1999-00_50/grade09/p4](records/latvia/school/1999-00_50/grade09/p4.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | Selected for goal-ancestor inspection |
+| [school/1993-94_44/grade11/p1](records/latvia/school/1993-94_44/grade11/p1.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | [complete, 1 cyclic components, every goal reconstructed yes](../original-extraction/records/latvia/school/1993-94_44/grade11/p1.json) |
+| [school/1999-00_50/grade09/p4](records/latvia/school/1999-00_50/grade09/p4.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | [complete, 6 cyclic components, every goal reconstructed no](../original-extraction/records/latvia/school/1999-00_50/grade09/p4.json) |
 | [school/2007-08_58/grade11/p3](records/latvia/school/2007-08_58/grade11/p3.json) | deduction_exhausted | deduction_exhausted / deduction exhausted | Outside both follow-up cohorts |
-| [school/2015-16_66/grade07/p2](records/latvia/school/2015-16_66/grade07/p2.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | Selected for goal-ancestor inspection |
+| [school/2015-16_66/grade07/p2](records/latvia/school/2015-16_66/grade07/p2.json) | wall_time_limit | wall_time_limit / extract_proof_dependencies | [complete, 1 cyclic components, every goal reconstructed no](../original-extraction/records/latvia/school/2015-16_66/grade07/p2.json) |
 | [tst/2021_bw/p10](records/latvia/tst/2021_bw/p10.json) | wall_time_limit | wall_time_limit / deduction | Selected for the 60/600-second comparison |
 | [tst/2022_bw/p9](records/latvia/tst/2022_bw/p9.json) | wall_time_limit | wall_time_limit / deduction | Selected for the 60/600-second comparison |
 | [tst/2022_imo/day4/p4](records/latvia/tst/2022_imo/day4/p4.json) | wall_time_limit | wall_time_limit / deduction | Selected for the 60/600-second comparison |

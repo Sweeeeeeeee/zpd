@@ -1,0 +1,129 @@
+{
+  "inputs": {
+    "source": {
+      "results/latvia-domains/original-input-stages/summary.json": "9e536afc9ae06482b700376e4b10d9547fecb321bd39829e4593544e5c35e560",
+      "results/latvia-domains/original-extraction/protocol.md": "d70f4c7adad1f663df56d0b19436bbb521ff64e3bf8f0ebb360cf42db71f2564",
+      "bench/latvia/original_extraction.py": "0cf461e579a3eda23992abd3d03551a61f4887cd10c37dd9aa1517b4e981b187",
+      "bench/latvia/historical_trace_cycles.py": "44e5e91b2cd95da8dfae9599e3c8d023aef7a47cc3f09f0bebd20dcca95f677d",
+      "bench/latvia/restore_historical_algebra.py": "8c8501260300a847a2d8ee1c38afdbc008cb4b893c2893e6b05e840e109e21b3",
+      "results/latvia-domains/python-construction-transfer/plan.json": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b"
+    },
+    "name": "latvia/school/2015-16_66/grade07/p2",
+    "original_line_sha256": "4b594f14dd136611a3d06bb69683a68cf9112f3f38c9186daac2819cac182bc2",
+    "stage_record_sha256": "f2bf490a949d04c7af23083ac6e6e747890fd9d017fdf75a81e4cd33a1e53c00",
+    "cpu": 5
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "assumptions": [
+      "A, B, X are collinear",
+      "A, C, O are collinear",
+      "B, C, Y are collinear",
+      "BO = AO",
+      "CO = AO",
+      "∠(AO,OX) = ∠(OX,BO)",
+      "∠(BO,OY) = ∠(OY,CO)"
+    ],
+    "goals": [
+      "OX ⟂ OY"
+    ],
+    "nodes": {
+      "OX ⟂ OY": {
+        "expression": "perp o x o y",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AO,OY) = ∠(OY,BO)",
+          "∠(BO,OY) = ∠(OY,CO)"
+        ]
+      },
+      "∠(AO,OY) = ∠(OY,BO)": {
+        "expression": "eqangle a o o y o y b o",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AO,OX) = ∠(OX,BO)",
+          "∠(AO,OY) = ∠(OY,BO)",
+          "∠(BO,OY) = ∠(OY,CO)"
+        ]
+      },
+      "∠(BO,OY) = ∠(OY,CO)": {
+        "expression": "eqangle b o o y o y c o",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AO,OX) = ∠(OX,BO)": {
+        "expression": "eqangle a o o x o x b o",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      }
+    },
+    "cycles": [
+      [
+        "∠(AO,OY) = ∠(OY,BO)"
+      ]
+    ],
+    "timings": {
+      "deduction_s": 0.0222,
+      "inspect_s": 0.0195
+    },
+    "extraction": "complete"
+  },
+  "reconstruction": {
+    "assumptions": [
+      "A, B, X are collinear",
+      "A, C, O are collinear",
+      "B, C, Y are collinear",
+      "BO = AO",
+      "CO = AO",
+      "∠(AO,OX) = ∠(OX,BO)",
+      "∠(BO,OY) = ∠(OY,CO)"
+    ],
+    "goals": {
+      "OX ⟂ OY": false
+    },
+    "chain": [
+      {
+        "fact": "∠(AO,OY) = ∠(OY,BO)",
+        "expression": "eqangle a o o y o y b o",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AC ∥ AO",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ∥ CO",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(BO,OY) = ∠(OY,CO)",
+            "origin": "source 6",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      }
+    ],
+    "unresolved": {
+      "OX ⟂ OY": {
+        "why": "AR Deduction",
+        "missing_parents": []
+      }
+    },
+    "cycles": [
+      [
+        "∠(AO,OY) = ∠(OY,BO)"
+      ]
+    ]
+  },
+  "peak_mib": 190.12
+}

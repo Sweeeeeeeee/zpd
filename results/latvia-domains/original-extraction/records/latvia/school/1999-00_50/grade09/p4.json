@@ -1,0 +1,1038 @@
+{
+  "inputs": {
+    "source": {
+      "results/latvia-domains/original-input-stages/summary.json": "9e536afc9ae06482b700376e4b10d9547fecb321bd39829e4593544e5c35e560",
+      "results/latvia-domains/original-extraction/protocol.md": "d70f4c7adad1f663df56d0b19436bbb521ff64e3bf8f0ebb360cf42db71f2564",
+      "bench/latvia/original_extraction.py": "0cf461e579a3eda23992abd3d03551a61f4887cd10c37dd9aa1517b4e981b187",
+      "bench/latvia/historical_trace_cycles.py": "44e5e91b2cd95da8dfae9599e3c8d023aef7a47cc3f09f0bebd20dcca95f677d",
+      "bench/latvia/restore_historical_algebra.py": "8c8501260300a847a2d8ee1c38afdbc008cb4b893c2893e6b05e840e109e21b3",
+      "results/latvia-domains/python-construction-transfer/plan.json": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b"
+    },
+    "name": "latvia/school/1999-00_50/grade09/p4",
+    "original_line_sha256": "99c05e6c68a9c2a1887188173c440e2466e07e1b8f0de74f50fced2352cf7bc4",
+    "stage_record_sha256": "d3e2d01cb1ad81819b7cc22e3b552f6eca650e5fb3055261e0b5b16ad81b1b84",
+    "cpu": 5
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "assumptions": [
+      "A, B, M are collinear",
+      "A, C, K are collinear",
+      "AB ⟂ IM",
+      "AC ⟂ IK",
+      "B, C, N are collinear",
+      "BC ⟂ IN",
+      "∠(AB,AI) = ∠(AI,AC)",
+      "∠(AB,BI) = ∠(BI,BC)",
+      "∠(AC,CI) = ∠(CI,BC)",
+      "∠(AI₁,AK) = ∠(AM,AI₁)",
+      "∠(AK,I₁K) = ∠(I₁K,KM)",
+      "∠(AM,I₁M) = ∠(I₁M,KM)",
+      "∠(BI₂,BM) = ∠(BN,BI₂)",
+      "∠(BM,I₂M) = ∠(I₂M,MN)",
+      "∠(BN,I₂N) = ∠(I₂N,MN)",
+      "∠(CI₃,CK) = ∠(CN,CI₃)",
+      "∠(CK,I₃K) = ∠(I₃K,KN)",
+      "∠(CN,I₃N) = ∠(I₃N,KN)"
+    ],
+    "goals": [
+      "II₂ = IM",
+      "II₃ = IM",
+      "IM = II₁"
+    ],
+    "nodes": {
+      "II₂ = IM": {
+        "expression": "cong i i2 i m",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "II₂:IM = IN:II₂"
+        ]
+      },
+      "II₃ = IM": {
+        "expression": "cong i i3 i m",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "II₃:IK = IN:II₃"
+        ]
+      },
+      "IM = II₁": {
+        "expression": "cong i m i i1",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "II₁:IK = I₁M:I₁K"
+        ]
+      },
+      "II₂:IM = IN:II₂": {
+        "expression": "eqratio i i2 i m i n i i2",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r52",
+        "parents": [
+          "I ≠ I₂",
+          "I ≠ M",
+          "I ≠ N",
+          "I₂ ≠ M",
+          "I₂ ≠ N",
+          "▲II₂M ≅ ▲INI₂"
+        ]
+      },
+      "II₃:IK = IN:II₃": {
+        "expression": "eqratio i i3 i k i n i i3",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r52",
+        "parents": [
+          "I ≠ I₃",
+          "I ≠ K",
+          "I ≠ N",
+          "I₃ ≠ K",
+          "I₃ ≠ N",
+          "▲II₃K ≅ ▲INI₃"
+        ]
+      },
+      "II₁:IK = I₁M:I₁K": {
+        "expression": "eqratio i i1 i k i1 m i1 k",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r52",
+        "parents": [
+          "I ≠ I₁",
+          "I ≠ K",
+          "I ≠ M",
+          "I₁ ≠ K",
+          "I₁ ≠ M",
+          "▲II₁K ≅ ▲IMI₁"
+        ]
+      },
+      "I ≠ I₂": {
+        "expression": "diff i i2",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "I ≠ M": {
+        "expression": "diff i m",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "I ≠ N": {
+        "expression": "diff i n",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "I₂ ≠ M": {
+        "expression": "diff i2 m",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "I₂ ≠ N": {
+        "expression": "diff i2 n",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲II₂M ≅ ▲INI₂": {
+        "expression": "simtri i i2 m i n i2",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r34",
+        "parents": [
+          "I ≠ I₂",
+          "I ≠ M",
+          "I ≠ N",
+          "I₂ ≠ M",
+          "I₂ ≠ N",
+          "∠(II₂,I₂M) = ∠(IN,I₂N)",
+          "∠(II₂,I₂N) = ∠(IM,I₂M)",
+          "I, I₂, M are not collinear",
+          "▲II₂M has the same orientation as ▲INI₂"
+        ]
+      },
+      "I ≠ I₃": {
+        "expression": "diff i i3",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "I ≠ K": {
+        "expression": "diff i k",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "I₃ ≠ K": {
+        "expression": "diff i3 k",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "I₃ ≠ N": {
+        "expression": "diff i3 n",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲II₃K ≅ ▲INI₃": {
+        "expression": "simtri i i3 k i n i3",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r34",
+        "parents": [
+          "I ≠ I₃",
+          "I ≠ K",
+          "I ≠ N",
+          "I₃ ≠ K",
+          "I₃ ≠ N",
+          "∠(II₃,IK) = ∠(IN,II₃)",
+          "∠(II₃,I₃K) = ∠(IN,I₃N)",
+          "I, I₃, N are not collinear",
+          "▲II₃K has the same orientation as ▲INI₃"
+        ]
+      },
+      "I ≠ I₁": {
+        "expression": "diff i i1",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "I₁ ≠ K": {
+        "expression": "diff i1 k",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "I₁ ≠ M": {
+        "expression": "diff i1 m",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲II₁K ≅ ▲IMI₁": {
+        "expression": "simtri i i1 k i m i1",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r34",
+        "parents": [
+          "I ≠ I₁",
+          "I ≠ K",
+          "I ≠ M",
+          "I₁ ≠ K",
+          "I₁ ≠ M",
+          "∠(II₁,I₁K) = ∠(IM,I₁M)",
+          "∠(II₁,I₁M) = ∠(IK,I₁K)",
+          "I, I₁, K are not collinear",
+          "▲II₁K has the same orientation as ▲IMI₁"
+        ]
+      },
+      "∠(II₂,I₂M) = ∠(IN,I₂N)": {
+        "expression": "eqangle i i2 i2 m i n i2 n",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BN,I₂N) = ∠(I₂N,MN)",
+          "II₂ ∥ BI₂",
+          "BC ⟂ IN",
+          "BN ⟂ IN",
+          "CN ⟂ IN"
+        ]
+      },
+      "∠(II₂,I₂N) = ∠(IM,I₂M)": {
+        "expression": "eqangle i i2 i2 n i m i2 m",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BN,I₂N) = ∠(I₂N,MN)",
+          "II₂ ∥ BI₂",
+          "AB ⟂ IM",
+          "BM ⟂ IM",
+          "BN ⟂ IN",
+          "CN ⟂ IN"
+        ]
+      },
+      "I, I₂, M are not collinear": {
+        "expression": "ncoll i i2 m",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲II₂M has the same orientation as ▲INI₂": {
+        "expression": "sameclock i i2 m i n i2",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(II₃,IK) = ∠(IN,II₃)": {
+        "expression": "eqangle i i3 i k i n i i3",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "II₃ ∥ CI₃",
+          "AC ⟂ IK",
+          "AK ⟂ IK",
+          "BC ⟂ IN",
+          "BM ⟂ IM",
+          "CN ⟂ IN"
+        ]
+      },
+      "∠(II₃,I₃K) = ∠(IN,I₃N)": {
+        "expression": "eqangle i i3 i3 k i n i3 n",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(CN,I₃N) = ∠(I₃N,KN)",
+          "II₃ ∥ CI₃",
+          "AK ⟂ IK",
+          "BC ⟂ IN",
+          "CK ⟂ IK",
+          "CN ⟂ IN"
+        ]
+      },
+      "I, I₃, N are not collinear": {
+        "expression": "ncoll i i3 n",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲II₃K has the same orientation as ▲INI₃": {
+        "expression": "sameclock i i3 k i n i3",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(II₁,I₁K) = ∠(IM,I₁M)": {
+        "expression": "eqangle i i1 i1 k i m i1 m",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AM,I₁M) = ∠(I₁M,KM)",
+          "AI₁ ∥ II₁",
+          "AB ⟂ IM",
+          "AM ⟂ IM",
+          "BM ⟂ IM"
+        ]
+      },
+      "∠(II₁,I₁M) = ∠(IK,I₁K)": {
+        "expression": "eqangle i i1 i1 m i k i1 k",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AM,I₁M) = ∠(I₁M,KM)",
+          "AI₁ ∥ II₁",
+          "AC ⟂ IK",
+          "AK ⟂ IK",
+          "AM ⟂ IM",
+          "BM ⟂ IM"
+        ]
+      },
+      "I, I₁, K are not collinear": {
+        "expression": "ncoll i i1 k",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲II₁K has the same orientation as ▲IMI₁": {
+        "expression": "sameclock i i1 k i m i1",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BN,I₂N) = ∠(I₂N,MN)": {
+        "expression": "eqangle b n i2 n i2 n m n",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "II₂ ∥ BI₂": {
+        "expression": "para i i2 b i2",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r82",
+        "parents": [
+          "B, I, I₂ are collinear"
+        ]
+      },
+      "BC ⟂ IN": {
+        "expression": "perp b c i n",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "BN ⟂ IN": {
+        "expression": "perp b n i n",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "BC ⟂ IN",
+          "BN ⟂ IN"
+        ]
+      },
+      "CN ⟂ IN": {
+        "expression": "perp c n i n",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "BC ⟂ IN",
+          "CN ⟂ IN"
+        ]
+      },
+      "AB ⟂ IM": {
+        "expression": "perp a b i m",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "BM ⟂ IM": {
+        "expression": "perp b m i m",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AB ⟂ IM",
+          "BM ⟂ IM"
+        ]
+      },
+      "II₃ ∥ CI₃": {
+        "expression": "para i i3 c i3",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r82",
+        "parents": [
+          "C, I, I₃ are collinear"
+        ]
+      },
+      "AC ⟂ IK": {
+        "expression": "perp a c i k",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "AK ⟂ IK": {
+        "expression": "perp a k i k",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AC ⟂ IK",
+          "AK ⟂ IK",
+          "AM ⟂ IM",
+          "BM ⟂ IM"
+        ]
+      },
+      "∠(CN,I₃N) = ∠(I₃N,KN)": {
+        "expression": "eqangle c n i3 n i3 n k n",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "CK ⟂ IK": {
+        "expression": "perp c k i k",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AC ⟂ IK",
+          "BM ⟂ IM",
+          "CK ⟂ IK"
+        ]
+      },
+      "∠(AM,I₁M) = ∠(I₁M,KM)": {
+        "expression": "eqangle a m i1 m i1 m k m",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "AI₁ ∥ II₁": {
+        "expression": "para a i1 i i1",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r82",
+        "parents": [
+          "A, I, I₁ are collinear"
+        ]
+      },
+      "AM ⟂ IM": {
+        "expression": "perp a m i m",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AI₁,AK) = ∠(AM,AI₁)",
+          "AB ⟂ IM",
+          "AM ⟂ IM",
+          "BM ⟂ IM"
+        ]
+      },
+      "B, I, I₂ are collinear": {
+        "expression": "coll b i i2",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r28",
+        "parents": [
+          "BI ∥ BI₂"
+        ]
+      },
+      "C, I, I₃ are collinear": {
+        "expression": "coll c i i3",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r28",
+        "parents": [
+          "CI ∥ CI₃"
+        ]
+      },
+      "A, I, I₁ are collinear": {
+        "expression": "coll a i i1",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r28",
+        "parents": [
+          "AI ∥ AI₁"
+        ]
+      },
+      "∠(AI₁,AK) = ∠(AM,AI₁)": {
+        "expression": "eqangle a i1 a k a m a i1",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "BI ∥ BI₂": {
+        "expression": "para b i b i2",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,BI) = ∠(BI,BC)",
+          "∠(BI₂,BM) = ∠(BN,BI₂)",
+          "BM ⟂ IM",
+          "BN ⟂ IN"
+        ]
+      },
+      "CI ∥ CI₃": {
+        "expression": "para c i c i3",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AC,CI) = ∠(CI,BC)",
+          "∠(CI₃,CK) = ∠(CN,CI₃)",
+          "BM ⟂ IM",
+          "CK ⟂ IK",
+          "CN ⟂ IN"
+        ]
+      },
+      "AI ∥ AI₁": {
+        "expression": "para a i a i1",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AK ⟂ IK"
+        ]
+      },
+      "∠(AB,BI) = ∠(BI,BC)": {
+        "expression": "eqangle a b b i b i b c",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BI₂,BM) = ∠(BN,BI₂)": {
+        "expression": "eqangle b i2 b m b n b i2",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AC,CI) = ∠(CI,BC)": {
+        "expression": "eqangle a c c i c i b c",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(CI₃,CK) = ∠(CN,CI₃)": {
+        "expression": "eqangle c i3 c k c n c i3",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      }
+    },
+    "cycles": [
+      [
+        "BM ⟂ IM"
+      ],
+      [
+        "BN ⟂ IN"
+      ],
+      [
+        "CN ⟂ IN"
+      ],
+      [
+        "CK ⟂ IK"
+      ],
+      [
+        "AM ⟂ IM"
+      ],
+      [
+        "AK ⟂ IK"
+      ]
+    ],
+    "timings": {
+      "deduction_s": 27.2741,
+      "inspect_s": 0.0521
+    },
+    "extraction": "complete"
+  },
+  "reconstruction": {
+    "assumptions": [
+      "A, B, M are collinear",
+      "A, C, K are collinear",
+      "AB ⟂ IM",
+      "AC ⟂ IK",
+      "B, C, N are collinear",
+      "BC ⟂ IN",
+      "∠(AB,AI) = ∠(AI,AC)",
+      "∠(AB,BI) = ∠(BI,BC)",
+      "∠(AC,CI) = ∠(CI,BC)",
+      "∠(AI₁,AK) = ∠(AM,AI₁)",
+      "∠(AK,I₁K) = ∠(I₁K,KM)",
+      "∠(AM,I₁M) = ∠(I₁M,KM)",
+      "∠(BI₂,BM) = ∠(BN,BI₂)",
+      "∠(BM,I₂M) = ∠(I₂M,MN)",
+      "∠(BN,I₂N) = ∠(I₂N,MN)",
+      "∠(CI₃,CK) = ∠(CN,CI₃)",
+      "∠(CK,I₃K) = ∠(I₃K,KN)",
+      "∠(CN,I₃N) = ∠(I₃N,KN)"
+    ],
+    "goals": {
+      "II₂ = IM": false,
+      "II₃ = IM": false,
+      "IM = II₁": false
+    },
+    "chain": [
+      {
+        "fact": "I ≠ I₂",
+        "expression": "diff i i2",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I ≠ M",
+        "expression": "diff i m",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I ≠ N",
+        "expression": "diff i n",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I₂ ≠ M",
+        "expression": "diff i2 m",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I₂ ≠ N",
+        "expression": "diff i2 n",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I ≠ I₃",
+        "expression": "diff i i3",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I ≠ K",
+        "expression": "diff i k",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I₃ ≠ K",
+        "expression": "diff i3 k",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I₃ ≠ N",
+        "expression": "diff i3 n",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I ≠ I₁",
+        "expression": "diff i i1",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I₁ ≠ K",
+        "expression": "diff i1 k",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I₁ ≠ M",
+        "expression": "diff i1 m",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I, I₂, M are not collinear",
+        "expression": "ncoll i i2 m",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "▲II₂M has the same orientation as ▲INI₂",
+        "expression": "sameclock i i2 m i n i2",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I, I₃, N are not collinear",
+        "expression": "ncoll i i3 n",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "▲II₃K has the same orientation as ▲INI₃",
+        "expression": "sameclock i i3 k i n i3",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "I, I₁, K are not collinear",
+        "expression": "ncoll i i1 k",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "▲II₁K has the same orientation as ▲IMI₁",
+        "expression": "sameclock i i1 k i m i1",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "BN ⟂ IN",
+        "expression": "perp b n i n",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "BC ∥ BN",
+            "origin": "source 4 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "BC ⟂ IN",
+            "origin": "source 5",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "CN ⟂ IN",
+        "expression": "perp c n i n",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "BC ∥ CN",
+            "origin": "source 4 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "BC ⟂ IN",
+            "origin": "source 5",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "BM ⟂ IM",
+        "expression": "perp b m i m",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ BM",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB ⟂ IM",
+            "origin": "source 2",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "AK ⟂ IK",
+        "expression": "perp a k i k",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AC ∥ AK",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ⟂ IK",
+            "origin": "source 3",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "CK ⟂ IK",
+        "expression": "perp c k i k",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AC ∥ CK",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ⟂ IK",
+            "origin": "source 3",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "AM ⟂ IM",
+        "expression": "perp a m i m",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ AM",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB ⟂ IM",
+            "origin": "source 2",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      }
+    ],
+    "unresolved": {
+      "II₂ = IM": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "II₂:IM = IN:II₂"
+        ]
+      },
+      "II₃ = IM": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "II₃:IK = IN:II₃"
+        ]
+      },
+      "IM = II₁": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "II₁:IK = I₁M:I₁K"
+        ]
+      },
+      "II₂:IM = IN:II₂": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "▲II₂M ≅ ▲INI₂"
+        ]
+      },
+      "II₃:IK = IN:II₃": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "▲II₃K ≅ ▲INI₃"
+        ]
+      },
+      "II₁:IK = I₁M:I₁K": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "▲II₁K ≅ ▲IMI₁"
+        ]
+      },
+      "▲II₂M ≅ ▲INI₂": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "∠(II₂,I₂M) = ∠(IN,I₂N)",
+          "∠(II₂,I₂N) = ∠(IM,I₂M)"
+        ]
+      },
+      "▲II₃K ≅ ▲INI₃": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "∠(II₃,IK) = ∠(IN,II₃)",
+          "∠(II₃,I₃K) = ∠(IN,I₃N)"
+        ]
+      },
+      "▲II₁K ≅ ▲IMI₁": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "∠(II₁,I₁K) = ∠(IM,I₁M)",
+          "∠(II₁,I₁M) = ∠(IK,I₁K)"
+        ]
+      },
+      "∠(II₂,I₂M) = ∠(IN,I₂N)": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "II₂ ∥ BI₂"
+        ]
+      },
+      "∠(II₂,I₂N) = ∠(IM,I₂M)": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "II₂ ∥ BI₂"
+        ]
+      },
+      "∠(II₃,IK) = ∠(IN,II₃)": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "II₃ ∥ CI₃"
+        ]
+      },
+      "∠(II₃,I₃K) = ∠(IN,I₃N)": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "II₃ ∥ CI₃"
+        ]
+      },
+      "∠(II₁,I₁K) = ∠(IM,I₁M)": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "AI₁ ∥ II₁"
+        ]
+      },
+      "∠(II₁,I₁M) = ∠(IK,I₁K)": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "AI₁ ∥ II₁"
+        ]
+      },
+      "II₂ ∥ BI₂": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "B, I, I₂ are collinear"
+        ]
+      },
+      "II₃ ∥ CI₃": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "C, I, I₃ are collinear"
+        ]
+      },
+      "AI₁ ∥ II₁": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "A, I, I₁ are collinear"
+        ]
+      },
+      "B, I, I₂ are collinear": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "BI ∥ BI₂"
+        ]
+      },
+      "C, I, I₃ are collinear": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "CI ∥ CI₃"
+        ]
+      },
+      "A, I, I₁ are collinear": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "AI ∥ AI₁"
+        ]
+      },
+      "BI ∥ BI₂": {
+        "why": "AR Deduction",
+        "missing_parents": []
+      },
+      "CI ∥ CI₃": {
+        "why": "AR Deduction",
+        "missing_parents": []
+      },
+      "AI ∥ AI₁": {
+        "why": "AR Deduction",
+        "missing_parents": []
+      }
+    },
+    "cycles": [
+      [
+        "BM ⟂ IM"
+      ],
+      [
+        "BN ⟂ IN"
+      ],
+      [
+        "CN ⟂ IN"
+      ],
+      [
+        "CK ⟂ IK"
+      ],
+      [
+        "AM ⟂ IM"
+      ],
+      [
+        "AK ⟂ IK"
+      ]
+    ]
+  },
+  "peak_mib": 244.38
+}
