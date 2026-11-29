@@ -1,0 +1,62 @@
+{
+  "name": "latvia/tst/2024_bw/day2/p10",
+  "text_sha256": "0fea6b43f9d83ab0b6656fea0ecef64495c8796526992acf5cd6c4e4fa7fff0d",
+  "check_seeds": [
+    0,
+    1
+  ],
+  "affine_definitions": [
+    "midpoint k a c"
+  ],
+  "primitive_assumptions": [
+    "coll a c f",
+    "coll a c x",
+    "coll b f h",
+    "coll b g k",
+    "coll g h x",
+    "cong a b a g",
+    "cong a b a h",
+    "cong a c a b",
+    "diff a b",
+    "diff a b",
+    "diff a c",
+    "diff a c",
+    "diff b f",
+    "diff b k",
+    "diff g h",
+    "eqangle a b b c b c a c",
+    "midp k a c",
+    "ncoll a b c",
+    "nperp a b b f",
+    "nperp a b b k",
+    "perp a c b f"
+  ],
+  "goals": {
+    "midp c a x": {
+      "area": [
+        {
+          "coll a c x [0]": "-1"
+        },
+        null
+      ],
+      "area_and_metric": [
+        {
+          "coll a c x [0]": "-1"
+        },
+        null
+      ]
+    }
+  },
+  "complete": {
+    "area": false,
+    "area_and_metric": false
+  },
+  "negative_control": {
+    "points": [
+      "a",
+      "b"
+    ],
+    "derived": false
+  },
+  "single_row_ablation": {}
+}

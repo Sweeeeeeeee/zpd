@@ -1,0 +1,11 @@
+# Why the trapezoid goal did not initially yield a usable transcript
+
+In the 2007–08 school olympiad grade 11 problem 3, let M be the intersection of CE and AD used in the source solution. With M supplied, the current Python engine reached AH = AD after 132.941 s with its full rules and 155.767 s with the seven rules used by the native transcript. Both runs used the same seed and a 180 s deduction limit. In both, the proof writer found that its justification for DH perpendicular to HM cited itself. On two drawings the construction facts CE perpendicular to DH, H on CE and M on CE replaced that circular reference. The writer then printed 11 steps. Its displayed justification for AM = AD still cited only AD:AK = BC:CK, which is insufficient. [Full run](full-0-180-none.json) · [Restricted run](trace-0-180-none.json) · [Seed zero transcript](reconstructed-0.json) · [Second transcript](reconstructed-4.json)
+
+The native solution supplied five ratio equations. Taking their logarithms and combining them with integer weights −1, −1, 1, −1 and 1 in the recorded order leaves precisely the equation AM = AD. Removing any one puts the conclusion outside the span of the other four. All eight native algebra steps passed the stated-premise test. In a separate 60 s Python comparison, supplying AM = AD let the reduced downstream rules reach the final goal, where the writer again encountered the circular perpendicularity. [Ratio equations, multipliers and deletion controls](certificate.json) · [Supplied-fact trial](downstream-0-60-18.json) · [Matched control](downstream-0-60-none.json)
+
+## Independent derivation
+
+Use A as origin and write U = D, V = B. The vectors U and V are independent. Since BC is parallel to AD, C = tU + V. The diagonal intersection is K = C/(1+t). The line through K parallel to BC meets AB at E = V/(1+t). Substitution gives the intersection M = −U, hence AM = AD. The nondegenerate construction has t different from 0 and −1.
+
+Put W = E − M. Since H is the projection of D on the line M + sW, its position is H = −U + 2(U·W)W/(W·W). Squaring gives H·H = U·U, as required. The symbolic check retains an arbitrary Euclidean Gram matrix for U and V and checks all defining incidences and the perpendicularity as well as the conclusion. [All eight exact residuals and reproduction code](../../../bench/latvia/trapezoid_certificate.py)

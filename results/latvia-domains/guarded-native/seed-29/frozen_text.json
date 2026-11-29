@@ -1,0 +1,497 @@
+{
+  "inputs": {
+    "seed": 29,
+    "text": "b m = segment b m; n = s_angle m b n 60o; e = excenter e b m n; a = reflect a n m e; c = reflect c m n e; o = circle o a b c ? coll a n o; coll c m o",
+    "text_sha256": "3b043b198bd225f793f65397626620f837a47d23c8c40f4d91b02efba705eff4",
+    "config": {
+      "tools": {
+        "ddar": {
+          "enabled": true,
+          "options": {
+            "config": "ddar/configs/yuclid.json",
+            "seed": 29
+          }
+        },
+        "transformer": {
+          "enabled": false
+        },
+        "heuristics": {
+          "enabled": false
+        }
+      },
+      "proposer_order": [],
+      "search": {
+        "max_depth": 0
+      }
+    },
+    "rules_sha256": "cb63a382197bb5c224695024b7456bde0f8c32d434c1798b2e40292dedcf96a4",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "budget": {
+      "time_s": 8,
+      "memory_mb": 2048,
+      "cpu_s": 0.0,
+      "load_s": 15
+    },
+    "first_drawing_sha256": "ac267c98869a45103fac8c34a03e2220881b92dd9c1718d0f3df84e356bf5c59"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.8977, 1.3056)\n- B(-0.5236, 0.5762)\n- C(-0.4610, 1.8405)\n- E(0.1397, 1.6040)\n- M(0.2352, 0.9656)\n- N(-0.4978, 1.0968)\n- O(0.0639, 1.1808)\n\n## Assumptions:\n\n[C0] : ∠(BM,BN) = 1pi/3\n[C1] : O is the circumcenter of the circle ●ABC\n[C2] : EN = AE\n[C3] : AM = MN\n[C4] : ∠(BM,EM) = ∠(EM,MN)\n[C5] : ∠(BN,EN) = ∠(EN,MN)\n[C6] : EM = CE\n[C7] : AN ⟂ EM\n[C8] : CM ⟂ EN\n[C9] : CN = MN\n[C10] : ∠(BE,BM) = ∠(BN,BE)\n\n## Numerical checks\n\n[N0] : ▲ABO has the same orientation as ▲AMN\n[N1] : ▲AEN has the same orientation as ▲AEN\n[N2] : ▲AMN has the same orientation as ▲AMN\n[N3] : ▲CEM has the same orientation as ▲CEM\n[N4] : A ≠ C\n[N5] : A ≠ E\n[N6] : C ≠ E\n[N7] : ▲CMN has the same orientation as ▲CMN\n[N8] : B ≠ C\n[N9] : B ≠ N\n[N10] : C ≠ N\n[N11] : ▲BCM has the same orientation as ▲CON\n[N12] : A ≠ B\n[N13] : A ≠ M\n[N14] : B ≠ M\n[N15] : A, B, C are not collinear\n[N16] : ▲AEN has the same orientation as ▲CME\n\n\n# Goals\n\nA, N, O are collinear : Proved [42]\nC, M, O are collinear : Proved [44]\n\n\n# Proof:\n\n000. | O is the circumcenter of the circle ●ABC [C1] =(r72 Disassembling a circle)> BO = AO [0]\n001. | O is the circumcenter of the circle ●ABC [C1] =(r72 Disassembling a circle)> CO = BO [1]\n002. | BO = AO [0], CO = BO [1] =(AR Deduction)> CO = AO [2]\n003. | CO = AO [2] =(r13 Isosceles triangle equal angles)> ∠(AC,AO) = ∠(CO,AC) [3]\n004. | EN = AE [C2] =(AR Deduction)> AE:EN = EN:AE [4]\n005. | ∠(AE,EN) = ∠(AE,EN) [T0], AE:EN = EN:AE [4], ▲AEN has the same orientation as ▲AEN [N1] =(r63 SAS Similarity of triangles (Reverse))> ▲AEN ≅ ▲NEA [5]\n006. | ▲AEN has the same orientation as ▲AEN [N1], ▲AEN ≅ ▲NEA [5] =(r53 Properties of similar triangles (Reverse))> ∠(AE,AN) = ∠(AN,EN) [6]\n007. | AM = MN [C3] =(AR Deduction)> AM:MN = MN:AM [7]\n008. | ∠(AM,MN) = ∠(AM,MN) [T1], AM:MN = MN:AM [7], ▲AMN has the same orientation as ▲AMN [N2] =(r63 SAS Similarity of triangles (Reverse))> ▲AMN ≅ ▲NMA [8]\n009. | ▲AMN has the same orientation as ▲AMN [N2], ▲AMN ≅ ▲NMA [8] =(r53 Properties of similar triangles (Reverse))> ∠(AM,AN) = ∠(AN,MN) [9]\n010. | CO = BO [1] =(r13 Isosceles triangle equal angles)> ∠(BC,BO) = ∠(CO,BC) [10]\n011. | EM = CE [C6] =(AR Deduction)> CE:EM = EM:CE [11]\n012. | ∠(CE,EM) = ∠(CE,EM) [T2], CE:EM = EM:CE [11], ▲CEM has the same orientation as ▲CEM [N3] =(r63 SAS Similarity of triangles (Reverse))> ▲CEM ≅ ▲MEC [12]\n013. | ▲CEM has the same orientation as ▲CEM [N3], ▲CEM ≅ ▲MEC [12] =(r53 Properties of similar triangles (Reverse))> ∠(CE,CM) = ∠(CM,EM) [13]\n014. | ∠(BM,BN) = 1pi/3 [C0], ∠(AE,AN) = ∠(AN,EN) [6], ∠(BM,EM) = ∠(EM,MN) [C4], ∠(BN,EN) = ∠(EN,MN) [C5], ∠(CE,CM) = ∠(CM,EM) [13], AN ⟂ EM [C7], CM ⟂ EN [C8] =(AR Deduction)> AE ∥ CE [14]\n015. | AE ∥ CE [14] =(r28 Overlapping parallels)> A, C, E are collinear [15]\n016. | A, C, E are collinear [15], A ≠ C [N4], A ≠ E [N5], C ≠ E [N6] =(r82 Parallel from collinear)> AC ∥ AE [16]\n017. | CN = MN [C9] =(AR Deduction)> CN:MN = MN:CN [17]\n018. | ∠(CN,MN) = ∠(CN,MN) [T3], CN:MN = MN:CN [17], ▲CMN has the same orientation as ▲CMN [N7] =(r63 SAS Similarity of triangles (Reverse))> ▲CMN ≅ ▲MCN [18]\n019. | ▲CMN has the same orientation as ▲CMN [N7], ▲CMN ≅ ▲MCN [18] =(r53 Properties of similar triangles (Reverse))> ∠(CM,CN) = ∠(MN,CM) [19]\n020. | ∠(BN,EN) = ∠(EN,MN) [C5], ∠(CM,CN) = ∠(MN,CM) [19], CM ⟂ EN [C8] =(AR Deduction)> CN ∥ BN [20]\n021. | CN ∥ BN [20] =(r28 Overlapping parallels)> B, C, N are collinear [21]\n022. | B, C, N are collinear [21], B ≠ C [N8], B ≠ N [N9], C ≠ N [N10] =(r82 Parallel from collinear)> BN ∥ BC [22]\n023. | ∠(BM,BN) = 1pi/3 [C0], ∠(AC,AO) = ∠(CO,AC) [3], ∠(AE,AN) = ∠(AN,EN) [6], ∠(AM,AN) = ∠(AN,MN) [9], ∠(BC,BO) = ∠(CO,BC) [10], ∠(BM,EM) = ∠(EM,MN) [C4], ∠(BN,EN) = ∠(EN,MN) [C5], AC ∥ AE [16], BN ∥ BC [22], AN ⟂ EM [C7] =(AR Deduction)> ∠(AM,MN) = ∠(BO,AO) [23]\n024. | AM = MN [C3], BO = AO [0] =(AR Deduction)> AM:AO = MN:BO [24]\n025. | ∠(AM,MN) = ∠(BO,AO) [23], AM:AO = MN:BO [24], ▲ABO has the same orientation as ▲AMN [N0] =(r63 SAS Similarity of triangles (Reverse))> ▲ABO ≅ ▲ANM [25]\n026. | ▲ABO has the same orientation as ▲AMN [N0], ▲ABO ≅ ▲ANM [25] =(r53 Properties of similar triangles (Reverse))> ∠(AB,AO) = ∠(AM,AN) [26]\n027. | ∠(AM,AN) = ∠(AN,MN) [9], ∠(BM,EM) = ∠(EM,MN) [C4], AN ⟂ EM [C7] =(AR Deduction)> AM ∥ BM [27]\n028. | AM ∥ BM [27] =(r28 Overlapping parallels)> A, B, M are collinear [28]\n029. | A, B, M are collinear [28], A ≠ B [N12], A ≠ M [N13], B ≠ M [N14] =(r82 Parallel from collinear)> AM ∥ AB [29]\n030. | ∠(BM,BN) = 1pi/3 [C0], ∠(AB,AO) = ∠(AM,AN) [26], ∠(AC,AO) = ∠(CO,AC) [3], ∠(AE,AN) = ∠(AN,EN) [6], ∠(BM,EM) = ∠(EM,MN) [C4], ∠(BN,EN) = ∠(EN,MN) [C5], ∠(CM,CN) = ∠(MN,CM) [19], AC ∥ AE [16], AM ∥ AB [29], BN ∥ BC [22], AN ⟂ EM [C7], CM ⟂ EN [C8] =(AR Deduction)> ∠(BC,CM) = ∠(CN,CO) [30]\n031. | ∠(AM,AN) = ∠(AN,MN) [9], ∠(BE,BM) = ∠(BN,BE) [C10], ∠(BM,EM) = ∠(EM,MN) [C4], AM ∥ AB [29], BN ∥ BC [22], AN ⟂ EM [C7] =(AR Deduction)> ∠(AB,BE) = ∠(BE,BC) [31]\n032. | A, C, E are collinear [15], ∠(AB,BE) = ∠(BE,BC) [31], A, B, C are not collinear [N15] =(r12 Bisector theorem II)> AB:AE = BC:CE [32]\n033. | ▲ABO has the same orientation as ▲AMN [N0], ▲ABO ≅ ▲ANM [25] =(r53 Properties of similar triangles (Reverse))> AB:AN = BO:MN [33]\n034. | ∠(AE,AN) = ∠(AN,EN) [6], ∠(CE,CM) = ∠(CM,EM) [13], AN ⟂ EM [C7], CM ⟂ EN [C8] =(AR Deduction)> ∠(AE,EN) = ∠(EM,CE) [34]\n035. | EM = CE [C6], EN = AE [C2] =(AR Deduction)> AE:CE = EN:EM [35]\n036. | ∠(AE,EN) = ∠(EM,CE) [34], AE:CE = EN:EM [35], ▲AEN has the same orientation as ▲CME [N16] =(r63 SAS Similarity of triangles (Reverse))> ▲AEN ≅ ▲CEM [36]\n037. | ▲AEN has the same orientation as ▲CME [N16], ▲AEN ≅ ▲CEM [36] =(r53 Properties of similar triangles (Reverse))> AN:CM = EN:EM [37]\n038. | CN = MN [C9], CO = BO [1], EM = CE [C6], EN = AE [C2], AB:AE = BC:CE [32], AB:AN = BO:MN [33], AN:CM = EN:EM [37] =(AR Deduction)> BC:CM = CO:CN [38]\n039. | ∠(BC,CM) = ∠(CN,CO) [30], BC:CM = CO:CN [38], ▲BCM has the same orientation as ▲CON [N11] =(r63 SAS Similarity of triangles (Reverse))> ▲BCM ≅ ▲OCN [39]\n040. | ▲BCM has the same orientation as ▲CON [N11], ▲BCM ≅ ▲OCN [39] =(r53 Properties of similar triangles (Reverse))> ∠(BM,CM) = ∠(CN,NO) [40]\n041. | ∠(BM,BN) = 1pi/3 [C0], ∠(AB,AO) = ∠(AM,AN) [26], ∠(BM,CM) = ∠(CN,NO) [40], ∠(BM,EM) = ∠(EM,MN) [C4], ∠(BN,EN) = ∠(EN,MN) [C5], ∠(CM,CN) = ∠(MN,CM) [19], AM ∥ AB [29], AN ⟂ EM [C7], CM ⟂ EN [C8] =(AR Deduction)> NO ∥ AO [41]\n042. | NO ∥ AO [41] =(r28 Overlapping parallels)> A, N, O are collinear [42]\n043. | ∠(BM,BN) = 1pi/3 [C0], ∠(AB,AO) = ∠(AM,AN) [26], ∠(AC,AO) = ∠(CO,AC) [3], ∠(AE,AN) = ∠(AN,EN) [6], ∠(BM,EM) = ∠(EM,MN) [C4], ∠(BN,EN) = ∠(EN,MN) [C5], AC ∥ AE [16], AM ∥ AB [29], AN ⟂ EM [C7], CM ⟂ EN [C8] =(AR Deduction)> CO ∥ CM [43]\n044. | CO ∥ CM [43] =(r28 Overlapping parallels)> C, M, O are collinear [44]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Ratio Chasing to prove CO = AO:\n| Premise BO = AO gives a linear equation with coefficients {AO²: 1, BO²: -1}\n| Premise CO = BO gives a linear equation with coefficients {BO²: 1, CO²: -1}\n| Then {AO²: 1, BO²: -1} + 1 x {BO²: 1, CO²: -1}\n|    = {AO²: 1, CO²: -1}\nWe are left with a linear equation with coefficients {AO²: 1, CO²: -1} that gives CO = AO\n\n\n\n004. | Ratio Chasing to prove AE:EN = EN:AE:\n| Premise EN = AE gives a linear equation with coefficients {AE²: 1, EN²: -1}\nWe are left with a linear equation with coefficients {AE²: 2, EN²: -2} that gives AE:EN = EN:AE\n\n\n\n007. | Ratio Chasing to prove AM:MN = MN:AM:\n| Premise AM = MN gives a linear equation with coefficients {AM²: 1, MN²: -1}\nWe are left with a linear equation with coefficients {AM²: 2, MN²: -2} that gives AM:MN = MN:AM\n\n\n\n011. | Ratio Chasing to prove CE:EM = EM:CE:\n| Premise EM = CE gives a linear equation with coefficients {CE²: 1, EM²: -1}\nWe are left with a linear equation with coefficients {CE²: 2, EM²: -2} that gives CE:EM = EM:CE\n\n\n\n014. | Angle Chasing to prove AE ∥ CE:\n| Premise ∠(BM,BN) = 1pi/3 gives a linear equation with coefficients {BM: -1, BN: 1}\n| Premise ∠(AE,AN) = ∠(AN,EN) gives a linear equation with coefficients {AE: 1, AN: -2, EN: 1}\n| Then {BM: 3/2, BN: -3/2} + 1 x {AE: 1, AN: -2, EN: 1}\n|    = {BM: 3/2, BN: -3/2, AE: 1, AN: -2, EN: 1}\n| Premise ∠(BM,EM) = ∠(EM,MN) gives a linear equation with coefficients {BM: -1, EM: 2, MN: -1}\n| Then {BM: 3/2, BN: -3/2, AE: 1, AN: -2, EN: 1} + 3/2 x {BM: -1, EM: 2, MN: -1}\n|    = {BN: -3/2, AE: 1, AN: -2, EN: 1, EM: 3, MN: -3/2}\n| Premise ∠(BN,EN) = ∠(EN,MN) gives a linear equation with coefficients {BN: -1, EN: 2, MN: -1}\n| Then {BN: -3/2, AE: 1, AN: -2, EN: 1, EM: 3, MN: -3/2} + -3/2 x {BN: -1, EN: 2, MN: -1}\n|    = {AE: 1, AN: -2, EN: -2, EM: 3}\n| Premise ∠(CE,CM) = ∠(CM,EM) gives a linear equation with coefficients {CE: 1, CM: -2, EM: 1}\n| Then {AE: 1, AN: -2, EN: -2, EM: 3} + -1 x {CE: 1, CM: -2, EM: 1}\n|    = {AE: 1, AN: -2, EN: -2, EM: 2, CE: -1, CM: 2}\n| Premise AN ⟂ EM gives a linear equation with coefficients {AN: 1, EM: -1}\n| Then {AE: 1, AN: -2, EN: -2, EM: 2, CE: -1, CM: 2} + 2 x {AN: 1, EM: -1}\n|    = {AE: 1, EN: -2, CE: -1, CM: 2}\n| Premise CM ⟂ EN gives a linear equation with coefficients {CM: 1, EN: -1}\n| Then {AE: 1, EN: -2, CE: -1, CM: 2} + -2 x {CM: 1, EN: -1}\n|    = {AE: 1, CE: -1}\nWe are left with a linear equation with coefficients {AE: 1, CE: -1} that gives AE ∥ CE\n\n\n\n017. | Ratio Chasing to prove CN:MN = MN:CN:\n| Premise CN = MN gives a linear equation with coefficients {CN²: 1, MN²: -1}\nWe are left with a linear equation with coefficients {CN²: 2, MN²: -2} that gives CN:MN = MN:CN\n\n\n\n020. | Angle Chasing to prove CN ∥ BN:\n| Premise ∠(BN,EN) = ∠(EN,MN) gives a linear equation with coefficients {BN: -1, EN: 2, MN: -1}\n| Premise ∠(CM,CN) = ∠(MN,CM) gives a linear equation with coefficients {CM: -2, CN: 1, MN: 1}\n| Then {BN: 1, EN: -2, MN: 1} + -1 x {CM: -2, CN: 1, MN: 1}\n|    = {BN: 1, EN: -2, CM: 2, CN: -1}\n| Premise CM ⟂ EN gives a linear equation with coefficients {CM: 1, EN: -1}\n| Then {BN: 1, EN: -2, CM: 2, CN: -1} + -2 x {CM: 1, EN: -1}\n|    = {BN: 1, CN: -1}\nWe are left with a linear equation with coefficients {BN: 1, CN: -1} that gives CN ∥ BN\n\n\n\n023. | Angle Chasing to prove ∠(AM,MN) = ∠(BO,AO):\n| Premise ∠(BM,BN) = 1pi/3 gives a linear equation with coefficients {BM: -1, BN: 1}\n| Premise ∠(AC,AO) = ∠(CO,AC) gives a linear equation with coefficients {AC: -2, AO: 1, CO: 1}\n| Then {BM: -3, BN: 3} + -1 x {AC: -2, AO: 1, CO: 1}\n|    = {BM: -3, BN: 3, AC: 2, AO: -1, CO: -1}\n| Premise ∠(AE,AN) = ∠(AN,EN) gives a linear equation with coefficients {AE: 1, AN: -2, EN: 1}\n| Then {BM: -3, BN: 3, AC: 2, AO: -1, CO: -1} + -2 x {AE: 1, AN: -2, EN: 1}\n|    = {BM: -3, BN: 3, AC: 2, AO: -1, CO: -1, AE: -2, AN: 4, EN: -2}\n| Premise ∠(AM,AN) = ∠(AN,MN) gives a linear equation with coefficients {AM: 1, AN: -2, MN: 1}\n| Then {BM: -3, BN: 3, AC: 2, AO: -1, CO: -1, AE: -2, AN: 4, EN: -2} + -1 x {AM: 1, AN: -2, MN: 1}\n|    = {BM: -3, BN: 3, AC: 2, AO: -1, CO: -1, AE: -2, AN: 6, EN: -2, AM: -1, MN: -1}\n| Premise ∠(BC,BO) = ∠(CO,BC) gives a linear equation with coefficients {BC: -2, BO: 1, CO: 1}\n| Then {BM: -3, BN: 3, AC: 2, AO: -1, CO: -1, AE: -2, AN: 6, EN: -2, AM: -1, MN: -1} + 1 x {BC: -2, BO: 1, CO: 1}\n|    = {BM: -3, BN: 3, AC: 2, AO: -1, AE: -2, AN: 6, EN: -2, AM: -1, MN: -1, BC: -2, BO: 1}\n| Premise ∠(BM,EM) = ∠(EM,MN) gives a linear equation with coefficients {BM: -1, EM: 2, MN: -1}\n| Then {BM: -3, BN: 3, AC: 2, AO: -1, AE: -2, AN: 6, EN: -2, AM: -1, MN: -1, BC: -2, BO: 1} + -3 x {BM: -1, EM: 2, MN: -1}\n|    = {BN: 3, AC: 2, AO: -1, AE: -2, AN: 6, EN: -2, AM: -1, MN: 2, BC: -2, BO: 1, EM: -6}\n| Premise ∠(BN,EN) = ∠(EN,MN) gives a linear equation with coefficients {BN: -1, EN: 2, MN: -1}\n| Then {BN: 3, AC: 2, AO: -1, AE: -2, AN: 6, EN: -2, AM: -1, MN: 2, BC: -2, BO: 1, EM: -6} + 1 x {BN: -1, EN: 2, MN: -1}\n|    = {BN: 2, AC: 2, AO: -1, AE: -2, AN: 6, AM: -1, MN: 1, BC: -2, BO: 1, EM: -6}\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Then {BN: 2, AC: 2, AO: -1, AE: -2, AN: 6, AM: -1, MN: 1, BC: -2, BO: 1, EM: -6} + -2 x {AC: 1, AE: -1}\n|    = {BN: 2, AO: -1, AN: 6, AM: -1, MN: 1, BC: -2, BO: 1, EM: -6}\n| Premise BN ∥ BC gives a linear equation with coefficients {BC: 1, BN: -1}\n| Then {BN: 2, AO: -1, AN: 6, AM: -1, MN: 1, BC: -2, BO: 1, EM: -6} + 2 x {BC: 1, BN: -1}\n|    = {AO: -1, AN: 6, AM: -1, MN: 1, BO: 1, EM: -6}\n| Premise AN ⟂ EM gives a linear equation with coefficients {AN: 1, EM: -1}\n| Then {AO: -1, AN: 6, AM: -1, MN: 1, BO: 1, EM: -6} + -6 x {AN: 1, EM: -1}\n|    = {AO: -1, AM: -1, MN: 1, BO: 1}\nWe are left with a linear equation with coefficients {AO: -1, AM: -1, MN: 1, BO: 1} that gives ∠(AM,MN) = ∠(BO,AO)\n\n\n\n024. | Ratio Chasing to prove AM:AO = MN:BO:\n| Premise AM = MN gives a linear equation with coefficients {AM²: 1, MN²: -1}\n| Premise BO = AO gives a linear equation with coefficients {AO²: 1, BO²: -1}\n| Then {AM²: 1, MN²: -1} + -1 x {AO²: 1, BO²: -1}\n|    = {AM²: 1, MN²: -1, AO²: -1, BO²: 1}\nWe are left with a linear equation with coefficients {AM²: 1, MN²: -1, AO²: -1, BO²: 1} that gives AM:AO = MN:BO\n\n\n\n027. | Angle Chasing to prove AM ∥ BM:\n| Premise ∠(AM,AN) = ∠(AN,MN) gives a linear equation with coefficients {AM: 1, AN: -2, MN: 1}\n| Premise ∠(BM,EM) = ∠(EM,MN) gives a linear equation with coefficients {BM: -1, EM: 2, MN: -1}\n| Then {AM: 1, AN: -2, MN: 1} + 1 x {BM: -1, EM: 2, MN: -1}\n|    = {AM: 1, AN: -2, BM: -1, EM: 2}\n| Premise AN ⟂ EM gives a linear equation with coefficients {AN: 1, EM: -1}\n| Then {AM: 1, AN: -2, BM: -1, EM: 2} + 2 x {AN: 1, EM: -1}\n|    = {AM: 1, BM: -1}\nWe are left with a linear equation with coefficients {AM: 1, BM: -1} that gives AM ∥ BM\n\n\n\n030. | Angle Chasing to prove ∠(BC,CM) = ∠(CN,CO):\n| Premise ∠(BM,BN) = 1pi/3 gives a linear equation with coefficients {BM: -1, BN: 1}\n| Premise ∠(AB,AO) = ∠(AM,AN) gives a linear equation with coefficients {AB: -1, AM: 1, AN: -1, AO: 1}\n| Then {BM: -3/2, BN: 3/2} + 1 x {AB: -1, AM: 1, AN: -1, AO: 1}\n|    = {BM: -3/2, BN: 3/2, AB: -1, AM: 1, AN: -1, AO: 1}\n| Premise ∠(AC,AO) = ∠(CO,AC) gives a linear equation with coefficients {AC: -2, AO: 1, CO: 1}\n| Then {BM: -3/2, BN: 3/2, AB: -1, AM: 1, AN: -1, AO: 1} + -1 x {AC: -2, AO: 1, CO: 1}\n|    = {BM: -3/2, BN: 3/2, AB: -1, AM: 1, AN: -1, AC: 2, CO: -1}\n| Premise ∠(AE,AN) = ∠(AN,EN) gives a linear equation with coefficients {AE: 1, AN: -2, EN: 1}\n| Then {BM: -3/2, BN: 3/2, AB: -1, AM: 1, AN: -1, AC: 2, CO: -1} + -2 x {AE: 1, AN: -2, EN: 1}\n|    = {BM: -3/2, BN: 3/2, AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: -2}\n| Premise ∠(BM,EM) = ∠(EM,MN) gives a linear equation with coefficients {BM: -1, EM: 2, MN: -1}\n| Then {BM: -3/2, BN: 3/2, AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: -2} + -3/2 x {BM: -1, EM: 2, MN: -1}\n|    = {BN: 3/2, AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: -2, EM: -3, MN: 3/2}\n| Premise ∠(BN,EN) = ∠(EN,MN) gives a linear equation with coefficients {BN: -1, EN: 2, MN: -1}\n| Then {BN: 3/2, AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: -2, EM: -3, MN: 3/2} + 5/2 x {BN: -1, EN: 2, MN: -1}\n|    = {BN: -1, AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: 3, EM: -3, MN: -1}\n| Premise ∠(CM,CN) = ∠(MN,CM) gives a linear equation with coefficients {CM: -2, CN: 1, MN: 1}\n| Then {BN: -1, AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: 3, EM: -3, MN: -1} + 1 x {CM: -2, CN: 1, MN: 1}\n|    = {BN: -1, AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: 3, EM: -3, CM: -2, CN: 1}\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Then {BN: -1, AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: 3, EM: -3, CM: -2, CN: 1} + -2 x {AC: 1, AE: -1}\n|    = {BN: -1, AB: -1, AM: 1, AN: 3, CO: -1, EN: 3, EM: -3, CM: -2, CN: 1}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {BN: -1, AB: -1, AM: 1, AN: 3, CO: -1, EN: 3, EM: -3, CM: -2, CN: 1} + 1 x {AB: 1, AM: -1}\n|    = {BN: -1, AN: 3, CO: -1, EN: 3, EM: -3, CM: -2, CN: 1}\n| Premise BN ∥ BC gives a linear equation with coefficients {BC: 1, BN: -1}\n| Then {BN: -1, AN: 3, CO: -1, EN: 3, EM: -3, CM: -2, CN: 1} + -1 x {BC: 1, BN: -1}\n|    = {AN: 3, CO: -1, EN: 3, EM: -3, CM: -2, CN: 1, BC: -1}\n| Premise AN ⟂ EM gives a linear equation with coefficients {AN: 1, EM: -1}\n| Then {AN: 3, CO: -1, EN: 3, EM: -3, CM: -2, CN: 1, BC: -1} + -3 x {AN: 1, EM: -1}\n|    = {CO: -1, EN: 3, CM: -2, CN: 1, BC: -1}\n| Premise CM ⟂ EN gives a linear equation with coefficients {CM: 1, EN: -1}\n| Then {CO: -1, EN: 3, CM: -2, CN: 1, BC: -1} + 3 x {CM: 1, EN: -1}\n|    = {CO: -1, CM: 1, CN: 1, BC: -1}\nWe are left with a linear equation with coefficients {CO: -1, CM: 1, CN: 1, BC: -1} that gives ∠(BC,CM) = ∠(CN,CO)\n\n\n\n031. | Angle Chasing to prove ∠(AB,BE) = ∠(BE,BC):\n| Premise ∠(AM,AN) = ∠(AN,MN) gives a linear equation with coefficients {AM: 1, AN: -2, MN: 1}\n| Premise ∠(BE,BM) = ∠(BN,BE) gives a linear equation with coefficients {BE: -2, BM: 1, BN: 1}\n| Then {AM: -1, AN: 2, MN: -1} + -1 x {BE: -2, BM: 1, BN: 1}\n|    = {AM: -1, AN: 2, MN: -1, BE: 2, BM: -1, BN: -1}\n| Premise ∠(BM,EM) = ∠(EM,MN) gives a linear equation with coefficients {BM: -1, EM: 2, MN: -1}\n| Then {AM: -1, AN: 2, MN: -1, BE: 2, BM: -1, BN: -1} + -1 x {BM: -1, EM: 2, MN: -1}\n|    = {AM: -1, AN: 2, BE: 2, BN: -1, EM: -2}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AM: -1, AN: 2, BE: 2, BN: -1, EM: -2} + -1 x {AB: 1, AM: -1}\n|    = {AN: 2, BE: 2, BN: -1, EM: -2, AB: -1}\n| Premise BN ∥ BC gives a linear equation with coefficients {BC: 1, BN: -1}\n| Then {AN: 2, BE: 2, BN: -1, EM: -2, AB: -1} + -1 x {BC: 1, BN: -1}\n|    = {AN: 2, BE: 2, EM: -2, AB: -1, BC: -1}\n| Premise AN ⟂ EM gives a linear equation with coefficients {AN: 1, EM: -1}\n| Then {AN: 2, BE: 2, EM: -2, AB: -1, BC: -1} + -2 x {AN: 1, EM: -1}\n|    = {BE: 2, AB: -1, BC: -1}\nWe are left with a linear equation with coefficients {BE: 2, AB: -1, BC: -1} that gives ∠(AB,BE) = ∠(BE,BC)\n\n\n\n034. | Angle Chasing to prove ∠(AE,EN) = ∠(EM,CE):\n| Premise ∠(AE,AN) = ∠(AN,EN) gives a linear equation with coefficients {AE: 1, AN: -2, EN: 1}\n| Premise ∠(CE,CM) = ∠(CM,EM) gives a linear equation with coefficients {CE: 1, CM: -2, EM: 1}\n| Then {AE: -1, AN: 2, EN: -1} + -1 x {CE: 1, CM: -2, EM: 1}\n|    = {AE: -1, AN: 2, EN: -1, CE: -1, CM: 2, EM: -1}\n| Premise AN ⟂ EM gives a linear equation with coefficients {AN: 1, EM: -1}\n| Then {AE: -1, AN: 2, EN: -1, CE: -1, CM: 2, EM: -1} + -2 x {AN: 1, EM: -1}\n|    = {AE: -1, EN: -1, CE: -1, CM: 2, EM: 1}\n| Premise CM ⟂ EN gives a linear equation with coefficients {CM: 1, EN: -1}\n| Then {AE: -1, EN: -1, CE: -1, CM: 2, EM: 1} + -2 x {CM: 1, EN: -1}\n|    = {AE: -1, EN: 1, CE: -1, EM: 1}\nWe are left with a linear equation with coefficients {AE: -1, EN: 1, CE: -1, EM: 1} that gives ∠(AE,EN) = ∠(EM,CE)\n\n\n\n035. | Ratio Chasing to prove AE:CE = EN:EM:\n| Premise EM = CE gives a linear equation with coefficients {CE²: 1, EM²: -1}\n| Premise EN = AE gives a linear equation with coefficients {AE²: 1, EN²: -1}\n| Then {CE²: -1, EM²: 1} + 1 x {AE²: 1, EN²: -1}\n|    = {CE²: -1, EM²: 1, AE²: 1, EN²: -1}\nWe are left with a linear equation with coefficients {CE²: -1, EM²: 1, AE²: 1, EN²: -1} that gives AE:CE = EN:EM\n\n\n\n038. | Ratio Chasing to prove BC:CM = CO:CN:\n| Premise CN = MN gives a linear equation with coefficients {CN²: 1, MN²: -1}\n| Premise CO = BO gives a linear equation with coefficients {BO²: 1, CO²: -1}\n| Then {CN²: 1, MN²: -1} + 1 x {BO²: 1, CO²: -1}\n|    = {CN²: 1, MN²: -1, BO²: 1, CO²: -1}\n| Premise EM = CE gives a linear equation with coefficients {CE²: 1, EM²: -1}\n| Then {CN²: 1, MN²: -1, BO²: 1, CO²: -1} + 1 x {CE²: 1, EM²: -1}\n|    = {CN²: 1, MN²: -1, BO²: 1, CO²: -1, CE²: 1, EM²: -1}\n| Premise EN = AE gives a linear equation with coefficients {AE²: 1, EN²: -1}\n| Then {CN²: 1, MN²: -1, BO²: 1, CO²: -1, CE²: 1, EM²: -1} + -1 x {AE²: 1, EN²: -1}\n|    = {CN²: 1, MN²: -1, BO²: 1, CO²: -1, CE²: 1, EM²: -1, AE²: -1, EN²: 1}\n| Premise AB:AE = BC:CE gives a linear equation with coefficients {AB²: 1, AE²: -1, BC²: -1, CE²: 1}\n| Then {CN²: 1, MN²: -1, BO²: 1, CO²: -1, CE²: 1, EM²: -1, AE²: -1, EN²: 1} + -1 x {AB²: 1, AE²: -1, BC²: -1, CE²: 1}\n|    = {CN²: 1, MN²: -1, BO²: 1, CO²: -1, EM²: -1, EN²: 1, AB²: -1, BC²: 1}\n| Premise AB:AN = BO:MN gives a linear equation with coefficients {AB²: 1, AN²: -1, BO²: -1, MN²: 1}\n| Then {CN²: 1, MN²: -1, BO²: 1, CO²: -1, EM²: -1, EN²: 1, AB²: -1, BC²: 1} + 1 x {AB²: 1, AN²: -1, BO²: -1, MN²: 1}\n|    = {CN²: 1, CO²: -1, EM²: -1, EN²: 1, BC²: 1, AN²: -1}\n| Premise AN:CM = EN:EM gives a linear equation with coefficients {AN²: 1, CM²: -1, EM²: 1, EN²: -1}\n| Then {CN²: 1, CO²: -1, EM²: -1, EN²: 1, BC²: 1, AN²: -1} + 1 x {AN²: 1, CM²: -1, EM²: 1, EN²: -1}\n|    = {CN²: 1, CO²: -1, BC²: 1, CM²: -1}\nWe are left with a linear equation with coefficients {CN²: 1, CO²: -1, BC²: 1, CM²: -1} that gives BC:CM = CO:CN\n\n\n\n041. | Angle Chasing to prove NO ∥ AO:\n| Premise ∠(BM,BN) = 1pi/3 gives a linear equation with coefficients {BM: -1, BN: 1}\n| Premise ∠(AB,AO) = ∠(AM,AN) gives a linear equation with coefficients {AB: -1, AM: 1, AN: -1, AO: 1}\n| Then {BM: 3/2, BN: -3/2} + 1 x {AB: -1, AM: 1, AN: -1, AO: 1}\n|    = {BM: 3/2, BN: -3/2, AB: -1, AM: 1, AN: -1, AO: 1}\n| Premise ∠(BM,CM) = ∠(CN,NO) gives a linear equation with coefficients {BM: -1, CM: 1, CN: 1, NO: -1}\n| Then {BM: 3/2, BN: -3/2, AB: -1, AM: 1, AN: -1, AO: 1} + 1 x {BM: -1, CM: 1, CN: 1, NO: -1}\n|    = {BM: 1/2, BN: -3/2, AB: -1, AM: 1, AN: -1, AO: 1, CM: 1, CN: 1, NO: -1}\n| Premise ∠(BM,EM) = ∠(EM,MN) gives a linear equation with coefficients {BM: -1, EM: 2, MN: -1}\n| Then {BM: 1/2, BN: -3/2, AB: -1, AM: 1, AN: -1, AO: 1, CM: 1, CN: 1, NO: -1} + 1/2 x {BM: -1, EM: 2, MN: -1}\n|    = {BN: -3/2, AB: -1, AM: 1, AN: -1, AO: 1, CM: 1, CN: 1, NO: -1, EM: 1, MN: -1/2}\n| Premise ∠(BN,EN) = ∠(EN,MN) gives a linear equation with coefficients {BN: -1, EN: 2, MN: -1}\n| Then {BN: -3/2, AB: -1, AM: 1, AN: -1, AO: 1, CM: 1, CN: 1, NO: -1, EM: 1, MN: -1/2} + -3/2 x {BN: -1, EN: 2, MN: -1}\n|    = {AB: -1, AM: 1, AN: -1, AO: 1, CM: 1, CN: 1, NO: -1, EM: 1, MN: 1, EN: -3}\n| Premise ∠(CM,CN) = ∠(MN,CM) gives a linear equation with coefficients {CM: -2, CN: 1, MN: 1}\n| Then {AB: -1, AM: 1, AN: -1, AO: 1, CM: 1, CN: 1, NO: -1, EM: 1, MN: 1, EN: -3} + -1 x {CM: -2, CN: 1, MN: 1}\n|    = {AB: -1, AM: 1, AN: -1, AO: 1, CM: 3, NO: -1, EM: 1, EN: -3}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AB: -1, AM: 1, AN: -1, AO: 1, CM: 3, NO: -1, EM: 1, EN: -3} + 1 x {AB: 1, AM: -1}\n|    = {AN: -1, AO: 1, CM: 3, NO: -1, EM: 1, EN: -3}\n| Premise AN ⟂ EM gives a linear equation with coefficients {AN: 1, EM: -1}\n| Then {AN: -1, AO: 1, CM: 3, NO: -1, EM: 1, EN: -3} + 1 x {AN: 1, EM: -1}\n|    = {AO: 1, CM: 3, NO: -1, EN: -3}\n| Premise CM ⟂ EN gives a linear equation with coefficients {CM: 1, EN: -1}\n| Then {AO: 1, CM: 3, NO: -1, EN: -3} + -3 x {CM: 1, EN: -1}\n|    = {AO: 1, NO: -1}\nWe are left with a linear equation with coefficients {AO: 1, NO: -1} that gives NO ∥ AO\n\n\n\n043. | Angle Chasing to prove CO ∥ CM:\n| Premise ∠(BM,BN) = 1pi/3 gives a linear equation with coefficients {BM: -1, BN: 1}\n| Premise ∠(AB,AO) = ∠(AM,AN) gives a linear equation with coefficients {AB: -1, AM: 1, AN: -1, AO: 1}\n| Then {BM: -3/2, BN: 3/2} + 1 x {AB: -1, AM: 1, AN: -1, AO: 1}\n|    = {BM: -3/2, BN: 3/2, AB: -1, AM: 1, AN: -1, AO: 1}\n| Premise ∠(AC,AO) = ∠(CO,AC) gives a linear equation with coefficients {AC: -2, AO: 1, CO: 1}\n| Then {BM: -3/2, BN: 3/2, AB: -1, AM: 1, AN: -1, AO: 1} + -1 x {AC: -2, AO: 1, CO: 1}\n|    = {BM: -3/2, BN: 3/2, AB: -1, AM: 1, AN: -1, AC: 2, CO: -1}\n| Premise ∠(AE,AN) = ∠(AN,EN) gives a linear equation with coefficients {AE: 1, AN: -2, EN: 1}\n| Then {BM: -3/2, BN: 3/2, AB: -1, AM: 1, AN: -1, AC: 2, CO: -1} + -2 x {AE: 1, AN: -2, EN: 1}\n|    = {BM: -3/2, BN: 3/2, AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: -2}\n| Premise ∠(BM,EM) = ∠(EM,MN) gives a linear equation with coefficients {BM: -1, EM: 2, MN: -1}\n| Then {BM: -3/2, BN: 3/2, AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: -2} + -3/2 x {BM: -1, EM: 2, MN: -1}\n|    = {BN: 3/2, AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: -2, EM: -3, MN: 3/2}\n| Premise ∠(BN,EN) = ∠(EN,MN) gives a linear equation with coefficients {BN: -1, EN: 2, MN: -1}\n| Then {BN: 3/2, AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: -2, EM: -3, MN: 3/2} + 3/2 x {BN: -1, EN: 2, MN: -1}\n|    = {AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: 1, EM: -3}\n| Premise AC ∥ AE gives a linear equation with coefficients {AC: 1, AE: -1}\n| Then {AB: -1, AM: 1, AN: 3, AC: 2, CO: -1, AE: -2, EN: 1, EM: -3} + -2 x {AC: 1, AE: -1}\n|    = {AB: -1, AM: 1, AN: 3, CO: -1, EN: 1, EM: -3}\n| Premise AM ∥ AB gives a linear equation with coefficients {AB: 1, AM: -1}\n| Then {AB: -1, AM: 1, AN: 3, CO: -1, EN: 1, EM: -3} + 1 x {AB: 1, AM: -1}\n|    = {AN: 3, CO: -1, EN: 1, EM: -3}\n| Premise AN ⟂ EM gives a linear equation with coefficients {AN: 1, EM: -1}\n| Then {AN: 3, CO: -1, EN: 1, EM: -3} + -3 x {AN: 1, EM: -1}\n|    = {CO: -1, EN: 1}\n| Premise CM ⟂ EN gives a linear equation with coefficients {CM: 1, EN: -1}\n| Then {CO: -1, EN: 1} + 1 x {CM: 1, EN: -1}\n|    = {CO: -1, CM: 1}\nWe are left with a linear equation with coefficients {CO: -1, CM: 1} that gives CO ∥ CM\n\nEnd of proof.",
+    "wall_time": 3.242,
+    "peak_memory_mb": 185.8,
+    "cpu_time": 3.16,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 8,
+      "r63": 7,
+      "r53": 8,
+      "AR:angle": 9,
+      "r28": 5,
+      "r82": 3,
+      "r12": 1,
+      "r72": 2,
+      "r13": 2
+    },
+    "rules_in_proof": {
+      "r72": 2,
+      "AR:ratio": 8,
+      "r13": 2,
+      "r63": 7,
+      "r53": 8,
+      "AR:angle": 9,
+      "r28": 5,
+      "r82": 3,
+      "r12": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.442
+  },
+  "ar_steps": [
+    {
+      "step": 2,
+      "label": "2",
+      "goal": "CO = AO",
+      "premises": [
+        "BO = AO",
+        "CO = BO"
+      ],
+      "premise_labels": [
+        "0",
+        "1"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1"
+      }
+    },
+    {
+      "step": 4,
+      "label": "4",
+      "goal": "AE:EN = EN:AE",
+      "premises": [
+        "EN = AE"
+      ],
+      "premise_labels": [
+        "C2"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2"
+      }
+    },
+    {
+      "step": 7,
+      "label": "7",
+      "goal": "AM:MN = MN:AM",
+      "premises": [
+        "AM = MN"
+      ],
+      "premise_labels": [
+        "C3"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "2"
+      }
+    },
+    {
+      "step": 11,
+      "label": "11",
+      "goal": "CE:EM = EM:CE",
+      "premises": [
+        "EM = CE"
+      ],
+      "premise_labels": [
+        "C6"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2"
+      }
+    },
+    {
+      "step": 14,
+      "label": "14",
+      "goal": "AE ∥ CE",
+      "premises": [
+        "∠(BM,BN) = 1pi/3",
+        "∠(AE,AN) = ∠(AN,EN)",
+        "∠(BM,EM) = ∠(EM,MN)",
+        "∠(BN,EN) = ∠(EN,MN)",
+        "∠(CE,CM) = ∠(CM,EM)",
+        "AN ⟂ EM",
+        "CM ⟂ EN"
+      ],
+      "premise_labels": [
+        "C0",
+        "6",
+        "C4",
+        "C5",
+        "13",
+        "C7",
+        "C8"
+      ],
+      "status": "requires_angle_branch",
+      "weights": null
+    },
+    {
+      "step": 17,
+      "label": "17",
+      "goal": "CN:MN = MN:CN",
+      "premises": [
+        "CN = MN"
+      ],
+      "premise_labels": [
+        "C9"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "2"
+      }
+    },
+    {
+      "step": 20,
+      "label": "20",
+      "goal": "CN ∥ BN",
+      "premises": [
+        "∠(BN,EN) = ∠(EN,MN)",
+        "∠(CM,CN) = ∠(MN,CM)",
+        "CM ⟂ EN"
+      ],
+      "premise_labels": [
+        "C5",
+        "19",
+        "C8"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "-1",
+        "2": "2",
+        "whole_pi": "1"
+      }
+    },
+    {
+      "step": 23,
+      "label": "23",
+      "goal": "∠(AM,MN) = ∠(BO,AO)",
+      "premises": [
+        "∠(BM,BN) = 1pi/3",
+        "∠(AC,AO) = ∠(CO,AC)",
+        "∠(AE,AN) = ∠(AN,EN)",
+        "∠(AM,AN) = ∠(AN,MN)",
+        "∠(BC,BO) = ∠(CO,BC)",
+        "∠(BM,EM) = ∠(EM,MN)",
+        "∠(BN,EN) = ∠(EN,MN)",
+        "AC ∥ AE",
+        "BN ∥ BC",
+        "AN ⟂ EM"
+      ],
+      "premise_labels": [
+        "C0",
+        "3",
+        "6",
+        "9",
+        "10",
+        "C4",
+        "C5",
+        "16",
+        "22",
+        "C7"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "3",
+        "1": "-1",
+        "2": "2",
+        "3": "1",
+        "4": "1",
+        "5": "-3",
+        "6": "1",
+        "7": "2",
+        "8": "2",
+        "9": "6",
+        "whole_pi": "4"
+      }
+    },
+    {
+      "step": 24,
+      "label": "24",
+      "goal": "AM:AO = MN:BO",
+      "premises": [
+        "AM = MN",
+        "BO = AO"
+      ],
+      "premise_labels": [
+        "C3",
+        "0"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1"
+      }
+    },
+    {
+      "step": 27,
+      "label": "27",
+      "goal": "AM ∥ BM",
+      "premises": [
+        "∠(AM,AN) = ∠(AN,MN)",
+        "∠(BM,EM) = ∠(EM,MN)",
+        "AN ⟂ EM"
+      ],
+      "premise_labels": [
+        "9",
+        "C4",
+        "C7"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1",
+        "2": "2",
+        "whole_pi": "1"
+      }
+    },
+    {
+      "step": 30,
+      "label": "30",
+      "goal": "∠(BC,CM) = ∠(CN,CO)",
+      "premises": [
+        "∠(BM,BN) = 1pi/3",
+        "∠(AB,AO) = ∠(AM,AN)",
+        "∠(AC,AO) = ∠(CO,AC)",
+        "∠(AE,AN) = ∠(AN,EN)",
+        "∠(BM,EM) = ∠(EM,MN)",
+        "∠(BN,EN) = ∠(EN,MN)",
+        "∠(CM,CN) = ∠(MN,CM)",
+        "AC ∥ AE",
+        "AM ∥ AB",
+        "BN ∥ BC",
+        "AN ⟂ EM",
+        "CM ⟂ EN"
+      ],
+      "premise_labels": [
+        "C0",
+        "26",
+        "3",
+        "6",
+        "C4",
+        "C5",
+        "19",
+        "16",
+        "29",
+        "22",
+        "C7",
+        "C8"
+      ],
+      "status": "requires_angle_branch",
+      "weights": null
+    },
+    {
+      "step": 31,
+      "label": "31",
+      "goal": "∠(AB,BE) = ∠(BE,BC)",
+      "premises": [
+        "∠(AM,AN) = ∠(AN,MN)",
+        "∠(BE,BM) = ∠(BN,BE)",
+        "∠(BM,EM) = ∠(EM,MN)",
+        "AM ∥ AB",
+        "BN ∥ BC",
+        "AN ⟂ EM"
+      ],
+      "premise_labels": [
+        "9",
+        "C10",
+        "C4",
+        "29",
+        "22",
+        "C7"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1",
+        "2": "-1",
+        "3": "-1",
+        "4": "-1",
+        "5": "2",
+        "whole_pi": "1"
+      }
+    },
+    {
+      "step": 34,
+      "label": "34",
+      "goal": "∠(AE,EN) = ∠(EM,CE)",
+      "premises": [
+        "∠(AE,AN) = ∠(AN,EN)",
+        "∠(CE,CM) = ∠(CM,EM)",
+        "AN ⟂ EM",
+        "CM ⟂ EN"
+      ],
+      "premise_labels": [
+        "6",
+        "13",
+        "C7",
+        "C8"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1",
+        "2": "2",
+        "3": "2",
+        "whole_pi": "2"
+      }
+    },
+    {
+      "step": 35,
+      "label": "35",
+      "goal": "AE:CE = EN:EM",
+      "premises": [
+        "EM = CE",
+        "EN = AE"
+      ],
+      "premise_labels": [
+        "C6",
+        "C2"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 38,
+      "label": "38",
+      "goal": "BC:CM = CO:CN",
+      "premises": [
+        "CN = MN",
+        "CO = BO",
+        "EM = CE",
+        "EN = AE",
+        "AB:AE = BC:CE",
+        "AB:AN = BO:MN",
+        "AN:CM = EN:EM"
+      ],
+      "premise_labels": [
+        "C9",
+        "1",
+        "C6",
+        "C2",
+        "32",
+        "33",
+        "37"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1",
+        "2": "-1",
+        "3": "1",
+        "4": "-1",
+        "5": "1",
+        "6": "1"
+      }
+    },
+    {
+      "step": 41,
+      "label": "41",
+      "goal": "NO ∥ AO",
+      "premises": [
+        "∠(BM,BN) = 1pi/3",
+        "∠(AB,AO) = ∠(AM,AN)",
+        "∠(BM,CM) = ∠(CN,NO)",
+        "∠(BM,EM) = ∠(EM,MN)",
+        "∠(BN,EN) = ∠(EN,MN)",
+        "∠(CM,CN) = ∠(MN,CM)",
+        "AM ∥ AB",
+        "AN ⟂ EM",
+        "CM ⟂ EN"
+      ],
+      "premise_labels": [
+        "C0",
+        "26",
+        "40",
+        "C4",
+        "C5",
+        "19",
+        "29",
+        "C7",
+        "C8"
+      ],
+      "status": "requires_angle_branch",
+      "weights": null
+    },
+    {
+      "step": 43,
+      "label": "43",
+      "goal": "CO ∥ CM",
+      "premises": [
+        "∠(BM,BN) = 1pi/3",
+        "∠(AB,AO) = ∠(AM,AN)",
+        "∠(AC,AO) = ∠(CO,AC)",
+        "∠(AE,AN) = ∠(AN,EN)",
+        "∠(BM,EM) = ∠(EM,MN)",
+        "∠(BN,EN) = ∠(EN,MN)",
+        "AC ∥ AE",
+        "AM ∥ AB",
+        "AN ⟂ EM",
+        "CM ⟂ EN"
+      ],
+      "premise_labels": [
+        "C0",
+        "26",
+        "3",
+        "6",
+        "C4",
+        "C5",
+        "16",
+        "29",
+        "C7",
+        "C8"
+      ],
+      "status": "requires_angle_branch",
+      "weights": null
+    }
+  ]
+}

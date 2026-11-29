@@ -1,0 +1,182 @@
+{
+  "inputs": {
+    "name": "latvia/open/1976-77_04/grade10/p1",
+    "arm": "root",
+    "formalization_sha256": "6f1db7621d54e8625a9b8187298aa4f39482b63545fb1711266ef5ea593f5924",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(-0.9181, -0.9669)\n- P(1.2010, -3.4320)\n- Q(0.1799, 0.8313)\n- O₁(0.2739, -0.4604)\n- O₂(0.7753, -1.6546)\n- O₃(1.3793, -1.1354)\n\n## Assumptions:\n\n[C0] : AO₁ = O₁O₂\n[C1] : AO₁ = O₁O₃\n[C2] : AO₃ = O₃Q\n[C3] : AO₁ = O₁Q\n[C4] : O₂P = AO₂\n[C5] : AP ⟂ O₂O₃\n\n## Numerical checks\n\n[N0] : ▲AO₁O₂ has the same orientation as ▲AO₁O₂\n[N1] : ▲AO₁O₃ has the same orientation as ▲O₁QO₃\n[N2] : ▲AO₂P has the same orientation as ▲AO₂P\n[N3] : ▲O₁O₂O₃ has the same orientation as ▲O₁O₂O₃\n[N4] : ▲O₁O₂Q has the same orientation as ▲O₁O₂Q\n\n\n# Goals\n\nO₂, P, Q are collinear : Proved [17]\n\n\n# Proof:\n\n000. | AO₁ = O₁O₂ [C0] =(AR Deduction)> AO₁:O₁O₂ = O₁O₂:AO₁ [0]\n001. | ∠(AO₁,O₁O₂) = ∠(AO₁,O₁O₂) [T0], AO₁:O₁O₂ = O₁O₂:AO₁ [0], ▲AO₁O₂ has the same orientation as ▲AO₁O₂ [N0] =(r63 SAS Similarity of triangles (Reverse))> ▲AO₁O₂ ≅ ▲O₂O₁A [1]\n002. | ▲AO₁O₂ has the same orientation as ▲AO₁O₂ [N0], ▲AO₁O₂ ≅ ▲O₂O₁A [1] =(r53 Properties of similar triangles (Reverse))> ∠(AO₁,AO₂) = ∠(AO₂,O₁O₂) [2]\n003. | AO₁ = O₁O₃ [C1], AO₃ = O₃Q [C2] =(AR Deduction)> AO₁:AO₃ = O₁O₃:O₃Q [3]\n004. | AO₁ = O₁O₃ [C1], AO₁ = O₁Q [C3] =(AR Deduction)> AO₁:O₁O₃ = O₁O₃:O₁Q [4]\n005. | AO₁:AO₃ = O₁O₃:O₃Q [3], AO₁:O₁O₃ = O₁O₃:O₁Q [4], ▲AO₁O₃ has the same orientation as ▲O₁QO₃ [N1] =(r60 SSS Similarity of triangles (Direct))> ▲AO₁O₃ ≅ ▲O₃O₁Q [5]\n006. | ▲AO₁O₃ has the same orientation as ▲O₁QO₃ [N1], ▲AO₁O₃ ≅ ▲O₃O₁Q [5] =(r52 Properties of similar triangles (Direct))> ∠(AO₁,O₁O₃) = ∠(O₁O₃,O₁Q) [6]\n007. | O₂P = AO₂ [C4] =(AR Deduction)> AO₂:O₂P = O₂P:AO₂ [7]\n008. | ∠(AO₂,O₂P) = ∠(AO₂,O₂P) [T1], AO₂:O₂P = O₂P:AO₂ [7], ▲AO₂P has the same orientation as ▲AO₂P [N2] =(r63 SAS Similarity of triangles (Reverse))> ▲AO₂P ≅ ▲PO₂A [8]\n009. | ▲AO₂P has the same orientation as ▲AO₂P [N2], ▲AO₂P ≅ ▲PO₂A [8] =(r53 Properties of similar triangles (Reverse))> ∠(AO₂,AP) = ∠(AP,O₂P) [9]\n010. | AO₁ = O₁O₂ [C0], AO₁ = O₁O₃ [C1] =(AR Deduction)> O₁O₂:O₁O₃ = O₁O₃:O₁O₂ [10]\n011. | ∠(O₁O₂,O₁O₃) = ∠(O₁O₂,O₁O₃) [T2], O₁O₂:O₁O₃ = O₁O₃:O₁O₂ [10], ▲O₁O₂O₃ has the same orientation as ▲O₁O₂O₃ [N3] =(r63 SAS Similarity of triangles (Reverse))> ▲O₁O₂O₃ ≅ ▲O₁O₃O₂ [11]\n012. | ▲O₁O₂O₃ has the same orientation as ▲O₁O₂O₃ [N3], ▲O₁O₂O₃ ≅ ▲O₁O₃O₂ [11] =(r53 Properties of similar triangles (Reverse))> ∠(O₁O₂,O₂O₃) = ∠(O₂O₃,O₁O₃) [12]\n013. | AO₁ = O₁O₂ [C0], AO₁ = O₁Q [C3] =(AR Deduction)> O₁O₂:O₁Q = O₁Q:O₁O₂ [13]\n014. | ∠(O₁O₂,O₁Q) = ∠(O₁O₂,O₁Q) [T3], O₁O₂:O₁Q = O₁Q:O₁O₂ [13], ▲O₁O₂Q has the same orientation as ▲O₁O₂Q [N4] =(r63 SAS Similarity of triangles (Reverse))> ▲O₁O₂Q ≅ ▲O₁QO₂ [14]\n015. | ▲O₁O₂Q has the same orientation as ▲O₁O₂Q [N4], ▲O₁O₂Q ≅ ▲O₁QO₂ [14] =(r53 Properties of similar triangles (Reverse))> ∠(O₁O₂,O₂Q) = ∠(O₂Q,O₁Q) [15]\n016. | ∠(AO₁,AO₂) = ∠(AO₂,O₁O₂) [2], ∠(AO₁,O₁O₃) = ∠(O₁O₃,O₁Q) [6], ∠(AO₂,AP) = ∠(AP,O₂P) [9], ∠(O₁O₂,O₂O₃) = ∠(O₂O₃,O₁O₃) [12], ∠(O₁O₂,O₂Q) = ∠(O₂Q,O₁Q) [15], AP ⟂ O₂O₃ [C5] =(AR Deduction)> O₂P ∥ O₂Q [16]\n017. | O₂P ∥ O₂Q [16] =(r28 Overlapping parallels)> O₂, P, Q are collinear [17]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove AO₁:O₁O₂ = O₁O₂:AO₁:\n| Premise AO₁ = O₁O₂ gives a linear equation with coefficients {AO1²: 1, O1O2²: -1}\nWe are left with a linear equation with coefficients {AO1²: 2, O1O2²: -2} that gives AO₁:O₁O₂ = O₁O₂:AO₁\n\n\n\n003. | Ratio Chasing to prove AO₁:AO₃ = O₁O₃:O₃Q:\n| Premise AO₁ = O₁O₃ gives a linear equation with coefficients {AO1²: 1, O1O3²: -1}\n| Premise AO₃ = O₃Q gives a linear equation with coefficients {AO3²: 1, QO3²: -1}\n| Then {AO1²: 1, O1O3²: -1} + -1 x {AO3²: 1, QO3²: -1}\n|    = {AO1²: 1, O1O3²: -1, AO3²: -1, QO3²: 1}\nWe are left with a linear equation with coefficients {AO1²: 1, O1O3²: -1, AO3²: -1, QO3²: 1} that gives AO₁:AO₃ = O₁O₃:O₃Q\n\n\n\n004. | Ratio Chasing to prove AO₁:O₁O₃ = O₁O₃:O₁Q:\n| Premise AO₁ = O₁O₃ gives a linear equation with coefficients {AO1²: 1, O1O3²: -1}\n| Premise AO₁ = O₁Q gives a linear equation with coefficients {AO1²: 1, QO1²: -1}\n| Then {AO1²: 2, O1O3²: -2} + -1 x {AO1²: 1, QO1²: -1}\n|    = {AO1²: 1, O1O3²: -2, QO1²: 1}\nWe are left with a linear equation with coefficients {AO1²: 1, O1O3²: -2, QO1²: 1} that gives AO₁:O₁O₃ = O₁O₃:O₁Q\n\n\n\n007. | Ratio Chasing to prove AO₂:O₂P = O₂P:AO₂:\n| Premise O₂P = AO₂ gives a linear equation with coefficients {AO2²: 1, PO2²: -1}\nWe are left with a linear equation with coefficients {AO2²: 2, PO2²: -2} that gives AO₂:O₂P = O₂P:AO₂\n\n\n\n010. | Ratio Chasing to prove O₁O₂:O₁O₃ = O₁O₃:O₁O₂:\n| Premise AO₁ = O₁O₂ gives a linear equation with coefficients {AO1²: 1, O1O2²: -1}\n| Premise AO₁ = O₁O₃ gives a linear equation with coefficients {AO1²: 1, O1O3²: -1}\n| Then {AO1²: -2, O1O2²: 2} + 2 x {AO1²: 1, O1O3²: -1}\n|    = {O1O2²: 2, O1O3²: -2}\nWe are left with a linear equation with coefficients {O1O2²: 2, O1O3²: -2} that gives O₁O₂:O₁O₃ = O₁O₃:O₁O₂\n\n\n\n013. | Ratio Chasing to prove O₁O₂:O₁Q = O₁Q:O₁O₂:\n| Premise AO₁ = O₁O₂ gives a linear equation with coefficients {AO1²: 1, O1O2²: -1}\n| Premise AO₁ = O₁Q gives a linear equation with coefficients {AO1²: 1, QO1²: -1}\n| Then {AO1²: 2, O1O2²: -2} + -2 x {AO1²: 1, QO1²: -1}\n|    = {O1O2²: -2, QO1²: 2}\nWe are left with a linear equation with coefficients {O1O2²: -2, QO1²: 2} that gives O₁O₂:O₁Q = O₁Q:O₁O₂\n\n\n\n016. | Angle Chasing to prove O₂P ∥ O₂Q:\n| Premise ∠(AO₁,AO₂) = ∠(AO₂,O₁O₂) gives a linear equation with coefficients {AO1: 1, AO2: -2, O1O2: 1}\n| Premise ∠(AO₁,O₁O₃) = ∠(O₁O₃,O₁Q) gives a linear equation with coefficients {AO1: -1, QO1: -1, O1O3: 2}\n| Then {AO1: 1/2, AO2: -1, O1O2: 1/2} + 1/2 x {AO1: -1, QO1: -1, O1O3: 2}\n|    = {AO2: -1, O1O2: 1/2, QO1: -1/2, O1O3: 1}\n| Premise ∠(AO₂,AP) = ∠(AP,O₂P) gives a linear equation with coefficients {AP: -2, AO2: 1, PO2: 1}\n| Then {AO2: -1, O1O2: 1/2, QO1: -1/2, O1O3: 1} + 1 x {AP: -2, AO2: 1, PO2: 1}\n|    = {O1O2: 1/2, QO1: -1/2, O1O3: 1, AP: -2, PO2: 1}\n| Premise ∠(O₁O₂,O₂O₃) = ∠(O₂O₃,O₁O₃) gives a linear equation with coefficients {O1O2: -1, O1O3: -1, O2O3: 2}\n| Then {O1O2: 1/2, QO1: -1/2, O1O3: 1, AP: -2, PO2: 1} + 1 x {O1O2: -1, O1O3: -1, O2O3: 2}\n|    = {O1O2: -1/2, QO1: -1/2, AP: -2, PO2: 1, O2O3: 2}\n| Premise ∠(O₁O₂,O₂Q) = ∠(O₂Q,O₁Q) gives a linear equation with coefficients {QO1: 1, QO2: -2, O1O2: 1}\n| Then {O1O2: -1/2, QO1: -1/2, AP: -2, PO2: 1, O2O3: 2} + 1/2 x {QO1: 1, QO2: -2, O1O2: 1}\n|    = {AP: -2, PO2: 1, O2O3: 2, QO2: -1}\n| Premise AP ⟂ O₂O₃ gives a linear equation with coefficients {AP: 1, O2O3: -1}\n| Then {AP: -2, PO2: 1, O2O3: 2, QO2: -1} + 2 x {AP: 1, O2O3: -1}\n|    = {PO2: 1, QO2: -1}\nWe are left with a linear equation with coefficients {PO2: 1, QO2: -1} that gives O₂P ∥ O₂Q\n\nEnd of proof.",
+    "wall_time": 2.934,
+    "peak_memory_mb": 183.5,
+    "cpu_time": 2.86,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 6,
+      "r63": 4,
+      "r53": 4,
+      "r60": 1,
+      "r52": 1,
+      "AR:angle": 1,
+      "r28": 1
+    },
+    "rules_in_proof": {
+      "AR:ratio": 6,
+      "r63": 4,
+      "r53": 4,
+      "r60": 1,
+      "r52": 1,
+      "AR:angle": 1,
+      "r28": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.381
+  },
+  "ar_steps": [
+    {
+      "step": 0,
+      "label": "0",
+      "goal": "AO₁:O₁O₂ = O₁O₂:AO₁",
+      "premises": [
+        "AO₁ = O₁O₂"
+      ],
+      "premise_labels": [
+        "C0"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "2"
+      }
+    },
+    {
+      "step": 3,
+      "label": "3",
+      "goal": "AO₁:AO₃ = O₁O₃:O₃Q",
+      "premises": [
+        "AO₁ = O₁O₃",
+        "AO₃ = O₃Q"
+      ],
+      "premise_labels": [
+        "C1",
+        "C2"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 4,
+      "label": "4",
+      "goal": "AO₁:O₁O₃ = O₁O₃:O₁Q",
+      "premises": [
+        "AO₁ = O₁O₃",
+        "AO₁ = O₁Q"
+      ],
+      "premise_labels": [
+        "C1",
+        "C3"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "2",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 7,
+      "label": "7",
+      "goal": "AO₂:O₂P = O₂P:AO₂",
+      "premises": [
+        "O₂P = AO₂"
+      ],
+      "premise_labels": [
+        "C4"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2"
+      }
+    },
+    {
+      "step": 10,
+      "label": "10",
+      "goal": "O₁O₂:O₁O₃ = O₁O₃:O₁O₂",
+      "premises": [
+        "AO₁ = O₁O₂",
+        "AO₁ = O₁O₃"
+      ],
+      "premise_labels": [
+        "C0",
+        "C1"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2",
+        "1": "2"
+      }
+    },
+    {
+      "step": 13,
+      "label": "13",
+      "goal": "O₁O₂:O₁Q = O₁Q:O₁O₂",
+      "premises": [
+        "AO₁ = O₁O₂",
+        "AO₁ = O₁Q"
+      ],
+      "premise_labels": [
+        "C0",
+        "C3"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2",
+        "1": "2"
+      }
+    },
+    {
+      "step": 16,
+      "label": "16",
+      "goal": "O₂P ∥ O₂Q",
+      "premises": [
+        "∠(AO₁,AO₂) = ∠(AO₂,O₁O₂)",
+        "∠(AO₁,O₁O₃) = ∠(O₁O₃,O₁Q)",
+        "∠(AO₂,AP) = ∠(AP,O₂P)",
+        "∠(O₁O₂,O₂O₃) = ∠(O₂O₃,O₁O₃)",
+        "∠(O₁O₂,O₂Q) = ∠(O₂Q,O₁Q)",
+        "AP ⟂ O₂O₃"
+      ],
+      "premise_labels": [
+        "2",
+        "6",
+        "9",
+        "12",
+        "15",
+        "C5"
+      ],
+      "status": "requires_angle_branch",
+      "weights": null
+    }
+  ]
+}

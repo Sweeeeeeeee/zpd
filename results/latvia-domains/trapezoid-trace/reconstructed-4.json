@@ -1,0 +1,56 @@
+{
+  "proof": "# Problem setup:\n\n## Points\n\n- A(-0.0406, -0.6095)\n- B(0.5737, -0.7019)\n- C(0.1111, 0.5703)\n- D(-0.3365, 0.2041)\n- E(0.1990, -0.6455)\n- H(0.1351, 0.2382)\n- K(0.0185, -0.1493)\n- M(0.2552, -1.4230)\n\n## Assumptions:\n\n[C0] : A, D, M are collinear\n[C1] : AD ∥ BC\n[C2] : B, D, K are collinear\n[C3] : A, C, K are collinear\n[C4] : C, E, H are collinear\n[C5] : C, E, M are collinear\n[C6] : CE ⟂ DH\n\n## Numerical checks\n\n[N0] : A ≠ D\n[N1] : A ≠ K\n[N2] : B ≠ C\n[N3] : B ≠ K\n[N4] : C ≠ K\n[N5] : D ≠ K\n[N6] : B, C, K are not collinear\n[N7] : ▲ADK has the same orientation as ▲BKC\n[N8] : C ≠ D\n[N9] : C ≠ E\n[N10] : C ≠ H\n[N11] : C ≠ M\n[N12] : D ≠ E\n[N13] : D ≠ H\n[N14] : D ≠ M\n[N15] : E ≠ H\n[N16] : E ≠ M\n[N17] : H ≠ M\n\n\n# Goals\n\nAD = AH : Proved [10]\n\n\n# Proof:\n\n000. | B, D, K are collinear [C2] =(r82 Parallel from collinear)> BK ∥ BD [0]\n001. | B, D, K are collinear [C2] =(r82 Parallel from collinear)> DK ∥ BD [1]\n002. | AD ∥ BC [C1], BK ∥ BD [0], DK ∥ BD [1] =(AR Deduction)> ∠(AD,DK) = ∠(BC,BK) [2]\n003. | A, C, K are collinear [C3] =(r82 Parallel from collinear)> CK ∥ AK [3]\n004. | BK ∥ BD [0], CK ∥ AK [3], DK ∥ BD [1] =(AR Deduction)> ∠(AK,DK) = ∠(CK,BK) [4]\n005. | A ≠ D [N0], A ≠ K [N1], B ≠ C [N2], B ≠ K [N3], C ≠ K [N4], D ≠ K [N5], ∠(AD,DK) = ∠(BC,BK) [2], ∠(AK,DK) = ∠(CK,BK) [4], B, C, K are not collinear [N6], ▲ADK has the same orientation as ▲BKC [N7] =(r34 AA Similarity of triangles (Direct))> ▲ADK ≅ ▲CBK [5]\n006. | A ≠ D [N0], A ≠ K [N1], B ≠ C [N2], B ≠ K [N3], C ≠ K [N4], D ≠ K [N5], ▲ADK ≅ ▲CBK [5] =(r52 Properties of similar triangles (Direct))> AD:AK = BC:CK [6]\n007. | AD:AK = BC:CK [6] =(AR Deduction)> AM = AD [7]\n008. | A, D, M are collinear [C0], AM = AD [7] =(r54 Definition of midpoint)> A is the midpoint of DM [8]\n009. | C, E, H are collinear, C, E, M are collinear, CE ⟂ DH, C ≠ D, C ≠ E, C ≠ H, C ≠ M, D ≠ E, D ≠ H, D ≠ M, E ≠ H, E ≠ M, H ≠ M =(Direct consequence)> DH ⟂ HM [9]\n010. | A is the midpoint of DM [8], DH ⟂ HM [9] =(r19 Hypotenuse is diameter)> AD = AH [10]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove ∠(AD,DK) = ∠(BC,BK):\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise BK ∥ BD gives a linear equation with coefficients {}\n| Premise DK ∥ BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AD,DK) = ∠(BC,BK)\n\n\n\n004. | Angle Chasing to prove ∠(AK,DK) = ∠(CK,BK):\n| Premise BK ∥ BD gives a linear equation with coefficients {}\n| Premise CK ∥ AK gives a linear equation with coefficients {}\n| Premise DK ∥ BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AK,DK) = ∠(CK,BK)\n\n\n\n007. | Ratio Chasing to prove AM = AD:\n| Premise AD:AK = BC:CK gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AM = AD\n\nEnd of proof.",
+  "rebuilt": [
+    {
+      "fact": "DH ⟂ HM",
+      "previous_premises": [
+        "CE ⟂ DH",
+        "DH ⟂ HM"
+      ],
+      "verified_assumptions": [
+        "C, E, H are collinear",
+        "C, E, M are collinear",
+        "CE ⟂ DH"
+      ],
+      "drawing_distinctness": [
+        "C ≠ D",
+        "C ≠ E",
+        "C ≠ H",
+        "C ≠ M",
+        "D ≠ E",
+        "D ≠ H",
+        "D ≠ M",
+        "E ≠ H",
+        "E ≠ M",
+        "H ≠ M"
+      ]
+    }
+  ],
+  "source_sha256": "aade858e744159c876363be38df949618e987cef30c403ed4faab0fc1ad983ed",
+  "seed": 4,
+  "rules": [
+    "r19",
+    "r28",
+    "r34",
+    "r42",
+    "r52",
+    "r54",
+    "r82"
+  ],
+  "engine_sha256": "44a31f87d0e80f36b552f4a869e9f01c2d45400411c51cfe01ed2fc22d4be7d9",
+  "search_limit_s": 300,
+  "initial_assumptions": [
+    "A, B, E are collinear",
+    "A, C, K are collinear",
+    "A, D, M are collinear",
+    "AD ∥ BC",
+    "B, D, K are collinear",
+    "BC ∥ EK",
+    "C, E, H are collinear",
+    "C, E, M are collinear",
+    "CE ⟂ DH"
+  ],
+  "cpu": [
+    5
+  ]
+}

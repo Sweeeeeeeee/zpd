@@ -1,0 +1,82 @@
+{
+  "name": "latvia/national/1984-85_35/extra/grade08-09/p4",
+  "text_sha256": "4afe9a834013d6103ea7ae000f640c1ef0214dbeac463fa8fde5b7f112a3aba9",
+  "check_seeds": [
+    0,
+    2
+  ],
+  "affine_definitions": [
+    "midpoint b1 a c",
+    "midpoint c1 b d",
+    "mirror p b a",
+    "mirror q b o",
+    "mirror r c d",
+    "mirror s c o",
+    "midpoint e1 d a"
+  ],
+  "primitive_assumptions": [
+    "coll a b p",
+    "coll b b1 o",
+    "coll b o q",
+    "coll c c1 o",
+    "coll c d r",
+    "coll c o s",
+    "coll e p q",
+    "coll e r s",
+    "cong a p a b",
+    "cong b o o q",
+    "cong c o o s",
+    "cong d r c d",
+    "diff a b",
+    "diff a c",
+    "diff a d",
+    "diff b b1",
+    "diff b d",
+    "diff b o",
+    "diff c c1",
+    "diff c d",
+    "diff c o",
+    "diff p q",
+    "diff r s",
+    "midp b1 a c",
+    "midp c1 b d",
+    "midp e1 a d"
+  ],
+  "goals": {
+    "coll e e1 o": {
+      "area": [
+        {
+          "coll b b1 o [0]": "-1",
+          "coll c c1 o [0]": "-1",
+          "coll e p q [0]": "1/4",
+          "coll e r s [0]": "1/4"
+        }
+      ],
+      "area_and_metric": [
+        {
+          "coll b b1 o [0]": "-1",
+          "coll c c1 o [0]": "-1",
+          "coll e p q [0]": "1/4",
+          "coll e r s [0]": "1/4"
+        }
+      ]
+    }
+  },
+  "complete": {
+    "area": true,
+    "area_and_metric": true
+  },
+  "negative_control": {
+    "points": [
+      "a",
+      "b"
+    ],
+    "derived": false
+  },
+  "single_row_ablation": {
+    "coll e p q [0]": false,
+    "coll b b1 o [0]": false,
+    "coll c c1 o [0]": false,
+    "coll e r s [0]": false
+  }
+}

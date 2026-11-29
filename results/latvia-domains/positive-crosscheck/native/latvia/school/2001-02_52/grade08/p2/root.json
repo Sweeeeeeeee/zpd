@@ -1,0 +1,106 @@
+{
+  "inputs": {
+    "name": "latvia/school/2001-02_52/grade08/p2",
+    "arm": "root",
+    "formalization_sha256": "587f2c78dadf12fc7b551dd70700c23a2e265c1a670136e60cd22cd2106d5916",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.2701, -0.6916)\n- C(-0.9181, -0.9669)\n- M(0.2021, -1.0471)\n- N(-0.3556, -1.3904)\n\n## Assumptions:\n\n[C0] : BM = AB\n[C1] : ∠(AB,AM) = ∠(AM,BM)\n[C2] : ∠(AB,AM) = ∠(BM,AB)\n[C3] : ∠(BC,BN) = ∠(BN,CN)\n[C4] : ∠(BC,BN) = ∠(CN,BC)\n[C5] : BN = BC\n\n## Numerical checks\n\n[N0] : ▲ABN has the same orientation as ▲BCM\n\n\n# Goals\n\nAN = CM : Proved [4]\n\n\n# Proof:\n\n000. | ∠(AB,AM) = ∠(AM,BM) [C1], ∠(AB,AM) = ∠(BM,AB) [C2], ∠(BC,BN) = ∠(BN,CN) [C3], ∠(BC,BN) = ∠(CN,BC) [C4] =(AR Deduction)> ∠(AB,BN) = ∠(BM,BC) [0]\n001. | BM = AB [C0], BN = BC [C5] =(AR Deduction)> AB:BM = BN:BC [1]\n002. | ∠(AB,BN) = ∠(BM,BC) [0], AB:BM = BN:BC [1], ▲ABN has the same orientation as ▲BCM [N0] =(r62 SAS Similarity of triangles (Direct))> ▲ABN ≅ ▲MBC [2]\n003. | ▲ABN has the same orientation as ▲BCM [N0], ▲ABN ≅ ▲MBC [2] =(r52 Properties of similar triangles (Direct))> AB:AN = BM:CM [3]\n004. | BM = AB [C0], AB:AN = BM:CM [3] =(AR Deduction)> AN = CM [4]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(AB,BN) = ∠(BM,BC):\n| Premise ∠(AB,AM) = ∠(AM,BM) gives a linear equation with coefficients {AB: -1, AM: 2, BM: -1}\n| Premise ∠(AB,AM) = ∠(BM,AB) gives a linear equation with coefficients {AB: -2, AM: 1, BM: 1}\n| Then {AB: 1/3, AM: -2/3, BM: 1/3} + 2/3 x {AB: -2, AM: 1, BM: 1}\n|    = {AB: -1, BM: 1}\n| Premise ∠(BC,BN) = ∠(BN,CN) gives a linear equation with coefficients {BC: -1, BN: 2, CN: -1}\n| Then {AB: -1, BM: 1} + 1/3 x {BC: -1, BN: 2, CN: -1}\n|    = {AB: -1, BM: 1, BC: -1/3, BN: 2/3, CN: -1/3}\n| Premise ∠(BC,BN) = ∠(CN,BC) gives a linear equation with coefficients {BC: -2, BN: 1, CN: 1}\n| Then {AB: -1, BM: 1, BC: -1/3, BN: 2/3, CN: -1/3} + 1/3 x {BC: -2, BN: 1, CN: 1}\n|    = {AB: -1, BM: 1, BC: -1, BN: 1}\nWe are left with a linear equation with coefficients {AB: -1, BM: 1, BC: -1, BN: 1} that gives ∠(AB,BN) = ∠(BM,BC)\n\n\n\n001. | Ratio Chasing to prove AB:BM = BN:BC:\n| Premise BM = AB gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Premise BN = BC gives a linear equation with coefficients {BC²: 1, BN²: -1}\n| Then {AB²: 1, BM²: -1} + 1 x {BC²: 1, BN²: -1}\n|    = {AB²: 1, BM²: -1, BC²: 1, BN²: -1}\nWe are left with a linear equation with coefficients {AB²: 1, BM²: -1, BC²: 1, BN²: -1} that gives AB:BM = BN:BC\n\n\n\n004. | Ratio Chasing to prove AN = CM:\n| Premise BM = AB gives a linear equation with coefficients {AB²: 1, BM²: -1}\n| Premise AB:AN = BM:CM gives a linear equation with coefficients {AB²: 1, AN²: -1, BM²: -1, CM²: 1}\n| Then {AB²: 1, BM²: -1} + -1 x {AB²: 1, AN²: -1, BM²: -1, CM²: 1}\n|    = {AN²: 1, CM²: -1}\nWe are left with a linear equation with coefficients {AN²: 1, CM²: -1} that gives AN = CM\n\nEnd of proof.",
+    "wall_time": 2.887,
+    "peak_memory_mb": 182.9,
+    "cpu_time": 2.85,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 2,
+      "AR:angle": 1,
+      "r62": 1,
+      "r52": 1
+    },
+    "rules_in_proof": {
+      "AR:angle": 1,
+      "AR:ratio": 2,
+      "r62": 1,
+      "r52": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.425
+  },
+  "ar_steps": [
+    {
+      "step": 0,
+      "label": "0",
+      "goal": "∠(AB,BN) = ∠(BM,BC)",
+      "premises": [
+        "∠(AB,AM) = ∠(AM,BM)",
+        "∠(AB,AM) = ∠(BM,AB)",
+        "∠(BC,BN) = ∠(BN,CN)",
+        "∠(BC,BN) = ∠(CN,BC)"
+      ],
+      "premise_labels": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "status": "requires_angle_branch",
+      "weights": null
+    },
+    {
+      "step": 1,
+      "label": "1",
+      "goal": "AB:BM = BN:BC",
+      "premises": [
+        "BM = AB",
+        "BN = BC"
+      ],
+      "premise_labels": [
+        "C0",
+        "C5"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 4,
+      "label": "4",
+      "goal": "AN = CM",
+      "premises": [
+        "BM = AB",
+        "AB:AN = BM:CM"
+      ],
+      "premise_labels": [
+        "C0",
+        "3"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "-1"
+      }
+    }
+  ]
+}

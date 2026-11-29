@@ -1,0 +1,283 @@
+{
+  "inputs": {
+    "name": "latvia/tst/2021_bw/p9",
+    "arm": "root",
+    "formalization_sha256": "d3f1c2b33af059389178abeeeddb92105264e169af5d1e6f7e787ec3de7432be",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(-0.9181, -0.9669)\n- B(0.7753, -1.6546)\n- C(1.3793, -1.1354)\n- D(-1.0199, -0.5186)\n- E(-0.7412, -1.2647)\n- F(1.9178, -1.1748)\n- G(-1.2833, -0.3519)\n- M(0.0171, -1.4596)\n- O(0.2739, -0.4604)\n- Q(-1.4095, -0.8428)\n\n## Assumptions:\n\n[C0] : CO = AO\n[C1] : EO = AO\n[C2] : BO = AO\n[C3] : CO = DO\n[C4] : M is the midpoint of BE\n[C5] : A, C, F are collinear\n[C6] : A, E, G are collinear\n[C7] : B, D, G are collinear\n[C8] : BF ⟂ BO\n[C9] : CD ⟂ MO\n[C10] : Q is the circumcenter of the circle ●ADG\n\n## Numerical checks\n\n[N0] : ▲ACO has the same orientation as ▲ACO\n[N1] : ▲AEO has the same orientation as ▲AEO\n[N2] : ▲BDO has the same orientation as ▲BDO\n[N3] : B, E, O are not collinear\n[N4] : ▲CDO has the same orientation as ▲CDO\n[N5] : A ≠ C\n[N6] : A ≠ F\n[N7] : C ≠ F\n[N8] : A ≠ E\n[N9] : A ≠ G\n[N10] : E ≠ G\n[N11] : B ≠ D\n[N12] : B ≠ G\n[N13] : D ≠ G\n[N14] : A, F, G are not collinear\n[N15] : ▲ABO has the same orientation as ▲ABO\n[N16] : ▲ADO has the same orientation as ▲ADO\n[N17] : ▲ADQ has the same orientation as ▲ADQ\n\n\n# Goals\n\nFG ⟂ GQ : Proved [38]\n\n\n# Proof:\n\n000. | CO = AO [C0] =(AR Deduction)> AO:CO = CO:AO [0]\n001. | ∠(AO,CO) = ∠(AO,CO) [T0], AO:CO = CO:AO [0], ▲ACO has the same orientation as ▲ACO [N0] =(r63 SAS Similarity of triangles (Reverse))> ▲ACO ≅ ▲CAO [1]\n002. | ▲ACO has the same orientation as ▲ACO [N0], ▲ACO ≅ ▲CAO [1] =(r53 Properties of similar triangles (Reverse))> ∠(AC,AO) = ∠(CO,AC) [2]\n003. | EO = AO [C1] =(AR Deduction)> AO:EO = EO:AO [3]\n004. | ∠(AO,EO) = ∠(AO,EO) [T1], AO:EO = EO:AO [3], ▲AEO has the same orientation as ▲AEO [N1] =(r63 SAS Similarity of triangles (Reverse))> ▲AEO ≅ ▲EAO [4]\n005. | ▲AEO has the same orientation as ▲AEO [N1], ▲AEO ≅ ▲EAO [4] =(r53 Properties of similar triangles (Reverse))> ∠(AE,AO) = ∠(EO,AE) [5]\n006. | BO = AO [C2], CO = AO [C0], CO = DO [C3] =(AR Deduction)> BO:DO = DO:BO [6]\n007. | ∠(BO,DO) = ∠(BO,DO) [T2], BO:DO = DO:BO [6], ▲BDO has the same orientation as ▲BDO [N2] =(r63 SAS Similarity of triangles (Reverse))> ▲BDO ≅ ▲DBO [7]\n008. | ▲BDO has the same orientation as ▲BDO [N2], ▲BDO ≅ ▲DBO [7] =(r53 Properties of similar triangles (Reverse))> ∠(BD,BO) = ∠(DO,BD) [8]\n009. | M is the midpoint of BE [C4] =(r56 Properties of midpoint (coll))> B, E, M are collinear [9]\n010. | M is the midpoint of BE [C4] =(r51 Midpoint splits in two)> BE:BM = 2/1 [10]\n011. | M is the midpoint of BE [C4] =(r51 Midpoint splits in two)> BE:EM = 2/1 [11]\n012. | BO = AO [C2], EO = AO [C1], BE:BM = 2/1 [10], BE:EM = 2/1 [11] =(AR Deduction)> BM:BO = EM:EO [12]\n013. | B, E, M are collinear [9], BM:BO = EM:EO [12], B, E, O are not collinear [N3] =(r11 Bisector theorem I)> ∠(BO,MO) = ∠(MO,EO) [13]\n014. | CO = DO [C3] =(AR Deduction)> CO:DO = DO:CO [14]\n015. | ∠(CO,DO) = ∠(CO,DO) [T3], CO:DO = DO:CO [14], ▲CDO has the same orientation as ▲CDO [N4] =(r63 SAS Similarity of triangles (Reverse))> ▲CDO ≅ ▲DCO [15]\n016. | ▲CDO has the same orientation as ▲CDO [N4], ▲CDO ≅ ▲DCO [15] =(r53 Properties of similar triangles (Reverse))> ∠(CD,CO) = ∠(DO,CD) [16]\n017. | A, C, F are collinear [C5], A ≠ C [N5], A ≠ F [N6], C ≠ F [N7] =(r82 Parallel from collinear)> AC ∥ AF [17]\n018. | A, E, G are collinear [C6], A ≠ E [N8], A ≠ G [N9], E ≠ G [N10] =(r82 Parallel from collinear)> AG ∥ AE [18]\n019. | B, D, G are collinear [C7], B ≠ D [N11], B ≠ G [N12], D ≠ G [N13] =(r82 Parallel from collinear)> BG ∥ BD [19]\n020. | ∠(AC,AO) = ∠(CO,AC) [2], ∠(AE,AO) = ∠(EO,AE) [5], ∠(BD,BO) = ∠(DO,BD) [8], ∠(BO,MO) = ∠(MO,EO) [13], ∠(CD,CO) = ∠(DO,CD) [16], AC ∥ AF [17], AG ∥ AE [18], BG ∥ BD [19], BF ⟂ BO [C8], CD ⟂ MO [C9] =(AR Deduction)> ∠(AF,AG) = ∠(BF,BG) [20]\n021. | ∠(AF,AG) = ∠(BF,BG) [20], A, F, G are not collinear [N14] =(r04 Congruent angles are in a cyclic)> ABFG are cyclic [21]\n022. | ABFG are cyclic [21] =(r03 Arc determines internal angles)> ∠(AB,AG) = ∠(BF,FG) [22]\n023. | BO = AO [C2] =(AR Deduction)> AO:BO = BO:AO [23]\n024. | ∠(AO,BO) = ∠(AO,BO) [T4], AO:BO = BO:AO [23], ▲ABO has the same orientation as ▲ABO [N15] =(r63 SAS Similarity of triangles (Reverse))> ▲ABO ≅ ▲BAO [24]\n025. | ▲ABO has the same orientation as ▲ABO [N15], ▲ABO ≅ ▲BAO [24] =(r53 Properties of similar triangles (Reverse))> ∠(AB,AO) = ∠(BO,AB) [25]\n026. | CO = AO [C0], CO = DO [C3] =(AR Deduction)> AO:DO = DO:AO [26]\n027. | ∠(AO,DO) = ∠(AO,DO) [T5], AO:DO = DO:AO [26], ▲ADO has the same orientation as ▲ADO [N16] =(r63 SAS Similarity of triangles (Reverse))> ▲ADO ≅ ▲DAO [27]\n028. | ▲ADO has the same orientation as ▲ADO [N16], ▲ADO ≅ ▲DAO [27] =(r53 Properties of similar triangles (Reverse))> ∠(AD,AO) = ∠(DO,AD) [28]\n029. | Q is the circumcenter of the circle ●ADG [C10] =(r72 Disassembling a circle)> AQ = DQ [29]\n030. | AQ = DQ [29] =(AR Deduction)> AQ:DQ = DQ:AQ [30]\n031. | ∠(AQ,DQ) = ∠(AQ,DQ) [T6], AQ:DQ = DQ:AQ [30], ▲ADQ has the same orientation as ▲ADQ [N17] =(r63 SAS Similarity of triangles (Reverse))> ▲ADQ ≅ ▲DAQ [31]\n032. | ▲ADQ has the same orientation as ▲ADQ [N17], ▲ADQ ≅ ▲DAQ [31] =(r53 Properties of similar triangles (Reverse))> ∠(AD,AQ) = ∠(DQ,AD) [32]\n033. | Q is the circumcenter of the circle ●ADG [C10] =(r72 Disassembling a circle)> GQ = DQ [33]\n034. | AQ = DQ [29], GQ = DQ [33] =(AR Deduction)> AQ = GQ [34]\n035. | AQ = GQ [34] =(r13 Isosceles triangle equal angles)> ∠(AG,AQ) = ∠(GQ,AG) [35]\n036. | GQ = DQ [33] =(r13 Isosceles triangle equal angles)> ∠(DG,DQ) = ∠(GQ,DG) [36]\n037. | B, D, G are collinear [C7], B ≠ D [N11], B ≠ G [N12], D ≠ G [N13] =(r82 Parallel from collinear)> DG ∥ BD [37]\n038. | ∠(AB,AG) = ∠(BF,FG) [22], ∠(AB,AO) = ∠(BO,AB) [25], ∠(AD,AO) = ∠(DO,AD) [28], ∠(AD,AQ) = ∠(DQ,AD) [32], ∠(AG,AQ) = ∠(GQ,AG) [35], ∠(BD,BO) = ∠(DO,BD) [8], ∠(DG,DQ) = ∠(GQ,DG) [36], DG ∥ BD [37], BF ⟂ BO [C8] =(AR Deduction)> FG ⟂ GQ [38]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove AO:CO = CO:AO:\n| Premise CO = AO gives a linear equation with coefficients {AO²: 1, CO²: -1}\nWe are left with a linear equation with coefficients {AO²: 2, CO²: -2} that gives AO:CO = CO:AO\n\n\n\n003. | Ratio Chasing to prove AO:EO = EO:AO:\n| Premise EO = AO gives a linear equation with coefficients {AO²: 1, EO²: -1}\nWe are left with a linear equation with coefficients {AO²: 2, EO²: -2} that gives AO:EO = EO:AO\n\n\n\n006. | Ratio Chasing to prove BO:DO = DO:BO:\n| Premise BO = AO gives a linear equation with coefficients {AO²: 1, BO²: -1}\n| Premise CO = AO gives a linear equation with coefficients {AO²: 1, CO²: -1}\n| Then {AO²: -2, BO²: 2} + 2 x {AO²: 1, CO²: -1}\n|    = {BO²: 2, CO²: -2}\n| Premise CO = DO gives a linear equation with coefficients {CO²: 1, DO²: -1}\n| Then {BO²: 2, CO²: -2} + 2 x {CO²: 1, DO²: -1}\n|    = {BO²: 2, DO²: -2}\nWe are left with a linear equation with coefficients {BO²: 2, DO²: -2} that gives BO:DO = DO:BO\n\n\n\n012. | Ratio Chasing to prove BM:BO = EM:EO:\n| Premise BO = AO gives a linear equation with coefficients {AO²: 1, BO²: -1}\n| Premise EO = AO gives a linear equation with coefficients {AO²: 1, EO²: -1}\n| Then {AO²: 1, BO²: -1} + -1 x {AO²: 1, EO²: -1}\n|    = {BO²: -1, EO²: 1}\n| Premise BE:BM = 2/1 gives a linear equation with coefficients {BE²: 1, BM²: -1}\n| Then {BO²: -1, EO²: 1} + -1 x {BE²: 1, BM²: -1}\n|    = {BO²: -1, EO²: 1, BE²: -1, BM²: 1}\n| Premise BE:EM = 2/1 gives a linear equation with coefficients {BE²: 1, EM²: -1}\n| Then {BO²: -1, EO²: 1, BE²: -1, BM²: 1} + 1 x {BE²: 1, EM²: -1}\n|    = {BO²: -1, EO²: 1, BM²: 1, EM²: -1}\nWe are left with a linear equation with coefficients {BO²: -1, EO²: 1, BM²: 1, EM²: -1} that gives BM:BO = EM:EO\n\n\n\n014. | Ratio Chasing to prove CO:DO = DO:CO:\n| Premise CO = DO gives a linear equation with coefficients {CO²: 1, DO²: -1}\nWe are left with a linear equation with coefficients {CO²: 2, DO²: -2} that gives CO:DO = DO:CO\n\n\n\n020. | Angle Chasing to prove ∠(AF,AG) = ∠(BF,BG):\n| Premise ∠(AC,AO) = ∠(CO,AC) gives a linear equation with coefficients {AC: -2, AO: 1, CO: 1}\n| Premise ∠(AE,AO) = ∠(EO,AE) gives a linear equation with coefficients {AE: -2, AO: 1, EO: 1}\n| Then {AC: -1, AO: 1/2, CO: 1/2} + -1/2 x {AE: -2, AO: 1, EO: 1}\n|    = {AC: -1, CO: 1/2, AE: 1, EO: -1/2}\n| Premise ∠(BD,BO) = ∠(DO,BD) gives a linear equation with coefficients {BD: -2, BO: 1, DO: 1}\n| Then {AC: -1, CO: 1/2, AE: 1, EO: -1/2} + 1/2 x {BD: -2, BO: 1, DO: 1}\n|    = {AC: -1, CO: 1/2, AE: 1, EO: -1/2, BD: -1, BO: 1/2, DO: 1/2}\n| Premise ∠(BO,MO) = ∠(MO,EO) gives a linear equation with coefficients {BO: -1, EO: -1, MO: 2}\n| Then {AC: -1, CO: 1/2, AE: 1, EO: -1/2, BD: -1, BO: 1/2, DO: 1/2} + -1/2 x {BO: -1, EO: -1, MO: 2}\n|    = {AC: -1, CO: 1/2, AE: 1, BD: -1, BO: 1, DO: 1/2, MO: -1}\n| Premise ∠(CD,CO) = ∠(DO,CD) gives a linear equation with coefficients {CD: -2, CO: 1, DO: 1}\n| Then {AC: -1, CO: 1/2, AE: 1, BD: -1, BO: 1, DO: 1/2, MO: -1} + -1/2 x {CD: -2, CO: 1, DO: 1}\n|    = {AC: -1, AE: 1, BD: -1, BO: 1, MO: -1, CD: 1}\n| Premise AC ∥ AF gives a linear equation with coefficients {AC: 1, AF: -1}\n| Then {AC: -1, AE: 1, BD: -1, BO: 1, MO: -1, CD: 1} + 1 x {AC: 1, AF: -1}\n|    = {AE: 1, BD: -1, BO: 1, MO: -1, CD: 1, AF: -1}\n| Premise AG ∥ AE gives a linear equation with coefficients {AE: 1, AG: -1}\n| Then {AE: 1, BD: -1, BO: 1, MO: -1, CD: 1, AF: -1} + -1 x {AE: 1, AG: -1}\n|    = {BD: -1, BO: 1, MO: -1, CD: 1, AF: -1, AG: 1}\n| Premise BG ∥ BD gives a linear equation with coefficients {BD: 1, BG: -1}\n| Then {BD: -1, BO: 1, MO: -1, CD: 1, AF: -1, AG: 1} + 1 x {BD: 1, BG: -1}\n|    = {BO: 1, MO: -1, CD: 1, AF: -1, AG: 1, BG: -1}\n| Premise BF ⟂ BO gives a linear equation with coefficients {BF: 1, BO: -1}\n| Then {BO: 1, MO: -1, CD: 1, AF: -1, AG: 1, BG: -1} + 1 x {BF: 1, BO: -1}\n|    = {MO: -1, CD: 1, AF: -1, AG: 1, BG: -1, BF: 1}\n| Premise CD ⟂ MO gives a linear equation with coefficients {CD: 1, MO: -1}\n| Then {MO: -1, CD: 1, AF: -1, AG: 1, BG: -1, BF: 1} + -1 x {CD: 1, MO: -1}\n|    = {AF: -1, AG: 1, BG: -1, BF: 1}\nWe are left with a linear equation with coefficients {AF: -1, AG: 1, BG: -1, BF: 1} that gives ∠(AF,AG) = ∠(BF,BG)\n\n\n\n023. | Ratio Chasing to prove AO:BO = BO:AO:\n| Premise BO = AO gives a linear equation with coefficients {AO²: 1, BO²: -1}\nWe are left with a linear equation with coefficients {AO²: 2, BO²: -2} that gives AO:BO = BO:AO\n\n\n\n026. | Ratio Chasing to prove AO:DO = DO:AO:\n| Premise CO = AO gives a linear equation with coefficients {AO²: 1, CO²: -1}\n| Premise CO = DO gives a linear equation with coefficients {CO²: 1, DO²: -1}\n| Then {AO²: 2, CO²: -2} + 2 x {CO²: 1, DO²: -1}\n|    = {AO²: 2, DO²: -2}\nWe are left with a linear equation with coefficients {AO²: 2, DO²: -2} that gives AO:DO = DO:AO\n\n\n\n030. | Ratio Chasing to prove AQ:DQ = DQ:AQ:\n| Premise AQ = DQ gives a linear equation with coefficients {AQ²: 1, DQ²: -1}\nWe are left with a linear equation with coefficients {AQ²: 2, DQ²: -2} that gives AQ:DQ = DQ:AQ\n\n\n\n034. | Ratio Chasing to prove AQ = GQ:\n| Premise AQ = DQ gives a linear equation with coefficients {AQ²: 1, DQ²: -1}\n| Premise GQ = DQ gives a linear equation with coefficients {DQ²: 1, GQ²: -1}\n| Then {AQ²: 1, DQ²: -1} + 1 x {DQ²: 1, GQ²: -1}\n|    = {AQ²: 1, GQ²: -1}\nWe are left with a linear equation with coefficients {AQ²: 1, GQ²: -1} that gives AQ = GQ\n\n\n\n038. | Angle Chasing to prove FG ⟂ GQ:\n| Premise ∠(AB,AG) = ∠(BF,FG) gives a linear equation with coefficients {AB: -1, AG: 1, BF: 1, FG: -1}\n| Premise ∠(AB,AO) = ∠(BO,AB) gives a linear equation with coefficients {AB: -2, AO: 1, BO: 1}\n| Then {AB: 1, AG: -1, BF: -1, FG: 1} + 1/2 x {AB: -2, AO: 1, BO: 1}\n|    = {AG: -1, BF: -1, FG: 1, AO: 1/2, BO: 1/2}\n| Premise ∠(AD,AO) = ∠(DO,AD) gives a linear equation with coefficients {AD: -2, AO: 1, DO: 1}\n| Then {AG: -1, BF: -1, FG: 1, AO: 1/2, BO: 1/2} + -1/2 x {AD: -2, AO: 1, DO: 1}\n|    = {AG: -1, BF: -1, FG: 1, BO: 1/2, AD: 1, DO: -1/2}\n| Premise ∠(AD,AQ) = ∠(DQ,AD) gives a linear equation with coefficients {AD: -2, AQ: 1, DQ: 1}\n| Then {AG: -1, BF: -1, FG: 1, BO: 1/2, AD: 1, DO: -1/2} + 1/2 x {AD: -2, AQ: 1, DQ: 1}\n|    = {AG: -1, BF: -1, FG: 1, BO: 1/2, DO: -1/2, AQ: 1/2, DQ: 1/2}\n| Premise ∠(AG,AQ) = ∠(GQ,AG) gives a linear equation with coefficients {AG: -2, AQ: 1, GQ: 1}\n| Then {AG: -1, BF: -1, FG: 1, BO: 1/2, DO: -1/2, AQ: 1/2, DQ: 1/2} + -1/2 x {AG: -2, AQ: 1, GQ: 1}\n|    = {BF: -1, FG: 1, BO: 1/2, DO: -1/2, DQ: 1/2, GQ: -1/2}\n| Premise ∠(BD,BO) = ∠(DO,BD) gives a linear equation with coefficients {BD: -2, BO: 1, DO: 1}\n| Then {BF: -1, FG: 1, BO: 1/2, DO: -1/2, DQ: 1/2, GQ: -1/2} + 1/2 x {BD: -2, BO: 1, DO: 1}\n|    = {BF: -1, FG: 1, BO: 1, DQ: 1/2, GQ: -1/2, BD: -1}\n| Premise ∠(DG,DQ) = ∠(GQ,DG) gives a linear equation with coefficients {DG: -2, DQ: 1, GQ: 1}\n| Then {BF: -1, FG: 1, BO: 1, DQ: 1/2, GQ: -1/2, BD: -1} + -1/2 x {DG: -2, DQ: 1, GQ: 1}\n|    = {BF: -1, FG: 1, BO: 1, GQ: -1, BD: -1, DG: 1}\n| Premise DG ∥ BD gives a linear equation with coefficients {BD: 1, DG: -1}\n| Then {BF: -1, FG: 1, BO: 1, GQ: -1, BD: -1, DG: 1} + 1 x {BD: 1, DG: -1}\n|    = {BF: -1, FG: 1, BO: 1, GQ: -1}\n| Premise BF ⟂ BO gives a linear equation with coefficients {BF: 1, BO: -1}\n| Then {BF: -1, FG: 1, BO: 1, GQ: -1} + 1 x {BF: 1, BO: -1}\n|    = {FG: 1, GQ: -1}\nWe are left with a linear equation with coefficients {FG: 1, GQ: -1} that gives FG ⟂ GQ\n\nEnd of proof.",
+    "wall_time": 3.039,
+    "peak_memory_mb": 186.6,
+    "cpu_time": 2.99,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 9,
+      "r63": 7,
+      "r53": 7,
+      "r51": 2,
+      "r56": 1,
+      "r82": 4,
+      "r11": 1,
+      "r72": 2,
+      "r13": 2,
+      "AR:angle": 2,
+      "r04": 1,
+      "r03": 1
+    },
+    "rules_in_proof": {
+      "AR:ratio": 9,
+      "r63": 7,
+      "r53": 7,
+      "r56": 1,
+      "r51": 2,
+      "r11": 1,
+      "r82": 4,
+      "AR:angle": 2,
+      "r04": 1,
+      "r03": 1,
+      "r72": 2,
+      "r13": 2
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.375
+  },
+  "ar_steps": [
+    {
+      "step": 0,
+      "label": "0",
+      "goal": "AO:CO = CO:AO",
+      "premises": [
+        "CO = AO"
+      ],
+      "premise_labels": [
+        "C0"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2"
+      }
+    },
+    {
+      "step": 3,
+      "label": "3",
+      "goal": "AO:EO = EO:AO",
+      "premises": [
+        "EO = AO"
+      ],
+      "premise_labels": [
+        "C1"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2"
+      }
+    },
+    {
+      "step": 6,
+      "label": "6",
+      "goal": "BO:DO = DO:BO",
+      "premises": [
+        "BO = AO",
+        "CO = AO",
+        "CO = DO"
+      ],
+      "premise_labels": [
+        "C2",
+        "C0",
+        "C3"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "2",
+        "1": "-2",
+        "2": "2"
+      }
+    },
+    {
+      "step": 12,
+      "label": "12",
+      "goal": "BM:BO = EM:EO",
+      "premises": [
+        "BO = AO",
+        "EO = AO",
+        "BE:BM = 2/1",
+        "BE:EM = 2/1"
+      ],
+      "premise_labels": [
+        "C2",
+        "C1",
+        "10",
+        "11"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "-1",
+        "3": "1"
+      }
+    },
+    {
+      "step": 14,
+      "label": "14",
+      "goal": "CO:DO = DO:CO",
+      "premises": [
+        "CO = DO"
+      ],
+      "premise_labels": [
+        "C3"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "2"
+      }
+    },
+    {
+      "step": 20,
+      "label": "20",
+      "goal": "∠(AF,AG) = ∠(BF,BG)",
+      "premises": [
+        "∠(AC,AO) = ∠(CO,AC)",
+        "∠(AE,AO) = ∠(EO,AE)",
+        "∠(BD,BO) = ∠(DO,BD)",
+        "∠(BO,MO) = ∠(MO,EO)",
+        "∠(CD,CO) = ∠(DO,CD)",
+        "AC ∥ AF",
+        "AG ∥ AE",
+        "BG ∥ BD",
+        "BF ⟂ BO",
+        "CD ⟂ MO"
+      ],
+      "premise_labels": [
+        "2",
+        "5",
+        "8",
+        "13",
+        "16",
+        "17",
+        "18",
+        "19",
+        "C8",
+        "C9"
+      ],
+      "status": "requires_angle_branch",
+      "weights": null
+    },
+    {
+      "step": 23,
+      "label": "23",
+      "goal": "AO:BO = BO:AO",
+      "premises": [
+        "BO = AO"
+      ],
+      "premise_labels": [
+        "C2"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2"
+      }
+    },
+    {
+      "step": 26,
+      "label": "26",
+      "goal": "AO:DO = DO:AO",
+      "premises": [
+        "CO = AO",
+        "CO = DO"
+      ],
+      "premise_labels": [
+        "C0",
+        "C3"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2",
+        "1": "2"
+      }
+    },
+    {
+      "step": 30,
+      "label": "30",
+      "goal": "AQ:DQ = DQ:AQ",
+      "premises": [
+        "AQ = DQ"
+      ],
+      "premise_labels": [
+        "29"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "2"
+      }
+    },
+    {
+      "step": 34,
+      "label": "34",
+      "goal": "AQ = GQ",
+      "premises": [
+        "AQ = DQ",
+        "GQ = DQ"
+      ],
+      "premise_labels": [
+        "29",
+        "33"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 38,
+      "label": "38",
+      "goal": "FG ⟂ GQ",
+      "premises": [
+        "∠(AB,AG) = ∠(BF,FG)",
+        "∠(AB,AO) = ∠(BO,AB)",
+        "∠(AD,AO) = ∠(DO,AD)",
+        "∠(AD,AQ) = ∠(DQ,AD)",
+        "∠(AG,AQ) = ∠(GQ,AG)",
+        "∠(BD,BO) = ∠(DO,BD)",
+        "∠(DG,DQ) = ∠(GQ,DG)",
+        "DG ∥ BD",
+        "BF ⟂ BO"
+      ],
+      "premise_labels": [
+        "22",
+        "25",
+        "28",
+        "32",
+        "35",
+        "8",
+        "36",
+        "37",
+        "C8"
+      ],
+      "status": "requires_angle_branch",
+      "weights": null
+    }
+  ]
+}

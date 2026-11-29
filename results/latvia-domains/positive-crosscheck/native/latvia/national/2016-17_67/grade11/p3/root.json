@@ -1,0 +1,81 @@
+{
+  "inputs": {
+    "name": "latvia/national/2016-17_67/grade11/p3",
+    "arm": "root",
+    "formalization_sha256": "9e5b19484abfc47d1935762506b8f110eb56935dcaf5d15d94a08cacb7925ce5",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.9723, 0.4940)\n- B(1.6392, 0.4188)\n- C(-0.1398, -0.9460)\n- O(-0.1184, 1.3490)\n- P(-0.3897, 0.6476)\n- R(0.6053, -0.3744)\n- S(0.7559, 0.2139)\n\n## Assumptions:\n\n[C0] : AOPS are cyclic\n[C1] : BOPR are cyclic\n[C2] : CORS are cyclic\n[C3] : A, B, P are collinear\n[C4] : A, C, S are collinear\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ P\n[N2] : B ≠ P\n[N3] : A ≠ C\n[N4] : A ≠ S\n[N5] : C ≠ S\n\n\n# Goals\n\nB, C, R are collinear : Proved [7]\n\n\n# Proof:\n\n000. | AOPS are cyclic [C0] =(r03 Arc determines internal angles)> ∠(AP,AS) = ∠(OP,OS) [0]\n001. | BOPR are cyclic [C1] =(r03 Arc determines internal angles)> ∠(BP,BR) = ∠(OP,OR) [1]\n002. | CORS are cyclic [C2] =(r03 Arc determines internal angles)> ∠(CR,CS) = ∠(OR,OS) [2]\n003. | A, B, P are collinear [C3], A ≠ B [N0], A ≠ P [N1], B ≠ P [N2] =(r82 Parallel from collinear)> AB ∥ BP [3]\n004. | A, B, P are collinear [C3], A ≠ B [N0], A ≠ P [N1], B ≠ P [N2] =(r82 Parallel from collinear)> AP ∥ AB [4]\n005. | A, C, S are collinear [C4], A ≠ C [N3], A ≠ S [N4], C ≠ S [N5] =(r82 Parallel from collinear)> CS ∥ AS [5]\n006. | ∠(AP,AS) = ∠(OP,OS) [0], ∠(BP,BR) = ∠(OP,OR) [1], ∠(CR,CS) = ∠(OR,OS) [2], AB ∥ BP [3], AP ∥ AB [4], CS ∥ AS [5] =(AR Deduction)> CR ∥ BR [6]\n007. | CR ∥ BR [6] =(r28 Overlapping parallels)> B, C, R are collinear [7]\n\n\n# Appendix: AR deductions:\n\n\n\n006. | Angle Chasing to prove CR ∥ BR:\n| Premise ∠(AP,AS) = ∠(OP,OS) gives a linear equation with coefficients {AP: -1, AS: 1, OP: 1, OS: -1}\n| Premise ∠(BP,BR) = ∠(OP,OR) gives a linear equation with coefficients {BP: -1, BR: 1, OP: 1, OR: -1}\n| Then {AP: 1, AS: -1, OP: -1, OS: 1} + 1 x {BP: -1, BR: 1, OP: 1, OR: -1}\n|    = {AP: 1, AS: -1, OS: 1, BP: -1, BR: 1, OR: -1}\n| Premise ∠(CR,CS) = ∠(OR,OS) gives a linear equation with coefficients {CR: -1, CS: 1, OR: 1, OS: -1}\n| Then {AP: 1, AS: -1, OS: 1, BP: -1, BR: 1, OR: -1} + 1 x {CR: -1, CS: 1, OR: 1, OS: -1}\n|    = {AP: 1, AS: -1, BP: -1, BR: 1, CR: -1, CS: 1}\n| Premise AB ∥ BP gives a linear equation with coefficients {AB: 1, BP: -1}\n| Then {AP: 1, AS: -1, BP: -1, BR: 1, CR: -1, CS: 1} + -1 x {AB: 1, BP: -1}\n|    = {AP: 1, AS: -1, BR: 1, CR: -1, CS: 1, AB: -1}\n| Premise AP ∥ AB gives a linear equation with coefficients {AB: 1, AP: -1}\n| Then {AP: 1, AS: -1, BR: 1, CR: -1, CS: 1, AB: -1} + 1 x {AB: 1, AP: -1}\n|    = {AS: -1, BR: 1, CR: -1, CS: 1}\n| Premise CS ∥ AS gives a linear equation with coefficients {AS: 1, CS: -1}\n| Then {AS: -1, BR: 1, CR: -1, CS: 1} + 1 x {AS: 1, CS: -1}\n|    = {BR: 1, CR: -1}\nWe are left with a linear equation with coefficients {BR: 1, CR: -1} that gives CR ∥ BR\n\nEnd of proof.",
+    "wall_time": 2.836,
+    "peak_memory_mb": 181.6,
+    "cpu_time": 2.78,
+    "depth": 0,
+    "rules_fired": {
+      "r82": 3,
+      "r03": 3,
+      "AR:angle": 1,
+      "r28": 1
+    },
+    "rules_in_proof": {
+      "r03": 3,
+      "r82": 3,
+      "AR:angle": 1,
+      "r28": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.359
+  },
+  "ar_steps": [
+    {
+      "step": 6,
+      "label": "6",
+      "goal": "CR ∥ BR",
+      "premises": [
+        "∠(AP,AS) = ∠(OP,OS)",
+        "∠(BP,BR) = ∠(OP,OR)",
+        "∠(CR,CS) = ∠(OR,OS)",
+        "AB ∥ BP",
+        "AP ∥ AB",
+        "CS ∥ AS"
+      ],
+      "premise_labels": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "1",
+        "3": "1",
+        "4": "1",
+        "5": "1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "inputs": {
+    "name": "latvia/school/1999-00_50/grade10/p4",
+    "arm": "root",
+    "formalization_sha256": "971855c6def4e55b99786ec4dd6414d7bc7fea05fce3a1e806895bb4c758ffe4",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(1.2510, -1.1853)\n- B(2.2391, 0.6277)\n- C(-3.2284, 3.1681)\n- H(1.9601, 0.3406)\n- O₁(-0.8492, 1.1349)\n- O₂(4.3393, -1.6926)\n\n## Assumptions:\n\n[C0] : O₂ is the circumcenter of the circle ●ABH\n[C1] : O₁ is the circumcenter of the circle ●ABC\n[C2] : AC ⟂ BH\n[C3] : AH ⟂ BC\n\n## Numerical checks\n\n[N0] : ▲ABO₁ has the same orientation as ▲AO₂B\n\n\n# Goals\n\nAO₁ = AO₂ : Proved [14]\n\n\n# Proof:\n\n000. | O₂ is the circumcenter of the circle ●ABH [C0] =(r72 Disassembling a circle)> AO₂ = BO₂ [0]\n001. | O₁ is the circumcenter of the circle ●ABC [C1] =(r72 Disassembling a circle)> AO₁ = BO₁ [1]\n002. | O₁ is the circumcenter of the circle ●ABC [C1] =(r72 Disassembling a circle)> CO₁ = BO₁ [2]\n003. | AO₁ = BO₁ [1], CO₁ = BO₁ [2] =(AR Deduction)> AO₁ = CO₁ [3]\n004. | AO₁ = CO₁ [3] =(r13 Isosceles triangle equal angles)> ∠(AC,AO₁) = ∠(CO₁,AC) [4]\n005. | O₂ is the circumcenter of the circle ●ABH [C0] =(r72 Disassembling a circle)> HO₂ = BO₂ [5]\n006. | AO₂ = BO₂ [0], HO₂ = BO₂ [5] =(AR Deduction)> AO₂ = HO₂ [6]\n007. | AO₂ = HO₂ [6] =(r13 Isosceles triangle equal angles)> ∠(AH,AO₂) = ∠(HO₂,AH) [7]\n008. | CO₁ = BO₁ [2] =(r13 Isosceles triangle equal angles)> ∠(BC,BO₁) = ∠(CO₁,BC) [8]\n009. | HO₂ = BO₂ [5] =(r13 Isosceles triangle equal angles)> ∠(BH,BO₂) = ∠(HO₂,BH) [9]\n010. | ∠(AC,AO₁) = ∠(CO₁,AC) [4], ∠(AH,AO₂) = ∠(HO₂,AH) [7], ∠(BC,BO₁) = ∠(CO₁,BC) [8], ∠(BH,BO₂) = ∠(HO₂,BH) [9], AC ⟂ BH [C2], AH ⟂ BC [C3] =(AR Deduction)> ∠(AO₁,BO₁) = ∠(BO₂,AO₂) [10]\n011. | AO₁ = BO₁ [1], AO₂ = BO₂ [0] =(AR Deduction)> AO₁:BO₁ = BO₂:AO₂ [11]\n012. | ∠(AO₁,BO₁) = ∠(BO₂,AO₂) [10], AO₁:BO₁ = BO₂:AO₂ [11], ▲ABO₁ has the same orientation as ▲AO₂B [N0] =(r62 SAS Similarity of triangles (Direct))> ▲ABO₁ ≅ ▲BAO₂ [12]\n013. | ▲ABO₁ has the same orientation as ▲AO₂B [N0], ▲ABO₁ ≅ ▲BAO₂ [12] =(r52 Properties of similar triangles (Direct))> AB:AB = AO₁:BO₂ [13]\n014. | AO₂ = BO₂ [0], AB:AB = AO₁:BO₂ [13] =(AR Deduction)> AO₁ = AO₂ [14]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Ratio Chasing to prove AO₁ = CO₁:\n| Premise AO₁ = BO₁ gives a linear equation with coefficients {AO1²: 1, BO1²: -1}\n| Premise CO₁ = BO₁ gives a linear equation with coefficients {BO1²: 1, CO1²: -1}\n| Then {AO1²: 1, BO1²: -1} + 1 x {BO1²: 1, CO1²: -1}\n|    = {AO1²: 1, CO1²: -1}\nWe are left with a linear equation with coefficients {AO1²: 1, CO1²: -1} that gives AO₁ = CO₁\n\n\n\n006. | Ratio Chasing to prove AO₂ = HO₂:\n| Premise AO₂ = BO₂ gives a linear equation with coefficients {AO2²: 1, BO2²: -1}\n| Premise HO₂ = BO₂ gives a linear equation with coefficients {BO2²: 1, HO2²: -1}\n| Then {AO2²: 1, BO2²: -1} + 1 x {BO2²: 1, HO2²: -1}\n|    = {AO2²: 1, HO2²: -1}\nWe are left with a linear equation with coefficients {AO2²: 1, HO2²: -1} that gives AO₂ = HO₂\n\n\n\n010. | Angle Chasing to prove ∠(AO₁,BO₁) = ∠(BO₂,AO₂):\n| Premise ∠(AC,AO₁) = ∠(CO₁,AC) gives a linear equation with coefficients {AC: -2, AO1: 1, CO1: 1}\n| Premise ∠(AH,AO₂) = ∠(HO₂,AH) gives a linear equation with coefficients {AH: -2, AO2: 1, HO2: 1}\n| Then {AC: 2, AO1: -1, CO1: -1} + -1 x {AH: -2, AO2: 1, HO2: 1}\n|    = {AC: 2, AO1: -1, CO1: -1, AH: 2, AO2: -1, HO2: -1}\n| Premise ∠(BC,BO₁) = ∠(CO₁,BC) gives a linear equation with coefficients {BC: -2, BO1: 1, CO1: 1}\n| Then {AC: 2, AO1: -1, CO1: -1, AH: 2, AO2: -1, HO2: -1} + 1 x {BC: -2, BO1: 1, CO1: 1}\n|    = {AC: 2, AO1: -1, AH: 2, AO2: -1, HO2: -1, BC: -2, BO1: 1}\n| Premise ∠(BH,BO₂) = ∠(HO₂,BH) gives a linear equation with coefficients {BH: -2, BO2: 1, HO2: 1}\n| Then {AC: 2, AO1: -1, AH: 2, AO2: -1, HO2: -1, BC: -2, BO1: 1} + 1 x {BH: -2, BO2: 1, HO2: 1}\n|    = {AC: 2, AO1: -1, AH: 2, AO2: -1, BC: -2, BO1: 1, BH: -2, BO2: 1}\n| Premise AC ⟂ BH gives a linear equation with coefficients {AC: 1, BH: -1}\n| Then {AC: 2, AO1: -1, AH: 2, AO2: -1, BC: -2, BO1: 1, BH: -2, BO2: 1} + -2 x {AC: 1, BH: -1}\n|    = {AO1: -1, AH: 2, AO2: -1, BC: -2, BO1: 1, BO2: 1}\n| Premise AH ⟂ BC gives a linear equation with coefficients {AH: 1, BC: -1}\n| Then {AO1: -1, AH: 2, AO2: -1, BC: -2, BO1: 1, BO2: 1} + -2 x {AH: 1, BC: -1}\n|    = {AO1: -1, AO2: -1, BO1: 1, BO2: 1}\nWe are left with a linear equation with coefficients {AO1: -1, AO2: -1, BO1: 1, BO2: 1} that gives ∠(AO₁,BO₁) = ∠(BO₂,AO₂)\n\n\n\n011. | Ratio Chasing to prove AO₁:BO₁ = BO₂:AO₂:\n| Premise AO₁ = BO₁ gives a linear equation with coefficients {AO1²: 1, BO1²: -1}\n| Premise AO₂ = BO₂ gives a linear equation with coefficients {AO2²: 1, BO2²: -1}\n| Then {AO1²: 1, BO1²: -1} + 1 x {AO2²: 1, BO2²: -1}\n|    = {AO1²: 1, BO1²: -1, AO2²: 1, BO2²: -1}\nWe are left with a linear equation with coefficients {AO1²: 1, BO1²: -1, AO2²: 1, BO2²: -1} that gives AO₁:BO₁ = BO₂:AO₂\n\n\n\n014. | Ratio Chasing to prove AO₁ = AO₂:\n| Premise AO₂ = BO₂ gives a linear equation with coefficients {AO2²: 1, BO2²: -1}\n| Premise AB:AB = AO₁:BO₂ gives a linear equation with coefficients {AO1²: -1, BO2²: 1}\n| Then {AO2²: -1, BO2²: 1} + -1 x {AO1²: -1, BO2²: 1}\n|    = {AO2²: -1, AO1²: 1}\nWe are left with a linear equation with coefficients {AO2²: -1, AO1²: 1} that gives AO₁ = AO₂\n\nEnd of proof.",
+    "wall_time": 2.988,
+    "peak_memory_mb": 182.7,
+    "cpu_time": 2.92,
+    "depth": 0,
+    "rules_fired": {
+      "r72": 4,
+      "AR:ratio": 4,
+      "r13": 4,
+      "AR:angle": 1,
+      "r62": 1,
+      "r52": 1
+    },
+    "rules_in_proof": {
+      "r72": 4,
+      "AR:ratio": 4,
+      "r13": 4,
+      "AR:angle": 1,
+      "r62": 1,
+      "r52": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.475
+  },
+  "ar_steps": [
+    {
+      "step": 3,
+      "label": "3",
+      "goal": "AO₁ = CO₁",
+      "premises": [
+        "AO₁ = BO₁",
+        "CO₁ = BO₁"
+      ],
+      "premise_labels": [
+        "1",
+        "2"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 6,
+      "label": "6",
+      "goal": "AO₂ = HO₂",
+      "premises": [
+        "AO₂ = BO₂",
+        "HO₂ = BO₂"
+      ],
+      "premise_labels": [
+        "0",
+        "5"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 10,
+      "label": "10",
+      "goal": "∠(AO₁,BO₁) = ∠(BO₂,AO₂)",
+      "premises": [
+        "∠(AC,AO₁) = ∠(CO₁,AC)",
+        "∠(AH,AO₂) = ∠(HO₂,AH)",
+        "∠(BC,BO₁) = ∠(CO₁,BC)",
+        "∠(BH,BO₂) = ∠(HO₂,BH)",
+        "AC ⟂ BH",
+        "AH ⟂ BC"
+      ],
+      "premise_labels": [
+        "4",
+        "7",
+        "8",
+        "9",
+        "C2",
+        "C3"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "-1",
+        "2": "1",
+        "3": "1",
+        "4": "2",
+        "5": "2",
+        "whole_pi": "2"
+      }
+    },
+    {
+      "step": 11,
+      "label": "11",
+      "goal": "AO₁:BO₁ = BO₂:AO₂",
+      "premises": [
+        "AO₁ = BO₁",
+        "AO₂ = BO₂"
+      ],
+      "premise_labels": [
+        "1",
+        "0"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1"
+      }
+    },
+    {
+      "step": 14,
+      "label": "14",
+      "goal": "AO₁ = AO₂",
+      "premises": [
+        "AO₂ = BO₂",
+        "AB:AB = AO₁:BO₂"
+      ],
+      "premise_labels": [
+        "0",
+        "13"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "-1"
+      }
+    }
+  ]
+}

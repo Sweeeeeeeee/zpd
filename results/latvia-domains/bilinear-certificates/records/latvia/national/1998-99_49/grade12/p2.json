@@ -1,0 +1,86 @@
+{
+  "name": "latvia/national/1998-99_49/grade12/p2",
+  "text_sha256": "8eda6614307f7a4e016fbc5e8f8b502951874d59dd6db09c07110698cf4479c7",
+  "check_seeds": [
+    0,
+    1
+  ],
+  "affine_definitions": [],
+  "primitive_assumptions": [
+    "coll a b m",
+    "coll m t z",
+    "coll m x y",
+    "cong a o1 b o1",
+    "cong a o1 o1 x",
+    "cong a o2 b o2",
+    "cong o1 y o1 x",
+    "cong o2 t a o2",
+    "cong o2 t o2 z",
+    "diff a b",
+    "diff a o1",
+    "diff a o2",
+    "diff m o1",
+    "diff m o2",
+    "diff m t",
+    "diff m x",
+    "diff o1 o2",
+    "diff o1 x",
+    "diff o2 t",
+    "ncoll a o1 o2",
+    "nperp m t o2 t",
+    "nperp m x o1 x",
+    "perp a b o1 o2",
+    "perp m o1 m x",
+    "perp m o2 m t"
+  ],
+  "goals": {
+    "midp m x y": {
+      "area": [
+        {
+          "coll m x y [0]": "1"
+        },
+        null
+      ],
+      "area_and_metric": [
+        {
+          "coll m x y [0]": "1"
+        },
+        null
+      ]
+    },
+    "midp m t z": {
+      "area": [
+        {
+          "coll m t z [0]": "1"
+        },
+        null
+      ],
+      "area_and_metric": [
+        {
+          "coll m t z [0]": "1"
+        },
+        null
+      ]
+    },
+    "cong x y t z": {
+      "area": [
+        null
+      ],
+      "area_and_metric": [
+        null
+      ]
+    }
+  },
+  "complete": {
+    "area": false,
+    "area_and_metric": false
+  },
+  "negative_control": {
+    "points": [
+      "a",
+      "b"
+    ],
+    "derived": false
+  },
+  "single_row_ablation": {}
+}

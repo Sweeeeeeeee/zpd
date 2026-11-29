@@ -1,0 +1,272 @@
+{
+  "inputs": {
+    "name": "latvia/national/1978-79_29/extra/grade10/p5",
+    "arm": "root",
+    "formalization_sha256": "223e8b22cea985f5c6f0c146ceb1cb4c1cf36d99c6814acf5d2db6d8c698391f",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- P(0.2434, 0.4873)\n- Q(0.2133, 0.4590)\n- R(0.1831, 0.4307)\n- A₁(-0.1184, 1.3490)\n- B₁(-0.2540, 0.9983)\n- C₁(-0.3897, 0.6476)\n- A₂(0.6053, -0.3744)\n- B₂(0.6806, -0.0803)\n- C₂(0.7559, 0.2139)\n\n## Assumptions:\n\n[C0] : B₁ is the midpoint of A₁C₁\n[C1] : P is the midpoint of A₁A₂\n[C2] : B₂ is the midpoint of A₂C₂\n[C3] : R is the midpoint of C₁C₂\n[C4] : Q is the midpoint of B₁B₂\n\n## Numerical checks\n\n[N0] : ▲B₁QR has the same orientation as ▲B₂QP\n[N1] : ▲A₁A₂C₁ has the same orientation as ▲A₁PB₁\n[N2] : A₁ ≠ B₁\n[N3] : A₁ ≠ C₁\n[N4] : B₁ ≠ C₁\n[N5] : A₁ ≠ A₂\n[N6] : A₁ ≠ P\n[N7] : A₂ ≠ P\n[N8] : ▲A₂C₁C₂ has the same orientation as ▲B₂RC₂\n[N9] : A₂ ≠ B₂\n[N10] : A₂ ≠ C₂\n[N11] : B₂ ≠ C₂\n[N12] : C₁ ≠ C₂\n[N13] : C₁ ≠ R\n[N14] : C₂ ≠ R\n[N15] : ▲B₁B₂P has the same orientation as ▲B₁RB₂\n[N16] : B₁ ≠ B₂\n[N17] : B₁ ≠ Q\n[N18] : B₂ ≠ Q\n\n\n# Goals\n\nP, Q, R are collinear : Proved [38]\n\n\n# Proof:\n\n000. | B₁ is the midpoint of A₁C₁ [C0] =(r56 Properties of midpoint (coll))> A₁, B₁, C₁ are collinear [0]\n001. | A₁, B₁, C₁ are collinear [0], A₁ ≠ B₁ [N2], A₁ ≠ C₁ [N3], B₁ ≠ C₁ [N4] =(r82 Parallel from collinear)> A₁C₁ ∥ A₁B₁ [1]\n002. | P is the midpoint of A₁A₂ [C1] =(r56 Properties of midpoint (coll))> A₁, A₂, P are collinear [2]\n003. | A₁, A₂, P are collinear [2], A₁ ≠ A₂ [N5], A₁ ≠ P [N6], A₂ ≠ P [N7] =(r82 Parallel from collinear)> A₁P ∥ A₁A₂ [3]\n004. | A₁C₁ ∥ A₁B₁ [1], A₁P ∥ A₁A₂ [3] =(AR Deduction)> ∠(A₁A₂,A₁C₁) = ∠(A₁P,A₁B₁) [4]\n005. | P is the midpoint of A₁A₂ [C1] =(r51 Midpoint splits in two)> A₁A₂:A₁P = 2/1 [5]\n006. | B₁ is the midpoint of A₁C₁ [C0] =(r51 Midpoint splits in two)> A₁B₁:A₁C₁ = 1/2 [6]\n007. | A₁A₂:A₁P = 2/1 [5], A₁B₁:A₁C₁ = 1/2 [6] =(AR Deduction)> A₁A₂:A₁C₁ = A₁P:A₁B₁ [7]\n008. | ∠(A₁A₂,A₁C₁) = ∠(A₁P,A₁B₁) [4], A₁A₂:A₁C₁ = A₁P:A₁B₁ [7], ▲A₁A₂C₁ has the same orientation as ▲A₁PB₁ [N1] =(r62 SAS Similarity of triangles (Direct))> ▲A₁A₂C₁ ≅ ▲A₁PB₁ [8]\n009. | ▲A₁A₂C₁ has the same orientation as ▲A₁PB₁ [N1], ▲A₁A₂C₁ ≅ ▲A₁PB₁ [8] =(r52 Properties of similar triangles (Direct))> ∠(A₁B₁,B₁P) = ∠(A₁C₁,A₂C₁) [9]\n010. | B₂ is the midpoint of A₂C₂ [C2] =(r56 Properties of midpoint (coll))> A₂, B₂, C₂ are collinear [10]\n011. | A₂, B₂, C₂ are collinear [10], A₂ ≠ B₂ [N9], A₂ ≠ C₂ [N10], B₂ ≠ C₂ [N11] =(r82 Parallel from collinear)> A₂B₂ ∥ A₂C₂ [11]\n012. | A₂, B₂, C₂ are collinear [10], A₂ ≠ B₂ [N9], A₂ ≠ C₂ [N10], B₂ ≠ C₂ [N11] =(r82 Parallel from collinear)> A₂B₂ ∥ B₂C₂ [12]\n013. | R is the midpoint of C₁C₂ [C3] =(r56 Properties of midpoint (coll))> C₁, C₂, R are collinear [13]\n014. | C₁, C₂, R are collinear [13], C₁ ≠ C₂ [N12], C₁ ≠ R [N13], C₂ ≠ R [N14] =(r82 Parallel from collinear)> C₁C₂ ∥ C₁R [14]\n015. | C₁, C₂, R are collinear [13], C₁ ≠ C₂ [N12], C₁ ≠ R [N13], C₂ ≠ R [N14] =(r82 Parallel from collinear)> C₁R ∥ C₂R [15]\n016. | A₂B₂ ∥ A₂C₂ [11], A₂B₂ ∥ B₂C₂ [12], C₁C₂ ∥ C₁R [14], C₁R ∥ C₂R [15] =(AR Deduction)> ∠(A₂C₂,C₁C₂) = ∠(B₂C₂,C₂R) [16]\n017. | B₂ is the midpoint of A₂C₂ [C2] =(r51 Midpoint splits in two)> A₂C₂:B₂C₂ = 2/1 [17]\n018. | R is the midpoint of C₁C₂ [C3] =(r51 Midpoint splits in two)> C₁C₂:C₂R = 2/1 [18]\n019. | A₂C₂:B₂C₂ = 2/1 [17], C₁C₂:C₂R = 2/1 [18] =(AR Deduction)> A₂C₂:B₂C₂ = C₁C₂:C₂R [19]\n020. | ∠(A₂C₂,C₁C₂) = ∠(B₂C₂,C₂R) [16], A₂C₂:B₂C₂ = C₁C₂:C₂R [19], ▲A₂C₁C₂ has the same orientation as ▲B₂RC₂ [N8] =(r62 SAS Similarity of triangles (Direct))> ▲A₂C₁C₂ ≅ ▲B₂RC₂ [20]\n021. | ▲A₂C₁C₂ has the same orientation as ▲B₂RC₂ [N8], ▲A₂C₁C₂ ≅ ▲B₂RC₂ [20] =(r52 Properties of similar triangles (Direct))> ∠(A₂C₁,C₁C₂) = ∠(B₂R,C₂R) [21]\n022. | ∠(A₁B₁,B₁P) = ∠(A₁C₁,A₂C₁) [9], ∠(A₂C₁,C₁C₂) = ∠(B₂R,C₂R) [21], A₁C₁ ∥ A₁B₁ [1], C₁C₂ ∥ C₁R [14], C₁R ∥ C₂R [15] =(AR Deduction)> ∠(B₁B₂,B₁P) = ∠(B₁B₂,B₂R) [22]\n023. | ▲A₁A₂C₁ has the same orientation as ▲A₁PB₁ [N1], ▲A₁A₂C₁ ≅ ▲A₁PB₁ [8] =(r52 Properties of similar triangles (Direct))> A₁B₁:A₁C₁ = B₁P:A₂C₁ [23]\n024. | ▲A₂C₁C₂ has the same orientation as ▲B₂RC₂ [N8], ▲A₂C₁C₂ ≅ ▲B₂RC₂ [20] =(r52 Properties of similar triangles (Direct))> A₂C₁:A₂C₂ = B₂R:B₂C₂ [24]\n025. | A₁B₁:A₁C₁ = B₁P:A₂C₁ [23], A₂C₁:A₂C₂ = B₂R:B₂C₂ [24], A₁B₁:A₁C₁ = 1/2 [6], A₂C₂:B₂C₂ = 2/1 [17] =(AR Deduction)> B₁B₂:B₁B₂ = B₁P:B₂R [25]\n026. | ∠(B₁B₂,B₁P) = ∠(B₁B₂,B₂R) [22], B₁B₂:B₁B₂ = B₁P:B₂R [25], ▲B₁B₂P has the same orientation as ▲B₁RB₂ [N15] =(r62 SAS Similarity of triangles (Direct))> ▲B₁B₂P ≅ ▲B₂B₁R [26]\n027. | ▲B₁B₂P has the same orientation as ▲B₁RB₂ [N15], ▲B₁B₂P ≅ ▲B₂B₁R [26] =(r52 Properties of similar triangles (Direct))> ∠(B₁P,B₂P) = ∠(B₂R,B₁R) [27]\n028. | Q is the midpoint of B₁B₂ [C4] =(r56 Properties of midpoint (coll))> B₁, B₂, Q are collinear [28]\n029. | B₁, B₂, Q are collinear [28], B₁ ≠ B₂ [N16], B₁ ≠ Q [N17], B₂ ≠ Q [N18] =(r82 Parallel from collinear)> B₁Q ∥ B₂Q [29]\n030. | ∠(A₁B₁,B₁P) = ∠(A₁C₁,A₂C₁) [9], ∠(A₂C₁,C₁C₂) = ∠(B₂R,C₂R) [21], ∠(B₁P,B₂P) = ∠(B₂R,B₁R) [27], A₁C₁ ∥ A₁B₁ [1], B₁Q ∥ B₂Q [29], C₁C₂ ∥ C₁R [14], C₁R ∥ C₂R [15] =(AR Deduction)> ∠(B₁Q,B₁R) = ∠(B₂Q,B₂P) [30]\n031. | ▲B₁B₂P has the same orientation as ▲B₁RB₂ [N15], ▲B₁B₂P ≅ ▲B₂B₁R [26] =(r52 Properties of similar triangles (Direct))> B₁P:B₂P = B₂R:B₁R [31]\n032. | Q is the midpoint of B₁B₂ [C4] =(r51 Midpoint splits in two)> B₁B₂:B₁Q = 2/1 [32]\n033. | Q is the midpoint of B₁B₂ [C4] =(r51 Midpoint splits in two)> B₁B₂:B₂Q = 2/1 [33]\n034. | A₁B₁:A₁C₁ = B₁P:A₂C₁ [23], A₂C₁:A₂C₂ = B₂R:B₂C₂ [24], B₁P:B₂P = B₂R:B₁R [31], A₁B₁:A₁C₁ = 1/2 [6], A₂C₂:B₂C₂ = 2/1 [17], B₁B₂:B₁Q = 2/1 [32], B₁B₂:B₂Q = 2/1 [33] =(AR Deduction)> B₁Q:B₁R = B₂Q:B₂P [34]\n035. | ∠(B₁Q,B₁R) = ∠(B₂Q,B₂P) [30], B₁Q:B₁R = B₂Q:B₂P [34], ▲B₁QR has the same orientation as ▲B₂QP [N0] =(r62 SAS Similarity of triangles (Direct))> ▲B₁QR ≅ ▲B₂QP [35]\n036. | ▲B₁QR has the same orientation as ▲B₂QP [N0], ▲B₁QR ≅ ▲B₂QP [35] =(r52 Properties of similar triangles (Direct))> ∠(B₁Q,QR) = ∠(B₂Q,PQ) [36]\n037. | ∠(B₁Q,QR) = ∠(B₂Q,PQ) [36], B₁Q ∥ B₂Q [29] =(AR Deduction)> QR ∥ PQ [37]\n038. | QR ∥ PQ [37] =(r28 Overlapping parallels)> P, Q, R are collinear [38]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove ∠(A₁A₂,A₁C₁) = ∠(A₁P,A₁B₁):\n| Premise A₁C₁ ∥ A₁B₁ gives a linear equation with coefficients {A1B1: 1, A1C1: -1}\n| Premise A₁P ∥ A₁A₂ gives a linear equation with coefficients {PA1: 1, A1A2: -1}\n| Then {A1B1: 1, A1C1: -1} + -1 x {PA1: 1, A1A2: -1}\n|    = {A1B1: 1, A1C1: -1, PA1: -1, A1A2: 1}\nWe are left with a linear equation with coefficients {A1B1: 1, A1C1: -1, PA1: -1, A1A2: 1} that gives ∠(A₁A₂,A₁C₁) = ∠(A₁P,A₁B₁)\n\n\n\n007. | Ratio Chasing to prove A₁A₂:A₁C₁ = A₁P:A₁B₁:\n| Premise A₁A₂:A₁P = 2/1 gives a linear equation with coefficients {PA1²: 1, A1A2²: -1}\n| Premise A₁B₁:A₁C₁ = 1/2 gives a linear equation with coefficients {A1B1²: 1, A1C1²: -1}\n| Then {PA1²: 1, A1A2²: -1} + -1 x {A1B1²: 1, A1C1²: -1}\n|    = {PA1²: 1, A1A2²: -1, A1B1²: -1, A1C1²: 1}\nWe are left with a linear equation with coefficients {PA1²: 1, A1A2²: -1, A1B1²: -1, A1C1²: 1} that gives A₁A₂:A₁C₁ = A₁P:A₁B₁\n\n\n\n016. | Angle Chasing to prove ∠(A₂C₂,C₁C₂) = ∠(B₂C₂,C₂R):\n| Premise A₂B₂ ∥ A₂C₂ gives a linear equation with coefficients {A2B2: 1, A2C2: -1}\n| Premise A₂B₂ ∥ B₂C₂ gives a linear equation with coefficients {A2B2: 1, B2C2: -1}\n| Then {A2B2: 1, A2C2: -1} + -1 x {A2B2: 1, B2C2: -1}\n|    = {A2C2: -1, B2C2: 1}\n| Premise C₁C₂ ∥ C₁R gives a linear equation with coefficients {RC1: 1, C1C2: -1}\n| Then {A2C2: -1, B2C2: 1} + -1 x {RC1: 1, C1C2: -1}\n|    = {A2C2: -1, B2C2: 1, RC1: -1, C1C2: 1}\n| Premise C₁R ∥ C₂R gives a linear equation with coefficients {RC1: 1, RC2: -1}\n| Then {A2C2: -1, B2C2: 1, RC1: -1, C1C2: 1} + 1 x {RC1: 1, RC2: -1}\n|    = {A2C2: -1, B2C2: 1, C1C2: 1, RC2: -1}\nWe are left with a linear equation with coefficients {A2C2: -1, B2C2: 1, C1C2: 1, RC2: -1} that gives ∠(A₂C₂,C₁C₂) = ∠(B₂C₂,C₂R)\n\n\n\n019. | Ratio Chasing to prove A₂C₂:B₂C₂ = C₁C₂:C₂R:\n| Premise A₂C₂:B₂C₂ = 2/1 gives a linear equation with coefficients {A2C2²: 1, B2C2²: -1}\n| Premise C₁C₂:C₂R = 2/1 gives a linear equation with coefficients {RC2²: 1, C1C2²: -1}\n| Then {A2C2²: 1, B2C2²: -1} + 1 x {RC2²: 1, C1C2²: -1}\n|    = {A2C2²: 1, B2C2²: -1, RC2²: 1, C1C2²: -1}\nWe are left with a linear equation with coefficients {A2C2²: 1, B2C2²: -1, RC2²: 1, C1C2²: -1} that gives A₂C₂:B₂C₂ = C₁C₂:C₂R\n\n\n\n022. | Angle Chasing to prove ∠(B₁B₂,B₁P) = ∠(B₁B₂,B₂R):\n| Premise ∠(A₁B₁,B₁P) = ∠(A₁C₁,A₂C₁) gives a linear equation with coefficients {PB1: -1, A1B1: 1, A1C1: -1, C1A2: 1}\n| Premise ∠(A₂C₁,C₁C₂) = ∠(B₂R,C₂R) gives a linear equation with coefficients {RB2: 1, RC2: -1, C1A2: -1, C1C2: 1}\n| Then {PB1: -1, A1B1: 1, A1C1: -1, C1A2: 1} + 1 x {RB2: 1, RC2: -1, C1A2: -1, C1C2: 1}\n|    = {PB1: -1, A1B1: 1, A1C1: -1, RB2: 1, RC2: -1, C1C2: 1}\n| Premise A₁C₁ ∥ A₁B₁ gives a linear equation with coefficients {A1B1: 1, A1C1: -1}\n| Then {PB1: -1, A1B1: 1, A1C1: -1, RB2: 1, RC2: -1, C1C2: 1} + -1 x {A1B1: 1, A1C1: -1}\n|    = {PB1: -1, RB2: 1, RC2: -1, C1C2: 1}\n| Premise C₁C₂ ∥ C₁R gives a linear equation with coefficients {RC1: 1, C1C2: -1}\n| Then {PB1: -1, RB2: 1, RC2: -1, C1C2: 1} + 1 x {RC1: 1, C1C2: -1}\n|    = {PB1: -1, RB2: 1, RC2: -1, RC1: 1}\n| Premise C₁R ∥ C₂R gives a linear equation with coefficients {RC1: 1, RC2: -1}\n| Then {PB1: -1, RB2: 1, RC2: -1, RC1: 1} + -1 x {RC1: 1, RC2: -1}\n|    = {PB1: -1, RB2: 1}\nWe are left with a linear equation with coefficients {PB1: -1, RB2: 1} that gives ∠(B₁B₂,B₁P) = ∠(B₁B₂,B₂R)\n\n\n\n025. | Ratio Chasing to prove B₁B₂:B₁B₂ = B₁P:B₂R:\n| Premise A₁B₁:A₁C₁ = B₁P:A₂C₁ gives a linear equation with coefficients {PB1²: 1, A1B1²: -1, A1C1²: 1, C1A2²: -1}\n| Premise A₂C₁:A₂C₂ = B₂R:B₂C₂ gives a linear equation with coefficients {RB2²: 1, C1A2²: -1, A2C2²: 1, B2C2²: -1}\n| Then {PB1²: 1, A1B1²: -1, A1C1²: 1, C1A2²: -1} + -1 x {RB2²: 1, C1A2²: -1, A2C2²: 1, B2C2²: -1}\n|    = {PB1²: 1, A1B1²: -1, A1C1²: 1, RB2²: -1, A2C2²: -1, B2C2²: 1}\n| Premise A₁B₁:A₁C₁ = 1/2 gives a linear equation with coefficients {A1B1²: 1, A1C1²: -1}\n| Then {PB1²: 1, A1B1²: -1, A1C1²: 1, RB2²: -1, A2C2²: -1, B2C2²: 1} + 1 x {A1B1²: 1, A1C1²: -1}\n|    = {PB1²: 1, RB2²: -1, A2C2²: -1, B2C2²: 1}\n| Premise A₂C₂:B₂C₂ = 2/1 gives a linear equation with coefficients {A2C2²: 1, B2C2²: -1}\n| Then {PB1²: 1, RB2²: -1, A2C2²: -1, B2C2²: 1} + 1 x {A2C2²: 1, B2C2²: -1}\n|    = {PB1²: 1, RB2²: -1}\nWe are left with a linear equation with coefficients {PB1²: 1, RB2²: -1} that gives B₁B₂:B₁B₂ = B₁P:B₂R\n\n\n\n030. | Angle Chasing to prove ∠(B₁Q,B₁R) = ∠(B₂Q,B₂P):\n| Premise ∠(A₁B₁,B₁P) = ∠(A₁C₁,A₂C₁) gives a linear equation with coefficients {PB1: -1, A1B1: 1, A1C1: -1, C1A2: 1}\n| Premise ∠(A₂C₁,C₁C₂) = ∠(B₂R,C₂R) gives a linear equation with coefficients {RB2: 1, RC2: -1, C1A2: -1, C1C2: 1}\n| Then {PB1: -1, A1B1: 1, A1C1: -1, C1A2: 1} + 1 x {RB2: 1, RC2: -1, C1A2: -1, C1C2: 1}\n|    = {PB1: -1, A1B1: 1, A1C1: -1, RB2: 1, RC2: -1, C1C2: 1}\n| Premise ∠(B₁P,B₂P) = ∠(B₂R,B₁R) gives a linear equation with coefficients {PB1: -1, PB2: 1, RB1: -1, RB2: 1}\n| Then {PB1: -1, A1B1: 1, A1C1: -1, RB2: 1, RC2: -1, C1C2: 1} + -1 x {PB1: -1, PB2: 1, RB1: -1, RB2: 1}\n|    = {A1B1: 1, A1C1: -1, RC2: -1, C1C2: 1, PB2: -1, RB1: 1}\n| Premise A₁C₁ ∥ A₁B₁ gives a linear equation with coefficients {A1B1: 1, A1C1: -1}\n| Then {A1B1: 1, A1C1: -1, RC2: -1, C1C2: 1, PB2: -1, RB1: 1} + -1 x {A1B1: 1, A1C1: -1}\n|    = {RC2: -1, C1C2: 1, PB2: -1, RB1: 1}\n| Premise B₁Q ∥ B₂Q gives a linear equation with coefficients {QB1: 1, QB2: -1}\n| Then {RC2: -1, C1C2: 1, PB2: -1, RB1: 1} + -1 x {QB1: 1, QB2: -1}\n|    = {RC2: -1, C1C2: 1, PB2: -1, RB1: 1, QB1: -1, QB2: 1}\n| Premise C₁C₂ ∥ C₁R gives a linear equation with coefficients {RC1: 1, C1C2: -1}\n| Then {RC2: -1, C1C2: 1, PB2: -1, RB1: 1, QB1: -1, QB2: 1} + 1 x {RC1: 1, C1C2: -1}\n|    = {RC2: -1, PB2: -1, RB1: 1, QB1: -1, QB2: 1, RC1: 1}\n| Premise C₁R ∥ C₂R gives a linear equation with coefficients {RC1: 1, RC2: -1}\n| Then {RC2: -1, PB2: -1, RB1: 1, QB1: -1, QB2: 1, RC1: 1} + -1 x {RC1: 1, RC2: -1}\n|    = {PB2: -1, RB1: 1, QB1: -1, QB2: 1}\nWe are left with a linear equation with coefficients {PB2: -1, RB1: 1, QB1: -1, QB2: 1} that gives ∠(B₁Q,B₁R) = ∠(B₂Q,B₂P)\n\n\n\n034. | Ratio Chasing to prove B₁Q:B₁R = B₂Q:B₂P:\n| Premise A₁B₁:A₁C₁ = B₁P:A₂C₁ gives a linear equation with coefficients {PB1²: 1, A1B1²: -1, A1C1²: 1, C1A2²: -1}\n| Premise A₂C₁:A₂C₂ = B₂R:B₂C₂ gives a linear equation with coefficients {RB2²: 1, C1A2²: -1, A2C2²: 1, B2C2²: -1}\n| Then {PB1²: 1, A1B1²: -1, A1C1²: 1, C1A2²: -1} + -1 x {RB2²: 1, C1A2²: -1, A2C2²: 1, B2C2²: -1}\n|    = {PB1²: 1, A1B1²: -1, A1C1²: 1, RB2²: -1, A2C2²: -1, B2C2²: 1}\n| Premise B₁P:B₂P = B₂R:B₁R gives a linear equation with coefficients {PB1²: 1, PB2²: -1, RB1²: 1, RB2²: -1}\n| Then {PB1²: 1, A1B1²: -1, A1C1²: 1, RB2²: -1, A2C2²: -1, B2C2²: 1} + -1 x {PB1²: 1, PB2²: -1, RB1²: 1, RB2²: -1}\n|    = {A1B1²: -1, A1C1²: 1, A2C2²: -1, B2C2²: 1, PB2²: 1, RB1²: -1}\n| Premise A₁B₁:A₁C₁ = 1/2 gives a linear equation with coefficients {A1B1²: 1, A1C1²: -1}\n| Then {A1B1²: -1, A1C1²: 1, A2C2²: -1, B2C2²: 1, PB2²: 1, RB1²: -1} + 1 x {A1B1²: 1, A1C1²: -1}\n|    = {A2C2²: -1, B2C2²: 1, PB2²: 1, RB1²: -1}\n| Premise A₂C₂:B₂C₂ = 2/1 gives a linear equation with coefficients {A2C2²: 1, B2C2²: -1}\n| Then {A2C2²: -1, B2C2²: 1, PB2²: 1, RB1²: -1} + 1 x {A2C2²: 1, B2C2²: -1}\n|    = {PB2²: 1, RB1²: -1}\n| Premise B₁B₂:B₁Q = 2/1 gives a linear equation with coefficients {QB1²: 1, B1B2²: -1}\n| Then {PB2²: 1, RB1²: -1} + 1 x {QB1²: 1, B1B2²: -1}\n|    = {PB2²: 1, RB1²: -1, QB1²: 1, B1B2²: -1}\n| Premise B₁B₂:B₂Q = 2/1 gives a linear equation with coefficients {QB2²: 1, B1B2²: -1}\n| Then {PB2²: 1, RB1²: -1, QB1²: 1, B1B2²: -1} + -1 x {QB2²: 1, B1B2²: -1}\n|    = {PB2²: 1, RB1²: -1, QB1²: 1, QB2²: -1}\nWe are left with a linear equation with coefficients {PB2²: 1, RB1²: -1, QB1²: 1, QB2²: -1} that gives B₁Q:B₁R = B₂Q:B₂P\n\n\n\n037. | Angle Chasing to prove QR ∥ PQ:\n| Premise ∠(B₁Q,QR) = ∠(B₂Q,PQ) gives a linear equation with coefficients {PQ: -1, QR: 1, QB1: -1, QB2: 1}\n| Premise B₁Q ∥ B₂Q gives a linear equation with coefficients {QB1: 1, QB2: -1}\n| Then {PQ: 1, QR: -1, QB1: 1, QB2: -1} + -1 x {QB1: 1, QB2: -1}\n|    = {PQ: 1, QR: -1}\nWe are left with a linear equation with coefficients {PQ: 1, QR: -1} that gives QR ∥ PQ\n\nEnd of proof.",
+    "wall_time": 3.035,
+    "peak_memory_mb": 186.4,
+    "cpu_time": 2.99,
+    "depth": 0,
+    "rules_fired": {
+      "r51": 6,
+      "r56": 5,
+      "AR:ratio": 4,
+      "r82": 7,
+      "AR:angle": 5,
+      "r62": 4,
+      "r52": 7,
+      "r28": 1
+    },
+    "rules_in_proof": {
+      "r56": 5,
+      "r82": 7,
+      "AR:angle": 5,
+      "r51": 6,
+      "AR:ratio": 4,
+      "r62": 4,
+      "r52": 7,
+      "r28": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.384
+  },
+  "ar_steps": [
+    {
+      "step": 4,
+      "label": "4",
+      "goal": "∠(A₁A₂,A₁C₁) = ∠(A₁P,A₁B₁)",
+      "premises": [
+        "A₁C₁ ∥ A₁B₁",
+        "A₁P ∥ A₁A₂"
+      ],
+      "premise_labels": [
+        "1",
+        "3"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 7,
+      "label": "7",
+      "goal": "A₁A₂:A₁C₁ = A₁P:A₁B₁",
+      "premises": [
+        "A₁A₂:A₁P = 2/1",
+        "A₁B₁:A₁C₁ = 1/2"
+      ],
+      "premise_labels": [
+        "5",
+        "6"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1"
+      }
+    },
+    {
+      "step": 16,
+      "label": "16",
+      "goal": "∠(A₂C₂,C₁C₂) = ∠(B₂C₂,C₂R)",
+      "premises": [
+        "A₂B₂ ∥ A₂C₂",
+        "A₂B₂ ∥ B₂C₂",
+        "C₁C₂ ∥ C₁R",
+        "C₁R ∥ C₂R"
+      ],
+      "premise_labels": [
+        "11",
+        "12",
+        "14",
+        "15"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "-1",
+        "3": "-1"
+      }
+    },
+    {
+      "step": 19,
+      "label": "19",
+      "goal": "A₂C₂:B₂C₂ = C₁C₂:C₂R",
+      "premises": [
+        "A₂C₂:B₂C₂ = 2/1",
+        "C₁C₂:C₂R = 2/1"
+      ],
+      "premise_labels": [
+        "17",
+        "18"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 22,
+      "label": "22",
+      "goal": "∠(B₁B₂,B₁P) = ∠(B₁B₂,B₂R)",
+      "premises": [
+        "∠(A₁B₁,B₁P) = ∠(A₁C₁,A₂C₁)",
+        "∠(A₂C₁,C₁C₂) = ∠(B₂R,C₂R)",
+        "A₁C₁ ∥ A₁B₁",
+        "C₁C₂ ∥ C₁R",
+        "C₁R ∥ C₂R"
+      ],
+      "premise_labels": [
+        "9",
+        "21",
+        "1",
+        "14",
+        "15"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1",
+        "2": "1",
+        "3": "-1",
+        "4": "-1"
+      }
+    },
+    {
+      "step": 25,
+      "label": "25",
+      "goal": "B₁B₂:B₁B₂ = B₁P:B₂R",
+      "premises": [
+        "A₁B₁:A₁C₁ = B₁P:A₂C₁",
+        "A₂C₁:A₂C₂ = B₂R:B₂C₂",
+        "A₁B₁:A₁C₁ = 1/2",
+        "A₂C₂:B₂C₂ = 2/1"
+      ],
+      "premise_labels": [
+        "23",
+        "24",
+        "6",
+        "17"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1",
+        "2": "-1",
+        "3": "-1"
+      }
+    },
+    {
+      "step": 30,
+      "label": "30",
+      "goal": "∠(B₁Q,B₁R) = ∠(B₂Q,B₂P)",
+      "premises": [
+        "∠(A₁B₁,B₁P) = ∠(A₁C₁,A₂C₁)",
+        "∠(A₂C₁,C₁C₂) = ∠(B₂R,C₂R)",
+        "∠(B₁P,B₂P) = ∠(B₂R,B₁R)",
+        "A₁C₁ ∥ A₁B₁",
+        "B₁Q ∥ B₂Q",
+        "C₁C₂ ∥ C₁R",
+        "C₁R ∥ C₂R"
+      ],
+      "premise_labels": [
+        "9",
+        "21",
+        "27",
+        "1",
+        "29",
+        "14",
+        "15"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "-1",
+        "3": "-1",
+        "4": "1",
+        "5": "1",
+        "6": "1"
+      }
+    },
+    {
+      "step": 34,
+      "label": "34",
+      "goal": "B₁Q:B₁R = B₂Q:B₂P",
+      "premises": [
+        "A₁B₁:A₁C₁ = B₁P:A₂C₁",
+        "A₂C₁:A₂C₂ = B₂R:B₂C₂",
+        "B₁P:B₂P = B₂R:B₁R",
+        "A₁B₁:A₁C₁ = 1/2",
+        "A₂C₂:B₂C₂ = 2/1",
+        "B₁B₂:B₁Q = 2/1",
+        "B₁B₂:B₂Q = 2/1"
+      ],
+      "premise_labels": [
+        "23",
+        "24",
+        "31",
+        "6",
+        "17",
+        "32",
+        "33"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "-1",
+        "3": "1",
+        "4": "1",
+        "5": "-1",
+        "6": "1"
+      }
+    },
+    {
+      "step": 37,
+      "label": "37",
+      "goal": "QR ∥ PQ",
+      "premises": [
+        "∠(B₁Q,QR) = ∠(B₂Q,PQ)",
+        "B₁Q ∥ B₂Q"
+      ],
+      "premise_labels": [
+        "36",
+        "29"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1"
+      }
+    }
+  ]
+}

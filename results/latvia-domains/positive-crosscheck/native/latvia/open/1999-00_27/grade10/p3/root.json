@@ -1,0 +1,287 @@
+{
+  "inputs": {
+    "name": "latvia/open/1999-00_27/grade10/p3",
+    "arm": "root",
+    "formalization_sha256": "6418c8ea31c7b43bd5599180d81bc793fcd520812dd80094dbcffbf8a90fec66",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(1.2510, -1.1853)\n- B(2.2391, 0.6277)\n- C(-3.2284, 3.1681)\n- D(2.2800, 1.1888)\n- E(1.8366, 0.2346)\n- M(1.5438, -0.4754)\n- P(-0.4946, 1.8979)\n- Q(-0.9887, 0.9914)\n- R(1.7451, -0.2788)\n\n## Assumptions:\n\n[C0] : ABCD are cyclic\n[C1] : Q is the midpoint of AC\n[C2] : P is the midpoint of BC\n[C3] : R is the midpoint of AB\n[C4] : M is the midpoint of AE\n[C5] : BE = BD\n[C6] : CD = CE\n\n## Numerical checks\n\n[N0] : ▲ABC has the same orientation as ▲CQP\n[N1] : A ≠ C\n[N2] : A ≠ Q\n[N3] : C ≠ Q\n[N4] : B ≠ C\n[N5] : B ≠ P\n[N6] : C ≠ P\n[N7] : ▲ABC has the same orientation as ▲BPR\n[N8] : A ≠ B\n[N9] : A ≠ R\n[N10] : B ≠ R\n[N11] : ▲ABE has the same orientation as ▲ARM\n[N12] : A ≠ E\n[N13] : A ≠ M\n[N14] : E ≠ M\n[N15] : ▲ACE has the same orientation as ▲AQM\n[N16] : ▲BDE has the same orientation as ▲BDE\n[N17] : ▲CDE has the same orientation as ▲CDE\n[N18] : M, Q, R are not collinear\n\n\n# Goals\n\nMPQR are cyclic : Proved [43]\n\n\n# Proof:\n\n000. | ABCD are cyclic [C0] =(r03 Arc determines internal angles)> ∠(AB,AD) = ∠(BC,CD) [0]\n001. | Q is the midpoint of AC [C1] =(r56 Properties of midpoint (coll))> A, C, Q are collinear [1]\n002. | A, C, Q are collinear [1], A ≠ C [N1], A ≠ Q [N2], C ≠ Q [N3] =(r82 Parallel from collinear)> AC ∥ AQ [2]\n003. | A, C, Q are collinear [1], A ≠ C [N1], A ≠ Q [N2], C ≠ Q [N3] =(r82 Parallel from collinear)> AQ ∥ CQ [3]\n004. | P is the midpoint of BC [C2] =(r56 Properties of midpoint (coll))> B, C, P are collinear [4]\n005. | B, C, P are collinear [4], B ≠ C [N4], B ≠ P [N5], C ≠ P [N6] =(r82 Parallel from collinear)> BC ∥ BP [5]\n006. | B, C, P are collinear [4], B ≠ C [N4], B ≠ P [N5], C ≠ P [N6] =(r82 Parallel from collinear)> CP ∥ BP [6]\n007. | AC ∥ AQ [2], AQ ∥ CQ [3], BC ∥ BP [5], CP ∥ BP [6] =(AR Deduction)> ∠(AC,BC) = ∠(CQ,CP) [7]\n008. | Q is the midpoint of AC [C1] =(r51 Midpoint splits in two)> AC:CQ = 2/1 [8]\n009. | P is the midpoint of BC [C2] =(r51 Midpoint splits in two)> BC:CP = 2/1 [9]\n010. | AC:CQ = 2/1 [8], BC:CP = 2/1 [9] =(AR Deduction)> AC:BC = CQ:CP [10]\n011. | ∠(AC,BC) = ∠(CQ,CP) [7], AC:BC = CQ:CP [10], ▲ABC has the same orientation as ▲CQP [N0] =(r62 SAS Similarity of triangles (Direct))> ▲ABC ≅ ▲QPC [11]\n012. | ▲ABC has the same orientation as ▲CQP [N0], ▲ABC ≅ ▲QPC [11] =(r52 Properties of similar triangles (Direct))> ∠(AB,BC) = ∠(PQ,CP) [12]\n013. | ABCD are cyclic [C0] =(r03 Arc determines internal angles)> ∠(AC,AD) = ∠(BC,BD) [13]\n014. | R is the midpoint of AB [C3] =(r56 Properties of midpoint (coll))> A, B, R are collinear [14]\n015. | A, B, R are collinear [14], A ≠ B [N8], A ≠ R [N9], B ≠ R [N10] =(r82 Parallel from collinear)> AB ∥ AR [15]\n016. | A, B, R are collinear [14], A ≠ B [N8], A ≠ R [N9], B ≠ R [N10] =(r82 Parallel from collinear)> BR ∥ AR [16]\n017. | AB ∥ AR [15], BC ∥ BP [5], BR ∥ AR [16] =(AR Deduction)> ∠(AB,BC) = ∠(BR,BP) [17]\n018. | R is the midpoint of AB [C3] =(r51 Midpoint splits in two)> AB:BR = 2/1 [18]\n019. | P is the midpoint of BC [C2] =(r51 Midpoint splits in two)> BC:BP = 2/1 [19]\n020. | AB:BR = 2/1 [18], BC:BP = 2/1 [19] =(AR Deduction)> AB:BC = BR:BP [20]\n021. | ∠(AB,BC) = ∠(BR,BP) [17], AB:BC = BR:BP [20], ▲ABC has the same orientation as ▲BPR [N7] =(r62 SAS Similarity of triangles (Direct))> ▲ABC ≅ ▲RBP [21]\n022. | ▲ABC has the same orientation as ▲BPR [N7], ▲ABC ≅ ▲RBP [21] =(r52 Properties of similar triangles (Direct))> ∠(AC,BC) = ∠(PR,BP) [22]\n023. | M is the midpoint of AE [C4] =(r56 Properties of midpoint (coll))> A, E, M are collinear [23]\n024. | A, E, M are collinear [23], A ≠ E [N12], A ≠ M [N13], E ≠ M [N14] =(r82 Parallel from collinear)> AM ∥ AE [24]\n025. | AB ∥ AR [15], AM ∥ AE [24] =(AR Deduction)> ∠(AB,AE) = ∠(AR,AM) [25]\n026. | R is the midpoint of AB [C3] =(r51 Midpoint splits in two)> AB:AR = 2/1 [26]\n027. | M is the midpoint of AE [C4] =(r51 Midpoint splits in two)> AE:AM = 2/1 [27]\n028. | AB:AR = 2/1 [26], AE:AM = 2/1 [27] =(AR Deduction)> AB:AE = AR:AM [28]\n029. | ∠(AB,AE) = ∠(AR,AM) [25], AB:AE = AR:AM [28], ▲ABE has the same orientation as ▲ARM [N11] =(r62 SAS Similarity of triangles (Direct))> ▲ABE ≅ ▲ARM [29]\n030. | ▲ABE has the same orientation as ▲ARM [N11], ▲ABE ≅ ▲ARM [29] =(r52 Properties of similar triangles (Direct))> ∠(AE,BE) = ∠(AM,MR) [30]\n031. | AC ∥ AQ [2], AM ∥ AE [24] =(AR Deduction)> ∠(AC,AE) = ∠(AQ,AM) [31]\n032. | Q is the midpoint of AC [C1] =(r51 Midpoint splits in two)> AC:AQ = 2/1 [32]\n033. | AC:AQ = 2/1 [32], AE:AM = 2/1 [27] =(AR Deduction)> AC:AE = AQ:AM [33]\n034. | ∠(AC,AE) = ∠(AQ,AM) [31], AC:AE = AQ:AM [33], ▲ACE has the same orientation as ▲AQM [N15] =(r62 SAS Similarity of triangles (Direct))> ▲ACE ≅ ▲AQM [34]\n035. | ▲ACE has the same orientation as ▲AQM [N15], ▲ACE ≅ ▲AQM [34] =(r52 Properties of similar triangles (Direct))> ∠(AE,CE) = ∠(AM,MQ) [35]\n036. | BE = BD [C5] =(AR Deduction)> BD:BE = BE:BD [36]\n037. | ∠(BD,BE) = ∠(BD,BE) [T0], BD:BE = BE:BD [36], ▲BDE has the same orientation as ▲BDE [N16] =(r63 SAS Similarity of triangles (Reverse))> ▲BDE ≅ ▲BED [37]\n038. | ▲BDE has the same orientation as ▲BDE [N16], ▲BDE ≅ ▲BED [37] =(r53 Properties of similar triangles (Reverse))> ∠(BD,DE) = ∠(DE,BE) [38]\n039. | CD = CE [C6] =(AR Deduction)> CD:CE = CE:CD [39]\n040. | ∠(CD,CE) = ∠(CD,CE) [T1], CD:CE = CE:CD [39], ▲CDE has the same orientation as ▲CDE [N17] =(r63 SAS Similarity of triangles (Reverse))> ▲CDE ≅ ▲CED [40]\n041. | ▲CDE has the same orientation as ▲CDE [N17], ▲CDE ≅ ▲CED [40] =(r53 Properties of similar triangles (Reverse))> ∠(CD,DE) = ∠(DE,CE) [41]\n042. | ∠(AB,AD) = ∠(BC,CD) [0], ∠(AB,BC) = ∠(PQ,CP) [12], ∠(AC,AD) = ∠(BC,BD) [13], ∠(AC,BC) = ∠(PR,BP) [22], ∠(AE,BE) = ∠(AM,MR) [30], ∠(AE,CE) = ∠(AM,MQ) [35], ∠(BD,DE) = ∠(DE,BE) [38], ∠(CD,DE) = ∠(DE,CE) [41], CP ∥ BP [6] =(AR Deduction)> ∠(MQ,MR) = ∠(PQ,PR) [42]\n043. | ∠(MQ,MR) = ∠(PQ,PR) [42], M, Q, R are not collinear [N18] =(r04 Congruent angles are in a cyclic)> MPQR are cyclic [43]\n\n\n# Appendix: AR deductions:\n\n\n\n007. | Angle Chasing to prove ∠(AC,BC) = ∠(CQ,CP):\n| Premise AC ∥ AQ gives a linear equation with coefficients {AC: 1, AQ: -1}\n| Premise AQ ∥ CQ gives a linear equation with coefficients {AQ: 1, CQ: -1}\n| Then {AC: -1, AQ: 1} + -1 x {AQ: 1, CQ: -1}\n|    = {AC: -1, CQ: 1}\n| Premise BC ∥ BP gives a linear equation with coefficients {BC: 1, BP: -1}\n| Then {AC: -1, CQ: 1} + 1 x {BC: 1, BP: -1}\n|    = {AC: -1, CQ: 1, BC: 1, BP: -1}\n| Premise CP ∥ BP gives a linear equation with coefficients {BP: 1, CP: -1}\n| Then {AC: -1, CQ: 1, BC: 1, BP: -1} + 1 x {BP: 1, CP: -1}\n|    = {AC: -1, CQ: 1, BC: 1, CP: -1}\nWe are left with a linear equation with coefficients {AC: -1, CQ: 1, BC: 1, CP: -1} that gives ∠(AC,BC) = ∠(CQ,CP)\n\n\n\n010. | Ratio Chasing to prove AC:BC = CQ:CP:\n| Premise AC:CQ = 2/1 gives a linear equation with coefficients {AC²: 1, CQ²: -1}\n| Premise BC:CP = 2/1 gives a linear equation with coefficients {BC²: 1, CP²: -1}\n| Then {AC²: 1, CQ²: -1} + -1 x {BC²: 1, CP²: -1}\n|    = {AC²: 1, CQ²: -1, BC²: -1, CP²: 1}\nWe are left with a linear equation with coefficients {AC²: 1, CQ²: -1, BC²: -1, CP²: 1} that gives AC:BC = CQ:CP\n\n\n\n017. | Angle Chasing to prove ∠(AB,BC) = ∠(BR,BP):\n| Premise AB ∥ AR gives a linear equation with coefficients {AB: 1, AR: -1}\n| Premise BC ∥ BP gives a linear equation with coefficients {BC: 1, BP: -1}\n| Then {AB: -1, AR: 1} + 1 x {BC: 1, BP: -1}\n|    = {AB: -1, AR: 1, BC: 1, BP: -1}\n| Premise BR ∥ AR gives a linear equation with coefficients {AR: 1, BR: -1}\n| Then {AB: -1, AR: 1, BC: 1, BP: -1} + -1 x {AR: 1, BR: -1}\n|    = {AB: -1, BC: 1, BP: -1, BR: 1}\nWe are left with a linear equation with coefficients {AB: -1, BC: 1, BP: -1, BR: 1} that gives ∠(AB,BC) = ∠(BR,BP)\n\n\n\n020. | Ratio Chasing to prove AB:BC = BR:BP:\n| Premise AB:BR = 2/1 gives a linear equation with coefficients {AB²: 1, BR²: -1}\n| Premise BC:BP = 2/1 gives a linear equation with coefficients {BC²: 1, BP²: -1}\n| Then {AB²: 1, BR²: -1} + -1 x {BC²: 1, BP²: -1}\n|    = {AB²: 1, BR²: -1, BC²: -1, BP²: 1}\nWe are left with a linear equation with coefficients {AB²: 1, BR²: -1, BC²: -1, BP²: 1} that gives AB:BC = BR:BP\n\n\n\n025. | Angle Chasing to prove ∠(AB,AE) = ∠(AR,AM):\n| Premise AB ∥ AR gives a linear equation with coefficients {AB: 1, AR: -1}\n| Premise AM ∥ AE gives a linear equation with coefficients {AE: 1, AM: -1}\n| Then {AB: -1, AR: 1} + 1 x {AE: 1, AM: -1}\n|    = {AB: -1, AR: 1, AE: 1, AM: -1}\nWe are left with a linear equation with coefficients {AB: -1, AR: 1, AE: 1, AM: -1} that gives ∠(AB,AE) = ∠(AR,AM)\n\n\n\n028. | Ratio Chasing to prove AB:AE = AR:AM:\n| Premise AB:AR = 2/1 gives a linear equation with coefficients {AB²: 1, AR²: -1}\n| Premise AE:AM = 2/1 gives a linear equation with coefficients {AE²: 1, AM²: -1}\n| Then {AB²: 1, AR²: -1} + -1 x {AE²: 1, AM²: -1}\n|    = {AB²: 1, AR²: -1, AE²: -1, AM²: 1}\nWe are left with a linear equation with coefficients {AB²: 1, AR²: -1, AE²: -1, AM²: 1} that gives AB:AE = AR:AM\n\n\n\n031. | Angle Chasing to prove ∠(AC,AE) = ∠(AQ,AM):\n| Premise AC ∥ AQ gives a linear equation with coefficients {AC: 1, AQ: -1}\n| Premise AM ∥ AE gives a linear equation with coefficients {AE: 1, AM: -1}\n| Then {AC: -1, AQ: 1} + 1 x {AE: 1, AM: -1}\n|    = {AC: -1, AQ: 1, AE: 1, AM: -1}\nWe are left with a linear equation with coefficients {AC: -1, AQ: 1, AE: 1, AM: -1} that gives ∠(AC,AE) = ∠(AQ,AM)\n\n\n\n033. | Ratio Chasing to prove AC:AE = AQ:AM:\n| Premise AC:AQ = 2/1 gives a linear equation with coefficients {AC²: 1, AQ²: -1}\n| Premise AE:AM = 2/1 gives a linear equation with coefficients {AE²: 1, AM²: -1}\n| Then {AC²: 1, AQ²: -1} + -1 x {AE²: 1, AM²: -1}\n|    = {AC²: 1, AQ²: -1, AE²: -1, AM²: 1}\nWe are left with a linear equation with coefficients {AC²: 1, AQ²: -1, AE²: -1, AM²: 1} that gives AC:AE = AQ:AM\n\n\n\n036. | Ratio Chasing to prove BD:BE = BE:BD:\n| Premise BE = BD gives a linear equation with coefficients {BD²: 1, BE²: -1}\nWe are left with a linear equation with coefficients {BD²: 2, BE²: -2} that gives BD:BE = BE:BD\n\n\n\n039. | Ratio Chasing to prove CD:CE = CE:CD:\n| Premise CD = CE gives a linear equation with coefficients {CD²: 1, CE²: -1}\nWe are left with a linear equation with coefficients {CD²: 2, CE²: -2} that gives CD:CE = CE:CD\n\n\n\n042. | Angle Chasing to prove ∠(MQ,MR) = ∠(PQ,PR):\n| Premise ∠(AB,AD) = ∠(BC,CD) gives a linear equation with coefficients {AB: -1, AD: 1, BC: 1, CD: -1}\n| Premise ∠(AB,BC) = ∠(PQ,CP) gives a linear equation with coefficients {AB: -1, BC: 1, CP: -1, PQ: 1}\n| Then {AB: 1, AD: -1, BC: -1, CD: 1} + 1 x {AB: -1, BC: 1, CP: -1, PQ: 1}\n|    = {AD: -1, CD: 1, CP: -1, PQ: 1}\n| Premise ∠(AC,AD) = ∠(BC,BD) gives a linear equation with coefficients {AC: -1, AD: 1, BC: 1, BD: -1}\n| Then {AD: -1, CD: 1, CP: -1, PQ: 1} + 1 x {AC: -1, AD: 1, BC: 1, BD: -1}\n|    = {BC: 1, CD: 1, CP: -1, PQ: 1, AC: -1, BD: -1}\n| Premise ∠(AC,BC) = ∠(PR,BP) gives a linear equation with coefficients {AC: -1, BC: 1, BP: -1, PR: 1}\n| Then {BC: 1, CD: 1, CP: -1, PQ: 1, AC: -1, BD: -1} + -1 x {AC: -1, BC: 1, BP: -1, PR: 1}\n|    = {CD: 1, CP: -1, PQ: 1, BD: -1, BP: 1, PR: -1}\n| Premise ∠(AE,BE) = ∠(AM,MR) gives a linear equation with coefficients {AE: -1, AM: 1, BE: 1, MR: -1}\n| Then {CD: 1, CP: -1, PQ: 1, BD: -1, BP: 1, PR: -1} + -1 x {AE: -1, AM: 1, BE: 1, MR: -1}\n|    = {CD: 1, CP: -1, PQ: 1, BD: -1, BP: 1, PR: -1, AE: 1, AM: -1, BE: -1, MR: 1}\n| Premise ∠(AE,CE) = ∠(AM,MQ) gives a linear equation with coefficients {AE: -1, AM: 1, CE: 1, MQ: -1}\n| Then {CD: 1, CP: -1, PQ: 1, BD: -1, BP: 1, PR: -1, AE: 1, AM: -1, BE: -1, MR: 1} + 1 x {AE: -1, AM: 1, CE: 1, MQ: -1}\n|    = {CD: 1, CP: -1, PQ: 1, BD: -1, BP: 1, PR: -1, BE: -1, MR: 1, CE: 1, MQ: -1}\n| Premise ∠(BD,DE) = ∠(DE,BE) gives a linear equation with coefficients {BD: -1, BE: -1, DE: 2}\n| Then {CD: 1, CP: -1, PQ: 1, BD: -1, BP: 1, PR: -1, BE: -1, MR: 1, CE: 1, MQ: -1} + -1 x {BD: -1, BE: -1, DE: 2}\n|    = {CD: 1, CP: -1, PQ: 1, BP: 1, PR: -1, MR: 1, CE: 1, MQ: -1, DE: -2}\n| Premise ∠(CD,DE) = ∠(DE,CE) gives a linear equation with coefficients {CD: -1, CE: -1, DE: 2}\n| Then {CD: 1, CP: -1, PQ: 1, BP: 1, PR: -1, MR: 1, CE: 1, MQ: -1, DE: -2} + 1 x {CD: -1, CE: -1, DE: 2}\n|    = {CP: -1, PQ: 1, BP: 1, PR: -1, MR: 1, MQ: -1}\n| Premise CP ∥ BP gives a linear equation with coefficients {BP: 1, CP: -1}\n| Then {CP: -1, PQ: 1, BP: 1, PR: -1, MR: 1, MQ: -1} + -1 x {BP: 1, CP: -1}\n|    = {PQ: 1, PR: -1, MR: 1, MQ: -1}\nWe are left with a linear equation with coefficients {PQ: 1, PR: -1, MR: 1, MQ: -1} that gives ∠(MQ,MR) = ∠(PQ,PR)\n\nEnd of proof.",
+    "wall_time": 3.039,
+    "peak_memory_mb": 185.4,
+    "cpu_time": 2.98,
+    "depth": 0,
+    "rules_fired": {
+      "AR:ratio": 6,
+      "r63": 2,
+      "r53": 2,
+      "r51": 7,
+      "r56": 4,
+      "r03": 2,
+      "r82": 7,
+      "AR:angle": 5,
+      "r62": 4,
+      "r52": 4,
+      "r04": 1
+    },
+    "rules_in_proof": {
+      "r03": 2,
+      "r56": 4,
+      "r82": 7,
+      "AR:angle": 5,
+      "r51": 7,
+      "AR:ratio": 6,
+      "r62": 4,
+      "r52": 4,
+      "r63": 2,
+      "r53": 2,
+      "r04": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.405
+  },
+  "ar_steps": [
+    {
+      "step": 7,
+      "label": "7",
+      "goal": "∠(AC,BC) = ∠(CQ,CP)",
+      "premises": [
+        "AC ∥ AQ",
+        "AQ ∥ CQ",
+        "BC ∥ BP",
+        "CP ∥ BP"
+      ],
+      "premise_labels": [
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1",
+        "2": "-1",
+        "3": "1"
+      }
+    },
+    {
+      "step": 10,
+      "label": "10",
+      "goal": "AC:BC = CQ:CP",
+      "premises": [
+        "AC:CQ = 2/1",
+        "BC:CP = 2/1"
+      ],
+      "premise_labels": [
+        "8",
+        "9"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 17,
+      "label": "17",
+      "goal": "∠(AB,BC) = ∠(BR,BP)",
+      "premises": [
+        "AB ∥ AR",
+        "BC ∥ BP",
+        "BR ∥ AR"
+      ],
+      "premise_labels": [
+        "15",
+        "5",
+        "16"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1",
+        "2": "-1"
+      }
+    },
+    {
+      "step": 20,
+      "label": "20",
+      "goal": "AB:BC = BR:BP",
+      "premises": [
+        "AB:BR = 2/1",
+        "BC:BP = 2/1"
+      ],
+      "premise_labels": [
+        "18",
+        "19"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 25,
+      "label": "25",
+      "goal": "∠(AB,AE) = ∠(AR,AM)",
+      "premises": [
+        "AB ∥ AR",
+        "AM ∥ AE"
+      ],
+      "premise_labels": [
+        "15",
+        "24"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1"
+      }
+    },
+    {
+      "step": 28,
+      "label": "28",
+      "goal": "AB:AE = AR:AM",
+      "premises": [
+        "AB:AR = 2/1",
+        "AE:AM = 2/1"
+      ],
+      "premise_labels": [
+        "26",
+        "27"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 31,
+      "label": "31",
+      "goal": "∠(AC,AE) = ∠(AQ,AM)",
+      "premises": [
+        "AC ∥ AQ",
+        "AM ∥ AE"
+      ],
+      "premise_labels": [
+        "2",
+        "24"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "1"
+      }
+    },
+    {
+      "step": 33,
+      "label": "33",
+      "goal": "AC:AE = AQ:AM",
+      "premises": [
+        "AC:AQ = 2/1",
+        "AE:AM = 2/1"
+      ],
+      "premise_labels": [
+        "32",
+        "27"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 36,
+      "label": "36",
+      "goal": "BD:BE = BE:BD",
+      "premises": [
+        "BE = BD"
+      ],
+      "premise_labels": [
+        "C5"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-2"
+      }
+    },
+    {
+      "step": 39,
+      "label": "39",
+      "goal": "CD:CE = CE:CD",
+      "premises": [
+        "CD = CE"
+      ],
+      "premise_labels": [
+        "C6"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "2"
+      }
+    },
+    {
+      "step": 42,
+      "label": "42",
+      "goal": "∠(MQ,MR) = ∠(PQ,PR)",
+      "premises": [
+        "∠(AB,AD) = ∠(BC,CD)",
+        "∠(AB,BC) = ∠(PQ,CP)",
+        "∠(AC,AD) = ∠(BC,BD)",
+        "∠(AC,BC) = ∠(PR,BP)",
+        "∠(AE,BE) = ∠(AM,MR)",
+        "∠(AE,CE) = ∠(AM,MQ)",
+        "∠(BD,DE) = ∠(DE,BE)",
+        "∠(CD,DE) = ∠(DE,CE)",
+        "CP ∥ BP"
+      ],
+      "premise_labels": [
+        "0",
+        "12",
+        "13",
+        "22",
+        "30",
+        "35",
+        "38",
+        "41",
+        "6"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "-1",
+        "1": "1",
+        "2": "1",
+        "3": "-1",
+        "4": "-1",
+        "5": "1",
+        "6": "-1",
+        "7": "1",
+        "8": "-1"
+      }
+    }
+  ]
+}

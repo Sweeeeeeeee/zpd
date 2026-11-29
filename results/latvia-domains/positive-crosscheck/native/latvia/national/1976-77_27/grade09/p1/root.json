@@ -1,0 +1,158 @@
+{
+  "inputs": {
+    "name": "latvia/national/1976-77_27/grade09/p1",
+    "arm": "root",
+    "formalization_sha256": "49b23a3f013603fb140dbf469e2b1480405ebd6675c7a8311ca9224fc24078a1",
+    "mode": "native",
+    "runtime": {
+      "cpu_affinity": [
+        7
+      ],
+      "python": "3.12.1",
+      "newclid": "3.0.1",
+      "py_yuclid": "3.0.0",
+      "yuclid_binary_sha256": "265f858fcc871353de9871ca14bddb2a16925a5dce24b3955d8ed4385d30c01a"
+    },
+    "protocol_sha256": "e5ace815398df98e1e6cfb7b6992a78e5f3bc4417b789d8756e920e19fde5cd2",
+    "algorithm_sha256": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "result": {
+    "solved": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(-0.1184, 1.3490)\n- B(-0.3897, 0.6476)\n- C(0.6053, -0.3744)\n- D(0.7559, 0.2139)\n- P(-0.0396, 0.8039)\n- Q(-0.1092, 0.7048)\n- R(0.4858, 0.0735)\n- S(0.5649, 0.1746)\n- W(-0.5211, 1.2907)\n- X(-0.1404, -0.5733)\n- Y(0.8628, -0.3057)\n- Z(0.5040, 1.4389)\n\n## Assumptions:\n\n[C0] : ∠(AB,AP) = ∠(AP,AD)\n[C1] : ∠(AB,BQ) = ∠(BQ,BC)\n[C2] : ∠(AD,DS) = ∠(DS,CD)\n[C3] : ∠(BC,CR) = ∠(CR,CD)\n[C4] : AP ⟂ AW\n[C5] : AP ⟂ AZ\n[C6] : BQ ⟂ BW\n[C7] : BQ ⟂ BX\n[C8] : CR ⟂ CX\n[C9] : CR ⟂ CY\n[C10] : DS ⟂ DY\n[C11] : DS ⟂ DZ\n\n## Numerical checks\n\n[N0] : A ≠ W\n[N1] : A ≠ Z\n[N2] : W ≠ Z\n[N3] : B ≠ W\n[N4] : B ≠ X\n[N5] : W ≠ X\n[N6] : C ≠ X\n[N7] : C ≠ Y\n[N8] : X ≠ Y\n[N9] : D ≠ Y\n[N10] : D ≠ Z\n[N11] : Y ≠ Z\n[N12] : W, X, Z are not collinear\n\n\n# Goals\n\nWXYZ are cyclic : Proved [13]\n\n\n# Proof:\n\n000. | AP ⟂ AW [C4], AP ⟂ AZ [C5] =(AR Deduction)> AZ ∥ AW [0]\n001. | AZ ∥ AW [0] =(r28 Overlapping parallels)> A, W, Z are collinear [1]\n002. | A, W, Z are collinear [1], A ≠ W [N0], A ≠ Z [N1], W ≠ Z [N2] =(r82 Parallel from collinear)> AW ∥ WZ [2]\n003. | BQ ⟂ BW [C6], BQ ⟂ BX [C7] =(AR Deduction)> BX ∥ BW [3]\n004. | BX ∥ BW [3] =(r28 Overlapping parallels)> B, W, X are collinear [4]\n005. | B, W, X are collinear [4], B ≠ W [N3], B ≠ X [N4], W ≠ X [N5] =(r82 Parallel from collinear)> WX ∥ BW [5]\n006. | CR ⟂ CX [C8], CR ⟂ CY [C9] =(AR Deduction)> CY ∥ CX [6]\n007. | CY ∥ CX [6] =(r28 Overlapping parallels)> C, X, Y are collinear [7]\n008. | C, X, Y are collinear [7], C ≠ X [N6], C ≠ Y [N7], X ≠ Y [N8] =(r82 Parallel from collinear)> XY ∥ CX [8]\n009. | DS ⟂ DY [C10], DS ⟂ DZ [C11] =(AR Deduction)> DZ ∥ DY [9]\n010. | DZ ∥ DY [9] =(r28 Overlapping parallels)> D, Y, Z are collinear [10]\n011. | D, Y, Z are collinear [10], D ≠ Y [N9], D ≠ Z [N10], Y ≠ Z [N11] =(r82 Parallel from collinear)> YZ ∥ DY [11]\n012. | ∠(AB,AP) = ∠(AP,AD) [C0], ∠(AB,BQ) = ∠(BQ,BC) [C1], ∠(AD,DS) = ∠(DS,CD) [C2], ∠(BC,CR) = ∠(CR,CD) [C3], AW ∥ WZ [2], WX ∥ BW [5], XY ∥ CX [8], YZ ∥ DY [11], AP ⟂ AW [C4], BQ ⟂ BW [C6], CR ⟂ CX [C8], DS ⟂ DY [C10] =(AR Deduction)> ∠(WX,WZ) = ∠(XY,YZ) [12]\n013. | ∠(WX,WZ) = ∠(XY,YZ) [12], W, X, Z are not collinear [N12] =(r04 Congruent angles are in a cyclic)> WXYZ are cyclic [13]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove AZ ∥ AW:\n| Premise AP ⟂ AW gives a linear equation with coefficients {AP: 1, AW: -1}\n| Premise AP ⟂ AZ gives a linear equation with coefficients {AP: 1, AZ: -1}\n| Then {AP: -1, AW: 1} + 1 x {AP: 1, AZ: -1}\n|    = {AW: 1, AZ: -1}\nWe are left with a linear equation with coefficients {AW: 1, AZ: -1} that gives AZ ∥ AW\n\n\n\n003. | Angle Chasing to prove BX ∥ BW:\n| Premise BQ ⟂ BW gives a linear equation with coefficients {BQ: 1, BW: -1}\n| Premise BQ ⟂ BX gives a linear equation with coefficients {BQ: 1, BX: -1}\n| Then {BQ: -1, BW: 1} + 1 x {BQ: 1, BX: -1}\n|    = {BW: 1, BX: -1}\nWe are left with a linear equation with coefficients {BW: 1, BX: -1} that gives BX ∥ BW\n\n\n\n006. | Angle Chasing to prove CY ∥ CX:\n| Premise CR ⟂ CX gives a linear equation with coefficients {CR: 1, CX: -1}\n| Premise CR ⟂ CY gives a linear equation with coefficients {CR: 1, CY: -1}\n| Then {CR: -1, CX: 1} + 1 x {CR: 1, CY: -1}\n|    = {CX: 1, CY: -1}\nWe are left with a linear equation with coefficients {CX: 1, CY: -1} that gives CY ∥ CX\n\n\n\n009. | Angle Chasing to prove DZ ∥ DY:\n| Premise DS ⟂ DY gives a linear equation with coefficients {DS: 1, DY: -1}\n| Premise DS ⟂ DZ gives a linear equation with coefficients {DS: 1, DZ: -1}\n| Then {DS: -1, DY: 1} + 1 x {DS: 1, DZ: -1}\n|    = {DY: 1, DZ: -1}\nWe are left with a linear equation with coefficients {DY: 1, DZ: -1} that gives DZ ∥ DY\n\n\n\n012. | Angle Chasing to prove ∠(WX,WZ) = ∠(XY,YZ):\n| Premise ∠(AB,AP) = ∠(AP,AD) gives a linear equation with coefficients {AB: -1, AD: -1, AP: 2}\n| Premise ∠(AB,BQ) = ∠(BQ,BC) gives a linear equation with coefficients {AB: -1, BC: -1, BQ: 2}\n| Then {AB: -1/2, AD: -1/2, AP: 1} + -1/2 x {AB: -1, BC: -1, BQ: 2}\n|    = {AD: -1/2, AP: 1, BC: 1/2, BQ: -1}\n| Premise ∠(AD,DS) = ∠(DS,CD) gives a linear equation with coefficients {AD: -1, CD: -1, DS: 2}\n| Then {AD: -1/2, AP: 1, BC: 1/2, BQ: -1} + -1/2 x {AD: -1, CD: -1, DS: 2}\n|    = {AP: 1, BC: 1/2, BQ: -1, CD: 1/2, DS: -1}\n| Premise ∠(BC,CR) = ∠(CR,CD) gives a linear equation with coefficients {BC: -1, CD: -1, CR: 2}\n| Then {AP: 1, BC: 1/2, BQ: -1, CD: 1/2, DS: -1} + 1/2 x {BC: -1, CD: -1, CR: 2}\n|    = {AP: 1, BQ: -1, DS: -1, CR: 1}\n| Premise AW ∥ WZ gives a linear equation with coefficients {AW: 1, WZ: -1}\n| Then {AP: 1, BQ: -1, DS: -1, CR: 1} + -1 x {AW: 1, WZ: -1}\n|    = {AP: 1, BQ: -1, DS: -1, CR: 1, AW: -1, WZ: 1}\n| Premise WX ∥ BW gives a linear equation with coefficients {BW: 1, WX: -1}\n| Then {AP: 1, BQ: -1, DS: -1, CR: 1, AW: -1, WZ: 1} + 1 x {BW: 1, WX: -1}\n|    = {AP: 1, BQ: -1, DS: -1, CR: 1, AW: -1, WZ: 1, BW: 1, WX: -1}\n| Premise XY ∥ CX gives a linear equation with coefficients {CX: 1, XY: -1}\n| Then {AP: 1, BQ: -1, DS: -1, CR: 1, AW: -1, WZ: 1, BW: 1, WX: -1} + -1 x {CX: 1, XY: -1}\n|    = {AP: 1, BQ: -1, DS: -1, CR: 1, AW: -1, WZ: 1, BW: 1, WX: -1, CX: -1, XY: 1}\n| Premise YZ ∥ DY gives a linear equation with coefficients {DY: 1, YZ: -1}\n| Then {AP: 1, BQ: -1, DS: -1, CR: 1, AW: -1, WZ: 1, BW: 1, WX: -1, CX: -1, XY: 1} + 1 x {DY: 1, YZ: -1}\n|    = {AP: 1, BQ: -1, DS: -1, CR: 1, AW: -1, WZ: 1, BW: 1, WX: -1, CX: -1, XY: 1, DY: 1, YZ: -1}\n| Premise AP ⟂ AW gives a linear equation with coefficients {AP: 1, AW: -1}\n| Then {AP: 1, BQ: -1, DS: -1, CR: 1, AW: -1, WZ: 1, BW: 1, WX: -1, CX: -1, XY: 1, DY: 1, YZ: -1} + -1 x {AP: 1, AW: -1}\n|    = {BQ: -1, DS: -1, CR: 1, WZ: 1, BW: 1, WX: -1, CX: -1, XY: 1, DY: 1, YZ: -1}\n| Premise BQ ⟂ BW gives a linear equation with coefficients {BQ: 1, BW: -1}\n| Then {BQ: -1, DS: -1, CR: 1, WZ: 1, BW: 1, WX: -1, CX: -1, XY: 1, DY: 1, YZ: -1} + 1 x {BQ: 1, BW: -1}\n|    = {DS: -1, CR: 1, WZ: 1, WX: -1, CX: -1, XY: 1, DY: 1, YZ: -1}\n| Premise CR ⟂ CX gives a linear equation with coefficients {CR: 1, CX: -1}\n| Then {DS: -1, CR: 1, WZ: 1, WX: -1, CX: -1, XY: 1, DY: 1, YZ: -1} + -1 x {CR: 1, CX: -1}\n|    = {DS: -1, WZ: 1, WX: -1, XY: 1, DY: 1, YZ: -1}\n| Premise DS ⟂ DY gives a linear equation with coefficients {DS: 1, DY: -1}\n| Then {DS: -1, WZ: 1, WX: -1, XY: 1, DY: 1, YZ: -1} + 1 x {DS: 1, DY: -1}\n|    = {WZ: 1, WX: -1, XY: 1, YZ: -1}\nWe are left with a linear equation with coefficients {WZ: 1, WX: -1, XY: 1, YZ: -1} that gives ∠(WX,WZ) = ∠(XY,YZ)\n\nEnd of proof.",
+    "wall_time": 2.94,
+    "peak_memory_mb": 182.3,
+    "cpu_time": 2.87,
+    "depth": 0,
+    "rules_fired": {
+      "AR:angle": 5,
+      "r28": 4,
+      "r82": 4,
+      "r04": 1
+    },
+    "rules_in_proof": {
+      "AR:angle": 5,
+      "r28": 4,
+      "r82": 4,
+      "r04": 1
+    },
+    "tools_used": [
+      "ddar"
+    ],
+    "tool_calls": {
+      "ddar": 1
+    },
+    "aux": [],
+    "ddar_calls": 1,
+    "failure_reason": null,
+    "load_time": 2.423
+  },
+  "ar_steps": [
+    {
+      "step": 0,
+      "label": "0",
+      "goal": "AZ ∥ AW",
+      "premises": [
+        "AP ⟂ AW",
+        "AP ⟂ AZ"
+      ],
+      "premise_labels": [
+        "C4",
+        "C5"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 3,
+      "label": "3",
+      "goal": "BX ∥ BW",
+      "premises": [
+        "BQ ⟂ BW",
+        "BQ ⟂ BX"
+      ],
+      "premise_labels": [
+        "C6",
+        "C7"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 6,
+      "label": "6",
+      "goal": "CY ∥ CX",
+      "premises": [
+        "CR ⟂ CX",
+        "CR ⟂ CY"
+      ],
+      "premise_labels": [
+        "C8",
+        "C9"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 9,
+      "label": "9",
+      "goal": "DZ ∥ DY",
+      "premises": [
+        "DS ⟂ DY",
+        "DS ⟂ DZ"
+      ],
+      "premise_labels": [
+        "C10",
+        "C11"
+      ],
+      "status": "certified",
+      "weights": {
+        "0": "1",
+        "1": "-1"
+      }
+    },
+    {
+      "step": 12,
+      "label": "12",
+      "goal": "∠(WX,WZ) = ∠(XY,YZ)",
+      "premises": [
+        "∠(AB,AP) = ∠(AP,AD)",
+        "∠(AB,BQ) = ∠(BQ,BC)",
+        "∠(AD,DS) = ∠(DS,CD)",
+        "∠(BC,CR) = ∠(CR,CD)",
+        "AW ∥ WZ",
+        "WX ∥ BW",
+        "XY ∥ CX",
+        "YZ ∥ DY",
+        "AP ⟂ AW",
+        "BQ ⟂ BW",
+        "CR ⟂ CX",
+        "DS ⟂ DY"
+      ],
+      "premise_labels": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "2",
+        "5",
+        "8",
+        "11",
+        "C4",
+        "C6",
+        "C8",
+        "C10"
+      ],
+      "status": "requires_angle_branch",
+      "weights": null
+    }
+  ]
+}
