@@ -1,0 +1,560 @@
+{
+  "inputs": {
+    "name": "latvia/regional/2001-02_52/grade12/p3",
+    "source": {
+      "results/latvia-domains/original-budget-pairs/summary.json": "2019cb70a3d85ccdede9a7aa3eb262a09ed00a12fbb5c70077faf667eae6e3bd",
+      "results/latvia-domains/long-budget-extraction/protocol.md": "dc2c791a9bd1e1952abbc83b44be04aea1e38d608eb21ad2052244a7e84ab2b2",
+      "bench/latvia/long_budget_extraction.py": "5558f116f9d41a718802f44d2f57c31f527ea141d1f6abc40312fce0a9d5cc41",
+      "bench/latvia/historical_trace_cycles.py": "44e5e91b2cd95da8dfae9599e3c8d023aef7a47cc3f09f0bebd20dcca95f677d",
+      "bench/latvia/restore_historical_algebra.py": "8c8501260300a847a2d8ee1c38afdbc008cb4b893c2893e6b05e840e109e21b3",
+      "results/latvia-domains/python-construction-transfer/plan.json": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b"
+    },
+    "prior_sha256": "eb6a98d6b42aebf854303bfa47f21786d5c2992b08a212536b94ae639377777d",
+    "cpu": 5,
+    "original_sha256": "2e2fa17bd769905d1c23f8588d04bfebcb7ad0f98f66fbd5092370b715ab67f5"
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "assumptions": [
+      "A, C, Y are collinear",
+      "A, D, X are collinear",
+      "AB = BD",
+      "AB = CD",
+      "AB ∥ CD",
+      "AD = AB",
+      "AD = BC",
+      "AD ∥ BC",
+      "AD ∥ YZ",
+      "C, D, Z are collinear",
+      "XY ∥ CD",
+      "∠(AB,AD) = ∠(AD,BD)",
+      "∠(AB,AD) = ∠(BD,AB)"
+    ],
+    "goals": [
+      "BX = BZ",
+      "BX = XZ"
+    ],
+    "nodes": {
+      "BX = BZ": {
+        "expression": "cong b x b z",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r77",
+        "parents": [
+          "▲ABX ≡ ▲DBZ"
+        ]
+      },
+      "BX = XZ": {
+        "expression": "cong b x x z",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r14",
+        "parents": [
+          "∠(BX,BZ) = ∠(BZ,XZ)",
+          "B, X, Z are not collinear"
+        ]
+      },
+      "▲ABX ≡ ▲DBZ": {
+        "expression": "contri a b x d b z",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r66",
+        "parents": [
+          "AB = BD",
+          "DZ = AX",
+          "A ≠ B",
+          "A ≠ X",
+          "B ≠ D",
+          "B ≠ X",
+          "B ≠ Z",
+          "D ≠ Z",
+          "∠(AB,AX) = ∠(BD,DZ)",
+          "A, B, X are not collinear",
+          "▲ABX has the same orientation as ▲BZD"
+        ]
+      },
+      "∠(BX,BZ) = ∠(BZ,XZ)": {
+        "expression": "eqangle b x b z b z x z",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,BX) = ∠(BD,BZ)",
+          "∠(BX,XZ) = ∠(XZ,BZ)"
+        ]
+      },
+      "B, X, Z are not collinear": {
+        "expression": "ncoll b x z",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "AB = BD": {
+        "expression": "cong a b b d",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "DZ = AX": {
+        "expression": "cong d z a x",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AC:AD = CY:DX"
+        ]
+      },
+      "A ≠ B": {
+        "expression": "diff a b",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A ≠ X": {
+        "expression": "diff a x",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ D": {
+        "expression": "diff b d",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ X": {
+        "expression": "diff b x",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ Z": {
+        "expression": "diff b z",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "D ≠ Z": {
+        "expression": "diff d z",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AB,AX) = ∠(BD,DZ)": {
+        "expression": "eqangle a b a x b d d z",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AB,AD) = ∠(AD,BD)",
+          "∠(AB,AD) = ∠(BD,AB)",
+          "XY ∥ DZ",
+          "YZ ∥ AX"
+        ]
+      },
+      "A, B, X are not collinear": {
+        "expression": "ncoll a b x",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲ABX has the same orientation as ▲BZD": {
+        "expression": "sameclock a b x b z d",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AB,BX) = ∠(BD,BZ)": {
+        "expression": "eqangle a b b x b d b z",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r52",
+        "parents": [
+          "A ≠ B",
+          "A ≠ X",
+          "B ≠ D",
+          "B ≠ X",
+          "B ≠ Z",
+          "D ≠ Z",
+          "▲ABX ≅ ▲DBZ"
+        ]
+      },
+      "∠(BX,XZ) = ∠(XZ,BZ)": {
+        "expression": "eqangle b x x z x z b z",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "BX = BZ",
+          "B, X, Z are not collinear"
+        ]
+      },
+      "AC:AD = CY:DX": {
+        "expression": "eqratio a c a d c y d x",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r07",
+        "parents": [
+          "A, C, Y are collinear",
+          "A, D, X are collinear",
+          "A, C, D are not collinear",
+          "XY ∥ CD"
+        ]
+      },
+      "∠(AB,AD) = ∠(AD,BD)": {
+        "expression": "eqangle a b a d a d b d",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AB,AD) = ∠(BD,AB)": {
+        "expression": "eqangle a b a d b d a b",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "XY ∥ DZ": {
+        "expression": "para x y d z",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "XY ∥ CD",
+          "XY ∥ DZ"
+        ]
+      },
+      "YZ ∥ AX": {
+        "expression": "para y z a x",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AD ∥ YZ",
+          "YZ ∥ AX"
+        ]
+      },
+      "▲ABX ≅ ▲DBZ": {
+        "expression": "simtri a b x d b z",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r62",
+        "parents": [
+          "A ≠ B",
+          "A ≠ X",
+          "B ≠ D",
+          "B ≠ X",
+          "B ≠ Z",
+          "D ≠ Z",
+          "∠(AB,AX) = ∠(BD,DZ)",
+          "AB:AX = BD:DZ",
+          "B, D, Z are not collinear",
+          "▲ABX has the same orientation as ▲BZD"
+        ]
+      },
+      "A, C, Y are collinear": {
+        "expression": "coll a c y",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A, D, X are collinear": {
+        "expression": "coll a d x",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A, C, D are not collinear": {
+        "expression": "ncoll a c d",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "XY ∥ CD": {
+        "expression": "para x y c d",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "AD ∥ YZ": {
+        "expression": "para a d y z",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "AB:AX = BD:DZ": {
+        "expression": "eqratio a b a x b d d z",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AB = BD",
+          "AC:AD = CY:DX"
+        ]
+      },
+      "B, D, Z are not collinear": {
+        "expression": "ncoll b d z",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      }
+    },
+    "cycles": [
+      [
+        "XY ∥ DZ"
+      ],
+      [
+        "YZ ∥ AX"
+      ]
+    ],
+    "timings": {
+      "deduction_s": 416.3617,
+      "inspect_s": 0.0346
+    },
+    "extraction": "complete"
+  },
+  "reconstruction": {
+    "assumptions": [
+      "A, C, Y are collinear",
+      "A, D, X are collinear",
+      "AB = BD",
+      "AB = CD",
+      "AB ∥ CD",
+      "AD = AB",
+      "AD = BC",
+      "AD ∥ BC",
+      "AD ∥ YZ",
+      "C, D, Z are collinear",
+      "XY ∥ CD",
+      "∠(AB,AD) = ∠(AD,BD)",
+      "∠(AB,AD) = ∠(BD,AB)"
+    ],
+    "goals": {
+      "BX = BZ": false,
+      "BX = XZ": false
+    },
+    "chain": [
+      {
+        "fact": "B, X, Z are not collinear",
+        "expression": "ncoll b x z",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A ≠ B",
+        "expression": "diff a b",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A ≠ X",
+        "expression": "diff a x",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B ≠ D",
+        "expression": "diff b d",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B ≠ X",
+        "expression": "diff b x",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B ≠ Z",
+        "expression": "diff b z",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "D ≠ Z",
+        "expression": "diff d z",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "∠(AB,AX) = ∠(BD,DZ)",
+        "expression": "eqangle a b a x b d d z",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AD ∥ AX",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AB ∥ CD",
+            "origin": "source 4",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "CD ∥ DZ",
+            "origin": "source 9 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(AB,AD) = ∠(BD,AB)",
+            "origin": "source 12",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A, B, X are not collinear",
+        "expression": "ncoll a b x",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "▲ABX has the same orientation as ▲BZD",
+        "expression": "sameclock a b x b z d",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "XY ∥ DZ",
+        "expression": "para x y d z",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "CD ∥ DZ",
+            "origin": "source 9 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "XY ∥ CD",
+            "origin": "source 10",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "YZ ∥ AX",
+        "expression": "para y z a x",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AD ∥ AX",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AD ∥ YZ",
+            "origin": "source 8",
+            "coefficient": "-1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A, C, D are not collinear",
+        "expression": "ncoll a c d",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B, D, Z are not collinear",
+        "expression": "ncoll b d z",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "AC:AD = CY:DX",
+        "expression": "eqratio a c a d c y d x",
+        "original_kind": "Rule Application",
+        "rule": "r07",
+        "parents": [
+          "A, C, Y are collinear",
+          "A, D, X are collinear",
+          "A, C, D are not collinear",
+          "XY ∥ CD"
+        ]
+      }
+    ],
+    "unresolved": {
+      "BX = BZ": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "▲ABX ≡ ▲DBZ"
+        ]
+      },
+      "BX = XZ": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "∠(BX,BZ) = ∠(BZ,XZ)"
+        ]
+      },
+      "▲ABX ≡ ▲DBZ": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "DZ = AX"
+        ]
+      },
+      "∠(BX,BZ) = ∠(BZ,XZ)": {
+        "why": "AR Deduction",
+        "missing_parents": [
+          "∠(AB,BX) = ∠(BD,BZ)",
+          "∠(BX,XZ) = ∠(XZ,BZ)"
+        ]
+      },
+      "DZ = AX": {
+        "why": "AR Deduction",
+        "missing_parents": []
+      },
+      "∠(AB,BX) = ∠(BD,BZ)": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "▲ABX ≅ ▲DBZ"
+        ]
+      },
+      "∠(BX,XZ) = ∠(XZ,BZ)": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "BX = BZ"
+        ]
+      },
+      "▲ABX ≅ ▲DBZ": {
+        "why": "Rule Application",
+        "missing_parents": [
+          "AB:AX = BD:DZ"
+        ]
+      },
+      "AB:AX = BD:DZ": {
+        "why": "AR Deduction",
+        "missing_parents": []
+      }
+    },
+    "cycles": [
+      [
+        "XY ∥ DZ"
+      ],
+      [
+        "YZ ∥ AX"
+      ]
+    ]
+  },
+  "peak_mib": 226.3
+}

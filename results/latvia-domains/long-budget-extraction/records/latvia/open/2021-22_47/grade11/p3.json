@@ -1,0 +1,898 @@
+{
+  "inputs": {
+    "name": "latvia/open/2021-22_47/grade11/p3",
+    "source": {
+      "results/latvia-domains/original-budget-pairs/summary.json": "2019cb70a3d85ccdede9a7aa3eb262a09ed00a12fbb5c70077faf667eae6e3bd",
+      "results/latvia-domains/long-budget-extraction/protocol.md": "dc2c791a9bd1e1952abbc83b44be04aea1e38d608eb21ad2052244a7e84ab2b2",
+      "bench/latvia/long_budget_extraction.py": "5558f116f9d41a718802f44d2f57c31f527ea141d1f6abc40312fce0a9d5cc41",
+      "bench/latvia/historical_trace_cycles.py": "44e5e91b2cd95da8dfae9599e3c8d023aef7a47cc3f09f0bebd20dcca95f677d",
+      "bench/latvia/restore_historical_algebra.py": "8c8501260300a847a2d8ee1c38afdbc008cb4b893c2893e6b05e840e109e21b3",
+      "results/latvia-domains/python-construction-transfer/plan.json": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b"
+    },
+    "prior_sha256": "d5e5e6f6a0299e742d87e2aaf171ca45a53f518a3a27ddd0903c8c5dc58a86d9",
+    "cpu": 5,
+    "original_sha256": "1287a0a8643d89f544e80faa718241b8581b474a492fd7651f0115de43e65195"
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "assumptions": [
+      "A, B, E are collinear",
+      "A, C, H are collinear",
+      "AC = AD",
+      "AC ⟂ DE",
+      "AC ⟂ DH",
+      "AD = AE",
+      "AE ⟂ BC",
+      "CD = CE",
+      "M is the midpoint of CD"
+    ],
+    "goals": [
+      "B, H, M are collinear"
+    ],
+    "nodes": {
+      "B, H, M are collinear": {
+        "expression": "coll b h m",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r28",
+        "parents": [
+          "BH ∥ HM"
+        ]
+      },
+      "BH ∥ HM": {
+        "expression": "para b h h m",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(BC,BH) = ∠(BH,EH)",
+          "∠(CH,CM) = ∠(HM,CH)"
+        ]
+      },
+      "∠(BC,BH) = ∠(BH,EH)": {
+        "expression": "eqangle b c b h b h e h",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r80",
+        "parents": [
+          "CH = BE",
+          "BCEH are cyclic",
+          "BC ∦ EH"
+        ]
+      },
+      "∠(CH,CM) = ∠(HM,CH)": {
+        "expression": "eqangle c h c m h m c h",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "CM = HM",
+          "C, H, M are not collinear"
+        ]
+      },
+      "CH = BE": {
+        "expression": "cong c h b e",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r77",
+        "parents": [
+          "▲BCE ≡ ▲HDC"
+        ]
+      },
+      "BCEH are cyclic": {
+        "expression": "cyclic b c e h",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r04",
+        "parents": [
+          "∠(BC,CH) = ∠(BE,EH)",
+          "B, C, E, H are not collinear"
+        ]
+      },
+      "BC ∦ EH": {
+        "expression": "npara b c e h",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "CM = HM": {
+        "expression": "cong c m h m",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r19",
+        "parents": [
+          "M is the midpoint of CD",
+          "CH ⟂ DH"
+        ]
+      },
+      "C, H, M are not collinear": {
+        "expression": "ncoll c h m",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲BCE ≡ ▲HDC": {
+        "expression": "contri b c e h d c",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r36",
+        "parents": [
+          "CD = CE",
+          "B ≠ C",
+          "B ≠ E",
+          "C ≠ D",
+          "C ≠ E",
+          "C ≠ H",
+          "D ≠ H",
+          "∠(BC,BE) = ∠(DH,CH)",
+          "∠(BE,CE) = ∠(CH,CD)",
+          "C, D, H are not collinear",
+          "▲BCE has the same orientation as ▲CHD"
+        ]
+      },
+      "∠(BC,CH) = ∠(BE,EH)": {
+        "expression": "eqangle b c c h b e e h",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AD,DE) = ∠(DE,AE)",
+          "DH ∥ EH",
+          "BC ⟂ BE",
+          "CH ⟂ DE"
+        ]
+      },
+      "B, C, E, H are not collinear": {
+        "expression": "ncoll b c e h",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "M is the midpoint of CD": {
+        "expression": "midp m c d",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "CH ⟂ DH": {
+        "expression": "perp c h d h",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AC ⟂ DH",
+          "CH ⟂ DE"
+        ]
+      },
+      "CD = CE": {
+        "expression": "cong c d c e",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ C": {
+        "expression": "diff b c",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "B ≠ E": {
+        "expression": "diff b e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "C ≠ D": {
+        "expression": "diff c d",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "C ≠ E": {
+        "expression": "diff c e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "C ≠ H": {
+        "expression": "diff c h",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "D ≠ H": {
+        "expression": "diff d h",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(BC,BE) = ∠(DH,CH)": {
+        "expression": "eqangle b c b e d h c h",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AC ⟂ DH",
+          "BC ⟂ BE",
+          "CH ⟂ DE"
+        ]
+      },
+      "∠(BE,CE) = ∠(CH,CD)": {
+        "expression": "eqangle b e c e c h c d",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(AC,CE) = ∠(CE,AE)",
+          "∠(AD,DE) = ∠(DE,AE)",
+          "BC ⟂ BE",
+          "CH ⟂ DE"
+        ]
+      },
+      "C, D, H are not collinear": {
+        "expression": "ncoll c d h",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "▲BCE has the same orientation as ▲CHD": {
+        "expression": "sameclock b c e c h d",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AD,DE) = ∠(DE,AE)": {
+        "expression": "eqangle a d d e d e a e",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "AD = AE",
+          "A, D, E are not collinear"
+        ]
+      },
+      "DH ∥ EH": {
+        "expression": "para d h e h",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r82",
+        "parents": [
+          "D, E, H are collinear"
+        ]
+      },
+      "BC ⟂ BE": {
+        "expression": "perp b c b e",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "BC ⟂ BE"
+        ]
+      },
+      "CH ⟂ DE": {
+        "expression": "perp c h d e",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "CH ⟂ DE"
+        ]
+      },
+      "AC ⟂ DH": {
+        "expression": "perp a c d h",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "∠(AC,CE) = ∠(CE,AE)": {
+        "expression": "eqangle a c c e c e a e",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "AC = AE",
+          "A, C, E are not collinear"
+        ]
+      },
+      "AD = AE": {
+        "expression": "cong a d a e",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A, D, E are not collinear": {
+        "expression": "ncoll a d e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "D, E, H are collinear": {
+        "expression": "coll d e h",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r28",
+        "parents": [
+          "DE ∥ DH"
+        ]
+      },
+      "AC = AE": {
+        "expression": "cong a c a e",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AD = AE"
+        ]
+      },
+      "A, C, E are not collinear": {
+        "expression": "ncoll a c e",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "DE ∥ DH": {
+        "expression": "para d e d h",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "AC ⟂ DH"
+        ]
+      }
+    },
+    "cycles": [
+      [
+        "BC ⟂ BE"
+      ],
+      [
+        "CH ⟂ DE"
+      ]
+    ],
+    "timings": {
+      "deduction_s": 144.2534,
+      "inspect_s": 0.0543
+    },
+    "extraction": "complete"
+  },
+  "reconstruction": {
+    "assumptions": [
+      "A, B, E are collinear",
+      "A, C, H are collinear",
+      "AC = AD",
+      "AC ⟂ DE",
+      "AC ⟂ DH",
+      "AD = AE",
+      "AE ⟂ BC",
+      "CD = CE",
+      "M is the midpoint of CD"
+    ],
+    "goals": {
+      "B, H, M are collinear": true
+    },
+    "chain": [
+      {
+        "fact": "BC ∦ EH",
+        "expression": "npara b c e h",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "C, H, M are not collinear",
+        "expression": "ncoll c h m",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B, C, E, H are not collinear",
+        "expression": "ncoll b c e h",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "CH ⟂ DH",
+        "expression": "perp c h d h",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AC ∥ CH",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ⟂ DH",
+            "origin": "source 4",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "B ≠ C",
+        "expression": "diff b c",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "B ≠ E",
+        "expression": "diff b e",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "C ≠ D",
+        "expression": "diff c d",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "C ≠ E",
+        "expression": "diff c e",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "C ≠ H",
+        "expression": "diff c h",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "D ≠ H",
+        "expression": "diff d h",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "∠(BC,BE) = ∠(DH,CH)",
+        "expression": "eqangle b c b e d h c h",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ AE",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB ∥ BE",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AC ∥ CH",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ⟂ DH",
+            "origin": "source 4",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AE ⟂ BC",
+            "origin": "source 6",
+            "coefficient": "-1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "∠(BE,CE) = ∠(CH,CD)",
+        "expression": "eqangle b e c e c h c d",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ AE",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AB ∥ BE",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ∥ CH",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(AC,CD) = ∠(CD,AD)",
+            "origin": "source 2 (isosceles)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(AD,DE) = ∠(DE,AE)",
+            "origin": "source 5 (isosceles)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(CD,DE) = ∠(DE,CE)",
+            "origin": "source 7 (isosceles)",
+            "coefficient": "-1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "C, D, H are not collinear",
+        "expression": "ncoll c d h",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "▲BCE has the same orientation as ▲CHD",
+        "expression": "sameclock b c e c h d",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "BC ⟂ BE",
+        "expression": "perp b c b e",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ AE",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB ∥ BE",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AC ⟂ DE",
+            "origin": "source 3",
+            "coefficient": "2"
+          },
+          {
+            "equation": "AE ⟂ BC",
+            "origin": "source 6",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(AC,CD) = ∠(CD,AD)",
+            "origin": "source 2 (isosceles)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(AC,CE) = ∠(CE,AE)",
+            "origin": "source 2,source 5 (isosceles)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(AD,DE) = ∠(DE,AE)",
+            "origin": "source 5 (isosceles)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(CD,DE) = ∠(DE,CE)",
+            "origin": "source 7 (isosceles)",
+            "coefficient": "-2"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "CH ⟂ DE",
+        "expression": "perp c h d e",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AC ∥ CH",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ⟂ DE",
+            "origin": "source 3",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A, D, E are not collinear",
+        "expression": "ncoll a d e",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "AC = AE",
+        "expression": "cong a c a e",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AC = AD",
+            "origin": "source 2",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AD = AE",
+            "origin": "source 5",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A, C, E are not collinear",
+        "expression": "ncoll a c e",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "DE ∥ DH",
+        "expression": "para d e d h",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AC ⟂ DE",
+            "origin": "source 3",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ⟂ DH",
+            "origin": "source 4",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "CM = HM",
+        "expression": "cong c m h m",
+        "original_kind": "Rule Application",
+        "rule": "r19",
+        "parents": [
+          "M is the midpoint of CD",
+          "CH ⟂ DH"
+        ]
+      },
+      {
+        "fact": "▲BCE ≡ ▲HDC",
+        "expression": "contri b c e h d c",
+        "original_kind": "Rule Application",
+        "rule": "r36",
+        "parents": [
+          "CD = CE",
+          "B ≠ C",
+          "B ≠ E",
+          "C ≠ D",
+          "C ≠ E",
+          "C ≠ H",
+          "D ≠ H",
+          "∠(BC,BE) = ∠(DH,CH)",
+          "∠(BE,CE) = ∠(CH,CD)",
+          "C, D, H are not collinear",
+          "▲BCE has the same orientation as ▲CHD"
+        ]
+      },
+      {
+        "fact": "∠(AD,DE) = ∠(DE,AE)",
+        "expression": "eqangle a d d e d e a e",
+        "original_kind": "Rule Application",
+        "rule": "r13",
+        "parents": [
+          "AD = AE",
+          "A, D, E are not collinear"
+        ]
+      },
+      {
+        "fact": "∠(AC,CE) = ∠(CE,AE)",
+        "expression": "eqangle a c c e c e a e",
+        "original_kind": "Rule Application",
+        "rule": "r13",
+        "parents": [
+          "AC = AE",
+          "A, C, E are not collinear"
+        ]
+      },
+      {
+        "fact": "D, E, H are collinear",
+        "expression": "coll d e h",
+        "original_kind": "Rule Application",
+        "rule": "r28",
+        "parents": [
+          "DE ∥ DH"
+        ]
+      },
+      {
+        "fact": "∠(CH,CM) = ∠(HM,CH)",
+        "expression": "eqangle c h c m h m c h",
+        "original_kind": "Rule Application",
+        "rule": "r13",
+        "parents": [
+          "CM = HM",
+          "C, H, M are not collinear"
+        ]
+      },
+      {
+        "fact": "CH = BE",
+        "expression": "cong c h b e",
+        "original_kind": "Rule Application",
+        "rule": "r77",
+        "parents": [
+          "▲BCE ≡ ▲HDC"
+        ]
+      },
+      {
+        "fact": "∠(BC,CH) = ∠(BE,EH)",
+        "expression": "eqangle b c c h b e e h",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ AE",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AB ∥ BE",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AC ∥ CH",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AC ⟂ DE",
+            "origin": "source 3",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AE ⟂ BC",
+            "origin": "source 6",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(AC,CD) = ∠(CD,AD)",
+            "origin": "source 2 (isosceles)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(AC,CE) = ∠(CE,AE)",
+            "origin": "source 2,source 5 (isosceles)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(AD,DE) = ∠(DE,AE)",
+            "origin": "source 5 (isosceles)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(CD,DE) = ∠(DE,CE)",
+            "origin": "source 7 (isosceles)",
+            "coefficient": "-2"
+          },
+          {
+            "equation": "DE ∥ EH",
+            "origin": "step 24 (collinearity)",
+            "coefficient": "-1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "DH ∥ EH",
+        "expression": "para d h e h",
+        "original_kind": "Rule Application",
+        "rule": "r82",
+        "parents": [
+          "D, E, H are collinear"
+        ]
+      },
+      {
+        "fact": "BCEH are cyclic",
+        "expression": "cyclic b c e h",
+        "original_kind": "Rule Application",
+        "rule": "r04",
+        "parents": [
+          "∠(BC,CH) = ∠(BE,EH)",
+          "B, C, E, H are not collinear"
+        ]
+      },
+      {
+        "fact": "BH ∥ HM",
+        "expression": "para b h h m",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "AB ∥ AE",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "AB ∥ BE",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "AC ∥ CH",
+            "origin": "source 1 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "CM ∥ CD",
+            "origin": "source 8 (midpoint)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(AC,CD) = ∠(CD,AD)",
+            "origin": "source 2 (isosceles)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(AD,DE) = ∠(DE,AE)",
+            "origin": "source 5 (isosceles)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(CD,DE) = ∠(DE,CE)",
+            "origin": "source 7 (isosceles)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(CH,CM) = ∠(HM,CH)",
+            "origin": "step 25",
+            "coefficient": "1"
+          },
+          {
+            "equation": "∠(EB,EC) = ∠(HB,HC)",
+            "origin": "step 29 (inscribed_angle)",
+            "coefficient": "-1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "∠(BC,BH) = ∠(BH,EH)",
+        "expression": "eqangle b c b h b h e h",
+        "original_kind": "Rule Application",
+        "rule": "r80",
+        "parents": [
+          "CH = BE",
+          "BCEH are cyclic",
+          "BC ∦ EH"
+        ]
+      },
+      {
+        "fact": "B, H, M are collinear",
+        "expression": "coll b h m",
+        "original_kind": "Rule Application",
+        "rule": "r28",
+        "parents": [
+          "BH ∥ HM"
+        ]
+      }
+    ],
+    "unresolved": {},
+    "cycles": [
+      [
+        "BC ⟂ BE"
+      ],
+      [
+        "CH ⟂ DE"
+      ]
+    ]
+  },
+  "peak_mib": 219.75
+}

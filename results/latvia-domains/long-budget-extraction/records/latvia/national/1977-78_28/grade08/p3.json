@@ -1,0 +1,414 @@
+{
+  "inputs": {
+    "name": "latvia/national/1977-78_28/grade08/p3",
+    "source": {
+      "results/latvia-domains/original-budget-pairs/summary.json": "2019cb70a3d85ccdede9a7aa3eb262a09ed00a12fbb5c70077faf667eae6e3bd",
+      "results/latvia-domains/long-budget-extraction/protocol.md": "dc2c791a9bd1e1952abbc83b44be04aea1e38d608eb21ad2052244a7e84ab2b2",
+      "bench/latvia/long_budget_extraction.py": "5558f116f9d41a718802f44d2f57c31f527ea141d1f6abc40312fce0a9d5cc41",
+      "bench/latvia/historical_trace_cycles.py": "44e5e91b2cd95da8dfae9599e3c8d023aef7a47cc3f09f0bebd20dcca95f677d",
+      "bench/latvia/restore_historical_algebra.py": "8c8501260300a847a2d8ee1c38afdbc008cb4b893c2893e6b05e840e109e21b3",
+      "results/latvia-domains/python-construction-transfer/plan.json": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b"
+    },
+    "prior_sha256": "e589b5c59942319fdf05fce68932d7df755e9ad6761755c79d8d0c118541ed87",
+    "cpu": 5,
+    "original_sha256": "594253074cdf8d41789c12a89378b7fe384cc8ea813274f21ca89e9bf2081a91"
+  },
+  "result": {
+    "outcome": "goal_reached",
+    "assumptions": [
+      "A₁, A₂, O are collinear",
+      "A₁B₁ ∥ A₂B₂",
+      "A₁O ⟂ B₁O",
+      "B₁, B₂, O are collinear",
+      "M₁ is the midpoint of A₁B₁",
+      "M₂ is the midpoint of A₂B₂"
+    ],
+    "goals": [
+      "M₁, M₂, O are collinear"
+    ],
+    "nodes": {
+      "M₁, M₂, O are collinear": {
+        "expression": "coll m1 m2 o",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r28",
+        "parents": [
+          "M₂O ∥ M₁O"
+        ]
+      },
+      "M₂O ∥ M₁O": {
+        "expression": "para m2 o m1 o",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "∠(A₁M₁,A₁O) = ∠(A₁O,M₁O)",
+          "∠(A₂M₂,A₂O) = ∠(A₂O,M₂O)"
+        ]
+      },
+      "∠(A₁M₁,A₁O) = ∠(A₁O,M₁O)": {
+        "expression": "eqangle a1 m1 a1 o a1 o m1 o",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "A₁M₁ = M₁O",
+          "A₁, M₁, O are not collinear"
+        ]
+      },
+      "∠(A₂M₂,A₂O) = ∠(A₂O,M₂O)": {
+        "expression": "eqangle a2 m2 a2 o a2 o m2 o",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r13",
+        "parents": [
+          "M₂O = A₂M₂",
+          "A₂, M₂, O are not collinear"
+        ]
+      },
+      "A₁M₁ = M₁O": {
+        "expression": "cong a1 m1 m1 o",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r19",
+        "parents": [
+          "M₁ is the midpoint of A₁B₁",
+          "A₁O ⟂ B₁O"
+        ]
+      },
+      "A₁, M₁, O are not collinear": {
+        "expression": "ncoll a1 m1 o",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "M₂O = A₂M₂": {
+        "expression": "cong m2 o a2 m2",
+        "why": "Rule Application",
+        "numerical": true,
+        "rule": "r19",
+        "parents": [
+          "M₂ is the midpoint of A₂B₂",
+          "A₂O ⟂ B₂O"
+        ]
+      },
+      "A₂, M₂, O are not collinear": {
+        "expression": "ncoll a2 m2 o",
+        "why": "Numerical Check",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "M₁ is the midpoint of A₁B₁": {
+        "expression": "midp m1 a1 b1",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A₁O ⟂ B₁O": {
+        "expression": "perp a1 o b1 o",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "M₂ is the midpoint of A₂B₂": {
+        "expression": "midp m2 a2 b2",
+        "why": "Assumption",
+        "numerical": true,
+        "rule": null,
+        "parents": []
+      },
+      "A₂O ⟂ B₂O": {
+        "expression": "perp a2 o b2 o",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "A₁A₂ ⟂ B₂O",
+          "A₂O ⟂ B₁O"
+        ]
+      },
+      "A₁A₂ ⟂ B₂O": {
+        "expression": "perp a1 a2 b2 o",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "A₁A₂ ⟂ B₁O",
+          "A₁A₂ ⟂ B₂O"
+        ]
+      },
+      "A₂O ⟂ B₁O": {
+        "expression": "perp a2 o b1 o",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "A₂O ⟂ B₁O"
+        ]
+      },
+      "A₁A₂ ⟂ B₁O": {
+        "expression": "perp a1 a2 b1 o",
+        "why": "AR Deduction",
+        "numerical": true,
+        "rule": null,
+        "parents": [
+          "A₁A₂ ⟂ B₁O"
+        ]
+      }
+    },
+    "cycles": [
+      [
+        "A₁A₂ ⟂ B₁O"
+      ],
+      [
+        "A₁A₂ ⟂ B₂O"
+      ],
+      [
+        "A₂O ⟂ B₁O"
+      ]
+    ],
+    "timings": {
+      "deduction_s": 80.4508,
+      "inspect_s": 0.0172
+    },
+    "extraction": "complete"
+  },
+  "reconstruction": {
+    "assumptions": [
+      "A₁, A₂, O are collinear",
+      "A₁B₁ ∥ A₂B₂",
+      "A₁O ⟂ B₁O",
+      "B₁, B₂, O are collinear",
+      "M₁ is the midpoint of A₁B₁",
+      "M₂ is the midpoint of A₂B₂"
+    ],
+    "goals": {
+      "M₁, M₂, O are collinear": true
+    },
+    "chain": [
+      {
+        "fact": "A₁M₁ = M₁O",
+        "expression": "cong a1 m1 m1 o",
+        "original_kind": "Rule Application",
+        "rule": "r19",
+        "parents": [
+          "M₁ is the midpoint of A₁B₁",
+          "A₁O ⟂ B₁O"
+        ]
+      },
+      {
+        "fact": "A₁, M₁, O are not collinear",
+        "expression": "ncoll a1 m1 o",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A₂, M₂, O are not collinear",
+        "expression": "ncoll a2 m2 o",
+        "original_kind": "Numerical Check",
+        "drawing_or_reflexivity": "Numerical Check"
+      },
+      {
+        "fact": "A₂O ⟂ B₂O",
+        "expression": "perp a2 o b2 o",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "A₁A₂ ∥ A₁O",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "A₁A₂ ∥ A₂O",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "A₁O ⟂ B₁O",
+            "origin": "source 2",
+            "coefficient": "1"
+          },
+          {
+            "equation": "B₁B₂ ∥ B₁O",
+            "origin": "source 3 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "B₁B₂ ∥ B₂O",
+            "origin": "source 3 (collinearity)",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A₁A₂ ⟂ B₂O",
+        "expression": "perp a1 a2 b2 o",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "A₁A₂ ∥ A₁O",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "A₁O ⟂ B₁O",
+            "origin": "source 2",
+            "coefficient": "1"
+          },
+          {
+            "equation": "B₁B₂ ∥ B₁O",
+            "origin": "source 3 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "B₁B₂ ∥ B₂O",
+            "origin": "source 3 (collinearity)",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A₂O ⟂ B₁O",
+        "expression": "perp a2 o b1 o",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "A₁A₂ ∥ A₁O",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "A₁A₂ ∥ A₂O",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "A₁O ⟂ B₁O",
+            "origin": "source 2",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "A₁A₂ ⟂ B₁O",
+        "expression": "perp a1 a2 b1 o",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "A₁A₂ ∥ A₁O",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "A₁O ⟂ B₁O",
+            "origin": "source 2",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "∠(A₁M₁,A₁O) = ∠(A₁O,M₁O)",
+        "expression": "eqangle a1 m1 a1 o a1 o m1 o",
+        "original_kind": "Rule Application",
+        "rule": "r13",
+        "parents": [
+          "A₁M₁ = M₁O",
+          "A₁, M₁, O are not collinear"
+        ]
+      },
+      {
+        "fact": "M₂O = A₂M₂",
+        "expression": "cong m2 o a2 m2",
+        "original_kind": "Rule Application",
+        "rule": "r19",
+        "parents": [
+          "M₂ is the midpoint of A₂B₂",
+          "A₂O ⟂ B₂O"
+        ]
+      },
+      {
+        "fact": "∠(A₂M₂,A₂O) = ∠(A₂O,M₂O)",
+        "expression": "eqangle a2 m2 a2 o a2 o m2 o",
+        "original_kind": "Rule Application",
+        "rule": "r13",
+        "parents": [
+          "M₂O = A₂M₂",
+          "A₂, M₂, O are not collinear"
+        ]
+      },
+      {
+        "fact": "M₂O ∥ M₁O",
+        "expression": "para m2 o m1 o",
+        "original_kind": "AR Deduction",
+        "algebra": [
+          {
+            "equation": "A₁A₂ ∥ A₁O",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "2"
+          },
+          {
+            "equation": "A₁A₂ ∥ A₂O",
+            "origin": "source 0 (collinearity)",
+            "coefficient": "-2"
+          },
+          {
+            "equation": "A₁B₁ ∥ A₂B₂",
+            "origin": "source 1",
+            "coefficient": "1"
+          },
+          {
+            "equation": "A₁M₁ ∥ A₁B₁",
+            "origin": "source 4 (midpoint)",
+            "coefficient": "1"
+          },
+          {
+            "equation": "A₂M₂ ∥ A₂B₂",
+            "origin": "source 5 (midpoint)",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(A₁M₁,A₁O) = ∠(A₁O,M₁O)",
+            "origin": "step 7",
+            "coefficient": "-1"
+          },
+          {
+            "equation": "∠(A₂M₂,A₂O) = ∠(A₂O,M₂O)",
+            "origin": "step 9",
+            "coefficient": "1"
+          }
+        ],
+        "whole_pi": null
+      },
+      {
+        "fact": "M₁, M₂, O are collinear",
+        "expression": "coll m1 m2 o",
+        "original_kind": "Rule Application",
+        "rule": "r28",
+        "parents": [
+          "M₂O ∥ M₁O"
+        ]
+      }
+    ],
+    "unresolved": {},
+    "cycles": [
+      [
+        "A₁A₂ ⟂ B₁O"
+      ],
+      [
+        "A₁A₂ ⟂ B₂O"
+      ],
+      [
+        "A₂O ⟂ B₁O"
+      ]
+    ]
+  },
+  "peak_mib": 205.3
+}
