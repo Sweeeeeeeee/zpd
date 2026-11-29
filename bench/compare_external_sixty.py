@@ -164,8 +164,13 @@ def study(out, until):
         rows[k] = r
     controls = [(d, "ddar", n) for n in plan["names"] for d in DOMAINS]
     if until:
-        if not set(CPUS) <= os.sched_getaffinity(0) or os.nice(0) != plan["nice"]:
-            raise ValueError("Use the planned CPUs and nice 8")
+        affinity = os.sched_getaffinity(0)
+        priority = os.getpriority(os.PRIO_PROCESS, 0)
+        if priority < plan["nice"]:
+            os.setpriority(os.PRIO_PROCESS, 0, plan["nice"])
+            priority = os.getpriority(os.PRIO_PROCESS, 0)
+        if not set(CPUS) <= affinity or priority != plan["nice"]:
+            raise ValueError(f"Expected CPUs {CPUS} and nice 8, got {sorted(affinity)} and nice {priority}")
         schedule(controls, out, plan, texts, rows, signature, until)
     eligible = [
         (d, q, n)
