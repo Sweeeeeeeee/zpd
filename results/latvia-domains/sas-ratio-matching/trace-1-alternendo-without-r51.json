@@ -1,0 +1,138 @@
+{
+  "inputs": {
+    "name": "latvia/national/2017-18_68/grade11/p2",
+    "text": "a b c = iso_triangle a b c; h = midpoint h b c; e = foot e h a c; o = midpoint o h e ? perp a o b e",
+    "historical_record_sha256": "8504db27c94eef512ac2c7dca050d9f6388e9550b4eeb146d7dcc432bbbb1f0d",
+    "rule_profile_sha256": "78080052fd7b1354f13f49f29f72544765941458d68bba6f3f6b4b0d20a3d492",
+    "python": "3.12.1",
+    "dependencies": {
+      "newclid": "3.0.1",
+      "numpy": "2.5.4",
+      "sympy": "1.14.0"
+    },
+    "cpu_affinity": [
+      10
+    ],
+    "nice": 10,
+    "thread_limits": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "source_sha256": {
+      "ddar/engine.py": "44a31f87d0e80f36b552f4a869e9f01c2d45400411c51cfe01ed2fc22d4be7d9",
+      "ddar/incidence.py": "f93f6f8a39b824a0c4e54e590dc0a9284c20a8d056cd37e353fd324213c5fdfa",
+      "sas_ratio_matching.py": "e43a49ff09455b406b1bce09381e1f068d431e3fbe333aa47edec9dc30f2576c",
+      "newclid/predicates/equal_ratios.py": "1bf6bc0b7449fe471529e0f0c9be5f09c41a0b58640035f4010aeb2d6c21de43",
+      "newclid/rule_matching/efficient_statement.py": "4d7b0f574b7e6fc7a34e7ad707752915f0434bec229e27d73e107b3fe8899def",
+      "newclid/rule_matching/mapping_matcher.py": "d044930f9caeb7a7b6c73b5067be3aee3a6c5d28ea671fda86cae3a9905aebc0"
+    }
+  },
+  "measurement": {
+    "domain": "trace",
+    "seed": 1,
+    "mode": "alternendo-without-r51",
+    "enabled_rule_ids": [
+      "r11",
+      "r34",
+      "r52",
+      "r53",
+      "r56",
+      "r62",
+      "r63",
+      "r82"
+    ],
+    "ar": true,
+    "goals": [
+      "AO ⟂ BE"
+    ],
+    "additional_assumptions": [],
+    "assumptions": [
+      "coll a c e",
+      "cong a c a b",
+      "diff b c",
+      "diff e h",
+      "eqangle a b b c b c a c",
+      "midp h b c",
+      "midp o e h",
+      "ncoll a c h",
+      "perp a c e h"
+    ],
+    "points": {
+      "a": [
+        -1.8395679000917313,
+        0.9940771306622096
+      ],
+      "b": [
+        -0.2450410888387843,
+        -1.4926050434893505
+      ],
+      "c": [
+        0.9555977009934284,
+        0.038486606662594874
+      ],
+      "e": [
+        0.6524306612143826,
+        0.142131109975529
+      ],
+      "h": [
+        0.3552783060773221,
+        -0.7270592184133778
+      ],
+      "o": [
+        0.5038544836458524,
+        -0.2924640542189244
+      ]
+    },
+    "time_limit_s": 60,
+    "runtime_s": 3.943,
+    "outcome": "deduction_finished",
+    "rule_firings": {
+      "AR:angle": 280,
+      "AR:ratio": 1,
+      "r56": 2,
+      "r82": 6
+    },
+    "matcher_probe": {
+      "r62_premises": [
+        "eqratio B A B C Q P Q R",
+        "eqangle B A B C Q P Q R",
+        "ncoll A B C",
+        "sameclock A B C P Q R",
+        "diff A B",
+        "diff A C",
+        "diff B C",
+        "diff P Q",
+        "diff P R",
+        "diff Q R"
+      ],
+      "ratio_stored_as": "AH:BC = HO:CE",
+      "ratio_canonical_tokens": [
+        "a",
+        "h",
+        "b",
+        "c",
+        "h",
+        "o",
+        "c",
+        "e"
+      ],
+      "ratio_two_spellings_equal": true,
+      "included_angle_stored": false,
+      "ratio_stored": false,
+      "expected_mapping": {
+        "A": "a",
+        "B": "h",
+        "C": "o",
+        "P": "b",
+        "Q": "c",
+        "R": "e"
+      },
+      "base_mapper_has_expected_mapping": false,
+      "alternendo_mapper_has_expected_mapping": false,
+      "target_similarity_justification": null
+    },
+    "proof": null,
+    "proof_error": null
+  }
+}
