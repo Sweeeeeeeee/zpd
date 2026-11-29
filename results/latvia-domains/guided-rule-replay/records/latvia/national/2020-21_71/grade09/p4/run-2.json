@@ -1,0 +1,470 @@
+{
+  "inputs": {
+    "driver_sha256": "770582034b85beb130e175ed5a346b5018c08b27f2720b6bb56b436674a2b169",
+    "protocol_sha256": "c991461f2c6528eefd6451d5d6ba83f211d9c1625aace8bf8483d318e509c92d",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/national/2020-21_71/grade09/p4",
+    "cpu": 1,
+    "repeat": 2,
+    "augmented": false,
+    "input_sha256": "394220fc905e6bc3b04ddd6f273530f1364db8d934bd1fe13f6b88f6c67c1966",
+    "native_record_sha256": "1e8a353c7d80372aed473dd8662874975d750c194085a10aad733971b3a20f36",
+    "native_proof_sha256": "19d67c5fc860bff1c71fdf2a5a454d52f23ad010db1b9fb2b1ea8ebea5a8f3bb"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 29,
+    "checked_steps": 29,
+    "checked_rule_steps": 19,
+    "guidance_s": 0.14,
+    "extraction_s": 0.037,
+    "initial_facts": 17,
+    "final_facts": 59,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- I(0.6404, 0.7773)\n- K(0.5590, 0.2879)\n- A₁(0.7953, 0.8708)\n- B₁(0.4624, 0.8091)\n- C₁(0.6865, 0.6024)\n\n## Assumptions:\n\n[C0] : A, B₁, C are collinear\n[C1] : BC ∥ AK\n[C2] : AC ⟂ B₁I\n[C3] : A₁I ⟂ BC\n[C4] : A, B, C₁ are collinear\n[C5] : AB ⟂ C₁I\n[C6] : A₁, C₁, K are collinear\n[C7] : A₁, B, C are collinear\n\n## Numerical checks\n\n[N0] : A ≠ B₁\n[N1] : A ≠ K\n[N2] : A₁ ≠ B₁\n[N3] : A₁ ≠ I\n[N4] : B₁ ≠ I\n[N5] : B₁ ≠ K\n[N6] : A, B₁, C₁, I are not collinear\n[N7] : A, B₁, C₁ are not collinear\n[N8] : A, C₁, K are not collinear\n[N9] : B₁, C₁, I are not collinear\n[N10] : A, B₁, K are not collinear\n[N11] : ▲AB₁K has the same orientation as ▲A₁IB₁\n[N12] : A₁, B₁, C, I are not collinear\n\n\n# Goals\n\nA₁B₁ ⟂ B₁K : Proved [21]\n\n\n# Proof:\n\n000. | A, B₁, C are collinear [C0] =(r82 Parallel from collinear)> AC ∥ AB₁ [0]\n001. | AC ∥ AB₁ [0], BC ∥ AK [C1], AC ⟂ B₁I [C2], A₁I ⟂ BC [C3] =(AR Deduction)> ∠(AB₁,AK) = ∠(B₁I,A₁I) [1]\n002. | A, B, C₁ are collinear [C4] =(r82 Parallel from collinear)> AC₁ ∥ AB [2]\n003. | AC ∥ AB₁ [0], AC₁ ∥ AB [2], AB ⟂ C₁I [C5], AC ⟂ B₁I [C2] =(AR Deduction)> ∠(AB₁,B₁I) = ∠(AC₁,C₁I) [3]\n004. | ∠(AB₁,B₁I) = ∠(AC₁,C₁I) [3], A, B₁, C₁, I are not collinear [N6] =(r04 Congruent angles are in a cyclic)> AB₁C₁I are cyclic [4]\n005. | AB₁C₁I are cyclic [4] =(r03 Arc determines internal angles)> ∠(AC₁,AI) = ∠(B₁C₁,B₁I) [5]\n006. | ∠(AC₁,AI) = ∠(B₁C₁,B₁I) [5], AC ∥ AB₁ [0], AC₁ ∥ AB [2] =(AR Deduction)> ∠(AB₁,B₁C₁) = ∠(B₁C₁,AC₁) [6]\n007. | ∠(AB₁,B₁C₁) = ∠(B₁C₁,AC₁) [6], A, B₁, C₁ are not collinear [N7] =(r14 Equal base angles imply isosceles)> AC₁ = AB₁ [7]\n008. | A₁, C₁, K are collinear [C6] =(r82 Parallel from collinear)> A₁C₁ ∥ C₁K [8]\n009. | AC₁ ∥ AB [2], A₁C₁ ∥ C₁K [8], BC ∥ AK [C1] =(AR Deduction)> ∠(AC₁,C₁K) = ∠(C₁K,AK) [9]\n010. | ∠(AC₁,C₁K) = ∠(C₁K,AK) [9], A, C₁, K are not collinear [N8] =(r14 Equal base angles imply isosceles)> AC₁ = AK [10]\n011. | ∠(AC₁,AI) = ∠(B₁C₁,B₁I) [5], AB ⟂ C₁I [C5], AC ⟂ B₁I [C2] =(AR Deduction)> ∠(B₁C₁,B₁I) = ∠(C₁I,B₁C₁) [11]\n012. | ∠(B₁C₁,B₁I) = ∠(C₁I,B₁C₁) [11], B₁, C₁, I are not collinear [N9] =(r14 Equal base angles imply isosceles)> C₁I = B₁I [12]\n013. | AC₁ = AB₁ [7], AC₁ = AK [10], C₁I = B₁I [12] =(AR Deduction)> AB₁:AK = A₁I:B₁I [13]\n014. | A ≠ B₁ [N0], A ≠ K [N1], A₁ ≠ B₁ [N2], A₁ ≠ I [N3], B₁ ≠ I [N4], B₁ ≠ K [N5], ∠(AB₁,AK) = ∠(B₁I,A₁I) [1], AB₁:AK = A₁I:B₁I [13], A, B₁, K are not collinear [N10], ▲AB₁K has the same orientation as ▲A₁IB₁ [N11] =(r63 SAS Similarity of triangles (Reverse))> ▲AB₁K ≅ ▲IA₁B₁ [14]\n015. | A ≠ B₁ [N0], A ≠ K [N1], A₁ ≠ B₁ [N2], A₁ ≠ I [N3], B₁ ≠ I [N4], B₁ ≠ K [N5], ▲AB₁K ≅ ▲IA₁B₁ [14] =(r53 Properties of similar triangles (Reverse))> ∠(AK,B₁K) = ∠(A₁B₁,B₁I) [15]\n016. | A, B₁, C are collinear [C0] =(r82 Parallel from collinear)> AB₁ ∥ B₁C [16]\n017. | A₁, B, C are collinear [C7] =(r82 Parallel from collinear)> A₁C ∥ A₁B [17]\n018. | AB₁ ∥ B₁C [16], A₁C ∥ A₁B [17], AC ⟂ B₁I [C2], A₁I ⟂ BC [C3] =(AR Deduction)> ∠(A₁C,B₁C) = ∠(A₁I,B₁I) [18]\n019. | ∠(A₁C,B₁C) = ∠(A₁I,B₁I) [18], A₁, B₁, C, I are not collinear [N12] =(r04 Congruent angles are in a cyclic)> A₁B₁CI are cyclic [19]\n020. | A₁B₁CI are cyclic [19] =(r03 Arc determines internal angles)> ∠(A₁B₁,A₁I) = ∠(B₁C,CI) [20]\n021. | ∠(AK,B₁K) = ∠(A₁B₁,B₁I) [15], ∠(A₁B₁,A₁I) = ∠(B₁C,CI) [20] =(AR Deduction)> A₁B₁ ⟂ B₁K [21]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Angle Chasing to prove ∠(AB₁,AK) = ∠(B₁I,A₁I):\n| Premise AC ∥ AB₁ gives a linear equation with coefficients {}\n| Premise BC ∥ AK gives a linear equation with coefficients {}\n| Premise AC ⟂ B₁I gives a linear equation with coefficients {}\n| Premise A₁I ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB₁,AK) = ∠(B₁I,A₁I)\n\n\n\n003. | Angle Chasing to prove ∠(AB₁,B₁I) = ∠(AC₁,C₁I):\n| Premise AC ∥ AB₁ gives a linear equation with coefficients {}\n| Premise AC₁ ∥ AB gives a linear equation with coefficients {}\n| Premise AB ⟂ C₁I gives a linear equation with coefficients {}\n| Premise AC ⟂ B₁I gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB₁,B₁I) = ∠(AC₁,C₁I)\n\n\n\n006. | Angle Chasing to prove ∠(AB₁,B₁C₁) = ∠(B₁C₁,AC₁):\n| Premise ∠(AC₁,AI) = ∠(B₁C₁,B₁I) gives a linear equation with coefficients {}\n| Premise AC ∥ AB₁ gives a linear equation with coefficients {}\n| Premise AC₁ ∥ AB gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB₁,B₁C₁) = ∠(B₁C₁,AC₁)\n\n\n\n009. | Angle Chasing to prove ∠(AC₁,C₁K) = ∠(C₁K,AK):\n| Premise AC₁ ∥ AB gives a linear equation with coefficients {}\n| Premise A₁C₁ ∥ C₁K gives a linear equation with coefficients {}\n| Premise BC ∥ AK gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC₁,C₁K) = ∠(C₁K,AK)\n\n\n\n011. | Angle Chasing to prove ∠(B₁C₁,B₁I) = ∠(C₁I,B₁C₁):\n| Premise ∠(AC₁,AI) = ∠(B₁C₁,B₁I) gives a linear equation with coefficients {}\n| Premise AB ⟂ C₁I gives a linear equation with coefficients {}\n| Premise AC ⟂ B₁I gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(B₁C₁,B₁I) = ∠(C₁I,B₁C₁)\n\n\n\n013. | Ratio Chasing to prove AB₁:AK = A₁I:B₁I:\n| Premise AC₁ = AB₁ gives a linear equation with coefficients {}\n| Premise AC₁ = AK gives a linear equation with coefficients {}\n| Premise C₁I = B₁I gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB₁:AK = A₁I:B₁I\n\n\n\n018. | Angle Chasing to prove ∠(A₁C,B₁C) = ∠(A₁I,B₁I):\n| Premise AB₁ ∥ B₁C gives a linear equation with coefficients {}\n| Premise A₁C ∥ A₁B gives a linear equation with coefficients {}\n| Premise AC ⟂ B₁I gives a linear equation with coefficients {}\n| Premise A₁I ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(A₁C,B₁C) = ∠(A₁I,B₁I)\n\n\n\n021. | Angle Chasing to prove A₁B₁ ⟂ B₁K:\n| Premise ∠(AK,B₁K) = ∠(A₁B₁,B₁I) gives a linear equation with coefficients {}\n| Premise ∠(A₁B₁,A₁I) = ∠(B₁C,CI) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives A₁B₁ ⟂ B₁K\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "para a c a b1",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "b1"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B₁, C are collinear"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b1 a k b1 i a1 i",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "para a c1 a b",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c1",
+            "B": "a",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, C₁ are collinear"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b1 a c1 b1 i c1 i",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "cyclic a b1 c1 i",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "i",
+            "P": "b1",
+            "Q": "c1"
+          },
+          "candidates": 5,
+          "premises": [
+            "A, B₁, C₁, I are not collinear",
+            "∠(AB₁,B₁I) = ∠(AC₁,C₁I)"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c1 a i b1 c1 b1 i",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "checked_rule",
+          "binding": {
+            "P": "a",
+            "A": "c1",
+            "B": "i",
+            "Q": "b1"
+          },
+          "candidates": 1,
+          "premises": [
+            "AB₁C₁I are cyclic"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b1 b1 c1 b1 c1 a c1",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "cong a c1 a b1",
+          "native_rule": "r14 Equal base angles imply isosceles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "a",
+            "A": "c1",
+            "B": "b1"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B₁, C₁ are not collinear",
+            "∠(AB₁,B₁C₁) = ∠(B₁C₁,AC₁)"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "para a c1 b c1",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "c1",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, C₁ are collinear"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "para a1 b b c",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a1",
+            "B": "b",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A₁, B, C are collinear"
+          ]
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a1 b b c1 a1 i c1 i",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "cyclic a1 b c1 i",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a1",
+            "B": "c1",
+            "P": "b",
+            "Q": "i"
+          },
+          "candidates": 3,
+          "premises": [
+            "A₁, B, C₁, I are not collinear",
+            "∠(A₁B,BC₁) = ∠(A₁I,C₁I)"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a1 b a1 c1 b i c1 i",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "checked_rule",
+          "binding": {
+            "P": "a1",
+            "A": "b",
+            "B": "c1",
+            "Q": "i"
+          },
+          "candidates": 1,
+          "premises": [
+            "A₁BC₁I are cyclic"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "para a1 c1 c1 k",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a1",
+            "B": "c1",
+            "C": "k"
+          },
+          "candidates": 1,
+          "premises": [
+            "A₁, C₁, K are collinear"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c1 c1 k c1 k a k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "cong a c1 a k",
+          "native_rule": "r14 Equal base angles imply isosceles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "a",
+            "A": "c1",
+            "B": "k"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C₁, K are not collinear",
+            "∠(AC₁,C₁K) = ∠(C₁K,AK)"
+          ]
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a1 c1 a1 i c1 i a1 c1",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "cong a1 i c1 i",
+          "native_rule": "r14 Equal base angles imply isosceles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "i",
+            "A": "a1",
+            "B": "c1"
+          },
+          "candidates": 1,
+          "premises": [
+            "A₁, C₁, I are not collinear",
+            "∠(A₁C₁,A₁I) = ∠(C₁I,A₁C₁)"
+          ]
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b1 c1 b1 i c1 i b1 c1",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "cong c1 i b1 i",
+          "native_rule": "r14 Equal base angles imply isosceles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "i",
+            "A": "c1",
+            "B": "b1"
+          },
+          "candidates": 1,
+          "premises": [
+            "B₁, C₁, I are not collinear",
+            "∠(B₁C₁,B₁I) = ∠(C₁I,B₁C₁)"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b1 a k a1 i b1 i",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a b1 k i a1 b1",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b1",
+            "B": "a",
+            "C": "k",
+            "P": "a1",
+            "Q": "i",
+            "R": "b1"
+          },
+          "candidates": 3,
+          "premises": [
+            "A ≠ B₁",
+            "A ≠ K",
+            "A, B₁, K are not collinear",
+            "AB₁:AK = A₁I:B₁I",
+            "A₁ ≠ B₁",
+            "A₁ ≠ I",
+            "B₁ ≠ I",
+            "B₁ ≠ K",
+            "∠(AB₁,AK) = ∠(B₁I,A₁I)",
+            "▲AB₁K has the same orientation as ▲A₁IB₁"
+          ]
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a k b1 k a1 b1 b1 i",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "k",
+            "A": "a",
+            "C": "b1",
+            "Q": "b1",
+            "R": "a1",
+            "P": "i"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B₁",
+            "A ≠ K",
+            "A₁ ≠ B₁",
+            "A₁ ≠ I",
+            "B₁ ≠ I",
+            "B₁ ≠ K",
+            "▲AB₁K ≅ ▲IA₁B₁"
+          ]
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "para a b1 b1 c",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "b1",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B₁, C are collinear"
+          ]
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "para a1 c a1 b",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a1",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A₁, B, C are collinear"
+          ]
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a1 c b1 c a1 i b1 i",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "cyclic a1 b1 c i",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a1",
+            "B": "b1",
+            "P": "c",
+            "Q": "i"
+          },
+          "candidates": 1,
+          "premises": [
+            "A₁, B₁, C, I are not collinear",
+            "∠(A₁C,B₁C) = ∠(A₁I,B₁I)"
+          ]
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a1 b1 a1 i b1 c c i",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "checked_rule",
+          "binding": {
+            "P": "a1",
+            "A": "b1",
+            "B": "i",
+            "Q": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A₁B₁CI are cyclic"
+          ]
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "perp a1 b1 b1 k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ]
+    }
+  },
+  "peak_mib": 187.67
+}

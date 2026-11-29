@@ -1,0 +1,1103 @@
+{
+  "inputs": {
+    "driver_sha256": "770582034b85beb130e175ed5a346b5018c08b27f2720b6bb56b436674a2b169",
+    "protocol_sha256": "c991461f2c6528eefd6451d5d6ba83f211d9c1625aace8bf8483d318e509c92d",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/national/2021-22_72/grade11/p2",
+    "cpu": 8,
+    "repeat": 2,
+    "augmented": true,
+    "input_sha256": "b6f997bcae9fd51a7a1f89c37ac198236b2c0ce8bdee49a0ffeb573dc469b80c",
+    "native_record_sha256": "3f66eac40e36bdb1abd0a6a88e08fac955876c5a4b36b48b3a75e0bc7db6a49c",
+    "native_proof_sha256": "b79ee5b16a014a176bc0d76334a243bb34a13aed4646aa37cc0abeb1afe781f0"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 59,
+    "checked_steps": 59,
+    "checked_rule_steps": 42,
+    "guidance_s": 0.781,
+    "extraction_s": 0.09,
+    "initial_facts": 16,
+    "final_facts": 106,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-0.4179, -1.2977)\n- D(-0.4186, -0.0025)\n- E(0.1040, 0.4115)\n- F(-0.6683, -0.4847)\n- G(0.4502, 0.1825)\n- M(-0.3221, -0.7137)\n- N(-0.4182, -0.6501)\n- O(0.6265, 0.8255)\n\n## Assumptions:\n\n[C0] : F is the midpoint of BD\n[C1] : E is the midpoint of DO\n[C2] : DO = AO\n[C3] : C, D, N are collinear\n[C4] : CN = DN\n[C5] : M is the midpoint of AB\n[C6] : G is the midpoint of AO\n[C7] : EN = EF\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ C\n[N2] : B ≠ C\n[N3] : D ≠ F\n[N4] : D ≠ N\n[N5] : F ≠ N\n[N6] : A ≠ O\n[N7] : C ≠ O\n[N8] : D ≠ E\n[N9] : E ≠ F\n[N10] : B ≠ D\n[N11] : B ≠ O\n[N12] : D ≠ O\n[N13] : B, D, O are not collinear\n[N14] : ▲BDO has the same orientation as ▲DEF\n[N15] : C ≠ D\n[N16] : E ≠ N\n[N17] : M is to the same side of A->B as N is to C->D\n[N18] : C, D, O are not collinear\n[N19] : ▲CDO has the same orientation as ▲DEN\n[N20] : A, C, O are not collinear\n[N21] : ▲ACO has the same orientation as ▲DEF\n[N22] : B, C, D are not collinear\n[N23] : ▲BCD has the same orientation as ▲DFN\n[N24] : E, F, N are not collinear\n[N25] : ▲EFN has the same orientation as ▲EFN\n[N26] : A, B, C are not collinear\n[N27] : ▲ABC has the same orientation as ▲DFN\n\n\n# Goals\n\nAB = CD : Proved [43]\n\n\n# Proof:\n\n000. | F is the midpoint of BD [C0] =(r56 Properties of midpoint (coll))> B, D, F are collinear [0]\n001. | B, D, F are collinear [0] =(r82 Parallel from collinear)> BF ∥ DF [1]\n002. | E is the midpoint of DO [C1] =(r56 Properties of midpoint (coll))> D, E, O are collinear [2]\n003. | D, E, O are collinear [2] =(r82 Parallel from collinear)> DE ∥ DO [3]\n004. | BF ∥ DF [1], DE ∥ DO [3] =(AR Deduction)> ∠(BD,DO) = ∠(DF,DE) [4]\n005. | F is the midpoint of BD [C0] =(r51 Midpoint splits in two)> BD:DF = 2/1 [5]\n006. | E is the midpoint of DO [C1] =(r51 Midpoint splits in two)> DE:DO = 1/2 [6]\n007. | DO = AO [C2], BD:DF = 2/1 [5], DE:DO = 1/2 [6] =(AR Deduction)> BD:DF = DO:DE [7]\n008. | B ≠ D [N10], B ≠ O [N11], D ≠ E [N8], D ≠ F [N3], D ≠ O [N12], E ≠ F [N9], ∠(BD,DO) = ∠(DF,DE) [4], BD:DF = DO:DE [7], B, D, O are not collinear [N13], ▲BDO has the same orientation as ▲DEF [N14] =(r62 SAS Similarity of triangles (Direct))> ▲BDO ≅ ▲FDE [8]\n009. | B ≠ D [N10], B ≠ O [N11], D ≠ E [N8], D ≠ F [N3], D ≠ O [N12], E ≠ F [N9], ▲BDO ≅ ▲FDE [8] =(r52 Properties of similar triangles (Direct))> ∠(BO,DO) = ∠(EF,DE) [9]\n010. | C, D, N are collinear [C3] =(r82 Parallel from collinear)> CN ∥ DN [10]\n011. | CN ∥ DN [10], DE ∥ DO [3] =(AR Deduction)> ∠(CD,DO) = ∠(DN,DE) [11]\n012. | M is the midpoint of AB [C5] =(r56 Properties of midpoint (coll))> A, B, M are collinear [12]\n013. | M is the midpoint of AB [C5] =(r51 Midpoint splits in two)> AB:BM = 2/1 [13]\n014. | CN = DN [C4], AB:BM = 2/1 [13] =(AR Deduction)> AM:BM = DN:CN [14]\n015. | A, B, M are collinear [12], C, D, N are collinear [C3], AM:BM = DN:CN [14], M is to the same side of A->B as N is to C->D [N17] =(r71 Resolution of ratios)> AB:BM = CD:CN [15]\n016. | CN = DN [C4], DO = AO [C2], AB:BM = CD:CN [15], DE:DO = 1/2 [6] =(AR Deduction)> CD:DN = DO:DE [16]\n017. | C ≠ D [N15], C ≠ O [N7], D ≠ E [N8], D ≠ N [N4], D ≠ O [N12], E ≠ N [N16], ∠(CD,DO) = ∠(DN,DE) [11], CD:DN = DO:DE [16], C, D, O are not collinear [N18], ▲CDO has the same orientation as ▲DEN [N19] =(r62 SAS Similarity of triangles (Direct))> ▲CDO ≅ ▲NDE [17]\n018. | C ≠ D [N15], C ≠ O [N7], D ≠ E [N8], D ≠ N [N4], D ≠ O [N12], E ≠ N [N16], ▲CDO ≅ ▲NDE [17] =(r52 Properties of similar triangles (Direct))> ∠(CO,DO) = ∠(EN,DE) [18]\n019. | G is the midpoint of AO [C6] =(r56 Properties of midpoint (coll))> A, G, O are collinear [19]\n020. | A, G, O are collinear [19] =(r82 Parallel from collinear)> AG ∥ AO [20]\n021. | D, E, O are collinear [2] =(r82 Parallel from collinear)> EO ∥ DE [21]\n022. | A, G, O are collinear [19] =(r82 Parallel from collinear)> GO ∥ AG [22]\n023. | ∠(BO,DO) = ∠(EF,DE) [9], ∠(CO,DO) = ∠(EN,DE) [18], AG ∥ AO [20], DE ∥ DO [3], EO ∥ DE [21], GO ∥ AG [22] =(AR Deduction)> ∠(AO,CO) = ∠(EF,DE) [23]\n024. | C ≠ D [N15], C ≠ O [N7], D ≠ E [N8], D ≠ N [N4], D ≠ O [N12], E ≠ N [N16], ▲CDO ≅ ▲NDE [17] =(r52 Properties of similar triangles (Direct))> CD:CO = DN:EN [24]\n025. | CD:CO = DN:EN [24], DE:DO = 1/2 [6] =(AR Deduction)> AO:CO = DE:EF [25]\n026. | A ≠ C [N1], A ≠ O [N6], C ≠ O [N7], D ≠ E [N8], D ≠ F [N3], E ≠ F [N9], ∠(AO,CO) = ∠(EF,DE) [23], AO:CO = DE:EF [25], A, C, O are not collinear [N20], ▲ACO has the same orientation as ▲DEF [N21] =(r63 SAS Similarity of triangles (Reverse))> ▲ACO ≅ ▲DFE [26]\n027. | A ≠ C [N1], A ≠ O [N6], C ≠ O [N7], D ≠ E [N8], D ≠ F [N3], E ≠ F [N9], ▲ACO ≅ ▲DFE [26] =(r53 Properties of similar triangles (Reverse))> ∠(AC,AO) = ∠(DE,DF) [27]\n028. | BF ∥ DF [1], CN ∥ DN [10] =(AR Deduction)> ∠(BD,CD) = ∠(DF,DN) [28]\n029. | CN = DN [C4], AB:BM = CD:CN [15], BD:DF = 2/1 [5] =(AR Deduction)> BD:CD = DF:DN [29]\n030. | B ≠ C [N2], B ≠ D [N10], C ≠ D [N15], D ≠ F [N3], D ≠ N [N4], F ≠ N [N5], ∠(BD,CD) = ∠(DF,DN) [28], BD:CD = DF:DN [29], B, C, D are not collinear [N22], ▲BCD has the same orientation as ▲DFN [N23] =(r62 SAS Similarity of triangles (Direct))> ▲BCD ≅ ▲FND [30]\n031. | B ≠ C [N2], B ≠ D [N10], C ≠ D [N15], D ≠ F [N3], D ≠ N [N4], F ≠ N [N5], ▲BCD ≅ ▲FND [30] =(r52 Properties of similar triangles (Direct))> ∠(BC,BD) = ∠(FN,DF) [31]\n032. |  =(AR Deduction)> ∠(EF,EN) = ∠(EF,EN) [32]\n033. | EN = EF [C7] =(AR Deduction)> EF:EN = EN:EF [33]\n034. | E ≠ F [N9], E ≠ N [N16], F ≠ N [N5], ∠(EF,EN) = ∠(EF,EN) [32], EF:EN = EN:EF [33], E, F, N are not collinear [N24], ▲EFN has the same orientation as ▲EFN [N25] =(r63 SAS Similarity of triangles (Reverse))> ▲EFN ≅ ▲ENF [34]\n035. | E ≠ F [N9], E ≠ N [N16], F ≠ N [N5], ▲EFN ≅ ▲ENF [34] =(r53 Properties of similar triangles (Reverse))> ∠(EF,FN) = ∠(FN,EN) [35]\n036. | ∠(AC,AO) = ∠(DE,DF) [27], ∠(BC,BD) = ∠(FN,DF) [31], ∠(EF,FN) = ∠(FN,EN) [35], BF ∥ DF [1] =(AR Deduction)> ∠(AC,BC) = ∠(FN,DF) [36]\n037. | A ≠ C [N1], A ≠ O [N6], C ≠ O [N7], D ≠ E [N8], D ≠ F [N3], E ≠ F [N9], ▲ACO ≅ ▲DFE [26] =(r53 Properties of similar triangles (Reverse))> AC:AO = DF:DE [37]\n038. | B ≠ C [N2], B ≠ D [N10], C ≠ D [N15], D ≠ F [N3], D ≠ N [N4], F ≠ N [N5], ▲BCD ≅ ▲FND [30] =(r52 Properties of similar triangles (Direct))> BC:BD = FN:DF [38]\n039. | AC:AO = DF:DE [37], BC:BD = FN:DF [38], BD:DF = 2/1 [5] =(AR Deduction)> AC:BC = DF:FN [39]\n040. | A ≠ B [N0], A ≠ C [N1], B ≠ C [N2], D ≠ F [N3], D ≠ N [N4], F ≠ N [N5], ∠(AC,BC) = ∠(FN,DF) [36], AC:BC = DF:FN [39], A, B, C are not collinear [N26], ▲ABC has the same orientation as ▲DFN [N27] =(r63 SAS Similarity of triangles (Reverse))> ▲ABC ≅ ▲DNF [40]\n041. | A ≠ B [N0], A ≠ C [N1], B ≠ C [N2], D ≠ F [N3], D ≠ N [N4], F ≠ N [N5], ▲ABC ≅ ▲DNF [40] =(r53 Properties of similar triangles (Reverse))> AB:BC = DN:FN [41]\n042. | M is the midpoint of AB [C5] =(r51 Midpoint splits in two)> AB:AM = 2/1 [42]\n043. | AB:BC = DN:FN [41], AB:BM = CD:CN [15], AB:AM = 2/1 [42] =(AR Deduction)> AB = CD [43]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove ∠(BD,DO) = ∠(DF,DE):\n| Premise BF ∥ DF gives a linear equation with coefficients {}\n| Premise DE ∥ DO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BD,DO) = ∠(DF,DE)\n\n\n\n007. | Ratio Chasing to prove BD:DF = DO:DE:\n| Premise DO = AO gives a linear equation with coefficients {}\n| Premise BD:DF = 2/1 gives a linear equation with coefficients {}\n| Premise DE:DO = 1/2 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BD:DF = DO:DE\n\n\n\n011. | Angle Chasing to prove ∠(CD,DO) = ∠(DN,DE):\n| Premise CN ∥ DN gives a linear equation with coefficients {}\n| Premise DE ∥ DO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(CD,DO) = ∠(DN,DE)\n\n\n\n014. | Ratio Chasing to prove AM:BM = DN:CN:\n| Premise CN = DN gives a linear equation with coefficients {}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AM:BM = DN:CN\n\n\n\n016. | Ratio Chasing to prove CD:DN = DO:DE:\n| Premise CN = DN gives a linear equation with coefficients {}\n| Premise DO = AO gives a linear equation with coefficients {}\n| Premise AB:BM = CD:CN gives a linear equation with coefficients {}\n| Premise DE:DO = 1/2 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CD:DN = DO:DE\n\n\n\n023. | Angle Chasing to prove ∠(AO,CO) = ∠(EF,DE):\n| Premise ∠(BO,DO) = ∠(EF,DE) gives a linear equation with coefficients {}\n| Premise ∠(CO,DO) = ∠(EN,DE) gives a linear equation with coefficients {}\n| Premise AG ∥ AO gives a linear equation with coefficients {}\n| Premise DE ∥ DO gives a linear equation with coefficients {}\n| Premise EO ∥ DE gives a linear equation with coefficients {}\n| Premise GO ∥ AG gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AO,CO) = ∠(EF,DE)\n\n\n\n025. | Ratio Chasing to prove AO:CO = DE:EF:\n| Premise CD:CO = DN:EN gives a linear equation with coefficients {}\n| Premise DE:DO = 1/2 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AO:CO = DE:EF\n\n\n\n028. | Angle Chasing to prove ∠(BD,CD) = ∠(DF,DN):\n| Premise BF ∥ DF gives a linear equation with coefficients {}\n| Premise CN ∥ DN gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BD,CD) = ∠(DF,DN)\n\n\n\n029. | Ratio Chasing to prove BD:CD = DF:DN:\n| Premise CN = DN gives a linear equation with coefficients {}\n| Premise AB:BM = CD:CN gives a linear equation with coefficients {}\n| Premise BD:DF = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BD:CD = DF:DN\n\n\n\n032. | Angle Chasing to prove ∠(EF,EN) = ∠(EF,EN):\nWe are left with a linear equation with coefficients {} that gives ∠(EF,EN) = ∠(EF,EN)\n\n\n\n033. | Ratio Chasing to prove EF:EN = EN:EF:\n| Premise EN = EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives EF:EN = EN:EF\n\n\n\n036. | Angle Chasing to prove ∠(AC,BC) = ∠(FN,DF):\n| Premise ∠(AC,AO) = ∠(DE,DF) gives a linear equation with coefficients {}\n| Premise ∠(BC,BD) = ∠(FN,DF) gives a linear equation with coefficients {}\n| Premise ∠(EF,FN) = ∠(FN,EN) gives a linear equation with coefficients {}\n| Premise BF ∥ DF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,BC) = ∠(FN,DF)\n\n\n\n039. | Ratio Chasing to prove AC:BC = DF:FN:\n| Premise AC:AO = DF:DE gives a linear equation with coefficients {}\n| Premise BC:BD = FN:DF gives a linear equation with coefficients {}\n| Premise BD:DF = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AC:BC = DF:FN\n\n\n\n043. | Ratio Chasing to prove AB = CD:\n| Premise AB:BC = DN:FN gives a linear equation with coefficients {}\n| Premise AB:BM = CD:CN gives a linear equation with coefficients {}\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB = CD\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "coll a g o",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "g",
+            "A": "a",
+            "B": "o"
+          },
+          "candidates": 3,
+          "premises": [
+            "G is the midpoint of AO"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "para a g a o",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "g",
+            "B": "a",
+            "C": "o"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, G, O are collinear"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "coll a b m",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "m",
+            "A": "a",
+            "B": "b"
+          },
+          "candidates": 5,
+          "premises": [
+            "M is the midpoint of AB"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "para a m a b",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "a",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, M are collinear"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a o a m a g",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "rconst a b a m 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "m",
+            "A": "a",
+            "B": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "M is the midpoint of AB"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "rconst a g a o 1/2",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "g",
+            "A": "a",
+            "B": "o"
+          },
+          "candidates": 1,
+          "premises": [
+            "G is the midpoint of AO"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a m a o a g",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "simtri a b o a m g",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "C": "o",
+            "P": "m",
+            "Q": "a",
+            "R": "g"
+          },
+          "candidates": 5,
+          "premises": [
+            "A ≠ B",
+            "A ≠ G",
+            "A ≠ M",
+            "A ≠ O",
+            "A, B, O are not collinear",
+            "AB:AM = AO:AG",
+            "B ≠ O",
+            "G ≠ M",
+            "∠(AB,AO) = ∠(AM,AG)",
+            "▲ABO has the same orientation as ▲AMG"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a g g m a o b o",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "g",
+            "A": "a",
+            "C": "m",
+            "Q": "o",
+            "P": "a",
+            "R": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ G",
+            "A ≠ M",
+            "A ≠ O",
+            "B ≠ O",
+            "G ≠ M",
+            "▲ABO ≅ ▲AMG"
+          ]
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "coll b d f",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "f",
+            "A": "b",
+            "B": "d"
+          },
+          "candidates": 5,
+          "premises": [
+            "F is the midpoint of BD"
+          ]
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "para b f b d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "f",
+            "B": "b",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, D, F are collinear"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "para b f d f",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "f",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, D, F are collinear"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "coll d e o",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "e",
+            "A": "d",
+            "B": "o"
+          },
+          "candidates": 3,
+          "premises": [
+            "E is the midpoint of DO"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "para d e d o",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "d",
+            "C": "o"
+          },
+          "candidates": 1,
+          "premises": [
+            "D, E, O are collinear"
+          ]
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b d d o d f d e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "rconst b d d f 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "f",
+            "A": "d",
+            "B": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "F is the midpoint of BD"
+          ]
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "rconst d e d o 1/2",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "e",
+            "A": "d",
+            "B": "o"
+          },
+          "candidates": 1,
+          "premises": [
+            "E is the midpoint of DO"
+          ]
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b d d f d o d e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "simtri b d o f d e",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "d",
+            "C": "o",
+            "P": "f",
+            "Q": "d",
+            "R": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ D",
+            "B ≠ O",
+            "B, D, O are not collinear",
+            "BD:DF = DO:DE",
+            "D ≠ E",
+            "D ≠ F",
+            "D ≠ O",
+            "E ≠ F",
+            "∠(BD,DO) = ∠(DF,DE)",
+            "▲BDO has the same orientation as ▲DEF"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b o d o e f d e",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "o",
+            "A": "b",
+            "C": "d",
+            "Q": "e",
+            "P": "f",
+            "R": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ D",
+            "B ≠ O",
+            "D ≠ E",
+            "D ≠ F",
+            "D ≠ O",
+            "E ≠ F",
+            "▲BDO ≅ ▲FDE"
+          ]
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "para c n c d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "n",
+            "B": "c",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, D, N are collinear"
+          ]
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "para c n d n",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "n",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, D, N are collinear"
+          ]
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "eqangle c d d o d n d e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "rconst a b b m 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "m",
+            "A": "b",
+            "B": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "M is the midpoint of AB"
+          ]
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a m b m d n c n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b b m c d c n",
+          "native_rule": "r71 Resolution of ratios",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "b",
+            "C": "a",
+            "D": "n",
+            "E": "c",
+            "F": "d"
+          },
+          "candidates": 2,
+          "premises": [
+            "A, B, M are collinear",
+            "AM:BM = DN:CN",
+            "C, D, N are collinear",
+            "M is to the same side of A->B as N is to C->D"
+          ]
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "eqratio c d d n d o d e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "simtri c d o n d e",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "d",
+            "C": "o",
+            "P": "n",
+            "Q": "d",
+            "R": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "C ≠ D",
+            "C ≠ O",
+            "C, D, O are not collinear",
+            "CD:DN = DO:DE",
+            "D ≠ E",
+            "D ≠ N",
+            "D ≠ O",
+            "E ≠ N",
+            "∠(CD,DO) = ∠(DN,DE)",
+            "▲CDO has the same orientation as ▲DEN"
+          ]
+        }
+      ],
+      "29": [
+        {
+          "sweep": 1,
+          "expression": "eqangle c o d o e n d e",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "o",
+            "A": "c",
+            "C": "d",
+            "Q": "e",
+            "P": "n",
+            "R": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "C ≠ D",
+            "C ≠ O",
+            "D ≠ E",
+            "D ≠ N",
+            "D ≠ O",
+            "E ≠ N",
+            "▲CDO ≅ ▲NDE"
+          ]
+        }
+      ],
+      "30": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a m b o g m",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "a",
+            "C": "o",
+            "Q": "m",
+            "P": "a",
+            "R": "g"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ G",
+            "A ≠ M",
+            "A ≠ O",
+            "B ≠ O",
+            "G ≠ M",
+            "▲ABO ≅ ▲AMG"
+          ]
+        }
+      ],
+      "31": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b d b o d f e f",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "d",
+            "C": "o",
+            "Q": "f",
+            "P": "d",
+            "R": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ D",
+            "B ≠ O",
+            "D ≠ E",
+            "D ≠ F",
+            "D ≠ O",
+            "E ≠ F",
+            "▲BDO ≅ ▲FDE"
+          ]
+        }
+      ],
+      "32": [
+        {
+          "sweep": 1,
+          "expression": "rconst a o g o 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "g",
+            "A": "o",
+            "B": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "G is the midpoint of AO"
+          ]
+        }
+      ],
+      "33": [
+        {
+          "sweep": 1,
+          "expression": "rconst d o e o 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "e",
+            "A": "o",
+            "B": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "E is the midpoint of DO"
+          ]
+        }
+      ],
+      "34": [
+        {
+          "sweep": 1,
+          "expression": "eqratio e n e o g m g o",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "35": [
+        {
+          "sweep": 1,
+          "expression": "eqratio e o g o n o m o",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "36": [
+        {
+          "sweep": 1,
+          "expression": "simtrir e n o g m o",
+          "native_rule": "r61 SSS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "n",
+            "C": "o",
+            "P": "g",
+            "Q": "m",
+            "R": "o"
+          },
+          "candidates": 1,
+          "premises": [
+            "E ≠ N",
+            "E ≠ O",
+            "E, N, O are not collinear",
+            "EN:GM = NO:MO",
+            "EO:GO = NO:MO",
+            "G ≠ M",
+            "G ≠ O",
+            "M ≠ O",
+            "N ≠ O",
+            "▲ENO has the same orientation as ▲GOM"
+          ]
+        }
+      ],
+      "37": [
+        {
+          "sweep": 1,
+          "expression": "eqangle e n e o g o g m",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "e",
+            "A": "n",
+            "C": "o",
+            "Q": "g",
+            "R": "o",
+            "P": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "E ≠ N",
+            "E ≠ O",
+            "G ≠ M",
+            "G ≠ O",
+            "M ≠ O",
+            "N ≠ O",
+            "▲ENO ≅ ▲GMO"
+          ]
+        }
+      ],
+      "38": [
+        {
+          "sweep": 1,
+          "expression": "para e o d e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "o",
+            "B": "e",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "D, E, O are collinear"
+          ]
+        }
+      ],
+      "39": [
+        {
+          "sweep": 1,
+          "expression": "para g o a g",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "o",
+            "B": "g",
+            "C": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, G, O are collinear"
+          ]
+        }
+      ],
+      "40": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a o c o e f d e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "41": [
+        {
+          "sweep": 1,
+          "expression": "eqratio c d c o d n e n",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "c",
+            "A": "d",
+            "C": "o",
+            "Q": "n",
+            "P": "d",
+            "R": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "C ≠ D",
+            "C ≠ O",
+            "D ≠ E",
+            "D ≠ N",
+            "D ≠ O",
+            "E ≠ N",
+            "▲CDO ≅ ▲NDE"
+          ]
+        }
+      ],
+      "42": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a o c o d e e f",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "43": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a c o d f e",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "o",
+            "C": "c",
+            "P": "d",
+            "Q": "e",
+            "R": "f"
+          },
+          "candidates": 2,
+          "premises": [
+            "A ≠ C",
+            "A ≠ O",
+            "A, C, O are not collinear",
+            "AO:CO = DE:EF",
+            "C ≠ O",
+            "D ≠ E",
+            "D ≠ F",
+            "E ≠ F",
+            "∠(AO,CO) = ∠(EF,DE)",
+            "▲ACO has the same orientation as ▲DEF"
+          ]
+        }
+      ],
+      "44": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c a o d e d f",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "c",
+            "C": "o",
+            "Q": "d",
+            "R": "e",
+            "P": "f"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ C",
+            "A ≠ O",
+            "C ≠ O",
+            "D ≠ E",
+            "D ≠ F",
+            "E ≠ F",
+            "▲ACO ≅ ▲DFE"
+          ]
+        }
+      ],
+      "45": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b d c d d f d n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "46": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b d c d d f d n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "47": [
+        {
+          "sweep": 1,
+          "expression": "simtri b c d f n d",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "d",
+            "C": "c",
+            "P": "f",
+            "Q": "d",
+            "R": "n"
+          },
+          "candidates": 2,
+          "premises": [
+            "B ≠ C",
+            "B ≠ D",
+            "B, C, D are not collinear",
+            "BD:CD = DF:DN",
+            "C ≠ D",
+            "D ≠ F",
+            "D ≠ N",
+            "F ≠ N",
+            "∠(BD,CD) = ∠(DF,DN)",
+            "▲BCD has the same orientation as ▲DFN"
+          ]
+        }
+      ],
+      "48": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b c b d f n d f",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "c",
+            "C": "d",
+            "Q": "f",
+            "P": "n",
+            "R": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ C",
+            "B ≠ D",
+            "C ≠ D",
+            "D ≠ F",
+            "D ≠ N",
+            "F ≠ N",
+            "▲BCD ≅ ▲FND"
+          ]
+        }
+      ],
+      "49": [
+        {
+          "sweep": 1,
+          "expression": "eqratio e f e n e n e f",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "50": [
+        {
+          "sweep": 1,
+          "expression": "simtrir e f n e n f",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "f",
+            "B": "e",
+            "C": "n",
+            "P": "n",
+            "Q": "e",
+            "R": "f"
+          },
+          "candidates": 3,
+          "premises": [
+            "E ≠ F",
+            "E ≠ N",
+            "E, F, N are not collinear",
+            "EF:EN = EN:EF",
+            "F ≠ N",
+            "∠(EF,EN) = ∠(EF,EN)",
+            "▲EFN has the same orientation as ▲EFN"
+          ]
+        }
+      ],
+      "51": [
+        {
+          "sweep": 1,
+          "expression": "eqangle e f f n f n e n",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "f",
+            "A": "e",
+            "C": "n",
+            "Q": "n",
+            "R": "f",
+            "P": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "E ≠ F",
+            "E ≠ N",
+            "F ≠ N",
+            "▲EFN ≅ ▲ENF"
+          ]
+        }
+      ],
+      "52": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c b c f n d f",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "53": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c a o d f d e",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "c",
+            "C": "o",
+            "Q": "d",
+            "P": "f",
+            "R": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ C",
+            "A ≠ O",
+            "C ≠ O",
+            "D ≠ E",
+            "D ≠ F",
+            "E ≠ F",
+            "▲ACO ≅ ▲DFE"
+          ]
+        }
+      ],
+      "54": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b c b d f n d f",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "c",
+            "C": "d",
+            "Q": "f",
+            "P": "n",
+            "R": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ C",
+            "B ≠ D",
+            "C ≠ D",
+            "D ≠ F",
+            "D ≠ N",
+            "F ≠ N",
+            "▲BCD ≅ ▲FND"
+          ]
+        }
+      ],
+      "55": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c b c d f f n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "56": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a b c d n f",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "c",
+            "C": "b",
+            "P": "d",
+            "Q": "f",
+            "R": "n"
+          },
+          "candidates": 2,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A, B, C are not collinear",
+            "AC:BC = DF:FN",
+            "B ≠ C",
+            "D ≠ F",
+            "D ≠ N",
+            "F ≠ N",
+            "∠(AC,BC) = ∠(FN,DF)",
+            "▲ABC has the same orientation as ▲DFN"
+          ]
+        }
+      ],
+      "57": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b b c d n f n",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "a",
+            "C": "c",
+            "Q": "n",
+            "P": "d",
+            "R": "f"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "B ≠ C",
+            "D ≠ F",
+            "D ≠ N",
+            "F ≠ N",
+            "▲ABC ≅ ▲DNF"
+          ]
+        }
+      ],
+      "58": [
+        {
+          "sweep": 1,
+          "expression": "cong a b c d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ]
+    }
+  },
+  "peak_mib": 189.26
+}

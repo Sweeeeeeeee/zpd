@@ -1,0 +1,395 @@
+{
+  "inputs": {
+    "driver_sha256": "770582034b85beb130e175ed5a346b5018c08b27f2720b6bb56b436674a2b169",
+    "protocol_sha256": "c991461f2c6528eefd6451d5d6ba83f211d9c1625aace8bf8483d318e509c92d",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/tst/2023_imo/day2/p5",
+    "cpu": 1,
+    "repeat": 1,
+    "augmented": false,
+    "input_sha256": "2e72c54d76ee596c8a6c9aac724bb68ad86e3cedf59c3f140064596b03cfea96",
+    "native_record_sha256": "f7742bb4c2c11a1b4b3c510c968f685d46bc3c01694eea7c8a40006816a6d8fb",
+    "native_proof_sha256": "5d8c81508d0eab48df20326edbfa856be9df421bedccdb2e4ee732f98d9d8eb6"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 23,
+    "checked_steps": 23,
+    "checked_rule_steps": 16,
+    "guidance_s": 0.184,
+    "extraction_s": 0.032,
+    "initial_facts": 24,
+    "final_facts": 60,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.1968, 0.9578)\n- B(0.4332, 0.5291)\n- C(0.9407, 0.6628)\n- D(0.9354, 1.1523)\n- E(0.3083, 0.3741)\n- F(0.9443, 0.3372)\n- I(0.8023, 0.7683)\n- J(0.5018, 0.6892)\n- X(0.6259, 0.5799)\n\n## Assumptions:\n\n[C0] : ∠(AB,AJ) = ∠(AJ,AC)\n[C1] : B, D, E are collinear\n[C2] : C, D, F are collinear\n[C3] : AB = CD\n[C4] : AD ∥ BC\n[C5] : BI ∥ EX\n[C6] : B, C, X are collinear\n[C7] : CI ∥ FX\n[C8] : A, J, X are collinear\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ C\n[N2] : A ≠ E\n[N3] : A ≠ F\n[N4] : B ≠ E\n[N5] : C ≠ F\n[N6] : AB ∦ CD\n[N7] : A, B, C, D are not collinear\n[N8] : B, E, X are not collinear\n[N9] : C, F, X are not collinear\n[N10] : A, B, C are not collinear\n[N11] : A, B, E are not collinear\n[N12] : ▲ABE has the same orientation as ▲ACF\n[N13] : A, D, E, F are not collinear\n\n\n# Goals\n\nADEF are cyclic : Proved [22]\n\n\n# Proof:\n\n000. | B, D, E are collinear [C1] =(r82 Parallel from collinear)> BE ∥ BD [0]\n001. | C, D, F are collinear [C2] =(r82 Parallel from collinear)> CD ∥ CF [1]\n002. | ∠(AB,AJ) = ∠(AJ,AC) [C0], BE ∥ BD [0], CD ∥ CF [1] =(AR Deduction)> ∠(AB,BE) = ∠(AC,CF) [2]\n003. | AB = CD [C3], AB ∦ CD [N6], AD ∥ BC [C4] =(r91 Equal angles in an isosceles trapezoid)> ∠(AC,BC) = ∠(BC,BD) [3]\n004. | ∠(AC,BC) = ∠(BC,BD) [3], AD ∥ BC [C4] =(AR Deduction)> ∠(AC,BC) = ∠(AD,BD) [4]\n005. | ∠(AC,BC) = ∠(AD,BD) [4], A, B, C, D are not collinear [N7] =(r04 Congruent angles are in a cyclic)> ABCD are cyclic [5]\n006. | ABCD are cyclic [5] =(r03 Arc determines internal angles)> ∠(AB,BD) = ∠(AC,CD) [6]\n007. | B, C, X are collinear [C6] =(r82 Parallel from collinear)> BX ∥ BC [7]\n008. | ∠(AB,BD) = ∠(AC,CD) [6], ∠(AC,BC) = ∠(BC,BD) [3], BE ∥ BD [0], BI ∥ EX [C5], BX ∥ BC [7] =(AR Deduction)> ∠(BE,EX) = ∠(EX,BX) [8]\n009. | ∠(BE,EX) = ∠(EX,BX) [8], B, E, X are not collinear [N8] =(r14 Equal base angles imply isosceles)> BX = BE [9]\n010. | B, C, X are collinear [C6] =(r82 Parallel from collinear)> BX ∥ CX [10]\n011. | ∠(AB,BD) = ∠(AC,CD) [6], ∠(AC,BC) = ∠(BC,BD) [3], BX ∥ CX [10], CD ∥ CF [1], CI ∥ FX [C7] =(AR Deduction)> ∠(CF,FX) = ∠(FX,CX) [11]\n012. | ∠(CF,FX) = ∠(FX,CX) [11], C, F, X are not collinear [N9] =(r14 Equal base angles imply isosceles)> CX = CF [12]\n013. | A, J, X are collinear [C8] =(r82 Parallel from collinear)> AJ ∥ AX [13]\n014. | ∠(AB,AJ) = ∠(AJ,AC) [C0], AJ ∥ AX [13] =(AR Deduction)> ∠(AB,AX) = ∠(AX,AC) [14]\n015. | B, C, X are collinear [C6], ∠(AB,AX) = ∠(AX,AC) [14], A, B, C are not collinear [N10] =(r12 Bisector theorem II)> AB:AC = BX:CX [15]\n016. | BX = BE [9], CX = CF [12], AB:AC = BX:CX [15] =(AR Deduction)> AB:AC = BE:CF [16]\n017. | A ≠ B [N0], A ≠ C [N1], A ≠ E [N2], A ≠ F [N3], B ≠ E [N4], C ≠ F [N5], ∠(AB,BE) = ∠(AC,CF) [2], AB:AC = BE:CF [16], A, B, E are not collinear [N11], ▲ABE has the same orientation as ▲ACF [N12] =(r62 SAS Similarity of triangles (Direct))> ▲ABE ≅ ▲ACF [17]\n018. | A ≠ B [N0], A ≠ C [N1], A ≠ E [N2], A ≠ F [N3], B ≠ E [N4], C ≠ F [N5], ▲ABE ≅ ▲ACF [17] =(r52 Properties of similar triangles (Direct))> ∠(AB,AE) = ∠(AC,AF) [18]\n019. | B, D, E are collinear [C1] =(r82 Parallel from collinear)> DE ∥ BD [19]\n020. | C, D, F are collinear [C2] =(r82 Parallel from collinear)> DF ∥ CD [20]\n021. | ∠(AB,AE) = ∠(AC,AF) [18], DE ∥ BD [19], DF ∥ CD [20] =(AR Deduction)> ∠(AE,DE) = ∠(AF,DF) [21]\n022. | ∠(AE,DE) = ∠(AF,DF) [21], A, D, E, F are not collinear [N13] =(r04 Congruent angles are in a cyclic)> ADEF are cyclic [22]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove ∠(AB,BE) = ∠(AC,CF):\n| Premise ∠(AB,AJ) = ∠(AJ,AC) gives a linear equation with coefficients {}\n| Premise BE ∥ BD gives a linear equation with coefficients {}\n| Premise CD ∥ CF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BE) = ∠(AC,CF)\n\n\n\n004. | Angle Chasing to prove ∠(AC,BC) = ∠(AD,BD):\n| Premise ∠(AC,BC) = ∠(BC,BD) gives a linear equation with coefficients {}\n| Premise AD ∥ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,BC) = ∠(AD,BD)\n\n\n\n008. | Angle Chasing to prove ∠(BE,EX) = ∠(EX,BX):\n| Premise ∠(AB,BD) = ∠(AC,CD) gives a linear equation with coefficients {}\n| Premise ∠(AC,BC) = ∠(BC,BD) gives a linear equation with coefficients {}\n| Premise BE ∥ BD gives a linear equation with coefficients {}\n| Premise BI ∥ EX gives a linear equation with coefficients {}\n| Premise BX ∥ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BE,EX) = ∠(EX,BX)\n\n\n\n011. | Angle Chasing to prove ∠(CF,FX) = ∠(FX,CX):\n| Premise ∠(AB,BD) = ∠(AC,CD) gives a linear equation with coefficients {}\n| Premise ∠(AC,BC) = ∠(BC,BD) gives a linear equation with coefficients {}\n| Premise BX ∥ CX gives a linear equation with coefficients {}\n| Premise CD ∥ CF gives a linear equation with coefficients {}\n| Premise CI ∥ FX gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(CF,FX) = ∠(FX,CX)\n\n\n\n014. | Angle Chasing to prove ∠(AB,AX) = ∠(AX,AC):\n| Premise ∠(AB,AJ) = ∠(AJ,AC) gives a linear equation with coefficients {}\n| Premise AJ ∥ AX gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AX) = ∠(AX,AC)\n\n\n\n016. | Ratio Chasing to prove AB:AC = BE:CF:\n| Premise BX = BE gives a linear equation with coefficients {}\n| Premise CX = CF gives a linear equation with coefficients {}\n| Premise AB:AC = BX:CX gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:AC = BE:CF\n\n\n\n021. | Angle Chasing to prove ∠(AE,DE) = ∠(AF,DF):\n| Premise ∠(AB,AE) = ∠(AC,AF) gives a linear equation with coefficients {}\n| Premise DE ∥ BD gives a linear equation with coefficients {}\n| Premise DF ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AE,DE) = ∠(AF,DF)\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c b c b c b d",
+          "native_rule": "r91 Equal angles in an isosceles trapezoid",
+          "status": "checked_rule",
+          "binding": {
+            "C": "c",
+            "A": "a",
+            "B": "b",
+            "D": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "AB = CD",
+            "AB ∦ CD",
+            "AD ∥ BC"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c a d b c b d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "cyclic a b c d",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "b",
+            "P": "c",
+            "Q": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, C, D are not collinear",
+            "∠(AC,BC) = ∠(AD,BD)"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b d a c c d",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "checked_rule",
+          "binding": {
+            "P": "b",
+            "A": "a",
+            "B": "d",
+            "Q": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "ABCD are cyclic"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "para b e b d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "b",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, D, E are collinear"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "para c d c f",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "c",
+            "C": "f"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, D, F are collinear"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b e a c c f",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "para b x b c",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "x",
+            "B": "b",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, X are collinear"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b e e x e x b x",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "cong b x b e",
+          "native_rule": "r14 Equal base angles imply isosceles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "b",
+            "A": "x",
+            "B": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, E, X are not collinear",
+            "∠(BE,EX) = ∠(EX,BX)"
+          ]
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "para b x c x",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "x",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, X are collinear"
+          ]
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "eqangle c f f x f x c x",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "cong c x c f",
+          "native_rule": "r14 Equal base angles imply isosceles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "c",
+            "A": "x",
+            "B": "f"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, F, X are not collinear",
+            "∠(CF,FX) = ∠(FX,CX)"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "para a j a x",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "j",
+            "B": "a",
+            "C": "x"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, J, X are collinear"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a x a x a c",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a c b x c x",
+          "native_rule": "r12 Bisector theorem II",
+          "status": "checked_rule",
+          "binding": {
+            "D": "x",
+            "B": "b",
+            "C": "c",
+            "A": "a"
+          },
+          "candidates": 7,
+          "premises": [
+            "A, B, C are not collinear",
+            "B, C, X are collinear",
+            "∠(AB,AX) = ∠(AX,AC)"
+          ]
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a c b e c f",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "simtri a b e a c f",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "b",
+            "C": "e",
+            "P": "a",
+            "Q": "c",
+            "R": "f"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ E",
+            "A ≠ F",
+            "A, B, E are not collinear",
+            "AB:AC = BE:CF",
+            "B ≠ E",
+            "C ≠ F",
+            "∠(AB,BE) = ∠(AC,CF)",
+            "▲ABE has the same orientation as ▲ACF"
+          ]
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a e a c a f",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "b",
+            "C": "e",
+            "Q": "a",
+            "P": "c",
+            "R": "f"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ E",
+            "A ≠ F",
+            "B ≠ E",
+            "C ≠ F",
+            "▲ABE ≅ ▲ACF"
+          ]
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "para d e b d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "d",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, D, E are collinear"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "para d f c d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "f",
+            "B": "d",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, D, F are collinear"
+          ]
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a e a f d e d f",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "cyclic a d e f",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "d",
+            "P": "e",
+            "Q": "f"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, D, E, F are not collinear",
+            "∠(AE,DE) = ∠(AF,DF)"
+          ]
+        }
+      ]
+    }
+  },
+  "peak_mib": 187.96
+}

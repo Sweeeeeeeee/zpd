@@ -1,0 +1,604 @@
+{
+  "inputs": {
+    "driver_sha256": "770582034b85beb130e175ed5a346b5018c08b27f2720b6bb56b436674a2b169",
+    "protocol_sha256": "c991461f2c6528eefd6451d5d6ba83f211d9c1625aace8bf8483d318e509c92d",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/open/1988-89_16/grade08/p4",
+    "cpu": 1,
+    "repeat": 1,
+    "augmented": false,
+    "input_sha256": "b7fec51372449512483a9163c79ff1aece95dc1fab466f1ee4f92ca483a665c3",
+    "native_record_sha256": "2f3d3fc7698a1114dc5f6836fa9344fce7bb406a8d0089bfca6f7e64f5a8b1f9",
+    "native_proof_sha256": "a08d49ccf7c87e4a2456b67eee642399690f2b7e9e9f64a2977bde390241a99a"
+  },
+  "result": {
+    "outcome": "no_transcript",
+    "native_steps": 33,
+    "checked_steps": 32,
+    "checked_rule_steps": 23,
+    "guidance_s": 0.445,
+    "extraction_s": 0.0,
+    "initial_facts": 44,
+    "final_facts": 91,
+    "goal": false,
+    "proof": null,
+    "extraction_error": "TypeError: unhashable type: 'LineMerge'",
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a w2 c2 w2 c2 w2 a w2",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a c2 w2 c2 a w2",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "w2",
+            "C": "c2",
+            "P": "c2",
+            "Q": "w2",
+            "R": "a"
+          },
+          "candidates": 2,
+          "premises": [
+            "A ≠ C₂",
+            "A ≠ W₂",
+            "A, C₂, W₂ are not collinear",
+            "AW₂:C₂W₂ = C₂W₂:AW₂",
+            "C₂ ≠ W₂",
+            "∠(AW₂,C₂W₂) = ∠(AW₂,C₂W₂)",
+            "▲AC₂W₂ has the same orientation as ▲AC₂W₂"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c2 a w2 c2 w2 a c2",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "c2",
+            "C": "w2",
+            "Q": "c2",
+            "R": "w2",
+            "P": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ C₂",
+            "A ≠ W₂",
+            "C₂ ≠ W₂",
+            "▲AC₂W₂ ≅ ▲C₂AW₂"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a w3 c3 w3 c3 w3 a w3",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a c3 w3 c3 a w3",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "w3",
+            "C": "c3",
+            "P": "c3",
+            "Q": "w3",
+            "R": "a"
+          },
+          "candidates": 2,
+          "premises": [
+            "A ≠ C₃",
+            "A ≠ W₃",
+            "A, C₃, W₃ are not collinear",
+            "AW₃:C₃W₃ = C₃W₃:AW₃",
+            "C₃ ≠ W₃",
+            "∠(AW₃,C₃W₃) = ∠(AW₃,C₃W₃)",
+            "▲AC₃W₃ has the same orientation as ▲AC₃W₃"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c3 a w3 c3 w3 a c3",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "c3",
+            "C": "w3",
+            "Q": "c3",
+            "R": "w3",
+            "P": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ C₃",
+            "A ≠ W₃",
+            "C₃ ≠ W₃",
+            "▲AC₃W₃ ≅ ▲C₃AW₃"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b2 w2 c2 w2 c2 w2 b2 w2",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b2 c2 w2 c2 b2 w2",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b2",
+            "B": "w2",
+            "C": "c2",
+            "P": "c2",
+            "Q": "w2",
+            "R": "b2"
+          },
+          "candidates": 2,
+          "premises": [
+            "B₂ ≠ C₂",
+            "B₂ ≠ W₂",
+            "B₂, C₂, W₂ are not collinear",
+            "B₂W₂:C₂W₂ = C₂W₂:B₂W₂",
+            "C₂ ≠ W₂",
+            "∠(B₂W₂,C₂W₂) = ∠(B₂W₂,C₂W₂)",
+            "▲B₂C₂W₂ has the same orientation as ▲B₂C₂W₂"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b2 c2 b2 w2 c2 w2 b2 c2",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b2",
+            "A": "c2",
+            "C": "w2",
+            "Q": "c2",
+            "R": "w2",
+            "P": "b2"
+          },
+          "candidates": 1,
+          "premises": [
+            "B₂ ≠ C₂",
+            "B₂ ≠ W₂",
+            "C₂ ≠ W₂",
+            "▲B₂C₂W₂ ≅ ▲C₂B₂W₂"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b3 w3 c3 w3 c3 w3 b3 w3",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b3 c3 w3 c3 b3 w3",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b3",
+            "B": "w3",
+            "C": "c3",
+            "P": "c3",
+            "Q": "w3",
+            "R": "b3"
+          },
+          "candidates": 2,
+          "premises": [
+            "B₃ ≠ C₃",
+            "B₃ ≠ W₃",
+            "B₃, C₃, W₃ are not collinear",
+            "B₃W₃:C₃W₃ = C₃W₃:B₃W₃",
+            "C₃ ≠ W₃",
+            "∠(B₃W₃,C₃W₃) = ∠(B₃W₃,C₃W₃)",
+            "▲B₃C₃W₃ has the same orientation as ▲B₃C₃W₃"
+          ]
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b3 c3 b3 w3 c3 w3 b3 c3",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b3",
+            "A": "c3",
+            "C": "w3",
+            "Q": "c3",
+            "R": "w3",
+            "P": "b3"
+          },
+          "candidates": 1,
+          "premises": [
+            "B₃ ≠ C₃",
+            "B₃ ≠ W₃",
+            "C₃ ≠ W₃",
+            "▲B₃C₃W₃ ≅ ▲C₃B₃W₃"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "para b2 o b1 o",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b2",
+            "B": "o",
+            "C": "b1"
+          },
+          "candidates": 1,
+          "premises": [
+            "B₁, B₂, O are collinear"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "para b2 o b2 c2",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "o",
+            "B": "b2",
+            "C": "c2"
+          },
+          "candidates": 1,
+          "premises": [
+            "B₂, C₂, O are collinear"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "para b3 o b1 o",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b3",
+            "B": "o",
+            "C": "b1"
+          },
+          "candidates": 1,
+          "premises": [
+            "B₁, B₃, O are collinear"
+          ]
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "para c3 o b3 c3",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "o",
+            "B": "c3",
+            "C": "b3"
+          },
+          "candidates": 1,
+          "premises": [
+            "B₃, C₃, O are collinear"
+          ]
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "para c3 o b3 o",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c3",
+            "B": "o",
+            "C": "b3"
+          },
+          "candidates": 1,
+          "premises": [
+            "B₃, C₃, O are collinear"
+          ]
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "para a i2 a i3",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "coll a i2 i3",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "i2",
+            "C": "i3"
+          },
+          "candidates": 1,
+          "premises": [
+            "AI₂ ∥ AI₃"
+          ]
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "para a i2 i2 i3",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "i2",
+            "C": "i3"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, I₂, I₃ are collinear"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a w1 c1 w1 c1 w1 a w1",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a c1 w1 c1 a w1",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "w1",
+            "C": "c1",
+            "P": "c1",
+            "Q": "w1",
+            "R": "a"
+          },
+          "candidates": 2,
+          "premises": [
+            "A ≠ C₁",
+            "A ≠ W₁",
+            "A, C₁, W₁ are not collinear",
+            "AW₁:C₁W₁ = C₁W₁:AW₁",
+            "C₁ ≠ W₁",
+            "∠(AW₁,C₁W₁) = ∠(AW₁,C₁W₁)",
+            "▲AC₁W₁ has the same orientation as ▲AC₁W₁"
+          ]
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c1 a w1 c1 w1 a c1",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "c1",
+            "C": "w1",
+            "Q": "c1",
+            "R": "w1",
+            "P": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ C₁",
+            "A ≠ W₁",
+            "C₁ ≠ W₁",
+            "▲AC₁W₁ ≅ ▲C₁AW₁"
+          ]
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b1 w1 c1 w1 c1 w1 b1 w1",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b1 c1 w1 c1 b1 w1",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b1",
+            "B": "w1",
+            "C": "c1",
+            "P": "c1",
+            "Q": "w1",
+            "R": "b1"
+          },
+          "candidates": 2,
+          "premises": [
+            "B₁ ≠ C₁",
+            "B₁ ≠ W₁",
+            "B₁, C₁, W₁ are not collinear",
+            "B₁W₁:C₁W₁ = C₁W₁:B₁W₁",
+            "C₁ ≠ W₁",
+            "∠(B₁W₁,C₁W₁) = ∠(B₁W₁,C₁W₁)",
+            "▲B₁C₁W₁ has the same orientation as ▲B₁C₁W₁"
+          ]
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b1 c1 b1 w1 c1 w1 b1 c1",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b1",
+            "A": "c1",
+            "C": "w1",
+            "Q": "c1",
+            "R": "w1",
+            "P": "b1"
+          },
+          "candidates": 1,
+          "premises": [
+            "B₁ ≠ C₁",
+            "B₁ ≠ W₁",
+            "C₁ ≠ W₁",
+            "▲B₁C₁W₁ ≅ ▲C₁B₁W₁"
+          ]
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "para c1 o b1 c1",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "o",
+            "B": "c1",
+            "C": "b1"
+          },
+          "candidates": 1,
+          "premises": [
+            "B₁, C₁, O are collinear"
+          ]
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "para c1 o b1 o",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c1",
+            "B": "o",
+            "C": "b1"
+          },
+          "candidates": 1,
+          "premises": [
+            "B₁, C₁, O are collinear"
+          ]
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "para a i1 a i3",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "29": [
+        {
+          "sweep": 1,
+          "expression": "coll a i1 i3",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "i1",
+            "C": "i3"
+          },
+          "candidates": 1,
+          "premises": [
+            "AI₁ ∥ AI₃"
+          ]
+        }
+      ],
+      "30": [
+        {
+          "sweep": 1,
+          "expression": "para i1 i3 a i3",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "i1",
+            "B": "i3",
+            "C": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, I₁, I₃ are collinear"
+          ]
+        }
+      ],
+      "31": [
+        {
+          "sweep": 1,
+          "expression": "para i1 i3 i2 i3",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "32": [
+        {
+          "sweep": 1,
+          "expression": "coll i1 i2 i3",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "engine_error",
+          "error": "TypeError",
+          "detail": "unhashable type: 'LineMerge'"
+        },
+        {
+          "sweep": 2,
+          "expression": "coll i1 i2 i3",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "engine_error",
+          "error": "TypeError",
+          "detail": "unhashable type: 'LineMerge'"
+        }
+      ]
+    }
+  },
+  "peak_mib": 187.3
+}

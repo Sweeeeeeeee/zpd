@@ -1,0 +1,827 @@
+{
+  "inputs": {
+    "driver_sha256": "770582034b85beb130e175ed5a346b5018c08b27f2720b6bb56b436674a2b169",
+    "protocol_sha256": "c991461f2c6528eefd6451d5d6ba83f211d9c1625aace8bf8483d318e509c92d",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/national/2008-09_59/grade10/p4",
+    "cpu": 3,
+    "repeat": 2,
+    "augmented": false,
+    "input_sha256": "28997617083cb917b2e5e8c439087dadc4c602690f32ff1605f423b99373a192",
+    "native_record_sha256": "5b18731169b04b90996f2c41329ccbb878ed073698a31d864187c1811acdf875",
+    "native_proof_sha256": "a3042b7415e9b421a90005215f603dbc4042756afe9d7f860fbedc488822bd1f"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 50,
+    "checked_steps": 50,
+    "checked_rule_steps": 34,
+    "guidance_s": 0.282,
+    "extraction_s": 0.053,
+    "initial_facts": 14,
+    "final_facts": 80,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(1.2510, -1.1853)\n- B(2.2391, 0.6277)\n- C(-3.2284, 3.1681)\n- H(1.9601, 0.3406)\n- K(2.0996, 0.4841)\n- M(1.7451, -0.2788)\n- N(1.6056, -0.4224)\n- A₁(2.1193, 0.6833)\n- B₁(0.8530, -0.7985)\n\n## Assumptions:\n\n[C0] : M is the midpoint of AB\n[C1] : A, B₁, C are collinear\n[C2] : AC ⟂ BB₁\n[C3] : N is the midpoint of AH\n[C4] : AC ⟂ BH\n[C5] : K is the midpoint of BH\n[C6] : AH ⟂ BC\n[C7] : A₁, B, C are collinear\n\n## Numerical checks\n\n[N0] : B ≠ K\n[N1] : B ≠ M\n[N2] : H ≠ K\n[N3] : H ≠ N\n[N4] : K ≠ M\n[N5] : K ≠ N\n[N6] : A ≠ B\n[N7] : A ≠ H\n[N8] : B ≠ H\n[N9] : A, B, H are not collinear\n[N10] : ▲ABH has the same orientation as ▲HNK\n[N11] : B, K, M are not collinear\n[N12] : ▲BKM has the same orientation as ▲HNK\n[N13] : B₁ ≠ M\n[N14] : B₁ ≠ N\n[N15] : M ≠ N\n[N16] : A, B₁, N are not collinear\n[N17] : B, B₁, M are not collinear\n[N18] : B₁, M, N are not collinear\n[N19] : ▲B₁MN has the same orientation as ▲HKN\n\n\n# Goals\n\nA₁M = B₁M : Proved [3]\nKM = B₁N : Proved [29]\nMN = A₁K : Proved [44]\n\n\n# Proof:\n\n000. | A, B₁, C are collinear [C1] =(r82 Parallel from collinear)> AC ∥ AB₁ [0]\n001. | AC ∥ AB₁ [0], AC ⟂ BB₁ [C2] =(AR Deduction)> AB₁ ⟂ BB₁ [1]\n002. | M is the midpoint of AB [C0], AB₁ ⟂ BB₁ [1] =(r19 Hypotenuse is diameter)> AM = B₁M [2]\n003. | AM = B₁M [2] =(AR Deduction)> A₁M = B₁M [3]\n004. | AC ⟂ BB₁ [C2], AC ⟂ BH [C4] =(AR Deduction)> BH ∥ BB₁ [4]\n005. | BH ∥ BB₁ [4] =(r28 Overlapping parallels)> B, B₁, H are collinear [5]\n006. | B, B₁, H are collinear [5] =(r82 Parallel from collinear)> B₁H ∥ BB₁ [6]\n007. | AC ∥ AB₁ [0], B₁H ∥ BB₁ [6] =(AR Deduction)> AB₁ ⟂ B₁H [7]\n008. | N is the midpoint of AH [C3], AB₁ ⟂ B₁H [7] =(r19 Hypotenuse is diameter)> AN = B₁N [8]\n009. | N is the midpoint of AH [C3] =(r56 Properties of midpoint (coll))> A, H, N are collinear [9]\n010. | A, H, N are collinear [9] =(r82 Parallel from collinear)> AN ∥ HN [10]\n011. | K is the midpoint of BH [C5] =(r56 Properties of midpoint (coll))> B, H, K are collinear [11]\n012. | B, H, K are collinear [11] =(r82 Parallel from collinear)> BK ∥ HK [12]\n013. | AN ∥ HN [10], BK ∥ HK [12], AC ⟂ BH [C4], AH ⟂ BC [C6] =(AR Deduction)> ∠(AH,BH) = ∠(HN,HK) [13]\n014. | N is the midpoint of AH [C3] =(r51 Midpoint splits in two)> AH:HN = 2/1 [14]\n015. | K is the midpoint of BH [C5] =(r51 Midpoint splits in two)> BH:HK = 2/1 [15]\n016. | AH:HN = 2/1 [14], BH:HK = 2/1 [15] =(AR Deduction)> AH:BH = HN:HK [16]\n017. | A ≠ B [N6], A ≠ H [N7], B ≠ H [N8], H ≠ K [N2], H ≠ N [N3], K ≠ N [N5], ∠(AH,BH) = ∠(HN,HK) [13], AH:BH = HN:HK [16], A, B, H are not collinear [N9], ▲ABH has the same orientation as ▲HNK [N10] =(r62 SAS Similarity of triangles (Direct))> ▲ABH ≅ ▲NKH [17]\n018. | A ≠ B [N6], A ≠ H [N7], B ≠ H [N8], H ≠ K [N2], H ≠ N [N3], K ≠ N [N5], ▲ABH ≅ ▲NKH [17] =(r52 Properties of similar triangles (Direct))> ∠(AB,AH) = ∠(KN,HN) [18]\n019. | M is the midpoint of AB [C0] =(r56 Properties of midpoint (coll))> A, B, M are collinear [19]\n020. | A, B, M are collinear [19] =(r82 Parallel from collinear)> AM ∥ BM [20]\n021. | B, H, K are collinear [11] =(r82 Parallel from collinear)> BH ∥ BK [21]\n022. | ∠(AB,AH) = ∠(KN,HN) [18], AM ∥ BM [20], BH ∥ BK [21], BK ∥ HK [12] =(AR Deduction)> ∠(BK,BM) = ∠(HK,KN) [22]\n023. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:BM = 2/1 [23]\n024. | K is the midpoint of BH [C5] =(r51 Midpoint splits in two)> BH:BK = 2/1 [24]\n025. | AB:BM = 2/1 [23], BH:BK = 2/1 [24] =(AR Deduction)> BK:BM = HK:KN [25]\n026. | B ≠ K [N0], B ≠ M [N1], H ≠ K [N2], H ≠ N [N3], K ≠ M [N4], K ≠ N [N5], ∠(BK,BM) = ∠(HK,KN) [22], BK:BM = HK:KN [25], B, K, M are not collinear [N11], ▲BKM has the same orientation as ▲HNK [N12] =(r62 SAS Similarity of triangles (Direct))> ▲BKM ≅ ▲KHN [26]\n027. | B ≠ K [N0], B ≠ M [N1], H ≠ K [N2], H ≠ N [N3], K ≠ M [N4], K ≠ N [N5], ▲BKM ≅ ▲KHN [26] =(r52 Properties of similar triangles (Direct))> BK:HK = KM:HN [27]\n028. | N is the midpoint of AH [C3] =(r51 Midpoint splits in two)> AH:AN = 2/1 [28]\n029. | AN = B₁N [8], BK:HK = KM:HN [27], AH:AN = 2/1 [28] =(AR Deduction)> KM = B₁N [29]\n030. | A₁, B, C are collinear [C7] =(r82 Parallel from collinear)> A₁B ∥ BC [30]\n031. | AH ⟂ BC [C6] =(AR Deduction)> AH ∥ AA₁ [31]\n032. | AH ∥ AA₁ [31] =(r28 Overlapping parallels)> A, A₁, H are collinear [32]\n033. | A, A₁, H are collinear [32] =(r82 Parallel from collinear)> A₁H ∥ AA₁ [33]\n034. | A₁B ∥ BC [30], A₁H ∥ AA₁ [33] =(AR Deduction)> A₁B ⟂ A₁H [34]\n035. | K is the midpoint of BH [C5], A₁B ⟂ A₁H [34] =(r19 Hypotenuse is diameter)> BK = A₁K [35]\n036. | AN = B₁N [8], A, B₁, N are not collinear [N16] =(r13 Isosceles triangle equal angles)> ∠(AB₁,AN) = ∠(B₁N,AB₁) [36]\n037. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:AM = 2/1 [37]\n038. | AM = B₁M [2], AB:AM = 2/1 [37], AB:BM = 2/1 [23] =(AR Deduction)> BM = B₁M [38]\n039. | BM = B₁M [38], B, B₁, M are not collinear [N17] =(r13 Isosceles triangle equal angles)> ∠(BB₁,BM) = ∠(B₁M,BB₁) [39]\n040. | ∠(AB,AH) = ∠(KN,HN) [18], ∠(AB₁,AN) = ∠(B₁N,AB₁) [36], ∠(BB₁,BM) = ∠(B₁M,BB₁) [39], AN ∥ HN [10] =(AR Deduction)> ∠(B₁M,B₁N) = ∠(HN,KN) [40]\n041. | AM = B₁M [2], AN = B₁N [8], AB:AM = 2/1 [37], AH:AN = 2/1 [28] =(AR Deduction)> B₁M:B₁N = KN:HN [41]\n042. | B₁ ≠ M [N13], B₁ ≠ N [N14], H ≠ K [N2], H ≠ N [N3], K ≠ N [N5], M ≠ N [N15], ∠(B₁M,B₁N) = ∠(HN,KN) [40], B₁M:B₁N = KN:HN [41], B₁, M, N are not collinear [N18], ▲B₁MN has the same orientation as ▲HKN [N19] =(r63 SAS Similarity of triangles (Reverse))> ▲B₁MN ≅ ▲NKH [42]\n043. | B₁ ≠ M [N13], B₁ ≠ N [N14], H ≠ K [N2], H ≠ N [N3], K ≠ N [N5], M ≠ N [N15], ▲B₁MN ≅ ▲NKH [42] =(r53 Properties of similar triangles (Reverse))> B₁N:HN = MN:HK [43]\n044. | BK = A₁K [35], B₁N:HN = MN:HK [43] =(AR Deduction)> MN = A₁K [44]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Angle Chasing to prove AB₁ ⟂ BB₁:\n| Premise AC ∥ AB₁ gives a linear equation with coefficients {}\n| Premise AC ⟂ BB₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB₁ ⟂ BB₁\n\n\n\n003. | Ratio Chasing to prove A₁M = B₁M:\n| Premise AM = B₁M gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives A₁M = B₁M\n\n\n\n004. | Angle Chasing to prove BH ∥ BB₁:\n| Premise AC ⟂ BB₁ gives a linear equation with coefficients {}\n| Premise AC ⟂ BH gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BH ∥ BB₁\n\n\n\n007. | Angle Chasing to prove AB₁ ⟂ B₁H:\n| Premise AC ∥ AB₁ gives a linear equation with coefficients {}\n| Premise B₁H ∥ BB₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB₁ ⟂ B₁H\n\n\n\n013. | Angle Chasing to prove ∠(AH,BH) = ∠(HN,HK):\n| Premise AN ∥ HN gives a linear equation with coefficients {}\n| Premise BK ∥ HK gives a linear equation with coefficients {}\n| Premise AC ⟂ BH gives a linear equation with coefficients {}\n| Premise AH ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AH,BH) = ∠(HN,HK)\n\n\n\n016. | Ratio Chasing to prove AH:BH = HN:HK:\n| Premise AH:HN = 2/1 gives a linear equation with coefficients {}\n| Premise BH:HK = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AH:BH = HN:HK\n\n\n\n022. | Angle Chasing to prove ∠(BK,BM) = ∠(HK,KN):\n| Premise ∠(AB,AH) = ∠(KN,HN) gives a linear equation with coefficients {}\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise BH ∥ BK gives a linear equation with coefficients {}\n| Premise BK ∥ HK gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BK,BM) = ∠(HK,KN)\n\n\n\n025. | Ratio Chasing to prove BK:BM = HK:KN:\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {}\n| Premise BH:BK = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BK:BM = HK:KN\n\n\n\n029. | Ratio Chasing to prove KM = B₁N:\n| Premise AN = B₁N gives a linear equation with coefficients {}\n| Premise BK:HK = KM:HN gives a linear equation with coefficients {}\n| Premise AH:AN = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives KM = B₁N\n\n\n\n031. | Angle Chasing to prove AH ∥ AA₁:\n| Premise AH ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AH ∥ AA₁\n\n\n\n034. | Angle Chasing to prove A₁B ⟂ A₁H:\n| Premise A₁B ∥ BC gives a linear equation with coefficients {}\n| Premise A₁H ∥ AA₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives A₁B ⟂ A₁H\n\n\n\n038. | Ratio Chasing to prove BM = B₁M:\n| Premise AM = B₁M gives a linear equation with coefficients {}\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BM = B₁M\n\n\n\n040. | Angle Chasing to prove ∠(B₁M,B₁N) = ∠(HN,KN):\n| Premise ∠(AB,AH) = ∠(KN,HN) gives a linear equation with coefficients {}\n| Premise ∠(AB₁,AN) = ∠(B₁N,AB₁) gives a linear equation with coefficients {}\n| Premise ∠(BB₁,BM) = ∠(B₁M,BB₁) gives a linear equation with coefficients {}\n| Premise AN ∥ HN gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(B₁M,B₁N) = ∠(HN,KN)\n\n\n\n041. | Ratio Chasing to prove B₁M:B₁N = KN:HN:\n| Premise AM = B₁M gives a linear equation with coefficients {}\n| Premise AN = B₁N gives a linear equation with coefficients {}\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {}\n| Premise AH:AN = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives B₁M:B₁N = KN:HN\n\n\n\n044. | Ratio Chasing to prove MN = A₁K:\n| Premise BK = A₁K gives a linear equation with coefficients {}\n| Premise B₁N:HN = MN:HK gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives MN = A₁K\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "para a1 b b c",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a1",
+            "B": "b",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A₁, B, C are collinear"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "perp a a1 a1 b",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "cong a m a1 m",
+          "native_rule": "r19 Hypotenuse is diameter",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "M": "m",
+            "B": "a1",
+            "C": "b"
+          },
+          "candidates": 3,
+          "premises": [
+            "AA₁ ⟂ A₁B",
+            "M is the midpoint of AB"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "para a c a b1",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "b1"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B₁, C are collinear"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "perp a b1 b b1",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "cong a m b1 m",
+          "native_rule": "r19 Hypotenuse is diameter",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "M": "m",
+            "B": "b1",
+            "C": "b"
+          },
+          "candidates": 2,
+          "premises": [
+            "AB₁ ⟂ BB₁",
+            "M is the midpoint of AB"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "cong a1 m b1 m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "para b h b b1",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "coll b b1 h",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "b1",
+            "C": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "BH ∥ BB₁"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "para b1 h b b1",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "h",
+            "B": "b1",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, B₁, H are collinear"
+          ]
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "perp a b1 b1 h",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "cong a n b1 n",
+          "native_rule": "r19 Hypotenuse is diameter",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "M": "n",
+            "B": "b1",
+            "C": "h"
+          },
+          "candidates": 3,
+          "premises": [
+            "AB₁ ⟂ B₁H",
+            "N is the midpoint of AH"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "coll a h n",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "n",
+            "A": "a",
+            "B": "h"
+          },
+          "candidates": 5,
+          "premises": [
+            "N is the midpoint of AH"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "para a n a h",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "n",
+            "B": "a",
+            "C": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, H, N are collinear"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "para a n h n",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "n",
+            "C": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, H, N are collinear"
+          ]
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "coll b h k",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "k",
+            "A": "b",
+            "B": "h"
+          },
+          "candidates": 5,
+          "premises": [
+            "K is the midpoint of BH"
+          ]
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "para b h b k",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "h",
+            "B": "b",
+            "C": "k"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, H, K are collinear"
+          ]
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "para b k h k",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "k",
+            "C": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, H, K are collinear"
+          ]
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a h b h h n h k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "rconst a h h n 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "n",
+            "A": "h",
+            "B": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "N is the midpoint of AH"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "rconst b h h k 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "k",
+            "A": "h",
+            "B": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "K is the midpoint of BH"
+          ]
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a h b h h n h k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "simtri a b h n k h",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "h",
+            "C": "b",
+            "P": "n",
+            "Q": "h",
+            "R": "k"
+          },
+          "candidates": 2,
+          "premises": [
+            "A ≠ B",
+            "A ≠ H",
+            "A, B, H are not collinear",
+            "AH:BH = HN:HK",
+            "B ≠ H",
+            "H ≠ K",
+            "H ≠ N",
+            "K ≠ N",
+            "∠(AH,BH) = ∠(HN,HK)",
+            "▲ABH has the same orientation as ▲HNK"
+          ]
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a h k n h n",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "b",
+            "C": "h",
+            "Q": "n",
+            "P": "k",
+            "R": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ H",
+            "B ≠ H",
+            "H ≠ K",
+            "H ≠ N",
+            "K ≠ N",
+            "▲ABH ≅ ▲NKH"
+          ]
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "coll a b m",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "m",
+            "A": "a",
+            "B": "b"
+          },
+          "candidates": 5,
+          "premises": [
+            "M is the midpoint of AB"
+          ]
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "para a m a b",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "a",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, M are collinear"
+          ]
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "para a m b m",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "m",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, M are collinear"
+          ]
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b k b m h k k n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b b h k n h k",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "a",
+            "C": "h",
+            "Q": "k",
+            "P": "n",
+            "R": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ H",
+            "B ≠ H",
+            "H ≠ K",
+            "H ≠ N",
+            "K ≠ N",
+            "▲ABH ≅ ▲NKH"
+          ]
+        }
+      ],
+      "29": [
+        {
+          "sweep": 1,
+          "expression": "rconst a b b m 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "m",
+            "A": "b",
+            "B": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "M is the midpoint of AB"
+          ]
+        }
+      ],
+      "30": [
+        {
+          "sweep": 1,
+          "expression": "rconst b h b k 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "k",
+            "A": "b",
+            "B": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "K is the midpoint of BH"
+          ]
+        }
+      ],
+      "31": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b k b m h k k n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "32": [
+        {
+          "sweep": 1,
+          "expression": "simtri b k m k h n",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "k",
+            "B": "b",
+            "C": "m",
+            "P": "h",
+            "Q": "k",
+            "R": "n"
+          },
+          "candidates": 3,
+          "premises": [
+            "B ≠ K",
+            "B ≠ M",
+            "B, K, M are not collinear",
+            "BK:BM = HK:KN",
+            "H ≠ K",
+            "H ≠ N",
+            "K ≠ M",
+            "K ≠ N",
+            "∠(BK,BM) = ∠(HK,KN)",
+            "▲BKM has the same orientation as ▲HNK"
+          ]
+        }
+      ],
+      "33": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b k h k k m h n",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "k",
+            "A": "b",
+            "C": "m",
+            "Q": "h",
+            "P": "k",
+            "R": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ K",
+            "B ≠ M",
+            "H ≠ K",
+            "H ≠ N",
+            "K ≠ M",
+            "K ≠ N",
+            "▲BKM ≅ ▲KHN"
+          ]
+        }
+      ],
+      "34": [
+        {
+          "sweep": 1,
+          "expression": "rconst a h a n 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "n",
+            "A": "a",
+            "B": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "N is the midpoint of AH"
+          ]
+        }
+      ],
+      "35": [
+        {
+          "sweep": 1,
+          "expression": "cong k m b1 n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "36": [
+        {
+          "sweep": 1,
+          "expression": "para a h a a1",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "37": [
+        {
+          "sweep": 1,
+          "expression": "coll a a1 h",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "a1",
+            "C": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "AH ∥ AA₁"
+          ]
+        }
+      ],
+      "38": [
+        {
+          "sweep": 1,
+          "expression": "para a1 h a a1",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "h",
+            "B": "a1",
+            "C": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, A₁, H are collinear"
+          ]
+        }
+      ],
+      "39": [
+        {
+          "sweep": 1,
+          "expression": "perp a1 b a1 h",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "40": [
+        {
+          "sweep": 1,
+          "expression": "cong b k a1 k",
+          "native_rule": "r19 Hypotenuse is diameter",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "M": "k",
+            "B": "a1",
+            "C": "h"
+          },
+          "candidates": 3,
+          "premises": [
+            "A₁B ⟂ A₁H",
+            "K is the midpoint of BH"
+          ]
+        }
+      ],
+      "41": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b1 a n b1 n a b1",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "n",
+            "A": "a",
+            "B": "b1"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B₁, N are not collinear",
+            "AN = B₁N"
+          ]
+        }
+      ],
+      "42": [
+        {
+          "sweep": 1,
+          "expression": "rconst a b a m 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "m",
+            "A": "a",
+            "B": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "M is the midpoint of AB"
+          ]
+        }
+      ],
+      "43": [
+        {
+          "sweep": 1,
+          "expression": "cong b m b1 m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "44": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b b1 b m b1 m b b1",
+          "native_rule": "r13 Isosceles triangle equal angles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "m",
+            "A": "b",
+            "B": "b1"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, B₁, M are not collinear",
+            "BM = B₁M"
+          ]
+        }
+      ],
+      "45": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b1 m b1 n h n k n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "46": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b1 m b1 n k n h n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "47": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b1 m n n k h",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "b1",
+            "C": "n",
+            "P": "k",
+            "Q": "n",
+            "R": "h"
+          },
+          "candidates": 3,
+          "premises": [
+            "B₁ ≠ M",
+            "B₁ ≠ N",
+            "B₁, M, N are not collinear",
+            "B₁M:B₁N = KN:HN",
+            "H ≠ K",
+            "H ≠ N",
+            "K ≠ N",
+            "M ≠ N",
+            "∠(B₁M,B₁N) = ∠(HN,KN)",
+            "▲B₁MN has the same orientation as ▲HKN"
+          ]
+        }
+      ],
+      "48": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b1 n h n m n h k",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "n",
+            "A": "b1",
+            "C": "m",
+            "Q": "h",
+            "P": "n",
+            "R": "k"
+          },
+          "candidates": 1,
+          "premises": [
+            "B₁ ≠ M",
+            "B₁ ≠ N",
+            "H ≠ K",
+            "H ≠ N",
+            "K ≠ N",
+            "M ≠ N",
+            "▲B₁MN ≅ ▲NKH"
+          ]
+        }
+      ],
+      "49": [
+        {
+          "sweep": 1,
+          "expression": "cong m n a1 k",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ]
+    }
+  },
+  "peak_mib": 189.0
+}

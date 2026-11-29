@@ -1,0 +1,546 @@
+{
+  "inputs": {
+    "driver_sha256": "334bc8927137e92451ede2e4cf0c88fcda7da202d41048e876859419754d2d88",
+    "protocol_sha256": "5c3c98096c730c3fe019cf5b2ce88d684ee165c891fb6f0d331e2feb58e054d9",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/national/1988-89_39/grade08/p3",
+    "cpu": 10,
+    "repeat": 1,
+    "augmented": true,
+    "input_sha256": "6c55094c183df10d0f4c78ad85f2ae1013a4fc38b07e50ea8e9af8863686f7eb",
+    "native_record_sha256": "c27ca52ef6ff82571ce25dc37ec168a6227530a3089ea14313d7aa2fbf69341e",
+    "native_proof_sha256": "ea2565ee573708872b09ecf4580b778916295635e0ba991b8e97774f9f4e3707"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 33,
+    "checked_steps": 33,
+    "checked_rule_steps": 20,
+    "guidance_s": 0.397,
+    "extraction_s": 0.046,
+    "initial_facts": 11,
+    "final_facts": 57,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- D(0.2105, 0.7905)\n- E(0.4797, 0.9063)\n- M(0.6664, 0.5971)\n- N(0.3116, 0.6604)\n- X(0.4509, 0.7445)\n\n## Assumptions:\n\n[C0] : E is the midpoint of AC\n[C1] : M is the midpoint of AB\n[C2] : N is the midpoint of AD\n[C3] : CD ⟂ MX\n\n## Numerical checks\n\n[N0] : E, M, N are not collinear\n[N1] : A ≠ B\n[N2] : A ≠ C\n[N3] : A ≠ E\n[N4] : A ≠ M\n[N5] : B ≠ C\n[N6] : E ≠ M\n[N7] : A, B, C are not collinear\n[N8] : ▲ABC has the same orientation as ▲AME\n[N9] : A ≠ D\n[N10] : A ≠ N\n[N11] : C ≠ D\n[N12] : E ≠ N\n[N13] : A, C, D are not collinear\n[N14] : ▲ACD has the same orientation as ▲AEN\n\n\n# Goals\n\nA, C, X are collinear : Proved [22]\n\n\n# Proof:\n\n000. | E is the midpoint of AC [C0] =(r56 Properties of midpoint (coll))> A, C, E are collinear [0]\n001. | A, C, E are collinear [0] =(r82 Parallel from collinear)> AC ∥ AE [1]\n002. | M is the midpoint of AB [C1] =(r56 Properties of midpoint (coll))> A, B, M are collinear [2]\n003. | A, B, M are collinear [2] =(r82 Parallel from collinear)> AM ∥ AB [3]\n004. | AC ∥ AE [1], AM ∥ AB [3] =(AR Deduction)> ∠(AB,AC) = ∠(AM,AE) [4]\n005. | M is the midpoint of AB [C1] =(r51 Midpoint splits in two)> AB:AM = 2/1 [5]\n006. | E is the midpoint of AC [C0] =(r51 Midpoint splits in two)> AC:AE = 2/1 [6]\n007. | AB:AM = 2/1 [5], AC:AE = 2/1 [6] =(AR Deduction)> AB:AC = AM:AE [7]\n008. | A ≠ B [N1], A ≠ C [N2], A ≠ E [N3], A ≠ M [N4], B ≠ C [N5], E ≠ M [N6], ∠(AB,AC) = ∠(AM,AE) [4], AB:AC = AM:AE [7], A, B, C are not collinear [N7], ▲ABC has the same orientation as ▲AME [N8] =(r62 SAS Similarity of triangles (Direct))> ▲ABC ≅ ▲AME [8]\n009. | A ≠ B [N1], A ≠ C [N2], A ≠ E [N3], A ≠ M [N4], B ≠ C [N5], E ≠ M [N6], ▲ABC ≅ ▲AME [8] =(r52 Properties of similar triangles (Direct))> ∠(AB,BC) = ∠(AM,EM) [9]\n010. | ∠(AB,BC) = ∠(AM,EM) [9] =(AR Deduction)> EM ⟂ NX [10]\n011. | N is the midpoint of AD [C2] =(r56 Properties of midpoint (coll))> A, D, N are collinear [11]\n012. | A, D, N are collinear [11] =(r82 Parallel from collinear)> AN ∥ AD [12]\n013. | AC ∥ AE [1], AN ∥ AD [12] =(AR Deduction)> ∠(AC,AD) = ∠(AE,AN) [13]\n014. | N is the midpoint of AD [C2] =(r51 Midpoint splits in two)> AD:AN = 2/1 [14]\n015. | AC:AE = 2/1 [6], AD:AN = 2/1 [14] =(AR Deduction)> AC:AD = AE:AN [15]\n016. | A ≠ C [N2], A ≠ D [N9], A ≠ E [N3], A ≠ N [N10], C ≠ D [N11], E ≠ N [N12], ∠(AC,AD) = ∠(AE,AN) [13], AC:AD = AE:AN [15], A, C, D are not collinear [N13], ▲ACD has the same orientation as ▲AEN [N14] =(r62 SAS Similarity of triangles (Direct))> ▲ACD ≅ ▲AEN [16]\n017. | A ≠ C [N2], A ≠ D [N9], A ≠ E [N3], A ≠ N [N10], C ≠ D [N11], E ≠ N [N12], ▲ACD ≅ ▲AEN [16] =(r52 Properties of similar triangles (Direct))> ∠(AD,CD) = ∠(AN,EN) [17]\n018. | ∠(AD,CD) = ∠(AN,EN) [17], CD ⟂ MX [C3] =(AR Deduction)> EN ⟂ MX [18]\n019. | E, M, N are not collinear [N0], EM ⟂ NX [10], EN ⟂ MX [18] =(r43 Orthocenter theorem)> EX ⟂ MN [19]\n020. | AC ∥ AE [1], EX ⟂ MN [19] =(AR Deduction)> AE ∥ EX [20]\n021. | AE ∥ EX [20] =(r28 Overlapping parallels)> A, E, X are collinear [21]\n022. | A, E, X are collinear, A, C, E are collinear, A ≠ E =(Direct consequence)> A, C, X are collinear [22]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove ∠(AB,AC) = ∠(AM,AE):\n| Premise AC ∥ AE gives a linear equation with coefficients {}\n| Premise AM ∥ AB gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AC) = ∠(AM,AE)\n\n\n\n007. | Ratio Chasing to prove AB:AC = AM:AE:\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {}\n| Premise AC:AE = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:AC = AM:AE\n\n\n\n010. | Angle Chasing to prove EM ⟂ NX:\n| Premise ∠(AB,BC) = ∠(AM,EM) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives EM ⟂ NX\n\n\n\n013. | Angle Chasing to prove ∠(AC,AD) = ∠(AE,AN):\n| Premise AC ∥ AE gives a linear equation with coefficients {}\n| Premise AN ∥ AD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,AD) = ∠(AE,AN)\n\n\n\n015. | Ratio Chasing to prove AC:AD = AE:AN:\n| Premise AC:AE = 2/1 gives a linear equation with coefficients {}\n| Premise AD:AN = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AC:AD = AE:AN\n\n\n\n018. | Angle Chasing to prove EN ⟂ MX:\n| Premise ∠(AD,CD) = ∠(AN,EN) gives a linear equation with coefficients {}\n| Premise CD ⟂ MX gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives EN ⟂ MX\n\n\n\n020. | Angle Chasing to prove AE ∥ EX:\n| Premise AC ∥ AE gives a linear equation with coefficients {}\n| Premise EX ⟂ MN gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AE ∥ EX\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "coll a b m",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "m",
+            "A": "a",
+            "B": "b"
+          },
+          "candidates": 5,
+          "premises": [
+            "M is the midpoint of AB"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "para a m a b",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "a",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, M are collinear"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "coll a d n",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "n",
+            "A": "a",
+            "B": "d"
+          },
+          "candidates": 5,
+          "premises": [
+            "N is the midpoint of AD"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "para a n a d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "n",
+            "B": "a",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, D, N are collinear"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a d a m a n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "rconst a b a m 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "m",
+            "A": "a",
+            "B": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "M is the midpoint of AB"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "rconst a d a n 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "n",
+            "A": "a",
+            "B": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "N is the midpoint of AD"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a d a m a n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "simtri a b d a m n",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "C": "d",
+            "P": "m",
+            "Q": "a",
+            "R": "n"
+          },
+          "candidates": 5,
+          "premises": [
+            "A ≠ B",
+            "A ≠ D",
+            "A ≠ M",
+            "A ≠ N",
+            "A, B, D are not collinear",
+            "AB:AD = AM:AN",
+            "B ≠ D",
+            "M ≠ N",
+            "∠(AB,AD) = ∠(AM,AN)",
+            "▲ABD has the same orientation as ▲AMN"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b d a m m n",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "a",
+            "C": "d",
+            "Q": "m",
+            "P": "a",
+            "R": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ D",
+            "A ≠ M",
+            "A ≠ N",
+            "B ≠ D",
+            "M ≠ N",
+            "▲ABD ≅ ▲AMN"
+          ]
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "coll a c e",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "e",
+            "A": "a",
+            "B": "c"
+          },
+          "candidates": 5,
+          "premises": [
+            "E is the midpoint of AC"
+          ]
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "para a c a e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, E are collinear"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "para a e c e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "e",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, E are collinear"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a c a m a e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "rconst a c a e 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "e",
+            "A": "a",
+            "B": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "E is the midpoint of AC"
+          ]
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a c a m a e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "simtri a b c a m e",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "C": "c",
+            "P": "m",
+            "Q": "a",
+            "R": "e"
+          },
+          "candidates": 5,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ E",
+            "A ≠ M",
+            "A, B, C are not collinear",
+            "AB:AC = AM:AE",
+            "B ≠ C",
+            "E ≠ M",
+            "∠(AB,AC) = ∠(AM,AE)",
+            "▲ABC has the same orientation as ▲AME"
+          ]
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b c a m e m",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "a",
+            "C": "c",
+            "Q": "m",
+            "P": "a",
+            "R": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ E",
+            "A ≠ M",
+            "B ≠ C",
+            "E ≠ M",
+            "▲ABC ≅ ▲AME"
+          ]
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "perp e m n x",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c a d a e a n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c a d a e a n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "simtri a c d a e n",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "d",
+            "P": "e",
+            "Q": "a",
+            "R": "n"
+          },
+          "candidates": 5,
+          "premises": [
+            "A ≠ C",
+            "A ≠ D",
+            "A ≠ E",
+            "A ≠ N",
+            "A, C, D are not collinear",
+            "AC:AD = AE:AN",
+            "C ≠ D",
+            "E ≠ N",
+            "∠(AC,AD) = ∠(AE,AN)",
+            "▲ACD has the same orientation as ▲AEN"
+          ]
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a d c d a n e n",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "d",
+            "A": "a",
+            "C": "c",
+            "Q": "n",
+            "P": "a",
+            "R": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ C",
+            "A ≠ D",
+            "A ≠ E",
+            "A ≠ N",
+            "C ≠ D",
+            "E ≠ N",
+            "▲ACD ≅ ▲AEN"
+          ]
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "perp e n m x",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "perp e x m n",
+          "native_rule": "r43 Orthocenter theorem",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "D": "x",
+            "B": "m",
+            "C": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "E, M, N are not collinear",
+            "EM ⟂ NX",
+            "EN ⟂ MX"
+          ]
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "para a e e x",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "coll a e x",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "a",
+            "C": "x"
+          },
+          "candidates": 3,
+          "premises": [
+            "AE ∥ EX"
+          ]
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "para a x e x",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "x",
+            "C": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, E, X are collinear"
+          ]
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "para e x c e",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "29": [
+        {
+          "sweep": 1,
+          "expression": "coll c e x",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "state_check"
+        }
+      ],
+      "30": [
+        {
+          "sweep": 1,
+          "expression": "para c e c x",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "c",
+            "C": "x"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, E, X are collinear"
+          ]
+        }
+      ],
+      "31": [
+        {
+          "sweep": 1,
+          "expression": "para a x c x",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "32": [
+        {
+          "sweep": 1,
+          "expression": "coll a c x",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "state_check"
+        }
+      ]
+    }
+  },
+  "peak_mib": 190.45
+}

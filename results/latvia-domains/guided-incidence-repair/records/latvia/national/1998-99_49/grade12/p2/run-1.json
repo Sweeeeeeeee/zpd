@@ -1,0 +1,932 @@
+{
+  "inputs": {
+    "driver_sha256": "334bc8927137e92451ede2e4cf0c88fcda7da202d41048e876859419754d2d88",
+    "protocol_sha256": "5c3c98096c730c3fe019cf5b2ce88d684ee165c891fb6f0d331e2feb58e054d9",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/national/1998-99_49/grade12/p2",
+    "cpu": 10,
+    "repeat": 1,
+    "augmented": false,
+    "input_sha256": "8eda6614307f7a4e016fbc5e8f8b502951874d59dd6db09c07110698cf4479c7",
+    "native_record_sha256": "7857f45c5076a7961d721136a51f2ef57f5f366ec7a4e79d8253d90ce11069ba",
+    "native_proof_sha256": "083642179891684856b6a73b610145954697843678d314fcf4dcfe1cdf2af5f4"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 51,
+    "checked_steps": 51,
+    "checked_rule_steps": 33,
+    "guidance_s": 0.795,
+    "extraction_s": 0.111,
+    "initial_facts": 25,
+    "final_facts": 111,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.6265, 0.8255)\n- B(1.4444, -1.0991)\n- M(0.9882, -0.0256)\n- T(0.5283, 0.9057)\n- X(0.4481, 0.8615)\n- Y(1.5283, -0.9127)\n- Z(1.4481, -0.9568)\n- O₁(0.2739, -0.4604)\n- O₂(-0.9181, -0.9669)\n\n## Assumptions:\n\n[C0] : M, T, Z are collinear\n[C1] : M, X, Y are collinear\n[C2] : A, B, M are collinear\n[C3] : MO₂ ⟂ MT\n[C4] : AO₂ = BO₂\n[C5] : O₂T = AO₂\n[C6] : MO₁ ⟂ MX\n[C7] : AO₁ = BO₁\n[C8] : AO₁ = O₁X\n[C9] : O₁Y = O₁X\n[C10] : O₂T = O₂Z\n\n## Numerical checks\n\n[N0] : A ≠ M\n[N1] : A ≠ T\n[N2] : B ≠ M\n[N3] : B ≠ Z\n[N4] : M ≠ T\n[N5] : M ≠ Z\n[N6] : A ≠ O₂\n[N7] : O₂ ≠ T\n[N8] : A, O₂, T are not collinear\n[N9] : ▲AO₂T has the same orientation as ▲AO₂T\n[N10] : A, M, T are not collinear\n[N11] : ▲AMT has the same orientation as ▲BMZ\n[N12] : A ≠ X\n[N13] : B ≠ Y\n[N14] : M ≠ X\n[N15] : M ≠ Y\n[N16] : A, M, X are not collinear\n[N17] : ▲AMX has the same orientation as ▲BMY\n[N18] : A ≠ O₁\n[N19] : O₁ ≠ X\n[N20] : A, O₁, X are not collinear\n[N21] : ▲AO₁X has the same orientation as ▲AO₁X\n[N22] : B ≠ O₁\n[N23] : O₁ ≠ Y\n[N24] : B, O₁, Y are not collinear\n[N25] : ▲BO₁Y has the same orientation as ▲BO₁Y\n[N26] : O₁, X, Y are not collinear\n[N27] : M is to the same side of T->Z as M is to X->Y\n[N28] : B ≠ O₂\n[N29] : O₂ ≠ Z\n[N30] : B, O₂, Z are not collinear\n[N31] : ▲BO₂Z has the same orientation as ▲BO₂Z\n[N32] : O₂, T, Z are not collinear\n\n\n# Goals\n\nXY = TZ : Proved [30]\nM is the midpoint of TZ : Proved [38]\nM is the midpoint of XY : Proved [40]\n\n\n# Proof:\n\n000. | A, B, M are collinear [C2] =(r82 Parallel from collinear)> AM ∥ AB [0]\n001. | A, B, M are collinear [C2] =(r82 Parallel from collinear)> AM ∥ BM [1]\n002. | M, T, Z are collinear [C0] =(r82 Parallel from collinear)> MT ∥ MZ [2]\n003. | AM ∥ AB [0], AM ∥ BM [1], MT ∥ MZ [2], MO₂ ⟂ MT [C3] =(AR Deduction)> ∠(AM,MT) = ∠(BM,MZ) [3]\n004. |  =(AR Deduction)> ∠(AO₂,O₂T) = ∠(AO₂,O₂T) [4]\n005. | AO₂ = BO₂ [C4], O₂T = AO₂ [C5] =(AR Deduction)> AO₂:O₂T = O₂T:AO₂ [5]\n006. | A ≠ O₂ [N6], A ≠ T [N1], O₂ ≠ T [N7], ∠(AO₂,O₂T) = ∠(AO₂,O₂T) [4], AO₂:O₂T = O₂T:AO₂ [5], A, O₂, T are not collinear [N8], ▲AO₂T has the same orientation as ▲AO₂T [N9] =(r63 SAS Similarity of triangles (Reverse))> ▲AO₂T ≅ ▲TO₂A [6]\n007. | A ≠ O₂ [N6], A ≠ T [N1], O₂ ≠ T [N7], ▲AO₂T ≅ ▲TO₂A [6] =(r53 Properties of similar triangles (Reverse))> ∠(AO₂,AT) = ∠(AT,O₂T) [7]\n008. | M, T, Z are collinear [C0] =(r82 Parallel from collinear)> MT ∥ TZ [8]\n009. | ∠(AO₂,AT) = ∠(AT,O₂T) [7], AM ∥ BM [1], MT ∥ TZ [8], MO₂ ⟂ MT [C3] =(AR Deduction)> ∠(AT,MT) = ∠(BM,BZ) [9]\n010. | A ≠ M [N0], A ≠ T [N1], B ≠ M [N2], B ≠ Z [N3], M ≠ T [N4], M ≠ Z [N5], ∠(AM,MT) = ∠(BM,MZ) [3], ∠(AT,MT) = ∠(BM,BZ) [9], A, M, T are not collinear [N10], ▲AMT has the same orientation as ▲BMZ [N11] =(r35 AA Similarity of triangles (Reverse))> ▲AMT ≅ ▲ZMB [10]\n011. | A ≠ M [N0], A ≠ T [N1], B ≠ M [N2], B ≠ Z [N3], M ≠ T [N4], M ≠ Z [N5], ▲AMT ≅ ▲ZMB [10] =(r53 Properties of similar triangles (Reverse))> AT:BZ = MT:BM [11]\n012. | M, X, Y are collinear [C1] =(r82 Parallel from collinear)> MX ∥ MY [12]\n013. | AM ∥ AB [0], AM ∥ BM [1], MX ∥ MY [12], MO₁ ⟂ MX [C6] =(AR Deduction)> ∠(AM,MX) = ∠(BM,MY) [13]\n014. | M, X, Y are collinear [C1] =(r82 Parallel from collinear)> XY ∥ MX [14]\n015. | AM ∥ BM [1], XY ∥ MX [14], MO₁ ⟂ MX [C6] =(AR Deduction)> ∠(AX,MX) = ∠(BM,BY) [15]\n016. | A ≠ M [N0], A ≠ X [N12], B ≠ M [N2], B ≠ Y [N13], M ≠ X [N14], M ≠ Y [N15], ∠(AM,MX) = ∠(BM,MY) [13], ∠(AX,MX) = ∠(BM,BY) [15], A, M, X are not collinear [N16], ▲AMX has the same orientation as ▲BMY [N17] =(r35 AA Similarity of triangles (Reverse))> ▲AMX ≅ ▲YMB [16]\n017. | A ≠ M [N0], A ≠ X [N12], B ≠ M [N2], B ≠ Y [N13], M ≠ X [N14], M ≠ Y [N15], ▲AMX ≅ ▲YMB [16] =(r53 Properties of similar triangles (Reverse))> AX:BY = MX:BM [17]\n018. |  =(AR Deduction)> ∠(AO₁,O₁X) = ∠(AO₁,O₁X) [18]\n019. | AO₁ = BO₁ [C7], AO₁ = O₁X [C8] =(AR Deduction)> AO₁:O₁X = O₁X:AO₁ [19]\n020. | A ≠ O₁ [N18], A ≠ X [N12], O₁ ≠ X [N19], ∠(AO₁,O₁X) = ∠(AO₁,O₁X) [18], AO₁:O₁X = O₁X:AO₁ [19], A, O₁, X are not collinear [N20], ▲AO₁X has the same orientation as ▲AO₁X [N21] =(r63 SAS Similarity of triangles (Reverse))> ▲AO₁X ≅ ▲XO₁A [20]\n021. | A ≠ O₁ [N18], A ≠ X [N12], O₁ ≠ X [N19], ▲AO₁X ≅ ▲XO₁A [20] =(r53 Properties of similar triangles (Reverse))> ∠(AO₁,AX) = ∠(AX,O₁X) [21]\n022. |  =(AR Deduction)> ∠(BO₁,O₁Y) = ∠(BO₁,O₁Y) [22]\n023. | O₁Y = O₁X [C9] =(AR Deduction)> BO₁:O₁Y = O₁Y:BO₁ [23]\n024. | B ≠ O₁ [N22], B ≠ Y [N13], O₁ ≠ Y [N23], ∠(BO₁,O₁Y) = ∠(BO₁,O₁Y) [22], BO₁:O₁Y = O₁Y:BO₁ [23], B, O₁, Y are not collinear [N24], ▲BO₁Y has the same orientation as ▲BO₁Y [N25] =(r63 SAS Similarity of triangles (Reverse))> ▲BO₁Y ≅ ▲YO₁B [24]\n025. | B ≠ O₁ [N22], B ≠ Y [N13], O₁ ≠ Y [N23], ▲BO₁Y ≅ ▲YO₁B [24] =(r53 Properties of similar triangles (Reverse))> ∠(BO₁,BY) = ∠(BY,O₁Y) [25]\n026. | ∠(AO₁,AX) = ∠(AX,O₁X) [21], ∠(BO₁,BY) = ∠(BY,O₁Y) [25], XY ∥ MX [14] =(AR Deduction)> ∠(MO₁,O₁X) = ∠(O₁Y,MO₁) [26]\n027. | M, X, Y are collinear [C1], ∠(MO₁,O₁X) = ∠(O₁Y,MO₁) [26], O₁, X, Y are not collinear [N26] =(r12 Bisector theorem II)> MX:MY = O₁X:O₁Y [27]\n028. | AT:BZ = MT:BM [11], AX:BY = MX:BM [17], MX:MY = O₁X:O₁Y [27] =(AR Deduction)> MT:MX = MZ:MY [28]\n029. | M, T, Z are collinear [C0], M, X, Y are collinear [C1], MT:MX = MZ:MY [28], M is to the same side of T->Z as M is to X->Y [N27] =(r71 Resolution of ratios)> MY:MZ = XY:TZ [29]\n030. | MY:MZ = XY:TZ [29] =(AR Deduction)> XY = TZ [30]\n031. |  =(AR Deduction)> ∠(BO₂,O₂Z) = ∠(BO₂,O₂Z) [31]\n032. | O₂T = O₂Z [C10] =(AR Deduction)> BO₂:O₂Z = O₂Z:BO₂ [32]\n033. | B ≠ O₂ [N28], B ≠ Z [N3], O₂ ≠ Z [N29], ∠(BO₂,O₂Z) = ∠(BO₂,O₂Z) [31], BO₂:O₂Z = O₂Z:BO₂ [32], B, O₂, Z are not collinear [N30], ▲BO₂Z has the same orientation as ▲BO₂Z [N31] =(r63 SAS Similarity of triangles (Reverse))> ▲BO₂Z ≅ ▲ZO₂B [33]\n034. | B ≠ O₂ [N28], B ≠ Z [N3], O₂ ≠ Z [N29], ▲BO₂Z ≅ ▲ZO₂B [33] =(r53 Properties of similar triangles (Reverse))> ∠(BO₂,BZ) = ∠(BZ,O₂Z) [34]\n035. | ∠(BO₂,BZ) = ∠(BZ,O₂Z) [34], MT ∥ TZ [8] =(AR Deduction)> ∠(MO₂,O₂T) = ∠(O₂Z,MO₂) [35]\n036. | M, T, Z are collinear [C0], ∠(MO₂,O₂T) = ∠(O₂Z,MO₂) [35], O₂, T, Z are not collinear [N32] =(r12 Bisector theorem II)> MT:MZ = O₂T:O₂Z [36]\n037. | AT:BZ = MT:BM [11], MT:MZ = O₂T:O₂Z [36] =(AR Deduction)> MT = MZ [37]\n038. | M, T, Z are collinear [C0], MT = MZ [37] =(r54 Definition of midpoint)> M is the midpoint of TZ [38]\n039. | AX:BY = MX:BM [17], MT:MZ = O₂T:O₂Z [36], MX:MY = O₁X:O₁Y [27] =(AR Deduction)> MX = MY [39]\n040. | M, X, Y are collinear [C1], MX = MY [39] =(r54 Definition of midpoint)> M is the midpoint of XY [40]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Angle Chasing to prove ∠(AM,MT) = ∠(BM,MZ):\n| Premise AM ∥ AB gives a linear equation with coefficients {}\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise MT ∥ MZ gives a linear equation with coefficients {}\n| Premise MO₂ ⟂ MT gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AM,MT) = ∠(BM,MZ)\n\n\n\n004. | Angle Chasing to prove ∠(AO₂,O₂T) = ∠(AO₂,O₂T):\nWe are left with a linear equation with coefficients {} that gives ∠(AO₂,O₂T) = ∠(AO₂,O₂T)\n\n\n\n005. | Ratio Chasing to prove AO₂:O₂T = O₂T:AO₂:\n| Premise AO₂ = BO₂ gives a linear equation with coefficients {}\n| Premise O₂T = AO₂ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AO₂:O₂T = O₂T:AO₂\n\n\n\n009. | Angle Chasing to prove ∠(AT,MT) = ∠(BM,BZ):\n| Premise ∠(AO₂,AT) = ∠(AT,O₂T) gives a linear equation with coefficients {}\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise MT ∥ TZ gives a linear equation with coefficients {}\n| Premise MO₂ ⟂ MT gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AT,MT) = ∠(BM,BZ)\n\n\n\n013. | Angle Chasing to prove ∠(AM,MX) = ∠(BM,MY):\n| Premise AM ∥ AB gives a linear equation with coefficients {}\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise MX ∥ MY gives a linear equation with coefficients {}\n| Premise MO₁ ⟂ MX gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AM,MX) = ∠(BM,MY)\n\n\n\n015. | Angle Chasing to prove ∠(AX,MX) = ∠(BM,BY):\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise XY ∥ MX gives a linear equation with coefficients {}\n| Premise MO₁ ⟂ MX gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AX,MX) = ∠(BM,BY)\n\n\n\n018. | Angle Chasing to prove ∠(AO₁,O₁X) = ∠(AO₁,O₁X):\nWe are left with a linear equation with coefficients {} that gives ∠(AO₁,O₁X) = ∠(AO₁,O₁X)\n\n\n\n019. | Ratio Chasing to prove AO₁:O₁X = O₁X:AO₁:\n| Premise AO₁ = BO₁ gives a linear equation with coefficients {}\n| Premise AO₁ = O₁X gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AO₁:O₁X = O₁X:AO₁\n\n\n\n022. | Angle Chasing to prove ∠(BO₁,O₁Y) = ∠(BO₁,O₁Y):\nWe are left with a linear equation with coefficients {} that gives ∠(BO₁,O₁Y) = ∠(BO₁,O₁Y)\n\n\n\n023. | Ratio Chasing to prove BO₁:O₁Y = O₁Y:BO₁:\n| Premise O₁Y = O₁X gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BO₁:O₁Y = O₁Y:BO₁\n\n\n\n026. | Angle Chasing to prove ∠(MO₁,O₁X) = ∠(O₁Y,MO₁):\n| Premise ∠(AO₁,AX) = ∠(AX,O₁X) gives a linear equation with coefficients {}\n| Premise ∠(BO₁,BY) = ∠(BY,O₁Y) gives a linear equation with coefficients {}\n| Premise XY ∥ MX gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(MO₁,O₁X) = ∠(O₁Y,MO₁)\n\n\n\n028. | Ratio Chasing to prove MT:MX = MZ:MY:\n| Premise AT:BZ = MT:BM gives a linear equation with coefficients {}\n| Premise AX:BY = MX:BM gives a linear equation with coefficients {}\n| Premise MX:MY = O₁X:O₁Y gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives MT:MX = MZ:MY\n\n\n\n030. | Ratio Chasing to prove XY = TZ:\n| Premise MY:MZ = XY:TZ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives XY = TZ\n\n\n\n031. | Angle Chasing to prove ∠(BO₂,O₂Z) = ∠(BO₂,O₂Z):\nWe are left with a linear equation with coefficients {} that gives ∠(BO₂,O₂Z) = ∠(BO₂,O₂Z)\n\n\n\n032. | Ratio Chasing to prove BO₂:O₂Z = O₂Z:BO₂:\n| Premise O₂T = O₂Z gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BO₂:O₂Z = O₂Z:BO₂\n\n\n\n035. | Angle Chasing to prove ∠(MO₂,O₂T) = ∠(O₂Z,MO₂):\n| Premise ∠(BO₂,BZ) = ∠(BZ,O₂Z) gives a linear equation with coefficients {}\n| Premise MT ∥ TZ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(MO₂,O₂T) = ∠(O₂Z,MO₂)\n\n\n\n037. | Ratio Chasing to prove MT = MZ:\n| Premise AT:BZ = MT:BM gives a linear equation with coefficients {}\n| Premise MT:MZ = O₂T:O₂Z gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives MT = MZ\n\n\n\n039. | Ratio Chasing to prove MX = MY:\n| Premise AX:BY = MX:BM gives a linear equation with coefficients {}\n| Premise MT:MZ = O₂T:O₂Z gives a linear equation with coefficients {}\n| Premise MX:MY = O₁X:O₁Y gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives MX = MY\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a o2 b o2 b o2 a o2",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a b o2 b a o2",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "o2",
+            "C": "b",
+            "P": "b",
+            "Q": "o2",
+            "R": "a"
+          },
+          "candidates": 2,
+          "premises": [
+            "A ≠ B",
+            "A ≠ O₂",
+            "A, B, O₂ are not collinear",
+            "AO₂:BO₂ = BO₂:AO₂",
+            "B ≠ O₂",
+            "∠(AO₂,BO₂) = ∠(AO₂,BO₂)",
+            "▲ABO₂ has the same orientation as ▲ABO₂"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a o2 b o2 a b",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "b",
+            "C": "o2",
+            "Q": "b",
+            "R": "o2",
+            "P": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ O₂",
+            "B ≠ O₂",
+            "▲ABO₂ ≅ ▲BAO₂"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a o2 o2 t o2 t a o2",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a o2 t t o2 a",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "o2",
+            "C": "t",
+            "P": "t",
+            "Q": "o2",
+            "R": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ O₂",
+            "A ≠ T",
+            "A, O₂, T are not collinear",
+            "AO₂:O₂T = O₂T:AO₂",
+            "O₂ ≠ T",
+            "∠(AO₂,O₂T) = ∠(AO₂,O₂T)",
+            "▲AO₂T has the same orientation as ▲AO₂T"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a o2 a t a t o2 t",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "o2",
+            "C": "t",
+            "Q": "t",
+            "R": "a",
+            "P": "o2"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ O₂",
+            "A ≠ T",
+            "O₂ ≠ T",
+            "▲AO₂T ≅ ▲TO₂A"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b o2 o2 z o2 z b o2",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b o2 z z o2 b",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "o2",
+            "C": "z",
+            "P": "z",
+            "Q": "o2",
+            "R": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ O₂",
+            "B ≠ Z",
+            "B, O₂, Z are not collinear",
+            "BO₂:O₂Z = O₂Z:BO₂",
+            "O₂ ≠ Z",
+            "∠(BO₂,O₂Z) = ∠(BO₂,O₂Z)",
+            "▲BO₂Z has the same orientation as ▲BO₂Z"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b o2 b z b z o2 z",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "o2",
+            "C": "z",
+            "Q": "z",
+            "R": "b",
+            "P": "o2"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ O₂",
+            "B ≠ Z",
+            "O₂ ≠ Z",
+            "▲BO₂Z ≅ ▲ZO₂B"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "eqratio o2 t o2 z o2 z o2 t",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "simtrir o2 t z o2 z t",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "t",
+            "B": "o2",
+            "C": "z",
+            "P": "z",
+            "Q": "o2",
+            "R": "t"
+          },
+          "candidates": 3,
+          "premises": [
+            "O₂ ≠ T",
+            "O₂ ≠ Z",
+            "O₂, T, Z are not collinear",
+            "O₂T:O₂Z = O₂Z:O₂T",
+            "T ≠ Z",
+            "∠(O₂T,O₂Z) = ∠(O₂T,O₂Z)",
+            "▲O₂TZ has the same orientation as ▲O₂TZ"
+          ]
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "eqangle o2 t t z t z o2 z",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "t",
+            "A": "o2",
+            "C": "z",
+            "Q": "z",
+            "R": "t",
+            "P": "o2"
+          },
+          "candidates": 1,
+          "premises": [
+            "O₂ ≠ T",
+            "O₂ ≠ Z",
+            "T ≠ Z",
+            "▲O₂TZ ≅ ▲O₂ZT"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "para a m a b",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "a",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, M are collinear"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "para m t m z",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "t",
+            "B": "m",
+            "C": "z"
+          },
+          "candidates": 1,
+          "premises": [
+            "M, T, Z are collinear"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "para m t t z",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "t",
+            "C": "z"
+          },
+          "candidates": 1,
+          "premises": [
+            "M, T, Z are collinear"
+          ]
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a m a t b z m z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "para a m b m",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "m",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, M are collinear"
+          ]
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a m m t b m m z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a m t z m b",
+          "native_rule": "r35 AA Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "m",
+            "C": "t",
+            "P": "z",
+            "Q": "m",
+            "R": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ M",
+            "A ≠ T",
+            "A, M, T are not collinear",
+            "B ≠ M",
+            "B ≠ Z",
+            "M ≠ T",
+            "M ≠ Z",
+            "∠(AM,MT) = ∠(BM,MZ)",
+            "∠(AT,MT) = ∠(BM,BZ)",
+            "▲AMT has the same orientation as ▲BMZ"
+          ]
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a m a t m z b z",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "m",
+            "C": "t",
+            "Q": "z",
+            "P": "m",
+            "R": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ M",
+            "A ≠ T",
+            "B ≠ M",
+            "B ≠ Z",
+            "M ≠ T",
+            "M ≠ Z",
+            "▲AMT ≅ ▲ZMB"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a o1 b o1 b o1 a o1",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a b o1 b a o1",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "o1",
+            "C": "b",
+            "P": "b",
+            "Q": "o1",
+            "R": "a"
+          },
+          "candidates": 2,
+          "premises": [
+            "A ≠ B",
+            "A ≠ O₁",
+            "A, B, O₁ are not collinear",
+            "AO₁:BO₁ = BO₁:AO₁",
+            "B ≠ O₁",
+            "∠(AO₁,BO₁) = ∠(AO₁,BO₁)",
+            "▲ABO₁ has the same orientation as ▲ABO₁"
+          ]
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a o1 b o1 a b",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "b",
+            "C": "o1",
+            "Q": "b",
+            "R": "o1",
+            "P": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ O₁",
+            "B ≠ O₁",
+            "▲ABO₁ ≅ ▲BAO₁"
+          ]
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a o1 o1 x o1 x a o1",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a o1 x x o1 a",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "o1",
+            "C": "x",
+            "P": "x",
+            "Q": "o1",
+            "R": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ O₁",
+            "A ≠ X",
+            "A, O₁, X are not collinear",
+            "AO₁:O₁X = O₁X:AO₁",
+            "O₁ ≠ X",
+            "∠(AO₁,O₁X) = ∠(AO₁,O₁X)",
+            "▲AO₁X has the same orientation as ▲AO₁X"
+          ]
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a o1 a x a x o1 x",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "o1",
+            "C": "x",
+            "Q": "x",
+            "R": "a",
+            "P": "o1"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ O₁",
+            "A ≠ X",
+            "O₁ ≠ X",
+            "▲AO₁X ≅ ▲XO₁A"
+          ]
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b o1 o1 y o1 y b o1",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "simtrir b o1 y y o1 b",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "o1",
+            "C": "y",
+            "P": "y",
+            "Q": "o1",
+            "R": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ O₁",
+            "B ≠ Y",
+            "B, O₁, Y are not collinear",
+            "BO₁:O₁Y = O₁Y:BO₁",
+            "O₁ ≠ Y",
+            "∠(BO₁,O₁Y) = ∠(BO₁,O₁Y)",
+            "▲BO₁Y has the same orientation as ▲BO₁Y"
+          ]
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b o1 b y b y o1 y",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "o1",
+            "C": "y",
+            "Q": "y",
+            "R": "b",
+            "P": "o1"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ O₁",
+            "B ≠ Y",
+            "O₁ ≠ Y",
+            "▲BO₁Y ≅ ▲YO₁B"
+          ]
+        }
+      ],
+      "29": [
+        {
+          "sweep": 1,
+          "expression": "eqratio o1 x o1 y o1 y o1 x",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "30": [
+        {
+          "sweep": 1,
+          "expression": "simtrir o1 x y o1 y x",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "x",
+            "B": "o1",
+            "C": "y",
+            "P": "y",
+            "Q": "o1",
+            "R": "x"
+          },
+          "candidates": 3,
+          "premises": [
+            "O₁ ≠ X",
+            "O₁ ≠ Y",
+            "O₁, X, Y are not collinear",
+            "O₁X:O₁Y = O₁Y:O₁X",
+            "X ≠ Y",
+            "∠(O₁X,O₁Y) = ∠(O₁X,O₁Y)",
+            "▲O₁XY has the same orientation as ▲O₁XY"
+          ]
+        }
+      ],
+      "31": [
+        {
+          "sweep": 1,
+          "expression": "eqangle o1 x x y x y o1 y",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "x",
+            "A": "o1",
+            "C": "y",
+            "Q": "y",
+            "R": "x",
+            "P": "o1"
+          },
+          "candidates": 1,
+          "premises": [
+            "O₁ ≠ X",
+            "O₁ ≠ Y",
+            "X ≠ Y",
+            "▲O₁XY ≅ ▲O₁YX"
+          ]
+        }
+      ],
+      "32": [
+        {
+          "sweep": 1,
+          "expression": "para m x m y",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "x",
+            "B": "m",
+            "C": "y"
+          },
+          "candidates": 1,
+          "premises": [
+            "M, X, Y are collinear"
+          ]
+        }
+      ],
+      "33": [
+        {
+          "sweep": 1,
+          "expression": "para x y m x",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "y",
+            "B": "x",
+            "C": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "M, X, Y are collinear"
+          ]
+        }
+      ],
+      "34": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a m a x b y m y",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "35": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a m m x b m m y",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "36": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a m x y m b",
+          "native_rule": "r35 AA Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "m",
+            "C": "x",
+            "P": "y",
+            "Q": "m",
+            "R": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ M",
+            "A ≠ X",
+            "A, M, X are not collinear",
+            "B ≠ M",
+            "B ≠ Y",
+            "M ≠ X",
+            "M ≠ Y",
+            "∠(AM,MX) = ∠(BM,MY)",
+            "∠(AX,MX) = ∠(BM,BY)",
+            "▲AMX has the same orientation as ▲BMY"
+          ]
+        }
+      ],
+      "37": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a m a x m y b y",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "m",
+            "C": "x",
+            "Q": "y",
+            "P": "m",
+            "R": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ M",
+            "A ≠ X",
+            "B ≠ M",
+            "B ≠ Y",
+            "M ≠ X",
+            "M ≠ Y",
+            "▲AMX ≅ ▲YMB"
+          ]
+        }
+      ],
+      "38": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a t b z m t b m",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "t",
+            "A": "a",
+            "C": "m",
+            "Q": "b",
+            "P": "z",
+            "R": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ M",
+            "A ≠ T",
+            "B ≠ M",
+            "B ≠ Z",
+            "M ≠ T",
+            "M ≠ Z",
+            "▲AMT ≅ ▲ZMB"
+          ]
+        }
+      ],
+      "39": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a x b y m x b m",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "x",
+            "A": "a",
+            "C": "m",
+            "Q": "b",
+            "P": "y",
+            "R": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ M",
+            "A ≠ X",
+            "B ≠ M",
+            "B ≠ Y",
+            "M ≠ X",
+            "M ≠ Y",
+            "▲AMX ≅ ▲YMB"
+          ]
+        }
+      ],
+      "40": [
+        {
+          "sweep": 1,
+          "expression": "eqangle m o2 o2 t o2 z m o2",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "41": [
+        {
+          "sweep": 1,
+          "expression": "eqratio m t m z o2 t o2 z",
+          "native_rule": "r12 Bisector theorem II",
+          "status": "checked_rule",
+          "binding": {
+            "D": "m",
+            "B": "t",
+            "C": "z",
+            "A": "o2"
+          },
+          "candidates": 1,
+          "premises": [
+            "M, T, Z are collinear",
+            "O₂, T, Z are not collinear",
+            "∠(MO₂,O₂T) = ∠(O₂Z,MO₂)"
+          ]
+        }
+      ],
+      "42": [
+        {
+          "sweep": 1,
+          "expression": "eqangle m o1 o1 x o1 y m o1",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "43": [
+        {
+          "sweep": 1,
+          "expression": "eqratio m x m y o1 x o1 y",
+          "native_rule": "r12 Bisector theorem II",
+          "status": "checked_rule",
+          "binding": {
+            "D": "m",
+            "B": "x",
+            "C": "y",
+            "A": "o1"
+          },
+          "candidates": 1,
+          "premises": [
+            "M, X, Y are collinear",
+            "O₁, X, Y are not collinear",
+            "∠(MO₁,O₁X) = ∠(O₁Y,MO₁)"
+          ]
+        }
+      ],
+      "44": [
+        {
+          "sweep": 1,
+          "expression": "eqratio m t m x m z m y",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "45": [
+        {
+          "sweep": 1,
+          "expression": "eqratio m y m z x y t z",
+          "native_rule": "r71 Resolution of ratios",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "y",
+            "C": "x",
+            "D": "m",
+            "E": "z",
+            "F": "t"
+          },
+          "candidates": 1,
+          "premises": [
+            "M is to the same side of T->Z as M is to X->Y",
+            "M, T, Z are collinear",
+            "M, X, Y are collinear",
+            "MT:MX = MZ:MY"
+          ]
+        }
+      ],
+      "46": [
+        {
+          "sweep": 1,
+          "expression": "cong x y t z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "47": [
+        {
+          "sweep": 1,
+          "expression": "cong m t m z",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "48": [
+        {
+          "sweep": 1,
+          "expression": "midp m t z",
+          "native_rule": "r54 Definition of midpoint",
+          "status": "checked_rule",
+          "binding": {
+            "M": "m",
+            "A": "t",
+            "B": "z"
+          },
+          "candidates": 1,
+          "premises": [
+            "M, T, Z are collinear",
+            "MT = MZ"
+          ]
+        }
+      ],
+      "49": [
+        {
+          "sweep": 1,
+          "expression": "cong m x m y",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "50": [
+        {
+          "sweep": 1,
+          "expression": "midp m x y",
+          "native_rule": "r54 Definition of midpoint",
+          "status": "checked_rule",
+          "binding": {
+            "M": "m",
+            "A": "x",
+            "B": "y"
+          },
+          "candidates": 1,
+          "premises": [
+            "M, X, Y are collinear",
+            "MX = MY"
+          ]
+        }
+      ]
+    }
+  },
+  "peak_mib": 190.84
+}

@@ -1,0 +1,719 @@
+{
+  "inputs": {
+    "driver_sha256": "334bc8927137e92451ede2e4cf0c88fcda7da202d41048e876859419754d2d88",
+    "protocol_sha256": "5c3c98096c730c3fe019cf5b2ce88d684ee165c891fb6f0d331e2feb58e054d9",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/open/2015-16_43/grade09/p3",
+    "cpu": 10,
+    "repeat": 1,
+    "augmented": false,
+    "input_sha256": "352ca449bd41f43bcde5801ad37b33e4989a11f587db418498eecd78ab2c6ea4",
+    "native_record_sha256": "25c265ad6346374218e2b818bbd2819d8e12f503efe797af11a84552f9742979",
+    "native_proof_sha256": "06d1b7a80354bb52b734f7ab58f0421d2f110c9b2454d3cfb5df0c5a8ebe7d55"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 41,
+    "checked_steps": 41,
+    "checked_rule_steps": 23,
+    "guidance_s": 0.329,
+    "extraction_s": 0.102,
+    "initial_facts": 19,
+    "final_facts": 90,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(1.4659, 0.0461)\n- B(-0.9181, -0.9669)\n- C(-0.0407, -3.0315)\n- D(2.3432, -2.0185)\n- M(0.2739, -0.4604)\n- N(-0.6256, -1.6551)\n- N₂(-1.2105, -0.2788)\n\n## Assumptions:\n\n[C0] : AB = CD\n[C1] : ∠(BM,MN) = 1pi/6\n[C2] : AN = AN₂\n[C3] : A, B, M are collinear\n[C4] : AD ∥ BC\n[C5] : AB ⟂ AD\n[C6] : BM ⟂ BN\n[C7] : MN₂ ∥ DN\n[C8] : AB ⟂ NN₂\n[C9] : AB ∥ CD\n[C10] : AM = BM\n\n## Numerical checks\n\n[N0] : C ≠ D\n[N1] : C ≠ N\n[N2] : D ≠ M\n[N3] : D ≠ N\n[N4] : M ≠ N\n[N5] : A ≠ M\n[N6] : A ≠ N\n[N7] : A ≠ N₂\n[N8] : M ≠ N₂\n[N9] : N ≠ N₂\n[N10] : A, N, N₂ are not collinear\n[N11] : ▲ANN₂ has the same orientation as ▲ANN₂\n[N12] : A, M, N are not collinear\n[N13] : ▲AMN has the same orientation as ▲AN₂M\n[N14] : B ≠ M\n[N15] : B ≠ N₂\n[N16] : B, M, N₂ are not collinear\n[N17] : ▲BMN₂ has the same orientation as ▲CDN\n[N18] : M, N, N₂ are not collinear\n[N19] : ▲MNN₂ has the same orientation as ▲MNN₂\n[N20] : C, D, N are not collinear\n[N21] : ▲CDN has the same orientation as ▲DMN\n[N22] : A ≠ C\n[N23] : B ≠ D\n[N24] : C ≠ M\n[N25] : A ≠ B\n[N26] : A ≠ D\n[N27] : A, C, D are not collinear\n[N28] : ▲ABD has the same orientation as ▲ACD\n[N29] : A, C, M are not collinear\n[N30] : ▲ACM has the same orientation as ▲BMD\n\n\n# Goals\n\nCD = DM : Proved [29]\nCM = CD : Proved [39]\n\n\n# Proof:\n\n000. |  =(AR Deduction)> ∠(AN,AN₂) = ∠(AN,AN₂) [0]\n001. | AN = AN₂ [C2] =(AR Deduction)> AN:AN₂ = AN₂:AN [1]\n002. | A ≠ N [N6], A ≠ N₂ [N7], N ≠ N₂ [N9], ∠(AN,AN₂) = ∠(AN,AN₂) [0], AN:AN₂ = AN₂:AN [1], A, N, N₂ are not collinear [N10], ▲ANN₂ has the same orientation as ▲ANN₂ [N11] =(r63 SAS Similarity of triangles (Reverse))> ▲ANN₂ ≅ ▲AN₂N [2]\n003. | A ≠ N [N6], A ≠ N₂ [N7], N ≠ N₂ [N9], ▲ANN₂ ≅ ▲AN₂N [2] =(r53 Properties of similar triangles (Reverse))> ∠(AN,NN₂) = ∠(NN₂,AN₂) [3]\n004. | A, B, M are collinear [C3] =(r82 Parallel from collinear)> AM ∥ AB [4]\n005. | ∠(AN,NN₂) = ∠(NN₂,AN₂) [3], AM ∥ AB [4] =(AR Deduction)> ∠(AM,AN) = ∠(AN₂,AM) [5]\n006. | AN = AN₂ [C2] =(AR Deduction)> AM:AM = AN:AN₂ [6]\n007. | A ≠ M [N5], A ≠ N [N6], A ≠ N₂ [N7], M ≠ N [N4], M ≠ N₂ [N8], ∠(AM,AN) = ∠(AN₂,AM) [5], AM:AM = AN:AN₂ [6], A, M, N are not collinear [N12], ▲AMN has the same orientation as ▲AN₂M [N13] =(r63 SAS Similarity of triangles (Reverse))> ▲AMN ≅ ▲AMN₂ [7]\n008. | A ≠ M [N5], A ≠ N [N6], A ≠ N₂ [N7], M ≠ N [N4], M ≠ N₂ [N8], ▲AMN ≅ ▲AMN₂ [7] =(r53 Properties of similar triangles (Reverse))> ∠(AM,MN) = ∠(MN₂,AM) [8]\n009. | A, B, M are collinear [C3] =(r82 Parallel from collinear)> AM ∥ BM [9]\n010. | AD ∥ BC [C4], AM ∥ BM [9], AB ⟂ AD [C5], BM ⟂ BN [C6] =(AR Deduction)> BN ∥ BC [10]\n011. | BN ∥ BC [10] =(r28 Overlapping parallels)> B, C, N are collinear [11]\n012. | B, C, N are collinear [11] =(r82 Parallel from collinear)> CN ∥ BC [12]\n013. | ∠(BM,MN) = 1pi/6 [C1], ∠(AM,MN) = ∠(MN₂,AM) [8], AM ∥ BM [9], CN ∥ BC [12] =(AR Deduction)> ∠(CN,DN) = ∠(DN,MN) [13]\n014. | A ≠ M [N5], A ≠ N [N6], A ≠ N₂ [N7], M ≠ N [N4], M ≠ N₂ [N8], ▲AMN ≅ ▲AMN₂ [7] =(r53 Properties of similar triangles (Reverse))> AM:AM = MN₂:MN [14]\n015. | AM ∥ BM [9], MN₂ ∥ DN [C7] =(AR Deduction)> ∠(BM,MN₂) = ∠(CD,DN) [15]\n016. | AM ∥ BM [9], AB ⟂ NN₂ [C8], BM ⟂ BN [C6] =(AR Deduction)> BN ∥ NN₂ [16]\n017. | BN ∥ NN₂ [16] =(r28 Overlapping parallels)> B, N, N₂ are collinear [17]\n018. | B, N, N₂ are collinear [17] =(r82 Parallel from collinear)> NN₂ ∥ BN₂ [18]\n019. | CN ∥ BC [12], MN₂ ∥ DN [C7], NN₂ ∥ BN₂ [18] =(AR Deduction)> ∠(BN₂,MN₂) = ∠(CN,DN) [19]\n020. | B ≠ M [N14], B ≠ N₂ [N15], C ≠ D [N0], C ≠ N [N1], D ≠ N [N3], M ≠ N₂ [N8], ∠(BM,MN₂) = ∠(CD,DN) [15], ∠(BN₂,MN₂) = ∠(CN,DN) [19], B, M, N₂ are not collinear [N16], ▲BMN₂ has the same orientation as ▲CDN [N17] =(r34 AA Similarity of triangles (Direct))> ▲BMN₂ ≅ ▲CDN [20]\n021. | B ≠ M [N14], B ≠ N₂ [N15], C ≠ D [N0], C ≠ N [N1], D ≠ N [N3], M ≠ N₂ [N8], ▲BMN₂ ≅ ▲CDN [20] =(r52 Properties of similar triangles (Direct))> BM:BN₂ = CD:CN [21]\n022. | ∠(BM,MN) = 1pi/6 [C1], ∠(AM,MN) = ∠(MN₂,AM) [8], AM ∥ BM [9], MN₂ ∥ DN [C7], AB ⟂ NN₂ [C8] =(AR Deduction)> ∠(MN,MN₂) = ∠(MN₂,NN₂) [22]\n023. | ∠(BM,MN) = 1pi/6 [C1], ∠(AM,MN) = ∠(MN₂,AM) [8], AM ∥ BM [9], MN₂ ∥ DN [C7], AB ⟂ NN₂ [C8] =(AR Deduction)> ∠(MN,NN₂) = ∠(NN₂,MN₂) [23]\n024. | M ≠ N [N4], M ≠ N₂ [N8], N ≠ N₂ [N9], ∠(MN,MN₂) = ∠(MN₂,NN₂) [22], ∠(MN,NN₂) = ∠(NN₂,MN₂) [23], M, N, N₂ are not collinear [N18], ▲MNN₂ has the same orientation as ▲MNN₂ [N19] =(r34 AA Similarity of triangles (Direct))> ▲MNN₂ ≅ ▲NN₂M [24]\n025. | M ≠ N [N4], M ≠ N₂ [N8], N ≠ N₂ [N9], ▲MNN₂ ≅ ▲NN₂M [24] =(r52 Properties of similar triangles (Direct))> MN:MN₂ = MN₂:NN₂ [25]\n026. | AM:AM = MN₂:MN [14], BM:BN₂ = CD:CN [21], MN:MN₂ = MN₂:NN₂ [25] =(AR Deduction)> CN:DN = MN:DN [26]\n027. | C ≠ D [N0], C ≠ N [N1], D ≠ M [N2], D ≠ N [N3], M ≠ N [N4], ∠(CN,DN) = ∠(DN,MN) [13], CN:DN = MN:DN [26], C, D, N are not collinear [N20], ▲CDN has the same orientation as ▲DMN [N21] =(r63 SAS Similarity of triangles (Reverse))> ▲CDN ≅ ▲MDN [27]\n028. | C ≠ D [N0], C ≠ N [N1], D ≠ M [N2], D ≠ N [N3], M ≠ N [N4], ▲CDN ≅ ▲MDN [27] =(r53 Properties of similar triangles (Reverse))> CD:CN = DM:MN [28]\n029. | AB = CD [C0], CD:CN = DM:MN [28], MN:MN₂ = MN₂:NN₂ [25] =(AR Deduction)> CD = DM [29]\n030. | AB ∥ CD [C9], AB ⟂ AD [C5] =(AR Deduction)> ∠(AB,AD) = ∠(AD,CD) [30]\n031. | AB = CD [C0] =(AR Deduction)> AB:AD = CD:AD [31]\n032. | A ≠ B [N25], A ≠ C [N22], A ≠ D [N26], B ≠ D [N23], C ≠ D [N0], ∠(AB,AD) = ∠(AD,CD) [30], AB:AD = CD:AD [31], A, C, D are not collinear [N27], ▲ABD has the same orientation as ▲ACD [N28] =(r63 SAS Similarity of triangles (Reverse))> ▲ABD ≅ ▲DCA [32]\n033. | A ≠ B [N25], A ≠ C [N22], A ≠ D [N26], B ≠ D [N23], C ≠ D [N0], ▲ABD ≅ ▲DCA [32] =(r53 Properties of similar triangles (Reverse))> ∠(AB,BD) = ∠(AC,CD) [33]\n034. | ∠(AB,BD) = ∠(AC,CD) [33], AM ∥ AB [4], AM ∥ BM [9] =(AR Deduction)> ∠(AC,AM) = ∠(BM,BD) [34]\n035. | A ≠ B [N25], A ≠ C [N22], A ≠ D [N26], B ≠ D [N23], C ≠ D [N0], ▲ABD ≅ ▲DCA [32] =(r53 Properties of similar triangles (Reverse))> AC:AD = BD:AD [35]\n036. | AM = BM [C10], AC:AD = BD:AD [35] =(AR Deduction)> AC:AM = BD:BM [36]\n037. | A ≠ C [N22], A ≠ M [N5], B ≠ D [N23], B ≠ M [N14], C ≠ M [N24], D ≠ M [N2], ∠(AC,AM) = ∠(BM,BD) [34], AC:AM = BD:BM [36], A, C, M are not collinear [N29], ▲ACM has the same orientation as ▲BMD [N30] =(r63 SAS Similarity of triangles (Reverse))> ▲ACM ≅ ▲BDM [37]\n038. | A ≠ C [N22], A ≠ M [N5], B ≠ D [N23], B ≠ M [N14], C ≠ M [N24], D ≠ M [N2], ▲ACM ≅ ▲BDM [37] =(r53 Properties of similar triangles (Reverse))> AM:BM = CM:DM [38]\n039. | AB = CD [C0], AM:BM = CM:DM [38], MN:MN₂ = MN₂:NN₂ [25] =(AR Deduction)> CM = CD [39]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(AN,AN₂) = ∠(AN,AN₂):\nWe are left with a linear equation with coefficients {} that gives ∠(AN,AN₂) = ∠(AN,AN₂)\n\n\n\n001. | Ratio Chasing to prove AN:AN₂ = AN₂:AN:\n| Premise AN = AN₂ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AN:AN₂ = AN₂:AN\n\n\n\n005. | Angle Chasing to prove ∠(AM,AN) = ∠(AN₂,AM):\n| Premise ∠(AN,NN₂) = ∠(NN₂,AN₂) gives a linear equation with coefficients {}\n| Premise AM ∥ AB gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AM,AN) = ∠(AN₂,AM)\n\n\n\n006. | Ratio Chasing to prove AM:AM = AN:AN₂:\n| Premise AN = AN₂ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AM:AM = AN:AN₂\n\n\n\n010. | Angle Chasing to prove BN ∥ BC:\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise AB ⟂ AD gives a linear equation with coefficients {}\n| Premise BM ⟂ BN gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BN ∥ BC\n\n\n\n013. | Angle Chasing to prove ∠(CN,DN) = ∠(DN,MN):\n| Premise ∠(BM,MN) = 1pi/6 gives a linear equation with coefficients {}\n| Premise ∠(AM,MN) = ∠(MN₂,AM) gives a linear equation with coefficients {}\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise CN ∥ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(CN,DN) = ∠(DN,MN)\n\n\n\n015. | Angle Chasing to prove ∠(BM,MN₂) = ∠(CD,DN):\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise MN₂ ∥ DN gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BM,MN₂) = ∠(CD,DN)\n\n\n\n016. | Angle Chasing to prove BN ∥ NN₂:\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise AB ⟂ NN₂ gives a linear equation with coefficients {}\n| Premise BM ⟂ BN gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BN ∥ NN₂\n\n\n\n019. | Angle Chasing to prove ∠(BN₂,MN₂) = ∠(CN,DN):\n| Premise CN ∥ BC gives a linear equation with coefficients {}\n| Premise MN₂ ∥ DN gives a linear equation with coefficients {}\n| Premise NN₂ ∥ BN₂ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BN₂,MN₂) = ∠(CN,DN)\n\n\n\n022. | Angle Chasing to prove ∠(MN,MN₂) = ∠(MN₂,NN₂):\n| Premise ∠(BM,MN) = 1pi/6 gives a linear equation with coefficients {}\n| Premise ∠(AM,MN) = ∠(MN₂,AM) gives a linear equation with coefficients {}\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise MN₂ ∥ DN gives a linear equation with coefficients {}\n| Premise AB ⟂ NN₂ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(MN,MN₂) = ∠(MN₂,NN₂)\n\n\n\n023. | Angle Chasing to prove ∠(MN,NN₂) = ∠(NN₂,MN₂):\n| Premise ∠(BM,MN) = 1pi/6 gives a linear equation with coefficients {}\n| Premise ∠(AM,MN) = ∠(MN₂,AM) gives a linear equation with coefficients {}\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise MN₂ ∥ DN gives a linear equation with coefficients {}\n| Premise AB ⟂ NN₂ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(MN,NN₂) = ∠(NN₂,MN₂)\n\n\n\n026. | Ratio Chasing to prove CN:DN = MN:DN:\n| Premise AM:AM = MN₂:MN gives a linear equation with coefficients {}\n| Premise BM:BN₂ = CD:CN gives a linear equation with coefficients {}\n| Premise MN:MN₂ = MN₂:NN₂ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CN:DN = MN:DN\n\n\n\n029. | Ratio Chasing to prove CD = DM:\n| Premise AB = CD gives a linear equation with coefficients {}\n| Premise CD:CN = DM:MN gives a linear equation with coefficients {}\n| Premise MN:MN₂ = MN₂:NN₂ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CD = DM\n\n\n\n030. | Angle Chasing to prove ∠(AB,AD) = ∠(AD,CD):\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AB ⟂ AD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AD) = ∠(AD,CD)\n\n\n\n031. | Ratio Chasing to prove AB:AD = CD:AD:\n| Premise AB = CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:AD = CD:AD\n\n\n\n034. | Angle Chasing to prove ∠(AC,AM) = ∠(BM,BD):\n| Premise ∠(AB,BD) = ∠(AC,CD) gives a linear equation with coefficients {}\n| Premise AM ∥ AB gives a linear equation with coefficients {}\n| Premise AM ∥ BM gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,AM) = ∠(BM,BD)\n\n\n\n036. | Ratio Chasing to prove AC:AM = BD:BM:\n| Premise AM = BM gives a linear equation with coefficients {}\n| Premise AC:AD = BD:AD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AC:AM = BD:BM\n\n\n\n039. | Ratio Chasing to prove CM = CD:\n| Premise AB = CD gives a linear equation with coefficients {}\n| Premise AM:BM = CM:DM gives a linear equation with coefficients {}\n| Premise MN:MN₂ = MN₂:NN₂ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CM = CD\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "para a m a b",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "a",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, M are collinear"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "para a m b m",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "m",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, M are collinear"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "para b n n n2",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "coll b n n2",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "n",
+            "B": "b",
+            "C": "n2"
+          },
+          "candidates": 3,
+          "premises": [
+            "BN ∥ NN₂"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a m b m b n b n2",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b b m n n2 b n2",
+          "native_rule": "r71 Resolution of ratios",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "n2",
+            "C": "n",
+            "D": "m",
+            "E": "b",
+            "F": "a"
+          },
+          "candidates": 2,
+          "premises": [
+            "A, B, M are collinear",
+            "AM:BM = BN:BN₂",
+            "B is to the same side of N->N₂ as M is to A->B",
+            "B, N, N₂ are collinear"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a n a n2 a n2 a n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a n n2 a n2 n",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "n",
+            "B": "a",
+            "C": "n2",
+            "P": "n2",
+            "Q": "a",
+            "R": "n"
+          },
+          "candidates": 3,
+          "premises": [
+            "A ≠ N",
+            "A ≠ N₂",
+            "A, N, N₂ are not collinear",
+            "AN:AN₂ = AN₂:AN",
+            "N ≠ N₂",
+            "∠(AN,AN₂) = ∠(AN,AN₂)",
+            "▲ANN₂ has the same orientation as ▲ANN₂"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a n n n2 n n2 a n2",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "n",
+            "A": "a",
+            "C": "n2",
+            "Q": "n2",
+            "R": "n",
+            "P": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ N",
+            "A ≠ N₂",
+            "N ≠ N₂",
+            "▲ANN₂ ≅ ▲AN₂N"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a m a n a n2 a m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a m a m a n2 a n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a m n a m n2",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "a",
+            "C": "n",
+            "P": "m",
+            "Q": "a",
+            "R": "n2"
+          },
+          "candidates": 5,
+          "premises": [
+            "A ≠ M",
+            "A ≠ N",
+            "A ≠ N₂",
+            "A, M, N are not collinear",
+            "AM:AM = AN:AN₂",
+            "M ≠ N",
+            "M ≠ N₂",
+            "∠(AM,AN) = ∠(AN₂,AM)",
+            "▲AMN has the same orientation as ▲AN₂M"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a m a m m n2 m n",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "m",
+            "A": "a",
+            "C": "n2",
+            "Q": "m",
+            "P": "a",
+            "R": "n"
+          },
+          "candidates": 3,
+          "premises": [
+            "A ≠ M",
+            "A ≠ N",
+            "A ≠ N₂",
+            "M ≠ N",
+            "M ≠ N₂",
+            "▲AMN ≅ ▲AMN₂"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "para b n b c",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "coll b c n",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "c",
+            "C": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "BN ∥ BC"
+          ]
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "para c n b c",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "n",
+            "B": "c",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, N are collinear"
+          ]
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "para n n2 b n2",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "n",
+            "B": "n2",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, N, N₂ are collinear"
+          ]
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b m b n2 c d c n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b m m n2 c d d n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "simtri b m n2 c d n",
+          "native_rule": "r34 AA Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "m",
+            "C": "n2",
+            "P": "c",
+            "Q": "d",
+            "R": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ M",
+            "B ≠ N₂",
+            "B, M, N₂ are not collinear",
+            "C ≠ D",
+            "C ≠ N",
+            "D ≠ N",
+            "M ≠ N₂",
+            "∠(BM,MN₂) = ∠(CD,DN)",
+            "∠(BN₂,MN₂) = ∠(CN,DN)",
+            "▲BMN₂ has the same orientation as ▲CDN"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b m b n2 c d c n",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "m",
+            "C": "n2",
+            "Q": "c",
+            "P": "d",
+            "R": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ M",
+            "B ≠ N₂",
+            "C ≠ D",
+            "C ≠ N",
+            "D ≠ N",
+            "M ≠ N₂",
+            "▲BMN₂ ≅ ▲CDN"
+          ]
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a m m n m n2 a m",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "m",
+            "A": "a",
+            "C": "n",
+            "Q": "m",
+            "R": "n2",
+            "P": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ M",
+            "A ≠ N",
+            "A ≠ N₂",
+            "M ≠ N",
+            "M ≠ N₂",
+            "▲AMN ≅ ▲AMN₂"
+          ]
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "eqangle c n d n d n m n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "eqangle m n m n2 m n2 n n2",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "eqangle m n n n2 n n2 m n2",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "simtri m n n2 n n2 m",
+          "native_rule": "r34 AA Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "n",
+            "C": "n2",
+            "P": "n",
+            "Q": "n2",
+            "R": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "M ≠ N",
+            "M ≠ N₂",
+            "M, N, N₂ are not collinear",
+            "N ≠ N₂",
+            "∠(MN,MN₂) = ∠(MN₂,NN₂)",
+            "∠(MN,NN₂) = ∠(NN₂,MN₂)",
+            "▲MNN₂ has the same orientation as ▲MNN₂"
+          ]
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "eqratio m n m n2 m n2 n n2",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "m",
+            "A": "n",
+            "C": "n2",
+            "Q": "n2",
+            "P": "m",
+            "R": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "M ≠ N",
+            "M ≠ N₂",
+            "N ≠ N₂",
+            "▲MNN₂ ≅ ▲NN₂M"
+          ]
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "eqratio c n d n m n d n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "simtrir c d n m d n",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "n",
+            "C": "d",
+            "P": "m",
+            "Q": "n",
+            "R": "d"
+          },
+          "candidates": 2,
+          "premises": [
+            "C ≠ D",
+            "C ≠ N",
+            "C, D, N are not collinear",
+            "CN:DN = MN:DN",
+            "D ≠ M",
+            "D ≠ N",
+            "M ≠ N",
+            "∠(CN,DN) = ∠(DN,MN)",
+            "▲CDN has the same orientation as ▲DMN"
+          ]
+        }
+      ],
+      "29": [
+        {
+          "sweep": 1,
+          "expression": "eqratio c d c n d m m n",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "c",
+            "A": "d",
+            "C": "n",
+            "Q": "m",
+            "P": "d",
+            "R": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "C ≠ D",
+            "C ≠ N",
+            "D ≠ M",
+            "D ≠ N",
+            "M ≠ N",
+            "▲CDN ≅ ▲MDN"
+          ]
+        }
+      ],
+      "30": [
+        {
+          "sweep": 1,
+          "expression": "cong c d d m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "31": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a d a d c d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "32": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a d c d a d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "33": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a b d d c a",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "d",
+            "C": "c",
+            "P": "d",
+            "Q": "a",
+            "R": "b"
+          },
+          "candidates": 3,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ D",
+            "A, C, D are not collinear",
+            "AB:AD = CD:AD",
+            "B ≠ D",
+            "C ≠ D",
+            "∠(AB,AD) = ∠(AD,CD)",
+            "▲ABD has the same orientation as ▲ACD"
+          ]
+        }
+      ],
+      "34": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b d a c c d",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "a",
+            "C": "d",
+            "Q": "c",
+            "R": "a",
+            "P": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ D",
+            "B ≠ D",
+            "C ≠ D",
+            "▲ABD ≅ ▲DCA"
+          ]
+        }
+      ],
+      "35": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c a m b m b d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "36": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c a d b d a d",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "c",
+            "C": "d",
+            "Q": "d",
+            "P": "b",
+            "R": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ D",
+            "B ≠ D",
+            "C ≠ D",
+            "▲ABD ≅ ▲DCA"
+          ]
+        }
+      ],
+      "37": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c a m b d b m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "38": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a c m b d m",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "m",
+            "P": "d",
+            "Q": "b",
+            "R": "m"
+          },
+          "candidates": 3,
+          "premises": [
+            "A ≠ C",
+            "A ≠ M",
+            "A, C, M are not collinear",
+            "AC:AM = BD:BM",
+            "B ≠ D",
+            "B ≠ M",
+            "C ≠ M",
+            "D ≠ M",
+            "∠(AC,AM) = ∠(BM,BD)",
+            "▲ACM has the same orientation as ▲BMD"
+          ]
+        }
+      ],
+      "39": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a m b m c m d m",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "m",
+            "A": "a",
+            "C": "c",
+            "Q": "m",
+            "P": "b",
+            "R": "d"
+          },
+          "candidates": 2,
+          "premises": [
+            "A ≠ C",
+            "A ≠ M",
+            "B ≠ D",
+            "B ≠ M",
+            "C ≠ M",
+            "D ≠ M",
+            "▲ACM ≅ ▲BDM"
+          ]
+        }
+      ],
+      "40": [
+        {
+          "sweep": 1,
+          "expression": "cong c m c d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ]
+    }
+  },
+  "peak_mib": 191.04
+}

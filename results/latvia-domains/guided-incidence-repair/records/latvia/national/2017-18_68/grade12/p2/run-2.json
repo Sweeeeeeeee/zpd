@@ -1,0 +1,1353 @@
+{
+  "inputs": {
+    "driver_sha256": "334bc8927137e92451ede2e4cf0c88fcda7da202d41048e876859419754d2d88",
+    "protocol_sha256": "5c3c98096c730c3fe019cf5b2ce88d684ee165c891fb6f0d331e2feb58e054d9",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/national/2017-18_68/grade12/p2",
+    "cpu": 10,
+    "repeat": 2,
+    "augmented": false,
+    "input_sha256": "68282ba2a2468049e4caa51e55cccf6a2f19714ae797bca3dd6aa03dfa8bce97",
+    "native_record_sha256": "d6ff8ad32d6ebea0f68add0305c3a8623d47d605755441783fe501cc18fb11dd",
+    "native_proof_sha256": "1ff41c481e5144b9b74d8008faedc665be981ded1b2edb687637626248f29d44"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 78,
+    "checked_steps": 78,
+    "checked_rule_steps": 49,
+    "guidance_s": 1.042,
+    "extraction_s": 0.113,
+    "initial_facts": 25,
+    "final_facts": 145,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- D(0.5818, 0.5749)\n- E(0.7510, 0.6194)\n- F(0.7957, 0.8701)\n- G(0.6712, 1.0762)\n- H(0.4574, 0.7810)\n- P(0.6531, 0.6733)\n- R(0.7244, 0.7717)\n- H₂(0.5021, 1.0316)\n\n## Assumptions:\n\n[C0] : A, B, D are collinear\n[C1] : A, B, E are collinear\n[C2] : B, C, F are collinear\n[C3] : BF = FG\n[C4] : DE = BE\n[C5] : AB:AD = 3/1\n[C6] : BC:BF = 3/1\n[C7] : A, C, H are collinear\n[C8] : HH₂ = AH\n[C9] : AC:AH = 3/1\n[C10] : E, H, P are collinear\n[C11] : D, F, P are collinear\n[C12] : E, G, R are collinear\n[C13] : D, F, R are collinear\n[C14] : B, C, G are collinear\n[C15] : FG = CG\n\n## Numerical checks\n\n[N0] : D ≠ E\n[N1] : D ≠ P\n[N2] : E ≠ P\n[N3] : F ≠ H\n[N4] : F ≠ P\n[N5] : H ≠ P\n[N6] : B ≠ E\n[N7] : B ≠ F\n[N8] : C ≠ F\n[N9] : C ≠ H\n[N10] : E ≠ F\n[N11] : A ≠ B\n[N12] : A ≠ C\n[N13] : B ≠ C\n[N14] : A, B, C are not collinear\n[N15] : ▲ABC has the same orientation as ▲BFE\n[N16] : B is to the same side of A->E as B is to C->F\n[N17] : A is to the same side of C->H as B is to A->E\n[N18] : B, E, F are not collinear\n[N19] : ▲BEF has the same orientation as ▲CFH\n[N20] : D, E, P are not collinear\n[N21] : ▲DEP has the same orientation as ▲FHP\n[N22] : E ≠ G\n[N23] : E ≠ H\n[N24] : E ≠ R\n[N25] : G ≠ H\n[N26] : P ≠ R\n[N27] : D ≠ F\n[N28] : E, G, H are not collinear\n[N29] : ▲EGH has the same orientation as ▲ERP\n[N30] : D ≠ G\n[N31] : D ≠ R\n[N32] : F ≠ R\n[N33] : G ≠ R\n[N34] : B ≠ D\n[N35] : B ≠ G\n[N36] : B is to the same side of A->E as C is to B->G\n[N37] : B, D, G are not collinear\n[N38] : ▲BDG has the same orientation as ▲BEF\n[N39] : D, G, R are not collinear\n[N40] : ▲DGR has the same orientation as ▲ERF\n[N41] : P is to the same side of D->F as R is to D->F\n\n\n# Goals\n\nPR = DP : Proved [32]\nPR = FR : Proved [49]\n\n\n# Proof:\n\n000. | A, B, D are collinear [C0] =(r82 Parallel from collinear)> AD ∥ AB [0]\n001. | A, B, E are collinear [C1] =(r82 Parallel from collinear)> AE ∥ BE [1]\n002. | B, C, F are collinear [C2] =(r82 Parallel from collinear)> BF ∥ BC [2]\n003. | AD ∥ AB [0], AE ∥ BE [1], BF ∥ BC [2] =(AR Deduction)> ∠(AB,BC) = ∠(BE,BF) [3]\n004. | BF = FG [C3], DE = BE [C4], AB:AD = 3/1 [C5], BC:BF = 3/1 [C6] =(AR Deduction)> AB:BC = BE:BF [4]\n005. | A ≠ B [N11], A ≠ C [N12], B ≠ C [N13], B ≠ E [N6], B ≠ F [N7], E ≠ F [N10], ∠(AB,BC) = ∠(BE,BF) [3], AB:BC = BE:BF [4], A, B, C are not collinear [N14], ▲ABC has the same orientation as ▲BFE [N15] =(r62 SAS Similarity of triangles (Direct))> ▲ABC ≅ ▲EBF [5]\n006. | A ≠ B [N11], A ≠ C [N12], B ≠ C [N13], B ≠ E [N6], B ≠ F [N7], E ≠ F [N10], ▲ABC ≅ ▲EBF [5] =(r52 Properties of similar triangles (Direct))> ∠(AC,BC) = ∠(EF,BF) [6]\n007. | B, C, F are collinear [C2] =(r82 Parallel from collinear)> BF ∥ CF [7]\n008. | A, C, H are collinear [C7] =(r82 Parallel from collinear)> CH ∥ AH [8]\n009. | ∠(AC,BC) = ∠(EF,BF) [6], BF ∥ BC [2], BF ∥ CF [7], CH ∥ AH [8] =(AR Deduction)> ∠(BF,EF) = ∠(CF,CH) [9]\n010. | A, B, E are collinear [C1], B, C, F are collinear [C2], AB:BC = BE:BF [4], B is to the same side of A->E as B is to C->F [N16] =(r71 Resolution of ratios)> AE:BE = CF:BF [10]\n011. | DE = BE [C4], HH₂ = AH [C8], AB:AD = 3/1 [C5], AC:AH = 3/1 [C9] =(AR Deduction)> AB:AC = BE:AH [11]\n012. | A, B, E are collinear [C1], A, C, H are collinear [C7], AB:AC = BE:AH [11], A is to the same side of C->H as B is to A->E [N17] =(r71 Resolution of ratios)> AE:BE = CH:AH [12]\n013. | BF = FG [C3], AE:BE = CF:BF [10], AE:BE = CH:AH [12] =(AR Deduction)> BF:CF = EF:CH [13]\n014. | B ≠ E [N6], B ≠ F [N7], C ≠ F [N8], C ≠ H [N9], E ≠ F [N10], F ≠ H [N3], ∠(BF,EF) = ∠(CF,CH) [9], BF:CF = EF:CH [13], B, E, F are not collinear [N18], ▲BEF has the same orientation as ▲CFH [N19] =(r62 SAS Similarity of triangles (Direct))> ▲BEF ≅ ▲FHC [14]\n015. | B ≠ E [N6], B ≠ F [N7], C ≠ F [N8], C ≠ H [N9], E ≠ F [N10], F ≠ H [N3], ▲BEF ≅ ▲FHC [14] =(r52 Properties of similar triangles (Direct))> ∠(BE,BF) = ∠(FH,CF) [15]\n016. | A, B, E are collinear, A, B, D are collinear, A ≠ B =(Direct consequence)> B, D, E are collinear [16]\n017. | B, D, E are collinear [16] =(r82 Parallel from collinear)> DE ∥ BD [17]\n018. | E, H, P are collinear [C10] =(r82 Parallel from collinear)> EP ∥ HP [18]\n019. | ∠(BE,BF) = ∠(FH,CF) [15], DE ∥ BD [17], EP ∥ HP [18] =(AR Deduction)> ∠(DE,EP) = ∠(FH,HP) [19]\n020. | D, F, P are collinear [C11] =(r82 Parallel from collinear)> FP ∥ DP [20]\n021. | EP ∥ HP [18], FP ∥ DP [20] =(AR Deduction)> ∠(DP,EP) = ∠(FP,HP) [21]\n022. | D ≠ E [N0], D ≠ P [N1], E ≠ P [N2], F ≠ H [N3], F ≠ P [N4], H ≠ P [N5], ∠(DE,EP) = ∠(FH,HP) [19], ∠(DP,EP) = ∠(FP,HP) [21], D, E, P are not collinear [N20], ▲DEP has the same orientation as ▲FHP [N21] =(r34 AA Similarity of triangles (Direct))> ▲DEP ≅ ▲FHP [22]\n023. | D ≠ E [N0], D ≠ P [N1], E ≠ P [N2], F ≠ H [N3], F ≠ P [N4], H ≠ P [N5], ▲DEP ≅ ▲FHP [22] =(r52 Properties of similar triangles (Direct))> DP:EP = FP:HP [23]\n024. | E, G, R are collinear [C12] =(r82 Parallel from collinear)> ER ∥ EG [24]\n025. | D, F, R are collinear, D, F, P are collinear, D ≠ F =(Direct consequence)> F, P, R are collinear [25]\n026. | F, P, R are collinear [25] =(r82 Parallel from collinear)> FP ∥ PR [26]\n027. | ER ∥ EG [24], FP ∥ PR [26] =(AR Deduction)> ∠(EG,GH) = ∠(ER,PR) [27]\n028. | E, H, P are collinear [C10] =(r82 Parallel from collinear)> EP ∥ EH [28]\n029. | EP ∥ EH [28], FP ∥ PR [26] =(AR Deduction)> ∠(EH,GH) = ∠(EP,PR) [29]\n030. | E ≠ G [N22], E ≠ H [N23], E ≠ P [N2], E ≠ R [N24], G ≠ H [N25], P ≠ R [N26], ∠(EG,GH) = ∠(ER,PR) [27], ∠(EH,GH) = ∠(EP,PR) [29], E, G, H are not collinear [N28], ▲EGH has the same orientation as ▲ERP [N29] =(r34 AA Similarity of triangles (Direct))> ▲EGH ≅ ▲ERP [30]\n031. | E ≠ G [N22], E ≠ H [N23], E ≠ P [N2], E ≠ R [N24], G ≠ H [N25], P ≠ R [N26], ▲EGH ≅ ▲ERP [30] =(r52 Properties of similar triangles (Direct))> EH:EP = GH:PR [31]\n032. | DP:EP = FP:HP [23], EH:EP = GH:PR [31] =(AR Deduction)> PR = DP [32]\n033. | A, B, D are collinear [C0] =(r82 Parallel from collinear)> AD ∥ BD [33]\n034. | B, C, G are collinear [C14] =(r82 Parallel from collinear)> BG ∥ BC [34]\n035. | AD ∥ BD [33], AE ∥ BE [1], BF ∥ BC [2], BG ∥ BC [34] =(AR Deduction)> ∠(BD,BG) = ∠(BE,BF) [35]\n036. | DE = BE [C4], FG = CG [C15], AB:AD = 3/1 [C5], BC:BF = 3/1 [C6] =(AR Deduction)> AB:BC = BE:CG [36]\n037. | A, B, E are collinear [C1], B, C, G are collinear [C14], AB:BC = BE:CG [36], B is to the same side of A->E as C is to B->G [N36] =(r71 Resolution of ratios)> AE:BE = BG:CG [37]\n038. | BF = FG [C3], DE = BE [C4], AE:BE = BG:CG [37] =(AR Deduction)> BD:BE = BG:BF [38]\n039. | B ≠ D [N34], B ≠ E [N6], B ≠ F [N7], B ≠ G [N35], D ≠ G [N30], E ≠ F [N10], ∠(BD,BG) = ∠(BE,BF) [35], BD:BE = BG:BF [38], B, D, G are not collinear [N37], ▲BDG has the same orientation as ▲BEF [N38] =(r62 SAS Similarity of triangles (Direct))> ▲BDG ≅ ▲BEF [39]\n040. | B ≠ D [N34], B ≠ E [N6], B ≠ F [N7], B ≠ G [N35], D ≠ G [N30], E ≠ F [N10], ▲BDG ≅ ▲BEF [39] =(r52 Properties of similar triangles (Direct))> ∠(BF,EF) = ∠(BG,DG) [40]\n041. | E, G, R are collinear [C12] =(r82 Parallel from collinear)> ER ∥ GR [41]\n042. | ∠(AC,BC) = ∠(EF,BF) [6], ∠(BF,EF) = ∠(BG,DG) [40], ER ∥ GR [41] =(AR Deduction)> ∠(DG,GR) = ∠(EF,ER) [42]\n043. | D, F, R are collinear [C13] =(r82 Parallel from collinear)> DR ∥ FR [43]\n044. | DR ∥ FR [43], ER ∥ GR [41] =(AR Deduction)> ∠(DR,GR) = ∠(FR,ER) [44]\n045. | D ≠ G [N30], D ≠ R [N31], E ≠ F [N10], E ≠ R [N24], F ≠ R [N32], G ≠ R [N33], ∠(DG,GR) = ∠(EF,ER) [42], ∠(DR,GR) = ∠(FR,ER) [44], D, G, R are not collinear [N39], ▲DGR has the same orientation as ▲ERF [N40] =(r34 AA Similarity of triangles (Direct))> ▲DGR ≅ ▲FER [45]\n046. | D ≠ G [N30], D ≠ R [N31], E ≠ F [N10], E ≠ R [N24], F ≠ R [N32], G ≠ R [N33], ▲DGR ≅ ▲FER [45] =(r52 Properties of similar triangles (Direct))> DG:DR = EF:FR [46]\n047. | DG:DR = EF:FR [46], DP:EP = FP:HP [23] =(AR Deduction)> DP:FP = FR:DR [47]\n048. | D, F, P are collinear [C11], D, F, R are collinear [C13], DP:FP = FR:DR [47], P is to the same side of D->F as R is to D->F [N41] =(r71 Resolution of ratios)> DF:DF = DR:FP [48]\n049. | DF:DF = DR:FP [48], DG:DR = EF:FR [46], EH:EP = GH:PR [31] =(AR Deduction)> PR = FR [49]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Angle Chasing to prove ∠(AB,BC) = ∠(BE,BF):\n| Premise AD ∥ AB gives a linear equation with coefficients {}\n| Premise AE ∥ BE gives a linear equation with coefficients {}\n| Premise BF ∥ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BC) = ∠(BE,BF)\n\n\n\n004. | Ratio Chasing to prove AB:BC = BE:BF:\n| Premise BF = FG gives a linear equation with coefficients {}\n| Premise DE = BE gives a linear equation with coefficients {}\n| Premise AB:AD = 3/1 gives a linear equation with coefficients {}\n| Premise BC:BF = 3/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:BC = BE:BF\n\n\n\n009. | Angle Chasing to prove ∠(BF,EF) = ∠(CF,CH):\n| Premise ∠(AC,BC) = ∠(EF,BF) gives a linear equation with coefficients {}\n| Premise BF ∥ BC gives a linear equation with coefficients {}\n| Premise BF ∥ CF gives a linear equation with coefficients {}\n| Premise CH ∥ AH gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BF,EF) = ∠(CF,CH)\n\n\n\n011. | Ratio Chasing to prove AB:AC = BE:AH:\n| Premise DE = BE gives a linear equation with coefficients {}\n| Premise HH₂ = AH gives a linear equation with coefficients {}\n| Premise AB:AD = 3/1 gives a linear equation with coefficients {}\n| Premise AC:AH = 3/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:AC = BE:AH\n\n\n\n013. | Ratio Chasing to prove BF:CF = EF:CH:\n| Premise BF = FG gives a linear equation with coefficients {}\n| Premise AE:BE = CF:BF gives a linear equation with coefficients {}\n| Premise AE:BE = CH:AH gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BF:CF = EF:CH\n\n\n\n019. | Angle Chasing to prove ∠(DE,EP) = ∠(FH,HP):\n| Premise ∠(BE,BF) = ∠(FH,CF) gives a linear equation with coefficients {}\n| Premise DE ∥ BD gives a linear equation with coefficients {}\n| Premise EP ∥ HP gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(DE,EP) = ∠(FH,HP)\n\n\n\n021. | Angle Chasing to prove ∠(DP,EP) = ∠(FP,HP):\n| Premise EP ∥ HP gives a linear equation with coefficients {}\n| Premise FP ∥ DP gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(DP,EP) = ∠(FP,HP)\n\n\n\n027. | Angle Chasing to prove ∠(EG,GH) = ∠(ER,PR):\n| Premise ER ∥ EG gives a linear equation with coefficients {}\n| Premise FP ∥ PR gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(EG,GH) = ∠(ER,PR)\n\n\n\n029. | Angle Chasing to prove ∠(EH,GH) = ∠(EP,PR):\n| Premise EP ∥ EH gives a linear equation with coefficients {}\n| Premise FP ∥ PR gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(EH,GH) = ∠(EP,PR)\n\n\n\n032. | Ratio Chasing to prove PR = DP:\n| Premise DP:EP = FP:HP gives a linear equation with coefficients {}\n| Premise EH:EP = GH:PR gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives PR = DP\n\n\n\n035. | Angle Chasing to prove ∠(BD,BG) = ∠(BE,BF):\n| Premise AD ∥ BD gives a linear equation with coefficients {}\n| Premise AE ∥ BE gives a linear equation with coefficients {}\n| Premise BF ∥ BC gives a linear equation with coefficients {}\n| Premise BG ∥ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BD,BG) = ∠(BE,BF)\n\n\n\n036. | Ratio Chasing to prove AB:BC = BE:CG:\n| Premise DE = BE gives a linear equation with coefficients {}\n| Premise FG = CG gives a linear equation with coefficients {}\n| Premise AB:AD = 3/1 gives a linear equation with coefficients {}\n| Premise BC:BF = 3/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:BC = BE:CG\n\n\n\n038. | Ratio Chasing to prove BD:BE = BG:BF:\n| Premise BF = FG gives a linear equation with coefficients {}\n| Premise DE = BE gives a linear equation with coefficients {}\n| Premise AE:BE = BG:CG gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BD:BE = BG:BF\n\n\n\n042. | Angle Chasing to prove ∠(DG,GR) = ∠(EF,ER):\n| Premise ∠(AC,BC) = ∠(EF,BF) gives a linear equation with coefficients {}\n| Premise ∠(BF,EF) = ∠(BG,DG) gives a linear equation with coefficients {}\n| Premise ER ∥ GR gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(DG,GR) = ∠(EF,ER)\n\n\n\n044. | Angle Chasing to prove ∠(DR,GR) = ∠(FR,ER):\n| Premise DR ∥ FR gives a linear equation with coefficients {}\n| Premise ER ∥ GR gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(DR,GR) = ∠(FR,ER)\n\n\n\n047. | Ratio Chasing to prove DP:FP = FR:DR:\n| Premise DG:DR = EF:FR gives a linear equation with coefficients {}\n| Premise DP:EP = FP:HP gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives DP:FP = FR:DR\n\n\n\n049. | Ratio Chasing to prove PR = FR:\n| Premise DF:DF = DR:FP gives a linear equation with coefficients {}\n| Premise DG:DR = EF:FR gives a linear equation with coefficients {}\n| Premise EH:EP = GH:PR gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives PR = FR\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "para a c a h",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, H are collinear"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "para a d a b",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "a",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, D are collinear"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a c a d a h",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a c a d a h",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "simtri a b c a d h",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "C": "c",
+            "P": "d",
+            "Q": "a",
+            "R": "h"
+          },
+          "candidates": 5,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ D",
+            "A ≠ H",
+            "A, B, C are not collinear",
+            "AB:AC = AD:AH",
+            "B ≠ C",
+            "D ≠ H",
+            "∠(AB,AC) = ∠(AD,AH)",
+            "▲ABC has the same orientation as ▲ADH"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a d b c d h",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "a",
+            "C": "c",
+            "Q": "d",
+            "P": "a",
+            "R": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ D",
+            "A ≠ H",
+            "B ≠ C",
+            "D ≠ H",
+            "▲ABC ≅ ▲ADH"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a b b e a d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a d b d b e a e",
+          "native_rule": "r71 Resolution of ratios",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "d",
+            "C": "b",
+            "D": "b",
+            "E": "e",
+            "F": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A is to the same side of B->D as B is to A->E",
+            "A, B, D are collinear",
+            "A, B, E are collinear",
+            "AB:AB = AD:BE"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b b c b e b f",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a e b e c f b f",
+          "native_rule": "r71 Resolution of ratios",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "e",
+            "C": "a",
+            "D": "b",
+            "E": "f",
+            "F": "c"
+          },
+          "candidates": 2,
+          "premises": [
+            "A, B, E are collinear",
+            "AB:BC = BE:BF",
+            "B is to the same side of A->E as B is to C->F",
+            "B, C, F are collinear"
+          ]
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "para a b a e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "C": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, E are collinear"
+          ]
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "para a d b d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "d",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, D are collinear"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "para a e b e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "e",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, E are collinear"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "para b f b c",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "f",
+            "B": "b",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, F are collinear"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "para b g b c",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "g",
+            "B": "b",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, G are collinear"
+          ]
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b d b g b e b f",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b b c b e c g",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a e b e b g c g",
+          "native_rule": "r71 Resolution of ratios",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "e",
+            "C": "a",
+            "D": "c",
+            "E": "g",
+            "F": "b"
+          },
+          "candidates": 2,
+          "premises": [
+            "A, B, E are collinear",
+            "AB:BC = BE:CG",
+            "B is to the same side of A->E as C is to B->G",
+            "B, C, G are collinear"
+          ]
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b d b e b g b f",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "simtri b d g b e f",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "b",
+            "C": "g",
+            "P": "e",
+            "Q": "b",
+            "R": "f"
+          },
+          "candidates": 5,
+          "premises": [
+            "B ≠ D",
+            "B ≠ E",
+            "B ≠ F",
+            "B ≠ G",
+            "B, D, G are not collinear",
+            "BD:BE = BG:BF",
+            "D ≠ G",
+            "E ≠ F",
+            "∠(BD,BG) = ∠(BE,BF)",
+            "▲BDG has the same orientation as ▲BEF"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b d b e d g e f",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "d",
+            "A": "b",
+            "C": "g",
+            "Q": "e",
+            "P": "b",
+            "R": "f"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ D",
+            "B ≠ E",
+            "B ≠ F",
+            "B ≠ G",
+            "D ≠ G",
+            "E ≠ F",
+            "▲BDG ≅ ▲BEF"
+          ]
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b c b e b f",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "simtri a b c e b f",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "b",
+            "C": "c",
+            "P": "e",
+            "Q": "b",
+            "R": "f"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A, B, C are not collinear",
+            "AB:BC = BE:BF",
+            "B ≠ C",
+            "B ≠ E",
+            "B ≠ F",
+            "E ≠ F",
+            "∠(AB,BC) = ∠(BE,BF)",
+            "▲ABC has the same orientation as ▲BFE"
+          ]
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c b c e f b f",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "c",
+            "A": "a",
+            "C": "b",
+            "Q": "f",
+            "P": "e",
+            "R": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "B ≠ C",
+            "B ≠ E",
+            "B ≠ F",
+            "E ≠ F",
+            "▲ABC ≅ ▲EBF"
+          ]
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "para b f c f",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "f",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, F are collinear"
+          ]
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "para c h a h",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "h",
+            "C": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, H are collinear"
+          ]
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b f e f c f c h",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a c b e e f",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "b",
+            "C": "c",
+            "Q": "e",
+            "P": "b",
+            "R": "f"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "B ≠ C",
+            "B ≠ E",
+            "B ≠ F",
+            "E ≠ F",
+            "▲ABC ≅ ▲EBF"
+          ]
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a b a c b e a h",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "29": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a e b e c h a h",
+          "native_rule": "r71 Resolution of ratios",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "h",
+            "C": "c",
+            "D": "b",
+            "E": "e",
+            "F": "a"
+          },
+          "candidates": 2,
+          "premises": [
+            "A is to the same side of C->H as B is to A->E",
+            "A, B, E are collinear",
+            "A, C, H are collinear",
+            "AB:AC = BE:AH"
+          ]
+        }
+      ],
+      "30": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b f c f e f c h",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "31": [
+        {
+          "sweep": 1,
+          "expression": "simtri b e f f h c",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "f",
+            "C": "e",
+            "P": "f",
+            "Q": "c",
+            "R": "h"
+          },
+          "candidates": 2,
+          "premises": [
+            "B ≠ E",
+            "B ≠ F",
+            "B, E, F are not collinear",
+            "BF:CF = EF:CH",
+            "C ≠ F",
+            "C ≠ H",
+            "E ≠ F",
+            "F ≠ H",
+            "∠(BF,EF) = ∠(CF,CH)",
+            "▲BEF has the same orientation as ▲CFH"
+          ]
+        }
+      ],
+      "32": [
+        {
+          "sweep": 1,
+          "expression": "eqratio b e b f f h c f",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "e",
+            "C": "f",
+            "Q": "f",
+            "P": "h",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ E",
+            "B ≠ F",
+            "C ≠ F",
+            "C ≠ H",
+            "E ≠ F",
+            "F ≠ H",
+            "▲BEF ≅ ▲FHC"
+          ]
+        }
+      ],
+      "33": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b e b f f h c f",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "e",
+            "C": "f",
+            "Q": "f",
+            "P": "h",
+            "R": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ E",
+            "B ≠ F",
+            "C ≠ F",
+            "C ≠ H",
+            "E ≠ F",
+            "F ≠ H",
+            "▲BEF ≅ ▲FHC"
+          ]
+        }
+      ],
+      "34": [
+        {
+          "sweep": 1,
+          "expression": "para b e b d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "35": [
+        {
+          "sweep": 1,
+          "expression": "coll b d e",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "state_check"
+        }
+      ],
+      "36": [
+        {
+          "sweep": 1,
+          "expression": "para d e b d",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "d",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, D, E are collinear"
+          ]
+        }
+      ],
+      "37": [
+        {
+          "sweep": 1,
+          "expression": "para f p d p",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "f",
+            "B": "p",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "D, F, P are collinear"
+          ]
+        }
+      ],
+      "38": [
+        {
+          "sweep": 1,
+          "expression": "eqangle d e d p f h f p",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "39": [
+        {
+          "sweep": 1,
+          "expression": "para e p h p",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "p",
+            "C": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "E, H, P are collinear"
+          ]
+        }
+      ],
+      "40": [
+        {
+          "sweep": 1,
+          "expression": "eqangle d p e p f p h p",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "41": [
+        {
+          "sweep": 1,
+          "expression": "simtri d e p f h p",
+          "native_rule": "r34 AA Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "e",
+            "C": "p",
+            "P": "f",
+            "Q": "h",
+            "R": "p"
+          },
+          "candidates": 1,
+          "premises": [
+            "D ≠ E",
+            "D ≠ P",
+            "D, E, P are not collinear",
+            "E ≠ P",
+            "F ≠ H",
+            "F ≠ P",
+            "H ≠ P",
+            "∠(DE,EP) = ∠(FH,HP)",
+            "∠(DP,EP) = ∠(FP,HP)",
+            "▲DEP has the same orientation as ▲FHP"
+          ]
+        }
+      ],
+      "42": [
+        {
+          "sweep": 1,
+          "expression": "eqratio d e e p f h h p",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "e",
+            "A": "d",
+            "C": "p",
+            "Q": "h",
+            "P": "f",
+            "R": "p"
+          },
+          "candidates": 1,
+          "premises": [
+            "D ≠ E",
+            "D ≠ P",
+            "E ≠ P",
+            "F ≠ H",
+            "F ≠ P",
+            "H ≠ P",
+            "▲DEP ≅ ▲FHP"
+          ]
+        }
+      ],
+      "43": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b f e f b g d g",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "f",
+            "A": "b",
+            "C": "e",
+            "Q": "g",
+            "P": "b",
+            "R": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "B ≠ D",
+            "B ≠ E",
+            "B ≠ F",
+            "B ≠ G",
+            "D ≠ G",
+            "E ≠ F",
+            "▲BDG ≅ ▲BEF"
+          ]
+        }
+      ],
+      "44": [
+        {
+          "sweep": 1,
+          "expression": "para e r g r",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "r",
+            "C": "g"
+          },
+          "candidates": 1,
+          "premises": [
+            "E, G, R are collinear"
+          ]
+        }
+      ],
+      "45": [
+        {
+          "sweep": 1,
+          "expression": "eqangle d g g r e f e r",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "46": [
+        {
+          "sweep": 1,
+          "expression": "para d r f r",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "r",
+            "C": "f"
+          },
+          "candidates": 1,
+          "premises": [
+            "D, F, R are collinear"
+          ]
+        }
+      ],
+      "47": [
+        {
+          "sweep": 1,
+          "expression": "eqangle d r g r f r e r",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "48": [
+        {
+          "sweep": 1,
+          "expression": "simtri d g r f e r",
+          "native_rule": "r34 AA Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "g",
+            "C": "r",
+            "P": "f",
+            "Q": "e",
+            "R": "r"
+          },
+          "candidates": 1,
+          "premises": [
+            "D ≠ G",
+            "D ≠ R",
+            "D, G, R are not collinear",
+            "E ≠ F",
+            "E ≠ R",
+            "F ≠ R",
+            "G ≠ R",
+            "∠(DG,GR) = ∠(EF,ER)",
+            "∠(DR,GR) = ∠(FR,ER)",
+            "▲DGR has the same orientation as ▲ERF"
+          ]
+        }
+      ],
+      "49": [
+        {
+          "sweep": 1,
+          "expression": "eqratio d g d r e f f r",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "d",
+            "A": "g",
+            "C": "r",
+            "Q": "f",
+            "P": "e",
+            "R": "r"
+          },
+          "candidates": 1,
+          "premises": [
+            "D ≠ G",
+            "D ≠ R",
+            "E ≠ F",
+            "E ≠ R",
+            "F ≠ R",
+            "G ≠ R",
+            "▲DGR ≅ ▲FER"
+          ]
+        }
+      ],
+      "50": [
+        {
+          "sweep": 1,
+          "expression": "eqratio d p e p f p h p",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "p",
+            "A": "d",
+            "C": "e",
+            "Q": "p",
+            "P": "f",
+            "R": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "D ≠ E",
+            "D ≠ P",
+            "E ≠ P",
+            "F ≠ H",
+            "F ≠ P",
+            "H ≠ P",
+            "▲DEP ≅ ▲FHP"
+          ]
+        }
+      ],
+      "51": [
+        {
+          "sweep": 1,
+          "expression": "eqratio d p f p f r d r",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "52": [
+        {
+          "sweep": 1,
+          "expression": "eqratio d f d f d r f p",
+          "native_rule": "r71 Resolution of ratios",
+          "status": "checked_rule",
+          "binding": {
+            "A": "r",
+            "B": "d",
+            "C": "f",
+            "D": "p",
+            "E": "f",
+            "F": "d"
+          },
+          "candidates": 2,
+          "premises": [
+            "D, F, P are collinear",
+            "D, F, R are collinear",
+            "DP:FP = FR:DR",
+            "P is to the same side of D->F as R is to D->F"
+          ]
+        }
+      ],
+      "53": [
+        {
+          "sweep": 1,
+          "expression": "eqratio d r f r h p e p",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "54": [
+        {
+          "sweep": 1,
+          "expression": "eqratio d f d r e h h p",
+          "native_rule": "r71 Resolution of ratios",
+          "status": "checked_rule",
+          "binding": {
+            "A": "r",
+            "B": "d",
+            "C": "f",
+            "D": "p",
+            "E": "h",
+            "F": "e"
+          },
+          "candidates": 2,
+          "premises": [
+            "D, F, R are collinear",
+            "DR:FR = HP:EP",
+            "E, H, P are collinear",
+            "P is to the same side of E->H as R is to D->F"
+          ]
+        }
+      ],
+      "55": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b b c a d d h",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "b",
+            "A": "a",
+            "C": "c",
+            "Q": "d",
+            "P": "a",
+            "R": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ B",
+            "A ≠ C",
+            "A ≠ D",
+            "A ≠ H",
+            "B ≠ C",
+            "D ≠ H",
+            "▲ABC ≅ ▲ADH"
+          ]
+        }
+      ],
+      "56": [
+        {
+          "sweep": 1,
+          "expression": "para b g c g",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "g",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, G are collinear"
+          ]
+        }
+      ],
+      "57": [
+        {
+          "sweep": 1,
+          "expression": "para c g c f",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "58": [
+        {
+          "sweep": 1,
+          "expression": "coll c f g",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "state_check"
+        }
+      ],
+      "59": [
+        {
+          "sweep": 1,
+          "expression": "para f g c f",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "g",
+            "B": "f",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, F, G are collinear"
+          ]
+        }
+      ],
+      "60": [
+        {
+          "sweep": 1,
+          "expression": "eqangle d g d h d g f g",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "61": [
+        {
+          "sweep": 1,
+          "expression": "eqratio d g d g f g d h",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "62": [
+        {
+          "sweep": 1,
+          "expression": "simtri d f g g h d",
+          "native_rule": "r62 SAS Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "d",
+            "B": "g",
+            "C": "f",
+            "P": "g",
+            "Q": "d",
+            "R": "h"
+          },
+          "candidates": 2,
+          "premises": [
+            "D ≠ F",
+            "D ≠ G",
+            "D ≠ H",
+            "D, F, G are not collinear",
+            "DG:DG = FG:DH",
+            "F ≠ G",
+            "G ≠ H",
+            "∠(DG,DH) = ∠(DG,FG)",
+            "▲DFG has the same orientation as ▲DGH"
+          ]
+        }
+      ],
+      "63": [
+        {
+          "sweep": 1,
+          "expression": "eqratio d f f g g h d h",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "f",
+            "A": "d",
+            "C": "g",
+            "Q": "h",
+            "P": "g",
+            "R": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "D ≠ F",
+            "D ≠ G",
+            "D ≠ H",
+            "F ≠ G",
+            "G ≠ H",
+            "▲DFG ≅ ▲GHD"
+          ]
+        }
+      ],
+      "64": [
+        {
+          "sweep": 1,
+          "expression": "eqangle d f f g g h d h",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "f",
+            "A": "d",
+            "C": "g",
+            "Q": "h",
+            "P": "g",
+            "R": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "D ≠ F",
+            "D ≠ G",
+            "D ≠ H",
+            "F ≠ G",
+            "G ≠ H",
+            "▲DFG ≅ ▲GHD"
+          ]
+        }
+      ],
+      "65": [
+        {
+          "sweep": 1,
+          "expression": "para d f d p",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "f",
+            "B": "d",
+            "C": "p"
+          },
+          "candidates": 1,
+          "premises": [
+            "D, F, P are collinear"
+          ]
+        }
+      ],
+      "66": [
+        {
+          "sweep": 1,
+          "expression": "para e r e g",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "r",
+            "B": "e",
+            "C": "g"
+          },
+          "candidates": 1,
+          "premises": [
+            "E, G, R are collinear"
+          ]
+        }
+      ],
+      "67": [
+        {
+          "sweep": 1,
+          "expression": "para d f d r",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "f",
+            "B": "d",
+            "C": "r"
+          },
+          "candidates": 1,
+          "premises": [
+            "D, F, R are collinear"
+          ]
+        }
+      ],
+      "68": [
+        {
+          "sweep": 1,
+          "expression": "para f p f r",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "69": [
+        {
+          "sweep": 1,
+          "expression": "coll f p r",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "state_check"
+        }
+      ],
+      "70": [
+        {
+          "sweep": 1,
+          "expression": "para f p p r",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "f",
+            "B": "p",
+            "C": "r"
+          },
+          "candidates": 1,
+          "premises": [
+            "F, P, R are collinear"
+          ]
+        }
+      ],
+      "71": [
+        {
+          "sweep": 1,
+          "expression": "eqangle e g g h e r p r",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "72": [
+        {
+          "sweep": 1,
+          "expression": "para e p e h",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "p",
+            "B": "e",
+            "C": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "E, H, P are collinear"
+          ]
+        }
+      ],
+      "73": [
+        {
+          "sweep": 1,
+          "expression": "eqangle e h g h e p p r",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "74": [
+        {
+          "sweep": 1,
+          "expression": "simtri e g h e r p",
+          "native_rule": "r34 AA Similarity of triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "e",
+            "B": "g",
+            "C": "h",
+            "P": "e",
+            "Q": "r",
+            "R": "p"
+          },
+          "candidates": 1,
+          "premises": [
+            "E ≠ G",
+            "E ≠ H",
+            "E ≠ P",
+            "E ≠ R",
+            "E, G, H are not collinear",
+            "G ≠ H",
+            "P ≠ R",
+            "∠(EG,GH) = ∠(ER,PR)",
+            "∠(EH,GH) = ∠(EP,PR)",
+            "▲EGH has the same orientation as ▲ERP"
+          ]
+        }
+      ],
+      "75": [
+        {
+          "sweep": 1,
+          "expression": "eqratio e h e p g h p r",
+          "native_rule": "r52 Properties of similar triangles (Direct)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "h",
+            "A": "e",
+            "C": "g",
+            "Q": "p",
+            "P": "e",
+            "R": "r"
+          },
+          "candidates": 1,
+          "premises": [
+            "E ≠ G",
+            "E ≠ H",
+            "E ≠ P",
+            "E ≠ R",
+            "G ≠ H",
+            "P ≠ R",
+            "▲EGH ≅ ▲ERP"
+          ]
+        }
+      ],
+      "76": [
+        {
+          "sweep": 1,
+          "expression": "cong p r d p",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "77": [
+        {
+          "sweep": 1,
+          "expression": "cong p r f r",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ]
+    }
+  },
+  "peak_mib": 193.42
+}

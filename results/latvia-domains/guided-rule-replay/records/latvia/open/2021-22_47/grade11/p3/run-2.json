@@ -1,0 +1,410 @@
+{
+  "inputs": {
+    "driver_sha256": "770582034b85beb130e175ed5a346b5018c08b27f2720b6bb56b436674a2b169",
+    "protocol_sha256": "c991461f2c6528eefd6451d5d6ba83f211d9c1625aace8bf8483d318e509c92d",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/open/2021-22_47/grade11/p3",
+    "cpu": 3,
+    "repeat": 2,
+    "augmented": false,
+    "input_sha256": "1287a0a8643d89f544e80faa718241b8581b474a492fd7651f0115de43e65195",
+    "native_record_sha256": "f0064ef74c402136ec0c82207be1810ab56722a4d7fca180799d698e12d14ed0",
+    "native_proof_sha256": "c6563d7b03b6caa13dc419d29ab75c8754cb39685b64c6dd333144fb468371e3"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 23,
+    "checked_steps": 23,
+    "checked_rule_steps": 16,
+    "guidance_s": 0.193,
+    "extraction_s": 0.024,
+    "initial_facts": 13,
+    "final_facts": 46,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.8255, 0.2133)\n- B(0.6881, -0.0380)\n- C(0.4590, 0.0872)\n- D(1.1813, 0.0595)\n- E(1.0115, 0.5533)\n- H(1.0964, 0.3064)\n- M(0.8201, 0.0734)\n\n## Assumptions:\n\n[C0] : M is the midpoint of CD\n[C1] : AC = AD\n[C2] : A, B, E are collinear\n[C3] : A, C, H are collinear\n[C4] : AC ⟂ DH\n\n## Numerical checks\n\n[N0] : A, C, D are not collinear\n[N1] : A, B, C, M are not collinear\n[N2] : A ≠ C\n[N3] : A ≠ D\n[N4] : A ≠ M\n[N5] : C ≠ M\n[N6] : D ≠ M\n[N7] : A, C, M are not collinear\n[N8] : ▲ACM has the same orientation as ▲AMD\n[N9] : A, D, H, M are not collinear\n\n\n# Goals\n\nB, H, M are collinear : Proved [18]\n\n\n# Proof:\n\n000. | M is the midpoint of CD [C0] =(r56 Properties of midpoint (coll))> C, D, M are collinear [0]\n001. | M is the midpoint of CD [C0] =(r51 Midpoint splits in two)> CD:CM = 2/1 [1]\n002. | M is the midpoint of CD [C0] =(r51 Midpoint splits in two)> CD:DM = 2/1 [2]\n003. | AC = AD [C1], CD:CM = 2/1 [1], CD:DM = 2/1 [2] =(AR Deduction)> AC:AD = CM:DM [3]\n004. | C, D, M are collinear [0], AC:AD = CM:DM [3], A, C, D are not collinear [N0] =(r11 Bisector theorem I)> ∠(AC,AM) = ∠(AM,AD) [4]\n005. | A, B, E are collinear [C2] =(r82 Parallel from collinear)> AB ∥ AE [5]\n006. | C, D, M are collinear [0] =(r82 Parallel from collinear)> CM ∥ DM [6]\n007. | ∠(AC,AM) = ∠(AM,AD) [4], AB ∥ AE [5], CM ∥ DM [6] =(AR Deduction)> ∠(AB,BC) = ∠(AM,CM) [7]\n008. | ∠(AB,BC) = ∠(AM,CM) [7], A, B, C, M are not collinear [N1] =(r04 Congruent angles are in a cyclic)> ABCM are cyclic [8]\n009. | ABCM are cyclic [8] =(r03 Arc determines internal angles)> ∠(AC,AM) = ∠(BC,BM) [9]\n010. | AC = AD [C1] =(AR Deduction)> AC:AD = AM:AM [10]\n011. | A ≠ C [N2], A ≠ D [N3], A ≠ M [N4], C ≠ M [N5], D ≠ M [N6], ∠(AC,AM) = ∠(AM,AD) [4], AC:AD = AM:AM [10], A, C, M are not collinear [N7], ▲ACM has the same orientation as ▲AMD [N8] =(r63 SAS Similarity of triangles (Reverse))> ▲ACM ≅ ▲ADM [11]\n012. | A ≠ C [N2], A ≠ D [N3], A ≠ M [N4], C ≠ M [N5], D ≠ M [N6], ▲ACM ≅ ▲ADM [11] =(r53 Properties of similar triangles (Reverse))> ∠(AM,CM) = ∠(DM,AM) [12]\n013. | A, C, H are collinear [C3] =(r82 Parallel from collinear)> AC ∥ AH [13]\n014. | ∠(AC,AM) = ∠(AM,AD) [4], ∠(AM,CM) = ∠(DM,AM) [12], AC ∥ AH [13], CM ∥ DM [6], AC ⟂ DH [C4] =(AR Deduction)> ∠(AH,DH) = ∠(AM,DM) [14]\n015. | ∠(AH,DH) = ∠(AM,DM) [14], A, D, H, M are not collinear [N9] =(r04 Congruent angles are in a cyclic)> ADHM are cyclic [15]\n016. | ADHM are cyclic [15] =(r03 Arc determines internal angles)> ∠(AD,AM) = ∠(DH,HM) [16]\n017. | ∠(AC,AM) = ∠(BC,BM) [9], ∠(AD,AM) = ∠(DH,HM) [16] =(AR Deduction)> HM ∥ BM [17]\n018. | HM ∥ BM [17] =(r28 Overlapping parallels)> B, H, M are collinear [18]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Ratio Chasing to prove AC:AD = CM:DM:\n| Premise AC = AD gives a linear equation with coefficients {}\n| Premise CD:CM = 2/1 gives a linear equation with coefficients {}\n| Premise CD:DM = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AC:AD = CM:DM\n\n\n\n007. | Angle Chasing to prove ∠(AB,BC) = ∠(AM,CM):\n| Premise ∠(AC,AM) = ∠(AM,AD) gives a linear equation with coefficients {}\n| Premise AB ∥ AE gives a linear equation with coefficients {}\n| Premise CM ∥ DM gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BC) = ∠(AM,CM)\n\n\n\n010. | Ratio Chasing to prove AC:AD = AM:AM:\n| Premise AC = AD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AC:AD = AM:AM\n\n\n\n014. | Angle Chasing to prove ∠(AH,DH) = ∠(AM,DM):\n| Premise ∠(AC,AM) = ∠(AM,AD) gives a linear equation with coefficients {}\n| Premise ∠(AM,CM) = ∠(DM,AM) gives a linear equation with coefficients {}\n| Premise AC ∥ AH gives a linear equation with coefficients {}\n| Premise CM ∥ DM gives a linear equation with coefficients {}\n| Premise AC ⟂ DH gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AH,DH) = ∠(AM,DM)\n\n\n\n017. | Angle Chasing to prove HM ∥ BM:\n| Premise ∠(AC,AM) = ∠(BC,BM) gives a linear equation with coefficients {}\n| Premise ∠(AD,AM) = ∠(DH,HM) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives HM ∥ BM\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c a c a e a d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c a c c e c d",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a c d a c e",
+          "native_rule": "r61 SSS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "c",
+            "C": "d",
+            "P": "a",
+            "Q": "c",
+            "R": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ C",
+            "A ≠ D",
+            "A ≠ E",
+            "A, C, D are not collinear",
+            "AC:AC = CD:CE",
+            "AD:AE = CD:CE",
+            "C ≠ D",
+            "C ≠ E",
+            "▲ACD has the same orientation as ▲AEC"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c a d a e a c",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "a",
+            "A": "c",
+            "C": "d",
+            "Q": "a",
+            "R": "e",
+            "P": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ C",
+            "A ≠ D",
+            "A ≠ E",
+            "C ≠ D",
+            "C ≠ E",
+            "▲ACD ≅ ▲ACE"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "coll c d m",
+          "native_rule": "r56 Properties of midpoint (coll)",
+          "status": "checked_rule",
+          "binding": {
+            "M": "m",
+            "A": "c",
+            "B": "d"
+          },
+          "candidates": 5,
+          "premises": [
+            "M is the midpoint of CD"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "rconst c d c m 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "m",
+            "A": "c",
+            "B": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "M is the midpoint of CD"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "rconst c d d m 2/1",
+          "native_rule": "r51 Midpoint splits in two",
+          "status": "checked_rule",
+          "binding": {
+            "1/2": "1/2",
+            "M": "m",
+            "A": "d",
+            "B": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "M is the midpoint of CD"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c a d c m d m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c a m a m a d",
+          "native_rule": "r11 Bisector theorem I",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "c",
+            "D": "m",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, D are not collinear",
+            "AC:AD = CM:DM",
+            "C, D, M are collinear"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "eqratio a c a d a m a m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "simtrir a c m a d m",
+          "native_rule": "r63 SAS Similarity of triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "m",
+            "P": "d",
+            "Q": "a",
+            "R": "m"
+          },
+          "candidates": 5,
+          "premises": [
+            "A ≠ C",
+            "A ≠ D",
+            "A ≠ M",
+            "A, C, M are not collinear",
+            "AC:AD = AM:AM",
+            "C ≠ M",
+            "D ≠ M",
+            "∠(AC,AM) = ∠(AM,AD)",
+            "▲ACM has the same orientation as ▲AMD"
+          ]
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a m c m d m a m",
+          "native_rule": "r53 Properties of similar triangles (Reverse)",
+          "status": "checked_rule",
+          "binding": {
+            "B": "m",
+            "A": "a",
+            "C": "c",
+            "Q": "m",
+            "R": "d",
+            "P": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A ≠ C",
+            "A ≠ D",
+            "A ≠ M",
+            "C ≠ M",
+            "D ≠ M",
+            "▲ACM ≅ ▲ADM"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "para a b a e",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "a",
+            "C": "e"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, E are collinear"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "para c m d m",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "m",
+            "C": "d"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, D, M are collinear"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a b a m b c c m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "cyclic a b c m",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "c",
+            "P": "b",
+            "Q": "m"
+          },
+          "candidates": 3,
+          "premises": [
+            "A, B, C, M are not collinear",
+            "∠(AB,BC) = ∠(AM,CM)"
+          ]
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a c a m b c b m",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "checked_rule",
+          "binding": {
+            "P": "a",
+            "A": "c",
+            "B": "m",
+            "Q": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "ABCM are cyclic"
+          ]
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "para a c a h",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, H are collinear"
+          ]
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a h a m d h d m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "cyclic a d h m",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "d",
+            "P": "h",
+            "Q": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, D, H, M are not collinear",
+            "∠(AH,DH) = ∠(AM,DM)"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a d a m d h h m",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "checked_rule",
+          "binding": {
+            "P": "a",
+            "A": "d",
+            "B": "m",
+            "Q": "h"
+          },
+          "candidates": 1,
+          "premises": [
+            "ADHM are cyclic"
+          ]
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "para h m b m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "coll b h m",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "b",
+            "C": "h"
+          },
+          "candidates": 5,
+          "premises": [
+            "HM ∥ BM"
+          ]
+        }
+      ]
+    }
+  },
+  "peak_mib": 187.35
+}

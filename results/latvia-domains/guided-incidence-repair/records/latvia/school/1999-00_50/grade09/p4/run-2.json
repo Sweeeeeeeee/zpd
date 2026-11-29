@@ -1,0 +1,508 @@
+{
+  "inputs": {
+    "driver_sha256": "334bc8927137e92451ede2e4cf0c88fcda7da202d41048e876859419754d2d88",
+    "protocol_sha256": "5c3c98096c730c3fe019cf5b2ce88d684ee165c891fb6f0d331e2feb58e054d9",
+    "transfer_sha256": "009207398fcc947a8f0a4653c55ea0a7bfdd90be3bf529b7a14fd2e0effd823b",
+    "trace_parser_sha256": "19418b702a5a1364530bf8758f75940a48db968d23fe3879521853178dba93d6",
+    "reference_points_sha256": "c1aa4c1f53f1d8bae0d783c2edc4cc5249c66f47722c38f62532ff32fc102ea3",
+    "watchdog_sha256": "aeafb1dc584f88613caf3e1879fd75c8190724b8f13aabd60ccd182ef5b04b53",
+    "name": "latvia/school/1999-00_50/grade09/p4",
+    "cpu": 3,
+    "repeat": 2,
+    "augmented": false,
+    "input_sha256": "99c05e6c68a9c2a1887188173c440e2466e07e1b8f0de74f50fced2352cf7bc4",
+    "native_record_sha256": "8b35d44c24a064234a4414cacb9d2ec4bf499b9b038812f994f4a9ccf2120c73",
+    "native_proof_sha256": "2b0d9d7d568c9b1779bd1c045b2138c6dc0dc21d1a5639e6096298d4ef71caac"
+  },
+  "result": {
+    "outcome": "transcript",
+    "native_steps": 33,
+    "checked_steps": 33,
+    "checked_rule_steps": 22,
+    "guidance_s": 0.198,
+    "extraction_s": 0.03,
+    "initial_facts": 25,
+    "final_facts": 61,
+    "goal": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- I(0.6404, 0.7773)\n- K(0.4624, 0.8091)\n- M(0.6865, 0.6024)\n- N(0.7953, 0.8708)\n- I₁(0.5178, 0.6444)\n- I₂(0.8080, 0.7094)\n- I₃(0.6075, 0.9551)\n\n## Assumptions:\n\n[C0] : A, B, M are collinear\n[C1] : B, C, N are collinear\n[C2] : AB ⟂ IM\n[C3] : BC ⟂ IN\n[C4] : ∠(BI₂,BM) = ∠(BN,BI₂)\n[C5] : ∠(BM,I₂M) = ∠(I₂M,MN)\n[C6] : ∠(AM,I₁M) = ∠(I₁M,KM)\n[C7] : A, C, K are collinear\n[C8] : ∠(AB,AI) = ∠(AI,AC)\n\n## Numerical checks\n\n[N0] : B, I, M, N are not collinear\n[N1] : I, I₂, M are not collinear\n[N2] : I, M, N are not collinear\n[N3] : I, I₁, M are not collinear\n\n\n# Goals\n\nII₂ = IM : Proved [10]\nII₃ = IM : Proved [13]\nIM = II₁ : Proved [19]\n\n\n# Proof:\n\n000. | A, B, M are collinear [C0] =(r82 Parallel from collinear)> AM ∥ AB [0]\n001. | A, B, M are collinear [C0] =(r82 Parallel from collinear)> AM ∥ BM [1]\n002. | B, C, N are collinear [C1] =(r82 Parallel from collinear)> BN ∥ BC [2]\n003. | AM ∥ AB [0], AM ∥ BM [1], BN ∥ BC [2], AB ⟂ IM [C2], BC ⟂ IN [C3] =(AR Deduction)> ∠(BM,IM) = ∠(BN,IN) [3]\n004. | ∠(BM,IM) = ∠(BN,IN) [3], B, I, M, N are not collinear [N0] =(r04 Congruent angles are in a cyclic)> BIMN are cyclic [4]\n005. | BIMN are cyclic [4] =(r03 Arc determines internal angles)> ∠(BI,BN) = ∠(IM,MN) [5]\n006. | ∠(BI₂,BM) = ∠(BN,BI₂) [C4], AM ∥ BM [1], BN ∥ BC [2] =(AR Deduction)> BI ∥ BI₂ [6]\n007. | BI ∥ BI₂ [6] =(r28 Overlapping parallels)> B, I, I₂ are collinear [7]\n008. | B, I, I₂ are collinear [7] =(r82 Parallel from collinear)> II₂ ∥ BI [8]\n009. | ∠(BI,BN) = ∠(IM,MN) [5], AM ∥ AB [0], II₂ ∥ BI [8], AB ⟂ IM [C2] =(AR Deduction)> ∠(II₂,I₂M) = ∠(I₂M,IM) [9]\n010. | ∠(II₂,I₂M) = ∠(I₂M,IM) [9], I, I₂, M are not collinear [N1] =(r14 Equal base angles imply isosceles)> II₂ = IM [10]\n011. | ∠(BI,BN) = ∠(IM,MN) [5], ∠(BM,I₂M) = ∠(I₂M,MN) [C5], AM ∥ BM [1], BN ∥ BC [2], AB ⟂ IM [C2], BC ⟂ IN [C3] =(AR Deduction)> ∠(IM,MN) = ∠(MN,IN) [11]\n012. | ∠(IM,MN) = ∠(MN,IN) [11], I, M, N are not collinear [N2] =(r14 Equal base angles imply isosceles)> IN = IM [12]\n013. | II₂ = IM [10], IN = IM [12] =(AR Deduction)> II₃ = IM [13]\n014. | A, C, K are collinear [C7] =(r82 Parallel from collinear)> AC ∥ AK [14]\n015. | ∠(AB,AI) = ∠(AI,AC) [C8], AC ∥ AK [14], AM ∥ AB [0] =(AR Deduction)> AI ∥ AI₁ [15]\n016. | AI ∥ AI₁ [15] =(r28 Overlapping parallels)> A, I, I₁ are collinear [16]\n017. | A, I, I₁ are collinear [16] =(r82 Parallel from collinear)> AI ∥ II₁ [17]\n018. | ∠(AM,I₁M) = ∠(I₁M,KM) [C6], AC ∥ AK [14], AI ∥ II₁ [17], AM ∥ AB [0], AB ⟂ IM [C2] =(AR Deduction)> ∠(II₁,I₁M) = ∠(I₁M,IM) [18]\n019. | ∠(II₁,I₁M) = ∠(I₁M,IM) [18], I, I₁, M are not collinear [N3] =(r14 Equal base angles imply isosceles)> IM = II₁ [19]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Angle Chasing to prove ∠(BM,IM) = ∠(BN,IN):\n| Premise AM ∥ AB gives a linear equation with coefficients {}\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise BN ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ IM gives a linear equation with coefficients {}\n| Premise BC ⟂ IN gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BM,IM) = ∠(BN,IN)\n\n\n\n006. | Angle Chasing to prove BI ∥ BI₂:\n| Premise ∠(BI₂,BM) = ∠(BN,BI₂) gives a linear equation with coefficients {}\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise BN ∥ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BI ∥ BI₂\n\n\n\n009. | Angle Chasing to prove ∠(II₂,I₂M) = ∠(I₂M,IM):\n| Premise ∠(BI,BN) = ∠(IM,MN) gives a linear equation with coefficients {}\n| Premise AM ∥ AB gives a linear equation with coefficients {}\n| Premise II₂ ∥ BI gives a linear equation with coefficients {}\n| Premise AB ⟂ IM gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(II₂,I₂M) = ∠(I₂M,IM)\n\n\n\n011. | Angle Chasing to prove ∠(IM,MN) = ∠(MN,IN):\n| Premise ∠(BI,BN) = ∠(IM,MN) gives a linear equation with coefficients {}\n| Premise ∠(BM,I₂M) = ∠(I₂M,MN) gives a linear equation with coefficients {}\n| Premise AM ∥ BM gives a linear equation with coefficients {}\n| Premise BN ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ IM gives a linear equation with coefficients {}\n| Premise BC ⟂ IN gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(IM,MN) = ∠(MN,IN)\n\n\n\n013. | Ratio Chasing to prove II₃ = IM:\n| Premise II₂ = IM gives a linear equation with coefficients {}\n| Premise IN = IM gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives II₃ = IM\n\n\n\n015. | Angle Chasing to prove AI ∥ AI₁:\n| Premise ∠(AB,AI) = ∠(AI,AC) gives a linear equation with coefficients {}\n| Premise AC ∥ AK gives a linear equation with coefficients {}\n| Premise AM ∥ AB gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AI ∥ AI₁\n\n\n\n018. | Angle Chasing to prove ∠(II₁,I₁M) = ∠(I₁M,IM):\n| Premise ∠(AM,I₁M) = ∠(I₁M,KM) gives a linear equation with coefficients {}\n| Premise AC ∥ AK gives a linear equation with coefficients {}\n| Premise AI ∥ II₁ gives a linear equation with coefficients {}\n| Premise AM ∥ AB gives a linear equation with coefficients {}\n| Premise AB ⟂ IM gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(II₁,I₁M) = ∠(I₁M,IM)\n\nEnd of proof.",
+    "extraction_error": null,
+    "steps": {
+      "0": [
+        {
+          "sweep": 1,
+          "expression": "para a m a b",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "m",
+            "B": "a",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, M are collinear"
+          ]
+        }
+      ],
+      "1": [
+        {
+          "sweep": 1,
+          "expression": "para a m b m",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "m",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, B, M are collinear"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "sweep": 1,
+          "expression": "para b n b c",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "n",
+            "B": "b",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, N are collinear"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b m b n i m i n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "4": [
+        {
+          "sweep": 1,
+          "expression": "cyclic b i m n",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "i",
+            "P": "m",
+            "Q": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, I, M, N are not collinear",
+            "∠(BM,IM) = ∠(BN,IN)"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "sweep": 1,
+          "expression": "eqangle b i b n i m m n",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "checked_rule",
+          "binding": {
+            "P": "b",
+            "A": "i",
+            "B": "n",
+            "Q": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "BIMN are cyclic"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "sweep": 1,
+          "expression": "para b i b i2",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "7": [
+        {
+          "sweep": 1,
+          "expression": "coll b i i2",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "b",
+            "B": "i",
+            "C": "i2"
+          },
+          "candidates": 1,
+          "premises": [
+            "BI ∥ BI₂"
+          ]
+        }
+      ],
+      "8": [
+        {
+          "sweep": 1,
+          "expression": "para i i2 b i",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "i2",
+            "B": "i",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, I, I₂ are collinear"
+          ]
+        }
+      ],
+      "9": [
+        {
+          "sweep": 1,
+          "expression": "eqangle i i2 i2 m i2 m i m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "10": [
+        {
+          "sweep": 1,
+          "expression": "cong i i2 i m",
+          "native_rule": "r14 Equal base angles imply isosceles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "i",
+            "A": "i2",
+            "B": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "I, I₂, M are not collinear",
+            "∠(II₂,I₂M) = ∠(I₂M,IM)"
+          ]
+        }
+      ],
+      "11": [
+        {
+          "sweep": 1,
+          "expression": "para a c a k",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "a",
+            "C": "k"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, K are collinear"
+          ]
+        }
+      ],
+      "12": [
+        {
+          "sweep": 1,
+          "expression": "para c k a k",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "k",
+            "C": "a"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, C, K are collinear"
+          ]
+        }
+      ],
+      "13": [
+        {
+          "sweep": 1,
+          "expression": "para c n b n",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "n",
+            "C": "b"
+          },
+          "candidates": 1,
+          "premises": [
+            "B, C, N are collinear"
+          ]
+        }
+      ],
+      "14": [
+        {
+          "sweep": 1,
+          "expression": "eqangle c k c n i k i n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "15": [
+        {
+          "sweep": 1,
+          "expression": "cyclic c i k n",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "i",
+            "P": "k",
+            "Q": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, I, K, N are not collinear",
+            "∠(CK,IK) = ∠(CN,IN)"
+          ]
+        }
+      ],
+      "16": [
+        {
+          "sweep": 1,
+          "expression": "eqangle c i c n i k k n",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "checked_rule",
+          "binding": {
+            "P": "c",
+            "A": "i",
+            "B": "n",
+            "Q": "k"
+          },
+          "candidates": 1,
+          "premises": [
+            "CIKN are cyclic"
+          ]
+        }
+      ],
+      "17": [
+        {
+          "sweep": 1,
+          "expression": "para c i c i3",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "18": [
+        {
+          "sweep": 1,
+          "expression": "coll c i i3",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "c",
+            "B": "i",
+            "C": "i3"
+          },
+          "candidates": 1,
+          "premises": [
+            "CI ∥ CI₃"
+          ]
+        }
+      ],
+      "19": [
+        {
+          "sweep": 1,
+          "expression": "para i i3 c i",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "i3",
+            "B": "i",
+            "C": "c"
+          },
+          "candidates": 1,
+          "premises": [
+            "C, I, I₃ are collinear"
+          ]
+        }
+      ],
+      "20": [
+        {
+          "sweep": 1,
+          "expression": "eqangle i i3 i3 n i3 n i n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "21": [
+        {
+          "sweep": 1,
+          "expression": "cong i i3 i n",
+          "native_rule": "r14 Equal base angles imply isosceles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "i",
+            "A": "i3",
+            "B": "n"
+          },
+          "candidates": 1,
+          "premises": [
+            "I, I₃, N are not collinear",
+            "∠(II₃,I₃N) = ∠(I₃N,IN)"
+          ]
+        }
+      ],
+      "22": [
+        {
+          "sweep": 1,
+          "expression": "eqangle i m m n m n i n",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "23": [
+        {
+          "sweep": 1,
+          "expression": "cong i n i m",
+          "native_rule": "r14 Equal base angles imply isosceles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "i",
+            "A": "n",
+            "B": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "I, M, N are not collinear",
+            "∠(IM,MN) = ∠(MN,IN)"
+          ]
+        }
+      ],
+      "24": [
+        {
+          "sweep": 1,
+          "expression": "cong i i3 i m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "25": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a k a m i k i m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "26": [
+        {
+          "sweep": 1,
+          "expression": "cyclic a i k m",
+          "native_rule": "r04 Congruent angles are in a cyclic",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "i",
+            "P": "k",
+            "Q": "m"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, I, K, M are not collinear",
+            "∠(AK,IK) = ∠(AM,IM)"
+          ]
+        }
+      ],
+      "27": [
+        {
+          "sweep": 1,
+          "expression": "eqangle a i a m i k k m",
+          "native_rule": "r03 Arc determines internal angles",
+          "status": "checked_rule",
+          "binding": {
+            "P": "a",
+            "A": "i",
+            "B": "m",
+            "Q": "k"
+          },
+          "candidates": 1,
+          "premises": [
+            "AIKM are cyclic"
+          ]
+        }
+      ],
+      "28": [
+        {
+          "sweep": 1,
+          "expression": "para a i a i1",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "29": [
+        {
+          "sweep": 1,
+          "expression": "coll a i i1",
+          "native_rule": "r28 Overlapping parallels",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "i",
+            "C": "i1"
+          },
+          "candidates": 1,
+          "premises": [
+            "AI ∥ AI₁"
+          ]
+        }
+      ],
+      "30": [
+        {
+          "sweep": 1,
+          "expression": "para a i i i1",
+          "native_rule": "r82 Parallel from collinear",
+          "status": "checked_rule",
+          "binding": {
+            "A": "a",
+            "B": "i",
+            "C": "i1"
+          },
+          "candidates": 1,
+          "premises": [
+            "A, I, I₁ are collinear"
+          ]
+        }
+      ],
+      "31": [
+        {
+          "sweep": 1,
+          "expression": "eqangle i i1 i1 m i1 m i m",
+          "native_rule": "AR Deduction",
+          "status": "state_check"
+        }
+      ],
+      "32": [
+        {
+          "sweep": 1,
+          "expression": "cong i m i i1",
+          "native_rule": "r14 Equal base angles imply isosceles",
+          "status": "checked_rule",
+          "binding": {
+            "O": "i",
+            "A": "m",
+            "B": "i1"
+          },
+          "candidates": 1,
+          "premises": [
+            "I, I₁, M are not collinear",
+            "∠(II₁,I₁M) = ∠(I₁M,IM)"
+          ]
+        }
+      ]
+    }
+  },
+  "peak_mib": 191.19
+}
