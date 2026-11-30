@@ -54,7 +54,7 @@ docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
 
 ## Public research draft
 
-The 30 November public release has 19 A4 pages, with 16 pages through the bibliography and three one-page appendices, and embeds TeX Gyre Termes. The public title page omits the author and supervisor names. The second appendix works through the perpendicular foot recovered on the 2021 Baltic Way selection problem and draws the geometry of its source-compatible replay. The third appendix lists all 13 native deduction saturations with their midpoint counts, winning ranks and a construction or signed-area proof for each case. The local replication paragraph comes from `tables/local_eval.tex`. Regenerate it with `python -m bench.publish` at the repository root before rebuilding the PDF after changes to the archived results.
+The 30 November public release has 19 A4 pages, with 16 pages through the bibliography and three one-page appendices, and embeds TeX Gyre Termes. The public title page credits Aleksandrs Adrians Bičkovs as author and Artūrs Ķempelis as supervisor. The second appendix works through the perpendicular foot recovered on the 2021 Baltic Way selection problem and draws the geometry of its source-compatible replay. The third appendix lists all 13 native deduction saturations with their midpoint counts, winning ranks and a construction or signed-area proof for each case. The local replication paragraph comes from `tables/local_eval.tex`. Regenerate it with `python -m bench.publish` at the repository root before rebuilding the PDF after changes to the archived results.
 
 ## Submission PDF
 
