@@ -85,8 +85,32 @@ Scheme agreed with the user 2026-11-12: agents do the bulk work, automatic check
 - [x] 12.2. The [published Latvian paper](https://zpd.aniwe.me/paper.pdf) includes both abstracts, the completed model comparison, the historical failure investigation and three appendices. The [LaTeX source and public PDF](../zpd_darbs/preliminary/) reproduce the release. The named submission edition is built locally.
 - [x] 12.3. Scripts that build the paper's figures and tables from results/. (zpd_darbs/scripts/make_figures.py, make)
 - [x] 12.4a. Compare published proof coverage and benchmark definitions in chapter 1, including the original 0.6B GenesisGeo report.
-- [x] 12.4b. Completed the private title page from the supplied author name, confirmed supervisor spelling and existing school/city. The strict submission build embeds Times New Roman. Identifying data and the named PDF are kept in the ignored private submission paths. [Build instructions](../zpd_darbs/README.md) · [Institution and city](https://izv.lv/informacija-par-skolu/)
-- [x] 12.5. The [public Latvian paper](../zpd_darbs/preliminary/template_preliminary.pdf) includes the scan results, worked proof and task-specific conclusions. The final build uses the class’s nolabels option. The identified submission copy and the anonymous public release are built separately.
+- [x] 12.4b. Completed the private title page from the supplied author name, confirmed supervisor spelling and existing school/city. The strict submission build embeds Times New Roman. The public edition credits the author and supervisor. The school-specific build files are kept locally. [Build instructions](../zpd_darbs/README.md) · [Institution and city](https://izv.lv/informacija-par-skolu/)
+- [x] 12.5. The [public Latvian paper](../zpd_darbs/preliminary/template_preliminary.pdf) includes the scan results, worked proof and task-specific conclusions. The final build uses the class’s nolabels option. The identified submission copy and the public release are built separately.
 
 
 [Original-figure stage audit](../results/latvia-domains/original-input-stages/). All 43 historical nonwins were replayed on the original figure. In 40 cases the archived and repeated full-rule runs had the same stopping category.
+
+## Future work — geometry scanner extension
+
+- [ ] **Run the scanner end to end on a new problem.** Let a user paste a supported geometry problem into the website and receive a result computed from that input. Verify the full path with a problem absent from the archive.
+
+- [ ] **Define “solved” and “easy.”** Require an independently checked proof of the stated goal for “solved.” For “easy,” also enforce the selected rule set, auxiliary-point limit and resource budget. Show the rules, added points and proof steps behind the label.
+
+- [ ] **Freeze a blind evaluation set before tuning.** Reserve fresh Latvian olympiad problems and a separate benchmark set. Group duplicate formulations together, freeze the evaluation criteria and keep official solutions, known auxiliary points and reference traces out of the search pipeline.
+
+- [ ] **Verify the statement and diagram.** Show the assumptions and goal that the scanner understood. Detect unsupported constructions, missing conditions and ambiguous branches. Include a case where two valid drawings satisfy the same construction but yield different outcomes.
+
+- [ ] **Check every returned proof independently.** Require each step to cite its premises and rule. Check algebraic steps exactly and track orientation and nondegeneracy assumptions. Use the [quadrilateral with six true premises and a false intermediate angle](../results/latvia-domains/guided-incidence-repair/branch-witness.md) as a permanent regression case.
+
+- [ ] **Repair proof extraction.** Fix the historical line-merge failures and circular justifications. Recover a finite chain from the assumptions to the goal whenever possible. Record “goal reached, proof unavailable” when extraction fails.
+
+- [ ] **Discover auxiliary points without hints.** Combine geometric heuristics and learned proposals, rank candidates and discard invalid or duplicate constructions. Use the 12 historical cases with known helpful constructions for development, giving the scanner only the original figures.
+
+- [ ] **Measure what additional compute buys.** Run candidates in parallel and cache repeated deductions. Compare broader one-point search with deeper multi-point search on the same inputs. Report additional verified proofs per GPU-hour and CPU-hour, along with the actual number of points used in each solution.
+
+- [ ] **Build a proof viewer for the website.** Draw the original figure, reveal added points and highlight the objects used in each proof step. Show progress during a scan and give the specific reason an unsuccessful run stopped.
+
+- [ ] **Set and enforce a release target.** Before opening the blind set, specify the minimum gain over deduction alone, maximum interactive wait and acceptable failure rate. Count distinct newly solved problems, require every returned solution to pass the independent checker and exercise the deployed website with fresh inputs.
+
+- [ ] **Extend the paper with the blind results.** Report how often the scanner independently discovers a useful construction, how long it takes and which failures persist. If the paper retains a claim about difficulty for students, evaluate it with blinded human ratings or a larger set of matched contest scores.

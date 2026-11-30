@@ -1,7 +1,8 @@
 \RequirePackage{fix-cm}
 \documentclass[nolabels]{../template/zpd}
 \usepackage{tikz}
-\hypersetup{pdftitle={Vieglu ģeometrijas risinājumu skeneris}}
+\providecommand{\ZpdAuthor}{Aleksandrs Adrians Bičkovs}
+\hypersetup{pdftitle={Vieglu ģeometrijas risinājumu skeneris},pdfauthor={\ZpdAuthor},pdflang={lv-LV}}
 \input{../figures/median-diagram}
 \graphicspath{{../template/}{../figures/}}
 \input{../tables/bench_meta.tex}
@@ -14,13 +15,13 @@
 \else
   \skola{RTU Inženierzinātņu vidusskola}
   \nozaru{dabaszinātņu nozaru grupas datorzinātnes un informātikas nozarē}
-  \autors[Darba autors]{Publiskajā versijā nav norādīts}
-  \vaditajs[Darba vadītājs]{Publiskajā versijā nav norādīts}
+  \autors[Darba autors]{\ZpdAuthor}
+  \vaditajs[Darba vadītājs]{Artūrs Ķempelis}
   \pilseta{Rīga}
   \gads{2026}
   \logotips{../template/logo_rtu_izv.png}
 \fi
-\newcommand{\zpdabstractauthor}{\ifdefined\ZpdSetSubmissionTitle\noindent\ZpdAuthor\par\fi}
+\newcommand{\zpdabstractauthor}{\noindent\ZpdAuthor\par}
 
 \begin{document}
 
