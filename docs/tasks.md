@@ -93,23 +93,31 @@ Scheme agreed with the user 2026-11-12: agents do the bulk work, automatic check
 
 ## Future work — geometry scanner extension
 
-- [ ] **Run the scanner end to end on a new problem.** Let a user paste a supported geometry problem into the website and receive a result computed from that input. Verify the full path with a problem absent from the archive.
+The 2 December local build adds fresh DD-AR searches, separate goal and transcript checks, a construction and proof-step viewer, and two reserved evaluation cohorts. The published paper reports the earlier experiment. [Run the scanner and inspect the evidence](../results/scanner-live/) · [Evaluation protocol](../results/scanner-evaluation/)
 
-- [ ] **Define “solved” and “easy.”** Require an independently checked proof of the stated goal for “solved.” For “easy,” also enforce the selected rule set, auxiliary-point limit and resource budget. Show the rules, added points and proof steps behind the label.
+- [x] **Run the scanner end to end on a new problem.** A browser submitted four unarchived constructions to the local website. The solver returned three transcripts and one drawing failure. [Recorded outcomes](../results/scanner-live/browser-runs.json)
 
-- [ ] **Freeze a blind evaluation set before tuning.** Reserve fresh Latvian olympiad problems and a separate benchmark set. Group duplicate formulations together, freeze the evaluation criteria and keep official solutions, known auxiliary points and reference traces out of the search pipeline.
+- [x] **Define “solved” and “easy.”** A live DD-AR solution label requires the input goal and numbered deductions to pass independent checks. The easy label also requires allowed rules and a path inside the selected point, call and resource limits. The initial replay language covers midpoint and circumradius deductions. Other transcripts retain their evidence and verification status. [Definitions and limits](../results/scanner-live/)
+
+- [x] **Freeze a blind evaluation set before tuning.** The prospective source manifest reserves 20 Latvian groups and 10 USAMO groups. Selection, exclusions, permitted inputs, scoring and thresholds are frozen. Source-only translation and admission of the Latvian formalizations precede evaluation. [Manifest and protocol](../results/scanner-evaluation/)
 
 - [ ] **Verify the statement and diagram.** Show the assumptions and goal that the scanner understood. Detect unsupported constructions, missing conditions and ambiguous branches. Include a case where two valid drawings satisfy the same construction but yield different outcomes.
 
+  The midpoint checker can display exact satisfying and refuting drawings for one input. The formal scanner displays its parsed input, goal and applicable certificate conditions. Recognizing missing conditions in general contest statements remains open.
+
 - [ ] **Check every returned proof independently.** Require each step to cite its premises and rule. Check algebraic steps exactly and track orientation and nondegeneracy assumptions. Use the [quadrilateral with six true premises and a false intermediate angle](../results/latvia-domains/guided-incidence-repair/branch-witness.md) as a permanent regression case.
 
+  The [regression](../tests/test_scanner_regression.py) recomputes all six premises, the false angle and the true final goal. General DD-AR algebraic steps and auxiliary-point transcripts still require wider replay coverage.
+
 - [ ] **Repair proof extraction.** Fix the historical line-merge failures and circular justifications. Recover a finite chain from the assumptions to the goal whenever possible. Record “goal reached, proof unavailable” when extraction fails.
+
+  The local scanner preserved a completed goal through a measured extraction timeout. Recovering a finite transcript remains open. [Extraction record](../results/scanner-live/extraction-stop.json)
 
 - [ ] **Discover auxiliary points without hints.** Combine geometric heuristics and learned proposals, rank candidates and discard invalid or duplicate constructions. Use the 12 historical cases with known helpful constructions for development, giving the scanner only the original figures.
 
 - [ ] **Measure what additional compute buys.** Run candidates in parallel and cache repeated deductions. Compare broader one-point search with deeper multi-point search on the same inputs. Report additional verified proofs per GPU-hour and CPU-hour, along with the actual number of points used in each solution.
 
-- [ ] **Build a proof viewer for the website.** Draw the original figure, reveal added points and highlight the objects used in each proof step. Show progress during a scan and give the specific reason an unsuccessful run stopped.
+- [x] **Build a proof viewer for the website.** The viewer shows the original figure, reveals recorded auxiliary points, and highlights named points and segments in each printed deduction. Live scans show elapsed time and the termination reason. A drawing that fails to build has no coordinates to display. [Scanner page](results/index.html#scanner)
 
 - [ ] **Set and enforce a release target.** Before opening the blind set, specify the minimum gain over deduction alone, maximum interactive wait and acceptable failure rate. Count distinct newly solved problems, require every returned solution to pass the independent checker and exercise the deployed website with fresh inputs.
 

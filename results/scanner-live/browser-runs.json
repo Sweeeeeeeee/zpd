@@ -1,0 +1,336 @@
+[
+  {
+    "input": "ivy oak elm = triangle ivy oak elm; hub = circle hub ivy oak elm ? cong hub ivy hub elm",
+    "goal": "cong hub ivy hub elm",
+    "policy": "one_point",
+    "status": "transcript",
+    "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+    "proof": "# Problem setup:\n\n## Points\n\n- H_u_b(0.5902, 0.8866)\n- O_a_k(0.9202, 0.6639)\n- E_l_m(0.5468, 1.2823)\n- I_v_y(0.4127, 0.5303)\n\n## Assumptions:\n\n[C0] : H_u_b is the circumcenter of the circle ●E_l_mI_v_yO_a_k\n\n\n# Goals\n\nH_u_bI_v_y = E_l_mH_u_b : Proved [0]\n\n\n# Proof:\n\n000. | H_u_b is the circumcenter of the circle ●E_l_mI_v_yO_a_k [C0] =(r72 Disassembling a circle)> H_u_bI_v_y = E_l_mH_u_b [0]\n\n\n# Appendix: AR deductions:\n\nEnd of proof.",
+    "original_figure": [
+      [
+        "hub",
+        0.5902098693008602,
+        0.8865900764988245
+      ],
+      [
+        "oak",
+        0.9201678147586083,
+        0.6639432475191882
+      ],
+      [
+        "elm",
+        0.5467821565428718,
+        1.2822640458094112
+      ],
+      [
+        "ivy",
+        0.4126714639001544,
+        0.5303261703377309
+      ]
+    ],
+    "independently_verified": true,
+    "within_easy_limits": true,
+    "aux": [],
+    "goal_certificate": {
+      "status": "verified",
+      "method": "Exact coordinates",
+      "goal": "cong hub ivy hub elm",
+      "steps": [
+        "ivy = (0, 0)   [triangle]",
+        "oak = (1, 0)   [triangle]",
+        "elm = (t1, t2)   [triangle]",
+        "hub = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle ivy oak elm]"
+      ],
+      "assumptions": [
+        "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+        "ivy oak elm must be noncollinear for circle.",
+        "Use nondegenerate figures with distinct named points and defined lines."
+      ],
+      "criterion": "Squared length of the first segment minus squared length of the second",
+      "residuals": [
+        "0"
+      ],
+      "parameters": [
+        "t1",
+        "t2"
+      ]
+    },
+    "transcript_check": {
+      "status": "verified",
+      "steps": [
+        {
+          "step": 0,
+          "rule": "r72",
+          "premise": "C0",
+          "conclusion": "H_u_bI_v_y = E_l_mH_u_b"
+        }
+      ],
+      "goal_reference": "[0]"
+    },
+    "rules_in_proof": {
+      "r72": 1
+    },
+    "rules_fired": {
+      "r72": 3
+    },
+    "depth": 0,
+    "ddar_calls": 1,
+    "wall_time": 2.432,
+    "load_time": 1.968,
+    "cpu_time": 2.41,
+    "peak_memory_mb": 180.4,
+    "rule_set": "circles",
+    "ar": false,
+    "seed": 0,
+    "limits": {
+      "time_s": 15,
+      "memory_mb": 1024,
+      "cpu_s": 25,
+      "load_s": 15,
+      "max_depth": 1,
+      "branching": 4,
+      "max_ddar_calls": 5
+    },
+    "browser_ms": 5255
+  },
+  {
+    "input": "elm fir oak = triangle elm fir oak; hub = circle hub elm fir oak; wax = midpoint wax hub elm; jet = midpoint jet hub oak ? cong hub wax hub jet",
+    "goal": "cong hub wax hub jet",
+    "policy": "deduction",
+    "status": "transcript",
+    "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+    "proof": "# Problem setup:\n\n## Points\n\n- H_u_b(0.5902, 0.8866)\n- O_a_k(0.5468, 1.2823)\n- E_l_m(0.4127, 0.5303)\n- F_i_r(0.9202, 0.6639)\n- J_e_t(0.5685, 1.0844)\n- W_a_x(0.5014, 0.7085)\n\n## Assumptions:\n\n[C0] : H_u_b is the circumcenter of the circle ●E_l_mF_i_rO_a_k\n[C1] : W_a_x is the midpoint of E_l_mH_u_b\n\n\n# Goals\n\nH_u_bJ_e_t = H_u_bW_a_x : Proved [2]\n\n\n# Proof:\n\n000. | H_u_b is the circumcenter of the circle ●E_l_mF_i_rO_a_k [C0] =(r72 Disassembling a circle)> H_u_bO_a_k = E_l_mH_u_b [0]\n001. | W_a_x is the midpoint of E_l_mH_u_b [C1] =(r51 Midpoint splits in two)> E_l_mH_u_b:H_u_bW_a_x = 2/1 [1]\n002. | H_u_bO_a_k = E_l_mH_u_b [0], E_l_mH_u_b:H_u_bW_a_x = 2/1 [1] =(AR Deduction)> H_u_bJ_e_t = H_u_bW_a_x [2]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Ratio Chasing to prove H_u_bJ_e_t = H_u_bW_a_x:\n| Premise H_u_bO_a_k = E_l_mH_u_b gives a linear equation with coefficients {}\n| Premise E_l_mH_u_b:H_u_bW_a_x = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives H_u_bJ_e_t = H_u_bW_a_x\n\nEnd of proof.",
+    "original_figure": [
+      [
+        "hub",
+        0.5902098693008602,
+        0.8865900764988245
+      ],
+      [
+        "oak",
+        0.5467821565428718,
+        1.2822640458094112
+      ],
+      [
+        "elm",
+        0.4126714639001544,
+        0.5303261703377309
+      ],
+      [
+        "fir",
+        0.9201678147586083,
+        0.6639432475191882
+      ],
+      [
+        "jet",
+        0.5684960129218659,
+        1.0844270611541178
+      ],
+      [
+        "wax",
+        0.5014406666005073,
+        0.7084581234182776
+      ]
+    ],
+    "independently_verified": false,
+    "within_easy_limits": false,
+    "aux": [],
+    "goal_certificate": {
+      "status": "verified",
+      "method": "Exact coordinates",
+      "goal": "cong hub wax hub jet",
+      "steps": [
+        "elm = (0, 0)   [triangle]",
+        "fir = (1, 0)   [triangle]",
+        "oak = (t1, t2)   [triangle]",
+        "hub = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle elm fir oak]",
+        "wax = (1/4, (t1**2 - t1 + t2**2)/(4*t2))   [midpoint hub elm]",
+        "jet = ((2*t1 + 1)/4, (t1**2 - t1 + 3*t2**2)/(4*t2))   [midpoint hub oak]"
+      ],
+      "assumptions": [
+        "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+        "elm fir oak must be noncollinear for circle.",
+        "Use nondegenerate figures with distinct named points and defined lines."
+      ],
+      "criterion": "Squared length of the first segment minus squared length of the second",
+      "residuals": [
+        "0"
+      ],
+      "parameters": [
+        "t1",
+        "t2"
+      ]
+    },
+    "transcript_check": {
+      "status": "unchecked",
+      "reason": "The transcript includes an algebra appendix outside the current rule replay."
+    },
+    "rules_in_proof": {
+      "r72": 1,
+      "r51": 1,
+      "AR:ratio": 1
+    },
+    "rules_fired": {
+      "r06": 1,
+      "r51": 4,
+      "r55": 2,
+      "r56": 2,
+      "r72": 3
+    },
+    "depth": 0,
+    "ddar_calls": 1,
+    "wall_time": 2.794,
+    "load_time": 1.986,
+    "cpu_time": 2.78,
+    "peak_memory_mb": 187,
+    "rule_set": "full",
+    "ar": true,
+    "seed": 0,
+    "limits": {
+      "time_s": 15,
+      "memory_mb": 1024,
+      "cpu_s": 25,
+      "load_s": 15,
+      "max_depth": 0,
+      "branching": 0,
+      "max_ddar_calls": 1
+    },
+    "browser_ms": 3476
+  },
+  {
+    "input": "cedar ash yew = triangle cedar ash yew; heel = foot heel cedar ash yew; core = orthocenter core cedar ash yew ? coll cedar heel core",
+    "goal": "coll cedar heel core",
+    "policy": "one_point",
+    "status": "transcript",
+    "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+    "proof": "# Problem setup:\n\n## Points\n\n- C_o_r_e(0.6992, 0.7034)\n- A_s_h(0.9202, 0.6639)\n- H_e_e_l(0.8437, 0.7906)\n- C_e_d_a_r(0.4127, 0.5303)\n- Y_e_w(0.5468, 1.2823)\n\n## Assumptions:\n\n[C0] : A_s_hY_e_w ⟂ C_e_d_a_rH_e_e_l\n\n\n# Goals\n\nC_e_d_a_r, C_o_r_e, H_e_e_l are collinear : Proved [1]\n\n\n# Proof:\n\n000. | A_s_hY_e_w ⟂ C_e_d_a_rH_e_e_l [C0] =(AR Deduction)> C_e_d_a_rH_e_e_l ∥ C_e_d_a_rC_o_r_e [0]\n001. | C_e_d_a_rH_e_e_l ∥ C_e_d_a_rC_o_r_e [0] =(r28 Overlapping parallels)> C_e_d_a_r, C_o_r_e, H_e_e_l are collinear [1]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove C_e_d_a_rH_e_e_l ∥ C_e_d_a_rC_o_r_e:\n| Premise A_s_hY_e_w ⟂ C_e_d_a_rH_e_e_l gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives C_e_d_a_rH_e_e_l ∥ C_e_d_a_rC_o_r_e\n\nEnd of proof.",
+    "original_figure": [
+      [
+        "core",
+        0.6992016965999144,
+        0.7033533106686819
+      ],
+      [
+        "ash",
+        0.9201678147586083,
+        0.6639432475191882
+      ],
+      [
+        "heel",
+        0.8436828238080911,
+        0.790601193857394
+      ],
+      [
+        "cedar",
+        0.4126714639001544,
+        0.5303261703377309
+      ],
+      [
+        "yew",
+        0.5467821565428718,
+        1.2822640458094112
+      ]
+    ],
+    "independently_verified": false,
+    "within_easy_limits": false,
+    "aux": [],
+    "goal_certificate": {
+      "status": "verified",
+      "method": "Exact coordinates",
+      "goal": "coll cedar heel core",
+      "steps": [
+        "cedar = (0, 0)   [triangle]",
+        "ash = (1, 0)   [triangle]",
+        "yew = (t1, t2)   [triangle]",
+        "heel = (t2**2/(t1**2 - 2*t1 + t2**2 + 1), -t2*(t1 - 1)/(t1**2 - 2*t1 + t2**2 + 1))   [foot cedar ash yew]",
+        "core = (t1, -t1*(t1 - 1)/t2)   [orthocenter cedar ash yew]"
+      ],
+      "assumptions": [
+        "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+        "cedar ash yew must be noncollinear for foot.",
+        "cedar ash yew must be noncollinear for orthocenter.",
+        "Use nondegenerate figures with distinct named points and defined lines."
+      ],
+      "criterion": "Determinant of the two vectors from the first point",
+      "residuals": [
+        "0"
+      ],
+      "parameters": [
+        "t1",
+        "t2"
+      ]
+    },
+    "transcript_check": {
+      "status": "unchecked",
+      "reason": "Step replay currently supports length and midpoint goals."
+    },
+    "rules_in_proof": {
+      "AR:angle": 1,
+      "r28": 1
+    },
+    "rules_fired": {
+      "AR:angle": 133,
+      "r28": 1
+    },
+    "depth": 0,
+    "ddar_calls": 1,
+    "wall_time": 2.995,
+    "load_time": 2.174,
+    "cpu_time": 2.99,
+    "peak_memory_mb": 187.4,
+    "rule_set": "full",
+    "ar": true,
+    "seed": 0,
+    "limits": {
+      "time_s": 15,
+      "memory_mb": 1024,
+      "cpu_s": 25,
+      "load_s": 15,
+      "max_depth": 1,
+      "branching": 4,
+      "max_ddar_calls": 5
+    },
+    "browser_ms": 3701
+  },
+  {
+    "input": "elm fir oak = triangle elm fir oak ? perp elm fir fir oak",
+    "goal": "perp elm fir fir oak",
+    "policy": "deduction",
+    "status": "construction_failed",
+    "reason": "Newclid could not build a drawing satisfying the construction and goal.",
+    "proof": null,
+    "original_figure": null,
+    "independently_verified": false,
+    "within_easy_limits": false,
+    "aux": [],
+    "goal_certificate": {
+      "status": "unverified",
+      "reason": "The coordinate expression for the goal is not identically zero."
+    },
+    "transcript_check": {
+      "status": "unchecked",
+      "reason": "No transcript was returned."
+    },
+    "rules_in_proof": null,
+    "rules_fired": {},
+    "depth": 0,
+    "ddar_calls": 1,
+    "wall_time": 2.591,
+    "load_time": 2.075,
+    "cpu_time": 2.53,
+    "peak_memory_mb": 180.6,
+    "rule_set": "full",
+    "ar": true,
+    "seed": 0,
+    "limits": {
+      "time_s": 15,
+      "memory_mb": 1024,
+      "cpu_s": 25,
+      "load_s": 15,
+      "max_depth": 0,
+      "branching": 0,
+      "max_ddar_calls": 1
+    },
+    "browser_ms": 3256
+  }
+]

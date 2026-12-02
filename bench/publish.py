@@ -442,6 +442,7 @@ def main():
     data["changed"] = sum(len(b["changed"]) for b in benchmarks.values())
     assets = ROOT / "bench/scanner"
     data["scanner_css"] = (assets / "scanner.css").read_text()
+    data["affine_js"] = (assets / "affine.js").read_text()
     data["scanner_js"] = (assets / "scanner.js").read_text()
     data["scanner_records"] = json.dumps(browser_records(finished_path.parent, labels),
                                          ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")

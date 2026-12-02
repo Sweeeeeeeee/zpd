@@ -130,6 +130,8 @@ class DDARTool(Tool):
         path = Path(config)
         self.ddar_config = DDARConfig.from_json(path if path.is_absolute() else ROOT / path)
         self.seed = seed
+        self.on_goal_reached = None
+        self.on_original_figure = None
 
     def run(self, state: ProofState) -> None:
         from ddar.runner import build_solver, complete_ar_traceback, justification_label
@@ -145,11 +147,17 @@ class DDARTool(Tool):
         try:
             builder = JGEXProblemBuilder(rng=self.seed).with_problem_from_txt(state.text())
             setup = builder.build()
+            if self.on_original_figure and not state.aux:
+                self.on_original_figure(setup)
             stage = "deduction engine failed"
             solver = build_solver(setup, self.ddar_config, self.seed)
             state.solved = solver.run()
+            if state.solved and self.on_goal_reached:
+                self.on_goal_reached(state)
             complete_ar_traceback(solver)
         except Exception as e:  # unbuildable figure, engine error, ...
+            if state.solved and self.on_goal_reached:
+                raise  # the watchdog has a checkpoint for this extraction
             message = str(e)
             executable = shutil.which("yuclid")
             if executable:
