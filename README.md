@@ -2,6 +2,8 @@
 
 Which geometry problems can a deduction engine prove with the points already in the diagram? When it stalls, this project tests whether a heuristic or a small transformer can supply a useful auxiliary point. The solver records the construction, proof outcome, search depth and resource use for each problem.
 
+To try a new problem, activate the project's Newclid Python environment on Linux and run `python -m bench.scanner_server` from this checkout. Open the printed local address and choose **DD-AR search**. The browser also has an offline midpoint checker and a step viewer for the archived proofs. [Scanner inputs, proof labels and measured examples](results/scanner-live/README.md) · [Prospective evaluation protocol](results/scanner-evaluation/README.md)
+
 **[View the live results](https://zpd.aniwe.me/)**, open the [self-contained HTML](docs/results/index.html) locally, or read the [published Latvian research paper (PDF)](https://zpd.aniwe.me/paper.pdf). The same [public PDF is archived here](zpd_darbs/preliminary/template_preliminary.pdf). The [eight-slide Latvian presentation](zpd_darbs/prezentacija/prezentacija.pdf) includes a worked olympiad proof and [rehearsal notes](zpd_darbs/prezentacija/README.md). The [local replication](results/local-cpu/README.md) links predictions, per-problem proofs and scoring definitions.
 
 ## Findings

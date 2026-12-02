@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import resource
 import signal
@@ -75,14 +76,15 @@ def config_budget(config: str | Path | dict, time_s: float | None = None, memory
     return budget
 
 
-def solve(problem: str, config: str | Path | dict, budget: Budget | None = None) -> SolveResult:
+def solve(problem: str, config: str | Path | dict, budget: Budget | None = None,
+          *, observations: dict | None = None) -> SolveResult:
     """Solve a JGEX problem with the pipeline config, inside `budget` (default: the config's own budget)."""
     if not isinstance(config, dict):
         path = Path(config)
         config = json.loads((path if path.is_absolute() else ROOT / path).read_text())
     budget = budget or config_budget(config)
     cpu_limit = budget.cpu_s
-    request = json.dumps({"problem": problem, "config": config})
+    request = json.dumps({"problem": problem, "config": config, "capture_progress": observations is not None})
 
     with tempfile.TemporaryDirectory() as tmp:
         out_path = Path(tmp) / "result.json"
@@ -103,6 +105,9 @@ def solve(problem: str, config: str | Path | dict, budget: Budget | None = None)
         load_time = (float(loaded.read_text()) - t0) if loaded.exists() else wall
         peak_mb = max(peak_kb, usage.ru_maxrss) / 1024
         cpu = max(tree_cpu, usage.ru_utime + usage.ru_stime)
+        if observations is not None:
+            figure_path = Path(str(out_path) + ".figure")
+            observations["original_figure"] = json.loads(figure_path.read_text()) if figure_path.exists() else None
 
         if killed is None and out_path.exists():
             data = json.loads(out_path.read_text())
@@ -117,6 +122,14 @@ def solve(problem: str, config: str | Path | dict, budget: Budget | None = None)
         if killed is None:
             lines = err_path.read_text().strip().splitlines() or ["no output"]
             killed = f"crashed: {lines[-1][:200]}"
+        marker = Path(str(out_path) + ".goal")
+        if observations is not None and marker.exists():
+            saved = json.loads(marker.read_text())
+            return SolveResult(
+                solved=False, proof=None, wall_time=round(wall, 3), peak_memory_mb=round(peak_mb, 1),
+                cpu_time=round(cpu, 2), depth=len(saved["aux"]), aux=saved["aux"], ddar_calls=saved["calls"],
+                failure_reason="goal reached before extraction stopped: " + killed, load_time=round(load_time, 3),
+            )
         return SolveResult(
             solved=False, proof=None, wall_time=round(wall, 3), peak_memory_mb=round(peak_mb, 1),
             cpu_time=round(cpu, 2), depth=0, failure_reason=killed, load_time=round(load_time, 3),
@@ -198,6 +211,26 @@ def _child(out_path: str) -> None:
     request = json.loads(sys.stdin.read())
     config = request["config"]
     ddar, proposers = load_tools(config)
+    if request.get("capture_progress"):
+        from pipeline.tools import DDARTool
+
+        if not isinstance(ddar, DDARTool):
+            raise ValueError("Goal capture requires the DD-AR tool.")
+
+        def save_goal(state):
+            path = Path(out_path + ".goal.tmp")
+            path.write_text(json.dumps({"aux": [asdict(a) for a in state.aux], "calls": ddar.calls}))
+            path.replace(out_path + ".goal")
+
+        def save_figure(setup):
+            coords = [[str(p.name), float(p.num.x), float(p.num.y)] for p in setup.points]
+            if all(math.isfinite(x) and math.isfinite(y) for _, x, y in coords):
+                path = Path(out_path + ".figure.tmp")
+                path.write_text(json.dumps(coords))
+                path.replace(out_path + ".figure")
+
+        ddar.on_goal_reached = save_goal
+        ddar.on_original_figure = save_figure
     tmp = Path(out_path + ".loaded.tmp")
     tmp.write_text(repr(time.monotonic()))
     tmp.rename(out_path + ".loaded")  # atomic: the watchdog never reads half a number

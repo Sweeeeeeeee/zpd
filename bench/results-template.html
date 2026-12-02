@@ -104,8 +104,8 @@ $guided_table
 <p>Across 139 historical positive records, 99 of the 318 algebra-step occurrences follow from their printed equations. Another 165 have supporting construction or earlier facts, and 36 have additional geometric derivations. The other 18 occurrences refer to three statements that have counterexamples on an allowed branch. <a href="https://github.com/Sweeeeeeeee/zpd/tree/main/results/latvia-domains/printed-ar-audit" data-local="../../results/latvia-domains/printed-ar-audit/README.md">All algebra checks</a>.</p>
 </details>
 <details class="policy-detail"><summary>Compare rule sets and search policies</summary>$policy_chart<p>$coverage_explanation <a href="#$coverage_anchor">Matched results</a>.</p></details></div></section>
-<section class="instrument" id="scanner"><div class="tool-title"><div><p class="byline">Try the method</p><h2>Geometry scanner</h2><p>Test a midpoint construction in your browser, or inspect an original olympiad run.</p></div></div>
-<div class="modes" role="group" aria-label="Scanner mode"><button type="button" id="use-live" aria-pressed="true">Live scanner</button><button type="button" id="use-records" aria-pressed="false">Recorded runs</button></div>
+<section class="instrument" id="scanner"><div class="tool-title"><div><p class="byline">Try the method</p><h2>Geometry scanner</h2><p>Check a midpoint identity, search for a deduction on a new figure, or explore a recorded olympiad run.</p></div></div>
+<div class="modes" role="group" aria-label="Scanner mode"><button type="button" id="use-live" aria-pressed="true">Midpoint checker</button><button type="button" id="use-engine" aria-pressed="false">DD-AR search</button><button type="button" id="use-records" aria-pressed="false">Recorded runs</button></div>
 <noscript><p class="notice">Enable JavaScript to edit and scan constructions. The research results and proof archive are available below.</p></noscript>
 <section class="workspace" aria-label="Geometry workspace">
 <div class="input-panel"><div class="panel-heading"><h2>Problem input</h2></div>
@@ -118,13 +118,23 @@ f = midpoint f b c;
 g = midpoint g c d;
 h = midpoint h d a
 ? para e f g h</textarea>
-<details class="syntax"><summary id="input-help">Supported constructions and goals</summary><p>Start with free points, a segment, a triangle or a quadrilateral. Add midpoints using <code>m = midpoint m a b</code>. After <code>?</code>, use <code>para</code> (parallel), <code>coll</code> (collinear), <code>cong</code> (equal lengths) or <code>midp</code> (midpoint). Use a semicolon between constructions.</p></details></div>
+<details class="syntax" id="midpoint-help"><summary id="input-help">Supported constructions and goals</summary><p>Start with free points, a segment, a triangle or a quadrilateral. Add midpoints using <code>m = midpoint m a b</code>. After <code>?</code>, use <code>para</code> (parallel directions), <code>coll</code> (collinear), <code>cong</code> (equal lengths) or <code>midp</code> (midpoint). Use a semicolon between constructions.</p></details></div>
+<div id="engine-fields" hidden>
+<details class="syntax"><summary id="engine-help">How to enter a problem</summary><p>Enter a Newclid construction and one goal after <code>?</code>. Separate construction clauses with semicolons. For example, <code>h = foot h p q r</code> makes H the perpendicular foot from P to line QR.</p></details>
+<label class="field-label" for="engine-policy">Search policy</label><select id="engine-policy"><option value="deduction">Deduction only</option><option value="one_point">Deduction + one auxiliary point</option></select>
+<label class="field-label" for="engine-domain">Rule set</label><select id="engine-domain"><option value="full">Full rules</option><option value="circles">Circle rules</option><option value="no_similarity">Without similarity</option></select>
+<label class="switch"><input type="checkbox" id="engine-ar" checked> Algebraic reasoning</label>
+<p id="engine-service" role="status"></p><p id="engine-start" hidden>From the ZPD checkout, activate the project Python environment, run <code>python -m bench.scanner_server</code> and open the local address it prints.</p></div>
 <div id="record-fields" hidden><label class="field-label" for="rules">Rule set</label><select id="rules"><option value="circles">Circle rules</option><option value="full">Full rules</option><option value="no_similarity">Without similarity</option></select><label class="field-label" for="policy">Search policy</label><select id="policy"><option value="combined">Model + heuristics</option><option value="heuristics">Heuristics</option><option value="deduction">Deduction only</option></select><label class="switch"><input type="checkbox" id="use-ar" checked> Algebraic reasoning</label></div>
 <div class="commands"><button id="scan" class="primary" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 2 9 6-9 6z" fill="currentColor"/></svg><span>Run scan</span></button><button id="reset" class="secondary" type="button">Reset</button></div>
-<div id="input-status" role="status"></div></div></div>
+</div></div>
 <div class="figure-panel"><div class="figure-head"><h2>Construction view</h2><label><input id="labels" type="checkbox" checked> Labels</label></div>
 <div class="viewport"><svg id="drawing" viewBox="0 0 620 350" role="img" aria-label="Geometry construction"></svg><p id="empty-figure" hidden></p></div>
-<div class="figure-foot"><span><i class="key given"></i>Given</span><span><i class="key built"></i>Constructed</span><span><i class="key goal"></i>Goal</span><span id="point-count"></span></div></div>
+<div class="figure-foot"><span><i class="key given"></i>Given</span><span><i class="key built"></i>Constructed</span><span><i class="key goal"></i>Goal</span><span id="point-count"></span></div>
+<div class="proof-viewer" id="proof-viewer" hidden>
+<label for="proof-frame" class="field-label">Explore the transcript</label>
+<div class="frame-controls"><button type="button" class="secondary" id="previous-frame" aria-label="Previous proof step">←</button><select id="proof-frame"></select><button type="button" class="secondary" id="next-frame" aria-label="Next proof step">→</button></div>
+<p id="frame-caption" aria-live="polite"></p></div></div>
 </section>
 <section class="output" aria-labelledby="output-header"><div class="out-head"><h2 id="output-header">Scan output</h2><span id="scan-state" role="status">Ready</span></div>
 <div class="out-body"><div><span class="small-label">Goal</span><h3 id="goal-text">EF ∥ GH</h3><p id="result-text"></p></div><div class="readings" id="readings"></div></div>
@@ -201,6 +211,7 @@ $complete_domain_table</div>
 <p>On one local case, raising SmolLM2-360M's memory allowance from 2 to 4 GiB let it generate two usable constructions in each of two repeats. Deduction tried both. Giving Qwen3-0.6B 180 seconds instead of 60 let it complete inference twice, returning zero usable constructions. <a href="https://github.com/Sweeeeeeeee/zpd/tree/main/results/compare-external/budget-controls" data-local="../../results/compare-external/budget-controls/README.md">Paired event traces</a></p></section>
 </main><footer class="footer"><div class="wrap footer-inner"><span>Olympiad Geometry Scanner</span><a href="#top">Back to top</a></div></footer>
 <script id="record-data" type="application/json">$scanner_records</script>
+<script>$affine_js</script>
 <script>$scanner_js</script>
 <script>
 (() => {

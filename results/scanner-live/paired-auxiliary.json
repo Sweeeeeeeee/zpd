@@ -1,0 +1,211 @@
+[
+  {
+    "input": "a c = segment a c; d = on_circle d a c; b = on_circle b d a; e = on_circle e b d, on_circle e c a; e1 = midpoint e1 b c ? perp e e1 b c",
+    "goal": "perp e e1 b c",
+    "policy": "deduction",
+    "status": "saturated",
+    "reason": "Deduction saturated on the original construction.",
+    "proof": null,
+    "original_figure": [
+      [
+        "a",
+        0.7148085531751387,
+        -0.9328288493890713
+      ],
+      [
+        "b",
+        0.594986371484566,
+        -1.3207559093641605
+      ],
+      [
+        "c",
+        0.45931089285988813,
+        -0.648688758794882
+      ],
+      [
+        "d",
+        0.9642119802779551,
+        -1.2223328667339286
+      ],
+      [
+        "e",
+        0.6926126106337458,
+        -0.951318820079627
+      ],
+      [
+        "e1",
+        0.5271486321722271,
+        -0.9847223340795213
+      ]
+    ],
+    "independently_verified": false,
+    "within_easy_limits": false,
+    "aux": [],
+    "goal_certificate": {
+      "status": "verified",
+      "method": "Perpendicular-bisector identity",
+      "goal": "perp e e1 b c",
+      "steps": [
+        "|b e| = |b d| by on_circle e b d",
+        "|b d| = |a d| by on_circle b d a",
+        "|a d| = |a c| by on_circle d a c",
+        "|a c| = |c e| by on_circle e c a",
+        "e1 = (b + c)/2 by the input midpoint definition.",
+        "2(e − e1)·(c − b) = |e − b|² − |e − c|² by expansion."
+      ],
+      "assumptions": [
+        "The input construction holds and both lines in the goal have distinct endpoints."
+      ],
+      "criterion": "Difference of the two squared distances",
+      "residuals": [
+        "0"
+      ]
+    },
+    "transcript_check": {
+      "status": "unchecked",
+      "reason": "No transcript was returned."
+    },
+    "rules_in_proof": null,
+    "rules_fired": {
+      "AR:ratio": 148,
+      "r13": 5,
+      "r51": 2,
+      "r55": 1,
+      "r56": 1,
+      "r82": 3,
+      "AR:angle": 71
+    },
+    "depth": 0,
+    "ddar_calls": 1,
+    "wall_time": 3.291,
+    "load_time": 2.019,
+    "cpu_time": 3.21,
+    "peak_memory_mb": 187.3,
+    "rule_set": "circles",
+    "ar": true,
+    "seed": 0,
+    "limits": {
+      "time_s": 15,
+      "memory_mb": 1024,
+      "cpu_s": 25,
+      "load_s": 15,
+      "max_depth": 0,
+      "branching": 0,
+      "max_ddar_calls": 1
+    }
+  },
+  {
+    "input": "a c = segment a c; d = on_circle d a c; b = on_circle b d a; e = on_circle e b d, on_circle e c a; e1 = midpoint e1 b c ? perp e e1 b c",
+    "goal": "perp e e1 b c",
+    "policy": "one_point",
+    "status": "transcript",
+    "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.7148, -0.9328)\n- B(0.5950, -1.3208)\n- C(0.4593, -0.6487)\n- D(0.9642, -1.2223)\n- E(0.6926, -0.9513)\n- F(0.2687, -1.0369)\n- E₁(0.5271, -0.9847)\n\n## Assumptions:\n\n[C0] : BE = BD\n[C1] : CE = AC\n[C2] : F is the circumcenter of the circle ●BCE\n[C3] : E₁ is the midpoint of BC\n\n## Numerical checks\n\n[N0] : B, C, E are not collinear\n[N1] : B, C, F are not collinear\n[N2] : C, E, F are not collinear\n\n\n# Goals\n\nBC ⟂ EE₁ : Proved [10]\n\n\n# Proof:\n\n000. | BE = BD [C0], CE = AC [C1] =(AR Deduction)> BE = CE [0]\n001. | BE = CE [0], B, C, E are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(BC,BE) = ∠(CE,BC) [1]\n002. | F is the circumcenter of the circle ●BCE [C2] =(r72 Disassembling a circle)> BF = CF [2]\n003. | BF = CF [2], B, C, F are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(BC,BF) = ∠(CF,BC) [3]\n004. | F is the circumcenter of the circle ●BCE [C2], E₁ is the midpoint of BC [C3] =(r17 Central angle vs inscribed angle I)> ∠(BE,CE) = ∠(E₁F,CF) [4]\n005. | F is the circumcenter of the circle ●BCE [C2] =(r72 Disassembling a circle)> EF = CF [5]\n006. | EF = CF [5], C, E, F are not collinear [N2] =(r13 Isosceles triangle equal angles)> ∠(CE,CF) = ∠(EF,CE) [6]\n007. | ∠(BC,BF) = ∠(CF,BC) [3], ∠(BE,CE) = ∠(E₁F,CF) [4], ∠(CE,CF) = ∠(EF,CE) [6] =(AR Deduction)> EF ∥ E₁F [7]\n008. | EF ∥ E₁F [7] =(r28 Overlapping parallels)> E, E₁, F are collinear [8]\n009. | E, E₁, F are collinear [8] =(r82 Parallel from collinear)> E₁F ∥ EE₁ [9]\n010. | ∠(BC,BE) = ∠(CE,BC) [1], ∠(BC,BF) = ∠(CF,BC) [3], E₁F ∥ EE₁ [9] =(AR Deduction)> BC ⟂ EE₁ [10]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove BE = CE:\n| Premise BE = BD gives a linear equation with coefficients {}\n| Premise CE = AC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BE = CE\n\n\n\n007. | Angle Chasing to prove EF ∥ E₁F:\n| Premise ∠(BC,BF) = ∠(CF,BC) gives a linear equation with coefficients {}\n| Premise ∠(BE,CE) = ∠(E₁F,CF) gives a linear equation with coefficients {}\n| Premise ∠(CE,CF) = ∠(EF,CE) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives EF ∥ E₁F\n\n\n\n010. | Angle Chasing to prove BC ⟂ EE₁:\n| Premise ∠(BC,BE) = ∠(CE,BC) gives a linear equation with coefficients {}\n| Premise ∠(BC,BF) = ∠(CF,BC) gives a linear equation with coefficients {}\n| Premise E₁F ∥ EE₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BC ⟂ EE₁\n\nEnd of proof.",
+    "original_figure": [
+      [
+        "a",
+        0.7148085531751387,
+        -0.9328288493890713
+      ],
+      [
+        "b",
+        0.594986371484566,
+        -1.3207559093641605
+      ],
+      [
+        "c",
+        0.45931089285988813,
+        -0.648688758794882
+      ],
+      [
+        "d",
+        0.9642119802779551,
+        -1.2223328667339286
+      ],
+      [
+        "e",
+        0.6926126106337458,
+        -0.951318820079627
+      ],
+      [
+        "e1",
+        0.5271486321722271,
+        -0.9847223340795213
+      ]
+    ],
+    "independently_verified": false,
+    "within_easy_limits": false,
+    "aux": [
+      {
+        "clauses": [
+          "f = circle f b c e"
+        ],
+        "source": "heuristics",
+        "note": ""
+      }
+    ],
+    "goal_certificate": {
+      "status": "verified",
+      "method": "Perpendicular-bisector identity",
+      "goal": "perp e e1 b c",
+      "steps": [
+        "|b e| = |b d| by on_circle e b d",
+        "|b d| = |a d| by on_circle b d a",
+        "|a d| = |a c| by on_circle d a c",
+        "|a c| = |c e| by on_circle e c a",
+        "e1 = (b + c)/2 by the input midpoint definition.",
+        "2(e − e1)·(c − b) = |e − b|² − |e − c|² by expansion."
+      ],
+      "assumptions": [
+        "The input construction holds and both lines in the goal have distinct endpoints."
+      ],
+      "criterion": "Difference of the two squared distances",
+      "residuals": [
+        "0"
+      ]
+    },
+    "transcript_check": {
+      "status": "unchecked",
+      "reason": "Automatic auxiliary constructions need a separate existence and step check."
+    },
+    "rules_in_proof": {
+      "AR:ratio": 1,
+      "r13": 3,
+      "r72": 2,
+      "r17": 1,
+      "AR:angle": 2,
+      "r28": 1,
+      "r82": 1
+    },
+    "rules_fired": {
+      "AR:ratio": 280,
+      "r13": 8,
+      "r17": 2,
+      "r51": 2,
+      "r55": 1,
+      "r56": 1,
+      "r72": 3,
+      "r82": 5,
+      "AR:angle": 169,
+      "r28": 1
+    },
+    "depth": 1,
+    "ddar_calls": 2,
+    "wall_time": 4.706,
+    "load_time": 2.052,
+    "cpu_time": 4.69,
+    "peak_memory_mb": 189.7,
+    "rule_set": "circles",
+    "ar": true,
+    "seed": 0,
+    "limits": {
+      "time_s": 15,
+      "memory_mb": 1024,
+      "cpu_s": 25,
+      "load_s": 15,
+      "max_depth": 1,
+      "branching": 4,
+      "max_ddar_calls": 5
+    }
+  }
+]
