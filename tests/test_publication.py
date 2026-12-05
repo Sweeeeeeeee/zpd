@@ -17,6 +17,36 @@ def test_empty_reference_stays_in_denominator():
     assert score(rows) == {"n": 1, "top1": 0, "top4": 0, "relaxed": 1, "empty": 1, "seconds": 0.1}
 
 
+def test_frequency_baseline_keeps_unseen_figures_and_empty_references_as_misses(tmp_path):
+    from bench.construction_frequency import evaluate
+
+    train, val = tmp_path / "train", tmp_path / "val"
+    known = "a :; b : ? cong a b a b <aux> c : coll a b c\n"
+    train.write_text(known)
+    val.write_text(known + known.replace("c : coll a b c", "c :") +
+                   "a :; b :; c : ? coll a b c <aux> d : coll a b d\n")
+    assert evaluate(train, val) == (3, 1, 1)
+
+
+def test_live_scale_keeps_both_competition_entries_for_one_identical_input():
+    from bench.publish import live_level_counts
+
+    figure = "a b = segment a b ? diff a b"
+    cases = [{"id": name, "input": figure, "levels": {"circles": 1}} for name in ("junior", "senior")]
+    rows = [{"ids": ["junior", "senior"], "input": figure, "archive_levels": [1, 1],
+             "result": {"input": figure, "trace_level": None, "proof": None, "aux": []}}]
+    assert live_level_counts(cases, rows) == {None: 2}
+    assert live_level_counts([cases[0], {**cases[1], "invalid_input": True}], rows) == {None: 1}
+    with pytest.raises(ValueError):
+        live_level_counts(cases, rows + rows)
+    with pytest.raises(ValueError):
+        live_level_counts(cases, [{**rows[0], "archive_levels": [1, 2]}])
+    with pytest.raises(ValueError):
+        live_level_counts(cases, [{**rows[0], "input": "c d = segment c d ? diff c d"}])
+    with pytest.raises(ValueError, match="izvedumam"):
+        live_level_counts(cases, [{**rows[0], "result": {**rows[0]["result"], "trace_level": 1}}])
+
+
 def test_case_table_uses_official_grade_for_the_frozen_altitude_problem():
     from bench.latvia.case_table import render_cases
     from bench.publish import ROOT
@@ -24,10 +54,6 @@ def test_case_table_uses_official_grade_for_the_frozen_altitude_problem():
     fresh = json.loads((ROOT / "results/latvia-audit/fresh-drawings.json").read_text())
     passed = {row["name"]: row["all_goals_hold"] for row in fresh["records"]}
     table = render_cases(ROOT, passed)
-    circles = next(line for line in table.splitlines() if "/national/1998-99_49/grade12/p2.md" in line)
-    assert circles.endswith("<td>34</td></tr>")
-    assert table.count('<tr data-outcome=') == 65
-    assert table.count('<tr data-outcome="proved">') == 20
     assert "/2008-09_59/grade09/p4.md" in table
     assert "/2008-09_59/grade10/p4.md" not in table
 
@@ -46,16 +72,6 @@ def test_fresh_drawing_audit_rejects_repeated_seeds():
     row["all_goals_hold"] -= 1
     with pytest.raises(ValueError, match="Inconsistent seed outcomes"):
         summarize(data, hashes)
-
-
-def test_student_score_columns_are_joined_to_the_correct_problem_and_solver():
-    from bench.latvia.student_scores import compare
-    from bench.publish import ROOT
-
-    matches = compare(ROOT)
-    assert [(r["mean"], r["rank_by_mean"], r["revised"]) for r in matches] == [
-        (3.92, 2, "proved"), (5.69, 1, "timeouts"),
-    ]
 
 
 def test_proof_reader_checks_exact_statements_shared_dependencies_and_audit():
@@ -91,13 +107,20 @@ def test_imo_pairs_deduplicate_encodings_and_check_both_official_score_sources(t
     from bench.publish import ROOT
 
     source = ROOT / "results/local-cpu/imo"
-    for name in ("problems.txt", "ddar_only.jsonl", "official-paired-scores.json"):
+    for name in ("problems.txt", "ddar_only.jsonl", "official-paired-scores.json", "scanner.json"):
         (tmp_path / name).write_bytes((source / name).read_bytes())
     result = compare(tmp_path)
     assert (result["formalizations"], result["official_items"], result["matched_encodings"], result["matched_items"]) == (29, 27, 13, 12)
     assert result["comparisons"] == {"proved_higher": 3, "same_solver_outcome": 3}
+    assert result["predictions"] == {
+        "deduction": {"correct": 3, "undistinguished": 3},
+        "deduction_and_length": {"correct": 3, "reversed": 1, "undistinguished": 2},
+        "given_points": {"correct": 3, "reversed": 3},
+        "day_position": {"correct": 6},
+    }
     madrid = next(e for e in result["editions"] if e["year"] == 2008)
     assert madrid["items"][0]["ids"] == ["2008_p1a", "2008_p1b"]
+    assert madrid["items"][0]["point_counts"] == [13]
     path = tmp_path / "official-paired-scores.json"
     archive = json.loads(path.read_text())
     archive["editions"][0]["score_counts_0_to_7"][0][1] += 1

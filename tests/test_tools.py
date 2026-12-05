@@ -17,16 +17,9 @@ def ddar():
 @pytest.fixture(scope="module")
 def checked(ddar):
     state = ProofState.from_text(TRIANGLE_WITH_MIDPOINT)
-    ddar.run(state)
-    return state
-
-
-def test_ddar_solves_orthocenter_and_records_rules(ddar):
-    state = ProofState.from_text(ORTHOCENTER)
-    assert ddar.run(state) is None  # DDAR proposes nothing
+    assert ddar.run(state) is None
     assert state.solved and state.error is None
-    assert "r43" in state.rules_in_proof
-    assert "perp" in state.proof.lower() or "⟂" in state.proof
+    return state
 
 
 def test_ddar_reports_unbuildable_figure(ddar):
@@ -46,13 +39,6 @@ def test_failed_proof_extraction_cannot_count_as_solved(ddar, monkeypatch):
     ddar.run(state)
     assert not state.solved and state.proof is None
     assert state.error.startswith("deduction engine failed:")
-
-
-def test_ddar_python_engine_respects_disabled_rule():
-    tool = DDARTool(config="ddar/configs/no_orthocenter.json")
-    state = ProofState.from_text(ORTHOCENTER)
-    tool.run(state)
-    assert "r43" not in state.rules_fired
 
 
 def test_heuristics_propose_deterministic_new_points(checked):

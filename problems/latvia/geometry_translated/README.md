@@ -2,7 +2,7 @@
 
 The [status register](status.csv) records 80 candidates. The automatic checks accepted 57. Recorded Claude decisions accepted eight more and rejected five. Ten candidates await decisions, and the independent human audit remains open. The [frozen scan](../../../results/latvia-domains/) evaluated the 65 accepted contest entries across all 18 configurations. [Review records](REVIEW.md)
 
-The [guided human review](../../../docs/human_review.md) covers the pilot, pending decisions and independent audit. It saves the reviewer's judgments in a separate draft.
+The [guided human review](../../../docs/translation_guide.md#avota-parbaude) covers the pilot, pending decisions and independent audit. It saves the reviewer's judgments in a separate draft.
 
 Each translation goes at the same path as its problem in `../geometry/`, with
 `.txt` in place of `.md`:

@@ -1,12 +1,15 @@
-"""Replay printed midpoint and circumradius deductions against the submitted figure."""
+"""Replay supported geometric steps and exact constant-length ratios from their cited premises."""
 
 import re
+from collections import defaultdict
 from fractions import Fraction
+
+from bench.latvia.ar_audit import parse_appendix
 
 
 PRINTED_POINT = re.compile(r"[A-Z](?:_[a-z_]|[₀-₉])*")
 REFERENCE = re.compile(r"(.+?) \[([A-Z]*[0-9]+)\]")
-STEP = re.compile(r"(\d+)\.\s*\|\s*(.+?) =\((r\d+) [^()]+\)> (.+)")
+STEP = re.compile(r"(\d+)\.\s*\|\s*(.+?) =\((r\d+ (?:[^()\r\n]|\([^()\r\n]*\))+|AR Deduction)\)> (.+)")
 
 
 def printed(name):
@@ -14,18 +17,51 @@ def printed(name):
     return name[0].upper() + "".join(subscripts[int(c)] if c.isdigit() else "_" + c for c in name[1:])
 
 
-def replay(problem, proof, allowed_rules):
+def ratio_follows(premises, goal):
+    """Prove a single equality of lengths up to a positive rational multiple."""
+    if goal[0] != "length" or not premises or any(row[0] != "length" for row in premises):
+        return False
+    _, left, right, expected = goal
+    links = defaultdict(list)
+    for _, first, second, ratio in premises:
+        if ratio <= 0 or first[0] == first[1] or second[0] == second[1]:
+            return False
+        # A ratio states first = ratio * second. Store distances from the left
+        # segment as exact quotients, in both directions.
+        links[first].append((second, ratio))
+        links[second].append((first, 1 / ratio))
+    if left not in links or right not in links:
+        return False
+    scale = {left: Fraction(1)}
+    pending = [left]
+    while pending:
+        current = pending.pop()
+        for other, factor in links[current]:
+            value = scale[current] * factor
+            if other in scale:
+                if scale[other] != value:
+                    return False
+            else:
+                scale[other] = value
+                pending.append(other)
+    return scale.get(right) == expected
+
+
+def replay(problem, proof, allowed_rules, *, ratio_algebra=False):
     """Return checked numbered steps or the first limit of this replay language."""
     givens, point_names = set(), {}
     setup, goal = problem.split(" ? ")
     for clause in setup.split("; "):
         names, rhs = clause.split(" = ")
         point_names.update((printed(n), n) for n in names.split())
-        call = rhs.split()
-        if call[0] == "circle" and len(call) == 5:
-            givens.add(("circle", call[1], tuple(sorted(call[2:]))))
-        if call[0] == "midpoint" and len(call) == 4:
-            givens.add(("midp", call[1], tuple(sorted(call[2:]))))
+        for expression in rhs.split(", "):
+            call = expression.split()
+            if call[0] == "circle" and len(call) == 5:
+                givens.add(("circle", call[1], tuple(sorted(call[2:]))))
+            if call[0] == "midpoint" and len(call) == 4:
+                givens.add(("midp", call[1], tuple(sorted(call[2:]))))
+            if call[0] == "on_line" and len(call) == 4:
+                givens.add(("coll", tuple(sorted(call[1:]))))
 
     def points(token, count):
         names = PRINTED_POINT.findall(token)
@@ -45,20 +81,41 @@ def replay(problem, proof, allowed_rules):
         if " is the midpoint of " in value:
             name, side = value.split(" is the midpoint of ")
             return "midp", point_names[name], points(side, 2)
+        if value.endswith(" are collinear"):
+            names = value.removesuffix(" are collinear").split(", ")
+            if len(names) != 3 or len(set(names)) != 3:
+                raise ValueError("Expected three distinct points")
+            return "coll", tuple(sorted(point_names[name] for name in names))
         left, right = value.split(" = ")
         if ":" in left:
             a, b = left.split(":")
             return proportion(points(a, 2), points(b, 2), Fraction(right))
         return proportion(points(left, 2), points(right, 2), Fraction(1))
 
-    def follows(rule, premise, conclusion):
-        if rule not in allowed_rules or conclusion[0] != "length":
+    def follows(rule, premises, conclusion):
+        if rule not in allowed_rules:
+            return False
+        if rule == "r54" and conclusion[0] == "midp" and len(premises) == 2:
+            _, center, vertices = conclusion
+            halves = sorted(tuple(sorted((center, vertex))) for vertex in vertices)
+            return (("coll", tuple(sorted((center, *vertices)))) in premises and
+                    ("length", *halves, Fraction(1)) in premises)
+        if len(premises) != 1:
+            return False
+        premise, = premises
+        if rule == "r56" and premise[0] == "midp":
+            _, center, vertices = premise
+            return conclusion == ("coll", tuple(sorted((center, *vertices))))
+        if conclusion[0] != "length" or premise[0] not in ("circle", "midp"):
             return False
         _, left, right, scale = conclusion
         kind, center, vertices = premise
         if rule == "r72" and kind == "circle":
             radii = [tuple(sorted((center, p))) for p in vertices]
             return left != right and left in radii and right in radii and scale == 1
+        if rule == "r55" and kind == "midp":
+            halves = {tuple(sorted((center, p))) for p in vertices}
+            return left != right and {left, right} == halves and scale == 1
         if rule == "r51" and kind == "midp":
             lengths = {tuple(sorted((center, p))): 1 for p in vertices}
             lengths[vertices] = 2
@@ -75,14 +132,19 @@ def replay(problem, proof, allowed_rules):
             target = proportion(tuple(sorted(args[:2])), tuple(sorted(args[2:])), Fraction(1))
         elif op == "midp":
             target = ("midp", args[0], tuple(sorted(args[1:])))
+        elif op == "coll":
+            target = ("coll", tuple(sorted(args)))
         else:
-            return pending("Step replay currently supports length and midpoint goals.")
+            return pending("Step replay currently supports length, midpoint and collinearity goals.")
         known, steps = {}, []
         assumptions, rest = proof.split("## Assumptions:", 1)[1].split("# Goals", 1)
         goals, proof_text = rest.split("# Proof:", 1)
         body, appendix = proof_text.split("# Appendix: AR deductions:", 1)
-        if appendix.strip() != "End of proof.":
-            return pending("The transcript includes an algebra appendix outside the current rule replay.")
+        algebra = {entry["step"]: entry for entry in parse_appendix(appendix, "live")}
+        lines = [line.strip() for line in appendix.splitlines() if line.strip()]
+        expected_lines = 1 + sum(2 + len(entry["premises"]) for entry in algebra.values())
+        if not lines or lines[-1] != "End of proof." or len(lines) != expected_lines:
+            return pending("The algebra appendix contains unrecognized text.")
         for line in assumptions.strip().splitlines():
             ref, text = line.split(" : ", 1)
             if not re.fullmatch(r"\[C\d+\]", ref) or ref[1:-1] in known:
@@ -95,20 +157,35 @@ def replay(problem, proof, allowed_rules):
             match = STEP.fullmatch(line.strip())
             if not match:
                 return pending("A numbered inference is outside the midpoint and circumradius rule replay.")
-            number, cite, rule, conclusion = match.groups()
-            source = REFERENCE.fullmatch(cite)
+            number, cite, label, conclusion = match.groups()
             output = REFERENCE.fullmatch(conclusion)
-            if not source or not output:
+            sources = [REFERENCE.fullmatch(item) for item in re.split(r"(?<=\]), ", cite)]
+            if not output or not all(sources):
                 return pending("A proof step has unsupported premises or references.")
-            premise, source_id = source.groups()
             statement, target_id = output.groups()
             parsed = fact(statement)
-            if (source_id not in known or known[source_id] != fact(premise) or target_id in known or
-                    (rule == "r51") != (":" in statement) or
-                    target_id != str(int(number)) or not follows(rule, known[source_id], parsed)):
-                return pending("A proof step did not follow from its cited premise under the selected rules.")
-            steps.append({"step": int(number), "rule": rule, "premise": source_id, "conclusion": statement})
+            ids = [source[2] for source in sources]
+            texts = [source[1] for source in sources]
+            if (target_id in known or target_id != str(int(number)) or
+                    any(key not in known or known[key] != fact(text) for key, text in zip(ids, texts))):
+                return pending("A proof step cites a missing or different fact.")
+            if label == "AR Deduction":
+                entry = algebra.pop(int(number), None)
+                if (not ratio_algebra or not entry or entry["kind"] != "Ratio" or entry["goal"] != statement
+                        or sorted(entry["premises"]) != sorted(texts)
+                        or not ratio_follows([known[key] for key in ids], parsed)):
+                    return pending("The cited length relations do not establish this ratio step in the selected mode.")
+                step = {"rule": "AR:ratio", "premises": ids}
+            else:
+                rule = label.partition(" ")[0]
+                if ((rule == "r51") != (":" in statement)
+                        or not follows(rule, [known[key] for key in ids], parsed)):
+                    return pending("A proof step did not follow from its cited premise under the selected rules.")
+                step = {"rule": rule, **({"premise": ids[0]} if len(ids) == 1 else {"premises": ids})}
+            steps.append({"step": int(number), **step, "conclusion": statement})
             known[target_id] = parsed
+        if algebra:
+            return pending("An algebra appendix entry has no matching numbered step.")
         printed_goal, ref = goals.strip().split(" : Proved ")
         if (not re.fullmatch(r"\[(?:C)?\d+\]", ref) or known.get(ref[1:-1]) != target or
                 fact(printed_goal) != target):

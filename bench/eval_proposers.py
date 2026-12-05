@@ -52,6 +52,15 @@ def canon(preds: str) -> frozenset[str]:
     return frozenset(out)
 
 
+def construction(text):
+    """Keep the point name, predicate multiplicity and each argument position."""
+    point, sep, body = text.partition(":")
+    predicates = normalize_preds(body)
+    if sep and point.strip() and predicates:
+        return point.strip(), tuple(sorted(p.strip() for p in predicates.split(",")))
+    return None
+
+
 def problems(n: int) -> list[tuple[str, str, str]]:
     """(problem text, new point, reference predicates of the first aux point)."""
     out = []

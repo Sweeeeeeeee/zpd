@@ -1,0 +1,1236 @@
+{
+  "experiment": "GenesisGeo validācijas prognožu atkārtojums",
+  "evaluation_settings": {
+    "repo_head_at_launch": "85ae47f09496f32bd07ed650fcdeca505ac2e3ac",
+    "python": "3.12.1",
+    "torch": "2.15.0+cpu",
+    "device": "cpu",
+    "threads_per_worker": 2,
+    "seed": 0,
+    "python_hash_seed": 0,
+    "beam_width": 4,
+    "generated_token_limit": 64,
+    "evaluation_rows": 1992,
+    "first_previously_reported_rows": 200,
+    "new_validation_slice": [
+      201,
+      1992
+    ],
+    "row_index_base": 0,
+    "pilot_rows_each": 32
+  },
+  "fixed_plan": "# Geo-LM kontrolpunktu atkārtotās pārbaudes plāns\n\nFiksēts pirms jaunām prognozēm. Pārbauda piecus arhivētos kontrolpunktus, apmācību un ģeometrijas risinātāju nepalaižot. Ievade ir tieši arhivētā GenesisGeo validācijas kopa. Tajā ir 1 992 rindas. Tās pašas rindas bija pieejamas modeļu izvēlei pēc zuduma, tādēļ šis darbs vērtē validācijas kopu, arī tās iepriekš prognožu pārbaudē neizmantoto daļu.\n\n1. Ar standarta projekta vērtētāju atkārto visu 1 992 rindu zuduma mērījumu pieciem modeļiem. Fiksē konteksta garuma dēļ atmestos piemērus, mērķa tokenus, modeli, soļus un pieejamo apmācības stāvokli. Atsevišķi pārbauda apmācības žurnālus un mācīšanās ātrumu pret arhivētajiem iestatījumiem un tā laika atjauninājuma formulu. Ilgumu no caurlaidības rādītāja sauc par rekonstrukciju.\n2. Visiem pieciem modeļiem no paša sākuma atkārto pirmās 200 prognožu rindas, izmantojot `bench/eval_proposers.py geolm`, četrus starus un līdz 64 jauniem tokeniem uz priekšlikuma ģenerēšanu. Atsevišķi vērtē stingro pirmā palīgpunkta sakritību pirmajā un jebkurā no četriem priekšlikumiem ar `bench.publish.strict_hits` un `score`. Tukšas atsauces paliek saucējā. Fiksē sēklas 0, CPU un divus apstrādes pavedienus. Ja atšķiras agrākie un jaunie priekšlikumi, vispirms pārbauda arhīvu, ievadi un modeļa kontrolsummas un iegūst papildu salīdzinājumu ar agrākajiem pavedienu iestatījumiem. Atsauces rezultātus nepārraksta.\n3. Pirms paplašināšanas izmēra pirmo 32 vienādu rindu prognozēšanas laiku katram modelim. Šīs prognozes patur kā daļu no atkārtotās pārbaudes, jo mērījums izmanto tos pašus iestatījumus un tās pašas rindas. Izpildes apjomu var atsākt no esošā rezultātu faila. Izpildes apjomu izvēlas tikai pēc prognozēšanas ilguma: ja pilnas piecu modeļu pārbaudes projekcija nepārsniedz aptuveni 95 minūtes, paplašina uz visām 1 992 rindām visiem pieciem modeļiem. Citādi vispirms pabeidz pilnu abu small kontrolpunktu salīdzinājumu, bet visu piecu modeļu atkārtojums aptver vismaz pirmās 200 rindas. Ja pilns small pāris neiekļautos atlikušajā laikā, izmanto vienu iepriekš nejauši noteiktu rindu izlasi no 201.–1 992. rindas. Šīs rindas kārto pēc SHA-256 no virknes `zpd-r5-0:<vienā bāzē numurēta rinda>`, un kopīgo izlases apjomu nosaka pēc laika, pirms apskatīti papilddaļas rezultāti. Faktisko izvēli pieraksta atsevišķi.\n4. Galvenais jaunais salīdzinājums ir small pie 6 300 un 20 000 soļiem vienās papildu validācijas rindās ārpus jau publicētajām pirmajām 200. Abiem precizitātes rādītājiem norāda, cik rindās sakrita abi kontrolpunkti, tikai agrākais, tikai vēlākais vai neviens. Atsevišķi uzrāda pirmās 200 un visu palaisto rindu kopu. Kā jutīguma pārbaudi izslēdz validācijas rindas, kuru normalizētais sākuma figūras pieraksts pārklājas ar apmācības datiem pēc `datagen.audit_genesisgeo_split.example_keys` principa. Secinājumi ir aprakstoši. Šī pārbaude nemēra pierādījumu skaitu, neaptver vēlākai skenera pārbaudei rezervētās uzdevumu grupas un nedod neatkarīgu apliecinājumu vispārināšanai.\n",
+  "chosen_extent": "# Izvēlētais pārbaudes apjoms\n\nKatram kontrolpunktam izmērīja vienas un tās pašas pirmās 32 rindas. Prognožu laiku summa bija 2,59 s (`mini`), 3,38 s (`mini_long`), 10,44 s (`mid`), 21,31 s (`small` 6 300) un 24,53 s (`small` 20 000). Vienkāršā projekcija 62,25 × 1 992 / 32 ir aptuveni 65 minūtes tīras prognozēšanas visiem modeļiem, papildus failu un svaru sagatavošanas laiks. Saskaņā ar sākotnējo plānu lieto visas 1 992 rindas visiem pieciem kontrolpunktiem. Vispirms visiem pabeidz atkārtojumu līdz 200. rindai, tad līdz pilnam apjomam vispirms pabeidz abus `small` kontrolpunktus. Apjoma izvēli veica pēc laika un pirms jauno palīgpunktu precizitātes kopsavilkuma lasīšanas.\n2026-12-03T20:49:57Z\n\nPēc piesaistes pirmie atkārtojumi kļuva lēnāki. Pirms paplašinājuma izvērtēšanas pabeidz visus piecus 200 rindu atkārtojumus, pēc tam abus small paplašinājumus izpilda paralēli ar diviem pavedieniem katram uz fiziski atšķirīgiem CPU pāriem 0/4 un 6/8. Rindu apjoms un modeļa iestatījumi small pārbaudē paliek tie paši. Pārējos trīs kontrolpunktus līdz pilnajam apjomam izpilda, ja to ļauj aktualizētais laika novērtējums.\n\nPēc palaišanas pārtraukuma small 6 300 paplašinājums sākts pēc sava pabeigtā 200 rindu atkārtojuma, kamēr small 20 000 turpināja savu atkārtojumu citā CPU pārī. Šī ir izpildes secības izmaiņa. Izlase, vērtēšanas kritēriji un modeļi nav mainīti. Rindas atsāk no saglabātā prefiksa, sadalot izpildi īsākos posmos pēc SIGTERM.\n\nPapildu jutīguma pārbaudē visā kopā salīdzina pirmā un kāda no četriem piedāvājumiem sakritību pēc 15 pilnīgi sakrītošo normalizēto apmācības piemēru izņemšanas. Pamatmērījumu saglabā ar saucēju 1 992. Šo jutīguma pārbaudi pievienoja pirms paplašinātā salīdzinājuma prognožu vērtēšanas.\n",
+  "run_events_utc": [
+    [
+      "2026-12-03T20:47:59Z",
+      "mini",
+      "32",
+      "sākums"
+    ],
+    [
+      "2026-12-03T20:48:04Z",
+      "mini",
+      "32",
+      "beigas"
+    ],
+    [
+      "2026-12-03T20:48:04Z",
+      "mini_long",
+      "32",
+      "sākums"
+    ],
+    [
+      "2026-12-03T20:48:09Z",
+      "mini_long",
+      "32",
+      "beigas"
+    ],
+    [
+      "2026-12-03T20:48:09Z",
+      "mid",
+      "32",
+      "sākums"
+    ],
+    [
+      "2026-12-03T20:48:22Z",
+      "mid",
+      "32",
+      "beigas"
+    ],
+    [
+      "2026-12-03T20:48:22Z",
+      "small-6300",
+      "32",
+      "sākums"
+    ],
+    [
+      "2026-12-03T20:48:45Z",
+      "small-6300",
+      "32",
+      "beigas"
+    ],
+    [
+      "2026-12-03T20:48:45Z",
+      "small-final",
+      "32",
+      "sākums"
+    ],
+    [
+      "2026-12-03T20:49:12Z",
+      "small-final",
+      "32",
+      "beigas"
+    ],
+    [
+      "2026-12-03T20:55:45Z",
+      "mini",
+      "200",
+      "sākums"
+    ],
+    [
+      "2026-12-03T20:56:38Z",
+      "mini",
+      "200",
+      "beigas"
+    ],
+    [
+      "2026-12-03T20:56:38Z",
+      "mini_long",
+      "200",
+      "sākums"
+    ],
+    [
+      "2026-12-03T20:57:38Z",
+      "mini_long",
+      "200",
+      "beigas"
+    ],
+    [
+      "2026-12-03T20:57:38Z",
+      "mid",
+      "200",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:00:06Z",
+      "mid",
+      "200",
+      "beigas"
+    ],
+    [
+      "2026-12-03T21:00:06Z",
+      "small-6300",
+      "200",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:06:11Z",
+      "small-6300",
+      "200",
+      "pārtraukums: SIGTERM pēc 189 rindām, atsāk no saglabātā prefiksa"
+    ],
+    [
+      "2026-12-03T21:06:11Z",
+      "small-6300",
+      "200",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:06:11Z",
+      "small-final",
+      "200",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:06:37Z",
+      "small-6300",
+      "200",
+      "beigas"
+    ],
+    [
+      "2026-12-03T21:06:58Z",
+      "small-6300",
+      "460",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:12:54Z",
+      "small-final",
+      "200",
+      "beigas"
+    ],
+    [
+      "2026-12-03T21:12:54Z",
+      "small-final",
+      "400",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:16:36Z",
+      "small-6300",
+      "460",
+      "beigas"
+    ],
+    [
+      "2026-12-03T21:16:36Z",
+      "small-6300",
+      "720",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:20:14Z",
+      "small-6300",
+      "720",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:21:44Z",
+      "small-final",
+      "400",
+      "beigas"
+    ],
+    [
+      "2026-12-03T21:21:44Z",
+      "small-final",
+      "600",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:26:24Z",
+      "small-6300",
+      "720",
+      "beigas"
+    ],
+    [
+      "2026-12-03T21:26:24Z",
+      "small-6300",
+      "980",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:29:57Z",
+      "small-final",
+      "600",
+      "beigas"
+    ],
+    [
+      "2026-12-03T21:29:57Z",
+      "small-final",
+      "800",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:35:58Z",
+      "small-6300",
+      "980",
+      "beigas"
+    ],
+    [
+      "2026-12-03T21:35:58Z",
+      "small-6300",
+      "1240",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:38:47Z",
+      "small-final",
+      "800",
+      "beigas"
+    ],
+    [
+      "2026-12-03T21:38:47Z",
+      "small-final",
+      "1000",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:39:32Z",
+      "small-6300",
+      "1240",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:45:20Z",
+      "small-6300",
+      "1240",
+      "beigas"
+    ],
+    [
+      "2026-12-03T21:45:20Z",
+      "small-6300",
+      "1500",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:47:16Z",
+      "small-final",
+      "1000",
+      "beigas"
+    ],
+    [
+      "2026-12-03T21:47:21Z",
+      "small-final",
+      "1200",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:54:01Z",
+      "small-6300",
+      "1500",
+      "beigas"
+    ],
+    [
+      "2026-12-03T21:54:01Z",
+      "small-6300",
+      "1760",
+      "sākums"
+    ],
+    [
+      "2026-12-03T21:55:05Z",
+      "small-final",
+      "1200",
+      "beigas"
+    ],
+    [
+      "2026-12-03T21:55:05Z",
+      "small-final",
+      "1400",
+      "sākums"
+    ],
+    [
+      "2026-12-03T22:02:29Z",
+      "small-6300",
+      "1760",
+      "beigas"
+    ],
+    [
+      "2026-12-03T22:02:29Z",
+      "small-6300",
+      "1992",
+      "sākums"
+    ],
+    [
+      "2026-12-03T22:02:52Z",
+      "small-final",
+      "1400",
+      "beigas"
+    ],
+    [
+      "2026-12-03T22:02:52Z",
+      "small-final",
+      "1600",
+      "sākums"
+    ],
+    [
+      "2026-12-03T22:10:18Z",
+      "small-6300",
+      "1992",
+      "beigas"
+    ],
+    [
+      "2026-12-03T22:10:26Z",
+      "small-final",
+      "1600",
+      "beigas"
+    ],
+    [
+      "2026-12-03T22:10:26Z",
+      "small-final",
+      "1800",
+      "sākums"
+    ],
+    [
+      "2026-12-03T22:16:23Z",
+      "small-final",
+      "1800",
+      "beigas"
+    ],
+    [
+      "2026-12-03T22:16:23Z",
+      "small-final",
+      "1992",
+      "sākums"
+    ],
+    [
+      "2026-12-03T22:22:26Z",
+      "small-final",
+      "1992",
+      "beigas"
+    ]
+  ],
+  "inputs_sha256": {
+    "data/genesisgeo/train.txt.gz": "5bbcb8261b411012c157f57e2c3edaabb75085a8ff1ac4352aeee92579a8845c",
+    "data/genesisgeo/val.txt.gz": "1462e23b95c5151480b978b42bf77cfa81d44f5c3e36c3841a7e637f0ee12b3a",
+    "data/genesisgeo/val.txt": "cec70419113e8af86572aeb92d05a239af7a932a260c417310f7997b17ad773a",
+    "geo-lm/runs/mini/best.pt": "ebf50dd9319b98b2d888575ec5e0cd1d849452bae7206d0ce91b69d1dd1e6929",
+    "geo-lm/runs/mini_long/best.pt": "a601fa9e5ae4b9ca4620f12383c5ede4400733e5d11da57bdcb8dab31adb4524",
+    "geo-lm/runs/mid/best.pt": "5a03d8ecb072f3188a28af284515f55f556d639ec03ff818789c3b3c271678de",
+    "geo-lm/runs/small/step-6300.pt": "318b5bbe52418822ed1ef0f9c63a47639bf528bda8277c0337b95eb140761ef7",
+    "geo-lm/runs/small/final-best.pt": "069beee5488cb0fb876121248f4de2f51811f24e39e6d7ca9579621a8afdd089",
+    "geo-lm/geo_lm/__init__.py": "304b6f56fa7ecaa9b73ee491c9431360ff6857d1d56d9715c2fa87a1f8515004",
+    "geo-lm/geo_lm/checkpoint.py": "d6c4c820059f05b87b31ed800ec33981565cea0e57b98c787b701f3dda598ed3",
+    "geo-lm/geo_lm/config.py": "2b8b730a87a98f96cfd1613506d27d0d32e9a726810d19a74109a8cf5f6385da",
+    "geo-lm/geo_lm/model.py": "76c4a982790265ee5d9554d08d5f6dba2af5a75769b6eb3917a9036bde0371ca",
+    "geo-lm/geo_lm/tokenizer.py": "f5406077389356667e2dbfb8a2747c9420024e1cc7711f84bec1aa141d9e1c72",
+    "geo-lm/geo_lm/train.py": "535d33594b48908e3017dbe593f82cd97fc0978059933b472031910291562d8b",
+    "bench/eval_proposers.py": "6a99b47dc292747f00945977c34cacf869fa893bd3f5bd42033d23aa219987ac",
+    "bench/jsonl.py": "5293d2302e292c7db2c464acb645bdd93c2a0ffa59e382c828aace75e77a8b0e",
+    "bench/publish.py": "e9ddd67e2c54bbabee9f98c7b9197684254a32b751ef060d7baa6efa77c27339",
+    "pipeline/translate.py": "329593988d2413aa245c87f83b7231107c3c7405e9f3d42711c04c9b081626ed",
+    "pipeline/hf_tool.py": "07f2e637659e40ad3b587b39ab43a714ce7212e8a107717f7363f3b5dc47f63b",
+    "datagen/audit_genesisgeo_split.py": "b226c63ba28023650e575e8c004e9928cb42c298a118681fd7096a6068c03f85",
+    "results/transformer/mini_train_log.jsonl": "ec8aeacbf1cb815415fdfa568c97c4fd75b495c37bc7dc337e69d8963752838d",
+    "results/transformer/mini_long_train_log.jsonl": "f3218b946c8e0c81e31c6b49bd6e083d6be5745d40836ff80d3b9c67042999ac",
+    "results/transformer/mid_train_log.jsonl": "85bddaaf45bf60c252c95360b5b8f12d48e1454e0090cddb70b8441cc641b004",
+    "results/local-cpu/small-training.jsonl": "16c86128170832cb9aba49a41c469ab46e9784fa7adf1c376eb731848ab2d350",
+    "results/local-cpu/small-final.json": "79e6e6d0fc3859a91be34e200c551f8ff22b94366ae6a92b1247eb575bc7798d",
+    "results/proposers/local-cpu/mini.jsonl": "2692fc5f83bcba7a250536cf334822cec358497d3caae7e3b539a9828319d41d",
+    "results/proposers/local-cpu/mini_long.jsonl": "1d59f321015fb972c68653404d240eb9e4aa533a2ef606bd13e4717480fa8e96",
+    "results/proposers/local-cpu/mid.jsonl": "c298814ff98326b45cdc8cf09f5d42c96705c772e454334dd1bc074de684e840",
+    "results/proposers/local-cpu/small-6300.jsonl": "b3e3e94537bd79fb46b7e9363f68053102d6c955f6a53ee6b610aae89b654da2",
+    "results/proposers/local-cpu/small-final.jsonl": "7abedc0ff436aa6e847d3a3795b1c2a70d0286548c172001cf915e305b2546f5",
+    "geo-lm/runs/mini/config.json": "1f16e2edbc483f0b135a8ad2cef24eaf308df866fffddffafb7806dd23eeaf00",
+    "geo-lm/runs/mini_long/config.json": "0e83bf4d247f8dfd81e76a3c919bd698a17ef401400fdfa1fcdaebd15c851994",
+    "geo-lm/runs/mid/config.json": "a443a4124274c86a3d46b1c3720a0b8cba114f2b32b655283abb6e7a8a2a2578",
+    "geo-lm/configs/train_small.json": "5cbc0349d901f5f838f1cbfce27f48bc778edd3a6c9e676e8ffc7062650b0b11"
+  },
+  "changed_inputs_after_launch": {},
+  "prediction_metrics": {
+    "counts": {
+      "mini": 200,
+      "mini_long": 200,
+      "mid": 200,
+      "small-6300": 1992,
+      "small-final": 1992
+    },
+    "archived_vs_measured": {
+      "mini": {
+        "compared": 200,
+        "ordered_beams": [],
+        "strict_labels": [],
+        "syntactic_acceptance": [],
+        "archived_summary": {
+          "n": 200,
+          "top1": 15,
+          "top4": 57,
+          "relaxed": 57,
+          "empty": 13,
+          "seconds": 0.09
+        },
+        "replicated_summary": {
+          "n": 200,
+          "top1": 15,
+          "top4": 57,
+          "relaxed": 57,
+          "empty": 13,
+          "seconds": 0.26
+        }
+      },
+      "mini_long": {
+        "compared": 200,
+        "ordered_beams": [],
+        "strict_labels": [],
+        "syntactic_acceptance": [],
+        "archived_summary": {
+          "n": 200,
+          "top1": 81,
+          "top4": 125,
+          "relaxed": 130,
+          "empty": 13,
+          "seconds": 0.13
+        },
+        "replicated_summary": {
+          "n": 200,
+          "top1": 81,
+          "top4": 125,
+          "relaxed": 130,
+          "empty": 13,
+          "seconds": 0.29
+        }
+      },
+      "mid": {
+        "compared": 200,
+        "ordered_beams": [],
+        "strict_labels": [],
+        "syntactic_acceptance": [],
+        "archived_summary": {
+          "n": 200,
+          "top1": 99,
+          "top4": 129,
+          "relaxed": 136,
+          "empty": 13,
+          "seconds": 0.93
+        },
+        "replicated_summary": {
+          "n": 200,
+          "top1": 99,
+          "top4": 129,
+          "relaxed": 136,
+          "empty": 13,
+          "seconds": 0.72
+        }
+      },
+      "small-6300": {
+        "compared": 200,
+        "ordered_beams": [],
+        "strict_labels": [],
+        "syntactic_acceptance": [],
+        "archived_summary": {
+          "n": 200,
+          "top1": 92,
+          "top4": 137,
+          "relaxed": 140,
+          "empty": 13,
+          "seconds": 1.14
+        },
+        "replicated_summary": {
+          "n": 200,
+          "top1": 92,
+          "top4": 137,
+          "relaxed": 140,
+          "empty": 13,
+          "seconds": 1.42
+        }
+      },
+      "small-final": {
+        "compared": 200,
+        "ordered_beams": [],
+        "strict_labels": [],
+        "syntactic_acceptance": [],
+        "archived_summary": {
+          "n": 200,
+          "top1": 113,
+          "top4": 143,
+          "relaxed": 150,
+          "empty": 13,
+          "seconds": 0.63
+        },
+        "replicated_summary": {
+          "n": 200,
+          "top1": 113,
+          "top4": 143,
+          "relaxed": 150,
+          "empty": 13,
+          "seconds": 1.89
+        }
+      }
+    },
+    "first_200": {
+      "mini": {
+        "n": 200,
+        "top1": 15,
+        "top4": 57,
+        "relaxed": 57,
+        "empty": 13,
+        "seconds": 0.26
+      },
+      "mini_long": {
+        "n": 200,
+        "top1": 81,
+        "top4": 125,
+        "relaxed": 130,
+        "empty": 13,
+        "seconds": 0.29
+      },
+      "mid": {
+        "n": 200,
+        "top1": 99,
+        "top4": 129,
+        "relaxed": 136,
+        "empty": 13,
+        "seconds": 0.72
+      },
+      "small-6300": {
+        "n": 200,
+        "top1": 92,
+        "top4": 137,
+        "relaxed": 140,
+        "empty": 13,
+        "seconds": 1.42
+      },
+      "small-final": {
+        "n": 200,
+        "top1": 113,
+        "top4": 143,
+        "relaxed": 150,
+        "empty": 13,
+        "seconds": 1.89
+      }
+    },
+    "first_200_small_pair": {
+      "n": 200,
+      "top1": {
+        "both": 79,
+        "interim_only": 13,
+        "final_only": 34,
+        "neither": 74
+      },
+      "top4": {
+        "both": 123,
+        "interim_only": 14,
+        "final_only": 20,
+        "neither": 43
+      }
+    },
+    "train_overlap_normalized": {
+      "literal_figure": [],
+      "normalized_figure": [
+        66,
+        208,
+        236,
+        255,
+        262,
+        278,
+        393,
+        478,
+        505,
+        513,
+        729,
+        762,
+        774,
+        818,
+        851,
+        929,
+        1075,
+        1078,
+        1092,
+        1173,
+        1206,
+        1300,
+        1318,
+        1435,
+        1508,
+        1526,
+        1567,
+        1569,
+        1651,
+        1763,
+        1868
+      ],
+      "normalized_problem": [
+        66,
+        208,
+        236,
+        393,
+        478,
+        505,
+        513,
+        729,
+        762,
+        818,
+        929,
+        1078,
+        1206,
+        1300,
+        1435,
+        1508,
+        1567,
+        1651,
+        1763
+      ],
+      "normalized_target": [
+        66,
+        208,
+        236,
+        393,
+        478,
+        505,
+        513,
+        729,
+        762,
+        929,
+        1078,
+        1206,
+        1300,
+        1435,
+        1763
+      ]
+    },
+    "small_pair_full_validation": {
+      "n": 1992,
+      "top1": {
+        "both": 941,
+        "interim_only": 77,
+        "final_only": 374,
+        "neither": 600
+      },
+      "top4": {
+        "both": 1276,
+        "interim_only": 76,
+        "final_only": 289,
+        "neither": 351
+      }
+    },
+    "small_full_scores": {
+      "small-6300": {
+        "n": 1992,
+        "top1": 1018,
+        "top4": 1352,
+        "relaxed": 1385,
+        "empty": 80,
+        "seconds": 1.89
+      },
+      "small-final": {
+        "n": 1992,
+        "top1": 1315,
+        "top4": 1565,
+        "relaxed": 1618,
+        "empty": 80,
+        "seconds": 2.03
+      }
+    },
+    "small_full_without_complete_overlap_scores": {
+      "small-6300": {
+        "n": 1977,
+        "top1": 1005,
+        "top4": 1338,
+        "relaxed": 1371,
+        "empty": 80,
+        "seconds": 1.89
+      },
+      "small-final": {
+        "n": 1977,
+        "top1": 1300,
+        "top4": 1550,
+        "relaxed": 1603,
+        "empty": 80,
+        "seconds": 2.03
+      }
+    },
+    "small_full_without_complete_overlap_pair": {
+      "n": 1977,
+      "top1": {
+        "both": 928,
+        "interim_only": 77,
+        "final_only": 372,
+        "neither": 600
+      },
+      "top4": {
+        "both": 1262,
+        "interim_only": 76,
+        "final_only": 288,
+        "neither": 351
+      }
+    },
+    "small_pair_extension": {
+      "n": 1792,
+      "top1": {
+        "both": 862,
+        "interim_only": 64,
+        "final_only": 340,
+        "neither": 526
+      },
+      "top4": {
+        "both": 1153,
+        "interim_only": 62,
+        "final_only": 269,
+        "neither": 308
+      }
+    },
+    "small_pair_extension_without_overlap": {
+      "n": 1762,
+      "top1": {
+        "both": 841,
+        "interim_only": 64,
+        "final_only": 333,
+        "neither": 524
+      },
+      "top4": {
+        "both": 1126,
+        "interim_only": 62,
+        "final_only": 267,
+        "neither": 307
+      }
+    },
+    "small_extension_scores": {
+      "small-6300": {
+        "n": 1792,
+        "top1": 926,
+        "top4": 1215,
+        "relaxed": 1245,
+        "empty": 67,
+        "seconds": 1.94
+      },
+      "small-final": {
+        "n": 1792,
+        "top1": 1202,
+        "top4": 1422,
+        "relaxed": 1468,
+        "empty": 67,
+        "seconds": 2.04
+      }
+    }
+  },
+  "checkpoint_audit": {
+    "python": "3.12.1",
+    "torch": "2.15.0+cpu",
+    "verified_revisions": [
+      "b01ff64",
+      "b2506a4",
+      "e293871",
+      "HEAD"
+    ],
+    "logs": {
+      "mini": {
+        "max_steps": 1600,
+        "starts": [
+          0
+        ],
+        "lr_rows_verified": 64,
+        "observed_eval_every": 400,
+        "number_validation": 4,
+        "first_loss": 1.1706588039869543,
+        "penultimate_loss": 0.6569725039980184,
+        "last_loss": 0.5720885511073721,
+        "configured_eval_generate": 100,
+        "validation_contains_greedy_accuracy": true,
+        "configured_grad_clip": 1.0,
+        "initial_lr": 4e-05,
+        "peak_lr": 0.002,
+        "last_applied_lr": 0.00020000184862454116,
+        "lr_next_step_from_log": 0.0002,
+        "warmup": 50,
+        "absolute_train_loss_first": 2.755312919616699,
+        "absolute_train_loss_last": 0.48826780915260315,
+        "smoothed_train_loss_first": 4.224702834680567,
+        "smoothed_train_loss_last": 0.5580075616041085,
+        "exposure_reconstruction": {
+          "phases": [
+            {
+              "first_step": 0,
+              "last_logged_step": 1600,
+              "examples": 51200,
+              "target_tokens": 784914,
+              "seconds": 870.1240923404694,
+              "retained_examples": 51200,
+              "last_retained_step": 1600
+            }
+          ],
+          "logged_seconds_reconstructed": 870.1240923404694,
+          "retained_examples_reconstructed": 51200,
+          "step_6300": null
+        }
+      },
+      "mini_long": {
+        "max_steps": 9000,
+        "starts": [
+          0,
+          3000,
+          4500,
+          5000
+        ],
+        "lr_rows_verified": 186,
+        "observed_eval_every": 1500,
+        "number_validation": 6,
+        "first_loss": 0.758190942090404,
+        "penultimate_loss": 0.29194859190096256,
+        "last_loss": 0.27126917274086965,
+        "configured_eval_generate": 100,
+        "validation_contains_greedy_accuracy": true,
+        "configured_grad_clip": 1.0,
+        "initial_lr": 2e-05,
+        "peak_lr": 0.002,
+        "last_applied_lr": 0.00020000005607021757,
+        "lr_next_step_from_log": 0.0002,
+        "warmup": 100,
+        "absolute_train_loss_first": 2.3417482376098633,
+        "absolute_train_loss_last": 0.22837553918361664,
+        "smoothed_train_loss_first": 2.613868820322064,
+        "smoothed_train_loss_last": 0.26263042654814456,
+        "exposure_reconstruction": {
+          "phases": [
+            {
+              "first_step": 0,
+              "last_logged_step": 3200,
+              "examples": 102392,
+              "target_tokens": 1574001,
+              "seconds": 1739.2122673988342,
+              "retained_examples": 95992,
+              "last_retained_step": 3000
+            },
+            {
+              "first_step": 3000,
+              "last_logged_step": 4600,
+              "examples": 51200,
+              "target_tokens": 782941,
+              "seconds": 853.377857208252,
+              "retained_examples": 48000,
+              "last_retained_step": 4500
+            },
+            {
+              "first_step": 4500,
+              "last_logged_step": 5000,
+              "examples": 15992,
+              "target_tokens": 242245,
+              "seconds": 255.5061230659485,
+              "retained_examples": 15992,
+              "last_retained_step": 5000
+            },
+            {
+              "first_step": 5000,
+              "last_logged_step": 9000,
+              "examples": 127992,
+              "target_tokens": 1970214,
+              "seconds": 1909.0071005821228,
+              "retained_examples": 127992,
+              "last_retained_step": 9000
+            }
+          ],
+          "logged_seconds_reconstructed": 4757.1033482551575,
+          "retained_examples_reconstructed": 287976,
+          "step_6300": null
+        }
+      },
+      "mid": {
+        "max_steps": 9000,
+        "starts": [
+          0,
+          250,
+          250,
+          500,
+          600,
+          7700
+        ],
+        "lr_rows_verified": 186,
+        "observed_eval_every": 1500,
+        "number_validation": 6,
+        "first_loss": 0.6129969241087421,
+        "penultimate_loss": 0.2523032619707988,
+        "last_loss": 0.23500136728894686,
+        "configured_eval_generate": 50,
+        "validation_contains_greedy_accuracy": true,
+        "configured_grad_clip": 1.0,
+        "initial_lr": 1e-05,
+        "peak_lr": 0.001,
+        "last_applied_lr": 0.00010000002803510879,
+        "lr_next_step_from_log": 0.0001,
+        "warmup": 100,
+        "absolute_train_loss_first": 2.4563095569610596,
+        "absolute_train_loss_last": 0.1833835244178772,
+        "smoothed_train_loss_first": 2.8232397137414367,
+        "smoothed_train_loss_last": 0.19277679494662825
+      },
+      "small": {
+        "max_steps": 20000,
+        "starts": [
+          0
+        ],
+        "lr_rows_verified": 400,
+        "observed_eval_every": 500,
+        "number_validation": 40,
+        "first_loss": 0.9449838738755546,
+        "penultimate_loss": 0.15459996469855256,
+        "last_loss": 0.15242504788646788,
+        "configured_eval_generate": 200,
+        "validation_contains_greedy_accuracy": false,
+        "configured_grad_clip": 1.0,
+        "initial_lr": 1.4999999999999998e-06,
+        "peak_lr": 0.0003,
+        "last_applied_lr": 3.0000001699312058e-05,
+        "lr_next_step_from_log": 3e-05,
+        "warmup": 200,
+        "absolute_train_loss_first": 3.674736499786377,
+        "absolute_train_loss_last": 0.15026159584522247,
+        "smoothed_train_loss_first": 3.807581551627247,
+        "smoothed_train_loss_last": 0.13272243682016996,
+        "exposure_reconstruction": {
+          "phases": [
+            {
+              "first_step": 0,
+              "last_logged_step": 20000,
+              "examples": 639944,
+              "target_tokens": 9831116,
+              "seconds": 33638.42386983094,
+              "retained_examples": 639944,
+              "last_retained_step": 20000
+            }
+          ],
+          "logged_seconds_reconstructed": 33638.42386983094,
+          "retained_examples_reconstructed": 639944,
+          "step_6300": {
+            "first_step": 0,
+            "last_logged_step": 6300,
+            "examples": 201584,
+            "target_tokens": 3095969,
+            "seconds": 10169.480892767977
+          }
+        }
+      }
+    },
+    "models": {
+      "mini": {
+        "path": "geo-lm/runs/mini/best.pt",
+        "sha256": "ebf50dd9319b98b2d888575ec5e0cd1d849452bae7206d0ce91b69d1dd1e6929",
+        "step": 1600,
+        "parameter_count": 2066112,
+        "architecture": {
+          "vocab_size": 1024,
+          "context_length": 512,
+          "n_layer": 4,
+          "n_head": 4,
+          "n_embd": 192,
+          "dropout": 0.0,
+          "bias": false,
+          "tie_weights": true
+        },
+        "dtype": "float32",
+        "vocab_entries": 76,
+        "embedding_shape": [
+          1024,
+          192
+        ],
+        "position_embedding_shape": [
+          512,
+          192
+        ],
+        "head_shape": [
+          1024,
+          192
+        ],
+        "qkv_shape": [
+          576,
+          192
+        ],
+        "optimizer": [
+          {
+            "lr": 0.00020000184862454116,
+            "betas": [
+              0.9,
+              0.95
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.1,
+            "parameter_tensors": 18
+          },
+          {
+            "lr": 0.00020000184862454116,
+            "betas": [
+              0.9,
+              0.95
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "parameter_tensors": 9
+          }
+        ],
+        "moment_steps": 1600,
+        "archived_best_val_loss": 0.5720885511073721,
+        "old_resume_only": true,
+        "validation_loss": 0.5720882922556052,
+        "validation_examples": 1992,
+        "validation_target_tokens": 31017,
+        "num_threads": 2,
+        "loss_difference_during_audit": -2.5885176690998435e-07
+      },
+      "mini_long": {
+        "path": "geo-lm/runs/mini_long/best.pt",
+        "sha256": "a601fa9e5ae4b9ca4620f12383c5ede4400733e5d11da57bdcb8dab31adb4524",
+        "step": 9000,
+        "parameter_count": 2066112,
+        "architecture": {
+          "vocab_size": 1024,
+          "context_length": 512,
+          "n_layer": 4,
+          "n_head": 4,
+          "n_embd": 192,
+          "dropout": 0.0,
+          "bias": false,
+          "tie_weights": true
+        },
+        "dtype": "float32",
+        "vocab_entries": 76,
+        "embedding_shape": [
+          1024,
+          192
+        ],
+        "position_embedding_shape": [
+          512,
+          192
+        ],
+        "head_shape": [
+          1024,
+          192
+        ],
+        "qkv_shape": [
+          576,
+          192
+        ],
+        "optimizer": [
+          {
+            "lr": 0.00020000005607021757,
+            "betas": [
+              0.9,
+              0.95
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.1,
+            "parameter_tensors": 18
+          },
+          {
+            "lr": 0.00020000005607021757,
+            "betas": [
+              0.9,
+              0.95
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "parameter_tensors": 9
+          }
+        ],
+        "moment_steps": 9000,
+        "archived_best_val_loss": 0.27126917274086965,
+        "old_resume_only": true,
+        "validation_loss": 0.2712689294143284,
+        "validation_examples": 1992,
+        "validation_target_tokens": 31017,
+        "num_threads": 2,
+        "loss_difference_during_audit": -2.433265412493668e-07
+      },
+      "mid": {
+        "path": "geo-lm/runs/mid/best.pt",
+        "sha256": "5a03d8ecb072f3188a28af284515f55f556d639ec03ff818789c3b3c271678de",
+        "step": 9000,
+        "parameter_count": 5115136,
+        "architecture": {
+          "vocab_size": 1024,
+          "context_length": 512,
+          "n_layer": 6,
+          "n_head": 4,
+          "n_embd": 256,
+          "dropout": 0.0,
+          "bias": false,
+          "tie_weights": true
+        },
+        "dtype": "float32",
+        "vocab_entries": 76,
+        "embedding_shape": [
+          1024,
+          256
+        ],
+        "position_embedding_shape": [
+          512,
+          256
+        ],
+        "head_shape": [
+          1024,
+          256
+        ],
+        "qkv_shape": [
+          768,
+          256
+        ],
+        "optimizer": [
+          {
+            "lr": 0.00010000002803510879,
+            "betas": [
+              0.9,
+              0.95
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.1,
+            "parameter_tensors": 26
+          },
+          {
+            "lr": 0.00010000002803510879,
+            "betas": [
+              0.9,
+              0.95
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "parameter_tensors": 13
+          }
+        ],
+        "moment_steps": 9000,
+        "archived_best_val_loss": 0.23500136728894686,
+        "old_resume_only": true,
+        "validation_loss": 0.235001226151405,
+        "validation_examples": 1992,
+        "validation_target_tokens": 31017,
+        "num_threads": 2,
+        "loss_difference_during_audit": -1.411375418480798e-07
+      },
+      "small-6300": {
+        "path": "geo-lm/runs/small/step-6300.pt",
+        "sha256": "318b5bbe52418822ed1ef0f9c63a47639bf528bda8277c0337b95eb140761ef7",
+        "step": 6300,
+        "parameter_count": 11211648,
+        "architecture": {
+          "vocab_size": 1024,
+          "context_length": 512,
+          "n_layer": 6,
+          "n_head": 6,
+          "n_embd": 384,
+          "dropout": 0.1,
+          "bias": false,
+          "tie_weights": true
+        },
+        "dtype": "float32",
+        "vocab_entries": 76,
+        "embedding_shape": [
+          1024,
+          384
+        ],
+        "position_embedding_shape": [
+          512,
+          384
+        ],
+        "head_shape": [
+          1024,
+          384
+        ],
+        "qkv_shape": [
+          1152,
+          384
+        ],
+        "original_training_checkpoint_sha256": "ef53757299acc383f0e121cfd5f38b1bb6fc20ffef8c4eac492b058d35c32ebc",
+        "validation_loss": 0.26852010806720567,
+        "validation_examples": 1992,
+        "validation_target_tokens": 31017,
+        "num_threads": 2
+      },
+      "small-final": {
+        "path": "geo-lm/runs/small/final-best.pt",
+        "sha256": "069beee5488cb0fb876121248f4de2f51811f24e39e6d7ca9579621a8afdd089",
+        "step": 20000,
+        "parameter_count": 11211648,
+        "architecture": {
+          "vocab_size": 1024,
+          "context_length": 512,
+          "n_layer": 6,
+          "n_head": 6,
+          "n_embd": 384,
+          "dropout": 0.1,
+          "bias": false,
+          "tie_weights": true
+        },
+        "dtype": "float32",
+        "vocab_entries": 76,
+        "embedding_shape": [
+          1024,
+          384
+        ],
+        "position_embedding_shape": [
+          512,
+          384
+        ],
+        "head_shape": [
+          1024,
+          384
+        ],
+        "qkv_shape": [
+          1152,
+          384
+        ],
+        "original_training_checkpoint_sha256": "baddb194e940dc9ef6270305c8c4c26e36df1ada5c2c7845a49b9d8f6d1a31e7",
+        "validation_loss": 0.15242504788646788,
+        "validation_examples": 1992,
+        "validation_target_tokens": 31017,
+        "num_threads": 2,
+        "loss_difference_during_audit": 0.0
+      }
+    }
+  },
+  "prediction_archive_sha256": "eabb514be8a7ca2240ee5bd22cee155de18fc1e923daee8fa861d7e9dc85dcda"
+}

@@ -67,19 +67,6 @@ def test_completed_package_preserves_source_hashes_and_rejects_unpaired_records(
         finalize(old, new, output)
 
 
-def test_only_the_full_study_renders_the_final_table():
-    from bench.latvia.domain_results import complete_coverage
-
-    configs = {domain + ar + "-" + policy: {"baseline": {"proved": 1}, "retries": {}}
-               for domain in ("full", "circles", "no_similarity") for ar in ("", "_no_ar") for policy in POLICIES}
-    study = {"configurations": configs, "runs": 18, "problems": 1, "retried": 0, "proved_by_any": 1}
-    html, paragraph = complete_coverage(study, 1)
-    assert html.count('<tr><th scope="row">') == 18 and "Without similarity" in html
-    assert "18 mēģinājumi" in paragraph
-    with pytest.raises(ValueError, match="Incomplete"):
-        complete_coverage({**study, "runs": 17}, 1)
-
-
 @pytest.mark.parametrize("reason", ["time limit (60s)", "load limit (120s)", "memory limit (2048 MB)", "CPU limit (60s)"])
 def test_solver_limits_are_resource_outcomes(reason):
     from bench.latvia.finalize import category
@@ -144,7 +131,7 @@ def test_rule_removal_preserves_alternate_proofs_and_resource_outcomes():
 
 def test_final_policy_overlap_counts_each_id_once_and_distinguishes_added_points(tmp_path):
     from collections import Counter
-    from bench.latvia.completed_policies import RULES, analyze, render
+    from bench.latvia.completed_policies import RULES, analyze
     from bench.latvia.finalize import category
 
     names = {"a": "hash-a", "b": "hash-b", "c": "hash-c"}
@@ -167,7 +154,6 @@ def test_final_policy_overlap_counts_each_id_once_and_distinguishes_added_points
     group = report["no_similarity_no_ar"]
     assert group == {"deduction": ["a"], "any_policy": ["a","b","c"], "all_policies": [],
                      "beyond_deduction": ["b","c"], "with_added_point": ["c"], "combined_only": ["c"]}
-    assert render(report).count('<tr><th scope="row">') == 6
     summary["configurations"]["circles-deduction"]["baseline"]["proved"] += 1
     with pytest.raises(ValueError, match="Original outcomes"):
         analyze(tmp_path, summary, names)

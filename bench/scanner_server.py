@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import mimetypes
 import multiprocessing
 import os
 import sys
@@ -12,20 +13,53 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from ddar.domains import catalog
 
 PAGE = Path(__file__).resolve().parents[1] / "docs/results/index.html"
+ARTIFACTS = Path(__file__).resolve().parents[1] / "zpd_darbs"
+PDF_ROUTES = {
+    "/paper.pdf": ARTIFACTS / "darbs/zpd.pdf",
+    "/plakats.pdf": ARTIFACTS / "plakats/plakats.pdf",
+    "/slaidi.pdf": ARTIFACTS / "prezentacija/prezentacija.pdf",
+}
 POLICIES = ("deduction", "one_point")
 MAX_BODY = 32_768
 
 
-def _solve(construction, policy, domain, ar):
+def _solve(construction, policy, domain, ar, hosted):
     from bench.scanner_solver import scan_problem
 
-    return scan_problem(construction, policy, domain, ar)
+    from pipeline.solve import Budget
+
+    budget = Budget(time_s=12, load_s=20, cpu_s=15, memory_mb=240) if hosted else None
+    return scan_problem(construction, policy, domain, ar, budget=budget, reuse_imports=hosted)
 
 
-def worker_pool():
-    return ProcessPoolExecutor(max_workers=1, mp_context=multiprocessing.get_context("spawn"))
+def prepare_worker():
+    # Keep the symbolic libraries loaded once on the small public host. Each
+    # actual search still gets its own bounded child process.
+    import bench.latvia.exact_coordinates  # noqa: F401
+    import bench.scanner_solver  # noqa: F401
+    import ddar.runner  # noqa: F401
+    import newclid.jgex.problem_builder  # noqa: F401
+    import newclid.proof_data  # noqa: F401
+    import pipeline.search  # noqa: F401
+
+    print(f"Ģeometrijas bibliotēkas ielādētas. Darba procesa pavedieni: {len(os.listdir('/proc/self/task'))}.", flush=True)
+    return True
+
+
+def start_worker(server):
+    server.executor = ProcessPoolExecutor(max_workers=1, mp_context=multiprocessing.get_context("spawn"))
+    server.warmup = server.executor.submit(prepare_worker) if server.api_only else None
+
+
+def service_state(server):
+    if server.warmup is None:
+        return "ready"
+    if not server.warmup.done():
+        return "warming"
+    return "ready" if server.warmup.exception() is None and server.warmup.result() else "unavailable"
 
 
 class ScannerHandler(BaseHTTPRequestHandler):
@@ -57,7 +91,7 @@ class ScannerHandler(BaseHTTPRequestHandler):
             allowed.update(("127.0.0.1", "localhost"))
         origin = self.headers.get("Origin")
         if host not in allowed or (origin is not None and origin != "http://" + host):
-            self.json_reply(HTTPStatus.FORBIDDEN, {"error": "Open the scanner on its local address."})
+            self.json_reply(HTTPStatus.FORBIDDEN, {"error": "Atver skeneri tā vietējā adresē."})
             return False
         return True
 
@@ -65,12 +99,35 @@ class ScannerHandler(BaseHTTPRequestHandler):
         if not self.local_request():
             return
         path = self.path.partition("?")[0]
+        if self.server.api_only and path == "/ready":
+            state = service_state(self.server)
+            self.json_reply(HTTPStatus.OK if state == "ready" else HTTPStatus.SERVICE_UNAVAILABLE, {"state": state})
+            return
+        if self.server.api_only and path != "/api/scanner-info":
+            self.json_reply(HTTPStatus.NOT_FOUND, {"error": "Šāda adrese nav atrasta."})
+            return
         if path in ("/", "/index.html", "/docs/results/index.html"):
             self.reply(HTTPStatus.OK, PAGE.read_bytes(), "text/html; charset=utf-8")
+        elif path in PDF_ROUTES and PDF_ROUTES[path].is_file():
+            self.reply(HTTPStatus.OK, PDF_ROUTES[path].read_bytes(), "application/pdf")
+        elif path in ("/prezentacija", "/prezentacija/") or path.startswith("/prezentacija/"):
+            filename = path.removeprefix("/prezentacija").strip("/") or "index.html"
+            asset = PAGE.parent / "prezentacija" / filename
+            if (not filename or Path(filename).name != filename or asset.is_symlink() or
+                    asset.suffix not in (".html", ".js", ".css", ".jpg", ".png", ".svg") or not asset.is_file()):
+                self.json_reply(HTTPStatus.NOT_FOUND, {"error": "Šāda adrese nav atrasta."})
+            elif path == "/prezentacija":
+                self.send_response(HTTPStatus.MOVED_PERMANENTLY)
+                self.send_header("Location", "/prezentacija/")
+                self.end_headers()
+            else:
+                self.reply(HTTPStatus.OK, asset.read_bytes(), mimetypes.guess_type(asset.name)[0])
         elif path == "/api/scanner-info":
-            self.json_reply(HTTPStatus.OK, {"available": True, "policies": POLICIES})
+            state = service_state(self.server)
+            self.json_reply(HTTPStatus.OK, {"available": state == "ready", "state": state,
+                                           "hosted": self.server.api_only, "policies": POLICIES, **catalog()})
         else:
-            self.json_reply(HTTPStatus.NOT_FOUND, {"error": "Unknown scanner path."})
+            self.json_reply(HTTPStatus.NOT_FOUND, {"error": "Šāda adrese nav atrasta."})
 
     do_HEAD = do_GET
 
@@ -78,20 +135,20 @@ class ScannerHandler(BaseHTTPRequestHandler):
         if not self.local_request():
             return
         if self.path.partition("?")[0] != "/api/scan":
-            self.json_reply(HTTPStatus.NOT_FOUND, {"error": "Unknown scanner path."})
+            self.json_reply(HTTPStatus.NOT_FOUND, {"error": "Šāda adrese nav atrasta."})
             return
         if self.headers.get_content_type() != "application/json":
-            self.json_reply(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"error": "Send the construction as JSON."})
+            self.json_reply(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"error": "Konstrukcija jānosūta JSON formātā."})
             return
         try:
             length = int(self.headers.get("Content-Length", ""))
             if length <= 0 or self.headers.get("Transfer-Encoding"):
                 raise ValueError
         except ValueError:
-            self.json_reply(HTTPStatus.BAD_REQUEST, {"error": "A fixed-length JSON body is required."})
+            self.json_reply(HTTPStatus.BAD_REQUEST, {"error": "Norādi JSON ziņojuma garumu."})
             return
         if length > MAX_BODY:
-            self.json_reply(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "The submitted construction is too long."})
+            self.json_reply(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "Iesniegtā konstrukcija ir pārāk gara."})
             return
         try:
             body = self.rfile.read(length)
@@ -105,23 +162,28 @@ class ScannerHandler(BaseHTTPRequestHandler):
             if not isinstance(construction, str) or policy not in POLICIES:
                 raise ValueError
         except (ValueError, RecursionError, TimeoutError):
-            self.json_reply(HTTPStatus.BAD_REQUEST, {"error": "Supply construction text and a supported search policy."})
+            self.json_reply(HTTPStatus.BAD_REQUEST, {"error": "Norādi konstrukciju un atbalstītu meklēšanas veidu."})
             return
 
+        state = service_state(self.server)
+        if state != "ready":
+            message = "Risinātājs vēl ielādē ģeometrijas bibliotēku." if state == "warming" else "Risinātājs pašlaik nav pieejams."
+            self.json_reply(HTTPStatus.SERVICE_UNAVAILABLE, {"error": message, "state": state})
+            return
         if not self.server.scan_slot.acquire(blocking=False):
-            self.json_reply(HTTPStatus.TOO_MANY_REQUESTS, {"error": "A scan is running. Retry after it finishes."})
+            self.json_reply(HTTPStatus.TOO_MANY_REQUESTS, {"error": "Skeneris pašlaik risina citu uzdevumu. Mēģini vēlreiz, kad tas pabeigts."})
             return
         try:
             result = self.server.executor.submit(_solve, construction, policy,
-                                                 data.get("domain", "full"), data.get("ar", True)).result()
+                                                 data.get("domain", "full"), data.get("ar", True), self.server.api_only).result()
         except ValueError as exc:
             self.json_reply(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
         except BrokenProcessPool:
             self.server.executor.shutdown(wait=False, cancel_futures=True)
-            self.server.executor = worker_pool()
-            self.json_reply(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "The solver worker stopped. Retry the scan."})
+            start_worker(self.server)
+            self.json_reply(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "Risinātājs apstājās. Mēģini vēlreiz."})
         except Exception:
-            self.json_reply(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "The local solver could not finish this request."})
+            self.json_reply(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "Vietējais risinātājs nevarēja pabeigt šo pieprasījumu."})
         else:
             self.json_reply(HTTPStatus.OK, result)
         finally:
@@ -129,29 +191,34 @@ class ScannerHandler(BaseHTTPRequestHandler):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8765, help="Local port (default 8765, 0 selects a free port)")
+    parser = argparse.ArgumentParser(description="Palaiž vietējo ģeometrijas skeneri.")
+    parser.add_argument("--port", type=int, default=8765, help="Vietējais ports (pēc noklusējuma 8765, ar 0 izvēlas brīvu portu)")
+    parser.add_argument("--api-container", action="store_true",
+                        help="API izolētā iekšējā konteineru tīklā, aiz vietnes starpniekservera")
     args = parser.parse_args()
     if not 0 <= args.port <= 65535:
-        parser.error("port must be between 0 and 65535")
+        parser.error("Portam jābūt no 0 līdz 65535.")
     if not sys.platform.startswith("linux") or not Path("/proc/self/stat").is_file():
-        parser.exit(1, "The DD-AR process limits require Linux with /proc.\n")
+        parser.exit(1, "Risinātāja procesu ierobežošanai vajadzīga Linux vide ar /proc.\n")
     # Match the single-core interactive budget even on a larger research host.
     os.environ["OPENBLAS_NUM_THREADS"] = "1"
     os.environ["OMP_NUM_THREADS"] = "1"
-    try:
-        from ddar import engine  # noqa: F401 -- check the actual engine dependencies before advertising it
-        from bench.scanner_solver import scan_problem  # noqa: F401
-    except (ImportError, OSError) as exc:
-        parser.exit(1, f"Start the scanner with the project's Newclid Python environment ({exc}).\n")
-    if not PAGE.is_file():
-        parser.exit(1, "Build the results page with python -m bench.publish first.\n")
+    if not args.api_container:
+        try:
+            from ddar import engine  # noqa: F401
+            from bench.scanner_solver import scan_problem  # noqa: F401
+        except (ImportError, OSError) as exc:
+            parser.exit(1, f"Palaid skeneri projekta Newclid Python vidē ({exc}).\n")
+        if not PAGE.is_file():
+            parser.exit(1, "Vispirms sagatavo skenera lapu ar komandu python -m bench.publish.\n")
     # The solver watchdog starts a process group. Run it from a single-threaded
     # worker while the HTTP server remains responsive to edits and other tabs.
-    with ThreadingHTTPServer(("127.0.0.1", args.port), ScannerHandler) as server:
-        server.executor = worker_pool()
+    host = "0.0.0.0" if args.api_container else "127.0.0.1"
+    with ThreadingHTTPServer((host, args.port), ScannerHandler) as server:
+        server.api_only = args.api_container
+        start_worker(server)
         server.scan_slot = threading.Lock()
-        print(f"ZPD scanner: http://127.0.0.1:{server.server_port}/#scanner", flush=True)
+        print(f"ZPD skeneris: http://127.0.0.1:{server.server_port}/#scanner", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

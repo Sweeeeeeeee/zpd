@@ -1,11 +1,17 @@
 import json
 from collections import Counter
 
+import pytest
+
 from bench.latvia.student_scores import NATIONAL_2025_PENDING, ROOT, publication_scores, score_audit
 
 
-def test_verified_score_cases_use_their_own_grades_and_runs():
-    audit = score_audit(ROOT)
+@pytest.fixture(scope="module")
+def audit():
+    return score_audit(ROOT)
+
+
+def test_verified_score_cases_use_their_own_grades_and_runs(audit):
     newest = audit["rows"][-1]
     assert newest["name"] == "latvia/national/2024-25_75/grade09/p2"
     assert (newest["participants"], newest["mean"], newest["rank_by_mean"]) == (73, 359 / 73, 4)
@@ -27,11 +33,12 @@ def test_verified_score_cases_use_their_own_grades_and_runs():
     assert [(row["original"], row["revised"]) for row in rows] == [
         ("proved", "proved"), ("errors", "timeouts"), ("errors", "proved"),
     ]
+    assert [(r["mean"], r["rank_by_mean"]) for r in rows[:2]] == [(3.92, 2), (5.69, 1)]
     assert rows[-1]["full_marks_percent"] == 39.7
 
 
-def test_frozen_working_set_has_no_ordinary_contest_within_cohort_pairs():
-    scope = score_audit(ROOT)["cohort_scope"]
+def test_frozen_working_set_has_no_ordinary_contest_within_cohort_pairs(audit):
+    scope = audit["cohort_scope"]
     assert scope["ordinary_occurrences"] == scope["ordinary_edition_grade_cells"] == 55
     assert scope["ordinary_possible_pairs"] == []
     assert scope["selection_occurrences"] == 11

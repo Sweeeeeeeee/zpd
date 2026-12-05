@@ -117,18 +117,21 @@ class DDARTool(Tool):
     """Newclid's deductive engine. Proves what it can and records it in the state.
 
     options:
-        config: path to a DDAR config JSON (task 1), default ddar/configs/yuclid.json
+        config: path to a DDAR config JSON, or the same configuration as a dict
         seed:   RNG seed for drawing the figure (default 0)
     """
 
     name = "ddar"
 
-    def __init__(self, config: str = "ddar/configs/yuclid.json", seed: int = 0) -> None:
+    def __init__(self, config: str | dict = "ddar/configs/yuclid.json", seed: int = 0) -> None:
         super().__init__(config=config, seed=seed)
         from ddar.rule_config import DDARConfig
 
-        path = Path(config)
-        self.ddar_config = DDARConfig.from_json(path if path.is_absolute() else ROOT / path)
+        if isinstance(config, dict):
+            self.ddar_config = DDARConfig.from_dict(config)
+        else:
+            path = Path(config)
+            self.ddar_config = DDARConfig.from_json(path if path.is_absolute() else ROOT / path)
         self.seed = seed
         self.on_goal_reached = None
         self.on_original_figure = None

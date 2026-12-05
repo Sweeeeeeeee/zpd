@@ -1,0 +1,40 @@
+{
+  "model_defaults": {
+    "context_length": 512,
+    "vocab_size": 1024,
+    "dropout": 0.1,
+    "bias": false,
+    "tie_weights": true
+  },
+  "models": {
+    "small": {"n_layer": 6, "n_head": 6, "n_embd": 384, "feed_forward": "gelu"},
+    "medium": {"n_layer": 8, "n_head": 9, "n_embd": 576, "feed_forward": "gelu"},
+    "medium-gated": {"n_layer": 8, "n_head": 9, "n_embd": 576, "feed_forward": "swiglu"},
+    "large": {"n_layer": 12, "n_head": 12, "n_embd": 768, "feed_forward": "gelu"}
+  },
+  "train": {
+    "lr": 0.0003,
+    "min_lr": 0.00003,
+    "warmup_steps": 300,
+    "max_steps": 10000,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "log_every": 50,
+    "eval_every": 250,
+    "ckpt_every": 250,
+    "eval_generate": 0,
+    "inference_only_best": true,
+    "token_weighted_accum": true,
+    "precision": "auto",
+    "seed": 0
+  },
+  "effective_batch": 64,
+  "split_sha256": {
+    "train": "8d73b2f4fcc457f7ee3d1b49d7cdb8ceb9426a61d5e1b7bbc9745801e0b56501",
+    "val": "8a3e18a4f5a959cf032e3efd50722af59c0464e4d5879581818f8a57bfe1b6b9",
+    "test": "2d420de1cb7796222ef8a4338eb54a3bba90118fb902d56b4092f2ecd6b3b40d"
+  },
+  "source_sha256": "5bbcb8261b411012c157f57e2c3edaabb75085a8ff1ac4352aeee92579a8845c"
+}

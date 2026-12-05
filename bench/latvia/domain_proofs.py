@@ -172,7 +172,8 @@ def index_proof(row, rules, path, line, *, revised=False):
         reachable = None
     else:
         indexed = parse_proof(row, ar_checks)
-        goals = [indexed["steps"][key]["conclusion"] for key in indexed["goals"]]
+        conclusions = dict(indexed["initial"]) | {key: step["conclusion"] for key, step in indexed["steps"].items()}
+        goals = [conclusions[key] for key in indexed["goals"]]
         count, direct = len(indexed["steps"]), 0
         chain, reachable = indexed["chain"], indexed["used_steps"]
     item = {

@@ -1,0 +1,4937 @@
+{
+  "software": {
+    "python": "3.12.1",
+    "newclid": "3.0.1",
+    "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44"
+  },
+  "source_sha256": {
+    "bench/latvia/live_levels.py": "40d7c5c204a392cd7e84eba22df418ed782e39c8075ae0136556302ee9f84b25",
+    "bench/scanner_solver.py": "c13d2db4ccbc4ea67a8308d66805e84b7ab539b778d85e9c2367b1823b3a466a",
+    "bench/latvia/scanner_records.py": "f72a55d26872aa0ca947057e31f71698ccef09dd7fb3da84bf32d7af22161834",
+    "bench/scanner_certificate.py": "4fec29c74b2227a9ee844e9751c5e1642570dede2824fc564570c8bd01591319",
+    "bench/scanner_replay.py": "79693e6fcbb55e12d89fbeba4fcd582d7b8df9bf6170273d3b539b903454b80b",
+    "pipeline/solve.py": "cf13c8a8d6f5c5d48351f6397752a4dbd6fe25c55258f8b9aefee6cec7919eda",
+    "pipeline/search.py": "4dbbad9e1dd82b78019726426b41cf5a593d335fbd0d2550341303670abfb746",
+    "pipeline/tools.py": "13d5aca462e74990585e1cc7bdf6b559e8dee6e9c3ba9406df40c88cc205f8a7",
+    "ddar/engine.py": "44a31f87d0e80f36b552f4a869e9f01c2d45400411c51cfe01ed2fc22d4be7d9",
+    "ddar/runner.py": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988",
+    "ddar/configs/domains/circles.json": "be3c10e3677e5514faba62ac532473b3a9dfb906e6a13b1a3ea23d8c2abaec39",
+    "pipeline/configs/domains/circles.json": "4a2c5c6eee9ce7cfac40c3d011dd9294cf4f9df1be34b5ddd2b9fb47eba3252e"
+  },
+  "archive": "results/latvia-domains/completed",
+  "domain": "circles",
+  "ar": true,
+  "policy": "one_point",
+  "seed": 0,
+  "records": [
+    {
+      "ids": [
+        "latvia/national/1976-77_27/grade09/p1"
+      ],
+      "input": "a b c d = quadrangle a b c d; p = incenter p d a b; q = incenter q a b c; r = incenter r b c d; s = incenter s c d a; w = on_tline w a a p, on_tline w b b q; x = on_tline x b b q, on_tline x c c r; y = on_tline y c c r, on_tline y d d s; z = on_tline z d d s, on_tline z a a p ? cyclic w x y z",
+      "archive_levels": [
+        1
+      ],
+      "result": {
+        "input": "a b c d = quadrangle a b c d; p = incenter p d a b; q = incenter q a b c; r = incenter r b c d; s = incenter s c d a; w = on_tline w a a p, on_tline w b b q; x = on_tline x b b q, on_tline x c c r; y = on_tline y c c r, on_tline y d d s; z = on_tline z d d s, on_tline z a a p ? cyclic w x y z",
+        "goal": "cyclic w x y z",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.11837060475151973,
+            1.3489587930484523
+          ],
+          [
+            "b",
+            -0.38972678183063025,
+            0.6475678450660542
+          ],
+          [
+            "c",
+            0.605264564474407,
+            -0.374413390039698
+          ],
+          [
+            "d",
+            0.7559190282451819,
+            0.21385923979717858
+          ],
+          [
+            "p",
+            -0.039562660100372994,
+            0.8038891772580034
+          ],
+          [
+            "q",
+            -0.10922651144323228,
+            0.7048472330074834
+          ],
+          [
+            "r",
+            0.48578633940932003,
+            0.07353577503381223
+          ],
+          [
+            "s",
+            0.5648877590331859,
+            0.17457650328442664
+          ],
+          [
+            "w",
+            -0.5210645433139166,
+            1.2907359886539065
+          ],
+          [
+            "x",
+            -0.14041933715950272,
+            -0.5733042374245969
+          ],
+          [
+            "y",
+            0.8627652524299909,
+            -0.305732103079551
+          ],
+          [
+            "z",
+            0.5039987930689012,
+            1.4389429925618877
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 18.067,
+        "load_time": 3.015,
+        "cpu_time": 17.89,
+        "peak_memory_mb": 192.7,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/1977-78_28/grade08/p3"
+      ],
+      "input": "o a1 b1 = r_triangle o a1 b1; a2 = on_line a2 o a1; b2 = on_pline b2 a2 a1 b1, on_line b2 o b1; m1 = midpoint m1 a1 b1; m2 = midpoint m2 a2 b2 ? coll o m1 m2",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "o a1 b1 = r_triangle o a1 b1; a2 = on_line a2 o a1; b2 = on_pline b2 a2 a1 b1, on_line b2 o b1; m1 = midpoint m1 a1 b1; m2 = midpoint m2 a2 b2 ? coll o m1 m2",
+        "goal": "coll o m1 m2",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "o",
+            0.5383238592166472,
+            0.5390069944948914
+          ],
+          [
+            "a1",
+            0.3438518822212256,
+            1.2776387678525407
+          ],
+          [
+            "b1",
+            0.9974456937637617,
+            0.6598877013188982
+          ],
+          [
+            "m1",
+            0.6706487879924936,
+            0.9687632345857194
+          ],
+          [
+            "a2",
+            0.4616543612558104,
+            0.8302084730636354
+          ],
+          [
+            "b2",
+            0.7193300951866466,
+            0.5866635424898032
+          ],
+          [
+            "m2",
+            0.5904922282212285,
+            0.7084360077767193
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 18.266,
+        "load_time": 3.193,
+        "cpu_time": 18.05,
+        "peak_memory_mb": 192.3,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/1977-78_28/grade11/p4",
+        "latvia/national/2021-22_72/grade10/p2"
+      ],
+      "input": "a b c = ieq_triangle a b c; k = midpoint k a c; l = midpoint l b c; d = reflect d k a b; e = reflect e l a b; p = on_line p a b, on_line p c d; q = on_line q a b, on_line q c e ? cong a p p q; cong p q q b",
+      "archive_levels": [
+        null,
+        null
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «cong» jānorāda 4 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/1978-79_29/extra/grade10/p5"
+      ],
+      "input": "a1 c1 a2 c2 = quadrangle a1 c1 a2 c2; b1 = midpoint b1 a1 c1; b2 = midpoint b2 a2 c2; p = midpoint p a1 a2; q = midpoint q b1 b2; r = midpoint r c1 c2 ? coll p q r",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a1 c1 a2 c2 = quadrangle a1 c1 a2 c2; b1 = midpoint b1 a1 c1; b2 = midpoint b2 a2 c2; p = midpoint p a1 a2; q = midpoint q b1 b2; r = midpoint r c1 c2 ? coll p q r",
+        "goal": "coll p q r",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "p",
+            0.24344697986144365,
+            0.4872727015043772
+          ],
+          [
+            "q",
+            0.21327155153435975,
+            0.4589931219679968
+          ],
+          [
+            "r",
+            0.1830961232072758,
+            0.4307135424316164
+          ],
+          [
+            "a1",
+            -0.11837060475151973,
+            1.3489587930484523
+          ],
+          [
+            "b1",
+            -0.254048693291075,
+            0.9982633190572533
+          ],
+          [
+            "c1",
+            -0.38972678183063025,
+            0.6475678450660542
+          ],
+          [
+            "a2",
+            0.605264564474407,
+            -0.374413390039698
+          ],
+          [
+            "b2",
+            0.6805917963597945,
+            -0.0802770751212597
+          ],
+          [
+            "c2",
+            0.7559190282451819,
+            0.21385923979717858
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "coll p q r",
+          "steps": [
+            "a1 = (0, 0)   [quadrangle]",
+            "c1 = (1, 0)   [quadrangle]",
+            "a2 = (t1, t2)   [quadrangle]",
+            "c2 = (t3, t4)   [quadrangle]",
+            "b1 = (1/2, 0)   [midpoint a1 c1]",
+            "b2 = ((t1 + t3)/2, (t2 + t4)/2)   [midpoint a2 c2]",
+            "p = (t1/2, t2/2)   [midpoint a1 a2]",
+            "q = ((t1 + t3 + 1)/4, (t2 + t4)/4)   [midpoint b1 b2]",
+            "r = ((t3 + 1)/2, t4/2)   [midpoint c1 c2]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two vectors from the first point",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 18.533,
+        "load_time": 3.435,
+        "cpu_time": 17.94,
+        "peak_memory_mb": 192.2,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/1982-83_33/grade11/p5"
+      ],
+      "input": "p = free p; o = free o; w = on_line w p o; a = on_circle a w p; b = on_tline b a w a, on_circle b o p; c = intersection_lc c a o b ? eqangle p b p a p a p c",
+      "archive_levels": [
+        1
+      ],
+      "result": {
+        "input": "p = free p; o = free o; w = on_line w p o; a = on_circle a w p; b = on_tline b a w a, on_circle b o p; c = intersection_lc c a o b ? eqangle p b p a p a p c",
+        "goal": "eqangle p b p a p a p c",
+        "policy": "one_point",
+        "status": "transcript",
+        "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+        "proof": "# Problem setup:\n\n## Points\n\n- A(0.2725, -0.9261)\n- B(0.3558, -0.7333)\n- C(-0.2154, -2.0549)\n- O(-0.9181, -0.9669)\n- P(0.2739, -0.4604)\n- W(-0.2701, -0.6916)\n\n## Assumptions:\n\n[C0] : AW = PW\n[C1] : CO = BO\n[C2] : OP = BO\n[C3] : O, P, W are collinear\n\n## Numerical checks\n\n[N0] : A, P, W are not collinear\n[N1] : C, O, P are not collinear\n\n\n# Goals\n\n∠(AP,BP) = ∠(CP,AP) : Proved [4]\n\n\n# Proof:\n\n000. | AW = PW [C0], A, P, W are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(AP,AW) = ∠(PW,AP) [0]\n001. | CO = BO [C1], OP = BO [C2] =(AR Deduction)> CO = OP [1]\n002. | CO = OP [1], C, O, P are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(CO,CP) = ∠(CP,OP) [2]\n003. | O, P, W are collinear [C3] =(r82 Parallel from collinear)> OW ∥ PW [3]\n004. | ∠(AP,AW) = ∠(PW,AP) [0], ∠(CO,CP) = ∠(CP,OP) [2], OW ∥ PW [3] =(AR Deduction)> ∠(AP,BP) = ∠(CP,AP) [4]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Ratio Chasing to prove CO = OP:\n| Premise CO = BO gives a linear equation with coefficients {}\n| Premise OP = BO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CO = OP\n\n\n\n004. | Angle Chasing to prove ∠(AP,BP) = ∠(CP,AP):\n| Premise ∠(AP,AW) = ∠(PW,AP) gives a linear equation with coefficients {}\n| Premise ∠(CO,CP) = ∠(CP,OP) gives a linear equation with coefficients {}\n| Premise OW ∥ PW gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AP,BP) = ∠(CP,AP)\n\nEnd of proof.",
+        "trace_level": 1,
+        "original_figure": [
+          [
+            "a",
+            0.2724955862670553,
+            -0.9260825895858432
+          ],
+          [
+            "b",
+            0.35582596501159913,
+            -0.7332767788855303
+          ],
+          [
+            "c",
+            -0.215369005496348,
+            -2.05488014870025
+          ],
+          [
+            "o",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "p",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "w",
+            -0.27006483166000117,
+            -0.6915888004544855
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "A coordinate certificate for the original figure is required for this replay."
+        },
+        "rules_in_proof": {
+          "r13": 2,
+          "AR:ratio": 1,
+          "r82": 1,
+          "AR:angle": 1
+        },
+        "rules_fired": {
+          "AR:angle": 38,
+          "AR:ratio": 26,
+          "r13": 4,
+          "r73": 1,
+          "r82": 3
+        },
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 6.44,
+        "load_time": 4.869,
+        "cpu_time": 6.34,
+        "peak_memory_mb": 187.2,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/1984-85_35/extra/grade08-09/p4"
+      ],
+      "input": "a b c d = quadrangle a b c d; b1 = midpoint b1 a c; c1 = midpoint c1 b d; o = on_line o b b1, on_line o c c1; p = mirror p b a; q = mirror q b o; r = mirror r c d; s = mirror s c o; e = on_line e p q, on_line e r s; e1 = midpoint e1 d a ? coll e e1 o",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c d = quadrangle a b c d; b1 = midpoint b1 a c; c1 = midpoint c1 b d; o = on_line o b b1, on_line o c c1; p = mirror p b a; q = mirror q b o; r = mirror r c d; s = mirror s c o; e = on_line e p q, on_line e r s; e1 = midpoint e1 d a ? coll e e1 o",
+        "goal": "coll e e1 o",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.11837060475151973,
+            1.3489587930484523
+          ],
+          [
+            "b",
+            -0.38972678183063025,
+            0.6475678450660542
+          ],
+          [
+            "c",
+            0.605264564474407,
+            -0.374413390039698
+          ],
+          [
+            "d",
+            0.7559190282451819,
+            0.21385923979717858
+          ],
+          [
+            "e",
+            0.47346732016689647,
+            1.0127528869374902
+          ],
+          [
+            "o",
+            0.13966241459633882,
+            0.5135469453141621
+          ],
+          [
+            "p",
+            0.1529855723275908,
+            2.0503497410308507
+          ],
+          [
+            "q",
+            0.6690516110233079,
+            0.37952604556227
+          ],
+          [
+            "r",
+            0.9065734920159567,
+            0.8021318696340551
+          ],
+          [
+            "s",
+            -0.32593973528172937,
+            1.4015072806680222
+          ],
+          [
+            "b1",
+            0.24344697986144365,
+            0.4872727015043772
+          ],
+          [
+            "c1",
+            0.1830961232072758,
+            0.4307135424316164
+          ],
+          [
+            "e1",
+            0.31877421174683107,
+            0.7814090164228155
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 18.651,
+        "load_time": 3.567,
+        "cpu_time": 18.23,
+        "peak_memory_mb": 190.3,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/1985-86_36/extra/grade08-09/p2"
+      ],
+      "input": "o = free o; a = free a; b = on_circle b o a; c = on_circle c o a; s = free s; a1 = intersection_lc a1 s o a; b1 = intersection_lc b1 s o b; c1 = intersection_lc c1 s o c; a2 = foot a2 s b c; b2 = foot b2 s a c; c2 = foot c2 s a b ? simtri a1 b1 c1 a2 b2 c2",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "o = free o; a = free a; b = on_circle b o a; c = on_circle c o a; s = free s; a1 = intersection_lc a1 s o a; b1 = intersection_lc b1 s o b; c1 = intersection_lc c1 s o c; a2 = foot a2 s b c; b2 = foot b2 s a c; c2 = foot c2 s a b ? simtri a1 b1 c1 a2 b2 c2",
+        "goal": "simtri a1 b1 c1 a2 b2 c2",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "b",
+            0.7753340533933878,
+            -1.6545603747116826
+          ],
+          [
+            "c",
+            1.3792906219296979,
+            -1.1353572763533502
+          ],
+          [
+            "o",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "s",
+            0.21327155153435973,
+            0.4589931219679968
+          ],
+          [
+            "a1",
+            0.4961226584944157,
+            0.8155027690947712
+          ],
+          [
+            "b1",
+            0.1159296745761554,
+            0.8250329551500674
+          ],
+          [
+            "c1",
+            -0.034291375515828094,
+            0.7974970636044247
+          ],
+          [
+            "a2",
+            1.496939700352518,
+            -1.0342179408144263
+          ],
+          [
+            "b2",
+            0.10325111227555409,
+            -1.041813991472522
+          ],
+          [
+            "c2",
+            -0.4439207693061099,
+            -1.1594705402357026
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 19.647,
+        "load_time": 4.591,
+        "cpu_time": 19.15,
+        "peak_memory_mb": 191.1,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/1988-89_39/grade08/p3"
+      ],
+      "input": "a b c = triangle a b c; d = on_tline d b a c; m = midpoint m a b; n = midpoint n a d; x = on_tline x m c d, on_tline x n b c ? coll x a c",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = triangle a b c; d = on_tline d b a c; m = midpoint m a b; n = midpoint n a d; x = on_tline x m c d, on_tline x n b c ? coll x a c",
+        "goal": "coll x a c",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.2104776735418673,
+            0.7905189122183256
+          ],
+          [
+            "m",
+            0.6664196393293813,
+            0.5971347089284595
+          ],
+          [
+            "n",
+            0.31157456872101086,
+            0.6604225412780282
+          ],
+          [
+            "x",
+            0.45087789368424935,
+            0.7445437026991997
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 18.667,
+        "load_time": 3.586,
+        "cpu_time": 18.49,
+        "peak_memory_mb": 188.7,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/1992-93_43/extra/grade11/p1"
+      ],
+      "input": "a b c = acute_triangle a b c; i = incenter i a b c; o = circle o a b c; d = reflect d c b i; e = reflect e b c i; w = circle w a d e ? cong w a o i",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = acute_triangle a b c; i = incenter i a b c; o = circle o a b c; d = reflect d c b i; e = reflect e b c i; w = circle w a d e ? cong w a o i",
+        "goal": "cong w a o i",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            1.2510497140200447,
+            -1.1853494127452027
+          ],
+          [
+            "b",
+            2.239070455628612,
+            0.6276706964466059
+          ],
+          [
+            "c",
+            -3.22837022085612,
+            3.168113259025205
+          ],
+          [
+            "d",
+            -0.6458222495869053,
+            -4.666113398511844
+          ],
+          [
+            "e",
+            1.0950056379457256,
+            -1.0336931558599625
+          ],
+          [
+            "i",
+            1.0364528916269007,
+            0.23122856043343046
+          ],
+          [
+            "o",
+            -0.8491697402946669,
+            1.1349082681027416
+          ],
+          [
+            "w",
+            -0.28231412074879153,
+            -2.6069699930306434
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 18.939,
+        "load_time": 3.86,
+        "cpu_time": 18.48,
+        "peak_memory_mb": 195.9,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/1992-93_43/grade10/p4"
+      ],
+      "input": "a b c = acute_triangle a b c; k = midpoint k a c; b1 = foot b1 b a c; p = on_line p b b1, on_circle p k a; q = intersection_lc q b k p; l = midpoint l a b; c1 = foot c1 c a b; m = on_line m c c1, on_circle m l a; n = intersection_lc n c l m ? cyclic p q m n",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = acute_triangle a b c; k = midpoint k a c; b1 = foot b1 b a c; p = on_line p b b1, on_circle p k a; q = intersection_lc q b k p; l = midpoint l a b; c1 = foot c1 c a b; m = on_line m c c1, on_circle m l a; n = intersection_lc n c l m ? cyclic p q m n",
+        "goal": "cyclic p q m n",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            1.2510497140200447,
+            -1.1853494127452027
+          ],
+          [
+            "b",
+            2.239070455628612,
+            0.6276706964466059
+          ],
+          [
+            "c",
+            -3.22837022085612,
+            3.168113259025205
+          ],
+          [
+            "k",
+            -0.9886602534180376,
+            0.9913819231400011
+          ],
+          [
+            "l",
+            1.7450600848243285,
+            -0.2788393581492984
+          ],
+          [
+            "m",
+            1.3480537211768937,
+            0.6741520755840256
+          ],
+          [
+            "n",
+            2.761101436588858,
+            -0.09590030531977463
+          ],
+          [
+            "p",
+            2.091750932107711,
+            0.47608882697633836
+          ],
+          [
+            "q",
+            -0.3857409682395949,
+            -2.0730835086157557
+          ],
+          [
+            "b1",
+            0.8530049819340558,
+            -0.7984973408197088
+          ],
+          [
+            "c1",
+            2.054577578882876,
+            0.28912588513212534
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 18.326,
+        "load_time": 3.259,
+        "cpu_time": 17.89,
+        "peak_memory_mb": 187.7,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/1993-94_44/grade09/p2"
+      ],
+      "input": "a b c d = quadrangle a b c d; m = on_line m a b; n = on_line n b c; l = on_line l d a; o = on_circum o a m l, on_circum o b n m; k = on_line k c d, on_circum k c n o ? cyclic d l k o",
+      "archive_levels": [
+        1
+      ],
+      "result": {
+        "input": "a b c d = quadrangle a b c d; m = on_line m a b; n = on_line n b c; l = on_line l d a; o = on_circum o a m l, on_circum o b n m; k = on_line k c d, on_circum k c n o ? cyclic d l k o",
+        "goal": "cyclic d l k o",
+        "policy": "one_point",
+        "status": "transcript",
+        "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+        "proof": "# Problem setup:\n\n## Points\n\n- A(-0.1184, 1.3490)\n- B(-0.3897, 0.6476)\n- C(0.6053, -0.3744)\n- D(0.7559, 0.2139)\n- K(0.8953, 0.7583)\n- L(0.2754, 0.8378)\n- M(-0.7155, -0.1945)\n- N(0.2610, -0.0208)\n- O(0.2430, 0.3095)\n\n## Assumptions:\n\n[C0] : C, D, K are collinear\n[C1] : A, D, L are collinear\n\n## Numerical checks\n\n[N0] : D, K, L, O are not collinear\n\n\n# Goals\n\nDKLO are cyclic : Proved [4]\n\n\n# Proof:\n\n000. | C, D, K are collinear [C0] =(r82 Parallel from collinear)> DK ∥ CD [0]\n001. | A, D, L are collinear [C1] =(r82 Parallel from collinear)> DL ∥ AD [1]\n002. | A, D, L are collinear [C1] =(r82 Parallel from collinear)> DL ∥ AL [2]\n003. | DK ∥ CD [0], DL ∥ AD [1], DL ∥ AL [2] =(AR Deduction)> ∠(DK,DL) = ∠(KO,LO) [3]\n004. | ∠(DK,DL) = ∠(KO,LO) [3], D, K, L, O are not collinear [N0] =(r04 Congruent angles are in a cyclic)> DKLO are cyclic [4]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Angle Chasing to prove ∠(DK,DL) = ∠(KO,LO):\n| Premise DK ∥ CD gives a linear equation with coefficients {}\n| Premise DL ∥ AD gives a linear equation with coefficients {}\n| Premise DL ∥ AL gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(DK,DL) = ∠(KO,LO)\n\nEnd of proof.",
+        "trace_level": 1,
+        "original_figure": [
+          [
+            "a",
+            -0.11837060475151973,
+            1.3489587930484523
+          ],
+          [
+            "b",
+            -0.38972678183063025,
+            0.6475678450660542
+          ],
+          [
+            "c",
+            0.605264564474407,
+            -0.374413390039698
+          ],
+          [
+            "d",
+            0.7559190282451819,
+            0.21385923979717858
+          ],
+          [
+            "k",
+            0.8953389127343079,
+            0.7582633022268378
+          ],
+          [
+            "l",
+            0.27536989423827796,
+            0.837761304673408
+          ],
+          [
+            "m",
+            -0.7154921041308397,
+            -0.19445775644189417
+          ],
+          [
+            "n",
+            0.26099460835816907,
+            -0.02080485236944951
+          ],
+          [
+            "o",
+            0.24298565806384576,
+            0.3095341031862954
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "A coordinate certificate for the original figure is required for this replay."
+        },
+        "rules_in_proof": {
+          "r82": 3,
+          "AR:angle": 1,
+          "r04": 1
+        },
+        "rules_fired": {
+          "r03": 18,
+          "r82": 12,
+          "AR:angle": 648,
+          "r04": 1
+        },
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 13.356,
+        "load_time": 4.147,
+        "cpu_time": 12.98,
+        "peak_memory_mb": 194.3,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/1998-99_49/grade09/p2"
+      ],
+      "input": "a b c = ieq_triangle a b c; m = on_line m a b; n = on_aline n c m b c a, on_aline n m c b a c ? para b n a c",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = ieq_triangle a b c; m = on_line m a b; n = on_aline n c m b c a, on_aline n m c b a c ? para b n a c",
+        "goal": "para b n a c",
+        "policy": "one_point",
+        "status": "goal_without_transcript",
+        "reason": "DD-AR reached the goal. Extraction stopped (time limit (15s)).",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.8211316747793969,
+            -0.45369857999967844
+          ],
+          [
+            "b",
+            -1.4109977941811154,
+            -1.139631515063783
+          ],
+          [
+            "c",
+            -0.5220293874223199,
+            -1.307504091765364
+          ],
+          [
+            "m",
+            -1.08635093588706,
+            -0.7621119982709814
+          ],
+          [
+            "n",
+            -1.2765135696440029,
+            -1.5235248418916092
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 18.835,
+        "load_time": 3.745,
+        "cpu_time": 18.24,
+        "peak_memory_mb": 192.5,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/1998-99_49/grade12/p2"
+      ],
+      "input": "o1 = free o1; o2 = free o2; a = free a; b = reflect b a o1 o2; m = on_line m a b; x = on_tline x m o1 m, on_circle x o1 a; y = intersection_lc y m o1 x; t = on_tline t m o2 m, on_circle t o2 a; z = intersection_lc z m o2 t ? midp m x y; midp m t z; cong x y t z",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «midp» jānorāda 3 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/2001-02_52/grade09/p2"
+      ],
+      "input": "a b c = acute_triangle a b c; h = orthocenter h a b c; o = circle o a b c; d = mirror d b o ? para a h c d; para a d h c",
+      "archive_levels": [
+        1
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «para» jānorāda 4 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/2001-02_52/grade12/p4"
+      ],
+      "input": "a b = segment a b; c = on_line c a b; b1 = s_angle c a b1 60o, s_angle a c b1 120o; a1 = s_angle b c a1 60o, s_angle c b a1 120o; c1 = s_angle b a c1 120o, s_angle a b c1 60o; s = on_line s a a1, on_line s b b1 ? eqangle s b1 s a a c a b1; coll s c c1",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «eqangle» jānorāda 8 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/2008-09_59/grade10/p4"
+      ],
+      "input": "a b c = acute_triangle a b c; a1 = foot a1 a b c; b1 = foot b1 b c a; h = orthocenter h a b c; m = midpoint m a b; n = midpoint n a h; k = midpoint k b h ? cong m k b1 n; cong k a1 n m; cong m a1 b1 m",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «cong» jānorāda 4 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/2015-16_66/grade09/p2"
+      ],
+      "input": "b f = segment b f; c = mirror c b f; d = on_circle d b f; a = mirror a f d; e = on_line e c d, on_line e a b ? cong a e d e",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "b f = segment b f; c = mirror c b f; d = on_circle d b f; a = mirror a f d; e = on_line e c d, on_line e a b ? cong a e d e",
+        "goal": "cong a e d e",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            2.468721058914386,
+            -2.3421760204804234
+          ],
+          [
+            "b",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "c",
+            -2.11002927889813,
+            -1.4734628854136242
+          ],
+          [
+            "d",
+            0.7753340533933878,
+            -1.6545603747116826
+          ],
+          [
+            "e",
+            1.7371218308238938,
+            -1.7149262044777023
+          ],
+          [
+            "f",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 20.33,
+        "load_time": 5.279,
+        "cpu_time": 19.8,
+        "peak_memory_mb": 190.2,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/2016-17_67/grade11/p3"
+      ],
+      "input": "o p r s = quadrangle o p r s; a = on_circum a o p s; b = on_line b a p, on_circum b o p r; c = on_line c a s, on_circum c o r s ? coll b r c",
+      "archive_levels": [
+        1
+      ],
+      "result": {
+        "input": "o p r s = quadrangle o p r s; a = on_circum a o p s; b = on_line b a p, on_circum b o p r; c = on_line c a s, on_circum c o r s ? coll b r c",
+        "goal": "coll b r c",
+        "policy": "one_point",
+        "status": "transcript",
+        "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+        "proof": "# Problem setup:\n\n## Points\n\n- A(0.9723, 0.4940)\n- B(1.6392, 0.4188)\n- C(-0.1398, -0.9460)\n- O(-0.1184, 1.3490)\n- P(-0.3897, 0.6476)\n- R(0.6053, -0.3744)\n- S(0.7559, 0.2139)\n\n## Assumptions:\n\n[C0] : BOPR are cyclic\n[C1] : CORS are cyclic\n[C2] : A, B, P are collinear\n[C3] : A, C, S are collinear\n\n\n# Goals\n\nB, C, R are collinear : Proved [5]\n\n\n# Proof:\n\n000. | BOPR are cyclic [C0] =(r03 Arc determines internal angles)> ∠(BP,BR) = ∠(OP,OR) [0]\n001. | CORS are cyclic [C1] =(r03 Arc determines internal angles)> ∠(CR,CS) = ∠(OR,OS) [1]\n002. | A, B, P are collinear [C2] =(r82 Parallel from collinear)> AP ∥ BP [2]\n003. | A, C, S are collinear [C3] =(r82 Parallel from collinear)> CS ∥ AS [3]\n004. | ∠(BP,BR) = ∠(OP,OR) [0], ∠(CR,CS) = ∠(OR,OS) [1], AP ∥ BP [2], CS ∥ AS [3] =(AR Deduction)> CR ∥ BR [4]\n005. | CR ∥ BR [4] =(r28 Overlapping parallels)> B, C, R are collinear [5]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove CR ∥ BR:\n| Premise ∠(BP,BR) = ∠(OP,OR) gives a linear equation with coefficients {}\n| Premise ∠(CR,CS) = ∠(OR,OS) gives a linear equation with coefficients {}\n| Premise AP ∥ BP gives a linear equation with coefficients {}\n| Premise CS ∥ AS gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CR ∥ BR\n\nEnd of proof.",
+        "trace_level": 1,
+        "original_figure": [
+          [
+            "a",
+            0.9722724711226582,
+            0.4940205092220994
+          ],
+          [
+            "b",
+            1.6392035658372688,
+            0.41883288150286974
+          ],
+          [
+            "c",
+            -0.13980765641182422,
+            -0.9460387571734425
+          ],
+          [
+            "o",
+            -0.11837060475151973,
+            1.3489587930484523
+          ],
+          [
+            "p",
+            -0.38972678183063025,
+            0.6475678450660542
+          ],
+          [
+            "r",
+            0.605264564474407,
+            -0.374413390039698
+          ],
+          [
+            "s",
+            0.7559190282451819,
+            0.21385923979717858
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "A coordinate certificate for the original figure is required for this replay."
+        },
+        "rules_in_proof": {
+          "r03": 2,
+          "r82": 2,
+          "AR:angle": 1,
+          "r28": 1
+        },
+        "rules_fired": {
+          "r03": 18,
+          "r82": 6,
+          "AR:angle": 267,
+          "r28": 1
+        },
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 6.694,
+        "load_time": 3.283,
+        "cpu_time": 6.62,
+        "peak_memory_mb": 190.0,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/2017-18_68/grade11/p2"
+      ],
+      "input": "a b c = iso_triangle a b c; h = midpoint h b c; e = foot e h a c; o = midpoint o h e ? perp a o b e",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = iso_triangle a b c; h = midpoint h b c; e = foot e h a c; o = midpoint o h e ? perp a o b e",
+        "goal": "perp a o b e",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.5579693779030466,
+            1.085953786671767
+          ],
+          [
+            "b",
+            0.37232407495853975,
+            0.6193310897336863
+          ],
+          [
+            "c",
+            0.9493279823400482,
+            0.771248587260877
+          ],
+          [
+            "e",
+            0.8112153518366239,
+            0.8823098043414876
+          ],
+          [
+            "h",
+            0.660826028649294,
+            0.6952898384972817
+          ],
+          [
+            "o",
+            0.7360206902429589,
+            0.7887998214193847
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 18.407,
+        "load_time": 3.318,
+        "cpu_time": 18.04,
+        "peak_memory_mb": 188.5,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/2017-18_68/grade12/p2"
+      ],
+      "input": "a b c = triangle a b c; d e = trisegment d e a b; f g = trisegment f g b c; h h2 = trisegment h h2 a c; p = on_line p d f, on_line p e h; r = on_line r d f, on_line r e g ? cong d p p r; cong p r r f",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «cong» jānorāda 4 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/2020-21_71/grade09/p4"
+      ],
+      "input": "a b c = triangle a b c; i = incenter i a b c; a1 = foot a1 i b c; b1 = foot b1 i c a; c1 = foot c1 i a b; k = on_pline k a b c, on_line k a1 c1 ? perp k b1 b1 a1",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = triangle a b c; i = incenter i a b c; a1 = foot a1 i b c; b1 = foot b1 i c a; c1 = foot c1 i a b; k = on_pline k a b c, on_line k a1 c1 ? perp k b1 b1 a1",
+        "goal": "perp k b1 b1 a1",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "i",
+            0.6404330074951342,
+            0.7773128557218625
+          ],
+          [
+            "k",
+            0.5590353197478661,
+            0.28794991887414917
+          ],
+          [
+            "a1",
+            0.795251295885144,
+            0.8708030450769431
+          ],
+          [
+            "b1",
+            0.4623860478501368,
+            0.80906814011413
+          ],
+          [
+            "c1",
+            0.6864808864086239,
+            0.6024165699601874
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 19.816,
+        "load_time": 4.755,
+        "cpu_time": 19.29,
+        "peak_memory_mb": 193.2,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/2021-22_72/grade11/p2"
+      ],
+      "input": "a b = segment a b; m = midpoint m a b; o = free o; d = on_circle d o a; e = midpoint e o d; f = midpoint f d b; n = on_circle n o m, on_circle n e f; c = mirror c d n ? cong a b c d",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b = segment a b; m = midpoint m a b; o = free o; d = on_circle d o a; e = midpoint e o d; f = midpoint f d b; n = on_circle n o m, on_circle n e f; c = mirror c d n ? cong a b c d",
+        "goal": "cong a b c d",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            -0.4178761464808741,
+            -1.2976612062268877
+          ],
+          [
+            "d",
+            -0.4186027270733299,
+            -0.0025289046852871033
+          ],
+          [
+            "e",
+            0.10396887566360746,
+            0.41149112493507817
+          ],
+          [
+            "f",
+            -0.6683278396004703,
+            -0.48473681681411446
+          ],
+          [
+            "m",
+            -0.322064788742351,
+            -0.7136856507076006
+          ],
+          [
+            "n",
+            -0.418239436777102,
+            -0.6500950554560874
+          ],
+          [
+            "o",
+            0.6265404784005448,
+            0.8255111545554434
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 19.796,
+        "load_time": 4.696,
+        "cpu_time": 19.4,
+        "peak_memory_mb": 193.1,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/2022-23_73/grade11/p3"
+      ],
+      "input": "a b c d = iso_trapezoid a b c d; x = on_line x a c, on_line x b d; m = midpoint m a d; y = on_pline y x a b, on_line y a d ? cyclic b c m y",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c d = iso_trapezoid a b c d; x = on_line x a c, on_line x b d; m = midpoint m a d; y = on_pline y x a b, on_line y a d ? cyclic b c m y",
+        "goal": "cyclic b c m y",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4332326563833213,
+            0.5291416986911576
+          ],
+          [
+            "b",
+            0.9407290072417751,
+            0.6627587758726148
+          ],
+          [
+            "c",
+            0.9354160116673661,
+            1.1523080603267115
+          ],
+          [
+            "d",
+            0.1967842383097168,
+            0.9578360833312899
+          ],
+          [
+            "m",
+            0.31500844734651906,
+            0.7434888910112237
+          ],
+          [
+            "x",
+            0.6377511286943677,
+            0.7829315364790885
+          ],
+          [
+            "y",
+            0.3369370130969662,
+            0.7037311583225562
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 18.167,
+        "load_time": 3.082,
+        "cpu_time": 17.84,
+        "peak_memory_mb": 185.2,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/national/2024-25_75/grade09/p2"
+      ],
+      "input": "a b c = triangle a b c; e d = trisegment e d a b; m = midpoint m a c; f = on_line f b m, on_line f c d ? cong b f f m",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = triangle a b c; e d = trisegment e d a b; m = midpoint m a c; f = on_line f b m, on_line f c d ? cong b f f m",
+        "goal": "cong b f f m",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.751002364472457,
+            0.6194042217920358
+          ],
+          [
+            "e",
+            0.5818369141863057,
+            0.5748651960648833
+          ],
+          [
+            "f",
+            0.6999473124900606,
+            0.7851191777963797
+          ],
+          [
+            "m",
+            0.4797268102215131,
+            0.906295108073571
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.338,
+        "load_time": 2.252,
+        "cpu_time": 17.16,
+        "peak_memory_mb": 185.4,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/open/1976-77_04/grade10/p1"
+      ],
+      "input": "o1 = free o1; a = free a; o2 = on_circle o2 o1 a; o3 = on_circle o3 o1 a; p = reflect p a o2 o3; q = intersection_cc q o1 o3 a ? coll o2 p q",
+      "archive_levels": [
+        1
+      ],
+      "result": {
+        "input": "o1 = free o1; a = free a; o2 = on_circle o2 o1 a; o3 = on_circle o3 o1 a; p = reflect p a o2 o3; q = intersection_cc q o1 o3 a ? coll o2 p q",
+        "goal": "coll o2 p q",
+        "policy": "one_point",
+        "status": "transcript",
+        "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+        "proof": "# Problem setup:\n\n## Points\n\n- A(-0.9181, -0.9669)\n- P(1.2010, -3.4320)\n- Q(0.1799, 0.8313)\n- O₁(0.2739, -0.4604)\n- O₂(0.7753, -1.6546)\n- O₃(1.3793, -1.1354)\n\n## Assumptions:\n\n[C0] : O₂P = AO₂\n\n## Numerical checks\n\n[N0] : A, O₂, P are not collinear\n\n\n# Goals\n\nO₂, P, Q are collinear : Proved [2]\n\n\n# Proof:\n\n000. | O₂P = AO₂ [C0], A, O₂, P are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(AO₂,AP) = ∠(AP,O₂P) [0]\n001. | ∠(AO₂,AP) = ∠(AP,O₂P) [0] =(AR Deduction)> O₂P ∥ O₂Q [1]\n002. | O₂P ∥ O₂Q [1] =(r28 Overlapping parallels)> O₂, P, Q are collinear [2]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Angle Chasing to prove O₂P ∥ O₂Q:\n| Premise ∠(AO₂,AP) = ∠(AP,O₂P) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives O₂P ∥ O₂Q\n\nEnd of proof.",
+        "trace_level": 1,
+        "original_figure": [
+          [
+            "a",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "p",
+            1.2010447176740155,
+            -3.4319588266889203
+          ],
+          [
+            "q",
+            0.1799393677410921,
+            0.8312913583711883
+          ],
+          [
+            "o1",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "o2",
+            0.7753340533933878,
+            -1.6545603747116826
+          ],
+          [
+            "o3",
+            1.3792906219296979,
+            -1.1353572763533502
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "A coordinate certificate for the original figure is required for this replay."
+        },
+        "rules_in_proof": {
+          "r13": 1,
+          "AR:angle": 1,
+          "r28": 1
+        },
+        "rules_fired": {
+          "AR:ratio": 156,
+          "r13": 10,
+          "r73": 5,
+          "AR:angle": 190,
+          "r04": 1,
+          "r28": 1
+        },
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 3.602,
+        "load_time": 2.112,
+        "cpu_time": 3.6,
+        "peak_memory_mb": 189.9,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/open/1988-89_16/grade08/p4"
+      ],
+      "input": "o a b1 = triangle o a b1; w1 = on_tline w1 a o a, on_bline w1 a b1; c1 = intersection_lc c1 o w1 b1; i1 = incenter i1 a b1 c1; b2 = between_bound b2 o b1; w2 = on_tline w2 a o a, on_bline w2 a b2; c2 = intersection_lc c2 o w2 b2; i2 = incenter i2 a b2 c2; b3 = between_bound b3 o b1; w3 = on_tline w3 a o a, on_bline w3 a b3; c3 = intersection_lc c3 o w3 b3; i3 = incenter i3 a b3 c3 ? coll i1 i2 i3",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "o a b1 = triangle o a b1; w1 = on_tline w1 a o a, on_bline w1 a b1; c1 = intersection_lc c1 o w1 b1; i1 = incenter i1 a b1 c1; b2 = between_bound b2 o b1; w2 = on_tline w2 a o a, on_bline w2 a b2; c2 = intersection_lc c2 o w2 b2; i2 = incenter i2 a b2 c2; b3 = between_bound b3 o b1; w3 = on_tline w3 a o a, on_bline w3 a b3; c3 = intersection_lc c3 o w3 b3; i3 = incenter i3 a b3 c3 ? coll i1 i2 i3",
+        "goal": "coll i1 i2 i3",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "o",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b1",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "c1",
+            0.4759816050890774,
+            0.8852963231519851
+          ],
+          [
+            "i1",
+            0.6080837673830225,
+            0.9517350539928133
+          ],
+          [
+            "w1",
+            0.8243255406179777,
+            1.0279656121028047
+          ],
+          [
+            "b2",
+            0.4855773880434736,
+            0.9390983914735513
+          ],
+          [
+            "c2",
+            0.529130681527845,
+            1.1832949601966734
+          ],
+          [
+            "i2",
+            0.5777545812940823,
+            0.9797034532968202
+          ],
+          [
+            "w2",
+            0.8307629061821779,
+            1.003515597165441
+          ],
+          [
+            "b3",
+            0.5380746743254365,
+            1.23344254209286
+          ],
+          [
+            "c3",
+            0.4803776004285612,
+            0.9099439879355906
+          ],
+          [
+            "i3",
+            0.5947084851942496,
+            0.9640692205597089
+          ],
+          [
+            "w3",
+            0.8277708829858003,
+            1.0148797198200872
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.096,
+        "load_time": 1.997,
+        "cpu_time": 16.88,
+        "peak_memory_mb": 195.5,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/open/1999-00_27/grade10/p3"
+      ],
+      "input": "a b c = acute_triangle a b c; d = on_circum d a b c; e = reflect e d b c; m = midpoint m a e; p = midpoint p b c; q = midpoint q c a; r = midpoint r a b ? cyclic p q r m",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = acute_triangle a b c; d = on_circum d a b c; e = reflect e d b c; m = midpoint m a e; p = midpoint p b c; q = midpoint q c a; r = midpoint r a b ? cyclic p q r m",
+        "goal": "cyclic p q r m",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            1.2510497140200447,
+            -1.1853494127452027
+          ],
+          [
+            "b",
+            2.239070455628612,
+            0.6276706964466059
+          ],
+          [
+            "c",
+            -3.22837022085612,
+            3.168113259025205
+          ],
+          [
+            "d",
+            2.279986367365495,
+            1.188755419457037
+          ],
+          [
+            "e",
+            1.836624971408034,
+            0.2345704414741412
+          ],
+          [
+            "m",
+            1.5438373427140393,
+            -0.47538948563553074
+          ],
+          [
+            "p",
+            -0.494649882613754,
+            1.8978919777359053
+          ],
+          [
+            "q",
+            -0.9886602534180376,
+            0.9913819231400011
+          ],
+          [
+            "r",
+            1.7450600848243285,
+            -0.2788393581492984
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.493,
+        "load_time": 2.401,
+        "cpu_time": 17.3,
+        "peak_memory_mb": 195.1,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/open/2001-02_29/grade10/p4"
+      ],
+      "input": "b m = segment b m; n = s_angle m b n 60o; e = excenter e b m n; a = reflect a n m e; c = reflect c m n e; o = circle o a b c ? coll a n o; coll c m o",
+      "archive_levels": [
+        1
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «coll» jānorāda 3 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/open/2002-03_30/grade07/p4"
+      ],
+      "input": "a c = segment a c; d = on_circle d a c; b = on_circle b d a; e = on_circle e b d, on_circle e c a; e1 = midpoint e1 b c ? perp e e1 b c",
+      "archive_levels": [
+        2
+      ],
+      "result": {
+        "input": "a c = segment a c; d = on_circle d a c; b = on_circle b d a; e = on_circle e b d, on_circle e c a; e1 = midpoint e1 b c ? perp e e1 b c",
+        "goal": "perp e e1 b c",
+        "policy": "one_point",
+        "status": "transcript",
+        "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+        "proof": "# Problem setup:\n\n## Points\n\n- A(0.7148, -0.9328)\n- B(0.5950, -1.3208)\n- C(0.4593, -0.6487)\n- D(0.9642, -1.2223)\n- E(0.6926, -0.9513)\n- F(0.2687, -1.0369)\n- E₁(0.5271, -0.9847)\n\n## Assumptions:\n\n[C0] : AC = CE\n[C1] : BE = BD\n[C2] : F is the circumcenter of the circle ●BCE\n[C3] : E₁ is the midpoint of BC\n\n## Numerical checks\n\n[N0] : B, C, E are not collinear\n[N1] : B, C, F are not collinear\n[N2] : B, E, F are not collinear\n\n\n# Goals\n\nBC ⟂ EE₁ : Proved [10]\n\n\n# Proof:\n\n000. | AC = CE [C0], BE = BD [C1] =(AR Deduction)> CE = BE [0]\n001. | CE = BE [0], B, C, E are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(BC,BE) = ∠(CE,BC) [1]\n002. | F is the circumcenter of the circle ●BCE [C2] =(r72 Disassembling a circle)> BF = CF [2]\n003. | BF = CF [2], B, C, F are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(BC,BF) = ∠(CF,BC) [3]\n004. | F is the circumcenter of the circle ●BCE [C2] =(r72 Disassembling a circle)> BF = EF [4]\n005. | BF = EF [4], B, E, F are not collinear [N2] =(r13 Isosceles triangle equal angles)> ∠(BE,BF) = ∠(EF,BE) [5]\n006. | F is the circumcenter of the circle ●BCE [C2], E₁ is the midpoint of BC [C3] =(r17 Central angle vs inscribed angle I)> ∠(BE,CE) = ∠(E₁F,CF) [6]\n007. | ∠(BC,BF) = ∠(CF,BC) [3], ∠(BE,BF) = ∠(EF,BE) [5], ∠(BE,CE) = ∠(E₁F,CF) [6] =(AR Deduction)> E₁F ∥ EF [7]\n008. | E₁F ∥ EF [7] =(r28 Overlapping parallels)> E, E₁, F are collinear [8]\n009. | E, E₁, F are collinear [8] =(r82 Parallel from collinear)> EE₁ ∥ EF [9]\n010. | ∠(BC,BE) = ∠(CE,BC) [1], ∠(BC,BF) = ∠(CF,BC) [3], EE₁ ∥ EF [9] =(AR Deduction)> BC ⟂ EE₁ [10]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove CE = BE:\n| Premise AC = CE gives a linear equation with coefficients {}\n| Premise BE = BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CE = BE\n\n\n\n007. | Angle Chasing to prove E₁F ∥ EF:\n| Premise ∠(BC,BF) = ∠(CF,BC) gives a linear equation with coefficients {}\n| Premise ∠(BE,BF) = ∠(EF,BE) gives a linear equation with coefficients {}\n| Premise ∠(BE,CE) = ∠(E₁F,CF) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives E₁F ∥ EF\n\n\n\n010. | Angle Chasing to prove BC ⟂ EE₁:\n| Premise ∠(BC,BE) = ∠(CE,BC) gives a linear equation with coefficients {}\n| Premise ∠(BC,BF) = ∠(CF,BC) gives a linear equation with coefficients {}\n| Premise EE₁ ∥ EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BC ⟂ EE₁\n\nEnd of proof.",
+        "trace_level": 2,
+        "original_figure": [
+          [
+            "a",
+            0.7148085531751387,
+            -0.9328288493890713
+          ],
+          [
+            "b",
+            0.594986371484566,
+            -1.3207559093641605
+          ],
+          [
+            "c",
+            0.45931089285988813,
+            -0.648688758794882
+          ],
+          [
+            "d",
+            0.9642119802779551,
+            -1.2223328667339286
+          ],
+          [
+            "e",
+            0.6926126106337458,
+            -0.951318820079627
+          ],
+          [
+            "e1",
+            0.5271486321722271,
+            -0.9847223340795213
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [
+          {
+            "clauses": [
+              "f = circle f b c e"
+            ],
+            "source": "heuristics",
+            "note": ""
+          }
+        ],
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Perpendicular-bisector identity",
+          "goal": "perp e e1 b c",
+          "steps": [
+            "|b e| = |b d| by on_circle e b d",
+            "|b d| = |a d| by on_circle b d a",
+            "|a d| = |a c| by on_circle d a c",
+            "|a c| = |c e| by on_circle e c a",
+            "e1 = (b + c)/2 by the input midpoint definition.",
+            "2(e − e1)·(c − b) = |e − b|² − |e − c|² by expansion."
+          ],
+          "assumptions": [
+            "The input construction holds and both lines in the goal have distinct endpoints."
+          ],
+          "criterion": "Difference of the two squared distances",
+          "residuals": [
+            "0"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "Automatic auxiliary constructions need a separate existence and step check."
+        },
+        "rules_in_proof": {
+          "AR:ratio": 1,
+          "r13": 3,
+          "r72": 2,
+          "r17": 1,
+          "AR:angle": 2,
+          "r28": 1,
+          "r82": 1
+        },
+        "rules_fired": {
+          "AR:ratio": 280,
+          "r13": 8,
+          "r17": 2,
+          "r51": 2,
+          "r55": 1,
+          "r56": 1,
+          "r72": 3,
+          "r82": 5,
+          "AR:angle": 169,
+          "r28": 1
+        },
+        "depth": 1,
+        "ddar_calls": 2,
+        "wall_time": 6.448,
+        "load_time": 2.277,
+        "cpu_time": 6.38,
+        "peak_memory_mb": 190.6,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/open/2003-04_31/grade09/p3"
+      ],
+      "input": "a b = segment a b; c = psquare c b a; d = parallelogram d a b c; o = on_bline o a b; e = intersection_lc e d o b; f = intersection_lc f c o b; m = midpoint m c f ? perp e m b c",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b = segment a b; c = psquare c b a; d = parallelogram d a b c; o = on_bline o a b; e = intersection_lc e d o b; f = intersection_lc f c o b; m = midpoint m c f ? perp e m b c",
+        "goal": "perp e m b c",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            -1.4245711085982928,
+            0.22503159782757742
+          ],
+          [
+            "d",
+            -0.23259478182777357,
+            0.7315497542982597
+          ],
+          [
+            "e",
+            -0.19030540259277837,
+            0.8363384641606209
+          ],
+          [
+            "f",
+            -1.4870704392256586,
+            0.37210968692493424
+          ],
+          [
+            "m",
+            -1.4558207739119757,
+            0.29857064237625586
+          ],
+          [
+            "o",
+            -0.6065735322913752,
+            -0.044158442773662765
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.092,
+        "load_time": 2.041,
+        "cpu_time": 16.91,
+        "peak_memory_mb": 217.8,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/open/2008-09_36/grade11/p4"
+      ],
+      "input": "a b c d = quadrangle a b c d; k = shift k a c d; f = on_circle f a k; h = shift h f c b; g = shift g d a b; e = on_circle e d g, on_circle e f h; a1 = midpoint a1 a c; b1 = midpoint b1 b d; c1 = midpoint c1 c e; d1 = midpoint d1 d f; e1 = midpoint e1 e a; f1 = midpoint f1 f b; x = on_line x a1 d1, on_line x b1 e1 ? coll x c1 f1",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c d = quadrangle a b c d; k = shift k a c d; f = on_circle f a k; h = shift h f c b; g = shift g d a b; e = on_circle e d g, on_circle e f h; a1 = midpoint a1 a c; b1 = midpoint b1 b d; c1 = midpoint c1 c e; d1 = midpoint d1 d f; e1 = midpoint e1 e a; f1 = midpoint f1 f b; x = on_line x a1 d1, on_line x b1 e1 ? coll x c1 f1",
+        "goal": "coll x c1 f1",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.11837060475151973,
+            1.3489587930484523
+          ],
+          [
+            "b",
+            -0.38972678183063025,
+            0.6475678450660542
+          ],
+          [
+            "c",
+            0.605264564474407,
+            -0.374413390039698
+          ],
+          [
+            "d",
+            0.7559190282451819,
+            0.21385923979717858
+          ],
+          [
+            "e",
+            1.506154086530064,
+            0.16160223958748482
+          ],
+          [
+            "f",
+            0.4390522986435986,
+            1.108041460256038
+          ],
+          [
+            "g",
+            1.0272752053242924,
+            0.9152501877795767
+          ],
+          [
+            "h",
+            1.4340436449486358,
+            0.08606022515028577
+          ],
+          [
+            "k",
+            -0.2690250685222946,
+            0.7606861632115758
+          ],
+          [
+            "x",
+            0.3691696286518344,
+            0.5489473574683087
+          ],
+          [
+            "a1",
+            0.24344697986144365,
+            0.4872727015043772
+          ],
+          [
+            "b1",
+            0.1830961232072758,
+            0.4307135424316164
+          ],
+          [
+            "c1",
+            1.0557093255022356,
+            -0.10640557522610658
+          ],
+          [
+            "d1",
+            0.5974856634443902,
+            0.6609503500266083
+          ],
+          [
+            "e1",
+            0.6938917408892722,
+            0.7552805163179686
+          ],
+          [
+            "f1",
+            0.024662758406484186,
+            0.8778046526610461
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 18.164,
+        "load_time": 3.072,
+        "cpu_time": 17.83,
+        "peak_memory_mb": 188.6,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/open/2015-16_43/grade09/p3"
+      ],
+      "input": "m b = segment m b; a = mirror a b m; n = on_tline n b b m, s_angle b m n 30o; n2 = reflect n2 n a b; d = on_tline d a a b, on_pline d n m n2; c = parallelogram c b a d ? cong m c c d; cong m d c d",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «cong» jānorāda 4 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/open/2018-19_46/grade07/p3"
+      ],
+      "input": "p a d = between p a d; b = on_circle b a p; c = on_circle c d p; i = incenter i a b d; j = incenter j a d c; m = on_line m a i, on_line m d j ? cong b m c m",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "p a d = between p a d; b = on_circle b a p; c = on_circle c d p; i = incenter i a b d; j = incenter j a d c; m = on_line m a i, on_line m d j ? cong b m c m",
+        "goal": "cong b m c m",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            1.1728856602479825,
+            -1.0093276274612424
+          ],
+          [
+            "c",
+            -1.1076103605059104,
+            -1.117126184308113
+          ],
+          [
+            "d",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "i",
+            0.2533763117323299,
+            -0.7407124755667484
+          ],
+          [
+            "j",
+            -0.9041076226724465,
+            -0.9904259961897443
+          ],
+          [
+            "m",
+            0.1099049490495223,
+            -2.697829199876961
+          ],
+          [
+            "p",
+            -0.6954754977508136,
+            -0.8723627147444524
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.222,
+        "load_time": 2.144,
+        "cpu_time": 17.1,
+        "peak_memory_mb": 194.8,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/open/2021-22_47/grade09/p3"
+      ],
+      "input": "a b c d = quadrangle a b c d; e = parallelogram e a b d; f = on_pline f e b c, on_pline f a c d ? cong b c e f; cong c d a f",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «cong» jānorāda 4 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/open/2021-22_47/grade11/p3"
+      ],
+      "input": "a c = segment a c; d = on_circle d a c; e = reflect e d a c; b = foot b c a e; h = foot h d a c; m = midpoint m c d ? coll b h m",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a c = segment a c; d = on_circle d a c; e = reflect e d a c; b = foot b c a e; h = foot h d a c; m = midpoint m c d ? coll b h m",
+        "goal": "coll b h m",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.8255111545554434,
+            0.21327155153435973
+          ],
+          [
+            "b",
+            0.6880570368783803,
+            -0.038037233962266936
+          ],
+          [
+            "c",
+            0.4589931219679968,
+            0.08724998293084574
+          ],
+          [
+            "d",
+            1.1812828986165023,
+            0.05950754374054859
+          ],
+          [
+            "e",
+            1.0114964259701493,
+            0.5533103475295535
+          ],
+          [
+            "h",
+            1.0963896622933258,
+            0.30640894563505106
+          ],
+          [
+            "m",
+            0.8201380102922495,
+            0.07337876333569716
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.48,
+        "load_time": 2.428,
+        "cpu_time": 17.34,
+        "peak_memory_mb": 207.0,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/regional/1975-76_26/grade09/p3"
+      ],
+      "input": "o = free o; a = free a; b = on_circle b o a; c = on_tline c a o a, on_tline c b o b; p = on_circle p o a; d = foot d p a b; e = foot e p a c; f = foot f p b c ? eqratio p d p e p f p d",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "o = free o; a = free a; b = on_circle b o a; c = on_tline c a o a, on_tline c b o b; p = on_circle p o a; d = foot d p a b; e = foot e p a c; f = foot f p b c ? eqratio p d p e p f p d",
+        "goal": "eqratio p d p e p f p d",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "b",
+            0.7753340533933878,
+            -1.6545603747116826
+          ],
+          [
+            "c",
+            -0.4136985721294427,
+            -2.1538290954377795
+          ],
+          [
+            "d",
+            1.1128176319653234,
+            -1.7915987410505636
+          ],
+          [
+            "e",
+            -0.5060454360368579,
+            -1.9365115635330588
+          ],
+          [
+            "f",
+            1.4741006163173302,
+            -1.361151867267402
+          ],
+          [
+            "o",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "p",
+            1.3792906219296979,
+            -1.1353572763533502
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.173,
+        "load_time": 2.108,
+        "cpu_time": 17.06,
+        "peak_memory_mb": 210.7,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/regional/1987-88_38/grade07/p2"
+      ],
+      "input": "a b c d = quadrangle a b c d; m = midpoint m a b; n = midpoint n c d; p = midpoint p a c; k = midpoint k b d ? para m p k n; para m k p n",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «para» jānorāda 4 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/regional/1990-91_41/grade08/p2"
+      ],
+      "input": "a b c = triangle a b c; m = midpoint m a b; p = midpoint p a c; k = on_line k m p; d = mirror d b k; n = midpoint n c d ? coll m p n",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = triangle a b c; m = midpoint m a b; p = midpoint p a c; k = on_line k m p; d = mirror d b k; n = midpoint n c d ? coll m p n",
+        "goal": "coll m p n",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.7075093065868894,
+            0.04207932355901345
+          ],
+          [
+            "k",
+            0.8138385606727488,
+            0.3530112855391008
+          ],
+          [
+            "m",
+            0.6664196393293813,
+            0.5971347089284595
+          ],
+          [
+            "n",
+            0.6271457315648805,
+            0.6621716846842123
+          ],
+          [
+            "p",
+            0.4797268102215131,
+            0.906295108073571
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.173,
+        "load_time": 2.095,
+        "cpu_time": 17.05,
+        "peak_memory_mb": 192.6,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/regional/1997-98_48/grade10/p4"
+      ],
+      "input": "b c = segment b c; p q = trisegment p q b c; a = free a; m = midpoint m a b; s = on_line s a q, on_line s c m; b2 = mirror b2 c b; d = on_line d s p, on_pline d b2 b s; n = midpoint n c d ? para a b c d; para a d b c",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «para» jānorāda 4 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/regional/1997-98_48/grade11/p3"
+      ],
+      "input": "c = free c; a = free a; b = s_angle a c b 45o; m = foot m a b c; n = foot n b c a; s = midpoint s a b ? cong s m s n; perp s m s n",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «cong» jānorāda 4 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/regional/2001-02_52/grade12/p3"
+      ],
+      "input": "a b = segment a b; d = eq_triangle d a b; c = parallelogram c b a d; y = on_line y a c; x = on_line x a d, on_pline x y c d; z = on_line z c d, on_pline z y a d ? cong b x b z; cong b x x z",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «cong» jānorāda 4 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/regional/2015-16_66/grade11/p3"
+      ],
+      "input": "a b c d = quadrangle a b c d; e = on_line e a c, on_line e b d; f = on_circum f a b e, on_circum f c d e ? simtri a b f c d f",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c d = quadrangle a b c d; e = on_line e a c, on_line e b d; f = on_circum f a b e, on_circum f c d e ? simtri a b f c d f",
+        "goal": "simtri a b f c d f",
+        "policy": "one_point",
+        "status": "search_exhausted",
+        "reason": "not solved within depth 1",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.11837060475151973,
+            1.3489587930484523
+          ],
+          [
+            "b",
+            -0.38972678183063025,
+            0.6475678450660542
+          ],
+          [
+            "c",
+            0.605264564474407,
+            -0.374413390039698
+          ],
+          [
+            "d",
+            0.7559190282451819,
+            0.21385923979717858
+          ],
+          [
+            "e",
+            0.2830910973743752,
+            0.3928583166729326
+          ],
+          [
+            "f",
+            0.23161531317627368,
+            0.37395820959637077
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": {
+          "r03": 12,
+          "r82": 6,
+          "AR:angle": 189
+        },
+        "depth": 1,
+        "ddar_calls": 5,
+        "wall_time": 15.204,
+        "load_time": 1.989,
+        "cpu_time": 15.08,
+        "peak_memory_mb": 188.7,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/regional/2016-17_67/grade07/p4"
+      ],
+      "input": "a b c = triangle a b c; d = on_line d a c, angle_bisector d a b c; x = foot x a b d; f = mirror f d x; e = on_line e b c, on_pline e f a c ? eqangle a b a f e f e b",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = triangle a b c; d = on_line d a c, angle_bisector d a b c; x = foot x a b d; f = mirror f d x; e = on_line e b c, on_pline e f a c ? eqangle a b a f e f e b",
+        "goal": "eqangle a b a f e f e b",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.4691062643944332,
+            0.846747353094485
+          ],
+          [
+            "e",
+            0.6488874400374318,
+            1.1131792965405252
+          ],
+          [
+            "f",
+            0.5924526395431529,
+            0.7967581137837704
+          ],
+          [
+            "x",
+            0.5307794519687931,
+            0.8217527334391277
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.022,
+        "load_time": 1.946,
+        "cpu_time": 16.91,
+        "peak_memory_mb": 196.1,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/regional/2021-22_72/grade12/p3"
+      ],
+      "input": "a b = segment a b; c = on_circle c b a; d = on_circle d c b; e = on_line e a c, on_line e b d; x = angle_bisector x b a d, angle_bisector x a d c ? cyclic a d e x",
+      "archive_levels": [
+        1
+      ],
+      "result": {
+        "input": "a b = segment a b; c = on_circle c b a; d = on_circle d c b; e = on_line e a c, on_line e b d; x = angle_bisector x b a d, angle_bisector x a d c ? cyclic a d e x",
+        "goal": "cyclic a d e x",
+        "policy": "one_point",
+        "status": "transcript",
+        "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+        "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-0.4166, -2.1611)\n- D(0.6887, -2.8360)\n- E(-0.2482, -1.7462)\n- X(-0.2601, -1.4424)\n\n## Assumptions:\n\n[C0] : ∠(AD,DX) = ∠(DX,CD)\n[C1] : A, C, E are collinear\n[C2] : B, D, E are collinear\n\n## Numerical checks\n\n[N0] : A, D, E, X are not collinear\n\n\n# Goals\n\nADEX are cyclic : Proved [4]\n\n\n# Proof:\n\n000. | A, C, E are collinear [C1] =(r82 Parallel from collinear)> AC ∥ AE [0]\n001. | A, C, E are collinear [C1] =(r82 Parallel from collinear)> AE ∥ CE [1]\n002. | B, D, E are collinear [C2] =(r82 Parallel from collinear)> DE ∥ BD [2]\n003. | ∠(AD,DX) = ∠(DX,CD) [C0], AC ∥ AE [0], AE ∥ CE [1], DE ∥ BD [2] =(AR Deduction)> ∠(AE,DE) = ∠(AX,DX) [3]\n004. | ∠(AE,DE) = ∠(AX,DX) [3], A, D, E, X are not collinear [N0] =(r04 Congruent angles are in a cyclic)> ADEX are cyclic [4]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Angle Chasing to prove ∠(AE,DE) = ∠(AX,DX):\n| Premise ∠(AD,DX) = ∠(DX,CD) gives a linear equation with coefficients {}\n| Premise AC ∥ AE gives a linear equation with coefficients {}\n| Premise AE ∥ CE gives a linear equation with coefficients {}\n| Premise DE ∥ BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AE,DE) = ∠(AX,DX)\n\nEnd of proof.",
+        "trace_level": 1,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            -0.41664227337713144,
+            -2.161078531182365
+          ],
+          [
+            "d",
+            0.6887249739096578,
+            -2.8360092350634556
+          ],
+          [
+            "e",
+            -0.2481685975997349,
+            -1.7461794009933607
+          ],
+          [
+            "x",
+            -0.2600691843371053,
+            -1.4424294001756608
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "A coordinate certificate for the original figure is required for this replay."
+        },
+        "rules_in_proof": {
+          "r82": 3,
+          "AR:angle": 1,
+          "r04": 1
+        },
+        "rules_fired": {
+          "AR:ratio": 10,
+          "r13": 2,
+          "r82": 6,
+          "AR:angle": 157,
+          "r04": 1
+        },
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 4.115,
+        "load_time": 2.48,
+        "cpu_time": 4.06,
+        "peak_memory_mb": 189.5,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/regional/2024-25_75/grade07/p3"
+      ],
+      "input": "b c = segment b c; u = on_circle u c b; t1 t2 = trisect t1 t2 b c u; w = reflect w t1 c u; n = on_line n c u, on_pline n b c w; v = angle_bisector v t2 c u, on_line v b u; v1 = reflect v1 v b c; m = on_pline m b c v1, eqangle3 m c b c b v; a = on_line a b n, on_line a c m ? eqangle b a b c c b c a",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "b c = segment b c; u = on_circle u c b; t1 t2 = trisect t1 t2 b c u; w = reflect w t1 c u; n = on_line n c u, on_pline n b c w; v = angle_bisector v t2 c u, on_line v b u; v1 = reflect v1 v b c; m = on_pline m b c v1, eqangle3 m c b c b v; a = on_line a b n, on_line a c m ? eqangle b a b c c b c a",
+        "goal": "eqangle b a b c c b c a",
+        "policy": "one_point",
+        "status": "goal_without_transcript",
+        "reason": "DD-AR reached the goal. Extraction stopped (time limit (15s)).",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.17824508659093252,
+            -1.0521329069366034
+          ],
+          [
+            "b",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "c",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "m",
+            0.368577727993465,
+            -1.1150990383199433
+          ],
+          [
+            "n",
+            -0.6326174316777847,
+            -1.6467232374069756
+          ],
+          [
+            "u",
+            -0.41664227337713144,
+            -2.161078531182365
+          ],
+          [
+            "v",
+            -0.27051168012660853,
+            -1.8012035788856362
+          ],
+          [
+            "w",
+            -1.492603174748296,
+            -1.7187994807425016
+          ],
+          [
+            "t1",
+            0.021026548630373645,
+            -1.0832340980752493
+          ],
+          [
+            "v1",
+            -1.0691720654922767,
+            0.07826364321461954
+          ],
+          [
+            "t2",
+            -0.16374544736459676,
+            -1.538271005579376
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 17.17,
+        "load_time": 2.074,
+        "cpu_time": 17.11,
+        "peak_memory_mb": 203.3,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/school/1987-88_38/grade07/p2"
+      ],
+      "input": "a b = segment a b; c = on_circle c b a; d = on_bline d a c ? perp a c b d",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b = segment a b; c = on_circle c b a; d = on_bline d a c ? perp a c b d",
+        "goal": "perp a c b d",
+        "policy": "one_point",
+        "status": "search_exhausted",
+        "reason": "not solved within depth 1",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            -0.41664227337713144,
+            -2.161078531182365
+          ],
+          [
+            "d",
+            -0.4317613773500173,
+            -1.164407975166279
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": {
+          "AR:ratio": 8,
+          "r13": 1,
+          "AR:angle": 2
+        },
+        "depth": 1,
+        "ddar_calls": 5,
+        "wall_time": 3.903,
+        "load_time": 2.145,
+        "cpu_time": 3.86,
+        "peak_memory_mb": 186.6,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/school/1993-94_44/grade11/p1"
+      ],
+      "input": "a b c = triangle a b c; u = on_circle u b a; d = on_line d b u, on_aline d c a u b a ? eqangle c b c a d b d a",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = triangle a b c; u = on_circle u b a; d = on_line d b u, on_aline d c a u b a ? eqangle c b c a d b d a",
+        "goal": "eqangle c b c a d b d a",
+        "policy": "one_point",
+        "status": "goal_without_transcript",
+        "reason": "DD-AR reached the goal. Extraction stopped (time limit (15s)).",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.9660092587934247,
+            1.0178100257535068
+          ],
+          [
+            "u",
+            0.852747405881625,
+            0.14350059177696062
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 17.524,
+        "load_time": 2.425,
+        "cpu_time": 17.45,
+        "peak_memory_mb": 192.6,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/school/1999-00_50/grade09/p4"
+      ],
+      "input": "a b c = triangle a b c; i = incenter i a b c; m = foot m i a b; n = foot n i b c; k = foot k i c a; i1 = incenter i1 a m k; i2 = incenter i2 b n m; i3 = incenter i3 c k n ? cong i i1 i m; cong i i2 i m; cong i i3 i m",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «cong» jānorāda 4 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/school/1999-00_50/grade10/p4"
+      ],
+      "input": "a b c = acute_triangle a b c; h = orthocenter h a b c; o1 = circle o1 a b c; o2 = circle o2 a b h ? cong o1 a o2 a",
+      "archive_levels": [
+        2
+      ],
+      "result": {
+        "input": "a b c = acute_triangle a b c; h = orthocenter h a b c; o1 = circle o1 a b c; o2 = circle o2 a b h ? cong o1 a o2 a",
+        "goal": "cong o1 a o2 a",
+        "policy": "one_point",
+        "status": "search_exhausted",
+        "reason": "not solved within depth 1",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            1.2510497140200447,
+            -1.1853494127452027
+          ],
+          [
+            "b",
+            2.239070455628612,
+            0.6276706964466059
+          ],
+          [
+            "c",
+            -3.22837022085612,
+            3.168113259025205
+          ],
+          [
+            "h",
+            1.9600894293818698,
+            0.3406180065211252
+          ],
+          [
+            "o1",
+            -0.8491697402946669,
+            1.1349082681027416
+          ],
+          [
+            "o2",
+            4.339289909943307,
+            -1.69258698440133
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": {
+          "AR:angle": 117,
+          "r72": 6,
+          "AR:ratio": 54,
+          "r13": 6
+        },
+        "depth": 1,
+        "ddar_calls": 5,
+        "wall_time": 8.95,
+        "load_time": 2.147,
+        "cpu_time": 8.87,
+        "peak_memory_mb": 192.4,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/school/2001-02_52/grade08/p2"
+      ],
+      "input": "a c = segment a c; b = on_line b a c; m = eq_triangle m a b; n = eq_triangle n b c ? cong a n c m",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a c = segment a c; b = on_line b a c; m = eq_triangle m a b; n = eq_triangle n b c ? cong a n c m",
+        "goal": "cong a n c m",
+        "policy": "one_point",
+        "status": "search_exhausted",
+        "reason": "not solved within depth 1",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.27006483166000117,
+            -0.6915888004544855
+          ],
+          [
+            "c",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "m",
+            0.20212163331947153,
+            -1.0471152924808225
+          ],
+          [
+            "n",
+            -0.3555936627401515,
+            -1.3904409383741947
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": {
+          "AR:angle": 133,
+          "AR:ratio": 68,
+          "r82": 3
+        },
+        "depth": 1,
+        "ddar_calls": 5,
+        "wall_time": 11.268,
+        "load_time": 2.02,
+        "cpu_time": 11.19,
+        "peak_memory_mb": 188.8,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/school/2007-08_58/grade11/p3"
+      ],
+      "input": "a b c = triangle a b c; d = on_pline d a b c; k = on_line k a c, on_line k b d; e = on_line e a b, on_pline e k b c; h = foot h d c e ? cong a h a d",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = triangle a b c; d = on_pline d a b c; k = on_line k a c, on_line k b d; e = on_line e a b, on_pline e k b c; h = foot h d c e ? cong a h a d",
+        "goal": "cong a h a d",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.1306415757767388,
+            0.9973632450863694
+          ],
+          [
+            "e",
+            0.6310506888897117,
+            0.5878225320571767
+          ],
+          [
+            "h",
+            0.5748135745802918,
+            1.0512622728770553
+          ],
+          [
+            "k",
+            0.470380231800828,
+            0.8538902909625096
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 16.964,
+        "load_time": 1.897,
+        "cpu_time": 16.86,
+        "peak_memory_mb": 195.5,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/school/2010-11_61/grade09/p2"
+      ],
+      "input": "b c = segment b c; m = midpoint m b c; l = on_circle l b c; c1 = reflect c1 c b l; a = on_line a b c1, on_tline a m b l ? cong a b b m",
+      "archive_levels": [
+        1
+      ],
+      "result": {
+        "input": "b c = segment b c; m = midpoint m b c; l = on_circle l b c; c1 = reflect c1 c b l; a = on_line a b c1, on_tline a m b l ? cong a b b m",
+        "goal": "cong a b b m",
+        "policy": "one_point",
+        "status": "transcript",
+        "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+        "proof": "# Problem setup:\n\n## Points\n\n- A(0.8721, -0.2123)\n- B(0.2739, -0.4604)\n- C(-0.9181, -0.9669)\n- L(0.7753, -1.6546)\n- M(-0.3221, -0.7137)\n- C₁(1.4702, 0.0359)\n\n## Assumptions:\n\n[C0] : A, B, C₁ are collinear\n[C1] : M is the midpoint of BC\n[C2] : AM ⟂ BL\n\n## Numerical checks\n\n[N0] : A, B, M are not collinear\n\n\n# Goals\n\nBM = AB : Proved [5]\n\n\n# Proof:\n\n000. | A, B, C₁ are collinear [C0] =(r82 Parallel from collinear)> AC₁ ∥ AB [0]\n001. | M is the midpoint of BC [C1] =(r56 Properties of midpoint (coll))> B, C, M are collinear [1]\n002. | B, C, M are collinear [1] =(r82 Parallel from collinear)> BM ∥ BC [2]\n003. | B, C, M are collinear [1] =(r82 Parallel from collinear)> CM ∥ BM [3]\n004. | AC₁ ∥ AB [0], BM ∥ BC [2], CM ∥ BM [3], AM ⟂ BL [C2] =(AR Deduction)> ∠(AB,AM) = ∠(AM,BM) [4]\n005. | ∠(AB,AM) = ∠(AM,BM) [4], A, B, M are not collinear [N0] =(r14 Equal base angles imply isosceles)> BM = AB [5]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove ∠(AB,AM) = ∠(AM,BM):\n| Premise AC₁ ∥ AB gives a linear equation with coefficients {}\n| Premise BM ∥ BC gives a linear equation with coefficients {}\n| Premise CM ∥ BM gives a linear equation with coefficients {}\n| Premise AM ⟂ BL gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AM) = ∠(AM,BM)\n\nEnd of proof.",
+        "trace_level": 1,
+        "original_figure": [
+          [
+            "a",
+            0.8720580710868655,
+            -0.21227956661922345
+          ],
+          [
+            "b",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "c",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "l",
+            0.7753340533933878,
+            -1.6545603747116826
+          ],
+          [
+            "m",
+            -0.322064788742351,
+            -0.7136856507076006
+          ],
+          [
+            "c1",
+            1.4701927675308506,
+            0.03586743923381919
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "A coordinate certificate for the original figure is required for this replay."
+        },
+        "rules_in_proof": {
+          "r82": 3,
+          "r56": 1,
+          "AR:angle": 1,
+          "r14": 1
+        },
+        "rules_fired": {
+          "AR:angle": 216,
+          "AR:ratio": 57,
+          "r13": 4,
+          "r51": 2,
+          "r55": 1,
+          "r56": 1,
+          "r73": 1,
+          "r82": 6,
+          "r04": 1,
+          "r14": 1
+        },
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 3.549,
+        "load_time": 1.974,
+        "cpu_time": 3.51,
+        "peak_memory_mb": 190.0,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/school/2015-16_66/grade07/p2"
+      ],
+      "input": "o a = segment o a; c = mirror c a o; b = on_circle b o a; x = angle_bisector x a o b, on_line x a b; y = angle_bisector y b o c, on_line y b c ? perp o x o y",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "o a = segment o a; c = mirror c a o; b = on_circle b o a; x = angle_bisector x a o b, on_line x a b; y = angle_bisector y b o c, on_line y b c ? perp o x o y",
+        "goal": "perp o x o y",
+        "policy": "one_point",
+        "status": "goal_without_transcript",
+        "reason": "DD-AR reached the goal. Extraction stopped (time limit (15s)).",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "b",
+            0.7753340533933878,
+            -1.6545603747116826
+          ],
+          [
+            "c",
+            1.4658997014134278,
+            0.04609158399842306
+          ],
+          [
+            "o",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "x",
+            -0.07135944936711147,
+            -1.3107525518273122
+          ],
+          [
+            "y",
+            1.1206168774034078,
+            -0.8042343953566298
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 17.002,
+        "load_time": 1.916,
+        "cpu_time": 16.95,
+        "peak_memory_mb": 195.8,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/tst/2021_bw/p10"
+      ],
+      "input": "m = free m; x = free x; y = mirror y x m; a = on_circle a m x; b = on_line b x m; c = mirror c b m; z = mirror z a m; p = intersection_lc p c m z; q = intersection_lc q b m z; s = on_line s p q, on_line s x y ? perp a s a m",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "m = free m; x = free x; y = mirror y x m; a = on_circle a m x; b = on_line b x m; c = mirror c b m; z = mirror z a m; p = intersection_lc p c m z; q = intersection_lc q b m z; s = on_line s p q, on_line s x y ? perp a s a m",
+        "goal": "perp a s a m",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.8761615684274093,
+            0.9494908793116106
+          ],
+          [
+            "b",
+            -0.9765861929377283,
+            0.6405257868044495
+          ],
+          [
+            "c",
+            -1.0124598063816794,
+            0.7890913195458279
+          ],
+          [
+            "m",
+            -0.9945229996597038,
+            0.7148085531751387
+          ],
+          [
+            "p",
+            -0.9522822508111808,
+            0.9742328036624408
+          ],
+          [
+            "q",
+            -0.7820209179027763,
+            0.8694956174473482
+          ],
+          [
+            "s",
+            -1.0754624082365836,
+            1.0500077483658838
+          ],
+          [
+            "x",
+            -0.9328288493890713,
+            0.45931089285988813
+          ],
+          [
+            "y",
+            -1.0562171499303363,
+            0.9703062134903893
+          ],
+          [
+            "z",
+            -1.1128844308919983,
+            0.4801262270386668
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.016,
+        "load_time": 1.965,
+        "cpu_time": 16.9,
+        "peak_memory_mb": 197.7,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/tst/2021_bw/p9"
+      ],
+      "input": "o = free o; a = free a; b = on_circle b o a; c = on_circle c o a; e = on_circle e o a; m = midpoint m b e; d = reflect d c o m; f = on_tline f b o b, on_line f a c; g = on_line g b d, on_line g a e; q = circle q a d g ? perp f g g q",
+      "archive_levels": [
+        1
+      ],
+      "result": {
+        "input": "o = free o; a = free a; b = on_circle b o a; c = on_circle c o a; e = on_circle e o a; m = midpoint m b e; d = reflect d c o m; f = on_tline f b o b, on_line f a c; g = on_line g b d, on_line g a e; q = circle q a d g ? perp f g g q",
+        "goal": "perp f g g q",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "b",
+            0.7753340533933878,
+            -1.6545603747116826
+          ],
+          [
+            "c",
+            1.3792906219296979,
+            -1.1353572763533502
+          ],
+          [
+            "d",
+            -1.0199022494041503,
+            -0.5185940975617584
+          ],
+          [
+            "e",
+            -0.7412196189884328,
+            -1.264698236089098
+          ],
+          [
+            "f",
+            1.9178217030436344,
+            -1.1748356514010594
+          ],
+          [
+            "g",
+            -1.2833131986007176,
+            -0.35191634330006877
+          ],
+          [
+            "m",
+            0.017057217202477493,
+            -1.4596293054003904
+          ],
+          [
+            "o",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "q",
+            -1.4095165627169453,
+            -0.8428441774150115
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.075,
+        "load_time": 2.016,
+        "cpu_time": 16.93,
+        "peak_memory_mb": 202.6,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/tst/2022_bw/p9"
+      ],
+      "input": "o = free o; a = free a; b = on_circle b o a; c = on_circle c o a; d = on_circle d o a; p = on_line p a b, on_line p c d; q = on_line q a d, on_line q b c; w = circle w a p q; r = intersection_cc r o w a; k = midpoint k p q ? coll c r k",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "o = free o; a = free a; b = on_circle b o a; c = on_circle c o a; d = on_circle d o a; p = on_line p a b, on_line p c d; q = on_line q a d, on_line q b c; w = circle w a p q; r = intersection_cc r o w a; k = midpoint k p q ? coll c r k",
+        "goal": "coll c r k",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "b",
+            0.7753340533933878,
+            -1.6545603747116826
+          ],
+          [
+            "c",
+            1.3792906219296979,
+            -1.1353572763533502
+          ],
+          [
+            "d",
+            -0.7412196189884328,
+            -1.264698236089098
+          ],
+          [
+            "k",
+            -0.16640344945654034,
+            -1.810533660528685
+          ],
+          [
+            "o",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "p",
+            -0.2574460033784585,
+            -1.2351903645728848
+          ],
+          [
+            "q",
+            -0.07536089553462218,
+            -2.3858769564844855
+          ],
+          [
+            "r",
+            0.017941448689299755,
+            -1.730009756041134
+          ],
+          [
+            "w",
+            -0.9245495067444828,
+            -1.930502996725886
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.279,
+        "load_time": 2.216,
+        "cpu_time": 17.15,
+        "peak_memory_mb": 209.9,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/tst/2022_imo/day4/p4"
+      ],
+      "input": "o = free o; a = free a; b = on_circle b o a; c = on_circle c o a; d = on_circle d o a; e = on_line e a c, on_line e b d; f = on_line f a d, on_line f b c; x = midpoint x a d; y = midpoint y b c; p = circle p e x y ? para o f p e",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "o = free o; a = free a; b = on_circle b o a; c = on_circle c o a; d = on_circle d o a; e = on_line e a c, on_line e b d; f = on_line f a d, on_line f b c; x = midpoint x a d; y = midpoint y b c; p = circle p e x y ? para o f p e",
+        "goal": "para o f p e",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.7263578446997732,
+            0.08292244049818343
+          ],
+          [
+            "b",
+            0.21998185991246527,
+            0.09245268209643853
+          ],
+          [
+            "c",
+            -0.22941646343779742,
+            -0.2850630582383727
+          ],
+          [
+            "d",
+            1.2258392784682042,
+            -0.5108364629318086
+          ],
+          [
+            "e",
+            0.4276319925520885,
+            -0.03209088508730196
+          ],
+          [
+            "f",
+            0.5119895583538334,
+            0.3377528906925394
+          ],
+          [
+            "o",
+            0.45931089285988813,
+            -0.648688758794882
+          ],
+          [
+            "p",
+            0.36920006688426243,
+            -1.1262660050914624
+          ],
+          [
+            "x",
+            0.9760985615839887,
+            -0.2139570112168126
+          ],
+          [
+            "y",
+            -0.004717301762666076,
+            -0.09630518807096708
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.171,
+        "load_time": 2.094,
+        "cpu_time": 17.06,
+        "peak_memory_mb": 189.9,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/tst/2023_bw/p12"
+      ],
+      "input": "b c = segment b c; m = midpoint m b c; t = on_circle t m b; u = psquare u t m; w = reflect w b t u; a = on_line a t u, on_line a c w; k = on_tline k a t u, on_line k b c; l = on_line l a k, on_circum l a b c; o1 = circle o1 k m l; x = mirror x m o1 ? cong m x m b; cong o1 x o1 k",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «cong» jānorāda 4 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "ids": [
+        "latvia/tst/2023_imo/day2/p5"
+      ],
+      "input": "b c d a = iso_trapezoid b c d a; j = incenter j a b c; x = on_line x b c, on_line x a j; i = incenter i b c d; e = on_pline e x b i, on_line e b d; f = on_pline f x c i, on_line f d c ? cyclic a e f d",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "b c d a = iso_trapezoid b c d a; j = incenter j a b c; x = on_line x b c, on_line x a j; i = incenter i b c d; e = on_pline e x b i, on_line e b d; f = on_pline f x c i, on_line f d c ? cyclic a e f d",
+        "goal": "cyclic a e f d",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.1967842383097168,
+            0.9578360833312899
+          ],
+          [
+            "b",
+            0.4332326563833213,
+            0.5291416986911576
+          ],
+          [
+            "c",
+            0.9407290072417751,
+            0.6627587758726148
+          ],
+          [
+            "d",
+            0.9354160116673661,
+            1.1523080603267115
+          ],
+          [
+            "e",
+            0.30825130712287385,
+            0.374050591287005
+          ],
+          [
+            "f",
+            0.9442625801940229,
+            0.33716879822021795
+          ],
+          [
+            "i",
+            0.8022776386514098,
+            0.7682834199090475
+          ],
+          [
+            "j",
+            0.501769155152689,
+            0.6891635106418963
+          ],
+          [
+            "x",
+            0.6258506774433465,
+            0.5798554761261706
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.114,
+        "load_time": 2.019,
+        "cpu_time": 17.01,
+        "peak_memory_mb": 207.4,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/tst/2023_imo/day3/p3"
+      ],
+      "input": "a b c = triangle a b c; f = foot f a b c; p = on_line p a f; d = on_pline d p a c, on_line d b c; e = on_pline e p a b, on_line e b c; u = circle u a b d; v = circle v a c e; x = reflect x a d u; y = reflect y a e v ? cyclic b c x y",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = triangle a b c; f = foot f a b c; p = on_line p a f; d = on_pline d p a c, on_line d b c; e = on_pline e p a b, on_line e b c; u = circle u a b d; v = circle v a c e; x = reflect x a d u; y = reflect y a e v ? cyclic b c x y",
+        "goal": "cyclic b c x y",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            1.0180012963956686,
+            0.5019325351784711
+          ],
+          [
+            "e",
+            0.7987764013295628,
+            0.8649655257065795
+          ],
+          [
+            "f",
+            0.8436828238080911,
+            0.790601193857394
+          ],
+          [
+            "p",
+            1.0967413386949243,
+            0.9434157529170211
+          ],
+          [
+            "u",
+            0.7111644721045641,
+            0.42718757468349455
+          ],
+          [
+            "v",
+            0.4148591954636429,
+            0.9178644690926603
+          ],
+          [
+            "x",
+            0.49354638476438506,
+            0.19832514018877867
+          ],
+          [
+            "y",
+            0.5175589749872066,
+            1.2915534767675856
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.111,
+        "load_time": 2.014,
+        "cpu_time": 17.0,
+        "peak_memory_mb": 185.8,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/tst/2024_bw/day2/p10"
+      ],
+      "input": "a b c = iso_triangle a b c; f = foot f b a c; h = intersection_lc h f a b; k = midpoint k a c; g = intersection_lc g k a b; x = on_line x g h, on_line x a c ? midp c a x",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = iso_triangle a b c; f = foot f b a c; h = intersection_lc h f a b; k = midpoint k a c; g = intersection_lc g k a b; x = on_line x g h, on_line x a c ? midp c a x",
+        "goal": "midp c a x",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.5579693779030466,
+            1.085953786671767
+          ],
+          [
+            "b",
+            0.37232407495853975,
+            0.6193310897336863
+          ],
+          [
+            "c",
+            0.9493279823400482,
+            0.771248587260877
+          ],
+          [
+            "f",
+            0.6731027213331999,
+            0.9933710214220983
+          ],
+          [
+            "g",
+            1.0528641247148252,
+            1.1712773436840644
+          ],
+          [
+            "h",
+            0.9738813677078603,
+            1.3674109531105105
+          ],
+          [
+            "k",
+            0.7536486801215474,
+            0.928601186966322
+          ],
+          [
+            "x",
+            1.3406865867770437,
+            0.45654338784999227
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.663,
+        "load_time": 2.596,
+        "cpu_time": 17.34,
+        "peak_memory_mb": 184.2,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/tst/2024_imo/day2/p1"
+      ],
+      "input": "a b c = triangle a b c; d = on_line d b c; e = on_line e a c; f = on_line f a b; k = on_aline k f e b d e, eqangle3 k a f b a c; l = on_aline l e f c d f, eqangle3 l a e c a b ? eqangle k a k b l a l c",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = triangle a b c; d = on_line d b c; e = on_line e a c; f = on_line f a b; k = on_aline k f e b d e, eqangle3 k a f b a c; l = on_aline l e f c d f, eqangle3 l a e c a b ? eqangle k a k b l a l c",
+        "goal": "eqangle k a k b l a l c",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.7492986874447687,
+            0.9468998444830787
+          ],
+          [
+            "e",
+            0.5120040702467917,
+            1.087268704221596
+          ],
+          [
+            "f",
+            0.6415000551820711,
+            0.5905737120016664
+          ],
+          [
+            "k",
+            0.6004872186578439,
+            0.42175519608849626
+          ],
+          [
+            "l",
+            0.11462953190729235,
+            1.2935018301783472
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.682,
+        "load_time": 2.605,
+        "cpu_time": 17.45,
+        "peak_memory_mb": 191.9,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/tst/2024_imo/day3/p3"
+      ],
+      "input": "a b c = triangle a b c; o = circle o a b c; i = incenter i a b c; p = reflect p b c i; s = foot s p a b; d = on_line d b p, on_circum d a b c; m = on_line m c i, on_circum m a b c; n = mirror n m o; q = shift q p n o; e = on_tline e a c q, on_tline e b d q ? cyclic a b c e",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "a b c = triangle a b c; o = circle o a b c; i = incenter i a b c; p = reflect p b c i; s = foot s p a b; d = on_line d b p, on_circum d a b c; m = on_line m c i, on_circum m a b c; n = mirror n m o; q = shift q p n o; e = on_tline e a c q, on_tline e b d q ? cyclic a b c e",
+        "goal": "cyclic a b c e",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.36203660143748645,
+            0.5604293552923391
+          ],
+          [
+            "e",
+            0.31639897920537463,
+            0.5976758112045965
+          ],
+          [
+            "i",
+            0.6404330074951342,
+            0.7773128557218625
+          ],
+          [
+            "m",
+            0.6915573402926368,
+            0.5016582041513182
+          ],
+          [
+            "n",
+            0.4888623983090835,
+            1.2715219488463307
+          ],
+          [
+            "o",
+            0.5902098693008602,
+            0.8865900764988245
+          ],
+          [
+            "p",
+            0.41995635967127454,
+            0.5711714522554199
+          ],
+          [
+            "q",
+            0.3186088886794979,
+            0.9561033246029261
+          ],
+          [
+            "s",
+            0.4295409880357757,
+            0.5347676929312054
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.518,
+        "load_time": 2.461,
+        "cpu_time": 17.11,
+        "peak_memory_mb": 212.9,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "ids": [
+        "latvia/tst/2025_bw/day2/p11"
+      ],
+      "input": "o = free o; b = free b; m = eq_triangle m o b; c = reflect c b o m; z = mirror z m o; v = on_dia v b c; t = foot t v b c; a = intersection_lc a t o z; p = on_tline p a o a, on_tline p b o b; q = on_tline q a o a, on_tline q c o c; h = orthocenter h o p q; i = incenter i o p q; n = midpoint n o i; d = intersection_lc d n o m ? perp a d h i",
+      "archive_levels": [
+        null
+      ],
+      "result": {
+        "input": "o = free o; b = free b; m = eq_triangle m o b; c = reflect c b o m; z = mirror z m o; v = on_dia v b c; t = foot t v b c; a = intersection_lc a t o z; p = on_tline p a o a, on_tline p b o b; q = on_tline q a o a, on_tline q c o c; h = orthocenter h o p q; i = incenter i o p q; n = midpoint n o i; d = intersection_lc d n o m ? perp a d h i",
+        "goal": "perp a d h i",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            1.2436272956317032,
+            -1.318938373226772
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            1.3085691290098405,
+            -1.239449273929849
+          ],
+          [
+            "d",
+            1.011334120256667,
+            0.6042769537119828
+          ],
+          [
+            "h",
+            1.1827265641207918,
+            -1.2650208881624785
+          ],
+          [
+            "i",
+            0.6052108044718534,
+            -1.3347754121405686
+          ],
+          [
+            "m",
+            0.11659280223932122,
+            -1.7459674304005315
+          ],
+          [
+            "n",
+            0.439567089557381,
+            -0.897600992306414
+          ],
+          [
+            "o",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "p",
+            -0.11592382069090047,
+            -2.8545748631667633
+          ],
+          [
+            "q",
+            1.2776744135656755,
+            -1.2804815649104202
+          ],
+          [
+            "t",
+            1.2088868001821615,
+            -1.2272496789062761
+          ],
+          [
+            "v",
+            1.15253420510275,
+            -1.6877041367915324
+          ],
+          [
+            "z",
+            0.431253947046496,
+            0.8251142854560127
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 16.97,
+        "load_time": 1.885,
+        "cpu_time": 16.75,
+        "peak_memory_mb": 205.9,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    }
+  ]
+}

@@ -1,33 +1,54 @@
-# ZPD darba būvēšana. Prasības: TeX Live (pdflatex, latexmk), .venv-newclid ar matplotlib.
-PY ?= ../.venv-newclid/bin/python
-LATEXMK = latexmk -pdf -interaction=nonstopmode -halt-on-error
+# Komandas palaiž no zpd_darbs. PY var norādīt uz projekta virtuālo vidi.
+PY ?= $(shell if test -x ../.venv-newclid/bin/python; then echo ../.venv-newclid/bin/python; else echo python3; fi)
+LATEXMK ?= latexmk
 
-.PHONY: all figures publication template preliminary submission submission-preview presentation clean
-all: figures template preliminary
+.PHONY: all figures paper preliminary draft presentation poster template publication submission submission-preview check clean
+all: paper presentation poster draft
 
-figures:            ## attēli un tabulas no ../results/
+# Ātra gatavo failu pārbaude bez apmācības vai jaunas PDF salikšanas.
+check:
+	$(PY) scripts/check_materials.py
+
+figures:
 	$(PY) scripts/make_figures.py
 
-template:           ## tukšā veidne
-	cd template && $(LATEXMK) template.tex
+# Salikšanas starpfaili paliek pagaidu mapē. Esošo PDF aizstāj tikai pēc sekmīgas salikšanas.
+define compile_tex
+	@set -eu; work=$$(mktemp -d); trap 'rm -rf -- "$$work"' EXIT; \
+	cd $(1); $(LATEXMK) $(3) -outdir="$$work" -interaction=nonstopmode -halt-on-error $(2).tex; \
+	cp "$$work/$(2).pdf" $(2).pdf
+endef
 
-publication:          ## HTML rezultāti un CPU pārbaudes teksts no saglabātajiem datiem
+preliminary: paper
+
+paper: figures
+	$(call compile_tex,darbs,zpd,-lualatex)
+
+draft: figures
+	$(call compile_tex,melnraksti,darbs,-lualatex)
+
+template:
+	$(call compile_tex,template,template,-pdf)
+
+presentation:
+	@set -eu; work=$$(mktemp -d); trap 'rm -rf -- "$$work"' EXIT; \
+	libreoffice "-env:UserInstallation=file://$$work/profils" --headless --convert-to pdf \
+	  --outdir "$$work" prezentacija/prezentacija.pptx; \
+	cp "$$work/prezentacija.pdf" prezentacija/prezentacija.pdf
+
+poster:
+	rsvg-convert -f pdf -o plakats/plakats.pdf plakats/plakats.svg
+
+publication:
 	PYTHONPATH=.. $(PY) -m bench.publish
 
-preliminary: figures publication ## priekšvariants ar projekta saturu
-	cd preliminary && latexmk -lualatex -interaction=nonstopmode -halt-on-error template_preliminary.tex
-
-submission:         ## PDF iesniegšanai ar vietējiem tituldatiem un Times New Roman
+submission: figures
 	bash scripts/build_submission.sh
 
-submission-preview: ## privāts titullapas priekšskatījums ar fonta aizstājēju
+submission-preview:
 	bash scripts/build_submission.sh preview
 
-presentation: publication  ## 8 slaidi no saglabātajiem pētījuma rezultātiem
-	$(PY) scripts/presentation_data.py
-	cd prezentacija && SOURCE_DATE_EPOCH=1795305600 FORCE_SOURCE_DATE=1 latexmk -lualatex -interaction=nonstopmode -halt-on-error prezentacija.tex
-
 clean:
-	cd prezentacija && latexmk -c prezentacija.tex
-	cd template && latexmk -c template.tex
-	cd preliminary && latexmk -c template_preliminary.tex
+	@for ext in aux log out toc fls fdb_latexmk synctex.gz; do \
+	  rm -f -- template/template.$$ext darbs/zpd.$$ext melnraksti/darbs.$$ext; \
+	done

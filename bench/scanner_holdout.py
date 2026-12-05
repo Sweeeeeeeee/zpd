@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import subprocess
+from fractions import Fraction
 
 from bench.dataset import read_problems
 from bench.latvia.sort_geometry import ROOT, TRANSLATED, problems, statement
@@ -150,9 +151,102 @@ def manifest():
             "usamo_source_sha256": hashlib.sha256((DATASETS / "usamo.txt").read_bytes()).hexdigest()}
 
 
+def check_segment_divisions(construction, divisions):
+    """Check that the two given distances place each point on the correct side."""
+    clauses = dict(part.split(" = ") for part in construction.split("; "))
+    for spec in divisions:
+        point, start, end = spec["point"], spec["from"], spec["to"]
+        distances = {}
+        for expression in clauses[point].split(", "):
+            op, a, b, center, output, ratio = expression.split()
+            if (op != "rconst" or {a, b} != {start, end} or output != point or
+                    center not in (start, end) or center in distances or Fraction(ratio) <= 0):
+                raise ValueError(f"{point}: expected one positive distance from each endpoint.")
+            distances[center] = 1 / Fraction(ratio)
+        if set(distances) != {start, end}:
+            raise ValueError(f"{point}: two endpoint distances are required.")
+        # Set the endpoints at (0,0) and (1,0). Subtracting the two
+        # squared-distance equations fixes x even if it is outside [0,1].
+        x = (1 + distances[start] ** 2 - distances[end] ** 2) / 2
+        y_squared = distances[start] ** 2 - x ** 2
+        if y_squared != 0 or x != Fraction(spec["parameter"]):
+            raise ValueError(f"{point}: the input does not force the source's signed segment division.")
+
+
+def check_prepared_inputs(data):
+    """Check statement identity and draft syntax. No drawings or proof searches."""
+    from inspect import signature as call_signature
+    from bench.scanner_placements import PREDICATES
+    from bench.scanner_solver import validate_problem
+
+    review = json.loads((MANIFEST.parent / "ievadu-parbaude.json").read_text())
+    if review["cohort_sha256"] != hashlib.sha256(MANIFEST.read_bytes()).hexdigest():
+        raise ValueError("The preparation record belongs to a different cohort.")
+    for key, hash_key in (("latvian", "statement_sha256"), ("usamo", "construction_sha256")):
+        expected = [(row["id"], row[hash_key]) for row in data[key]]
+        actual = [(row["id"], row[hash_key]) for row in review[key]]
+        if actual != expected:
+            raise ValueError(f"{key}: the ordered IDs or input digests do not match.")
+
+    drafts = goals = 0
+    for row in review["latvian"]:
+        source = row["source"]
+        if not (source["url"].startswith("https://www.nms.lu.lv/") and source["page"] >= 1
+                and re.fullmatch(r"[a-f0-9]{64}", source["sha256"])):
+            raise ValueError(f"{row['id']}: incomplete source reference.")
+        if "construction_draft" in row:
+            domain_review = row.get("source_domain_review")
+            reviewed_input = json.dumps([row["construction_draft"], row.get("goal_drafts")],
+                                        ensure_ascii=False, separators=(",", ":"))
+            if domain_review and digest(reviewed_input) != domain_review["draft_sha256"]:
+                raise ValueError(f"{row['id']}: source-domain review refers to an earlier draft.")
+            if domain_review and domain_review.get("segment_divisions"):
+                check_segment_divisions(row["construction_draft"], domain_review["segment_divisions"])
+            if not row.get("goal_drafts"):
+                raise ValueError(f"{row['id']}: missing draft goal.")
+            for goal in row["goal_drafts"]:
+                validate_problem(row["construction_draft"] + " ? " + goal)
+                goals += 1
+            drafts += 1
+
+    source_problems = read_problems(DATASETS / "usamo.txt")
+    accepted = usamo_drafts = 0
+    for row in review["usamo"]:
+        if "revised_draft" in row:
+            problem = validate_problem(row["revised_draft"])
+            placement = row["placement_review"]
+            if digest(problem) != placement["draft_sha256"]:
+                raise ValueError(f"{row['id']}: placement review belongs to an earlier draft.")
+            names = {p for clause in problem.partition(" ? ")[0].split("; ")
+                     for p in clause.partition(" = ")[0].split()}
+            for expression, label in placement["checks"]:
+                op, *args = expression.split()
+                if op not in PREDICATES or not set(args) <= names or not label.strip():
+                    raise ValueError(f"{row['id']}: invalid placement condition {expression}.")
+                call_signature(PREDICATES[op]).bind(*args)
+            usamo_drafts += 1
+        problem = source_problems[row["id"]]
+        marked = "|" in problem.partition("?")[0]
+        if marked != row["reference_separator_present"]:
+            raise ValueError(f"{row['id']}: reference separator differs.")
+        try:
+            validate_problem(problem)
+        except ValueError:
+            syntax_accepted = False
+        else:
+            syntax_accepted = True
+            accepted += 1
+        if syntax_accepted != row["syntax_accepted"]:
+            raise ValueError(f"{row['id']}: syntax acceptance differs from the review.")
+    print(f"Latvian construction drafts: {drafts}, one-goal syntax checks: {goals}. "
+          f"USAMO original inputs accepted: {accepted}/{len(review['usamo'])}, revised drafts: {usamo_drafts}.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--freeze", action="store_true", help="Create the manifest once, refusing to overwrite it")
+    parser.add_argument("--check-inputs", action="store_true",
+                        help="Check source identities and draft syntax without running the solver")
     args = parser.parse_args()
     data = manifest()
     if args.freeze:
@@ -161,5 +255,7 @@ if __name__ == "__main__":
             output.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     elif json.loads(MANIFEST.read_text()) != data:
         raise SystemExit("The current inputs differ from the frozen cohorts.")
+    if args.check_inputs:
+        check_prepared_inputs(data)
     print(f"{len(data['latvian'])} Latvian groups, {len(data['usamo'])} USAMO groups; "
           f"manifest SHA-256 {hashlib.sha256(MANIFEST.read_bytes()).hexdigest()}")

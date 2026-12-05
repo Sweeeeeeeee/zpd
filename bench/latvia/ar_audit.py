@@ -84,8 +84,9 @@ def implication(kind, premises, goal):
     return "follows" if contains(rows[-1]) else "needs_context"
 
 
-def audit_proof(row):
-    lines = row["proof"].splitlines()
+def parse_appendix(text, name):
+    """Read the printed algebra family, premises and target before assessing them."""
+    lines = text.splitlines()
     steps = []
     for i, line in enumerate(lines):
         header = HEADER.fullmatch(line)
@@ -99,13 +100,24 @@ def audit_proof(row):
             i += 1
         end = ENDING.fullmatch(lines[i]) if i < len(lines) else None
         if not end or end[1] != goal:
-            raise ValueError(f"Malformed appendix in {row['name']}, step {number}")
-        steps.append({"step": int(number), "kind": kind, "premises": premises,
-                      "goal": goal, "outcome": implication(kind, premises, goal)})
+            raise ValueError(f"Malformed appendix in {name}, step {number}")
+        steps.append({"step": int(number), "kind": kind, "premises": premises, "goal": goal})
+    if len({s["step"] for s in steps}) != len(steps):
+        raise ValueError(f"Duplicate appendix step in {name}")
+    return steps
+
+
+def appendix_steps(row):
+    steps = parse_appendix(row["proof"], row["name"])
     counted = Counter(s["kind"] for s in steps)
     for kind in ("Angle", "Ratio"):
         if counted[kind] != row["rules_in_proof"].get("AR:" + kind.lower(), 0):
             raise ValueError(f"Appendix count differs from {kind} rule count in {row['name']}")
-    if len({s["step"] for s in steps}) != len(steps):
-        raise ValueError(f"Duplicate appendix step in {row['name']}")
+    return steps
+
+
+def audit_proof(row):
+    steps = appendix_steps(row)
+    for step in steps:
+        step["outcome"] = implication(step["kind"], step["premises"], step["goal"])
     return steps

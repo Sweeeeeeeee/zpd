@@ -85,7 +85,7 @@ def settings_summary(config_path: str | Path) -> dict:
         n for n in config.get("proposer_order", enabled) if n in enabled and n != "ddar"]}
     ddar_path = tools.get("ddar", {}).get("options", {}).get("config")
     if "ddar" in enabled and ddar_path:
-        ddar = DDARConfig.from_json(_resolve(ddar_path))
+        ddar = DDARConfig.from_dict(ddar_path) if isinstance(ddar_path, dict) else DDARConfig.from_json(_resolve(ddar_path))
         if ddar.engine == "yuclid":  # its rules are compiled in; report those
             from py_yuclid.yuclid_adapter import YUCLID_RULES
 

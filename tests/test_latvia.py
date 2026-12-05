@@ -1,6 +1,9 @@
 """Latvian olympiad import (task 7.1): text extraction, problem splitting, geometry tags, catalogue."""
 
+import json
 import zipfile
+
+import pytest
 
 from bench.latvia.catalog import classify, group
 from bench.latvia.extract import docx_text
@@ -173,3 +176,104 @@ def test_adjacent_grade_headers_recover_two_pdf_columns(monkeypatch):
     instance = SimpleNamespace(competition="national", number=59)
     result = build._split_source(source, instance)
     assert [(p.grade, p.text) for p in result] == [("9", "Kreisās slejas uzdevums."), ("10", "Labās slejas uzdevums.")]
+
+
+def test_rebuild_keeps_the_previous_edition_on_incomplete_input(monkeypatch, tmp_path):
+    from bench.latvia import build as archive
+
+    monkeypatch.setattr(archive, "OUT", tmp_path)
+    monkeypatch.setattr(archive, "sources", lambda: [])
+    source = tmp_path / "all/example.md"
+    source.parent.mkdir()
+    source.write_text("Original statement")
+    index = tmp_path / "index.csv"
+    index.write_text("id,path,source\nexample,all/example.md,old.pdf\n")
+    with pytest.raises(ValueError, match="missing from the cache"):
+        archive.build()
+    assert source.read_text() == "Original statement"
+    assert index.read_text().endswith("example,all/example.md,old.pdf\n")
+    # Even an initially empty catalogue must not publish two empty trees and an invalid index.
+    index.unlink()
+    with pytest.raises(ValueError, match="No problems extracted"):
+        archive.build()
+    assert source.read_text() == "Original statement"
+    assert not (tmp_path / ".catalogue-rebuild").exists()
+
+
+def test_readable_source_cannot_hide_a_lost_edition(monkeypatch, tmp_path):
+    from bench.latvia import build as archive
+
+    first = classify("VOL/2000-2010/55repol_uzd.doc", URL + "/a", "2004/05")
+    second = classify("VOL/2000-2010/56repol_uzd.doc", URL + "/b", "2005/06")
+    assert first and second
+    text = "9. klase\n1. Trijstūrī ABC novilkta bisektrise AD. Pierādīt, ka AB > BD.\n"
+    texts = {first.url: text, second.url: text}
+    monkeypatch.setattr(archive, "OUT", tmp_path)
+    monkeypatch.setattr(archive, "sources", lambda: [first, second])
+    monkeypatch.setattr(archive, "_text", lambda source: texts[source.url])
+    rows = archive.build()
+    assert len(rows) == 2
+    index = (tmp_path / "index.csv").read_bytes()
+    texts[second.url] = ""
+    with pytest.raises(ValueError, match="Not all previously indexed problems"):
+        archive.build()
+    assert (tmp_path / "index.csv").read_bytes() == index
+    assert all((tmp_path / row["path"]).is_file() for row in rows)
+    # The PDF version can replace the missing Word document when it contains all earlier IDs.
+    equivalent = classify("VOL/2000-2010/56repol_uzd.pdf", URL + "/pdf", "2005/06")
+    assert equivalent
+    texts[equivalent.url] = text
+    monkeypatch.setattr(archive, "sources", lambda: [first, equivalent])
+    refreshed = archive.build()
+    assert {row["id"] for row in refreshed} == {row["id"] for row in rows}
+    assert {row["source"] for row in refreshed} == {first.url, equivalent.url}
+
+
+def test_rebuild_preserves_a_problem_lost_from_a_partly_readable_source(monkeypatch, tmp_path):
+    from bench.latvia import build as archive
+
+    source = classify("VOL/2000-2010/55repol_uzd.doc", URL, "2004/05")
+    assert source
+    first = "9. klase\n1. Trijstūrī ABC novilkta bisektrise AD. Pierādīt, ka AB > BD.\n"
+    text = first + "2. Cik dažādos veidos var izvēlēties divus skaitļus no pieciem?\n"
+    monkeypatch.setattr(archive, "OUT", tmp_path)
+    monkeypatch.setattr(archive, "sources", lambda: [source])
+    monkeypatch.setattr(archive, "_text", lambda _: text)
+    rows = archive.build()
+    assert len(rows) == 2
+    old_index = (tmp_path / "index.csv").read_bytes()
+    text = first
+    with pytest.raises(ValueError, match="p2"):
+        archive.build()
+    assert (tmp_path / "index.csv").read_bytes() == old_index
+    assert all((tmp_path / row["path"]).is_file() for row in rows)
+
+
+def test_linked_selection_and_recovery_of_interrupted_rebuild(monkeypatch, tmp_path):
+    from bench.latvia import build as archive
+
+    monkeypatch.setattr(archive, "OUT", tmp_path)
+    source = classify("VOL/2000-2010/55repol_uzd.doc", URL, "2004/05")
+    assert source is not None
+    monkeypatch.setattr(archive, "sources", lambda: [source])
+    text = "9. klase\n1. Trijstūrī ABC novilkta bisektrise AD. Pierādīt, ka AB > BD.\n"
+    monkeypatch.setattr(archive, "_read", lambda instance: (split(text, olympiad=55), source, 10.0))
+    monkeypatch.setattr(archive, "_overrides", lambda: {})
+    rows = archive.build()
+    assert len(rows) == 1
+    original = tmp_path / rows[0]["path"]
+    selected = tmp_path / "geometry" / original.relative_to(tmp_path / "all")
+    assert selected.is_symlink() and selected.samefile(original)
+    # Model a process killed after installing a different 'all' but before installing its index.
+    work = tmp_path / ".catalogue-rebuild"
+    (work / "previous").mkdir(parents=True)
+    (work / "replacing.json").write_text(json.dumps(list(archive.CATALOGUE_PARTS)))
+    (tmp_path / "all").rename(work / "previous/all")
+    (tmp_path / "all").mkdir()
+    (tmp_path / "all/interrupted.md").touch()
+    monkeypatch.setattr(archive, "sources", lambda: [])
+    with pytest.raises(ValueError, match="missing from the cache"):
+        archive.build()
+    assert selected.samefile(original)
+    assert "bisektrise" in selected.read_text()
+    assert not (tmp_path / "all/interrupted.md").exists()

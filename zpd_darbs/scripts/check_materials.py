@@ -1,0 +1,123 @@
+"""Pirms nodošanas pārbauda salikto failu formātu, lappuses un runātāja piezīmes."""
+
+import os
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import subprocess
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PPT = "{http://schemas.openxmlformats.org/presentationml/2006/main}"
+DRAWING = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+
+
+def output(*args):
+    return subprocess.check_output(args, text=True, env={**os.environ, "LC_ALL": "C"})
+
+
+def page_count(pdf, size=None):
+    info = output("pdfinfo", str(pdf))
+    if size:
+        dimensions = re.search(r"^Page size:\s+([.\d]+) x ([.\d]+) pts", info, re.M)
+        if not dimensions or any(abs(float(pt) * 25.4 / 72 - mm) > 1
+                                 for pt, mm in zip(dimensions.groups(), size)):
+            raise ValueError(f"{pdf.name}: gaidītais izmērs ir {size[0]} × {size[1]} mm")
+    return int(re.search(r"^Pages:\s+(\d+)", info, re.M)[1])
+
+
+def slide_count(path):
+    with ZipFile(path) as slides:
+        presentation = ET.fromstring(slides.read("ppt/presentation.xml"))
+        return len(presentation.findall(f"{PPT}sldIdLst/{PPT}sldId"))
+
+
+def check_paper(paper):
+    pages = page_count(paper, (210, 297))
+    text = output("pdftotext", "-layout", str(paper), "-").split("\f")[:pages]
+    appendix = next((i for i, page in enumerate(text)
+                     if re.match(r"^\s*1\.\s+pielikums\s*\n", page, re.I)), pages)
+    if appendix > 16 or (pages - appendix) * 3 > pages:
+        raise ValueError(f"{paper.name}: {appendix} pamata lpp., {pages - appendix} pielikumu lpp.")
+    if pages < 2 or not all(word in text[1] for word in ("Anotācija", "Abstract")):
+        raise ValueError("Aiz titullapas jābūt abām anotācijām vienā lapā.")
+    fonts = output("pdffonts", "-f", "1", "-l", "2", str(paper)).splitlines()[2:]
+    if not fonts or any("TimesNewRoman" not in row.split()[0] or row.split()[-5] != "yes"
+                        for row in fonts):
+        raise ValueError("Titullapai un anotācijām vajadzīgs iegults Times New Roman fonts.")
+
+    return pages
+
+
+class StagePage(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.slides = []
+        self.files = []
+        self.trace = {}
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "section" and "slide" in attributes.get("class", "").split():
+            self.slides.append(attributes["id"])
+        if tag in {"img", "script"} and "src" in attributes:
+            self.files.append(attributes["src"])
+        if tag == "link" and attributes.get("rel") == "stylesheet":
+            self.files.append(attributes["href"])
+        if attributes.get("id") == "rule-strip":
+            self.trace = attributes
+
+
+def check_stage(slide_count):
+    folder = ROOT.parent / "docs/results/prezentacija"
+    page = StagePage()
+    page.feed((folder / "index.html").read_text())
+    if len(page.slides) != slide_count or len(set(page.slides)) != slide_count:
+        raise ValueError("Pārlūka un PowerPoint slaidu secības garumi atšķiras.")
+    if not all((folder / name).is_file() for name in page.files):
+        raise ValueError("Pārlūka prezentācijā trūkst vietēja attēla, skripta vai stila.")
+    item = page.trace
+    records = ROOT.parent / "results/latvia-domains/completed" / (item["data-run"] + ".jsonl")
+    row, = (r for r in map(json.loads, records.read_text().splitlines()) if r["name"] == item["data-record"])
+    proof = row["proof"].split("# Proof:", 1)[1].split("# Appendix:", 1)[0]
+    rules = re.findall(r"^\d+\.\s*\|.*?=\((r\d+|AR)\b", proof, re.M)
+    if not rules or rules != item["data-rules"].split():
+        raise ValueError("Demonstrācijas paņēmienu secība atšķiras no arhīvā saglabātajiem soļiem.")
+
+
+def check():
+    pages = check_paper(ROOT / "darbs/zpd.pdf")
+    deck = ROOT / "prezentacija/prezentacija.pptx"
+    slides = slide_count(deck)
+    if slides == 0 or page_count(deck.with_suffix(".pdf")) != slides:
+        raise ValueError("PowerPoint slaidu un PDF lappušu skaits atšķiras.")
+    check_stage(slides)
+    with ZipFile(deck) as pptx:
+        notes = [name for name in pptx.namelist()
+                 if re.fullmatch(r"ppt/notesSlides/notesSlide\d+\.xml", name)]
+        if len(notes) != slides:
+            raise ValueError("Kādam slaidam trūkst runātāja piezīmju.")
+        for name in notes:
+            shapes = ET.fromstring(pptx.read(name)).iter(PPT + "sp")
+            body = [shape for shape in shapes if any(ph.get("type") == "body"
+                    for ph in shape.iter(PPT + "ph"))]
+            if not any((t.text or "").strip() for shape in body for t in shape.iter(DRAWING + "t")):
+                raise ValueError(f"Tukšas runātāja piezīmes: {name}")
+
+    if page_count(ROOT / "plakats/plakats.pdf", (841, 1189)) != 1:
+        raise ValueError("A0 plakātam jābūt vienā lappusē.")
+    drafts = ROOT / "melnraksti"
+    check_paper(drafts / "darbs.pdf")
+    if not slide_count(drafts / "prezentacija.pptx"):
+        raise ValueError("Neizdevās nolasīt darba vai slaidu melnrakstu.")
+    editable_poster = ET.parse(drafts / "plakats.svg").getroot()
+    if (editable_poster.get("width"), editable_poster.get("height")) != ("841mm", "1189mm"):
+        raise ValueError("Plakāta melnrakstam jābūt A0 formātā.")
+    print(f"Darbs: {pages} lpp.; prezentācija: {slides} slaidi ar piezīmēm; plakāts: A0. Melnraksti nolasīti.")
+
+
+if __name__ == "__main__":
+    check()

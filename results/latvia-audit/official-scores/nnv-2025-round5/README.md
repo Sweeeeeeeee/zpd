@@ -1,49 +1,50 @@
-# NNV 2024–25 round 5
+# Vienas dalībnieku grupas astoņi uzdevumi par punkta pakāpi
 
-This exploratory comparison covers all eight geometry problems in the two homework booklets of the University of Latvia's Neklātienes nodarbības vidusskolēniem Round 5. The official archive labels the topic *Punkta pakāpe* (power of a point) and supplies accompanying theory. Each booklet orders its four problems by increasing difficulty. Each problem earns 0–7 points with partial credit. The statement page requires a compass-and-straightedge drawing alongside each solution and gives zero for failure to meet that requirement. The organizer allows students to participate selectively and send solutions to only some problems. These are scores on take-home training assignments completed by a self-selected group. [Archive and theory](https://www.nms.lu.lv/arhivs-un-materali/materiali/nnv-materiali/) · [Program rules](https://www.nms.lu.lv/konkursi/neklatienes-nodarbibas-vidusskoleniem/nolikums/) · [First booklet](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_md_1.pdf#page=1) · [Second booklet](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_md_2.pdf#page=1)
+Latvijas Universitātes Neklātienes nodarbību vidusskolēniem 2024./2025. mācību gada 5. kārtā bija divi mājasdarbi par punkta pakāpi. Katrā bija četri ģeometrijas uzdevumi, izkārtoti pieaugošā grūtības secībā. Katra uzdevuma risinājumu vērtēja ar 0–7 punktiem. Noteikumi prasīja pievienot ar cirkuli un lineālu izpildītu zīmējumu. Bez tā par uzdevumu piešķīra nulli. Dalībnieks drīkstēja iesniegt tikai daļu risinājumu. [Kārtas materiāli un teorija](https://www.nms.lu.lv/arhivs-un-materali/materiali/nnv-materiali/) · [Nolikums](https://www.nms.lu.lv/konkursi/neklatienes-nodarbibas-vidusskoleniem/nolikums/) · [Pirmais mājasdarbs](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_md_1.pdf#page=1) · [Otrais mājasdarbs](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_md_2.pdf#page=1)
 
-## Selection and planned comparison
+Visiem astoņiem uzdevumiem rezultātu tabulā ir vienas un tās pašas 15 dalībnieku rindas. Tāpēc var salīdzināt, kurā uzdevumā grupa ieguva vairāk punktu. Pirmajā lapā vidējie rezultāti svārstās no 2,13 līdz 6,13, otrajā no 1,67 līdz 5,60. Pilnās teorēmu kopas dedukcija ar ieslēgtu algebru un dotajiem punktiem visos astoņos uzdevumos sasniedza 60 sekunžu robežu. Šādā režīmā programma nevarēja atšķirt pat tos uzdevumus, kuros grupas vērtējumi būtiski atšķīrās. [Oficiālā punktu tabula, 1. lpp.](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_rezultati.pdf#page=1) · [Risinātāja mērījumi](comparison.json)
 
-The [selection and run protocol](protocol.json) lists every printed task before any proof run. Tasks 1–4 on the score sheet match the first booklet. Score columns 5–8 match problems 1–4 in the second booklet. Every item uses the same 15 published rows, including printed zeros, so the maximum per item is 105. Derived score files are aggregate only.
+| Mājasdarbs un uzdevums | Punktu summa no 105 | Vidējie punkti no 7 | Pilnā teorēmu kopa ar algebru | Riņķa līniju likumi ar algebru |
+|---|---:|---:|---|---|
+| 1. lapas 1. uzdevums | 92 | 6,13 | Beidzās laiks | Likumi izsmelti |
+| 1. lapas 2. uzdevums | 77 | 5,13 | Beidzās laiks | Likumi izsmelti |
+| 1. lapas 3. uzdevums | 70 | 4,67 | Beidzās laiks | Likumi izsmelti |
+| 1. lapas 4. uzdevums | 32 | 2,13 | Beidzās laiks | Beidzās laiks |
+| 2. lapas 1. uzdevums | 84 | 5,60 | Beidzās laiks | Beidzās laiks |
+| 2. lapas 2. uzdevums | 56 | 3,73 | Beidzās laiks | Likumi izsmelti |
+| 2. lapas 3. uzdevums | 38 | 2,53 | Beidzās laiks | Beidzās laiks |
+| 2. lapas 4. uzdevums | 25 | 1,67 | Beidzās laiks | Likumi izsmelti |
 
-A formalization uses the official assumptions and the declared point order and branch. Center points can name circles that already occur in a statement. For each runnable candidate, the first nondegenerate geometry between seeds 0 and 255 that satisfies the declared source conditions is selected without goals. Once selected, the ordinary Newclid builder must accept the same first drawing with goals restored. Any failure at this step is recorded without replacing the seed. A candidate that cannot faithfully represent its scope stays in the accounting as an unrun item with a reason. No case is picked or removed using its mark or anticipated solver outcome.
+Punktu failā izdevās pārbaudīt visus 15 dalībnieku kopvērtējumus un visas astoņas uzdevumu kopsummas. Atkārtoti saskaitot atzīmes oficiālajā tabulā, visiem astoņiem uzdevumiem sakrita arī skolēnu skaits katrā punktu grupā. Pirmajā lapā pilnu vērtējumu ieguva attiecīgi 13, 11, 10 un 4 dalībnieki, otrajā — 12, 8, 4 un 3. Tātad abās lapās uzdevumu secība palika tā pati, arī salīdzinot pilnībā atrisināto uzdevumu īpatsvaru. Vidējā vērtējumā ieskaitīja arī nulles. No tabulas nevar noteikt, vai dalībnieks uzdevumu neiesniedza, nespēja atrisināt vai nepievienoja zīmējumu. [Punktu sadalījumi un avota kontrolsumma](scores.json)
 
-The primary runs used the Python implementation with the full 70-rule deduction-only configuration and algebraic reasoning enabled. Only the preselected geometry seed varied by problem. Each run used one logical CPU, 60 seconds of search and 2,048 MiB. The two booklets used separate logical cores, 10 and 8 respectively.
+## Kā sagatavoja ievadi un pārbaudīja risinātāju
 
-## Published marks and solver outcomes
+Pirms pirmā palaišanas mēģinājuma reģistrēja visus astoņus uzdevumus publicētajā secībā. Formalizācijā saglabāja sākotnējos pieņēmumus un noteica, kuram no iespējamiem punktu novietojumiem jāatbilst zīmējumam. Tekstā dotu riņķa līniju vajadzības gadījumā nosauca pēc tās centra. Zīmējumu vispirms veidoja bez pierādāmā apgalvojuma. No nejaušo skaitļu sākumvērtībām 0–255 izvēlējās pirmo, kura deva nedeģenerētu figūru ar vajadzīgo punktu secību un pārējiem nosacījumiem. Pēc mērķa pievienošanas visos astoņos gadījumos programma ieguva tās pašas koordinātas. Izvēli saglabāja arī pārbaudei tieši pirms meklēšanas. [Sākotnējais protokols](protocol.json) · [Pirmā mājasdarba ievades](homework1/inputs.json) · [Otrā mājasdarba ievades](homework2/inputs.json)
 
-The official score table has eight task columns and 15 rows. Automated extraction validated the printed total for every row and reproduced all eight item sums. All eight drawings passed the source conditions and preserved their exact named coordinates when the goals were restored, including the check immediately before search. Every full-domain search reached the 60-second limit, with no proof, builder failure or engine error. Neither booklet contains a pair with different primary outcomes. The primary result does not discriminate between items with different mean marks under this protocol. [Checked aggregate marks](scores.json) · [Verified primary comparison](comparison.json)
+Pamata mēģinājumos izmantoja Newclid Python dzinēju, pilno 70 likumu kopu, algebru un tikai dedukciju. Katram uzdevumam atvēlēja 60 sekundes, vienu loģisko procesora kodolu un 2 048 MiB atmiņas. Abiem mājasdarbiem izmantoja atsevišķus kodolus (10. un 8.). Visos astoņos gadījumos programma uzbūvēja zīmējumu un sāka meklēt izvedumu. Nevienam tā nepagūva to pabeigt. Pirmās lapas trešajā uzdevumā, burtiski lasot tekstu, iespējams izņēmums ar sakrītošām riņķa līnijām. [Pirmā mājasdarba nosacījumi un rezultāti](homework1/) · [Otrā mājasdarba nosacījumi un rezultāti](homework2/)
 
-| Score column | Booklet item | Points / 105 | Mean / 7 | Full rules with AR | Circle rules with AR |
-|---:|---|---:|---:|---|---|
-| 1 | 1.1 | 92 / 105 | 6.13 | 60 s limit | Deduction exhausted |
-| 2 | 1.2 | 77 / 105 | 5.13 | 60 s limit | Deduction exhausted |
-| 3 | 1.3 | 70 / 105 | 4.67 | 60 s limit | Deduction exhausted |
-| 4 | 1.4 | 32 / 105 | 2.13 | 60 s limit | 60 s limit |
-| 5 | 2.1 | 84 / 105 | 5.60 | 60 s limit | 60 s limit |
-| 6 | 2.2 | 56 / 105 | 3.73 | 60 s limit | Deduction exhausted |
-| 7 | 2.3 | 38 / 105 | 2.53 | 60 s limit | 60 s limit |
-| 8 | 2.4 | 25 / 105 | 1.67 | 60 s limit | Deduction exhausted |
+Papildu mēģinājumu ar 29 riņķa līniju likumiem ieplānoja pēc tam, kad kļuva zināmi astoņi pamata mēģinājumu iznākumi. Saglabāja visas ievades, sākumvērtības, algebru un resursu robežas. Piecos gadījumos programma izsmēla likumus, trijos izbeidzās laiks. Abos režīmos visi astoņi uzdevumi palika bez izveduma. [Papildu pārbaudes protokols](secondary-protocol.json) · [Abu režīmu rezultāti](comparison-circles.json)
 
-[Official score table, p. 1](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_rezultati.pdf#page=1)
+Vēlāk šiem pašiem uzdevumiem aprēķināja sākuma figūras konstrukciju dziļumu un pārbaudīja, vai tas palīdz uzdevumus sakārtot. Šim aprēķinam nav vajadzīgs risinātājs. [Dziļuma salīdzinājums ar NNV un IMO punktiem](../../../local-cpu/imo/score-comparison.md#konstrukciju-dzilums)
 
-The selected items cover one exercise topic in one group. Marks measure attempted task solutions, partial results and the required diagram. Printed zeros cannot distinguish unattempted work, unsuccessful work or missing diagrams. Proof coverage here measures one fixed search procedure on the selected valid geometry of each exercise.
+## Ko noteica vietējais skeneris?
 
-## Supplementary circle-rule comparison
+Arī pārlūkā lietojamajam skenerim deva katru no astoņiem pierakstiem. Šoreiz tas varēja lietot riņķa līniju un leņķu likumus ar algebru un pēc vajadzības izmēģināt līdz četriem viena palīgpunkta priekšlikumiem. Skenerim bija 15 sekundes meklēšanai, un visas astoņas reizes laiks beidzās bez soļu izdrukas. Tāpēc skeneris nepiešķīra nevienu līmeni un neizvēlējās vieglāko uzdevumu nevienā no 12 pāriem vienas lapas ietvaros. Starp uzdevumiem bija arī tādi, kuros pilnu punktu skaitu ieguva 13 no 15 skolēniem. [Visu astoņu pieprasījumu ievades, iestatījumi un iznākumi](scanner.json)
 
-The circle-domain follow-up was specified after the eight primary timeouts and before any circle-domain result. It covers all eight fixed inputs with the existing 29 circle-domain rules, algebraic reasoning enabled, the same seeds, the same CPU for each booklet, and the same 60-second and 2,048 MiB limits. [Fixed supplementary protocol](secondary-protocol.json)
+Skenera sākumvērtība visiem zīmējumiem bija 0. Piecos uzdevumos tā sakrita ar iepriekšējā eksperimentā pārbaudīto. Pārējos trijos iepriekšējai pārbaudei izvēlētās sākumvērtības bija 2, 1 un 1, lai ievērotu avotā paredzēto punktu novietojumu. Arī piecos uzdevumos ar sakrītošo sākumvērtību skeneris meklēšanu laikā nepabeidza. [Pirmās lapas zīmējumu pārbaudes](homework1/inputs.json) · [Otrās lapas zīmējumu pārbaudes](homework2/inputs.json)
 
-Circle deduction exhausted on five tasks and reached the time limit on three. It produced no proof, builder failure or engine error. This separates two ways the search ended while preserving the same proof coverage as the full rules. Neither setting produced a matched pair in which exactly one task was proved. [Paired comparison](comparison-circles.json)
+## Atkārtošana
 
-## Reproduction status
-
-The score parser verifies the eight numbered task labels and all 15 row totals before writing aggregate mark distributions and the official PDF fingerprint. Repeated extraction and both comparisons matched the preserved JSON byte for byte. The first homework includes an exact coincident-circle exception to the literal wording of problem 3. [First homework methods and outcomes](homework1/) · [Second homework methods and outcomes](homework2/)
-
-With the official results PDF saved locally, use the following command to reproduce the aggregate score file.
+Projekta Python vidē no repozitorija saknes var pārrēķināt punktu summas un salīdzinājumus. Pirmajai komandai vajadzīgs organizētāja rezultātu PDF. Komandas saglabā izvadi pagaidu mapē, lai to var salīdzināt ar arhīvu.
 
 ```sh
-nnv_output=results/latvia-audit/official-scores/nnv-2025-round5
-python -m bench.latvia.nnv_scores scores /path/to/NNV_5_rezultati.pdf "$nnv_output/scores.json"
-python -m bench.latvia.nnv_scores compare "$nnv_output" "$nnv_output/comparison.json"
-python -m bench.latvia.nnv_scores compare-secondary "$nnv_output" "$nnv_output/comparison-circles.json"
+nnv_avots=results/latvia-audit/official-scores/nnv-2025-round5
+nnv_izvade=$(mktemp -d)
+python -m bench.latvia.nnv_scores scores /cels/uz/NNV_5_rezultati.pdf "$nnv_izvade/scores.json"
+python -m bench.latvia.nnv_scores compare "$nnv_avots" "$nnv_izvade/comparison.json"
+python -m bench.latvia.nnv_scores compare-secondary "$nnv_avots" "$nnv_izvade/comparison-circles.json"
+PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python -m bench.latvia.nnv_scores scan "$nnv_avots" "$nnv_izvade/scanner.json"
 ```
+
+Skenera mērījumu veica uz viena loģiskā procesora kodola. Lai atkārtotu ar to pašu piesaisti Linux vidē, pirms pēdējās rindas komandas `python` pievieno `taskset -c 8` vai norāda šajā datorā pieejamo kodolu. Pārtrauktu mērījumu var turpināt ar tiem pašiem iestatījumiem un to pašu izvades ceļu.

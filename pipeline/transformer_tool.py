@@ -40,7 +40,9 @@ class TransformerTool(Tool):
         path = path if path.is_absolute() else ROOT / path
         if not path.exists():
             raise FileNotFoundError(f"transformer checkpoint not found: {path} (train one with geo_lm.train)")
-        self.model, self.tokenizer, _ = load_checkpoint(path, map_location=pick_device(device))
+        target = pick_device(device)
+        self.model, self.tokenizer, _ = load_checkpoint(path, map_location="cpu")
+        self.model.to(target)
         if self.tokenizer is None:
             raise ValueError(f"{path} has no tokenizer")
         self.beam_size = beam_size

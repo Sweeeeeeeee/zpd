@@ -20,37 +20,19 @@ print(f"CUDA: {torch.cuda.get_device_name(0)}")
 print(f"PyTorch: {torch.__version__}")
 PY
 
-mkdir -p "$OUT"
-echo "== GPU training smoke test =="
+mkdir -p "$OUT/small"
+echo "Sākas vai turpinās 11 miljonu parametru modeļa apmācība."
 "$PY" -m geo_lm.train \
   --config geo-lm/configs/train_small.json \
   --device cuda \
-  --max_steps 2 \
-  --eval_generate 0 \
-  --resume false \
-  --out_dir "$OUT/smoke"
-
-echo "== Full test suite before training =="
-"$PY" -m pytest -q
-
-echo "== Train / resume the 11M model =="
-"$PY" -m geo_lm.train \
-  --config geo-lm/configs/train_small.json \
-  --device cuda \
+  --out_dir "$OUT/small" \
   --eval_generate 0
 
-echo "== Evaluate the best checkpoint on 200 held-out examples =="
+echo "Labāko kontrolpunktu novērtē 200 sākotnējās validācijas rindās."
 "$PY" geo-lm/scripts/eval_aux.py \
-  geo-lm/runs/small/best.pt \
+  "$OUT/small/best.pt" \
   --n 200 \
   --beam 4 \
   --out "$OUT/eval_small_val200.json"
 
-echo "== Full test suite after training =="
-"$PY" -m pytest -q
-
-echo "== Copy checkpoints and logs to notebook output =="
-mkdir -p "$OUT/small"
-cp geo-lm/runs/small/best.pt geo-lm/runs/small/last.pt \
-  geo-lm/runs/small/config.json geo-lm/runs/small/log.jsonl "$OUT/small/"
-echo "Artifacts saved under $OUT"
+echo "Svari, žurnāls un validācijas rezultāts saglabāti $OUT."

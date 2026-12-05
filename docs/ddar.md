@@ -1,212 +1,87 @@
-# Running Newclid DDAR on CPU
+# Ģeometrijas secinājumu dzinējs
 
-Newclid 3.0.1 works on CPU. Use it with its C++ engine **yuclid**, though: the
-pure-Python engine in this release is broken.
+Skeneris izmanto Newclid 3.0.1. Latvijas eksperimentā bija jāmaina pieļaujamās teorēmas, tāpēc izmantoja **Python dzinēju** ar projekta labojumiem. **Yuclid** ir ātrāks C++ dzinējs ar fiksētu likumu kopu. To atsevišķi izmēģināja uz iepriekš nepierādītiem uzdevumiem. Abu dzinēju rezultāti raksturo atšķirīgus meklēšanas apstākļus. [Likumu kopas](domains.md) · [Yuclid mērījumi](../results/latvia-domains/yuclid-followup/)
 
-## Setup
+## Palaišana
 
-```bash
-PYTHON=/usr/local/python/3.13.8/bin/python3 ddar/setup_newclid.sh   # Python >= 3.11 required
-source .venv-newclid/bin/activate         # needed: yuclid is found through PATH
-python -m ddar.run_examples               # 74 example problems, yuclid engine
-python -m ddar.run_examples --config ddar/configs/default.json   # pure-Python DDARN + SymPy AR
+Komandas palaiž no repozitorija saknes ar aktivizētu [projekta vidi](README.md). Ja vide vēl jāsagatavo, `ddar/setup_newclid.sh` pieņem Python 3.11–3.13 un instalē `newclid[yuclid]==3.0.1` un `pyyaml`. Mainīgais `PYTHON` ļauj izvēlēties interpretu, bet `ZPD_VENV` — atsevišķu virtuālās vides mapi. Aktivizētajā vidē Yuclid izpildprogramma ir pieejama meklēšanas ceļā `PATH`. [Vides sagatavošanas skripts](../ddar/setup_newclid.sh)
+
+```sh
+source .venv-newclid/bin/activate
+python -m ddar.run_examples
+python -m ddar.run_examples --config ddar/configs/default.json
 python -m ddar.run_examples --file third_party/Newclid/newclid/problems_datasets/imo.txt
 ```
 
-Run these from the repo root.
+Pirmā pārbaude izmanto Yuclid, otrā — Python ar noklusējuma likumiem. Katrs uzdevums tiek palaists atsevišķā procesā. Laika robežu maina ar `--timeout`, noklusējums ir 60 sekundes. Rezultātus saglabā `ddar/results/`. Tikai noteiktam piemēram var lietot `--only UZDEVUMA_ID`. [Palaišanas programma](../ddar/run_examples.py)
 
-Each problem runs in its own subprocess with a timeout (`--timeout`, default 60 s).
-Results are saved to `ddar/results/`.
+## Kā dzinējs izvēlas secinājumus
 
-Install notes:
-* `pip install newclid` alone does not import: `pyyaml` is missing from the
-  package metadata, so install it separately.
-* `pip install newclid[yuclid]` installs a prebuilt `yuclid` binary
-  (`py-yuclid` 3.0.0, manylinux, cp313). Nothing is compiled.
-* `py_yuclid` finds the binary with `shutil.which("yuclid")`, then
-  `$UV_PROJECT_ENVIRONMENT/bin`, then a hardcoded `../../../.venv/bin`. If the venv
-  is not activated, `import newclid` still works, but the yuclid import fails.
+Katram Python likumam ir identifikators, priekšnosacījumi un secinājumi. Likumi glabājas Newclid modulī `newclid/all_rules.py`. No 87 aprakstītajiem likumiem 58 ietilpst šīs versijas noklusējuma kopā. `GeometricSolverBuilder` sakārto likumus pēc identifikatora. `with_rules` ļauj iedot konkrētu sarakstu, bet `with_rules_from_file` pieņem arī noteikta formāta YAML un teksta datnes. [Visi likumi, to nosacījumi un secinājumi](rules.md)
 
-## Results on `examples.txt` (74 problems, seed 0, 2-core CPU)
+Vienā dedukcijas kārtā Python algoritms `DDARN` izmēģina atļautos likumus un pēc tam algebriskos secinājumus. Tas turpina, kamēr atrod mērķi vai kārtā vairs neiegūst jaunus faktus. Laika un resursu robežas nodrošina projekta risinātāja palaišanas programma. Ja mērķis iegūts, no apskatītajiem faktiem atlasa tos, kuri vajadzīgi izdrukātajā pamatojumā. Tādēļ visu meklējumā pielietoto likumu skaits un gala izdrukas soļu skaits mēra dažādas lietas. [Risinātājs un skaitītāji](../ddar/runner.py) · [Skenera meklēšanas kārtība](ddar.md#paligpunktu-meklesana)
 
-| engine | solved | crashed | unsolved | typical time |
-|---|---|---|---|---|
-| yuclid (default) | **60** | 7 | 7 | 0.01–0.25 s per problem |
-| python (DDARN + SymPy AR, with only fix 1 below) | 37 | 37 | 0 | ≤ 0.15 s when it works |
+Yuclid likumi ir iekļauti izpildprogrammā. Adapteris `py_yuclid/yuclid_adapter.py` sasaista izdrukātos soļus ar 37 zināmiem likumiem. Ar Python argumentu `with_rules` tos mainīt nevar. Piemēram, Yuclid izmanto `r13`, `r14`, `r55`, `r72` un `r73`, kuru nav Python noklusējuma kopā. Savukārt Python kopa ietver arī Pappa teorēmas likumu `r44`. Salīdzinājumā ar vienu un to pašu ievadi tādēļ jāpieraksta gan dzinējs, gan faktiskā likumu kopa. [Dzinēju salīdzinājums ar vienādiem sākuma nosacījumiem](../results/latvia-domains/native-rule-replay/)
 
-Full tables: `ddar/results/examples_yuclid.txt` and `ddar/results/examples_python.txt`.
+## Algebriskā spriešana
 
-**Yuclid failures:**
-* 4 problems (`breaking_cc_*`) fail on both engines. Their figures cannot be built
-  numerically after 100 attempts. These are intended negative tests.
-* 3 problems ask for a goal that yuclid does not accept: `npara`, `ncoll` and
-  `acompute` give `Unknown statement`.
-* 7 are unsolved: `pappus`, the 3 `menelaus_*` problems, `pyt_*` (×2) and
-  `test_l2const`. They need rules that are only in the Python set (r44 Pappus,
-  r81+ Menelaus) or Pythagoras/equation handling that the adapter switches off
-  (see the flags below).
+Python dzinējs ar `use_sympy_ar=True` uztur leņķu un attiecību tabulas, kurās jau iegūtās sakarības kombinē ar lineāru vienādojumu izslēgšanu. No tām iegūst, piemēram, paralelitāti, perpendikularitāti, vienādus leņķus, garumus un attiecības. Ar `ar: false` šo darbību var izslēgt. Yuclid adapteris vienmēr atstāj ieslēgtu leņķu un attiecību apstrādi. Tas izsauc izpildprogrammu ar `--mode ddar --disable-ar-dist --disable-ar-squared --disable-eqn-statements --disable-ar-sin`. ZPD izmantotajā Python saskarnē šī izvēle ir fiksēta. [Izmantotie iestatījumi](../ddar/rule_config.py) · [Algebrisko soļu pārbaude](../results/latvia-domains/printed-ar-audit/)
 
-**Python-engine bugs in 3.0.1** (also present on GitHub `main`, commit `ac65507`):
-1. `predicate_from_construction` builds `diff` with exactly 2 points, but rules
-   r34–r37, r52, r53 and r60–r63 have `diff A B C` premises. Every problem that
-   reaches those rules crashes.
-2. `ar_predicates.enumerate_lconsts` crashes with `cannot unpack non-iterable Symbol`
-   as soon as ratio chasing finds a constant length. This causes most of the
-   remaining crashes.
-3. The r52/r53 conclusion builder creates degenerate `simtri e a d e a d`, which
-   pydantic then rejects.
+## Likumu izvēle un piemēra pārbaude
 
-All three are handled in `ddar/engine.py` without modifying Newclid: `diff A B C`
-premises are rewritten as pairwise `diff`s when rules are loaded, the AR
-deductor is a subclass with a corrected length enumerator, and the rule matcher
-skips degenerate mappings. The first table above was measured with only fix 1
-applied. Other Python-engine failures remain and are not fixed: unsupported
-`contri` predicates (`CONTRI_CLOCK`, `CONTRI_REFLECT`), an AR premise error on
-`miquel_theorem`, and weaker ratio chasing than yuclid (e.g. `forcing_ratio`).
-Task 6 (domains) fixes the `contri` matching and the AR premise error too (fixes 4 and 5
-in [domains.md](domains.md)). This code path looks unmaintained
-since the move to yuclid, but it is the only engine that can switch rules off,
-so rule toggling uses it.
+`enabled_rules` var norādīt ar identifikatoru sarakstu, `"default"` vai `"all"`. No šīs kopas izņem sarakstā `disabled_rules` norādītos likumus. Lauks `ar` pieņem `true` (abas algebras tabulas), `false` (bez algebras), `"angles"` (tikai leņķi) vai `"ratios"` (tikai garumu attiecības). Laukā `engine` izvēlas `python` vai `yuclid`. Konfigurācijas ielādes laikā programma pārbauda likumu identifikatorus. Yuclid pieņem vienīgi tam paredzēto noklusējuma režīmu ar ieslēgtu algebru. [Konfigurācijas](../ddar/configs/) · [Fiksētā Latvijas eksperimenta konfigurācijas](domains.md#frozen-latvian-scan-design)
 
-## How rules are loaded
+`RuleCoverageWarning` norāda, ka pēc likumu izņemšanas kādu konstrukcijas pieņēmumu vairs neizmanto neviens atļautais likums vai ka neviena likuma secinājums nevar tieši dot noteikta veida mērķi. Aprēķinā atsevišķi ievēro algebras atbalstītās sakarības un skaitliski pārbaudāmos nosacījumus. Brīdinājums raksturo likumu kopu. Konkrētam uzdevumam mērķis jau var būt dots vai arī risinājums var iztikt bez attiecīgā soļa.
 
-There are two separate rule sets, and only the Python one is configurable.
-
-**Python engine** (`newclid/all_rules.py`, `newclid/rule.py`)
-* Each rule is a Python constant `Rule(id="r34", description=..., premises_txt=(...),
-  conclusions_txt=(...))`. There are 87 rules in `ALL_RULES`.
-* The default set is hardcoded as
-  `DEFAULT_RULES = ALL_RULES − DEACTIVATED_RULES − TRIAGE_NO_RULE_NEEDED − TRIAGE_LEAVE_RULE_OUT`.
-  That gives **58 rules**. r57 Pythagoras is deactivated, and 29 rules are dropped
-  as redundant with AR or with other rules.
-* `GeometricSolverBuilder` sorts them by id. You can replace them with
-  `.with_rules(list)` or `.with_rules_from_file(path)`, which accepts `.yaml`
-  (list of Rule dicts) or `.txt` (lines of the form
-  `"<id> <description>"` / `"premises => conclusions"`).
-* `DDARN` (breadth-first search) applies every rule in list order at each level,
-  then runs the deductors (AR). It stops when the goal is proven or a level adds
-  nothing new. There is no limit on depth or time.
-
-**Yuclid engine** (`py_yuclid/yuclid_adapter.py`, C++ binary)
-* The rules are compiled into the binary. The Python side only maps their ids
-  back with `YUCLID_RULES`, a hardcoded set of **37 rules**.
-* The two sets overlap but differ:
-  * Rules in yuclid but not in Python's default set: r13, r14, r55, r72, r73.
-  * Rules in Python's default set but not in yuclid: r07, r20, r25–r27, r36, r37,
-    r44, r58, r59, r64–r67, r70, r79, r81, r83–r90, r92.
-* **`GeometricSolverBuilder.with_rules(...)` has no effect with yuclid.**
-  `FollowDeductions.step()` ignores its `rules` argument. Yuclid saturates the
-  problem once in a subprocess, and Python replays the deductions that lead to
-  the goal (`deductions_for_goal`), or all of them when there is no goal.
-* The binary has no option for choosing rules (`yuclid --help`).
-
-## How AR is loaded
-
-* **Python:** `PythonDefault(use_sympy_ar=True)` adds a `SympyARDeductor`. It holds
-  an angle table and a ratio table, which are Gaussian elimination over SymPy
-  `Fraction`s. Each table has 4 hardcoded enumerators (aconst / perp / para /
-  eqangle and lconst / cong / rconst / eqratio). `use_sympy_ar=False` disables AR
-  completely. This is the only on/off switch.
-* **Yuclid:** AR runs inside the binary. The adapter always passes these flags:
-  `--mode ddar --disable-ar-dist --disable-ar-squared --disable-eqn-statements --disable-ar-sin`.
-  As a result, angle chasing and ratio chasing are always on, while length
-  chasing, squared-length chasing, sine-based AR and equation statements are
-  always off. None of these settings are exposed in Python.
-
-## Other hardcoded values
-
-| What | Where | Value |
-|---|---|---|
-| Numerical tolerance | `numerical/__init__.py` | `ATOM = 1e-7`, `REL_TOL = 1e-3` |
-| Fraction denominator cap | `tools.py` | `MAX_DENOMINATOR = 1_000_000` |
-| Figure sampling: retries per clause | `JGEXProblemBuilder(max_attempts_per_clause=5)` | 5 |
-| Figure sampling: retries until goal holds numerically | `JGEXProblemBuilder.build(max_attempts_to_satisfy_goals_numerically=100)` | 100 |
-| Engine choice | `api._load_api_default()` | yuclid if `py_yuclid` imports, otherwise Python. Selected silently |
-| Yuclid AR flags | `YuclidAdapter._run_yuclid` | see above |
-| Rule order | `GeometricSolverBuilder.__init__` | sorted by id |
-| DDARN limits | `agent/ddarn.py` | none: runs until saturation |
-| Constructions ("defs.txt") | `jgex/constructions/*.py` | **There is no defs.txt in 3.x.** All 88 constructions are Python `JGEXDefinition` objects, which can be swapped with `JGEXProblemBuilder.with_defs(...)` |
-| Predicates | `predicates/_index.py` | 33 predicate types (`coll`, `cong`, `eqangle`, `simtri`, ...) |
-| RNG | `JGEXProblemBuilder(rng=...)` | random coordinates; pass a seed for reproducible runs |
-
-## Rule toggling
-
-A DDAR config is a small JSON file (`ddar/configs/*.json`):
-
-```json
-{
-  "name": "no_similarity",
-  "engine": "python",
-  "enabled_rules": "default",
-  "disabled_rules": ["r34", "r35", "r52", "r53", "r60", "r61", "r62", "r63", "r68", "r69"],
-  "ar": true
-}
-```
-
-| key | meaning |
-|---|---|
-| `enabled_rules` | list of rule ids, or `"default"` (Newclid's 58) or `"all"` (all 87) |
-| `disabled_rules` | optional; removed from `enabled_rules` afterwards |
-| `ar` | angle and ratio chasing on or off |
-| `engine` | `"python"` (honours every setting) or `"yuclid"` (stock rules and AR only, otherwise the config is rejected) |
-
-Rules are filtered at load time (`DDARConfig.rules()` is passed to
-`GeometricSolverBuilder.with_rules`), so the engine never sees disabled rules.
-Unknown rule ids are an error.
-
-**Warnings.** `load_config` compares the config with what it would give without
-disabling anything (Newclid's defaults plus any extra rules it lists), and warns
-(`RuleCoverageWarning`) when:
-* a predicate that constructions put into hypotheses (e.g. `simtri` from the
-  `simtri` construction, `midp` from `midpoint`) is no longer a premise of any
-  enabled rule, so those hypotheses become dead weight;
-* a predicate can no longer be concluded by any enabled rule, so goals of that
-  type can only be proven if they are hypotheses;
-* AR is off.
-
-Predicates handled by AR (`coll para perp eqangle aconst cong eqratio rconst lconst`,
-when AR is on) or checked numerically (`diff ncoll sameclock ...`) are not
-reported. The check is static: it says a predicate cannot be used, not that a
-particular problem becomes unsolvable.
-
-**Comparing configs on one problem:**
-
-```bash
+```sh
 python -m ddar.compare_rules -p orthocenter_consequence_aux ddar/configs/*.json
-python -m ddar.compare_rules -s "a b c = triangle a b c; h = on_tline h b a c, on_tline h c a b ? perp a h b c" ddar/configs/*.json
+python -m ddar.compare_rules -s 'a b c = triangle a b c; h = on_tline h b a c, on_tline h c a b ? perp a h b c' ddar/configs/*.json
 ```
 
+Pirmajā komandā salīdzina arhīva piemēru, otrajā tieši ievada trijstūri un divu augstumu krustpunktu. Mērķis ir trešā augstuma perpendikularitāte pret pretējo malu. Rezultātos `fired` uzskaita meklēšanā iegūtos faktus, `proof` — gala pierādījuma soļus. Vienkāršajā salīdzinātājā Yuclid ailē `rules` redzams konfigurācijas noklusējuma skaitlis 58, lai gan izpildprogramma lieto savu kopu. [Salīdzināšanas programma](../ddar/compare_rules.py)
+
+## Ko atklāja 74 sākotnējie piemēri
+
+Vispirms pārbaudīja Newclid piemēru krājumu ar sēklu 0. Yuclid atrada 60 risinājumus, septiņos gadījumos beidza darbu ar kļūdu un septiņos nesasniedza mērķi. Četri negatīvie piemēri `breaking_cc_*` ir apzināti neuzbūvējamas figūras. Trīs citi uzdeva Yuclid neatbalstītu mērķi (`npara`, `ncoll` vai `acompute`). Pirmajā Python izmēģinājumā ar vienu labojumu izdevās atrisināt 37 uzdevumus. Pēc pieciem labojumiem ar noklusējuma likumiem atrisināto skaits pieauga līdz 50. [Sākotnējā Python izdruka](../ddar/results/examples_python.txt) · [Python pēc labojumiem](../ddar/results/examples_python_fixed.txt) · [Yuclid izdruka](../ddar/results/examples_yuclid.txt) · [Salīdzinājums visām kopām](domains.md)
+
+Projektā laboja šādus gadījumus, saglabājot izmantotās Newclid pakotnes versiju.
+
+- Likumu priekšnosacījumos `diff A B C` prasa visus trīs punktus savstarpēji atšķirīgus. Ielādējot likumus, pierakstu izvērš trīs pāru pārbaudēs.
+- Attiecību tabulā laboja konstanta garuma iegūšanu, kas varēja beigties ar `cannot unpack non-iterable Symbol`.
+- Trijstūru līdzības likumu `r52` un `r53` piemērošanā izlaiž nederīgas virsotņu atbilstības.
+- Sagatavojot izdruku, dzinējs atgūst saglabātajā algebras faktā trūkstošos priekšnosacījumus, ja algebras modulis tos var pamatot. Trijstūru vienādības likumus `r77` un `r78` piemēro arī iespējamiem atbilstošo virsotņu pārsaukumiem.
+- Vēlāk Latvijas skenējumā izdalīja taisņu apvienošanas kļūdas. Labotais dzinējs pamato, ka līnijām ir vajadzīgie kopīgie punkti. Sākotnējie un atkārtotie mēģinājumi saglabāti atsevišķi. [Dzinēja labojumi](../ddar/engine.py) · [Taisņu un riņķa līniju sakritības pārbaude](../ddar/incidence.py) · [Atkārtojumu arhīvs](../results/latvia-domains/completed/)
+
+## Versijā fiksētās skaitliskās izvēles
+
+Newclid 3.0.1 skaitliskai salīdzināšanai izmanto `ATOM = 1e-7`, `REL_TOL = 1e-3` un daļas saucēja robežu `MAX_DENOMINATOR = 1_000_000`. Pēc noklusējuma vienu konstrukcijas klauzulu mēģina izveidot līdz piecām reizēm, bet figūras būvēšana līdz mērķa skaitliskai izpildei var aizņemt līdz 100 mēģinājumiem. Koordinātu sēklas fiksēšana palīdz atkārtot zīmējumu. Dzinējā ir 88 JGEX konstrukciju definīcijas un 33 sakarību tipi. Konstrukcijas nosaka Python objekti `JGEXDefinition`, kurus var nomainīt ar `JGEXProblemBuilder.with_defs`. Skaitliski izdevies zīmējums ir noderīga ievades pārbaude. Vispārīgam apgalvojumam vajadzīgs pamatojums visiem avotā pieļautajiem gadījumiem. [Avotu un zīmējumu pārbaudes robežas](apraksts.md)
+
+<a id="paligpunktu-meklesana"></a>
+
+## Kā skeneris meklē palīgpunktus
+
+Ja sākuma figūrā neizdodas iegūt mērķi, meklētājs secīgi pieprasa atļauto rīku priekšlikumus, atmet atkārtojumus un izveido atsevišķu meklēšanas zaru katrai jaunai konstrukcijai. Katrā zarā dedukciju sāk no papildinātās figūras. [Meklēšanas algoritms](../pipeline/search.py) · [Eksperimenta metode](apraksts.md)
+
+### Kas piedāvā un kas pārbauda
+
+| Rīks | Darbība |
+|---|---|
+| `DDARTool` | Darbina Newclid ar izvēlēto likumu kopu un algebriskajiem iestatījumiem. Saglabā meklēšanas iznākumu, pierādījuma tekstu un izmantotos likumus. |
+| `HeuristicsTool` | Piedāvā viduspunktus, apvilktās riņķa līnijas centrus un perpendikulu pamatus. Vispirms aplūko konstrukcijas, kas saistītas ar vairākiem mērķa punktiem. [Rīku kods](../pipeline/tools.py) |
+| `TransformerTool` | Geo-LM izvēlas iespējamos konstrukcijas turpinājumus. Atbildes pārveido par risinātājam saprotamiem soļiem. [Vietējais modelis](models.md#geo-lm) |
+| `HFLMTool` un `AG1Tool` | Ārējo modeļu atbildes nodod tam pašam konstrukciju pārbaudes procesam. AlphaGeometry valodas modelis darbojas savā programmas vidē. [Modeļu salīdzinājums](models.md) |
+
+Vietējam modelim vajag nosacījumus par katru punktu (GenesisGeo pierakstu). Tāpēc skeneris pārveido konstrukciju, ievada to modelī un mēģina atbildi pārvērst atpakaļ. Piemēram, sakarība `coll` ļauj piedāvāt jaunu punktu uz taisnes ar `on_line`. Vienāda attāluma nosacījumam var atbilst atšķirīgas konstrukcijas atkarībā no tā, kuros argumentos ir jaunais punkts. Ja atbildei nevar izveidot atbalstītu konstrukciju, to neizmēģina kā risinātāja ievadi. [Pārveidošanas kods](../pipeline/translate.py)
+
+### Meklēšanas robežas
+
+`max_depth` nosaka, cik secīgus priekšlikumus atļauts pieņemt vienā zarā. `branching` ierobežo vienā reizē mēģināmo atšķirīgo konstrukciju skaitu. `max_frontier` ierobežo nākamajā kārtā turpināmo zaru skaitu. Atsevišķi norāda maksimālo dedukcijas izsaukumu skaitu (`max_ddar_calls`) un laiku sekundēs (`time_limit`). Secība, kādā rīki piedāvā punktus, ietekmē to, kuri priekšlikumi iekļūst ierobežotajā meklējumā. [Konfigurācijas](../pipeline/configs/) · [Latvijas mērījuma konkrētie nosacījumi](../results/latvia-domain-plan.json)
+
+Lai apstrādātu vienu ievadi aktivizētā vidē, no repozitorija saknes var darbināt, piemēram, šādu komandu. Ar `--json` iegūst arī izmantotos rīkus, likumus, palīgkonstrukcijas, izpildes laiku un apstāšanās iemeslu.
+
+```sh
+python -m pipeline.search --config pipeline/configs/default.json \
+  -s "a b c = triangle a b c; h = on_tline h b a c, on_tline h c a b ? perp a h b c"
 ```
-config                 rules  AR solved   time  rules in proof / rules fired
-alphageometry_r00_r42     38  on     no   3.23  proof: -
-                                               fired: AR:anglex246 r34x1
-default                   58  on    yes   1.12  proof: AR:anglex1 r43x1
-                                               fired: AR:anglex246 r34x1 r43x1
-no_ar                     58 off     no   0.04  proof: -
-                                               fired: r43x1 r82x6
-no_orthocenter            57  on     no   3.69  proof: -
-                                               fired: AR:anglex246 r34x1 r52x3
-no_similarity             48  on    yes   0.99  proof: AR:anglex1 r43x1
-                                               fired: AR:anglex246 r43x1
-yuclid                    58  on    yes   0.01  proof: AR:anglex1 r43x1
-                                               fired: AR:anglex1 r43x1
-```
 
-"fired" counts every new fact a rule produced during the search; "proof" counts
-the steps of the final proof. Each config runs in its own subprocess
-(`--timeout`, default 60 s). For `yuclid`, the rules column shows the configured
-58, but the binary actually uses its own 37 rules.
-
-Code: `rule_config.py` (config, filtering, warnings), `engine.py` (solver
-construction and the Newclid fixes), `runner.py` (solve one problem, count fired rules, subprocess wrapper),
-`compare_rules.py` (the script above).
-
-## What this means for later steps
-
-* **Rule-toggling experiments** use the patched Python engine (see Rule toggling above).
-  It is much slower than yuclid (1.1 s vs 0.01 s on the example above), so large runs with
-  stock rules should still use yuclid.
-* **Training data:** the Newclid repo includes `ncdgen`, a generator that uses
-  `yuclid --mode datagen` and has an option to emit only sub-problems that need
-  an auxiliary construction (`emit_only_double_checked_aux_subproblems`). This
-  looks directly reusable.
+Ja izveido jaunu priekšlikumu rīku, tas manto `Tool` saskarni. Metode `run(state)` var atgriezt `AuxConstruction` sarakstu ar konstrukcijām un to avotu. Rīku konfigurācijā norāda klasi un iekļauj tās nosaukumu sarakstā `proposer_order`. Savukārt pierādījumam, kuru lietotājs redz skenerī kā neatkarīgi pārbaudītu, papildus meklējumam vajadzīga mērķa un soļu pārbaude. [Rīku saskarne](../pipeline/tools.py) · [Skenera pārbaude](../bench/scanner_replay.py)

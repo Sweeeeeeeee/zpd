@@ -8,8 +8,10 @@ from bench.latvia.paired_ar import CONFIGS, records
 from bench.latvia.paired_results import outcome
 from bench.latvia.proof_catalog import anchor, catalog
 
-COMPETITIONS = {"national": "National", "regional": "Regional", "open": "Open", "school": "Preparatory"}
-LABELS = {"proved": "Proved", "saturated": "Exhausted", "timeouts": "Time limit", "errors": "Engine error"}
+COMPETITIONS = {"national": "Valsts olimpiāde", "regional": "Novada olimpiāde", "open": "Atklātā olimpiāde",
+                "school": "Sagatavošanās olimpiāde"}
+LABELS = {"proved": "Iegūta izdruka", "saturated": "Secinājumi izsmelti",
+          "timeouts": "Laika limits", "errors": "Risinātāja kļūda"}
 
 
 def problem_labels(root):
@@ -24,16 +26,16 @@ def problem_labels(root):
         source = sources[key]
         group = source["competition"]
         if group == "tst":
-            competition = "Baltic Way selection" if "_bw/" in key else "IMO selection"
+            competition = "Atlase uz «Baltijas ceļu»" if "_bw/" in key else "Atlase uz IMO"
         else:
             competition = COMPETITIONS[group]
         parts = [competition, source["season"]]
         if source["day"]:
-            parts.append("extra round" if source["day"] == "extra" else "day " + source["day"])
+            parts.append("papildkārta" if source["day"] == "extra" else source["day"] + ". diena")
         if source["grade"]:
-            parts.append("grade " + source["grade"])
-        parts.append("problem " + source["problem"])
-        labels[name] = (" · ".join(parts), path)
+            parts.append(source["grade"].replace("-", "–") + ". klase")
+        parts.append(source["problem"] + ". uzdevums")
+        labels[name] = (" · ".join(parts), "problems/latvia/" + source["path"])
     return labels
 
 
@@ -55,10 +57,11 @@ def render_cases(root, passed_drawings, *, labels=None, proofs=None):
         step_link = "—"
         if row["solved"]:
             steps = len(proofs[name]["steps"])
-            step_link = f'<a href="#{escape(anchor(name))}" aria-label="Read {steps} steps for {escape(label)}">{steps}</a>'
+            step_link = f'<a href="#{escape(anchor(name))}" aria-label="{escape(label)}. Skatīt pierādījumu ({steps} soļi)">{steps}</a>'
+        elapsed = f'{row["wall_time"]:.1f}'.replace(".", ",")
         rows.append(
-            f'<tr data-outcome="{result}"><th scope="row"><a href="https://github.com/Sweeeeeeeee/zpd/blob/main/{quote(path)}">'
+            f'<tr data-outcome="{result}"><th scope="row"><a href="https://github.com/Sweeeeeeeee/zpd/blob/main/{quote(path)}" data-local="../../{quote(path)}">'
             f'{escape(label)}</a></th><td>{LABELS[result]}</td><td>{LABELS[outcome(off[name])]}</td>'
-            f'<td>{step_link}</td><td>{row["wall_time"]:.1f}</td><td>{row["peak_memory_mb"]:.0f}</td><td>{passed_drawings[name]}</td></tr>'
+            f'<td>{step_link}</td><td>{elapsed}</td><td>{row["peak_memory_mb"]:.0f}</td><td>{passed_drawings[name]}</td></tr>'
         )
     return "\n".join(rows)

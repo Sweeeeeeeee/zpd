@@ -1,18 +1,19 @@
-"""Download the NMS olympiad archive and build problems/latvia/.
+"""LU NMS olimpiāžu uzdevumu krājuma sagatavošana.
 
-    python -m bench.latvia fetch            # download every archive file into the cache (~240 MB)
-    python -m bench.latvia build            # extract, split, tag and write problems/latvia/
-    python -m bench.latvia report           # problems found per olympiad, and the odd ones
+    python -m bench.latvia report    # parāda krājuma apjomu un pārbaudāmos ierakstus
+    python -m bench.latvia fetch     # lejupielādē avota dokumentus (ap 240 MB)
+    python -m bench.latvia build     # nolasa avotus un atjauno problems/latvia/
 
-The cache (default ~/.cache/zpd-nms, or $NMS_CACHE) is not committed; the
-problem tree it produces is. Needs pdftotext (poppler-utils) and, for .doc
-files, LibreOffice (soffice).
+Avotu kešatmiņa pēc noklusējuma ir ~/.cache/zpd-nms. Citu vietu var norādīt ar
+NMS_CACHE. PDF nolasīšanai vajag pdftotext, vecajiem Word failiem arī LibreOffice.
 """
 
 from __future__ import annotations
 
 import csv
+import fcntl
 import html
+import json
 import os
 import re
 import shutil
@@ -71,11 +72,11 @@ def fetch() -> None:
         try:
             target.write_bytes(urllib.request.urlopen(req, timeout=120).read())
         except Exception as e:  # keep going; report at the end
-            print(f"failed {url}: {e}", file=sys.stderr)
+            print(f"Neizdevās lejupielādēt {url} ({e})", file=sys.stderr)
         time.sleep(0.2)
         if i % 50 == 0:
             print(f"{i}/{len(urls)}")
-    print(f"{len(urls)} files in {CACHE / 'raw'}")
+    print(f"Arhīvā atrastas {len(urls)} saites. Avotu mape: {CACHE / 'raw'}")
 
 
 def _text(source: Source) -> str:
@@ -195,8 +196,8 @@ def _overrides() -> dict[str, str]:
         return {r["id"]: r["geometry"] for r in csv.DictReader(f) if r.get("id")}
 
 
-def build() -> list[dict]:
-    insts = group(sources())
+def _write_catalogue(stage: Path, source_files: list[Source]) -> list[dict]:
+    insts = group(source_files)
     # Selection tests: per-day problem files beat the combined problems+solutions file, unless unreadable.
     readings: dict[int, tuple] = {id(i): _read(i) for i in insts}
     for i in insts:
@@ -213,7 +214,7 @@ def build() -> list[dict]:
                     i.sources.extend(d.sources)
 
     for sub in ("all", "geometry"):
-        shutil.rmtree(OUT / sub, ignore_errors=True)
+        (stage / sub).mkdir()
     overrides = _overrides()
     rows = []
     for inst in insts:
@@ -255,19 +256,97 @@ def build() -> list[dict]:
                 "solutions": solutions,
             }
             body = _front_matter(meta) + "\n" + p.text.strip() + "\n"
-            for sub in ("all",) + (("geometry",) if geo else ()):
-                path = OUT / sub / (rel + ".md")
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(body)
+            path = stage / "all" / (rel + ".md")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("x", encoding="utf-8") as stream:
+                stream.write(body)
+            if geo:
+                link = stage / "geometry" / (rel + ".md")
+                link.parent.mkdir(parents=True, exist_ok=True)
+                link.symlink_to(os.path.relpath(path, link.parent))
             rows.append({"id": meta["id"], "path": f"all/{rel}.md", "competition": inst.competition,
                          "olympiad": inst.number or "", "year": inst.year, "season": inst.season,
                          "day": day or "", "grade": p.grade or "", "problem": p.label, "geometry": geo or "no",
                          "chars": len(p.text), "needs_review": "; ".join(review), "source": src.url})
-    with open(OUT / "index.csv", "w", newline="") as f:
+    if not rows:
+        raise ValueError("No problems extracted. Check the source cache before rebuilding the catalogue.")
+    with (stage / "index.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
     return rows
+
+
+CATALOGUE_PARTS = ("all", "geometry", "index.csv")
+
+
+def _finish_or_recover(work: Path, output: Path) -> None:
+    """A marker survives interrupted replacements. Without it the new edition is complete or unpublished."""
+    if not work.exists():
+        return
+    marker = work / "replacing.json"
+    if marker.is_file():
+        original_parts = json.loads(marker.read_text())
+        for name in CATALOGUE_PARTS:
+            saved = work / "previous" / name
+            live = output / name
+            if saved.exists():
+                if live.exists():
+                    live.replace(work / ("discard-" + name))
+                saved.replace(live)
+            elif name not in original_parts and live.exists():
+                live.replace(work / ("discard-" + name))
+        marker.unlink()
+    shutil.rmtree(work)
+
+
+def build() -> list[dict]:
+    """Build beside the live catalogue. Keep old paths readable after errors and recover an interrupted swap."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    directory = os.open(OUT, os.O_RDONLY | os.O_DIRECTORY)
+    work = OUT / ".catalogue-rebuild"
+    try:
+        # Lock the directory itself; removing a lock file can let two importers lock different inodes.
+        fcntl.flock(directory, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        _finish_or_recover(work, OUT)
+        stage = work / "new"
+        stage.mkdir(parents=True)
+        try:
+            available = sources()
+            earlier_problems: dict[str, set[str]] = {}
+            if (OUT / "index.csv").is_file():
+                with (OUT / "index.csv").open(encoding="utf-8", newline="") as stream:
+                    for row in csv.DictReader(stream):
+                        earlier_problems.setdefault(row["source"], set()).add(row["id"])
+                if not available and earlier_problems:
+                    raise ValueError("Previously indexed source files are missing from the cache")
+            rows = _write_catalogue(stage, available)
+            rebuilt_ids = {row["id"] for row in rows}
+            cached_sources = {source.url for source in available}
+            for url, problem_ids in earlier_problems.items():
+                # An alternative edition may supply the same problems if the earlier source is absent.
+                missing = problem_ids - rebuilt_ids
+                if missing:
+                    reason = ("Source is missing from the cache" if url not in cached_sources
+                              else "Not all previously indexed problems were extracted")
+                    raise ValueError(f"{reason}: {url}. Missing IDs: {', '.join(sorted(missing))}")
+            previous = work / "previous"
+            previous.mkdir()
+            existing = [name for name in CATALOGUE_PARTS if (OUT / name).exists()]
+            marker = work / "replacing.json"
+            pending = marker.with_suffix(".tmp")
+            pending.write_text(json.dumps(existing), encoding="utf-8")
+            pending.replace(marker)
+            for name in CATALOGUE_PARTS:
+                if name in existing:
+                    (OUT / name).replace(previous / name)
+                (stage / name).replace(OUT / name)
+            marker.unlink()
+        finally:
+            _finish_or_recover(work, OUT)
+        return rows
+    finally:
+        os.close(directory)
 
 
 def report(rows: list[dict] | None = None) -> None:
@@ -277,16 +356,17 @@ def report(rows: list[dict] | None = None) -> None:
     per = Counter((r["competition"], r["season"], r["olympiad"]) for r in rows)
     geo = Counter(r["geometry"] for r in rows)
     comp = Counter(r["competition"] for r in rows)
-    print(f"{len(rows)} problems; geometry: plane {geo['plane']}, solid {geo['solid']}")
+    print(f"Uzdevumu skaits: {len(rows)}. Planimetrija: {geo['plane']}. Stereometrija: {geo['solid']}.")
     for c, n in sorted(comp.items()):
-        print(f"  {c:9s} {n:5d} problems in {sum(1 for k in per if k[0] == c)} olympiads")
+        editions = sum(1 for k in per if k[0] == c)
+        print(f"  {COMPETITIONS.get(c, c)}. Uzdevumu skaits: {n}. Izdevumu skaits: {editions}.")
     grades = Counter((r["competition"], r["season"], r["olympiad"], r["day"], r["grade"]) for r in rows)
     odd = [(k, n) for k, n in grades.items() if k[4] and not 3 <= n <= 7]
     for k, n in sorted(odd):
-        print("  unusual count:", k, n)
+        print("  Neparasts uzdevumu skaits:", k, n)
     tiny = [r for r in rows if int(r["chars"]) < 40]
     for r in tiny:
-        print("  very short:", r["id"])
+        print("  Īss uzdevuma teksts:", r["id"])
 
 
 def main(argv: list[str]) -> None:

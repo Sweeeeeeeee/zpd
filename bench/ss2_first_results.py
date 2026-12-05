@@ -85,15 +85,7 @@ def main():
         raise ValueError("A returned proof has an unclassified construction history")
     gains = sum(g["added_construction_after_unsolved_control"] for g in groups.values())
     lines.extend([f"| **All sources** | **{len(seen)}** | **{at_root + with_aux}** | **{at_root}** | **{with_aux}** | **{gains}** |", "", explanation])
-    paper = (
-        "Apvienojot vietējos, Kaggle un Arm servera rezultātus, "
-        f"visām {len(seen)} iepriekš noteiktajām konfigurācijām ieguva vismaz vienu mērījumu. "
-        f"Pirmajā pilnajā apkopojumā {at_root} mēģinājumos pierādījumu deva sākotnējā dedukcija. "
-        + (f"Pēc palīgkonstrukcijas pievienošanas pierādījumu ieguva vēl {with_aux} mēģinājumos." if with_aux
-           else "Pēc palīgkonstrukcijas pievienošanas pierādījumu neieguva nevienā mēģinājumā.")
-    )
     save(BASE / "first-outcomes.json", payload)
-    (BASE.parents[2] / "zpd_darbs/tables/external_combined.tex").write_text(paper + "\n")
     (BASE / "first-outcomes.md").write_text("\n".join(lines) + "\n")
     return payload
 

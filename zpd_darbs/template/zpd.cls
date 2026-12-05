@@ -93,9 +93,9 @@
 \titleformat{\section}{\centering\fontsize{16}{19}\selectfont\bfseries}{\thesection}{0.5em}{}
 \titleformat{\subsection}{\fontsize{14}{17}\selectfont\bfseries}{\thesubsection}{0.5em}{}
 \titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.5em}{}
-\titlespacing*{\section}{0pt}{0pt}{18pt}
-\titlespacing*{\subsection}{0pt}{12pt}{6pt}
-\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+\titlespacing{\section}{0pt}{0pt}{18pt}
+\titlespacing{\subsection}{0pt}{12pt}{6pt}
+\titlespacing{\subsubsection}{0pt}{10pt}{4pt}
 \newcommand{\sectionbreak}{\clearpage}  % katra nodaļa sākas jaunā lappusē
 
 %% Nenumurēta daļa satura rādītājā (Ievads, Secinājumi, Avoti ...)
@@ -105,8 +105,8 @@
 
 %% ---------------------------------------------------------------- satura rādītājs
 \addto\captionslatvian{\renewcommand{\contentsname}{Saturs}}
-\titlecontents{section}[0pt]{\addvspace{3pt}}
-  {\contentslabel{1.5em}}{}{\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{section}[1.65em]{\addvspace{3pt}}
+  {\contentslabel{1.65em}}{\hspace*{-1.65em}}{\titlerule*[0.6pc]{.}\contentspage}
 \titlecontents{subsection}[3em]{}
   {\contentslabel{2.2em}}{}{\titlerule*[0.6pc]{.}\contentspage}
 \newcommand{\saturs}{%
@@ -117,6 +117,7 @@
     \fi
   \fi
   \section*{\contentsname}
+  \phantomsection\addcontentsline{toc}{section}{\contentsname}
   \@starttoc{toc}
   \clearpage}
 
@@ -174,7 +175,7 @@
 %% Izkārtojums kā RTU IZV paraugā (zpd_darbs/vadlinijas/example_rtu_izv.pdf) un vadlīniju 3. pielikumā.
 \newcommand{\zpd@titleperson}[2]{%
   \textbf{#1:}%
-  \ifdefined\ZpdSetSubmissionTitle\space\else\\\fi
+  \ifzpd@logo\\\else\space\fi
   #2\par}
 \newcommand{\titullapa}{%
   \begin{titlepage}
@@ -183,14 +184,14 @@
       \IfFileExists{\zpd@logofile}{\vspace*{1.2cm}\includegraphics[height=4.2cm]{\zpd@logofile}\par\vspace{0.8cm}}{}
     \fi
     \zpdlabel{Izglītības iestāde}\zpd@skola\par
-    \vspace{2.6cm}
+    \ifzpd@logo\vspace{2.6cm}\else\vspace{\stretch{1}}\fi
     \zpdlabel{Darba nosaukums}\par
     {\fontsize{16}{19}\selectfont\bfseries\zpd@nosaukums\par}
     \vspace{1.0cm}
     \zpdlabel{Zinātnes nozaru grupa / nozare}Zinātniskās pētniecības darbs%
-    \ifdefined\ZpdSetSubmissionTitle\par\else\space\fi
+    \ifzpd@logo\space\else\par\fi
     \zpd@nozaru\par
-    \vspace{1.0cm}
+    \ifzpd@logo\vspace{1.0cm}\else\vspace{\stretch{1.7}}\fi
     \begin{flushright}
       \zpd@titleperson{\zpd@autorsl}{\zpd@autors}\vspace{0.5cm}
       \zpd@titleperson{\zpd@vaditajsl}{\zpd@vaditajs}
@@ -198,7 +199,7 @@
         \vspace{0.5cm}\zpd@titleperson{\zpd@konsultantsl}{\zpd@konsultants}%
       \fi
     \end{flushright}
-    \vfill
+    \ifzpd@logo\vfill\else\vspace{\stretch{1.15}}\fi
     \ifdefined\ZpdTitlePreviewNotice
       {\itshape\ZpdTitlePreviewNotice
         \ifdefined\zpd@fontsubstitute\space Izmantots fonta aizstājējs \zpd@fontsubstitute.\fi

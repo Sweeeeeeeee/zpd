@@ -6,6 +6,7 @@ import pytest
 
 import bench.store as store
 from ddar.rule_config import DDARConfig, coverage_warnings
+from ddar.domains import catalog, domain_config
 from ddar.runner import solve_jgex
 from pipeline.solve import Budget, config_budget
 from pipeline.tools import ROOT
@@ -32,6 +33,46 @@ def test_domains_are_subsets_of_full_and_come_with_and_without_ar():
         assert with_ar.engine == "python"   # yuclid cannot switch rules off
 
 
+def test_scanner_topics_are_distinct_executable_subsets_and_keep_historical_rules():
+    full = set(ddar_domain("full").rule_ids())
+    topics = [domain for domain in catalog()["domains"] if not domain["archived"]]
+    unique = {tuple(domain["rules"]) for domain in topics}
+    assert len(unique) == len(topics) > 10
+    for domain in catalog()["domains"]:
+        config = DDARConfig.from_dict(domain_config(domain["id"], "angles"))
+        assert config.rule_ids() == sorted(domain["rules"]) and config.ar == "angles"
+        if domain["archived"]:
+            assert config.rule_ids() == ddar_domain(domain["id"]).rule_ids()
+        else:
+            assert 0 < len(domain["rules"]) and set(domain["rules"]) < full
+            # r83–r90 require native equation predicates missing in Newclid's Python engine.
+            assert not set(domain["rules"]) & {f"r{i}" for i in range(83, 91)}
+    for choice in ("angle", 0, 1, None):
+        with pytest.raises(ValueError):
+            domain_config("midpoints", choice)
+    with pytest.raises(ValueError):
+        DDARConfig.from_dict({"engine": "yuclid", "ar": "angles"})
+
+
+def test_angle_and_ratio_tables_act_independently_on_the_same_four_points():
+    from newclid.jgex.problem_builder import JGEXProblemBuilder
+    from newclid.problem import PredicateConstruction
+    from ddar.engine import build_solver
+
+    checks = [
+        ("para a b c d", ("perp a b b c", "perp b c c d"), "angles"),
+        ("cong a b c d", ("cong a b b c", "cong b c c d"), "ratios"),
+    ]
+    for goal, givens, needed in checks:
+        # Use the square only for its coordinates. Restrict its formal assumptions
+        # to two premises and remove all theorem rules to isolate the AR table.
+        setup = JGEXProblemBuilder(rng=0).with_problem_from_txt("a b c d = isquare a b c d ? " + goal).build()
+        setup = setup.model_copy(update={"assumptions": tuple(PredicateConstruction.from_str(g) for g in givens)})
+        for mode in ("none", "angles", "ratios", "all"):
+            config = DDARConfig.from_dict({"ar": mode, "enabled_rules": []})
+            assert build_solver(setup, config).run() == (mode in ("all", needed))
+
+
 @pytest.mark.parametrize("name", DOMAINS + [d + "_no_ar" for d in DOMAINS])
 def test_easy_setting(name):
     path = ROOT / f"pipeline/configs/domains/{name}.json"
@@ -47,26 +88,23 @@ def test_config_without_budget_gets_defaults():
     assert config_budget(ROOT / "pipeline/configs/ddar_only.json") == Budget()
 
 
-def test_store_uses_the_config_budget(tmp_path, monkeypatch):
-    folder = tmp_path / "set"
-    folder.mkdir()
-    (folder / "p.txt").write_text("a b c = triangle a b c; d = midpoint d a b; e = midpoint e a c ? para d e b c\n")
-    config = json.loads((ROOT / "pipeline/configs/ddar_only.json").read_text())
-    config["budget"] = {"time_s": 30, "memory_mb": 1500, "cpu_s": 0}
-    (tmp_path / "small.json").write_text(json.dumps(config))
-    monkeypatch.setattr(store, "RESULTS_ROOT", tmp_path / "results")
-    (record,) = store.run(store.load_problems(folder), [tmp_path / "small.json"])
-    assert record["resources"]["available"] == {"time_s": 30, "memory_mb": 1500, "cpu_s": 0, "load_s": 120.0}
-    assert record["solved"]
-
-
 def test_ar_traceback_is_completed_for_the_proof():
     # Newclid alone: "Could not find premises for AR deduction" while writing the proof
     result = solve_jgex(ORTHO_REFLECTION, ddar_domain("circles"))
     assert result["success"]
 
 
-def test_congruent_triangle_facts_can_be_matched():
-    # Newclid alone: "Unknown predicate: PredicateType.CONTRI_REFLECT" when r78 is matched
-    result = solve_jgex(ORTHO_REFLECTION, ddar_domain("full"))
-    assert result["success"]
+def test_reflected_triangles_imply_equality_of_corresponding_sides():
+    from newclid.jgex.problem_builder import JGEXProblemBuilder
+    from newclid.problem import PredicateConstruction
+    from ddar.engine import build_solver
+
+    figure = "a b c = triangle a b c; p = reflect p a b c ? cong a c p c"
+    setup = JGEXProblemBuilder(rng=0).with_problem_from_txt(figure).build()
+    # Saglabā koordinātas, bet par vienīgo pieņēmumu dod ABC un PBC vienādību.
+    assumption = PredicateConstruction.from_str("contrir a b c p b c")
+    setup = setup.model_copy(update={"assumptions": (assumption,)})
+    solver = build_solver(setup, DDARConfig(engine="python", enabled_rules=["r78"], ar=False))
+    assert solver.run()
+    goal, = solver.proof_state.goals
+    assert solver.proof_state.graph.hyper_graph[goal].rule.id == "r78"

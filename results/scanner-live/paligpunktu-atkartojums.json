@@ -1,0 +1,764 @@
+{
+  "date": "2026-12-05",
+  "selection": "Both entries that first reached the goal with one auxiliary point in the original circle-rule scan.",
+  "manifest": {
+    "configuration_manifest_sha256": "7045c8d6e5f744232015dea4af4896fbee0166c1e7f1f5a6e418bbc07d807e48",
+    "python": "3.12.1",
+    "python_hash_seed": 0,
+    "packages": {
+      "newclid": "3.0.1",
+      "torch": "2.15.0+cpu",
+      "numpy": "2.5.4",
+      "sympy": "1.14.0",
+      "pydantic": "2.14.3"
+    },
+    "solver_sources": {
+      "ddar/__init__.py": "54a273116089d1dd4e474f94217262e16c8c99a6d649ecc723b85a82228f7910",
+      "ddar/compare_rules.py": "1e99f6283a382bcbcf9fde5868159c9c345ff6a535320bd9c7da2c4dc92c34d8",
+      "ddar/engine.py": "44a31f87d0e80f36b552f4a869e9f01c2d45400411c51cfe01ed2fc22d4be7d9",
+      "ddar/incidence.py": "f93f6f8a39b824a0c4e54e590dc0a9284c20a8d056cd37e353fd324213c5fdfa",
+      "ddar/list_rules.py": "32f46c486c8b7a550a1c758ba0b0743b2f65204a51774649d8afee82a898a524",
+      "ddar/rule_config.py": "63f057d0aeb998cbcb95cb998f3a1ff319e3b4e3e6c3a137c182c9309d132f7d",
+      "ddar/run_examples.py": "3312931931e78c8decc6e1980952d0346598ebd5b4f131b0fe28be5cb5b98456",
+      "ddar/runner.py": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988",
+      "geo-lm/geo_lm/__init__.py": "304b6f56fa7ecaa9b73ee491c9431360ff6857d1d56d9715c2fa87a1f8515004",
+      "geo-lm/geo_lm/checkpoint.py": "d6c4c820059f05b87b31ed800ec33981565cea0e57b98c787b701f3dda598ed3",
+      "geo-lm/geo_lm/config.py": "2b8b730a87a98f96cfd1613506d27d0d32e9a726810d19a74109a8cf5f6385da",
+      "geo-lm/geo_lm/model.py": "76c4a982790265ee5d9554d08d5f6dba2af5a75769b6eb3917a9036bde0371ca",
+      "geo-lm/geo_lm/tokenizer.py": "f5406077389356667e2dbfb8a2747c9420024e1cc7711f84bec1aa141d9e1c72",
+      "geo-lm/geo_lm/train.py": "535d33594b48908e3017dbe593f82cd97fc0978059933b472031910291562d8b",
+      "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pipeline/ag1_server.py": "bcd2a126e1399d1f07b33cd7b7f4a6a5109d50b8682ccfabd0dcf70b1d59ef1d",
+      "pipeline/ag1_slim_ckpt.py": "7e367a7552c9d63952b233ba09e195afcbd48791c839655077809e9454912a99",
+      "pipeline/ag1_tool.py": "8ef2238575a6327842d6fc1f54fee07b831a25c5b6ae35f32adb3119201036bf",
+      "pipeline/check_figure.py": "4420581652295f8651e84fc6b0d01ff62b1be6e80458c55c65a690d1d2ee622b",
+      "pipeline/dof.py": "093308cdbe8a3c5801f0ce09ab00296db2a26010eda8a745cefe53a4ccf21464",
+      "pipeline/hf_tool.py": "07f2e637659e40ad3b587b39ab43a714ce7212e8a107717f7363f3b5dc47f63b",
+      "pipeline/run_folder.py": "28ba5c9c070a0a404f28294c3c826291e58d5fad1f1b3dbedbe071404f9fb78e",
+      "pipeline/search.py": "4dbbad9e1dd82b78019726426b41cf5a593d335fbd0d2550341303670abfb746",
+      "pipeline/solve.py": "cf13c8a8d6f5c5d48351f6397752a4dbd6fe25c55258f8b9aefee6cec7919eda",
+      "pipeline/tools.py": "13d5aca462e74990585e1cc7bdf6b559e8dee6e9c3ba9406df40c88cc205f8a7",
+      "pipeline/transformer_tool.py": "18e7b6bc149d6f0ea8ef2b6fe5c49d82f4e08e794327063472b4328a39f02351",
+      "pipeline/translate.py": "329593988d2413aa245c87f83b7231107c3c7405e9f3d42711c04c9b081626ed",
+      "bench/latvia/scan.py": "4d79787b479e05ffa6911affdf7112edd171048387a724881387cbc7973816e1",
+      "bench/latvia/scan_plan.py": "dcf5fa4ae7cea08074a020810d8da7895ae16b5f793e4f98546b0df9f93ba8aa"
+    },
+    "problems": {
+      "latvia/open/2002-03_30/grade07/p4": "f71df2629f25b9f6f89f6334c609a958ee6b0e8916acbfc0f5e1e1976c498b14",
+      "latvia/school/1999-00_50/grade10/p4": "971855c6def4e55b99786ec4dd6414d7bc7fea05fce3a1e806895bb4c758ffe4"
+    },
+    "configurations": {
+      "circles-deduction": "f31cd484827b4cc6868f157afa96c01a297ba176abad6a4d2a90989a2f0eb7c4",
+      "circles-heuristics": "b55d207ea35be2101747a4b6c14cc0a6a8b68dba886a7a89356587b3f28aaaaa",
+      "circles-combined": "4cc2fa58f16f991c07e081ee0ae44116cad7580670da5388065c30da4e41debf",
+      "full-deduction": "6b9c1e2754a9c200f2191bcae043010ff907d18c3f8f898728aa39dcd510d9b8"
+    }
+  },
+  "measurements": [
+    {
+      "name": "latvia/open/2002-03_30/grade07/p4",
+      "config": "circles-deduction",
+      "input": "a c = segment a c; d = on_circle d a c; b = on_circle b d a; e = on_circle e b d, on_circle e c a; e1 = midpoint e1 b c ? perp e e1 b c",
+      "observed_level": null,
+      "archive_level": null,
+      "same_transcript": false,
+      "result": {
+        "solved": false,
+        "proof": null,
+        "wall_time": 4.597,
+        "peak_memory_mb": 186.9,
+        "cpu_time": 4.38,
+        "depth": 0,
+        "rules_fired": {
+          "AR:ratio": 148,
+          "r13": 5,
+          "r51": 2,
+          "r55": 1,
+          "r56": 1,
+          "r82": 3,
+          "AR:angle": 71
+        },
+        "rules_in_proof": {},
+        "tools_used": [
+          "ddar"
+        ],
+        "tool_calls": {
+          "ddar": 1
+        },
+        "aux": [],
+        "ddar_calls": 1,
+        "failure_reason": "DDAR saturated and no proposer tools are enabled",
+        "load_time": 3.298
+      }
+    },
+    {
+      "name": "latvia/school/1999-00_50/grade10/p4",
+      "config": "circles-deduction",
+      "input": "a b c = acute_triangle a b c; h = orthocenter h a b c; o1 = circle o1 a b c; o2 = circle o2 a b h ? cong o1 a o2 a",
+      "observed_level": null,
+      "archive_level": null,
+      "same_transcript": false,
+      "result": {
+        "solved": false,
+        "proof": null,
+        "wall_time": 4.192,
+        "peak_memory_mb": 187.2,
+        "cpu_time": 4.15,
+        "depth": 0,
+        "rules_fired": {
+          "AR:angle": 117,
+          "r72": 6,
+          "AR:ratio": 54,
+          "r13": 6
+        },
+        "rules_in_proof": {},
+        "tools_used": [
+          "ddar"
+        ],
+        "tool_calls": {
+          "ddar": 1
+        },
+        "aux": [],
+        "ddar_calls": 1,
+        "failure_reason": "DDAR saturated and no proposer tools are enabled",
+        "load_time": 2.816
+      }
+    },
+    {
+      "name": "latvia/school/1999-00_50/grade10/p4",
+      "config": "circles-heuristics",
+      "input": "a b c = acute_triangle a b c; h = orthocenter h a b c; o1 = circle o1 a b c; o2 = circle o2 a b h ? cong o1 a o2 a",
+      "observed_level": null,
+      "archive_level": null,
+      "same_transcript": false,
+      "result": {
+        "solved": false,
+        "proof": null,
+        "wall_time": 17.988,
+        "peak_memory_mb": 191.2,
+        "cpu_time": 17.86,
+        "depth": 1,
+        "rules_fired": {
+          "AR:angle": 117,
+          "r72": 6,
+          "AR:ratio": 54,
+          "r13": 6
+        },
+        "rules_in_proof": {},
+        "tools_used": [
+          "ddar",
+          "heuristics"
+        ],
+        "tool_calls": {
+          "ddar": 9,
+          "heuristics": 1
+        },
+        "aux": [],
+        "ddar_calls": 9,
+        "failure_reason": "not solved within depth 1",
+        "load_time": 3.408
+      }
+    },
+    {
+      "name": "latvia/open/2002-03_30/grade07/p4",
+      "config": "circles-heuristics",
+      "input": "a c = segment a c; d = on_circle d a c; b = on_circle b d a; e = on_circle e b d, on_circle e c a; e1 = midpoint e1 b c ? perp e e1 b c",
+      "observed_level": 2,
+      "archive_level": 2,
+      "same_transcript": true,
+      "result": {
+        "solved": true,
+        "proof": "# Problem setup:\n\n## Points\n\n- A(0.7148, -0.9328)\n- B(0.5950, -1.3208)\n- C(0.4593, -0.6487)\n- D(0.9642, -1.2223)\n- E(0.6926, -0.9513)\n- F(0.2687, -1.0369)\n- E₁(0.5271, -0.9847)\n\n## Assumptions:\n\n[C0] : AC = CE\n[C1] : BE = BD\n[C2] : F is the circumcenter of the circle ●BCE\n[C3] : E₁ is the midpoint of BC\n\n## Numerical checks\n\n[N0] : B, C, E are not collinear\n[N1] : B, C, F are not collinear\n[N2] : B, E, F are not collinear\n\n\n# Goals\n\nBC ⟂ EE₁ : Proved [10]\n\n\n# Proof:\n\n000. | AC = CE [C0], BE = BD [C1] =(AR Deduction)> CE = BE [0]\n001. | CE = BE [0], B, C, E are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(BC,BE) = ∠(CE,BC) [1]\n002. | F is the circumcenter of the circle ●BCE [C2] =(r72 Disassembling a circle)> BF = CF [2]\n003. | BF = CF [2], B, C, F are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(BC,BF) = ∠(CF,BC) [3]\n004. | F is the circumcenter of the circle ●BCE [C2] =(r72 Disassembling a circle)> BF = EF [4]\n005. | BF = EF [4], B, E, F are not collinear [N2] =(r13 Isosceles triangle equal angles)> ∠(BE,BF) = ∠(EF,BE) [5]\n006. | F is the circumcenter of the circle ●BCE [C2], E₁ is the midpoint of BC [C3] =(r17 Central angle vs inscribed angle I)> ∠(BE,CE) = ∠(E₁F,CF) [6]\n007. | ∠(BC,BF) = ∠(CF,BC) [3], ∠(BE,BF) = ∠(EF,BE) [5], ∠(BE,CE) = ∠(E₁F,CF) [6] =(AR Deduction)> E₁F ∥ EF [7]\n008. | E₁F ∥ EF [7] =(r28 Overlapping parallels)> E, E₁, F are collinear [8]\n009. | E, E₁, F are collinear [8] =(r82 Parallel from collinear)> EE₁ ∥ EF [9]\n010. | ∠(BC,BE) = ∠(CE,BC) [1], EE₁ ∥ EF [9] =(AR Deduction)> BC ⟂ EE₁ [10]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove CE = BE:\n| Premise AC = CE gives a linear equation with coefficients {}\n| Premise BE = BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CE = BE\n\n\n\n007. | Angle Chasing to prove E₁F ∥ EF:\n| Premise ∠(BC,BF) = ∠(CF,BC) gives a linear equation with coefficients {}\n| Premise ∠(BE,BF) = ∠(EF,BE) gives a linear equation with coefficients {}\n| Premise ∠(BE,CE) = ∠(E₁F,CF) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives E₁F ∥ EF\n\n\n\n010. | Angle Chasing to prove BC ⟂ EE₁:\n| Premise ∠(BC,BE) = ∠(CE,BC) gives a linear equation with coefficients {}\n| Premise EE₁ ∥ EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BC ⟂ EE₁\n\nEnd of proof.",
+        "wall_time": 6.319,
+        "peak_memory_mb": 190.5,
+        "cpu_time": 6.32,
+        "depth": 1,
+        "rules_fired": {
+          "AR:ratio": 280,
+          "r13": 8,
+          "r17": 2,
+          "r51": 2,
+          "r55": 1,
+          "r56": 1,
+          "r72": 3,
+          "r82": 5,
+          "AR:angle": 169,
+          "r28": 1
+        },
+        "rules_in_proof": {
+          "AR:ratio": 1,
+          "r13": 3,
+          "r72": 2,
+          "r17": 1,
+          "AR:angle": 2,
+          "r28": 1,
+          "r82": 1
+        },
+        "tools_used": [
+          "ddar",
+          "heuristics"
+        ],
+        "tool_calls": {
+          "ddar": 2,
+          "heuristics": 1
+        },
+        "aux": [
+          {
+            "clauses": [
+              "f = circle f b c e"
+            ],
+            "source": "heuristics",
+            "note": ""
+          }
+        ],
+        "ddar_calls": 2,
+        "failure_reason": null,
+        "load_time": 3.214
+      }
+    },
+    {
+      "name": "latvia/open/2002-03_30/grade07/p4",
+      "config": "circles-combined",
+      "input": "a c = segment a c; d = on_circle d a c; b = on_circle b d a; e = on_circle e b d, on_circle e c a; e1 = midpoint e1 b c ? perp e e1 b c",
+      "observed_level": 2,
+      "archive_level": 2,
+      "same_transcript": true,
+      "result": {
+        "solved": true,
+        "proof": "# Problem setup:\n\n## Points\n\n- A(0.7148, -0.9328)\n- B(0.5950, -1.3208)\n- C(0.4593, -0.6487)\n- D(0.9642, -1.2223)\n- E(0.6926, -0.9513)\n- F(0.2687, -1.0369)\n- E₁(0.5271, -0.9847)\n\n## Assumptions:\n\n[C0] : AC = CE\n[C1] : BE = BD\n[C2] : F is the circumcenter of the circle ●BCE\n[C3] : E₁ is the midpoint of BC\n\n## Numerical checks\n\n[N0] : B, C, E are not collinear\n[N1] : B, C, F are not collinear\n[N2] : B, E, F are not collinear\n\n\n# Goals\n\nBC ⟂ EE₁ : Proved [10]\n\n\n# Proof:\n\n000. | AC = CE [C0], BE = BD [C1] =(AR Deduction)> CE = BE [0]\n001. | CE = BE [0], B, C, E are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(BC,BE) = ∠(CE,BC) [1]\n002. | F is the circumcenter of the circle ●BCE [C2] =(r72 Disassembling a circle)> BF = CF [2]\n003. | BF = CF [2], B, C, F are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(BC,BF) = ∠(CF,BC) [3]\n004. | F is the circumcenter of the circle ●BCE [C2] =(r72 Disassembling a circle)> BF = EF [4]\n005. | BF = EF [4], B, E, F are not collinear [N2] =(r13 Isosceles triangle equal angles)> ∠(BE,BF) = ∠(EF,BE) [5]\n006. | F is the circumcenter of the circle ●BCE [C2], E₁ is the midpoint of BC [C3] =(r17 Central angle vs inscribed angle I)> ∠(BE,CE) = ∠(E₁F,CF) [6]\n007. | ∠(BC,BF) = ∠(CF,BC) [3], ∠(BE,BF) = ∠(EF,BE) [5], ∠(BE,CE) = ∠(E₁F,CF) [6] =(AR Deduction)> E₁F ∥ EF [7]\n008. | E₁F ∥ EF [7] =(r28 Overlapping parallels)> E, E₁, F are collinear [8]\n009. | E, E₁, F are collinear [8] =(r82 Parallel from collinear)> EE₁ ∥ EF [9]\n010. | ∠(BC,BE) = ∠(CE,BC) [1], EE₁ ∥ EF [9] =(AR Deduction)> BC ⟂ EE₁ [10]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove CE = BE:\n| Premise AC = CE gives a linear equation with coefficients {}\n| Premise BE = BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CE = BE\n\n\n\n007. | Angle Chasing to prove E₁F ∥ EF:\n| Premise ∠(BC,BF) = ∠(CF,BC) gives a linear equation with coefficients {}\n| Premise ∠(BE,BF) = ∠(EF,BE) gives a linear equation with coefficients {}\n| Premise ∠(BE,CE) = ∠(E₁F,CF) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives E₁F ∥ EF\n\n\n\n010. | Angle Chasing to prove BC ⟂ EE₁:\n| Premise ∠(BC,BE) = ∠(CE,BC) gives a linear equation with coefficients {}\n| Premise EE₁ ∥ EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BC ⟂ EE₁\n\nEnd of proof.",
+        "wall_time": 18.889,
+        "peak_memory_mb": 466.2,
+        "cpu_time": 18.78,
+        "depth": 1,
+        "rules_fired": {
+          "AR:ratio": 280,
+          "r13": 8,
+          "r17": 2,
+          "r51": 2,
+          "r55": 1,
+          "r56": 1,
+          "r72": 3,
+          "r82": 5,
+          "AR:angle": 169,
+          "r28": 1
+        },
+        "rules_in_proof": {
+          "AR:ratio": 1,
+          "r13": 3,
+          "r72": 2,
+          "r17": 1,
+          "AR:angle": 2,
+          "r28": 1,
+          "r82": 1
+        },
+        "tools_used": [
+          "ddar",
+          "heuristics"
+        ],
+        "tool_calls": {
+          "ddar": 6,
+          "transformer": 1,
+          "heuristics": 1
+        },
+        "aux": [
+          {
+            "clauses": [
+              "f = circle f b c e"
+            ],
+            "source": "heuristics",
+            "note": ""
+          }
+        ],
+        "ddar_calls": 6,
+        "failure_reason": null,
+        "load_time": 5.06
+      }
+    },
+    {
+      "name": "latvia/school/1999-00_50/grade10/p4",
+      "config": "circles-combined",
+      "input": "a b c = acute_triangle a b c; h = orthocenter h a b c; o1 = circle o1 a b c; o2 = circle o2 a b h ? cong o1 a o2 a",
+      "observed_level": 2,
+      "archive_level": 2,
+      "same_transcript": true,
+      "result": {
+        "solved": true,
+        "proof": "# Problem setup:\n\n## Points\n\n- A(1.2510, -1.1853)\n- B(2.2391, 0.6277)\n- C(-3.2284, 3.1681)\n- D(1.7451, -0.2788)\n- H(1.9601, 0.3406)\n- O₁(-0.8492, 1.1349)\n- O₂(4.3393, -1.6926)\n\n## Assumptions:\n\n[C0] : O₂ is the circumcenter of the circle ●ABH\n[C1] : O₁ is the circumcenter of the circle ●ABC\n[C2] : A, B, D are collinear\n[C3] : AD = BD\n\n## Numerical checks\n\n[N0] : A, B, O₂ are not collinear\n[N1] : A, C, O₁ are not collinear\n[N2] : A, H, O₂ are not collinear\n[N3] : B, C, O₁ are not collinear\n[N4] : A, O₁, O₂ are not collinear\n\n\n# Goals\n\nAO₁ = AO₂ : Proved [15]\n\n\n# Proof:\n\n000. | O₂ is the circumcenter of the circle ●ABH [C0] =(r72 Disassembling a circle)> AO₂ = BO₂ [0]\n001. | AO₂ = BO₂ [0], A, B, O₂ are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(AB,AO₂) = ∠(BO₂,AB) [1]\n002. | O₁ is the circumcenter of the circle ●ABC [C1] =(r72 Disassembling a circle)> AO₁ = CO₁ [2]\n003. | AO₁ = CO₁ [2], A, C, O₁ are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(AC,AO₁) = ∠(CO₁,AC) [3]\n004. | O₂ is the circumcenter of the circle ●ABH [C0] =(r72 Disassembling a circle)> AO₂ = HO₂ [4]\n005. | AO₂ = HO₂ [4], A, H, O₂ are not collinear [N2] =(r13 Isosceles triangle equal angles)> ∠(AH,AO₂) = ∠(HO₂,AH) [5]\n006. | O₁ is the circumcenter of the circle ●ABC [C1] =(r72 Disassembling a circle)> CO₁ = BO₁ [6]\n007. | CO₁ = BO₁ [6], B, C, O₁ are not collinear [N3] =(r13 Isosceles triangle equal angles)> ∠(BC,BO₁) = ∠(CO₁,BC) [7]\n008. | A, B, D are collinear [C2], AD = BD [C3] =(r54 Definition of midpoint)> D is the midpoint of AB [8]\n009. | O₁ is the circumcenter of the circle ●ABC [C1], D is the midpoint of AB [8] =(r17 Central angle vs inscribed angle I)> ∠(AC,BC) = ∠(AO₁,DO₁) [9]\n010. | O₂ is the circumcenter of the circle ●ABH [C0], D is the midpoint of AB [8] =(r17 Central angle vs inscribed angle I)> ∠(AH,BH) = ∠(DO₂,BO₂) [10]\n011. | ∠(AC,BC) = ∠(AO₁,DO₁) [9], ∠(AH,BH) = ∠(DO₂,BO₂) [10] =(AR Deduction)> DO₁ ∥ DO₂ [11]\n012. | DO₁ ∥ DO₂ [11] =(r28 Overlapping parallels)> D, O₁, O₂ are collinear [12]\n013. | D, O₁, O₂ are collinear [12] =(r82 Parallel from collinear)> O₁O₂ ∥ DO₁ [13]\n014. | ∠(AB,AO₂) = ∠(BO₂,AB) [1], ∠(AC,AO₁) = ∠(CO₁,AC) [3], ∠(AH,AO₂) = ∠(HO₂,AH) [5], ∠(BC,BO₁) = ∠(CO₁,BC) [7], O₁O₂ ∥ DO₁ [13] =(AR Deduction)> ∠(AO₁,O₁O₂) = ∠(O₁O₂,AO₂) [14]\n015. | ∠(AO₁,O₁O₂) = ∠(O₁O₂,AO₂) [14], A, O₁, O₂ are not collinear [N4] =(r14 Equal base angles imply isosceles)> AO₁ = AO₂ [15]\n\n\n# Appendix: AR deductions:\n\n\n\n011. | Angle Chasing to prove DO₁ ∥ DO₂:\n| Premise ∠(AC,BC) = ∠(AO₁,DO₁) gives a linear equation with coefficients {}\n| Premise ∠(AH,BH) = ∠(DO₂,BO₂) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives DO₁ ∥ DO₂\n\n\n\n014. | Angle Chasing to prove ∠(AO₁,O₁O₂) = ∠(O₁O₂,AO₂):\n| Premise ∠(AB,AO₂) = ∠(BO₂,AB) gives a linear equation with coefficients {}\n| Premise ∠(AC,AO₁) = ∠(CO₁,AC) gives a linear equation with coefficients {}\n| Premise ∠(AH,AO₂) = ∠(HO₂,AH) gives a linear equation with coefficients {}\n| Premise ∠(BC,BO₁) = ∠(CO₁,BC) gives a linear equation with coefficients {}\n| Premise O₁O₂ ∥ DO₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AO₁,O₁O₂) = ∠(O₁O₂,AO₂)\n\nEnd of proof.",
+        "wall_time": 16.527,
+        "peak_memory_mb": 479.6,
+        "cpu_time": 16.45,
+        "depth": 1,
+        "rules_fired": {
+          "AR:angle": 812,
+          "AR:ratio": 92,
+          "r54": 1,
+          "r72": 6,
+          "r13": 6,
+          "r17": 4,
+          "r51": 2,
+          "r28": 1,
+          "r82": 2,
+          "r14": 2
+        },
+        "rules_in_proof": {
+          "r72": 4,
+          "r13": 4,
+          "r54": 1,
+          "r17": 2,
+          "AR:angle": 2,
+          "r28": 1,
+          "r82": 1,
+          "r14": 1
+        },
+        "tools_used": [
+          "ddar",
+          "transformer"
+        ],
+        "tool_calls": {
+          "ddar": 4,
+          "transformer": 1,
+          "heuristics": 1
+        },
+        "aux": [
+          {
+            "clauses": [
+              "d = on_line d a b, on_bline d a b"
+            ],
+            "source": "transformer",
+            "note": "g : coll a b g, cong a g b g"
+          }
+        ],
+        "ddar_calls": 4,
+        "failure_reason": null,
+        "load_time": 5.558
+      }
+    },
+    {
+      "name": "latvia/school/1999-00_50/grade10/p4",
+      "config": "full-deduction",
+      "input": "a b c = acute_triangle a b c; h = orthocenter h a b c; o1 = circle o1 a b c; o2 = circle o2 a b h ? cong o1 a o2 a",
+      "observed_level": 1,
+      "archive_level": 1,
+      "same_transcript": true,
+      "result": {
+        "solved": true,
+        "proof": "# Problem setup:\n\n## Points\n\n- A(1.2510, -1.1853)\n- B(2.2391, 0.6277)\n- C(-3.2284, 3.1681)\n- H(1.9601, 0.3406)\n- O₁(-0.8492, 1.1349)\n- O₂(4.3393, -1.6926)\n\n## Assumptions:\n\n[C0] : O₁ is the circumcenter of the circle ●ABC\n[C1] : O₂ is the circumcenter of the circle ●ABH\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ O₁\n[N2] : A ≠ O₂\n[N3] : B ≠ O₁\n[N4] : B ≠ O₂\n[N5] : A, C, O₁ are not collinear\n[N6] : B, C, O₁ are not collinear\n[N7] : A, B, O₁ are not collinear\n[N8] : A, B, O₂ are not collinear\n[N9] : A, H, O₂ are not collinear\n[N10] : ▲ABO₁ has the same orientation as ▲AO₂B\n\n\n# Goals\n\nAO₁ = AO₂ : Proved [14]\n\n\n# Proof:\n\n000. | O₁ is the circumcenter of the circle ●ABC [C0] =(r72 Disassembling a circle)> AO₁ = CO₁ [0]\n001. | O₂ is the circumcenter of the circle ●ABH [C1] =(r72 Disassembling a circle)> AO₂ = HO₂ [1]\n002. | AO₁ = CO₁ [0], A, C, O₁ are not collinear [N5] =(r13 Isosceles triangle equal angles)> ∠(AC,AO₁) = ∠(CO₁,AC) [2]\n003. | O₁ is the circumcenter of the circle ●ABC [C0] =(r72 Disassembling a circle)> CO₁ = BO₁ [3]\n004. | CO₁ = BO₁ [3], B, C, O₁ are not collinear [N6] =(r13 Isosceles triangle equal angles)> ∠(BC,BO₁) = ∠(CO₁,BC) [4]\n005. | ∠(AC,AO₁) = ∠(CO₁,AC) [2], ∠(BC,BO₁) = ∠(CO₁,BC) [4] =(AR Deduction)> ∠(AB,AO₁) = ∠(AB,BO₂) [5]\n006. | O₁ is the circumcenter of the circle ●ABC [C0] =(r72 Disassembling a circle)> AO₁ = BO₁ [6]\n007. | AO₁ = BO₁ [6], A, B, O₁ are not collinear [N7] =(r13 Isosceles triangle equal angles)> ∠(AB,AO₁) = ∠(BO₁,AB) [7]\n008. | O₂ is the circumcenter of the circle ●ABH [C1] =(r72 Disassembling a circle)> AO₂ = BO₂ [8]\n009. | AO₂ = BO₂ [8], A, B, O₂ are not collinear [N8] =(r13 Isosceles triangle equal angles)> ∠(AB,AO₂) = ∠(BO₂,AB) [9]\n010. | AO₂ = HO₂ [1], A, H, O₂ are not collinear [N9] =(r13 Isosceles triangle equal angles)> ∠(AH,AO₂) = ∠(HO₂,AH) [10]\n011. | ∠(AB,AO₁) = ∠(BO₁,AB) [7], ∠(AB,AO₂) = ∠(BO₂,AB) [9], ∠(AC,AO₁) = ∠(CO₁,AC) [2], ∠(AH,AO₂) = ∠(HO₂,AH) [10], ∠(BC,BO₁) = ∠(CO₁,BC) [4] =(AR Deduction)> ∠(AO₁,BO₁) = ∠(BO₂,AO₂) [11]\n012. | A ≠ B [N0], A ≠ O₁ [N1], A ≠ O₂ [N2], B ≠ O₁ [N3], B ≠ O₂ [N4], ∠(AB,AO₁) = ∠(AB,BO₂) [5], ∠(AO₁,BO₁) = ∠(BO₂,AO₂) [11], A, B, O₁ are not collinear [N7], ▲ABO₁ has the same orientation as ▲AO₂B [N10] =(r34 AA Similarity of triangles (Direct))> ▲ABO₁ ≅ ▲BAO₂ [12]\n013. | A ≠ B [N0], A ≠ O₁ [N1], A ≠ O₂ [N2], B ≠ O₁ [N3], B ≠ O₂ [N4], ▲ABO₁ ≅ ▲BAO₂ [12] =(r52 Properties of similar triangles (Direct))> AB:AB = AO₁:BO₂ [13]\n014. | AO₁ = CO₁ [0], AO₂ = HO₂ [1], AB:AB = AO₁:BO₂ [13] =(AR Deduction)> AO₁ = AO₂ [14]\n\n\n# Appendix: AR deductions:\n\n\n\n005. | Angle Chasing to prove ∠(AB,AO₁) = ∠(AB,BO₂):\n| Premise ∠(AC,AO₁) = ∠(CO₁,AC) gives a linear equation with coefficients {}\n| Premise ∠(BC,BO₁) = ∠(CO₁,BC) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AO₁) = ∠(AB,BO₂)\n\n\n\n011. | Angle Chasing to prove ∠(AO₁,BO₁) = ∠(BO₂,AO₂):\n| Premise ∠(AB,AO₁) = ∠(BO₁,AB) gives a linear equation with coefficients {}\n| Premise ∠(AB,AO₂) = ∠(BO₂,AB) gives a linear equation with coefficients {}\n| Premise ∠(AC,AO₁) = ∠(CO₁,AC) gives a linear equation with coefficients {}\n| Premise ∠(AH,AO₂) = ∠(HO₂,AH) gives a linear equation with coefficients {}\n| Premise ∠(BC,BO₁) = ∠(CO₁,BC) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AO₁,BO₁) = ∠(BO₂,AO₂)\n\n\n\n014. | Ratio Chasing to prove AO₁ = AO₂:\n| Premise AO₁ = CO₁ gives a linear equation with coefficients {}\n| Premise AO₂ = HO₂ gives a linear equation with coefficients {}\n| Premise AB:AB = AO₁:BO₂ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AO₁ = AO₂\n\nEnd of proof.",
+        "wall_time": 43.656,
+        "peak_memory_mb": 191.5,
+        "cpu_time": 43.5,
+        "depth": 0,
+        "rules_fired": {
+          "AR:angle": 117,
+          "r72": 6,
+          "r79": 184,
+          "AR:ratio": 30,
+          "r13": 6,
+          "r35": 7,
+          "r37": 7,
+          "r53": 12,
+          "r78": 5,
+          "r34": 1,
+          "r36": 1,
+          "r52": 4
+        },
+        "rules_in_proof": {
+          "r72": 5,
+          "r13": 5,
+          "AR:angle": 2,
+          "r34": 1,
+          "r52": 1,
+          "AR:ratio": 1
+        },
+        "tools_used": [
+          "ddar"
+        ],
+        "tool_calls": {
+          "ddar": 1
+        },
+        "aux": [],
+        "ddar_calls": 1,
+        "failure_reason": null,
+        "load_time": 2.851
+      }
+    },
+    {
+      "name": "latvia/open/2002-03_30/grade07/p4",
+      "config": "full-deduction",
+      "input": "a c = segment a c; d = on_circle d a c; b = on_circle b d a; e = on_circle e b d, on_circle e c a; e1 = midpoint e1 b c ? perp e e1 b c",
+      "observed_level": null,
+      "archive_level": 1,
+      "same_transcript": false,
+      "result": {
+        "solved": false,
+        "proof": null,
+        "wall_time": 63.059,
+        "peak_memory_mb": 199.9,
+        "cpu_time": 62.79,
+        "depth": 0,
+        "rules_fired": {},
+        "rules_in_proof": {},
+        "tools_used": [],
+        "tool_calls": {},
+        "aux": [],
+        "ddar_calls": 0,
+        "failure_reason": "time limit (60s)",
+        "load_time": 2.969
+      }
+    }
+  ],
+  "verification_repeat": {
+    "date": "2026-12-05",
+    "measurements": [
+      {
+        "name": "latvia/open/2002-03_30/grade07/p4",
+        "config": "circles-deduction",
+        "input": "a c = segment a c; d = on_circle d a c; b = on_circle b d a; e = on_circle e b d, on_circle e c a; e1 = midpoint e1 b c ? perp e e1 b c",
+        "observed_level": null,
+        "archive_level": null,
+        "same_transcript": false,
+        "result": {
+          "solved": false,
+          "proof": null,
+          "wall_time": 4.91,
+          "peak_memory_mb": 187.2,
+          "cpu_time": 4.86,
+          "depth": 0,
+          "rules_fired": {
+            "AR:ratio": 148,
+            "r13": 5,
+            "r51": 2,
+            "r55": 1,
+            "r56": 1,
+            "r82": 3,
+            "AR:angle": 71
+          },
+          "rules_in_proof": {},
+          "tools_used": [
+            "ddar"
+          ],
+          "tool_calls": {
+            "ddar": 1
+          },
+          "aux": [],
+          "ddar_calls": 1,
+          "failure_reason": "DDAR saturated and no proposer tools are enabled",
+          "load_time": 3.413
+        }
+      },
+      {
+        "name": "latvia/school/1999-00_50/grade10/p4",
+        "config": "circles-deduction",
+        "input": "a b c = acute_triangle a b c; h = orthocenter h a b c; o1 = circle o1 a b c; o2 = circle o2 a b h ? cong o1 a o2 a",
+        "observed_level": null,
+        "archive_level": null,
+        "same_transcript": false,
+        "result": {
+          "solved": false,
+          "proof": null,
+          "wall_time": 4.193,
+          "peak_memory_mb": 187.0,
+          "cpu_time": 4.15,
+          "depth": 0,
+          "rules_fired": {
+            "AR:angle": 117,
+            "r72": 6,
+            "AR:ratio": 54,
+            "r13": 6
+          },
+          "rules_in_proof": {},
+          "tools_used": [
+            "ddar"
+          ],
+          "tool_calls": {
+            "ddar": 1
+          },
+          "aux": [],
+          "ddar_calls": 1,
+          "failure_reason": "DDAR saturated and no proposer tools are enabled",
+          "load_time": 2.885
+        }
+      },
+      {
+        "name": "latvia/school/1999-00_50/grade10/p4",
+        "config": "circles-heuristics",
+        "input": "a b c = acute_triangle a b c; h = orthocenter h a b c; o1 = circle o1 a b c; o2 = circle o2 a b h ? cong o1 a o2 a",
+        "observed_level": null,
+        "archive_level": null,
+        "same_transcript": false,
+        "result": {
+          "solved": false,
+          "proof": null,
+          "wall_time": 14.794,
+          "peak_memory_mb": 191.7,
+          "cpu_time": 14.7,
+          "depth": 1,
+          "rules_fired": {
+            "AR:angle": 117,
+            "r72": 6,
+            "AR:ratio": 54,
+            "r13": 6
+          },
+          "rules_in_proof": {},
+          "tools_used": [
+            "ddar",
+            "heuristics"
+          ],
+          "tool_calls": {
+            "ddar": 9,
+            "heuristics": 1
+          },
+          "aux": [],
+          "ddar_calls": 9,
+          "failure_reason": "not solved within depth 1",
+          "load_time": 2.752
+        }
+      },
+      {
+        "name": "latvia/open/2002-03_30/grade07/p4",
+        "config": "circles-heuristics",
+        "input": "a c = segment a c; d = on_circle d a c; b = on_circle b d a; e = on_circle e b d, on_circle e c a; e1 = midpoint e1 b c ? perp e e1 b c",
+        "observed_level": 2,
+        "archive_level": 2,
+        "same_transcript": true,
+        "result": {
+          "solved": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.7148, -0.9328)\n- B(0.5950, -1.3208)\n- C(0.4593, -0.6487)\n- D(0.9642, -1.2223)\n- E(0.6926, -0.9513)\n- F(0.2687, -1.0369)\n- E₁(0.5271, -0.9847)\n\n## Assumptions:\n\n[C0] : AC = CE\n[C1] : BE = BD\n[C2] : F is the circumcenter of the circle ●BCE\n[C3] : E₁ is the midpoint of BC\n\n## Numerical checks\n\n[N0] : B, C, E are not collinear\n[N1] : B, C, F are not collinear\n[N2] : B, E, F are not collinear\n\n\n# Goals\n\nBC ⟂ EE₁ : Proved [10]\n\n\n# Proof:\n\n000. | AC = CE [C0], BE = BD [C1] =(AR Deduction)> CE = BE [0]\n001. | CE = BE [0], B, C, E are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(BC,BE) = ∠(CE,BC) [1]\n002. | F is the circumcenter of the circle ●BCE [C2] =(r72 Disassembling a circle)> BF = CF [2]\n003. | BF = CF [2], B, C, F are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(BC,BF) = ∠(CF,BC) [3]\n004. | F is the circumcenter of the circle ●BCE [C2] =(r72 Disassembling a circle)> BF = EF [4]\n005. | BF = EF [4], B, E, F are not collinear [N2] =(r13 Isosceles triangle equal angles)> ∠(BE,BF) = ∠(EF,BE) [5]\n006. | F is the circumcenter of the circle ●BCE [C2], E₁ is the midpoint of BC [C3] =(r17 Central angle vs inscribed angle I)> ∠(BE,CE) = ∠(E₁F,CF) [6]\n007. | ∠(BC,BF) = ∠(CF,BC) [3], ∠(BE,BF) = ∠(EF,BE) [5], ∠(BE,CE) = ∠(E₁F,CF) [6] =(AR Deduction)> E₁F ∥ EF [7]\n008. | E₁F ∥ EF [7] =(r28 Overlapping parallels)> E, E₁, F are collinear [8]\n009. | E, E₁, F are collinear [8] =(r82 Parallel from collinear)> EE₁ ∥ EF [9]\n010. | ∠(BC,BE) = ∠(CE,BC) [1], EE₁ ∥ EF [9] =(AR Deduction)> BC ⟂ EE₁ [10]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove CE = BE:\n| Premise AC = CE gives a linear equation with coefficients {}\n| Premise BE = BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CE = BE\n\n\n\n007. | Angle Chasing to prove E₁F ∥ EF:\n| Premise ∠(BC,BF) = ∠(CF,BC) gives a linear equation with coefficients {}\n| Premise ∠(BE,BF) = ∠(EF,BE) gives a linear equation with coefficients {}\n| Premise ∠(BE,CE) = ∠(E₁F,CF) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives E₁F ∥ EF\n\n\n\n010. | Angle Chasing to prove BC ⟂ EE₁:\n| Premise ∠(BC,BE) = ∠(CE,BC) gives a linear equation with coefficients {}\n| Premise EE₁ ∥ EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BC ⟂ EE₁\n\nEnd of proof.",
+          "wall_time": 6.472,
+          "peak_memory_mb": 189.7,
+          "cpu_time": 6.44,
+          "depth": 1,
+          "rules_fired": {
+            "AR:ratio": 280,
+            "r13": 8,
+            "r17": 2,
+            "r51": 2,
+            "r55": 1,
+            "r56": 1,
+            "r72": 3,
+            "r82": 5,
+            "AR:angle": 169,
+            "r28": 1
+          },
+          "rules_in_proof": {
+            "AR:ratio": 1,
+            "r13": 3,
+            "r72": 2,
+            "r17": 1,
+            "AR:angle": 2,
+            "r28": 1,
+            "r82": 1
+          },
+          "tools_used": [
+            "ddar",
+            "heuristics"
+          ],
+          "tool_calls": {
+            "ddar": 2,
+            "heuristics": 1
+          },
+          "aux": [
+            {
+              "clauses": [
+                "f = circle f b c e"
+              ],
+              "source": "heuristics",
+              "note": ""
+            }
+          ],
+          "ddar_calls": 2,
+          "failure_reason": null,
+          "load_time": 2.983
+        }
+      },
+      {
+        "name": "latvia/open/2002-03_30/grade07/p4",
+        "config": "circles-combined",
+        "input": "a c = segment a c; d = on_circle d a c; b = on_circle b d a; e = on_circle e b d, on_circle e c a; e1 = midpoint e1 b c ? perp e e1 b c",
+        "observed_level": 2,
+        "archive_level": 2,
+        "same_transcript": true,
+        "result": {
+          "solved": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.7148, -0.9328)\n- B(0.5950, -1.3208)\n- C(0.4593, -0.6487)\n- D(0.9642, -1.2223)\n- E(0.6926, -0.9513)\n- F(0.2687, -1.0369)\n- E₁(0.5271, -0.9847)\n\n## Assumptions:\n\n[C0] : AC = CE\n[C1] : BE = BD\n[C2] : F is the circumcenter of the circle ●BCE\n[C3] : E₁ is the midpoint of BC\n\n## Numerical checks\n\n[N0] : B, C, E are not collinear\n[N1] : B, C, F are not collinear\n[N2] : B, E, F are not collinear\n\n\n# Goals\n\nBC ⟂ EE₁ : Proved [10]\n\n\n# Proof:\n\n000. | AC = CE [C0], BE = BD [C1] =(AR Deduction)> CE = BE [0]\n001. | CE = BE [0], B, C, E are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(BC,BE) = ∠(CE,BC) [1]\n002. | F is the circumcenter of the circle ●BCE [C2] =(r72 Disassembling a circle)> BF = CF [2]\n003. | BF = CF [2], B, C, F are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(BC,BF) = ∠(CF,BC) [3]\n004. | F is the circumcenter of the circle ●BCE [C2] =(r72 Disassembling a circle)> BF = EF [4]\n005. | BF = EF [4], B, E, F are not collinear [N2] =(r13 Isosceles triangle equal angles)> ∠(BE,BF) = ∠(EF,BE) [5]\n006. | F is the circumcenter of the circle ●BCE [C2], E₁ is the midpoint of BC [C3] =(r17 Central angle vs inscribed angle I)> ∠(BE,CE) = ∠(E₁F,CF) [6]\n007. | ∠(BC,BF) = ∠(CF,BC) [3], ∠(BE,BF) = ∠(EF,BE) [5], ∠(BE,CE) = ∠(E₁F,CF) [6] =(AR Deduction)> E₁F ∥ EF [7]\n008. | E₁F ∥ EF [7] =(r28 Overlapping parallels)> E, E₁, F are collinear [8]\n009. | E, E₁, F are collinear [8] =(r82 Parallel from collinear)> EE₁ ∥ EF [9]\n010. | ∠(BC,BE) = ∠(CE,BC) [1], EE₁ ∥ EF [9] =(AR Deduction)> BC ⟂ EE₁ [10]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove CE = BE:\n| Premise AC = CE gives a linear equation with coefficients {}\n| Premise BE = BD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CE = BE\n\n\n\n007. | Angle Chasing to prove E₁F ∥ EF:\n| Premise ∠(BC,BF) = ∠(CF,BC) gives a linear equation with coefficients {}\n| Premise ∠(BE,BF) = ∠(EF,BE) gives a linear equation with coefficients {}\n| Premise ∠(BE,CE) = ∠(E₁F,CF) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives E₁F ∥ EF\n\n\n\n010. | Angle Chasing to prove BC ⟂ EE₁:\n| Premise ∠(BC,BE) = ∠(CE,BC) gives a linear equation with coefficients {}\n| Premise EE₁ ∥ EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BC ⟂ EE₁\n\nEnd of proof.",
+          "wall_time": 17.433,
+          "peak_memory_mb": 468.4,
+          "cpu_time": 17.34,
+          "depth": 1,
+          "rules_fired": {
+            "AR:ratio": 280,
+            "r13": 8,
+            "r17": 2,
+            "r51": 2,
+            "r55": 1,
+            "r56": 1,
+            "r72": 3,
+            "r82": 5,
+            "AR:angle": 169,
+            "r28": 1
+          },
+          "rules_in_proof": {
+            "AR:ratio": 1,
+            "r13": 3,
+            "r72": 2,
+            "r17": 1,
+            "AR:angle": 2,
+            "r28": 1,
+            "r82": 1
+          },
+          "tools_used": [
+            "ddar",
+            "heuristics"
+          ],
+          "tool_calls": {
+            "ddar": 6,
+            "transformer": 1,
+            "heuristics": 1
+          },
+          "aux": [
+            {
+              "clauses": [
+                "f = circle f b c e"
+              ],
+              "source": "heuristics",
+              "note": ""
+            }
+          ],
+          "ddar_calls": 6,
+          "failure_reason": null,
+          "load_time": 4.953
+        }
+      },
+      {
+        "name": "latvia/school/1999-00_50/grade10/p4",
+        "config": "circles-combined",
+        "input": "a b c = acute_triangle a b c; h = orthocenter h a b c; o1 = circle o1 a b c; o2 = circle o2 a b h ? cong o1 a o2 a",
+        "observed_level": 2,
+        "archive_level": 2,
+        "same_transcript": true,
+        "result": {
+          "solved": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(1.2510, -1.1853)\n- B(2.2391, 0.6277)\n- C(-3.2284, 3.1681)\n- D(1.7451, -0.2788)\n- H(1.9601, 0.3406)\n- O₁(-0.8492, 1.1349)\n- O₂(4.3393, -1.6926)\n\n## Assumptions:\n\n[C0] : O₂ is the circumcenter of the circle ●ABH\n[C1] : O₁ is the circumcenter of the circle ●ABC\n[C2] : A, B, D are collinear\n[C3] : AD = BD\n\n## Numerical checks\n\n[N0] : A, B, O₂ are not collinear\n[N1] : A, C, O₁ are not collinear\n[N2] : A, H, O₂ are not collinear\n[N3] : B, C, O₁ are not collinear\n[N4] : A, O₁, O₂ are not collinear\n\n\n# Goals\n\nAO₁ = AO₂ : Proved [15]\n\n\n# Proof:\n\n000. | O₂ is the circumcenter of the circle ●ABH [C0] =(r72 Disassembling a circle)> AO₂ = BO₂ [0]\n001. | AO₂ = BO₂ [0], A, B, O₂ are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(AB,AO₂) = ∠(BO₂,AB) [1]\n002. | O₁ is the circumcenter of the circle ●ABC [C1] =(r72 Disassembling a circle)> AO₁ = CO₁ [2]\n003. | AO₁ = CO₁ [2], A, C, O₁ are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(AC,AO₁) = ∠(CO₁,AC) [3]\n004. | O₂ is the circumcenter of the circle ●ABH [C0] =(r72 Disassembling a circle)> AO₂ = HO₂ [4]\n005. | AO₂ = HO₂ [4], A, H, O₂ are not collinear [N2] =(r13 Isosceles triangle equal angles)> ∠(AH,AO₂) = ∠(HO₂,AH) [5]\n006. | O₁ is the circumcenter of the circle ●ABC [C1] =(r72 Disassembling a circle)> CO₁ = BO₁ [6]\n007. | CO₁ = BO₁ [6], B, C, O₁ are not collinear [N3] =(r13 Isosceles triangle equal angles)> ∠(BC,BO₁) = ∠(CO₁,BC) [7]\n008. | A, B, D are collinear [C2], AD = BD [C3] =(r54 Definition of midpoint)> D is the midpoint of AB [8]\n009. | O₁ is the circumcenter of the circle ●ABC [C1], D is the midpoint of AB [8] =(r17 Central angle vs inscribed angle I)> ∠(AC,BC) = ∠(AO₁,DO₁) [9]\n010. | O₂ is the circumcenter of the circle ●ABH [C0], D is the midpoint of AB [8] =(r17 Central angle vs inscribed angle I)> ∠(AH,BH) = ∠(DO₂,BO₂) [10]\n011. | ∠(AC,BC) = ∠(AO₁,DO₁) [9], ∠(AH,BH) = ∠(DO₂,BO₂) [10] =(AR Deduction)> DO₁ ∥ DO₂ [11]\n012. | DO₁ ∥ DO₂ [11] =(r28 Overlapping parallels)> D, O₁, O₂ are collinear [12]\n013. | D, O₁, O₂ are collinear [12] =(r82 Parallel from collinear)> O₁O₂ ∥ DO₁ [13]\n014. | ∠(AB,AO₂) = ∠(BO₂,AB) [1], ∠(AC,AO₁) = ∠(CO₁,AC) [3], ∠(AH,AO₂) = ∠(HO₂,AH) [5], ∠(BC,BO₁) = ∠(CO₁,BC) [7], O₁O₂ ∥ DO₁ [13] =(AR Deduction)> ∠(AO₁,O₁O₂) = ∠(O₁O₂,AO₂) [14]\n015. | ∠(AO₁,O₁O₂) = ∠(O₁O₂,AO₂) [14], A, O₁, O₂ are not collinear [N4] =(r14 Equal base angles imply isosceles)> AO₁ = AO₂ [15]\n\n\n# Appendix: AR deductions:\n\n\n\n011. | Angle Chasing to prove DO₁ ∥ DO₂:\n| Premise ∠(AC,BC) = ∠(AO₁,DO₁) gives a linear equation with coefficients {}\n| Premise ∠(AH,BH) = ∠(DO₂,BO₂) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives DO₁ ∥ DO₂\n\n\n\n014. | Angle Chasing to prove ∠(AO₁,O₁O₂) = ∠(O₁O₂,AO₂):\n| Premise ∠(AB,AO₂) = ∠(BO₂,AB) gives a linear equation with coefficients {}\n| Premise ∠(AC,AO₁) = ∠(CO₁,AC) gives a linear equation with coefficients {}\n| Premise ∠(AH,AO₂) = ∠(HO₂,AH) gives a linear equation with coefficients {}\n| Premise ∠(BC,BO₁) = ∠(CO₁,BC) gives a linear equation with coefficients {}\n| Premise O₁O₂ ∥ DO₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AO₁,O₁O₂) = ∠(O₁O₂,AO₂)\n\nEnd of proof.",
+          "wall_time": 15.862,
+          "peak_memory_mb": 474.8,
+          "cpu_time": 15.78,
+          "depth": 1,
+          "rules_fired": {
+            "AR:angle": 812,
+            "AR:ratio": 92,
+            "r54": 1,
+            "r72": 6,
+            "r13": 6,
+            "r17": 4,
+            "r51": 2,
+            "r28": 1,
+            "r82": 2,
+            "r14": 2
+          },
+          "rules_in_proof": {
+            "r72": 4,
+            "r13": 4,
+            "r54": 1,
+            "r17": 2,
+            "AR:angle": 2,
+            "r28": 1,
+            "r82": 1,
+            "r14": 1
+          },
+          "tools_used": [
+            "ddar",
+            "transformer"
+          ],
+          "tool_calls": {
+            "ddar": 4,
+            "transformer": 1,
+            "heuristics": 1
+          },
+          "aux": [
+            {
+              "clauses": [
+                "d = on_line d a b, on_bline d a b"
+              ],
+              "source": "transformer",
+              "note": "g : coll a b g, cong a g b g"
+            }
+          ],
+          "ddar_calls": 4,
+          "failure_reason": null,
+          "load_time": 4.873
+        }
+      },
+      {
+        "name": "latvia/school/1999-00_50/grade10/p4",
+        "config": "full-deduction",
+        "input": "a b c = acute_triangle a b c; h = orthocenter h a b c; o1 = circle o1 a b c; o2 = circle o2 a b h ? cong o1 a o2 a",
+        "observed_level": 1,
+        "archive_level": 1,
+        "same_transcript": true,
+        "result": {
+          "solved": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(1.2510, -1.1853)\n- B(2.2391, 0.6277)\n- C(-3.2284, 3.1681)\n- H(1.9601, 0.3406)\n- O₁(-0.8492, 1.1349)\n- O₂(4.3393, -1.6926)\n\n## Assumptions:\n\n[C0] : O₁ is the circumcenter of the circle ●ABC\n[C1] : O₂ is the circumcenter of the circle ●ABH\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ O₁\n[N2] : A ≠ O₂\n[N3] : B ≠ O₁\n[N4] : B ≠ O₂\n[N5] : A, C, O₁ are not collinear\n[N6] : B, C, O₁ are not collinear\n[N7] : A, B, O₁ are not collinear\n[N8] : A, B, O₂ are not collinear\n[N9] : A, H, O₂ are not collinear\n[N10] : ▲ABO₁ has the same orientation as ▲AO₂B\n\n\n# Goals\n\nAO₁ = AO₂ : Proved [14]\n\n\n# Proof:\n\n000. | O₁ is the circumcenter of the circle ●ABC [C0] =(r72 Disassembling a circle)> AO₁ = CO₁ [0]\n001. | O₂ is the circumcenter of the circle ●ABH [C1] =(r72 Disassembling a circle)> AO₂ = HO₂ [1]\n002. | AO₁ = CO₁ [0], A, C, O₁ are not collinear [N5] =(r13 Isosceles triangle equal angles)> ∠(AC,AO₁) = ∠(CO₁,AC) [2]\n003. | O₁ is the circumcenter of the circle ●ABC [C0] =(r72 Disassembling a circle)> CO₁ = BO₁ [3]\n004. | CO₁ = BO₁ [3], B, C, O₁ are not collinear [N6] =(r13 Isosceles triangle equal angles)> ∠(BC,BO₁) = ∠(CO₁,BC) [4]\n005. | ∠(AC,AO₁) = ∠(CO₁,AC) [2], ∠(BC,BO₁) = ∠(CO₁,BC) [4] =(AR Deduction)> ∠(AB,AO₁) = ∠(AB,BO₂) [5]\n006. | O₁ is the circumcenter of the circle ●ABC [C0] =(r72 Disassembling a circle)> AO₁ = BO₁ [6]\n007. | AO₁ = BO₁ [6], A, B, O₁ are not collinear [N7] =(r13 Isosceles triangle equal angles)> ∠(AB,AO₁) = ∠(BO₁,AB) [7]\n008. | O₂ is the circumcenter of the circle ●ABH [C1] =(r72 Disassembling a circle)> AO₂ = BO₂ [8]\n009. | AO₂ = BO₂ [8], A, B, O₂ are not collinear [N8] =(r13 Isosceles triangle equal angles)> ∠(AB,AO₂) = ∠(BO₂,AB) [9]\n010. | AO₂ = HO₂ [1], A, H, O₂ are not collinear [N9] =(r13 Isosceles triangle equal angles)> ∠(AH,AO₂) = ∠(HO₂,AH) [10]\n011. | ∠(AB,AO₁) = ∠(BO₁,AB) [7], ∠(AB,AO₂) = ∠(BO₂,AB) [9], ∠(AC,AO₁) = ∠(CO₁,AC) [2], ∠(AH,AO₂) = ∠(HO₂,AH) [10], ∠(BC,BO₁) = ∠(CO₁,BC) [4] =(AR Deduction)> ∠(AO₁,BO₁) = ∠(BO₂,AO₂) [11]\n012. | A ≠ B [N0], A ≠ O₁ [N1], A ≠ O₂ [N2], B ≠ O₁ [N3], B ≠ O₂ [N4], ∠(AB,AO₁) = ∠(AB,BO₂) [5], ∠(AO₁,BO₁) = ∠(BO₂,AO₂) [11], A, B, O₁ are not collinear [N7], ▲ABO₁ has the same orientation as ▲AO₂B [N10] =(r34 AA Similarity of triangles (Direct))> ▲ABO₁ ≅ ▲BAO₂ [12]\n013. | A ≠ B [N0], A ≠ O₁ [N1], A ≠ O₂ [N2], B ≠ O₁ [N3], B ≠ O₂ [N4], ▲ABO₁ ≅ ▲BAO₂ [12] =(r52 Properties of similar triangles (Direct))> AB:AB = AO₁:BO₂ [13]\n014. | AO₁ = CO₁ [0], AO₂ = HO₂ [1], AB:AB = AO₁:BO₂ [13] =(AR Deduction)> AO₁ = AO₂ [14]\n\n\n# Appendix: AR deductions:\n\n\n\n005. | Angle Chasing to prove ∠(AB,AO₁) = ∠(AB,BO₂):\n| Premise ∠(AC,AO₁) = ∠(CO₁,AC) gives a linear equation with coefficients {}\n| Premise ∠(BC,BO₁) = ∠(CO₁,BC) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AO₁) = ∠(AB,BO₂)\n\n\n\n011. | Angle Chasing to prove ∠(AO₁,BO₁) = ∠(BO₂,AO₂):\n| Premise ∠(AB,AO₁) = ∠(BO₁,AB) gives a linear equation with coefficients {}\n| Premise ∠(AB,AO₂) = ∠(BO₂,AB) gives a linear equation with coefficients {}\n| Premise ∠(AC,AO₁) = ∠(CO₁,AC) gives a linear equation with coefficients {}\n| Premise ∠(AH,AO₂) = ∠(HO₂,AH) gives a linear equation with coefficients {}\n| Premise ∠(BC,BO₁) = ∠(CO₁,BC) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AO₁,BO₁) = ∠(BO₂,AO₂)\n\n\n\n014. | Ratio Chasing to prove AO₁ = AO₂:\n| Premise AO₁ = CO₁ gives a linear equation with coefficients {}\n| Premise AO₂ = HO₂ gives a linear equation with coefficients {}\n| Premise AB:AB = AO₁:BO₂ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AO₁ = AO₂\n\nEnd of proof.",
+          "wall_time": 47.001,
+          "peak_memory_mb": 192.8,
+          "cpu_time": 46.78,
+          "depth": 0,
+          "rules_fired": {
+            "AR:angle": 117,
+            "r72": 6,
+            "r79": 184,
+            "AR:ratio": 30,
+            "r13": 6,
+            "r35": 7,
+            "r37": 7,
+            "r53": 12,
+            "r78": 5,
+            "r34": 1,
+            "r36": 1,
+            "r52": 4
+          },
+          "rules_in_proof": {
+            "r72": 5,
+            "r13": 5,
+            "AR:angle": 2,
+            "r34": 1,
+            "r52": 1,
+            "AR:ratio": 1
+          },
+          "tools_used": [
+            "ddar"
+          ],
+          "tool_calls": {
+            "ddar": 1
+          },
+          "aux": [],
+          "ddar_calls": 1,
+          "failure_reason": null,
+          "load_time": 2.65
+        }
+      },
+      {
+        "name": "latvia/open/2002-03_30/grade07/p4",
+        "config": "full-deduction",
+        "input": "a c = segment a c; d = on_circle d a c; b = on_circle b d a; e = on_circle e b d, on_circle e c a; e1 = midpoint e1 b c ? perp e e1 b c",
+        "observed_level": null,
+        "archive_level": 1,
+        "same_transcript": false,
+        "result": {
+          "solved": false,
+          "proof": null,
+          "wall_time": 62.779,
+          "peak_memory_mb": 200.0,
+          "cpu_time": 62.52,
+          "depth": 0,
+          "rules_fired": {},
+          "rules_in_proof": {},
+          "tools_used": [],
+          "tool_calls": {},
+          "aux": [],
+          "ddar_calls": 0,
+          "failure_reason": "time limit (60s)",
+          "load_time": 2.719
+        }
+      }
+    ]
+  }
+}

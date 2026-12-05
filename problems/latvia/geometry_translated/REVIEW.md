@@ -1,6 +1,6 @@
 # For the user to review (2026-11-13)
 
-Use the [source-first review guide](../../../docs/human_review.md) for independent human judgments. Start there before opening the earlier case findings on this page.
+Use the [source-first review guide](../../../docs/translation_guide.md#avota-parbaude) for independent human judgments. Start there before opening the earlier case findings on this page.
 
 Open status.csv (stage = review), write decisions in decisions.csv
 (id, reviewer, decision = accept A / accept B / reject: ..., reason), then run

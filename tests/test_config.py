@@ -56,9 +56,16 @@ def test_ar_off_warns(tmp_path):
         load_config(write(tmp_path, {"ar": False}))
 
 
-def test_every_shipped_ddar_config_loads():
-    for path in sorted((ROOT / "ddar/configs").glob("*.json")):
-        assert DDARConfig.from_json(path).rules()
+def test_shipped_solver_presets_resolve_their_rule_sets_and_proposers():
+    rule_files = set((ROOT / "ddar/configs").rglob("*.json"))
+    for path in sorted((ROOT / "pipeline/configs").rglob("*.json")):
+        config = json.loads(path.read_text())
+        tools = config["tools"]
+        rule_file = ROOT / tools["ddar"]["options"]["config"]
+        assert rule_file in rule_files, path
+        assert set(config.get("proposer_order", [])) <= tools.keys() - {"ddar"}, path
+    for path in sorted(rule_files):
+        assert DDARConfig.from_json(path).rules(), path
 
 
 class DummyTool(Tool):
@@ -87,12 +94,6 @@ def test_pipeline_config_enables_disables_and_swaps_tools():
 def test_pipeline_config_rejects_unknown_tool_in_order():
     with pytest.raises(ValueError, match="unknown tools"):
         load_tools({"tools": {"ddar": {}}, "proposer_order": ["ghost"]})
-
-
-def test_shipped_pipeline_configs_parse():
-    for path in sorted((ROOT / "pipeline/configs").glob("*.json")):
-        config = json.loads(path.read_text())
-        assert "ddar" in config["tools"]
 
 
 def test_tool_with_missing_model_is_switched_off(capsys):

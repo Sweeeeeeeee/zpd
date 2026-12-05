@@ -65,7 +65,7 @@ def main() -> None:
     print(f"problem: {problem}\n")
     print(f"{'config':22s} {'rules':>5s} {'AR':>3s} {'solved':>6s} {'time':>6s}  rules in proof / rules fired")
     for config, res in zip(configs, results):
-        ar = "on" if config.ar else "off"
+        ar = {True: "on", False: "off"}.get(config.ar, config.ar)
         head = f"{config.name:22s} {len(config.rules()):5d} {ar:>3s}"
         if "error" in res:
             print(f"{head} {'ERR':>6s} {res['wall']:6.2f}  {res['error']}")

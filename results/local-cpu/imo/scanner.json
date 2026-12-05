@@ -1,0 +1,1145 @@
+{
+  "dataset_sha256": "ca5c86bfae31893c2d5e1379dce85c340fd858085fdfb429fb98907acdd88d68",
+  "software": {
+    "python": "3.12.1",
+    "newclid": "3.0.1",
+    "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44"
+  },
+  "source_sha256": {
+    "bench/imo_scanner.py": "edb223a55824303caeedabb42f1175f30bde52ff90720d2ce821a5fbf6c9406e",
+    "bench/scanner_solver.py": "c13d2db4ccbc4ea67a8308d66805e84b7ab539b778d85e9c2367b1823b3a466a",
+    "pipeline/solve.py": "cf13c8a8d6f5c5d48351f6397752a4dbd6fe25c55258f8b9aefee6cec7919eda",
+    "pipeline/search.py": "4dbbad9e1dd82b78019726426b41cf5a593d335fbd0d2550341303670abfb746",
+    "ddar/configs/domains/full.json": "78080052fd7b1354f13f49f29f72544765941458d68bba6f3f6b4b0d20a3d492",
+    "pipeline/configs/domains/full.json": "048ee7d33f91e85d0836ffb26257663e78941f722ade9d10ee22f2ae97e2dcbf"
+  },
+  "policy": "one_point",
+  "rule_set": "full",
+  "ar": true,
+  "seed": 0,
+  "records": [
+    {
+      "id": "2004_p1",
+      "source_input": "a b c = triangle a b c; o = midpoint o b c; m = on_circle m o b, on_line m a b; n = on_circle n o b, on_line n a c; r = angle_bisector r b a c, angle_bisector r m o n; o1 = circle o1 b m r; o2 = circle o2 c n r; p = on_circle p o1 r, on_circle p o2 r | k = on_bline k m n; l = eqdistance l k k a, eqdistance l o o a ? coll p b c",
+      "input": "a b c = triangle a b c; o = midpoint o b c; m = on_circle m o b, on_line m a b; n = on_circle n o b, on_line n a c; r = angle_bisector r b a c, angle_bisector r m o n; o1 = circle o1 b m r; o2 = circle o2 c n r; p = on_circle p o1 r, on_circle p o2 r ? coll p b c",
+      "reference_auxiliaries_removed": true,
+      "original_input_error": "JGEX pierakstā izmanto punktu nosaukumus, konstrukcijas, skaitļus un vienu mērķi.",
+      "result": {
+        "input": "a b c = triangle a b c; o = midpoint o b c; m = on_circle m o b, on_line m a b; n = on_circle n o b, on_line n a c; r = angle_bisector r b a c, angle_bisector r m o n; o1 = circle o1 b m r; o2 = circle o2 c n r; p = on_circle p o1 r, on_circle p o2 r ? coll p b c",
+        "goal": "coll p b c",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "m",
+            0.7232295881975814,
+            0.6120920171135464
+          ],
+          [
+            "n",
+            0.45141357241655766,
+            0.7475471703569229
+          ],
+          [
+            "o",
+            0.7334749856507401,
+            0.9731036466642997
+          ],
+          [
+            "p",
+            0.7681033076465683,
+            0.9157596881356544
+          ],
+          [
+            "r",
+            0.6305826977889072,
+            0.7666310904600571
+          ],
+          [
+            "o1",
+            0.7902846728212783,
+            0.7573325076705608
+          ],
+          [
+            "o2",
+            0.5138168316215348,
+            1.012280429936453
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.279,
+        "load_time": 2.203,
+        "cpu_time": 17.15,
+        "peak_memory_mb": 189.1,
+        "rule_set": "full",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "id": "2004_p5",
+      "source_input": "a b c = triangle a b c; o = circle o a b c; d = on_circle d o a; p = on_aline p b c a b d, on_aline p d c a d b ? cong a p c p",
+      "input": "a b c = triangle a b c; o = circle o a b c; d = on_circle d o a; p = on_aline p b c a b d, on_aline p d c a d b ? cong a p c p",
+      "reference_auxiliaries_removed": false,
+      "result": {
+        "input": "a b c = triangle a b c; o = circle o a b c; d = on_circle d o a; p = on_aline p b c a b d, on_aline p d c a d b ? cong a p c p",
+        "goal": "cong a p c p",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.5390720351478616,
+            0.49183853673801964
+          ],
+          [
+            "o",
+            0.5902098693008602,
+            0.8865900764988245
+          ],
+          [
+            "p",
+            0.8504921816030735,
+            0.8401678356140948
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.121,
+        "load_time": 2.024,
+        "cpu_time": 17.0,
+        "peak_memory_mb": 190.8,
+        "rule_set": "full",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "id": "2008_p1a",
+      "source_input": "a b c = triangle a b c; h = orthocenter h a b c; d = midpoint d b c; e = midpoint e a c; f = midpoint f a b; a1 = on_circle a1 d h, on_line a1 b c; a2 = on_circle a2 d h, on_line a2 b c; b1 = on_circle b1 e h, on_line b1 c a; b2 = on_circle b2 e h, on_line b2 c a; c1 = on_circle c1 f h, on_line c1 a b; c2 = on_circle c2 f h, on_line c2 a b | o1 = eqdistance o1 e e h, on_tline o1 h e f ? cyclic c1 c2 b1 b2",
+      "input": "a b c = triangle a b c; h = orthocenter h a b c; d = midpoint d b c; e = midpoint e a c; f = midpoint f a b; a1 = on_circle a1 d h, on_line a1 b c; a2 = on_circle a2 d h, on_line a2 b c; b1 = on_circle b1 e h, on_line b1 c a; b2 = on_circle b2 e h, on_line b2 c a; c1 = on_circle c1 f h, on_line c1 a b; c2 = on_circle c2 f h, on_line c2 a b ? cyclic c1 c2 b1 b2",
+      "reference_auxiliaries_removed": true,
+      "original_input_error": "JGEX pierakstā izmanto punktu nosaukumus, konstrukcijas, skaitļus un vienu mērķi.",
+      "result": {
+        "input": "a b c = triangle a b c; h = orthocenter h a b c; d = midpoint d b c; e = midpoint e a c; f = midpoint f a b; a1 = on_circle a1 d h, on_line a1 b c; a2 = on_circle a2 d h, on_line a2 b c; b1 = on_circle b1 e h, on_line b1 c a; b2 = on_circle b2 e h, on_line b2 c a; c1 = on_circle c1 f h, on_line c1 a b; c2 = on_circle c2 f h, on_line c2 a b ? cyclic c1 c2 b1 b2",
+        "goal": "cyclic c1 c2 b1 b2",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.7334749856507401,
+            0.9731036466642997
+          ],
+          [
+            "e",
+            0.4797268102215131,
+            0.906295108073571
+          ],
+          [
+            "f",
+            0.6664196393293813,
+            0.5971347089284595
+          ],
+          [
+            "h",
+            0.6992016965999144,
+            0.7033533106686819
+          ],
+          [
+            "a1",
+            0.874037998965865,
+            0.7403334995236448
+          ],
+          [
+            "b1",
+            0.4272412248752115,
+            0.6120165627876543
+          ],
+          [
+            "c1",
+            0.55892083007195,
+            0.5688316941990567
+          ],
+          [
+            "a2",
+            0.5929119723356154,
+            1.2058737938049544
+          ],
+          [
+            "b2",
+            0.5322123955678146,
+            1.200573653359488
+          ],
+          [
+            "c2",
+            0.7739184485868136,
+            0.6254377236578624
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.178,
+        "load_time": 2.105,
+        "cpu_time": 17.06,
+        "peak_memory_mb": 186.9,
+        "rule_set": "full",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "id": "2008_p1b",
+      "source_input": "a b c = triangle a b c; h = orthocenter h a b c; d = midpoint d b c; e = midpoint e a c; f = midpoint f a b; a1 = on_circle a1 d h, on_line a1 b c; a2 = on_circle a2 d h, on_line a2 b c; b1 = on_circle b1 e h, on_line b1 c a; b2 = on_circle b2 e h, on_line b2 c a; c1 = on_circle c1 f h, on_line c1 a b; c2 = on_circle c2 f h, on_line c2 a b | o1 = eqdistance o1 e e h, on_tline o1 h e f; o2 = eqdistance o2 e e h, on_tline o2 h e d; o3 = eqdistance o3 f f h, on_tline o3 h f d; o = circle o c1 c2 b1 ? cyclic c1 c2 b1 b2 a1 a2",
+      "input": "a b c = triangle a b c; h = orthocenter h a b c; d = midpoint d b c; e = midpoint e a c; f = midpoint f a b; a1 = on_circle a1 d h, on_line a1 b c; a2 = on_circle a2 d h, on_line a2 b c; b1 = on_circle b1 e h, on_line b1 c a; b2 = on_circle b2 e h, on_line b2 c a; c1 = on_circle c1 f h, on_line c1 a b; c2 = on_circle c2 f h, on_line c2 a b ? cyclic c1 c2 b1 b2 a1 a2",
+      "reference_auxiliaries_removed": true,
+      "original_input_error": "JGEX pierakstā izmanto punktu nosaukumus, konstrukcijas, skaitļus un vienu mērķi.",
+      "result": {
+        "status": "invalid_input",
+        "reason": "Mērķim «cyclic» jānorāda 4 punktu nosaukumi.",
+        "trace_level": null
+      }
+    },
+    {
+      "id": "2008_p6",
+      "source_input": "x@4.96_-0.13 y@-1.0068968328888160_-1.2534881080682770 z@-2.8402847238575120_-4.9117762734006830 = triangle x y z; o = circle o x y z; w@6.9090049230038776_-1.3884003936987552 = on_circle w o x; a = on_tline a z o z, on_tline a x o x; b = on_tline b z o z, on_tline b w o w; c = on_tline c y o y, on_tline c w o w; d = on_tline d x o x, on_tline d y o y; i1 = incenter i1 a b c; i2 = incenter i2 a c d; f1 = foot f1 i1 a c; f2 = foot f2 i2 a c; q t p s = cc_tangent q t p s i1 f1 i2 f2; k = on_line k q t, on_line k p s ? cong o k o x",
+      "input": "x@4.96_-0.13 y@-1.0068968328888160_-1.2534881080682770 z@-2.8402847238575120_-4.9117762734006830 = triangle x y z; o = circle o x y z; w@6.9090049230038776_-1.3884003936987552 = on_circle w o x; a = on_tline a z o z, on_tline a x o x; b = on_tline b z o z, on_tline b w o w; c = on_tline c y o y, on_tline c w o w; d = on_tline d x o x, on_tline d y o y; i1 = incenter i1 a b c; i2 = incenter i2 a c d; f1 = foot f1 i1 a c; f2 = foot f2 i2 a c; q t p s = cc_tangent q t p s i1 f1 i2 f2; k = on_line k q t, on_line k p s ? cong o k o x",
+      "reference_auxiliaries_removed": false,
+      "original_input_error": "JGEX pierakstā izmanto punktu nosaukumus, konstrukcijas, skaitļus un vienu mērķi.",
+      "result": {
+        "status": "invalid_input",
+        "reason": "JGEX pierakstā izmanto punktu nosaukumus, konstrukcijas, skaitļus un vienu mērķi.",
+        "trace_level": null
+      }
+    },
+    {
+      "id": "2010_p2",
+      "source_input": "a b c = triangle a b c; o = circle o a b c; i = incenter i a b c; d = on_line d a i, on_circle d o a; f = on_line f b c; e = on_aline e a c b a f, on_circle e o a; g = midpoint g i f; k = on_line k d g, on_line k e i | h = mirror h e o; l = midpoint l a i; m = midpoint m b i ? cong o a o k",
+      "input": "a b c = triangle a b c; o = circle o a b c; i = incenter i a b c; d = on_line d a i, on_circle d o a; f = on_line f b c; e = on_aline e a c b a f, on_circle e o a; g = midpoint g i f; k = on_line k d g, on_line k e i ? cong o a o k",
+      "reference_auxiliaries_removed": true,
+      "original_input_error": "JGEX pierakstā izmanto punktu nosaukumus, konstrukcijas, skaitļus un vienu mērķi.",
+      "result": {
+        "input": "a b c = triangle a b c; o = circle o a b c; i = incenter i a b c; d = on_line d a i, on_circle d o a; f = on_line f b c; e = on_aline e a c b a f, on_circle e o a; g = midpoint g i f; k = on_line k d g, on_line k e i ? cong o a o k",
+        "goal": "cong o a o k",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.9309517745052394,
+            1.0923540438572426
+          ],
+          [
+            "e",
+            0.9615271049669635,
+            1.030003348976198
+          ],
+          [
+            "f",
+            0.7427460755211914,
+            0.9577508671357253
+          ],
+          [
+            "g",
+            0.6915895415081628,
+            0.8675318614287939
+          ],
+          [
+            "i",
+            0.6404330074951342,
+            0.7773128557218625
+          ],
+          [
+            "k",
+            0.36352350778069165,
+            0.5593941875788188
+          ],
+          [
+            "o",
+            0.5902098693008602,
+            0.8865900764988245
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.585,
+        "load_time": 2.501,
+        "cpu_time": 17.45,
+        "peak_memory_mb": 187.8,
+        "rule_set": "full",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "id": "2010_p4",
+      "source_input": "s c p = iso_triangle s c p; o = on_tline o c s c; a = on_circle a o c; b = on_circle b o c, on_line b s a; m = on_line m c p, on_circle m o c; l = on_line l b p, on_circle l o c; k = on_line k a p, on_circle k o c ? cong m k m l",
+      "input": "s c p = iso_triangle s c p; o = on_tline o c s c; a = on_circle a o c; b = on_circle b o c, on_line b s a; m = on_line m c p, on_circle m o c; l = on_line l b p, on_circle l o c; k = on_line k a p, on_circle k o c ? cong m k m l",
+      "reference_auxiliaries_removed": false,
+      "result": {
+        "input": "s c p = iso_triangle s c p; o = on_tline o c s c; a = on_circle a o c; b = on_circle b o c, on_line b s a; m = on_line m c p, on_circle m o c; l = on_line l b p, on_circle l o c; k = on_line k a p, on_circle k o c ? cong m k m l",
+        "goal": "cong m k m l",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            1.126783729540648,
+            0.06075928061314029
+          ],
+          [
+            "b",
+            0.6623330211053162,
+            0.897855449604146
+          ],
+          [
+            "c",
+            0.37232407495853975,
+            0.6193310897336863
+          ],
+          [
+            "k",
+            0.9129109737832857,
+            0.917053361509357
+          ],
+          [
+            "l",
+            1.2703314950811124,
+            0.6296389667488521
+          ],
+          [
+            "m",
+            1.127698847446484,
+            0.8182112769620632
+          ],
+          [
+            "o",
+            0.8234471120142711,
+            0.4398523086349382
+          ],
+          [
+            "p",
+            0.9493279823400482,
+            0.771248587260877
+          ],
+          [
+            "s",
+            0.5579693779030466,
+            1.085953786671767
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.177,
+        "load_time": 2.102,
+        "cpu_time": 17.06,
+        "peak_memory_mb": 198.9,
+        "rule_set": "full",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "id": "2012_p1",
+      "source_input": "a b c = triangle a b c; m l k j = excenter2 m l k j a b c; f = on_line f m l, on_line f b j; g = on_line g m k, on_line g c j; s = on_line s f a, on_line s b c; t = on_line t g a, on_line t c b ? cong m s m t",
+      "input": "a b c = triangle a b c; m l k j = excenter2 m l k j a b c; f = on_line f m l, on_line f b j; g = on_line g m k, on_line g c j; s = on_line s f a, on_line s b c; t = on_line t g a, on_line t c b ? cong m s m t",
+      "reference_auxiliaries_removed": false,
+      "result": {
+        "input": "a b c = triangle a b c; m l k j = excenter2 m l k j a b c; f = on_line f m l, on_line f b j; g = on_line g m k, on_line g c j; s = on_line s f a, on_line s b c; t = on_line t g a, on_line t c b ? cong m s m t",
+        "goal": "cong m s m t",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "f",
+            0.8020598266899697,
+            0.3725166844177916
+          ],
+          [
+            "g",
+            0.28231031262652106,
+            1.2332137341715956
+          ],
+          [
+            "j",
+            1.2214705415153422,
+            1.4073952319926226
+          ],
+          [
+            "k",
+            1.3849901656077885,
+            0.7863248248921532
+          ],
+          [
+            "l",
+            0.5892118447217345,
+            1.520160733668121
+          ],
+          [
+            "m",
+            0.6716986754163365,
+            1.075404248251656
+          ],
+          [
+            "s",
+            1.1914481894797844,
+            0.21470719849785255
+          ],
+          [
+            "t",
+            0.1519491613528874,
+            1.9361012980054622
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.163,
+        "load_time": 2.081,
+        "cpu_time": 17.05,
+        "peak_memory_mb": 190.2,
+        "rule_set": "full",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "id": "2012_p5",
+      "source_input": "c a b = r_triangle c a b; d = foot d c a b; x = on_line x c d; k = on_line k a x, on_circle k b c; l = on_line l b x, on_circle l a c; m = on_line m a l, on_line m b k | j = on_bline j a b, on_bline j c a; e = on_tline e d a j, on_tline e a b x ? cong m k m l",
+      "input": "c a b = r_triangle c a b; d = foot d c a b; x = on_line x c d; k = on_line k a x, on_circle k b c; l = on_line l b x, on_circle l a c; m = on_line m a l, on_line m b k ? cong m k m l",
+      "reference_auxiliaries_removed": true,
+      "original_input_error": "JGEX pierakstā izmanto punktu nosaukumus, konstrukcijas, skaitļus un vienu mērķi.",
+      "result": {
+        "input": "c a b = r_triangle c a b; d = foot d c a b; x = on_line x c d; k = on_line k a x, on_circle k b c; l = on_line l b x, on_circle l a c; m = on_line m a l, on_line m b k ? cong m k m l",
+        "goal": "cong m k m l",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.3438518822212256,
+            1.2776387678525407
+          ],
+          [
+            "b",
+            0.9974456937637617,
+            0.6598877013188982
+          ],
+          [
+            "c",
+            0.5383238592166472,
+            0.5390069944948914
+          ],
+          [
+            "d",
+            0.8152954859885029,
+            0.8320488863474491
+          ],
+          [
+            "k",
+            0.9800840755231153,
+            1.1343385190568798
+          ],
+          [
+            "l",
+            1.063205389294427,
+            1.0208766633443815
+          ],
+          [
+            "m",
+            0.9831908985896145,
+            1.0494365978168019
+          ],
+          [
+            "x",
+            1.0797835827570559,
+            1.1118829370510674
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.063,
+        "load_time": 1.991,
+        "cpu_time": 16.94,
+        "peak_memory_mb": 189.8,
+        "rule_set": "full",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "id": "2015_p3",
+      "source_input": "a b c = triangle a b c; h = orthocenter h a b c; f = on_line f h a, on_line f b c; m = midpoint m b c; o = circle o a b c; q = on_dia q a h, on_circle q o a; k = on_dia k h q, on_circle k o a; o1 = circle o1 k q h; o2 = circle o2 f k m ? coll o1 o2 k",
+      "input": "a b c = triangle a b c; h = orthocenter h a b c; f = on_line f h a, on_line f b c; m = midpoint m b c; o = circle o a b c; q = on_dia q a h, on_circle q o a; k = on_dia k h q, on_circle k o a; o1 = circle o1 k q h; o2 = circle o2 f k m ? coll o1 o2 k",
+      "reference_auxiliaries_removed": false,
+      "result": {
+        "input": "a b c = triangle a b c; h = orthocenter h a b c; f = on_line f h a, on_line f b c; m = midpoint m b c; o = circle o a b c; q = on_dia q a h, on_circle q o a; k = on_dia k h q, on_circle k o a; o1 = circle o1 k q h; o2 = circle o2 f k m ? coll o1 o2 k",
+        "goal": "coll o1 o2 k",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "f",
+            0.8436828238080909,
+            0.790601193857394
+          ],
+          [
+            "h",
+            0.6992016965999144,
+            0.7033533106686819
+          ],
+          [
+            "k",
+            0.7586339206003269,
+            0.5259279144007463
+          ],
+          [
+            "m",
+            0.7334749856507401,
+            0.9731036466642997
+          ],
+          [
+            "o",
+            0.5902098693008602,
+            0.8865900764988245
+          ],
+          [
+            "q",
+            0.6730148746603397,
+            0.4972480837561941
+          ],
+          [
+            "o1",
+            0.686108285630127,
+            0.600300697212438
+          ],
+          [
+            "o2",
+            0.551285085703554,
+            0.7385576951723503
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.066,
+        "load_time": 1.998,
+        "cpu_time": 16.95,
+        "peak_memory_mb": 198.7,
+        "rule_set": "full",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "id": "2015_p4",
+      "source_input": "a b c = triangle a b c; o = circle o a b c; d = on_line d b c; e = on_line e b c, on_circle e a d; f = on_circle f o a, on_circle f a d; g = on_circle g o a, on_circle g a d; o1 = circle o1 f b d; o2 = circle o2 g c e; k = on_circle k o1 b, on_line k a b; l = on_circle l o2 c, on_line l a c; x = on_line x f k, on_line x l g ? coll x o a",
+      "input": "a b c = triangle a b c; o = circle o a b c; d = on_line d b c; e = on_line e b c, on_circle e a d; f = on_circle f o a, on_circle f a d; g = on_circle g o a, on_circle g a d; o1 = circle o1 f b d; o2 = circle o2 g c e; k = on_circle k o1 b, on_line k a b; l = on_circle l o2 c, on_line l a c; x = on_line x f k, on_line x l g ? coll x o a",
+      "reference_auxiliaries_removed": false,
+      "result": {
+        "input": "a b c = triangle a b c; o = circle o a b c; d = on_line d b c; e = on_line e b c, on_circle e a d; f = on_circle f o a, on_circle f a d; g = on_circle g o a, on_circle g a d; o1 = circle o1 f b d; o2 = circle o2 g c e; k = on_circle k o1 b, on_line k a b; l = on_circle l o2 c, on_line l a c; x = on_line x f k, on_line x l g ? coll x o a",
+        "goal": "coll x o a",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.6549436896496423,
+            1.1031502420964916
+          ],
+          [
+            "e",
+            1.0324219579665397,
+            0.4780521456182964
+          ],
+          [
+            "f",
+            0.976871169661604,
+            0.7920549241547127
+          ],
+          [
+            "g",
+            0.2819122483956661,
+            1.1383765597928708
+          ],
+          [
+            "k",
+            0.6056483962791733,
+            0.5811344443761779
+          ],
+          [
+            "l",
+            0.38285246342029655,
+            0.36313565459527924
+          ],
+          [
+            "o",
+            0.5902098693008602,
+            0.8865900764988245
+          ],
+          [
+            "x",
+            0.3717701462822997,
+            0.4482500519407881
+          ],
+          [
+            "o1",
+            0.7069963982746214,
+            0.8348993315628408
+          ],
+          [
+            "o2",
+            0.6420934977333195,
+            0.791082035614229
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.43,
+        "load_time": 2.348,
+        "cpu_time": 17.31,
+        "peak_memory_mb": 191.9,
+        "rule_set": "full",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "id": "2019_p2",
+      "source_input": "a b c = triangle a b c; a1 = on_line a1 b c; b1 = on_line b1 a c; p = on_line p a a1; q = on_line q b b1, on_pline q p a b; p1 = on_line p1 p b1, eqangle3 p1 p c a b c; q1 = on_line q1 q a1, eqangle3 q1 c q b c a | o = circle o a b c; a2 = on_circle a2 o a, on_line a2 a a1; b2 = on_circle b2 o b, on_line b2 b b1 ? cyclic p q p1 q1",
+      "input": "a b c = triangle a b c; a1 = on_line a1 b c; b1 = on_line b1 a c; p = on_line p a a1; q = on_line q b b1, on_pline q p a b; p1 = on_line p1 p b1, eqangle3 p1 p c a b c; q1 = on_line q1 q a1, eqangle3 q1 c q b c a ? cyclic p q p1 q1",
+      "reference_auxiliaries_removed": true,
+      "original_input_error": "JGEX pierakstā izmanto punktu nosaukumus, konstrukcijas, skaitļus un vienu mērķi.",
+      "result": {
+        "input": "a b c = triangle a b c; a1 = on_line a1 b c; b1 = on_line b1 a c; p = on_line p a a1; q = on_line q b b1, on_pline q p a b; p1 = on_line p1 p b1, eqangle3 p1 p c a b c; q1 = on_line q1 q a1, eqangle3 q1 c q b c a ? cyclic p q p1 q1",
+        "goal": "cyclic p q p1 q1",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "p",
+            0.5713721720583579,
+            0.7267171110073573
+          ],
+          [
+            "q",
+            0.8012788354778947,
+            0.7872484948068589
+          ],
+          [
+            "a1",
+            0.7492986874447687,
+            0.9468998444830787
+          ],
+          [
+            "b1",
+            0.5120040702467917,
+            1.087268704221596
+          ],
+          [
+            "p1",
+            0.47669301344635234,
+            1.3017181711741774
+          ],
+          [
+            "q1",
+            0.6230906040315146,
+            1.3345341937376092
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.015,
+        "load_time": 1.944,
+        "cpu_time": 16.9,
+        "peak_memory_mb": 211.3,
+        "rule_set": "full",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "id": "2019_p6",
+      "source_input": "a b c = triangle a b c; d e f i = incenter2 d e f i a b c; r = on_tline r d e f, on_circle r i d; p = on_line p r a, on_circle p i d; o1 = circle o1 p c e; o2 = circle o2 p b f; q = on_circle q o1 p, on_circle q o2 p; t = on_line t p q, on_line t i d | n = orthocenter n c a i; g = on_pline g c a b, on_pline g a c n ? perp a t a i",
+      "input": "a b c = triangle a b c; d e f i = incenter2 d e f i a b c; r = on_tline r d e f, on_circle r i d; p = on_line p r a, on_circle p i d; o1 = circle o1 p c e; o2 = circle o2 p b f; q = on_circle q o1 p, on_circle q o2 p; t = on_line t p q, on_line t i d ? perp a t a i",
+      "reference_auxiliaries_removed": true,
+      "original_input_error": "JGEX pierakstā izmanto punktu nosaukumus, konstrukcijas, skaitļus un vienu mērķi.",
+      "result": {
+        "input": "a b c = triangle a b c; d e f i = incenter2 d e f i a b c; r = on_tline r d e f, on_circle r i d; p = on_line p r a, on_circle p i d; o1 = circle o1 p c e; o2 = circle o2 p b f; q = on_circle q o1 p, on_circle q o2 p; t = on_line t p q, on_line t i d ? perp a t a i",
+        "goal": "perp a t a i",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.7952512958851436,
+            0.8708030450769434
+          ],
+          [
+            "e",
+            0.4623860478501368,
+            0.8090681401141302
+          ],
+          [
+            "f",
+            0.6864808864086237,
+            0.6024165699601874
+          ],
+          [
+            "i",
+            0.640433007495134,
+            0.7773128557218627
+          ],
+          [
+            "p",
+            0.8209712203882925,
+            0.766585712066394
+          ],
+          [
+            "q",
+            0.7078147060679169,
+            0.7264825460659823
+          ],
+          [
+            "r",
+            0.5597672847653667,
+            0.615442045808076
+          ],
+          [
+            "t",
+            0.34095065900986316,
+            0.596464315413372
+          ],
+          [
+            "o1",
+            0.6687564919163065,
+            1.0163853855837552
+          ],
+          [
+            "o2",
+            0.7997360022222287,
+            0.6468089577911039
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 18.606,
+        "load_time": 3.517,
+        "cpu_time": 18.47,
+        "peak_memory_mb": 211.8,
+        "rule_set": "full",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    }
+  ]
+}
