@@ -2,6 +2,12 @@
 from pathlib import Path
 
 
+def without_reference_auxiliaries(problem: str) -> str:
+    """Keep the original JGEX givens and goal, omitting constructions following |."""
+    setup, goal = problem.split("?")
+    return f"{setup.partition('|')[0].strip()} ? {goal.strip()}"
+
+
 def read_problems(path: Path) -> dict[str, str]:
     lines = [line.strip() for line in path.read_text().splitlines() if line.strip()]
     if len(lines) % 2:

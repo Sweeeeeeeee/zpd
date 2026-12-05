@@ -1,0 +1,53 @@
+/* The same scanner, enlarged for the projector inside the defense presentation. */
+html.stage-view #main > :not(.collection):not(#single-workbench),
+html.stage-view #single-workbench:not([open]),
+html.stage-view .footer {
+  display: none;
+}
+html.stage-view .collection {
+  max-width: 1540px;
+  padding: clamp(10px, 1.6vw, 22px);
+}
+html.stage-view .collection-heading { margin-bottom: .65rem }
+html.stage-view .collection-heading h1 { font-size: clamp(1.9rem, 3.8vw, 3.4rem) }
+html.stage-view .collection-form {
+  gap: .75rem 1rem;
+  padding: .85rem 1rem 1rem;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .95fr) minmax(0, 1.3fr) auto;
+}
+html.stage-view .collection-form label,
+html.stage-view .scan-list > label,
+html.stage-view .case-source { font-size: 1.02rem }
+html.stage-view .collection-form select,
+html.stage-view .run-collection {
+  font-size: clamp(1.08rem, 1.45vw, 1.39rem);
+  height: 2.8rem;
+}
+html.stage-view .scan-outcome { padding: .8rem 1rem }
+html.stage-view .scan-outcome h2 { font-size: clamp(1.45rem, 2.25vw, 2.25rem) }
+html.stage-view .scan-outcome p { font-size: 1.05rem }
+html.stage-view .collection-work { grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.15fr) }
+html.stage-view .scan-list li strong { font-size: clamp(1.08rem, 1.5vw, 1.4rem) }
+html.stage-view .scan-list li small, html.stage-view #collection-route { font-size: 1.02rem }
+html.stage-view .scan-list-scroll { max-height: 17rem }
+html.stage-view .method-card { padding: 1rem 1.2rem }
+html.stage-view .method-card h3 { font-size: clamp(1.75rem, 2.7vw, 2.8rem) }
+html.stage-view #collection-statement { font-size: clamp(1.1rem, 1.55vw, 1.45rem); line-height: 1.3 }
+html.stage-view .method-card h4 { font-size: clamp(1.15rem, 1.55vw, 1.5rem) }
+html.stage-view .method-bars li > div { font-size: clamp(1.05rem, 1.4vw, 1.35rem) }
+html.stage-view .method-bars li > i { height: 6px }
+html.stage-view .method-card details,
+html.stage-view .method-actions button { font-size: 1.06rem }
+@media (max-width: 1000px) {
+  html.stage-view .collection-form { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 710px) {
+  html.stage-view .collection-work { grid-template-columns: 1fr }
+  html.stage-view .scan-list-scroll { max-height: 10rem }
+}
+@media (max-width: 500px) {
+  html.stage-view .collection-form { grid-template-columns: 1fr }
+  html.stage-view .collection-form select { max-width: 100% }
+  html.stage-view .collection-work { display: block }
+}
+html.stage-view .method-bars li strong { flex: 0 0 auto; white-space: nowrap }

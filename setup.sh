@@ -3,8 +3,8 @@
 # Runs automatically when a Codespace is created (.devcontainer/devcontainer.json);
 # Reruns reuse the environment and training split and run the tests again.
 #
-#   bash setup.sh               Python env, data, TeX Live, quick test run
-#   bash setup.sh --no-tex      skip TeX Live (only needed to build zpd_darbs/)
+#   bash setup.sh               Python env, data, paper/slide/poster build tools, tests
+#   bash setup.sh --no-tex      skip document build tools (only needed to build zpd_darbs/)
 #   bash setup.sh --extract     also install soffice/pdftotext/antiword/catdoc
 #                               (only needed to rerun the Latvian import, bench/latvia/)
 # Set ZPD_VENV to use a different virtual environment. Relative paths are
@@ -56,6 +56,12 @@ if [ "$TEX" = 1 ] && ! command -v latexmk >/dev/null; then
          texlive-fonts-recommended texlive-lang-european texlive-pictures texlive-xetex)
 fi
 if [ "$TEX" = 1 ]; then
+  # The same build also exports the editable slides and the A0 poster.
+  if ! dpkg-query -W -f='${db:Status-Abbrev}' libreoffice-impress 2>/dev/null | grep -q '^ii '; then
+    PKGS+=(libreoffice-impress)
+  fi
+  command -v rsvg-convert >/dev/null || PKGS+=(librsvg2-bin)
+  command -v pdfinfo >/dev/null || PKGS+=(poppler-utils)
   # Some TeX installations include the Lua engine but omit its font loader.
   if ! command -v lualatex >/dev/null || ! kpsewhich luaotfload-main.lua >/dev/null 2>&1; then
     PKGS+=(texlive-luatex)

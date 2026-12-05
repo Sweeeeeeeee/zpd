@@ -6,6 +6,7 @@ import torch
 from geo_lm import (GeoTokenizer, ModelConfig, create_model, load_checkpoint, normalize,
                     save_checkpoint)
 from geo_lm.tokenizer import SPECIAL_TOKENS, pretokenize
+from geo_lm.train import make_batch
 
 PROBLEMS = [
     "a b c = triangle a b c; d = midpoint d b c ? para d e a b",
@@ -76,6 +77,22 @@ def test_example_format(tok):
     assert tok.decode(ids[start:]) == "e = foot e a b c"
 
 
+def test_training_batch_scores_only_auxiliary_tokens_and_end_marker(tok):
+    examples = [(problem, "e = foot e a b c") for problem in PROBLEMS[:2]]
+    encoded = [tok.encode_example(problem, construction) for problem, construction in examples]
+    inputs, targets = make_batch(encoded, tok.pad_id, "cpu")
+    for (problem, construction), x, y in zip(examples, inputs.tolist(), targets.tolist()):
+        prompt = tok.encode_prompt(problem)
+        auxiliary = tok.encode(construction)
+        y_start = len(prompt) - 1
+        y_end = y_start + len(auxiliary) + 1
+        assert x[:y_end] == prompt + auxiliary
+        assert x[y_end:] == [tok.pad_id] * (len(x) - y_end)
+        assert y[:y_start] == [-100] * y_start
+        assert y[y_start:y_end] == auxiliary + [tok.eos_id]
+        assert y[y_end:] == [-100] * (len(y) - y_end)
+
+
 def test_tokenizer_save_load(tok, tmp_path):
     tok.save(tmp_path / "t.json")
     assert GeoTokenizer.load(tmp_path / "t.json").vocab == tok.vocab
@@ -109,16 +126,21 @@ def test_vocab_too_small(tok):
         create_model(ModelConfig(vocab_size=len(tok) - 1, n_embd=32, n_head=2), tok)
 
 
-def test_learns(model, tok):
-    ids, _ = tok.encode_example(PROBLEMS[1], "e = foot e a b c")
-    x = torch.tensor([ids[:-1]]); y = torch.tensor([ids[1:]])
-    opt = torch.optim.AdamW(model.parameters(), lr=1e-2)
-    first = None
-    for _ in range(60):
+def test_trained_model_emits_the_auxiliary_construction(model, tok):
+    examples = [(PROBLEMS[1], "e = foot e a b c"), (PROBLEMS[2], "e = midpoint e b c")]
+    encoded = [tok.encode_example(problem, expected) for problem, expected in examples]
+    x, y = make_batch(encoded, tok.pad_id, "cpu")
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-2)
+    for _ in range(65):
         _, loss = model(x, y)
-        first = first if first is not None else loss.item()
-        opt.zero_grad(); loss.backward(); opt.step()
-    assert loss.item() < first * 0.2
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        optimizer.step()
+
+    for problem, expected in examples:
+        prompt = torch.tensor(tok.encode_prompt(problem))
+        predicted = model.generate(prompt, max_new_tokens=16, eos_id=tok.eos_id)
+        assert predicted[0, len(prompt):].tolist() == tok.encode(expected) + [tok.eos_id]
 
 
 def test_greedy_generate_deterministic(model, tok):

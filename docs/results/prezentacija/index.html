@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ģeometrijas risinājumu skenera demonstrācija. Izvēlies teorēmas, atlasi uzdevumus un ieskaties atrastā ceļa soļos.">
+  <title>Vieglu ģeometrijas risinājumu skeneris — aizstāvēšana</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22%23204e40%22%2F%3E%3Cpath%20d%3D%22M4%2011V5h6m12%200h6v6m0%2011v6h-6m-12%200H4v-6m5%201%207-14%208%2014Z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="skati.css">
+  <script defer src="prezentacija.js"></script>
+</head>
+<body>
+  <main id="prezentacija" aria-label="Aizstāvēšanas prezentācija">
+    <section class="slide cover" id="sakums" aria-labelledby="virsraksts">
+      <div class="cover-copy">
+        <p class="school">RTU Inženierzinātņu vidusskola</p>
+        <h1 id="virsraksts">Vieglu ģeometrijas<br>risinājumu skeneris</h1>
+        <p class="field">Zinātniskās pētniecības darbs datorzinātnē un informātikā</p>
+        <div class="byline">
+          <p>Darba autors<br><strong>Aleksandrs Adrians Bičkovs</strong></p>
+          <p>Darba vadītājs<br><strong>Artūrs Ķempelis</strong></p>
+          <p>Rīga, 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="paveiktais" aria-labelledby="izveidots">
+      <h2 id="izveidots">Kas projektā izveidots?</h2>
+      <div class="built"><dl class="contributions">
+        <div><dt>Teorija</dt><dd>Divu līmeņu skala.</dd></div>
+        <div><dt>Prakse</dt><dd>Skeneris un apmācīts palīgpunktu modelis.</dd></div>
+        <div><dt>Noformējums</dt><dd>Vietne ar soļiem un zīmējumiem.</dd></div>
+      </dl>
+      <figure class="capture"><img src="panemieni.png" alt="Atvērta arhīva risinājuma paņēmienu pārskats skenera vietnē." width="2856" height="723"></figure></div>
+    </section>
+
+    <section class="slide" id="atlase" aria-labelledby="atlases-virsraksts">
+      <h2 id="atlases-virsraksts">Uzdevumu atlase pēc tēmas</h2>
+      <div class="inline-demo" hidden><iframe title="Ģeometrijas risinājumu skeneris, uzdevumu atlase" id="inline-scanner"></iframe></div>
+      <div class="product">
+        <figure class="capture"><img src="atlase.png" alt="Skenera darba skats ar izvēlēto teorēmu kopu un tās atlases rezultātiem." width="2145" height="900"></figure>
+        <div class="product-copy">
+          <p>Izvēlies, kurus paņēmienus meklēt jau saglabātajos risinājumos.</p>
+          <p class="examples">Viduspunkts<br>Ievilktie leņķi<br>Līdzība pēc leņķiem</p>
+          <a class="action open-scanner" href="../index.html?skats=prezentacija&amp;tema=circle_angle_method&amp;algebra=angles&amp;atlase=tikai&amp;ieraksts=latvia%2Fschool%2F1999-00_50%2Fgrade10%2Fp4&amp;cels=8e0a4befc6bb49d26c6362222a803798b7bf3cd20da154939535648f1393bc32#atlase">Izmēģināt atlasi</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="soli" aria-labelledby="solu-virsraksts">
+      <h2 id="solu-virsraksts">Kas atkārtojas risinājumā?</h2>
+      <p class="context">Katrs posms ir viens solis. Virkni lasa no kreisās uz labo.</p>
+      <div class="strip" id="rule-strip" data-record="latvia/school/1999-00_50/grade10/p4" data-run="circles-combined" data-rules="r72 r13 r72 r13 r72 r13 r72 r13 r54 r17 r17 AR r28 r82 AR r14" role="img" aria-label="Sešpadsmit risinājuma soļi to sākotnējā secībā."></div>
+      <div class="rule-picks" role="group" aria-label="Izcelt viena paņēmiena soļus">
+        <button type="button" data-rule="r72" aria-pressed="true">Vienādi rādiusi</button>
+        <button type="button" data-rule="r13" aria-pressed="false">Vienādi pamata leņķi</button>
+        <button type="button" data-rule="AR" aria-pressed="false">Leņķu algebra</button>
+      </div>
+      <p id="rule-caption" class="rule-caption" aria-live="polite">Krāsainie posmi rāda, kur izmantota rādiusu vienādība.</p>
+      <noscript><p>Šajā virknē skeneris atrada rādiusu vienādību, vienādus pamata leņķus un algebriskas pārejas.</p></noscript>
+    </section>
+
+    <section class="slide" id="modelis" aria-labelledby="modela-virsraksts">
+      <h2 id="modela-virsraksts">Ko dara palīgpunktu modelis?</h2>
+      <p class="context">No AlphaGeometry aizgūtā pieeja</p>
+      <div class="pipeline">
+        <div><strong>Geo-LM</strong><p>Iesaka, kuru punktu pievienot figūrai.</p></div>
+        <span aria-hidden="true">→</span>
+        <div><strong>Newclid</strong><p>Ar atļautajām teorēmām meklē ceļu līdz mērķim.</p></div>
+      </div>
+      <p class="hardware">Mazākā modeļa atkārtota apmācība aizņēma ap pusstundu ar diviem procesora pavedieniem.</p>
+    </section>
+
+    <section class="slide result" id="iznakums" aria-labelledby="iznakuma-virsraksts">
+      <h2 id="iznakuma-virsraksts">Cik bieži skeneris atrada ceļu?</h2>
+      <div class="result-grid">
+        <div class="figure-stat">30<span>%</span></div>
+        <p>Ar pilno teorēmu kopu un algebru skeneris atrada ceļu <strong>19 no 64</strong> Latvijas olimpiāžu ierakstiem.</p>
+      </div>
+      <p class="boundary">Atrastos ceļus var atlasīt pēc paņēmiena. Grūtība skolēniem vēl jāvērtē atsevišķi.</p>
+      <a class="end-link open-scanner" href="../index.html?skats=prezentacija&amp;tema=circle_angle_method&amp;atlase=tikai#atlase">Atvērt skeneri</a>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Prezentācijas vadība" hidden>
+    <div class="view-actions"><a class="home" href="../index.html#atlase">Skeneris</a><button type="button" id="switch-demo" hidden>Ekrānattēls</button></div>
+    <div class="pager">
+      <button type="button" id="back" title="Iepriekšējais slaids (←)" aria-label="Iepriekšējais slaids">←</button>
+      <span id="position" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" id="forward" title="Nākamais slaids (→)" aria-label="Nākamais slaids">→</button>
+    </div>
+    <button type="button" id="expand" aria-label="Atvērt pilnekrāna režīmu">Pilnekrāns</button>
+  </nav>
+
+  <dialog id="scanner-dialog" aria-label="Dzīvā skenera demonstrācija">
+    <div class="dialog-bar"><strong>Uzdevumu skeneris</strong><div><button type="button" id="zoom-demo" aria-pressed="false">Palielināt skatu</button> <button type="button" id="close-demo">Atpakaļ pie slaidiem</button></div></div>
+    <div class="scanner-window"><iframe id="scanner-frame" title="Skenera interaktīvā uzdevumu atlase"></iframe></div>
+  </dialog>
+</body>
+</html>

@@ -141,14 +141,28 @@ def enumerate_lconsts(table):
 
 
 class ARDeductor(SympyARDeductor):
-    """SymPy AR with the corrected length enumerator."""
+    """Keep the selected angle/ratio tables for both lookups and enumeration."""
 
-    def __init__(self) -> None:
+    def __init__(self, mode="all") -> None:
         super().__init__()
-        self.ratio_enumerators = [
+        if mode not in ("all", "angles", "ratios"):
+            raise ValueError(f"No AR deductor for mode {mode!r}")
+        self.mode = mode
+        if mode == "ratios":
+            self.angle_enumerators = []
+        self.ratio_enumerators = [] if mode == "angles" else [
             enumerate_lconsts if f is ar_predicates.enumerate_lconsts else f
             for f in self.ratio_enumerators
         ]
+
+    def _table_for_predicate(self, predicate):
+        # Upstream uses this same dispatch to ingest, query and explain facts.
+        table = super()._table_for_predicate(predicate)
+        if self.mode == "angles" and table is self.rtable:
+            return None
+        if self.mode == "ratios" and table is self.atable:
+            return None
+        return table
 
 
 class _ARTracebackGraph(dict):
@@ -195,7 +209,7 @@ def build_solver(problem_setup, config: DDARConfig, seed: int = 0):
     proof = IncidenceProofState(
         problem=problem_setup,
         rule_matcher=MappingMatcher(SkipDegenerateMapper()),
-        deductors=[ARDeductor()] if config.ar else [],
+        deductors=[ARDeductor("all" if config.ar is True else config.ar)] if config.ar else [],
         rng=seed,
     )
     return GeometricSolver(proof, [prepare_rule(r) for r in config.rules()], DDARN())

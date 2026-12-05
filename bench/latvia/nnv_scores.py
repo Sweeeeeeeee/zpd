@@ -483,10 +483,49 @@ def compare_secondary(folder):
             "within_homework": {"full": primary["within_homework"], "circles": circles["within_homework"]}}
 
 
+def scan_booklets(folder, output):
+    """Izmēģina pārlūka viena palīgpunkta režīmu ar visiem astoņiem NNV uzdevumiem."""
+    from bench.latvia.live_levels import scan
+    from bench.measurement_cache import measurements, require_single_thread
+
+    require_single_thread()
+    protocol = json.loads((folder / "protocol.json").read_text())
+    records = []
+    inputs = {"protocol.json": sha256(folder / "protocol.json")}
+    for book in protocol["booklets"]:
+        number = book["homework"]
+        path = folder / f"homework{number}/inputs.json"
+        inputs[str(path.relative_to(folder))] = sha256(path)
+        cases = json.loads(path.read_text())["cases"]
+        if [case["item"] for case in cases] != book["items"]:
+            raise ValueError(f"{number}. mājasdarba ievades atšķiras no sākotnējā saraksta")
+        for case in cases:
+            problem = case["formalization"]
+            if hashlib.sha256(problem.encode()).hexdigest() != case["formalization_sha256"]:
+                raise ValueError(f"Mainīts {case['item']}. uzdevuma pieraksts")
+            records.append({"item": case["item"], "homework": number, "input": problem,
+                            "source_admissible_seed": case["seed"]})
+    sources = ("bench/latvia/nnv_scores.py", "bench/latvia/live_levels.py", "bench/latvia/scanner_records.py",
+               "bench/scanner_solver.py", "bench/scanner_certificate.py", "bench/scanner_replay.py",
+               "ddar/configs/domains/circles.json", "pipeline/configs/domains/circles.json",
+               "pipeline/solve.py", "pipeline/search.py", "pipeline/tools.py", "ddar/engine.py", "ddar/runner.py")
+    settings = {"policy": "one_point", "domain": "circles", "ar": True, "seed": 0,
+                "software": {"python": platform.python_version(), "newclid": version("newclid")},
+                "platform": platform.platform(), "logical_cpus": sorted(os.sched_getaffinity(0)),
+                "source_sha256": {file: sha256(ROOT / file) for file in sources}, "inputs_sha256": inputs}
+    with measurements(output, settings) as get:
+        for row in records:
+            problem = row["input"]
+            result = get(row["item"], problem, lambda: scan(problem))
+            row["result"] = result
+            print(row["item"], result["status"], result["trace_level"], flush=True)
+        write_json(output, {**settings, "records": records})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="command", required=True)
-    for command in ("scores", "prepare", "solve", "compare", "freeze-secondary", "compare-secondary"):
+    for command in ("scores", "prepare", "solve", "compare", "freeze-secondary", "compare-secondary", "scan"):
         cli = modes.add_parser(command)
         cli.add_argument("input", type=Path)
         cli.add_argument("output", type=Path)
@@ -513,6 +552,8 @@ def main():
         write_json(args.output, compare_study(args.input))
     elif args.command == "freeze-secondary":
         freeze_secondary(args.input, args.output)
+    elif args.command == "scan":
+        scan_booklets(args.input, args.output)
     else:
         write_json(args.output, compare_secondary(args.input))
 

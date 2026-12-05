@@ -1,0 +1,135 @@
+{
+  "scope": "Divas jaunas tehniskās ievades publiskās vietnes pārbaudei. Tās nepieder olimpiāžu pētījuma izlasei.",
+  "endpoint": "https://zpd.aniwe.me/api/scan",
+  "solver_source_sha256": "e7e858f580452d2ed7c37e8d24d471ef30b3eb32d7ffb63463c93aa94e3dfb2d",
+  "measurements": "client_elapsed_s ietver tīkla pieprasījumu, meklēšanu un neatkarīgo pārbaudi. wall_time un peak_memory_mb attiecas uz simboliskās meklēšanas procesu.",
+  "runs": [
+    {
+      "name": "Riņķa līnijas rādiusi",
+      "measured_at": "2026-12-05T18:14:05+00:00",
+      "request": {
+        "construction": "p q r = triangle p q r; t = circle t p q r ? cong t p t r",
+        "policy": "deduction",
+        "domain": "circle_radii",
+        "ar": "none"
+      },
+      "client_elapsed_s": 3.637,
+      "result": {
+        "status": "transcript",
+        "wall_time": 0.789,
+        "load_time": 0.106,
+        "cpu_time": 0.22,
+        "peak_memory_mb": 98.8,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong t p t r",
+          "steps": [
+            "p = (0, 0)   [triangle]",
+            "q = (1, 0)   [triangle]",
+            "r = (t1, t2)   [triangle]",
+            "t = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle p q r]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "p q r must be noncollinear for circle.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "r72",
+              "premise": "C0",
+              "conclusion": "RT = PT"
+            }
+          ],
+          "goal_reference": "[0]"
+        },
+        "independently_verified": true,
+        "within_easy_limits": true,
+        "limits": {
+          "time_s": 12,
+          "memory_mb": 240,
+          "cpu_s": 15,
+          "load_s": 20,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        },
+        "proof": "# Problem setup:\n\n## Points\n\n- P(0.4127, 0.5303)\n- Q(0.9202, 0.6639)\n- R(0.5468, 1.2823)\n- T(0.5902, 0.8866)\n\n## Assumptions:\n\n[C0] : T is the circumcenter of the circle ●PQR\n\n\n# Goals\n\nRT = PT : Proved [0]\n\n\n# Proof:\n\n000. | T is the circumcenter of the circle ●PQR [C0] =(r72 Disassembling a circle)> RT = PT [0]\n\n\n# Appendix: AR deductions:\n\nEnd of proof."
+      }
+    },
+    {
+      "name": "Viduspunkta nogriežņi",
+      "measured_at": "2026-12-05T18:14:19+00:00",
+      "request": {
+        "construction": "p q = segment p q; m = midpoint m p q ? cong m p m q",
+        "policy": "deduction",
+        "domain": "midpoints",
+        "ar": "none"
+      },
+      "client_elapsed_s": 2.233,
+      "result": {
+        "status": "transcript",
+        "wall_time": 0.878,
+        "load_time": 0.379,
+        "cpu_time": 0.28,
+        "peak_memory_mb": 98.4,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong m p m q",
+          "steps": [
+            "p = (0, 0)   [segment]",
+            "q = (1, 0)   [segment]",
+            "m = (1/2, 0)   [midpoint p q]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": []
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "r55",
+              "premise": "C0",
+              "conclusion": "MQ = MP"
+            }
+          ],
+          "goal_reference": "[0]"
+        },
+        "independently_verified": true,
+        "within_easy_limits": true,
+        "limits": {
+          "time_s": 12,
+          "memory_mb": 240,
+          "cpu_s": 15,
+          "load_s": 20,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        },
+        "proof": "# Problem setup:\n\n## Points\n\n- M(-0.3221, -0.7137)\n- P(0.2739, -0.4604)\n- Q(-0.9181, -0.9669)\n\n## Assumptions:\n\n[C0] : M is the midpoint of PQ\n\n\n# Goals\n\nMQ = MP : Proved [0]\n\n\n# Proof:\n\n000. | M is the midpoint of PQ [C0] =(r55 Properties of midpoint (cong))> MQ = MP [0]\n\n\n# Appendix: AR deductions:\n\nEnd of proof."
+      }
+    }
+  ]
+}

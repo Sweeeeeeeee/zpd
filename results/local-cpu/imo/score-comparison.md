@@ -1,26 +1,97 @@
-# IMO contestant scores and deduction within the same contest
+# Kā skenera vērtējumu salīdzināja ar olimpiādes dalībnieku punktiem
 
-Six editions had at least two distinct official problems among the 29 local IMO benchmark formalizations. Each of the six supplied two problems. Matching by year and official number gave 12 problems and 13 solver records. Students in each pair competed in the same edition under the same scoring scale. Every participant is included in each mean, including those who earned zero points on that problem.
+Pārbaudē izmantoja katru gadu, kuram vietējā IMO etalonkopā bija vismaz divi dažādi oficiālie uzdevumi. Iznāca seši pāri. Viena gada ietvaros abiem uzdevumiem bija vieni un tie paši dalībnieki, un katrā uzdevumā varēja iegūt septiņus punktus. Vidējā vērtībā ieskaitīja arī nulles. Augstāks vidējais šajā dalībnieku grupā nozīmē vieglāku uzdevumu. Grūtību var izteikt arī skalā no 0 līdz 100 ar formulu **100 × (1 − vidējie punkti / 7)**. Vērtība 0 atbilst gadījumam, kad visi ieguvuši pilnu punktu skaitu. [Oficiālo punktu kopsavilkums un avoti](official-paired-scores.json) · [Diagramma ar sešu pāru vidējiem vērtējumiem](imo_grutiba.pdf)
 
-| IMO | Contestants | First problem, mean and local outcome | Second problem, mean and local outcome | Official score tables |
+| IMO gads | Dalībnieki | Pirmais uzdevums un vidējie punkti | Otrais uzdevums un vidējie punkti | Kurā dotajā figūrā Yuclid ieguva izvedumu? |
 |---|---:|---|---|---|
-| 2004 | 486 | P1 · 4.60 · proved | P5 · 2.51 · proved | [Teams](https://www.imo-official.org/results/team/year/2004/) · [Contestants](https://www.imo-official.org/results/individual/year/2004/) |
-| 2008 | 535 | P1 · 4.98 · exhausted | P6 · 0.26 · exhausted | [Teams](https://www.imo-official.org/results/team/year/2008/) · [Contestants](https://www.imo-official.org/results/individual/year/2008/) |
-| 2010 | 516 | P2 · 2.58 · exhausted | P4 · 5.34 · proved | [Teams](https://www.imo-official.org/results/team/year/2010/) · [Contestants](https://www.imo-official.org/results/individual/year/2010/) |
-| 2012 | 547 | P1 · 5.63 · proved | P5 · 1.66 · exhausted | [Teams](https://www.imo-official.org/results/team/year/2012/) · [Contestants](https://www.imo-official.org/results/individual/year/2012/) |
-| 2015 | 577 | P3 · 0.65 · exhausted | P4 · 4.79 · proved | [Teams](https://www.imo-official.org/results/team/year/2015/) · [Contestants](https://www.imo-official.org/results/individual/year/2015/) |
-| 2019 | 621 | P2 · 2.40 · exhausted | P6 · 0.40 · exhausted | [Teams](https://www.imo-official.org/results/team/year/2019/) · [Contestants](https://www.imo-official.org/results/individual/year/2019/) |
+| [2004](https://www.imo-official.org/results/individual/year/2004/) | 486 | 1. uzd. · 4,60 | 5. uzd. · 2,51 | Abās |
+| [2008](https://www.imo-official.org/results/individual/year/2008/) | 535 | 1. uzd. · 4,98 | 6. uzd. · 0,26 | Nevienā |
+| [2010](https://www.imo-official.org/results/individual/year/2010/) | 516 | 2. uzd. · 2,58 | 4. uzd. · 5,34 | 4. uzdevumā |
+| [2012](https://www.imo-official.org/results/individual/year/2012/) | 547 | 1. uzd. · 5,63 | 5. uzd. · 1,66 | 1. uzdevumā |
+| [2015](https://www.imo-official.org/results/individual/year/2015/) | 577 | 3. uzd. · 0,65 | 4. uzd. · 4,79 | 4. uzdevumā |
+| [2019](https://www.imo-official.org/results/individual/year/2019/) | 621 | 2. uzd. · 2,40 | 6. uzd. · 0,40 | Nevienā |
 
-In 2010, 2012 and 2015 the baseline proved one problem and exhausted deduction on the other. Contestants earned a higher average on the proved problem in all three editions. In 2004 the baseline proved both problems, and in 2008 and 2019 it exhausted its rules on both. The 2008 pair spans 4.98 and 0.26 points while giving the same solver outcome. These results describe six pairs selected by benchmark coverage. Three pairs distinguish the solver outcomes. Different geometry topics and the choice of formalization can affect the comparison.
+### Pēc kā var spriest par grūtību?
 
-## Population and scoring
+| Pēc kā prognozēja vieglāko uzdevumu | Sakrita ar punktu secību | Pretēja secība | Paņēmiens neizšķīra |
+|---|---:|---:|---:|
+| Dedukcija dotajā figūrā ieguva izvedumu vienam uzdevumam | 3 | 0 | 3 |
+| Ja abiem bija izvedums, priekšroku deva īsākajam pēc likumu lietojumu skaita | 3 | 1 | 2 |
+| Mazāk sākuma punktu figūras pierakstā | 3 | 3 | 0 |
+| Agrāka vieta attiecīgās dienas trīs uzdevumu secībā | 6 | 0 | 0 |
 
-The [29 local formalizations](problems.txt) represent 27 distinct official year–problem combinations. The labels `2002_p2a` and `2002_p2b` map to one official item, and so do `2008_p1a` and `2008_p1b`. The 2002 edition has only one distinct available item, so it contributes no pair. Both local runs for 2008 P1 exhausted deduction. Missing 2000 P1 contributes no observation. The paired analysis uses the [local seed-0 Yuclid deduction records](ddar_only.jsonl) with a 60-second search limit and a 2,048 MiB memory budget. A proved entry means that deduction solved every available encoding of the item.
+Otrajā paņēmienā īsāks pierādījums mainīja tikai 2004. gada iznākumu. Dators pirmajam uzdevumam izmantoja 38 likumu lietojumus, piektajam — 21. Dalībnieki vairāk punktu ieguva tieši pirmajā. Arī 2008. gads parāda grūtību skalas robežu. Dators apstājās abos uzdevumos, bet skolēnu vidējie rezultāti atšķīrās gandrīz par pieciem punktiem. [Risinātāja ieraksti un likumu lietojumu skaits](ddar_only.jsonl)
 
-The [official aggregates](official-paired-scores.json) contain six problem totals per edition from the team table and independent eight-bin score counts from its individual table. On 22 November 2026 we checked all 593 team rows and 3,282 contestant rows across the six editions. For every row, the six problem scores summed to the official total. The item sums agreed across the two tables for all 36 year–problem cells. Every histogram sums to the participant count in the edition record. For example, 30 of 577 contestants earned full marks on 2015 P3 and 351 earned full marks on P4.
+Punktu skaitu var noteikt bez risinātāja. Saskaita visus ievadē definētos punktus, izlaižot aiz vertikālās svītras atzīmētās parauga palīgkonstrukcijas. Ja uzdevumam ir vairāki pieraksti, prognozi dod tikai tad, ja tie visi norāda uz vienu un to pašu secību. Sešos pāros punktu skaita prognoze trīs reizes sakrita ar dalībnieku rezultātiem un trīs reizes deva pretēju secību. Piemēram, 2004. gada pirmajam uzdevumam bija desmit sākuma punktu, piektajam — seši. Dalībniekiem vieglāks izrādījās pirmais. Punktu skaits ir jutīgs arī pret izvēlēto pierakstu. [Aprēķins un grupēšana pēc oficiālā uzdevuma](../../../bench/imo_student_scores.py)
 
-## Reproduce
+Pēdējam paņēmienam pietiek zināt uzdevuma numuru. Vienādu vietu ieņem 1. un 4., 2. un 5., kā arī 3. un 6. uzdevums. Šie seši pāri atlasīti pēc pieejamajiem pierakstiem. Pierādījuma garumu, sākuma punktu skaitu un uzdevuma vietu salīdzinājumam izvēlējās pēc arhīva mērījumu iegūšanas. Seši pareizi minējumi raksturo šo izlasi. Prognozes jauniem uzdevumiem jāpārbauda atsevišķi.
 
-Run `python -m bench.imo_student_scores` from the repository root. It joins the baseline by official problem ID, checks the eligible years and validates the team totals against the independently collected individual distributions.
+<a id="konstrukciju-dzilums"></a>
 
-To check the original tables, export the seven numeric columns (total, P1, P2, P3, P4, P5, P6) from both official tables for the selected year as whitespace-delimited text. Keep every data row, with no header. For example, run `python -m bench.imo_student_scores --check-tables 2015 team.tsv individual.tsv`. [Comparison and source-checking code](../../../bench/imo_student_scores.py)
+### Garākā konstrukciju ķēde līdz mērķim
+
+Papildu salīdzinājumā pārbaudījām pieņēmumu, ka uzdevums ir vieglāks, ja mērķī minētos punktus var uzbūvēt īsākā konstrukciju ķēdē. Sākuma punktiem, piemēram, brīva trijstūra virsotnēm, piešķir dziļumu 0. Katram pārējam punktam dziļums ir 1 plus lielākais no to jau definēto punktu dziļumiem, kurus izmanto tā būvēšanā. Ja viena konstrukcija definē vairākus punktus, tiem piešķir vienu dziļumu. Uzdevumam izmanto lielāko dziļumu starp mērķī minētajiem punktiem. Salīdzinājums nelasa skolēnu vērtējumus, risinājuma soļus vai ar vertikālo svītru atdalītās parauga palīgkonstrukcijas. Ja ir vairāki formalizācijas varianti, prognozi ieskaita tikai tad, ja tie dod vienu pāra secību. [Aprēķins](../../../bench/construction_depth.py)
+
+| IMO gads | Pirmais uzdevums un dziļums | Otrais uzdevums un dziļums | Kurā vidēji vairāk punktu? | Īsākās ķēdes minējums |
+|---|---|---|---|---|
+| 2004 | 1. uzd. · 5 | 5. uzd. · 3 | 1. uzd. | Kļūdains |
+| 2008 | 1. uzd. · 2 abos pierakstos | 6. uzd. · 7 | 1. uzd. | Sakrita |
+| 2010 | 2. uzd. · 3 | 4. uzd. · 4 | 4. uzd. | Kļūdains |
+| 2012 | 1. uzd. · 3 | 5. uzd. · 4 | 1. uzd. | Sakrita |
+| 2015 | 3. uzd. · 4 | 4. uzd. · 5 | 4. uzd. | Kļūdains |
+| 2019 | 2. uzd. · 4 | 6. uzd. · 6 | 2. uzd. | Sakrita |
+
+To pašu aprēķinu bez parametru pielāgošanas piemērojām diviem Latvijas Universitātes Neklātienes nodarbību vidusskolēniem mājasdarbiem par punkta pakāpi. Katrā lapā savā starpā salīdzinājām visus četrus uzdevumus. Punktu tabulā abām lapām bija vieni un tie paši 15 dalībnieki, katram uzdevumam augstākais iespējamais vērtējums bija septiņi punkti. [Pirmā mājasdarba ievades](../../latvia-audit/official-scores/nnv-2025-round5/homework1/inputs.json) · [Otrā mājasdarba ievades](../../latvia-audit/official-scores/nnv-2025-round5/homework2/inputs.json) · [Oficiālo punktu kopsavilkums](../../latvia-audit/official-scores/nnv-2025-round5/scores.json)
+
+| Mājasdarbs | Dziļumi uzdevumu secībā | Vidējie punkti no 7 | Pāri, kuros secība sakrita | Pretēji | Vienāds dziļums |
+|---|---|---|---:|---:|---:|
+| Pirmais | 3, 3, 5, 8 | 6,13 · 5,13 · 4,67 · 2,13 | 5 | 0 | 1 |
+| Otrais | 3, 5, 5, 6 | 5,60 · 3,73 · 2,53 · 1,67 | 5 | 0 | 1 |
+
+Mājasdarbos uzdevumi jau doti pieaugošā grūtības secībā. Izvēloties agrāko uzdevumu, punktu secība sakrita visos 12 pāros. Dalībnieki varēja izvēlēties, kurus risinājumus iesniegt, un bija jāiesniedz arī zīmējums. Katrā sešu pāru grupā atkārtojas tie paši četri uzdevumi. Rezultāts raksturo divus konkrētus mājasdarbus un izmantoto formalizāciju. To nevar apvienot ar IMO pāriem vienā vispārīgā precizitātes procentā. Eksperiments ir retrospektīvs, jo abu izlašu vērtējumi jau bija pieejami. Visas tabulas vērtības var pārrēķināt no repozitorija saknes ar komandu `python -m bench.construction_depth`. [NNV vērtēšanas un uzdevumu atlases kārtība](../../latvia-audit/official-scores/nnv-2025-round5/)
+
+### Kā iegūti skaitļi
+
+No 29 ievades pierakstiem ir 27 dažādi oficiālie uzdevumi. Pāru analīzē nonāca 12 uzdevumi ar 13 pierakstiem. Abas 2008. gada 1. uzdevuma versijas skaita vienreiz. Ja viena uzdevuma pierakstiem iznākumi atšķirtos, dedukcijas paņēmiens attiecīgo pāri atstātu neizšķirtu. Dedukcijai izmantoja Yuclid ar sākumvērtību 0, 60 sekunžu meklēšanu un 2 048 MiB atmiņas robežu. [Ievades saraksts](problems.txt) · [Risinātāja ieraksti](ddar_only.jsonl)
+
+Oficiālie avoti piedāvā gan dalībnieku, gan komandu tabulas. Arhīvā saglabāts dalībnieku sadalījums pa punktiem un komandu punktu kopsummas. Atkārtoti saskaitot 593 komandu rindas ar publicētiem skaitļiem, 2026. gada 5. decembrī visiem 36 gada un uzdevuma pāriem kopsummas sakrita ar saglabātajām. No visām 3 282 dalībnieku rindām šo sešu gadu oficiālajās tabulās vēlreiz saskaitīja, cik dalībnieku par katru uzdevumu ieguvuši 0, 1, …, 7 punktus. Visi 36 sadalījumi sakrita ar arhīvu. Visos sešos salīdzinājuma pāros uzdevumu ar augstāku vidējo vērtējumu arī vairāk dalībnieku atrisināja par visiem septiņiem punktiem. Piemēram, 2008. gadā pilnu vērtējumu pirmajā uzdevumā saņēma 321 no 535 dalībniekiem, sestajā — 12. [Kopsavilkums ar visām 12 oficiālajām saitēm](official-paired-scores.json)
+
+No repozitorija saknes komanda `python -m bench.imo_student_scores` izvada dalībnieku vidējos punktus, grūtības rādītājus un visu četru paņēmienu rezultātus. Ar opciju `--check-tables GADS KOMANDAS DALĪBNIEKI` var papildus pārbaudīt arhīvu pret abām eksportētām tabulām. Katrā rindā jābūt septiņiem ar atstarpēm atdalītiem skaitļiem — kopsummai un sešu uzdevumu punktiem. [Aprēķins](../../../bench/imo_student_scores.py)
+
+### Atkārtojums bez paraugā atzīmētajiem palīgpunktiem
+
+Lai pārliecinātos, ka priekšā pateiktās konstrukcijas neizskaidro Yuclid rezultātu, visus 13 pierakstus atkārtoti deva tam pašam dedukcijas dzinējam. Šoreiz pirms izsaukuma izņēma septiņos pierakstos aiz vertikālās svītras norādītos palīgpunktus. Mērķi, sākumvērtība 0, 60 sekunžu meklēšanas laiks un 2 048 MiB atmiņas robeža saglabājās. Piecos pierakstos dedukcija atrada izvedumu, astoņos tā izsmēla likumus. Visos 13 gadījumos sakrita iznākums un likumu lietojumu skaits. Šī pārbaude attiecas uz tieši atzīmētajiem palīgpunktiem. Joprojām iespējams, ka atšķirīgas sākuma figūras formalizācijas dod atšķirīgus rezultātus. [Atkārtojuma dati](deduction-clean.jsonl) · [Precīzās ievades](scanner.json)
+
+No repozitorija saknes zemākā komanda sagatavo ievades no saglabātā arhīva un palaiž atkārtojumu jaunā pagaidu mapē.
+
+```sh
+zpd_imo=$(mktemp -d)
+python - "$zpd_imo/ievades.txt" <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+from bench.dataset import without_reference_auxiliaries
+
+rows = json.loads(Path("results/local-cpu/imo/scanner.json").read_text())["records"]
+with open(sys.argv[1], "w") as out:
+    for row in rows:
+        print(row["id"], without_reference_auxiliaries(row["source_input"]), sep="\n", file=out)
+PYTHON
+PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python bench/sweep.py "$zpd_imo/ievades.txt" pipeline/configs/ddar_only.json "$zpd_imo/iznakumi.jsonl" --time 60
+```
+
+<a id="vietejais-skeneris"></a>
+
+### Atsevišķs pašreizējā skenera izmēģinājums
+
+Ar tiem pašiem 13 pierakstiem 2026. gada 5. decembrī pārbaudījām arī vietējo pārlūkā pieejamo risinātāju. Tam izmantojām pilno Newclid likumu kopu, ieslēgtu algebru, sākumvērtību 0 un viena palīgpunkta režīmu ar ne vairāk kā četriem priekšlikumiem. Ielādei un meklēšanai paredzētas katrai 15 sekundes, atmiņai 1 024 MiB. Katru pierakstu pārbaudījām vienreiz. Saglabājām oriģinālo pierakstu un tā ievades variantu ar precīzi to pašu mērķi. Septiņos pierakstos aiz vertikālās svītras bija dotas etalona palīgkonstrukcijas, kuras izlaidām. [Mēģinājumu pilnie ieraksti, izmantotie iestatījumi un kontrolsummas](scanner.json)
+
+Skeneris pieņēma 11 pierakstus. Visos vienpadsmit meklēšana sasniedza laika robežu. Divus pierakstus skeneris noraidīja vēl pirms meklēšanas. Vienam mērķī jāapstrādā sešu punktu atrašanās uz riņķa līnijas, otrā punktiem ir iepriekš norādītas koordinātas. I vai II līmeni nesaņēma neviens. Mērījums parāda rīka pašreizējo iespēju robežu konkrētajā datorā. Mainīti gan dzinējs, gan budžets, tāpēc salīdzinājumā ar arhīva Yuclid rezultātiem nevar nodalīt katras izmaiņas ietekmi. [Skenera ieejas un meklēšanas kods](../../../bench/scanner_solver.py)
+
+No repozitorija saknes projekta vidē var atkārtot mērījumu jaunā datnē. Vajadzīgs Newclid uzdevumu fails `third_party/Newclid/newclid/problems_datasets/imo.txt`. Ar `--dataset` var norādīt citu šī faila atrašanās vietu. [Pārbaudes programma](../../../bench/imo_scanner.py)
+
+```sh
+PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python -m bench.imo_scanner /tmp/imo-skeneris.json
+```

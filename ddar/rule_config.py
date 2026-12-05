@@ -13,7 +13,8 @@ Config file (JSON):
 * `enabled_rules` is a list of rule ids, or "default" (Newclid's 58 default
   rules) or "all" (all 87 rules ever defined in Newclid).
 * `disabled_rules` (optional) is removed from `enabled_rules` afterwards.
-* `ar` turns algebraic reasoning (angle and ratio chasing) on or off.
+* `ar` accepts true/false for both/neither table, or "angles"/"ratios"
+  to enable only the indicated algebraic deductor table.
 * `engine` is "python" (Newclid's DDARN, patched; honours every setting) or
   "yuclid" (Newclid's C++ engine; its rules are compiled in, so it only
   accepts the default rules with AR on).
@@ -32,16 +33,17 @@ from typing import Literal, Union
 from newclid.all_rules import ALL_RULES, DEFAULT_RULES
 from newclid.rule import Rule
 
+from ddar.domains import algebra_mode
+
 RuleSelection = Union[list[str], Literal["default", "all"]]
 
 RULES_BY_ID: dict[str, Rule] = {r.id: r for r in ALL_RULES}
 
 # Predicates the SymPy AR deductor reads and writes
 # (SympyARDeductor._table_for_predicate).
-AR_PREDICATES = {
-    "coll", "eqangle", "aconst", "para", "perp",  # angle table
-    "lconst", "rconst", "cong", "eqratio",  # ratio table
-}
+ANGLE_PREDICATES = {"coll", "eqangle", "aconst", "para", "perp"}
+RATIO_PREDICATES = {"lconst", "rconst", "cong", "eqratio"}
+AR_PREDICATES = ANGLE_PREDICATES | RATIO_PREDICATES
 
 # Checked numerically on the figure; no rule is needed to use them.
 NUMERICAL_PREDICATES = {
@@ -60,7 +62,11 @@ class DDARConfig:
     engine: Literal["python", "yuclid"] = "python"
     enabled_rules: RuleSelection = "default"
     disabled_rules: list[str] = field(default_factory=list)
-    ar: bool = True
+    ar: bool | Literal["angles", "ratios"] = True
+
+    def __post_init__(self):
+        mode = algebra_mode(self.ar)
+        self.ar = {"none": False, "all": True}.get(mode, mode)
 
     @classmethod
     def from_dict(cls, data: dict) -> DDARConfig:
@@ -79,6 +85,7 @@ class DDARConfig:
         return cls.from_dict(data)
 
     def validate(self) -> None:
+        algebra_mode(self.ar)
         if self.engine not in ("python", "yuclid"):
             raise ValueError(f"engine must be 'python' or 'yuclid', got {self.engine!r}")
         if isinstance(self.enabled_rules, str):
@@ -98,7 +105,7 @@ class DDARConfig:
             )
 
     def is_stock(self) -> bool:
-        return self.enabled_rules == "default" and not self.disabled_rules and self.ar
+        return self.enabled_rules == "default" and not self.disabled_rules and self.ar is True
 
     def rule_ids(self) -> list[str]:
         if self.enabled_rules == "default":
@@ -152,7 +159,9 @@ def coverage_warnings(config: DDARConfig) -> list[str]:
     enabled = config.rules()
     base = DDARConfig(enabled_rules=config.enabled_rules).rules()
     reference = sorted(set(base) | set(DEFAULT_RULES), key=lambda r: r.id)
-    ar = AR_PREDICATES if config.ar else set()
+    mode = algebra_mode(config.ar)
+    ar = {"all": AR_PREDICATES, "angles": ANGLE_PREDICATES,
+          "ratios": RATIO_PREDICATES, "none": set()}[mode]
 
     def consumers(rules: list[Rule], pred: str) -> list[str]:
         return [r.id for r in rules if pred in rule_predicates(r)[0]]

@@ -1,10 +1,10 @@
 \ExplSyntaxOn
 \msg_new:nnn { zpd-submission } { no-title-file }
-  { Copy~tituldati.example.tex~to~tituldati.local.tex~and~fill~in~the~title~details. }
+  { Nokopē~tituldati.example.tex~kā~tituldati.local.tex~un~aizpildi~titullapas~laukus. }
 \msg_new:nnn { zpd-submission } { blank-title-field }
-  { Fill~in~#1~in~tituldati.local.tex. }
+  { Aizpildi~lauku~#1~datnē~tituldati.local.tex. }
 \msg_new:nnn { zpd-submission } { invalid-year }
-  { Use~four~digits~for~ZpdYear~in~tituldati.local.tex. }
+  { Norādi~gadu~ar~četriem~cipariem~laukā~ZpdYear~datnē~tituldati.local.tex. }
 \cs_new_protected:Npn \ZpdMissingTitleFile
   {\msg_fatal:nn {zpd-submission} {no-title-file}}
 \ExplSyntaxOff
@@ -40,4 +40,4 @@
 \else
   \PassOptionsToClass{submission,nologo}{../template/zpd}
 \fi
-\input{template_preliminary.tex}
+\input{../darbs/zpd.tex}

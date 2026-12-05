@@ -20,7 +20,6 @@ predicate that has no such mapping (eqangle, aconst, ...) are rejected.
 
 from __future__ import annotations
 
-from ddar.rule_config import NUMERICAL_PREDICATES
 from pipeline.tools import ProofState, fresh_point_name
 
 
@@ -43,6 +42,7 @@ def _expand(pred: list[str]) -> list[list[str]]:
 def problem_to_model_text(state: ProofState) -> tuple[str, dict[str, str]]:
     """Model input for a DDAR-checked state, and the map model name -> problem name."""
     from newclid.jgex.formulation import JGEXFormulation
+    from ddar.rule_config import NUMERICAL_PREDICATES
 
     if state.builder is None:
         raise ValueError("run the DDAR tool on the state first")

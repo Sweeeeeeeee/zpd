@@ -1,0 +1,790 @@
+{
+  "policy": "one_point",
+  "domain": "circles",
+  "ar": true,
+  "seed": 0,
+  "software": {
+    "python": "3.12.1",
+    "newclid": "3.0.1"
+  },
+  "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
+  "logical_cpus": [
+    8
+  ],
+  "source_sha256": {
+    "bench/latvia/nnv_scores.py": "652c9bda86e938a852a3e2df9eacd7cd880c638763d350f24909e639596b3389",
+    "bench/latvia/live_levels.py": "40d7c5c204a392cd7e84eba22df418ed782e39c8075ae0136556302ee9f84b25",
+    "bench/latvia/scanner_records.py": "861f7c8bb44c50093148a202ca64be2cf44d875a1f655321926f2d0d3a0f2a25",
+    "bench/scanner_solver.py": "c13d2db4ccbc4ea67a8308d66805e84b7ab539b778d85e9c2367b1823b3a466a",
+    "bench/scanner_certificate.py": "4fec29c74b2227a9ee844e9751c5e1642570dede2824fc564570c8bd01591319",
+    "bench/scanner_replay.py": "79693e6fcbb55e12d89fbeba4fcd582d7b8df9bf6170273d3b539b903454b80b",
+    "ddar/configs/domains/circles.json": "be3c10e3677e5514faba62ac532473b3a9dfb906e6a13b1a3ea23d8c2abaec39",
+    "pipeline/configs/domains/circles.json": "4a2c5c6eee9ce7cfac40c3d011dd9294cf4f9df1be34b5ddd2b9fb47eba3252e",
+    "pipeline/solve.py": "cf13c8a8d6f5c5d48351f6397752a4dbd6fe25c55258f8b9aefee6cec7919eda",
+    "pipeline/search.py": "4dbbad9e1dd82b78019726426b41cf5a593d335fbd0d2550341303670abfb746",
+    "pipeline/tools.py": "13d5aca462e74990585e1cc7bdf6b559e8dee6e9c3ba9406df40c88cc205f8a7",
+    "ddar/engine.py": "44a31f87d0e80f36b552f4a869e9f01c2d45400411c51cfe01ed2fc22d4be7d9",
+    "ddar/runner.py": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988"
+  },
+  "inputs_sha256": {
+    "protocol.json": "fb477793c78932f9a300a269154bfd503c8af3ca61202eca41bf12a309ccc305",
+    "homework1/inputs.json": "13d305606bbe2c41f8511f11239057298f48273fbc965d5a80fff87d1d87e1ea",
+    "homework2/inputs.json": "b64fe86730057ff32c4c8ba01f2c14f7934ae32e3964a55200380781a0a2f754"
+  },
+  "records": [
+    {
+      "item": 1,
+      "homework": 1,
+      "input": "a b c = triangle a b c; d = angle_bisector d b a c, on_line d b c; o = circle o a d b; e = intersection_lc e c o a; w = circle w a d c; f = intersection_lc f b w a ? cong c e b f",
+      "source_admissible_seed": 0,
+      "result": {
+        "input": "a b c = triangle a b c; d = angle_bisector d b a c, on_line d b c; o = circle o a d b; e = intersection_lc e c o a; w = circle w a d c; f = intersection_lc f b w a ? cong c e b f",
+        "goal": "cong c e b f",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.7681033076465721,
+            0.9157596881356557
+          ],
+          [
+            "e",
+            0.4756907541139541,
+            0.8836655667968919
+          ],
+          [
+            "f",
+            0.5286228334315421,
+            0.5608546323961551
+          ],
+          [
+            "o",
+            0.6470195564713965,
+            0.6708189375050846
+          ],
+          [
+            "w",
+            0.3705517152716578,
+            0.925766859770977
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 19.088,
+        "load_time": 4.004,
+        "cpu_time": 18.74,
+        "peak_memory_mb": 207.8,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "item": 2,
+      "homework": 1,
+      "input": "a b c = triangle a b c; i = incenter i a b c; m = on_tline m i a i, on_line m b c; d = foot d i a m ? cyclic a b c d",
+      "source_admissible_seed": 0,
+      "result": {
+        "input": "a b c = triangle a b c; i = incenter i a b c; m = on_tline m i a i, on_line m b c; d = foot d i a m ? cyclic a b c d",
+        "goal": "cyclic a b c d",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.5617387969525969,
+            0.48955953074103764
+          ],
+          [
+            "i",
+            0.6404330074951342,
+            0.7773128557218625
+          ],
+          [
+            "m",
+            1.1172057416009602,
+            0.337651528654559
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 18.475,
+        "load_time": 3.385,
+        "cpu_time": 18.15,
+        "peak_memory_mb": 188.0,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "item": 3,
+      "homework": 1,
+      "input": "a b c = triangle a b c; m = midpoint m b c; o = on_tline o m b c, on_bline o a m; d = intersection_lc d b o a; e = intersection_lc e c o a; x = midpoint x b e; y = midpoint y c d; w = circle w m x y ? coll m o w",
+      "source_admissible_seed": 0,
+      "result": {
+        "input": "a b c = triangle a b c; m = midpoint m b c; o = on_tline o m b c, on_bline o a m; d = intersection_lc d b o a; e = intersection_lc e c o a; x = midpoint x b e; y = midpoint y c d; w = circle w m x y ? coll m o w",
+        "goal": "coll m o w",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "d",
+            0.6798137647728283,
+            0.6006612050108999
+          ],
+          [
+            "e",
+            0.5167980023431633,
+            1.1141475387475237
+          ],
+          [
+            "m",
+            0.7334749856507401,
+            0.9731036466642997
+          ],
+          [
+            "o",
+            0.47933094441593316,
+            0.8196335703212989
+          ],
+          [
+            "w",
+            0.6780355232082769,
+            0.939625393575537
+          ],
+          [
+            "x",
+            0.7184829085508858,
+            0.889045393133356
+          ],
+          [
+            "y",
+            0.61329796065785,
+            0.9414626254101556
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 18.383,
+        "load_time": 3.308,
+        "cpu_time": 18.11,
+        "peak_memory_mb": 198.4,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "item": 4,
+      "homework": 1,
+      "input": "a b c = triangle a b c; m = midpoint m b c; o = circle o a b c; k = on_bline k b c, on_circle k o a; l = intersection_lc l m o k; w = on_bline w l m; p = on_line p a k, on_circle p w l; q = intersection_lc q a w p; v = circle v k m q; r = intersection_lc r l v q ? cyclic b p c r",
+      "source_admissible_seed": 2,
+      "result": {
+        "input": "a b c = triangle a b c; m = midpoint m b c; o = circle o a b c; k = on_bline k b c, on_circle k o a; l = intersection_lc l m o k; w = on_bline w l m; p = on_line p a k, on_circle p w l; q = intersection_lc q a w p; v = circle v k m q; r = intersection_lc r l v q ? cyclic b p c r",
+        "goal": "cyclic b p c r",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.27158951449639,
+            0.6954526115489861
+          ],
+          [
+            "b",
+            0.6569367947763571,
+            1.109022345183759
+          ],
+          [
+            "c",
+            -0.8035548885929672,
+            0.991897527971676
+          ],
+          [
+            "k",
+            -0.19041436632994177,
+            2.5107084916206217
+          ],
+          [
+            "l",
+            -0.044022967346087336,
+            0.6852762235336924
+          ],
+          [
+            "m",
+            -0.07330904690830503,
+            1.0504599365777176
+          ],
+          [
+            "o",
+            -0.11721866683801456,
+            1.597992357577157
+          ],
+          [
+            "p",
+            -0.2403648042678175,
+            1.3937062042584938
+          ],
+          [
+            "q",
+            -0.2976008988367673,
+            0.11378051806718767
+          ],
+          [
+            "r",
+            -0.4792310261285337,
+            -0.2955644005555678
+          ],
+          [
+            "v",
+            -3.9213134360022224,
+            1.4766873510139376
+          ],
+          [
+            "w",
+            -1.0475860779671202,
+            0.7885611700243684
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.731,
+        "load_time": 2.651,
+        "cpu_time": 17.45,
+        "peak_memory_mb": 189.4,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "item": 5,
+      "homework": 2,
+      "input": "a b c d = isquare a b c d; s = midpoint s a c; u = on_bline u a c; v = on_bline v b d; p = on_circle p u a, on_circle p v b; q = intersection_cc q u v p ? coll s p q",
+      "source_admissible_seed": 0,
+      "result": {
+        "input": "a b c d = isquare a b c d; s = midpoint s a c; u = on_bline u a c; v = on_bline v b d; p = on_circle p u a, on_circle p v b; q = intersection_cc q u v p ? coll s p q",
+        "goal": "coll s p q",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.9660863599588037,
+            -0.3290452017100304
+          ],
+          [
+            "b",
+            -1.555952479360522,
+            -1.0149781367741348
+          ],
+          [
+            "c",
+            -0.8700195442964176,
+            -1.6048442561758534
+          ],
+          [
+            "d",
+            -0.2801534248946992,
+            -0.9189113211117488
+          ],
+          [
+            "p",
+            -0.31299978831593495,
+            -0.3140819074419769
+          ],
+          [
+            "q",
+            -1.2305553900879254,
+            -1.3041402607990529
+          ],
+          [
+            "s",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "u",
+            -0.6252614566210637,
+            -0.9448977251237402
+          ],
+          [
+            "v",
+            -0.9418029577338396,
+            -0.6515368069975436
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.976,
+        "load_time": 2.875,
+        "cpu_time": 17.7,
+        "peak_memory_mb": 203.8,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "item": 6,
+      "homework": 2,
+      "input": "a b c = triangle a b c; m = midpoint m b c; n = midpoint n a m; u = on_tline u a a c, on_bline u a n; p = intersection_lc p b u a; v = circle v b p m ? perp v m a m",
+      "source_admissible_seed": 1,
+      "result": {
+        "input": "a b c = triangle a b c; m = midpoint m b c; n = midpoint n a m; u = on_tline u a a c, on_bline u a n; p = intersection_lc p b u a; v = circle v b p m ? perp v m a m",
+        "goal": "perp v m a m",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "m",
+            0.7334749856507401,
+            0.9731036466642997
+          ],
+          [
+            "n",
+            0.5730732247754473,
+            0.7517149085010153
+          ],
+          [
+            "p",
+            0.9635836381833581,
+            0.6753740596218337
+          ],
+          [
+            "u",
+            0.7217351909465642,
+            0.4752035972409395
+          ],
+          [
+            "v",
+            0.8922750476059831,
+            0.858048970550017
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.916,
+        "load_time": 2.854,
+        "cpu_time": 17.65,
+        "peak_memory_mb": 194.0,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "item": 7,
+      "homework": 2,
+      "input": "o = free o; b = free b; c = on_circle c o b; a = on_tline a b o b, on_tline a c o c; k = between_bound k a b; l = between_bound l a c; p = on_line p k l, on_circle p o b; q = intersection_lc q k o p; s = on_line s b c, on_pline s k a c; t = on_line t b c, on_pline t l a b ? cyclic p q s t",
+      "source_admissible_seed": 1,
+      "result": {
+        "input": "o = free o; b = free b; c = on_circle c o b; a = on_tline a b o b, on_tline a c o c; k = between_bound k a b; l = between_bound l a c; p = on_line p k l, on_circle p o b; q = intersection_lc q k o p; s = on_line s b c, on_pline s k a c; t = on_line t b c, on_pline t l a b ? cyclic p q s t",
+        "goal": "cyclic p q s t",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            -0.027152782995618414,
+            0.45133996831514156
+          ],
+          [
+            "b",
+            0.4429766803881634,
+            0.050708644951451776
+          ],
+          [
+            "c",
+            -0.6011098316907122,
+            0.22308468172821083
+          ],
+          [
+            "k",
+            0.20125273354483766,
+            0.25669910556948883
+          ],
+          [
+            "l",
+            -0.5376805952487611,
+            0.24830966777022215
+          ],
+          [
+            "o",
+            -0.22215715204179243,
+            -0.7298069899551776
+          ],
+          [
+            "p",
+            0.06332589544344842,
+            0.25513316100587
+          ],
+          [
+            "q",
+            -0.5299286533235946,
+            0.2483976790048909
+          ],
+          [
+            "s",
+            -0.09385568644344057,
+            0.1393383080467724
+          ],
+          [
+            "t",
+            -0.48572557011387696,
+            0.2040350325976748
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.759,
+        "load_time": 2.679,
+        "cpu_time": 17.5,
+        "peak_memory_mb": 191.4,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    },
+    {
+      "item": 8,
+      "homework": 2,
+      "input": "a b c = triangle a b c; f = midpoint f b c; u = on_tline u f b c, on_bline u a f; m = intersection_lc m b u a; n = intersection_lc n c u a; x = on_line x c m, on_line x b n; v = circle v b m x; w = circle w c n x; p = intersection_cc p v w x ? coll a f p",
+      "source_admissible_seed": 0,
+      "result": {
+        "input": "a b c = triangle a b c; f = midpoint f b c; u = on_tline u f b c, on_bline u a f; m = intersection_lc m b u a; n = intersection_lc n c u a; x = on_line x c m, on_line x b n; v = circle v b m x; w = circle w c n x; p = intersection_cc p v w x ? coll a f p",
+        "goal": "coll a f p",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "f",
+            0.7334749856507401,
+            0.9731036466642997
+          ],
+          [
+            "m",
+            0.6798137647728283,
+            0.6006612050108999
+          ],
+          [
+            "n",
+            0.5167980023431633,
+            1.1141475387475237
+          ],
+          [
+            "p",
+            0.8034556734098924,
+            1.069691963863898
+          ],
+          [
+            "u",
+            0.47933094441593316,
+            0.8196335703212989
+          ],
+          [
+            "v",
+            0.7469452328847025,
+            0.8337766718541434
+          ],
+          [
+            "w",
+            0.6727121069964285,
+            1.1730718665376625
+          ],
+          [
+            "x",
+            0.5970832609253899,
+            1.0245405160512684
+          ]
+        ],
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 17.711,
+        "load_time": 2.622,
+        "cpu_time": 17.45,
+        "peak_memory_mb": 201.1,
+        "rule_set": "circles",
+        "ar": true,
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        }
+      }
+    }
+  ]
+}

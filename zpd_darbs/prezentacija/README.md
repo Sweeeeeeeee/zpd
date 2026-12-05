@@ -1,56 +1,67 @@
-# Vieglu ģeometrijas risinājumu skeneris
+# Aizstāvēšana ar skenera demonstrāciju
 
-[Astoņu slaidu prezentācija (PDF)](prezentacija.pdf) ir paredzēta septiņu minūšu mutiskam ziņojumam. Zemāk dotais runas plāns aizņem aptuveni 6 minūtes un 20 sekundes, ieskaitot pauzes pie zīmējumiem. Laiks ir mēģinājuma mērķis. Valsts posma stenda ziņojumam vadlīnijās aprakstīts atsevišķs formāts. [ZPD vadlīnijas, 18.–20. lpp.](../vadlinijas/vadlinijas_zpd_2026_2027.pdf)
+[Prezentācija pārlūkā](../../docs/results/prezentacija/index.html) · [Rediģējamie slaidi](prezentacija.pptx) · [Slaidu PDF](prezentacija.pdf) · [Nākamā posma melnraksts](../melnraksti/prezentacija.pptx)
 
-## Runas piezīmes
+Pārlūka prezentācijā ar bulttaustiņiem pāršķir sešus slaidus. Trešajā slaidā atveras pats skeneris. Poga **Ekrānattēls** ieslēdz statisko skatu ar tēmu nosaukumiem. Slaidu bultas zem skenera paliek pieejamas arī pēc atlases maiņas. Ceturtajā var izcelt dažādu paņēmienu vietas saglabātā risinājuma soļu secībā. Bez interneta var lietot lokālo prezentāciju kopā ar tai blakus esošo skenera lapu vai parādīt ekrānattēlus PowerPoint failā.
 
-### 1. Jautājums · 0:00–0:35
+**Mēģinājums publiskajā vietnē ilga 4 minūtes un 18 sekundes.** Uz klēpjdatora izmēra ekrāna latviešu sintētiskā balss nolasīja rediģējamo slaidu 417 vārdu runas paraugu (eSpeak NG, ātruma iestatījums 145). Trešajā slaidā pārslēdza algebru, atvēra izvēlēto uzdevumu un parādīja tajā lietotos paņēmienus. Ceturtajā slaidā izcēla pamata leņķu un algebras soļus. Zemāk pie slaidiem dots šā mēģinājuma laiks. Atsevišķā tempa pārbaudē ar iestatījumiem 135 un 155 un ieplānotajām pauzēm kopējais ilgums bija no 4:06 līdz 4:40. Autora paša runas temps jāpārbauda mēģinājumā.
 
-Kad skolēns iestrēgst ģeometrijas uzdevumā, viņam mēdz ieteikt novilkt vēl vienu taisni vai atzīmēt kādu viduspunktu. Kā varam pārbaudīt, vai tāds palīgpunkts tiešām vajadzīgs? Izveidoju skeneri, kas mēģina iegūt pierādījumu no dotajiem punktiem. Ja tas apstājas, var ieslēgt palīgpunktu meklēšanu un izmērīt, ko tā dod. Vārdu «viegls» darbā lietoju attiecībā uz konkrētu risinātāju, tā likumiem un atvēlēto laiku.
+Teksta redakcijā un maketēšanā izmantots OpenAI Codex (05.12.2026.). Runā paskaidrots projekta ietvaros paveiktais. Autors personīgā ieguldījuma aprakstu precizē saviem vārdiem.
 
-### 2. Ko mēra skeneris · 0:35–1:20
+## 1. Vieglu ģeometrijas risinājumu skeneris (0:00–0:37)
 
-No 80 Latvijas olimpiāžu kandidātiem eksperimentā iekļāvu 65 ar pieņemtu formalizāciju. Teksta vietā risinātājs saņem punktu konstrukciju, dotās sakarības un pierādāmo apgalvojumu. Vispirms tas piemēro ģeometrijas likumus. Algebriskā spriešana papildus ļauj apvienot vienādojumus, piemēram, par leņķiem vai nogriežņu attiecībām. Ja mērķi vēl nevar secināt, divām no trim stratēģijām ir atļauts meklēt vienu jaunu punktu. Katrā mēģinājumā pēc datu ielādes meklēšanai dotas 60 sekundes.
+_Sāc ar skenera mērķi. Titullapā parādās RTU IZV veidnes fotogrāfija._
 
-### 3. Tie paši 65 uzdevumi · 1:20–2:05
+Šis ir skeneris, ar kuru var pārmeklēt olimpiāžu uzdevumu krājumu pēc tā, kā uzdevumus var risināt. Darba mērķis bija atrast izvēlētai ģeometrijas tēmai piemērotus risinājumus un parādīt, kā tie iegūti. Uzdevuma tekstā var būt minēta riņķa līnija, lai gan atrastais ceļš balstās uz trijstūru līdzību. Tāpēc ar atslēgvārdu uzdevuma nosaukumā vien nepietiek. Ja skolotājs gatavo stundu, viņš var apskatīt paņēmienus, ar kuriem programma tikusi līdz atbildei.
 
-Katrā šūnā risināja tos pašus 65 uzdevumus ar ieslēgtu algebrisko spriešanu. Ar pilno likumu kopu visas stratēģijas pierādīja tos pašus 20 uzdevumus. Bez līdzības likumiem ar dedukciju izdevās pierādīt 15, ar abām pārējām stratēģijām – 14. Palīgpunkti palīdzēja riņķa līniju likumu kopā. Heiristika atrada trijstūra apvilktās riņķa līnijas centru, bet modelis citā uzdevumā piedāvāja nogriežņa viduspunktu. Abi punkti ļāva pabeigt pierādījumu. Visās 18 konfigurācijās kopā sākotnējais risinātājs izdrukāja pierādījumu 21 ierakstam. Vienā no tiem leņķa konstrukcija pieļāva arī zīmējumu, kurā abi mērķi ir aplami. Ar izslēgtu algebrisko spriešanu pierādījumu nebija. [Pilnā salīdzinājuma dati](../../results/latvia-domains/completed/)
+[Projekta sākotnējais mērķis](../../docs/apraksts.md) · [RTU IZV zilās veidnes un fotogrāfijas autorība](../vadlinijas/IZV%20stila%20prezent%C4%81cijas/IZV%20stila%20prezent%C4%81cijas/Credit.txt)
 
-### 4. Olimpiādes uzdevums · 2:05–2:40
+## 2. Kas projektā izveidots? (0:37–1:15)
 
-*Parādi punktus A, D un B, tad mediānu BE.* Punkts D sadala malu divu pret vienu attiecībā. Punkts E ir otras malas viduspunkts, tāpēc BE ir mediāna. Tā krustojas ar CD punktā F. Uzdevums ir pierādīt, ka arī F ir viduspunkts, šoreiz nogrieznim BE. Zīmējums palīdz ieraudzīt sakarību. Lai tā būtu patiesa katrā šādā trijstūrī, vajadzīgs pamatojums. [Oficiālais uzdevums un atrisinājumi, 1. lpp.](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/2020-2030/VOL_75_uzd_ATR_9_12_klase.pdf#page=1)
+_Norādi uz vietnes skatu, nosaucot katras darba daļas rezultātu._
 
-### 5. Divas viduslīnijas · 2:40–3:40
+Projektā vispirms vajadzēja vienoties, ko saukt par vieglu risinājumu. Ja ar izvēlētajām teorēmām skeneris atrod soļus jau sākuma figūrā, tam piešķir pirmo līmeni. Ja palīdz viena jauna punkta ieviešana, ceļš var iegūt otro līmeni. Ja soļus neizdodas iegūt, līmenis paliek nenoteikts. Praktiskajā daļā tapa skeneris un modelis, kas ierosina palīgpunktus. Vietnē var apskatīt arī to, kā viena ceļa gaitā mainās figūra un kuri paņēmieni tiek lietoti atkārtoti.
 
-*Norādi uz T un trim vienādi atzīmētajiem posmiem.* Ņemsim T par AD viduspunktu. Tad AT, TD un DB ir vienādi, tāpēc D ir BT viduspunkts. Tagad skatāmies uz trijstūri ADC. Tā malu viduspunkti T un E nosaka viduslīniju, tātad TE ir paralēla CD. Pārejam uz iekrāsoto trijstūri BTE. Caur malas BT viduspunktu D iet taisne, kas paralēla TE. Tā otras malas vidū satiek BE, un šis krustpunkts ir F. Tātad BF ir vienāds ar FE. Formalizācijā T jau bija dots. Sākotnējam dzinējam radās kļūda, bet pēc labojuma dedukcija ieguva pierādījumu. Šis piemērs ir no atsevišķās atkārtotās pārbaudes. [Formalizācija un atkārtotais pierādījums](../../results/latvia-domains/#recovered-grade-9-proof)
+[Skalas noteikšanas metode](../../bench/latvia/scanner_records.py) · [Darba vietne](../../docs/results/index.html#atlase)
 
-### 6. Piedāvāt punktu un pabeigt pierādījumu · 3:40–4:35
+## 3. Uzdevumu atlase pēc tēmas (1:15–2:05)
 
-Kreisajā pusē vērtēta modeļa prognoze 200 atliktos piemēros. 143 gadījumos atsauces palīgpunkts bija starp četriem piedāvājumiem. Pirmais piedāvājums sakrita 113 gadījumos. Labajā pusē pārbaudīju citu prasmi: vai ar piedāvāto konstrukciju risinātājs tiek līdz mērķim. Izmantoju divus uzdevumu krājumus un katrā atlasīju uzdevumus, kuros ar dedukciju vien nepietika. No 26 JGEX uzdevumiem modeļa konfigurācija pierādīja sešus, bet no 14 starptautiskās olimpiādes uzdevumiem – nevienu. Šajās pārbaudēs izmantots mazā modeļa pēdējais kontrolpunkts pēc 20 000 apmācības soļiem. [Prognozes un pierādījumi](../../results/local-cpu/)
+_Trešajā slaidā parādi izvēlēto tēmu un atlasīto ierakstu. Lai pāršķirtu slaidu pēc darbošanās skenerī, spied apakšējo bultu. Rezerves slaidos parādi ekrānattēlu._
 
-### 7. Vai pierādījumu var izsekot · 4:35–5:25
+Atveru skenera atlasi. Izvēlos leņķu metodi riņķa līnijā. Skeneris pārskata krājumā jau saglabātos risinājumus un atlasa tos, kuru izdrukātajos soļos pietiek ar izvēlētajiem likumiem un atļauto algebru. Piemēram, var atļaut leņķu algebru un izslēgt garumu attiecību algebru. Citā stundā varētu atlasīt trijstūra viduslīniju vai līdzību pēc leņķiem. Varu arī meklēt plašāk un atrast risinājumus, kuros izvēlētā teorēma izmantota līdzās citiem paņēmieniem.
 
-Sākotnējā eksperimenta un kļūdas labojuma 139 sekmīgajos mēģinājumos bija 27 atšķirīgas pierādījumu izdrukas. Tajās saskaitīju 318 algebrisko soļu lietojumus. No tiem 99 pamatošanai pietika ar pašā solī norādītajiem vienādojumiem. Vēl 201 gadījumā pamatojumu deva agrāki fakti vai konstrukcijas ģeometrija. Atlikušie 18 lietojumi atkārto trīs dažādus apgalvojumus divos uzdevumos. Katram ir precīzs pretpiemērs citā novietojumā, ko formalizācija pieļauj. Vienā uzdevumā tad ir aplams arī gala secinājums. [Visu soļu pārbaude](../../results/latvia-domains/printed-ar-audit/) · [Precīzie pretpiemēri](../../results/latvia-domains/paired-ar/context-followup/construction-audit/)
+[Teorēmu kopas un algebras režīmi](../../docs/domains.md) · [Uzdevumu kolekcijas avoti](../../results/latvia-domains/completed/)
 
-### 8. Ko var secināt par grūtību · 5:25–6:20
+## 4. Kas atkārtojas risinājumā? (2:05–2:42)
 
-Vai pēc risinātāja iznākuma varam spriest, cik grūti bija skolēniem? Salīdzināju visus sešus starptautiskās olimpiādes gadus, kam vietējā uzdevumu kopā bija divi atšķirīgi uzdevumi. Vienā gadā abus risināja viena dalībnieku grupa. Piemēram, 2015. gadā par trešo uzdevumu dalībnieki ieguva vidēji 0,65 punktus no septiņiem, bet par ceturto – 4,79. Dedukcija pierādīja ceturtā uzdevuma formalizāciju. Trijos no sešiem pāriem risinātājs pierādīja tieši vienu uzdevumu, un katrreiz tam bija augstāks arī dalībnieku vidējais vērtējums. Pārējos trijos pāros risinātāja iznākumi sakrita. Šie dati parāda gan gadījumus, kuros rezultāti saskan, gan nelielās izlases robežas. [Visi seši pāri un to avoti](../../results/local-cpu/imo/score-comparison.md)
+_Klikšķini «Vienādi pamata leņķi», tad «Leņķu algebra». Rezerves slaidā norādi uz krāsainajiem posmiem._
 
-## Iespējamie jautājumi
+No atlases atveru vienu saglabātu risinājumu. Kā es saprotu, vai tas noderēs stundai? Katrs taisnstūris šeit atbilst vienam tā solim. Vispirms izceļu vietas, kur izmantota rādiusu vienādība. Pārslēdzot uz vienādajiem pamata leņķiem, redzams, ka šie paņēmieni pamīšus atkārtojas. Tālāk leņķu sakarības savieno ar algebru. Tas dod vairāk informācijas nekā soļu skaits vien. Daudzi soļi var būt vienas jau pazīstamas idejas atkārtojums.
 
-- **Kāpēc 1170 mēģinājumi un 65 uzdevumi?** Katram uzdevumam pārbaudīja trīs likumu kopas, divus algebriskās spriešanas režīmus un trīs meklēšanas stratēģijas. Tas dod 65 × 3 × 2 × 3. Atsevišķi atkārtoja 190 mēģinājumus, kuros sākotnējam dzinējam radās kļūda. Labotais dzinējs trīs konfigurācijās pierādīja vienu un to pašu jaunu uzdevumu. Abās versijās kopā izdruka iegūta 22 ierakstiem. Izslēdzot ierakstu ar precīzu leņķa pretpiemēru, paliek 21 no 64 ierakstiem.
-- **Ko nozīmē nulle?** Šajos uzdevumos ar dotajiem punktiem, noteikumiem, dziļumu un laiku nevienā mēģinājumā pierādījums netika atrasts. Citi pierādīšanas paņēmieni un ilgāks meklēšanas laiks jāpārbauda atsevišķi.
-- **Vai ir arī Latvijas skolēnu vērtējumi?** Diviem 2015./16. gada 9. klases uzdevumiem tie ir zināmi. Valsts olimpiādē vidējais bija 3,92 no desmit un risinātājs ieguva pierādījumu. Atklātajā olimpiādē vidējais bija 5,69, bet labotajam risinātājam beidzās laiks. Šīm sacensībām bija atšķirīgas dalībnieku grupas. [Avoti un mērījumi](../../results/latvia-audit/#official-item-scores-for-two-grade-9-problems)
-- **Kurš atrada T?** Tas bija ietverts formalizācijas sākotnējā konstrukcijā. Mediānas galapunkts slaidā nosaukts par E un palīgpunkts par T, lai zīmējumu varētu lasīt kopā ar olimpiādes tekstu. Oficiālā pirmā risinājuma autori izvēlas citu palīgpunktu – nogriežņa CD viduspunktu G.
-- **Kur modelis deva papildu pierādījumu?** Riņķa līniju likumu kopā tikai kombinētā stratēģija pierādīja 1999./2000. gada skolas olimpiādes 10. klases 4. uzdevumu. Modelis `mid` piedāvāja nogriežņa AB viduspunktu. Ievadot šo punktu sākumā, dedukcija viena pati atkārtoja to pašu pierādījumu. Ar pilno likumu kopu uzdevumu varēja pierādīt jau no sākotnējiem punktiem. Sestajā slaidā vērtēts cits modelis – `small`. [Abu palīgpunktu pārbaudes](../../results/latvia-domains/circle-replays.json)
-- **Kā pārbaudīta formalizācija?** Katrā no 65 uzdevumiem mēģināja uzbūvēt 64 zīmējumus ar jaunām nejaušības sēklām. Visos 3 940 sekmīgi uzbūvētajos zīmējumos mērķis izpildījās. Vēl 220 gadījumos konstrukciju neizdevās uzbūvēt. Vēlāk vienā pieņemtajā formalizācijā, būvējot figūru bez mērķa pārbaudes, ieguva arī pretpiemēru. Divi MI recenzenti katrs pārbaudīja sešus iepriekš atlasītus pierakstus. Četros gadījumos konstatēja atšķirības starp avota nosacījumiem un pieļautajām figūrām. Cilvēku vērtējumi netika iegūti. [Recenzentu lēmumi](../../results/latvia-audit/delegated-review/) [Pārbaudes un atlases apraksts](../../results/latvia-audit/)
+[Rādiusu uzdevuma sākotnējā izdruka](../../results/latvia-domains/completed/circles-combined.jsonl) · [Atkārtotie meklējumi no sākotnējās ievades](../../results/scanner-live/paligpunktu-atkartojums.json)
 
-- **Kas notika, kad pārbaudīja vairāk palīgpunktu?** Atsevišķajā Yuclid pētījumā dedukcija 13 uzdevumiem bija izsmēlusi savus likumus. Pārbaudot visus 603 atšķirīgos viduspunktu kandidātus, atrada 16 pietiekamus viduspunktus septiņiem uzdevumiem. Tikai vienā no septiņiem uzdevumiem pietiekams viduspunkts bija starp pirmajiem četriem piedāvājumiem. [Visu 13 uzdevumu rezultāti](../../results/latvia-domains/yuclid-midpoint-sweep/)
+## 5. Ko dara palīgpunktu modelis? (2:42–3:26)
 
-## Būvēšana
+_Vispirms parādi modeļa priekšlikumu, tad risinātāja lomu. Pusstundas mērījums attiecas vienīgi uz mini apmācības atkārtojumu._
 
-No repozitorija saknes palaid `make -C zpd_darbs PY="$(command -v python)" presentation` pēc projekta Python vides aktivizēšanas. Komanda atjauno [skaitliskos datus](dati.tex) no saglabātajiem mērījumiem un kompilē [rediģējamo avotu](prezentacija.tex) ar LuaLaTeX. Trijstūra [vektoru zīmējuma avots](../figures/median-diagram.tex) ir kopīgs slaidiem un darba pielikumam. Vajadzīgs fonts Liberation Sans. [TeX konteinera instrukcija](../README.md#build)
+Kā toreiz izdevās atrast šo ceļu? No AlphaGeometry aizgūta doma sadalīt darbu starp divām programmām. Projektā apmācītais transformeris lasa figūras un mērķa pierakstu un pa vienam paredz ieteiktās konstrukcijas simbolus. Šajā ierakstā tas ieteica atzīmēt hordas viduspunktu. Pēc tam ģeometrijas risinātājs Newclid ar atļautajām teorēmām meklēja tālāk. To varēja izmēģināt arī bez grafiskā procesora. Mazākā modeļa apmācības atkārtojums ar diviem procesora pavedieniem ilga apmēram pusstundu. Savukārt jau saglabāto ceļu atlasei pietiek ar pārlūku.
 
-Lai pirms uzstāšanās pievienotu vārdu un darba vadītāju, blakus avotam izveido lokālu failu `tituldati.local.tex` ar komandām `\renewcommand{\autors}{...}` un `\renewcommand{\vaditajs}{...}`, pēc tam vēlreiz būvē PDF. Publicētā versija ietver skolu, pilsētu un gadu.
+[AlphaGeometry princips. Trinh u. c. (2024)](https://doi.org/10.1038/s41586-023-06747-5) · [Projekta modeļi un apmācība](../../docs/apmaciba.md) · [Mazākā modeļa atkārtojuma apstākļi](../../docs/training_setup.md)
 
-**Ja jautā, vai laika limits vienmēr nozīmēja nepabeigtu dedukciju.** Sešos atsevišķi atkārtotos gadījumos dzinējs mērķi sasniedza 0,05–36,03 sekundēs. Visos sešos laiks beidzās, mēģinot izdrukāt pierādījumu. Atrastas 18 atsauces uz pašu secinājumu. [Mērījumi un atjaunotie pamatojumi](../../results/latvia-domains/historical-stage-timing/)
+## 6. Cik bieži skeneris atrada ceļu? (3:26–4:18)
+
+_Nosauc rezultātu un tā robežu. Atstāj atvērtu pēdējo slaidu._
+
+Cik veiksmīgs bija skeneris? Latvijas olimpiāžu izlasē ar pilno teorēmu kopu un ieslēgtu algebru skeneris ieguva risinājuma soļus aptuveni trīsdesmit procentos vērtēto ierakstu. Šos ceļus jau var atvērt un meklēt pēc paņēmiena. Arhīvā redzami arī neveiksmīgie mēģinājumi. Tā var novērtēt, kādu krājuma daļu skeneris spēja aptvert, un pārbaudīt atrasto soļu pamatojumu. Pasniedzējs var pārskatīt konkrētos soļus un izlemt, kuri der viņa stundai. Atsevišķi pārbaudījām, vai skenera līmeņi ļauj paredzēt, kurš uzdevums būs vieglāks skolēniem. Izmantotajos pāros abi līmeņi nebija pārstāvēti, tāpēc šo sakarību vēl nevarēja novērtēt. Paldies par uzmanību!
+
+[64 ierakstu skenera iznākumi](../../docs/rezultati.md) · [Grūtības salīdzinājums ar dalībnieku punktiem](../../results/local-cpu/imo/score-comparison.md)
+
+## Pie plakāta
+
+Parādi pašu skeneri plakāta vidū. Vispirms izskaidro, kā skolotājs izvēlas tēmu. Pēc tam parādi, kā risinājuma skatā var pamanīt viena paņēmiena atkārtošanos un atrast palīgpunkta izcelsmi. Noslēdz ar 30 % rezultāta saucēju un to, kurām izdrukām vēl vajadzīga soļu pārbaude. QR kods atver skenera vietni. Stenda ziņojuma maksimālais ilgums ir četras minūtes. [A0 plakāts](../plakats/plakats.pdf) · [VIAA vadlīnijas](../vadlinijas/vadlinijas_zpd_2026_2027.pdf#page=18)
+
+Ja pie plakāta jautā par aparatūru, var nošķirt divus mērījumus. Mazākā modeļa apmācība ar diviem procesora pavedieniem ilga ap pusstundu. Divās jaunās publiskās vietnes ievadēs simboliskā meklēšana izmantoja ap 99 MiB atmiņas. Kopā ar tīklu un neatkarīgo matemātisko pārbaudi atbilde pienāca aptuveni divās līdz četrās sekundēs. Sarežģītākiem uzdevumiem vietne parāda arī meklēšanas robežas sasniegšanu. [Vietnes mērījumu reģistrs](../../results/scanner-live/vietnes-parbaude.json)
+
+Nākamā posma slaidu un plakāta melnrakstos vieta atstāta iepriekš reģistrētajam kontroles salīdzinājumam. Secinājumus tur ieraksta pēc mērījuma. [Pārbaudes plāns](../../results/scanner-evaluation/README.md)
+
+RTU IZV zilās prezentācijas veidnes autors ir Rolands Voino. Fona fotogrāfijas avots ir RTU. Skenera ekrānattēli uzņemti no projekta paša vietnes. [Veidnes autorība](<../vadlinijas/IZV stila prezentācijas/IZV stila prezentācijas/Credit.txt>)

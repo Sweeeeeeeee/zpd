@@ -1,0 +1,757 @@
+{
+  "inputs": "results/latvia-domains/completed/original-inputs.json",
+  "excluded": "latvia/open/2001-02_29/grade10/p4",
+  "source_sha256": {
+    "bench/latvia/certificate_coverage.py": "92a8f3b197e491d939899f0f75960892b6249e68edc6b87d67c7e6b51cc131d5",
+    "bench/scanner_certificate.py": "75b45eea1fd33072edc178f27293b7d3bda0e0d305c7b0dcfafca422b2f0c381",
+    "bench/latvia/exact_coordinates.py": "b6a906a6e4ee13d11fcdaa9bfa94a895af78785ce29833b9db7f6e6b38a381f4",
+    "bench/scanner_solver.py": "c13d2db4ccbc4ea67a8308d66805e84b7ab539b778d85e9c2367b1823b3a466a"
+  },
+  "coordinate_time_limit_seconds_per_goal": 6,
+  "entries": 64,
+  "different_formalizations": 63,
+  "goal_outcomes": {
+    "outside_scope": 74,
+    "verified": 8
+  },
+  "all_goals_verified": [
+    "latvia/national/1978-79_29/extra/grade10/p5",
+    "latvia/national/2008-09_59/grade10/p4",
+    "latvia/open/2002-03_30/grade07/p4",
+    "latvia/regional/1987-88_38/grade07/p2",
+    "latvia/school/1999-00_50/grade10/p4"
+  ],
+  "records": {
+    "latvia/national/1976-77_27/grade09/p1": [
+      {
+        "goal": "cyclic w x y z",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/1977-78_28/grade08/p3": [
+      {
+        "goal": "coll o m1 m2",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/1977-78_28/grade11/p4": [
+      {
+        "goal": "cong a p p q",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "cong p q q b",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/1978-79_29/extra/grade10/p5": [
+      {
+        "goal": "coll p q r",
+        "status": "verified",
+        "method": "Exact coordinates",
+        "steps": [
+          "a1 = (0, 0)   [quadrangle]",
+          "c1 = (1, 0)   [quadrangle]",
+          "a2 = (t1, t2)   [quadrangle]",
+          "c2 = (t3, t4)   [quadrangle]",
+          "b1 = (1/2, 0)   [midpoint a1 c1]",
+          "b2 = ((t1 + t3)/2, (t2 + t4)/2)   [midpoint a2 c2]",
+          "p = (t1/2, t2/2)   [midpoint a1 a2]",
+          "q = ((t1 + t3 + 1)/4, (t2 + t4)/4)   [midpoint b1 b2]",
+          "r = ((t3 + 1)/2, t4/2)   [midpoint c1 c2]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Determinant of the two vectors from the first point",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ]
+      }
+    ],
+    "latvia/national/1982-83_33/grade11/p5": [
+      {
+        "goal": "eqangle p b p a p a p c",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/1984-85_35/extra/grade08-09/p4": [
+      {
+        "goal": "coll e e1 o",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/1985-86_36/extra/grade08-09/p2": [
+      {
+        "goal": "simtri a1 b1 c1 a2 b2 c2",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/1988-89_39/grade08/p3": [
+      {
+        "goal": "coll x a c",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/1992-93_43/extra/grade11/p1": [
+      {
+        "goal": "cong w a o i",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/1992-93_43/grade10/p4": [
+      {
+        "goal": "cyclic p q m n",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/1993-94_44/grade09/p2": [
+      {
+        "goal": "cyclic d l k o",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/1998-99_49/grade09/p2": [
+      {
+        "goal": "para b n a c",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/1998-99_49/grade12/p2": [
+      {
+        "goal": "midp m x y",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "midp m t z",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "cong x y t z",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/2001-02_52/grade09/p2": [
+      {
+        "goal": "para a h c d",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "para a d h c",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/2001-02_52/grade12/p4": [
+      {
+        "goal": "eqangle s b1 s a a c a b1",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "coll s c c1",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/2008-09_59/grade10/p4": [
+      {
+        "goal": "cong m k b1 n",
+        "status": "verified",
+        "method": "Exact coordinates",
+        "steps": [
+          "a = (0, 0)   [acute_triangle]",
+          "b = (1, 0)   [acute_triangle]",
+          "c = (t1, t2)   [acute_triangle]",
+          "a1 = (t2**2/(t1**2 - 2*t1 + t2**2 + 1), -t2*(t1 - 1)/(t1**2 - 2*t1 + t2**2 + 1))   [foot a b c]",
+          "b1 = (t1**2/(t1**2 + t2**2), t1*t2/(t1**2 + t2**2))   [foot b c a]",
+          "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+          "m = (1/2, 0)   [midpoint a b]",
+          "n = (t1/2, -t1*(t1 - 1)/(2*t2))   [midpoint a h]",
+          "k = ((t1 + 1)/2, -t1*(t1 - 1)/(2*t2))   [midpoint b h]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+          "a b c must be noncollinear for foot.",
+          "b c a must be noncollinear for foot.",
+          "a b c must be noncollinear for orthocenter.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Squared length of the first segment minus squared length of the second",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2"
+        ]
+      },
+      {
+        "goal": "cong k a1 n m",
+        "status": "verified",
+        "method": "Exact coordinates",
+        "steps": [
+          "a = (0, 0)   [acute_triangle]",
+          "b = (1, 0)   [acute_triangle]",
+          "c = (t1, t2)   [acute_triangle]",
+          "a1 = (t2**2/(t1**2 - 2*t1 + t2**2 + 1), -t2*(t1 - 1)/(t1**2 - 2*t1 + t2**2 + 1))   [foot a b c]",
+          "b1 = (t1**2/(t1**2 + t2**2), t1*t2/(t1**2 + t2**2))   [foot b c a]",
+          "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+          "m = (1/2, 0)   [midpoint a b]",
+          "n = (t1/2, -t1*(t1 - 1)/(2*t2))   [midpoint a h]",
+          "k = ((t1 + 1)/2, -t1*(t1 - 1)/(2*t2))   [midpoint b h]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+          "a b c must be noncollinear for foot.",
+          "b c a must be noncollinear for foot.",
+          "a b c must be noncollinear for orthocenter.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Squared length of the first segment minus squared length of the second",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2"
+        ]
+      },
+      {
+        "goal": "cong m a1 b1 m",
+        "status": "verified",
+        "method": "Exact coordinates",
+        "steps": [
+          "a = (0, 0)   [acute_triangle]",
+          "b = (1, 0)   [acute_triangle]",
+          "c = (t1, t2)   [acute_triangle]",
+          "a1 = (t2**2/(t1**2 - 2*t1 + t2**2 + 1), -t2*(t1 - 1)/(t1**2 - 2*t1 + t2**2 + 1))   [foot a b c]",
+          "b1 = (t1**2/(t1**2 + t2**2), t1*t2/(t1**2 + t2**2))   [foot b c a]",
+          "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+          "m = (1/2, 0)   [midpoint a b]",
+          "n = (t1/2, -t1*(t1 - 1)/(2*t2))   [midpoint a h]",
+          "k = ((t1 + 1)/2, -t1*(t1 - 1)/(2*t2))   [midpoint b h]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+          "a b c must be noncollinear for foot.",
+          "b c a must be noncollinear for foot.",
+          "a b c must be noncollinear for orthocenter.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Squared length of the first segment minus squared length of the second",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2"
+        ]
+      }
+    ],
+    "latvia/national/2015-16_66/grade09/p2": [
+      {
+        "goal": "cong a e d e",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/2016-17_67/grade11/p3": [
+      {
+        "goal": "coll b r c",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/2017-18_68/grade11/p2": [
+      {
+        "goal": "perp a o b e",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/2017-18_68/grade12/p2": [
+      {
+        "goal": "cong d p p r",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "cong p r r f",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/2020-21_71/grade09/p4": [
+      {
+        "goal": "perp k b1 b1 a1",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/2021-22_72/grade10/p2": [
+      {
+        "goal": "cong a p p q",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "cong p q q b",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/2021-22_72/grade11/p2": [
+      {
+        "goal": "cong a b c d",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/2022-23_73/grade11/p3": [
+      {
+        "goal": "cyclic b c m y",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/national/2024-25_75/grade09/p2": [
+      {
+        "goal": "cong b f f m",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/open/1976-77_04/grade10/p1": [
+      {
+        "goal": "coll o2 p q",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/open/1988-89_16/grade08/p4": [
+      {
+        "goal": "coll i1 i2 i3",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/open/1999-00_27/grade10/p3": [
+      {
+        "goal": "cyclic p q r m",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/open/2002-03_30/grade07/p4": [
+      {
+        "goal": "perp e e1 b c",
+        "status": "verified",
+        "method": "Perpendicular-bisector identity",
+        "steps": [
+          "|b e| = |b d| by on_circle e b d",
+          "|b d| = |a d| by on_circle b d a",
+          "|a d| = |a c| by on_circle d a c",
+          "|a c| = |c e| by on_circle e c a",
+          "e1 = (b + c)/2 by the input midpoint definition.",
+          "2(e − e1)·(c − b) = |e − b|² − |e − c|² by expansion."
+        ],
+        "assumptions": [
+          "The input construction holds and both lines in the goal have distinct endpoints."
+        ],
+        "criterion": "Difference of the two squared distances",
+        "residuals": [
+          "0"
+        ]
+      }
+    ],
+    "latvia/open/2003-04_31/grade09/p3": [
+      {
+        "goal": "perp e m b c",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/open/2008-09_36/grade11/p4": [
+      {
+        "goal": "coll x c1 f1",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/open/2015-16_43/grade09/p3": [
+      {
+        "goal": "cong m c c d",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "cong m d c d",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/open/2018-19_46/grade07/p3": [
+      {
+        "goal": "cong b m c m",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/open/2021-22_47/grade09/p3": [
+      {
+        "goal": "cong b c e f",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "cong c d a f",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/open/2021-22_47/grade11/p3": [
+      {
+        "goal": "coll b h m",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/regional/1975-76_26/grade09/p3": [
+      {
+        "goal": "eqratio p d p e p f p d",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/regional/1987-88_38/grade07/p2": [
+      {
+        "goal": "para m p k n",
+        "status": "verified",
+        "method": "Exact coordinates",
+        "steps": [
+          "a = (0, 0)   [quadrangle]",
+          "b = (1, 0)   [quadrangle]",
+          "c = (t1, t2)   [quadrangle]",
+          "d = (t3, t4)   [quadrangle]",
+          "m = (1/2, 0)   [midpoint a b]",
+          "n = ((t1 + t3)/2, (t2 + t4)/2)   [midpoint c d]",
+          "p = (t1/2, t2/2)   [midpoint a c]",
+          "k = ((t3 + 1)/2, t4/2)   [midpoint b d]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ]
+      },
+      {
+        "goal": "para m k p n",
+        "status": "verified",
+        "method": "Exact coordinates",
+        "steps": [
+          "a = (0, 0)   [quadrangle]",
+          "b = (1, 0)   [quadrangle]",
+          "c = (t1, t2)   [quadrangle]",
+          "d = (t3, t4)   [quadrangle]",
+          "m = (1/2, 0)   [midpoint a b]",
+          "n = ((t1 + t3)/2, (t2 + t4)/2)   [midpoint c d]",
+          "p = (t1/2, t2/2)   [midpoint a c]",
+          "k = ((t3 + 1)/2, t4/2)   [midpoint b d]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ]
+      }
+    ],
+    "latvia/regional/1990-91_41/grade08/p2": [
+      {
+        "goal": "coll m p n",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/regional/1997-98_48/grade10/p4": [
+      {
+        "goal": "para a b c d",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "para a d b c",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/regional/1997-98_48/grade11/p3": [
+      {
+        "goal": "cong s m s n",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "perp s m s n",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/regional/2001-02_52/grade12/p3": [
+      {
+        "goal": "cong b x b z",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "cong b x x z",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/regional/2015-16_66/grade11/p3": [
+      {
+        "goal": "simtri a b f c d f",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/regional/2016-17_67/grade07/p4": [
+      {
+        "goal": "eqangle a b a f e f e b",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/regional/2021-22_72/grade12/p3": [
+      {
+        "goal": "cyclic a d e x",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/regional/2024-25_75/grade07/p3": [
+      {
+        "goal": "eqangle b a b c c b c a",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/school/1987-88_38/grade07/p2": [
+      {
+        "goal": "perp a c b d",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/school/1993-94_44/grade11/p1": [
+      {
+        "goal": "eqangle c b c a d b d a",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/school/1999-00_50/grade09/p4": [
+      {
+        "goal": "cong i i1 i m",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "cong i i2 i m",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "cong i i3 i m",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/school/1999-00_50/grade10/p4": [
+      {
+        "goal": "cong o1 a o2 a",
+        "status": "verified",
+        "method": "Exact coordinates",
+        "steps": [
+          "a = (0, 0)   [acute_triangle]",
+          "b = (1, 0)   [acute_triangle]",
+          "c = (t1, t2)   [acute_triangle]",
+          "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+          "o1 = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle a b c]",
+          "o2 = (1/2, -(t1**2 - t1 + t2**2)/(2*t2))   [circle a b h]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+          "a b c must be noncollinear for orthocenter.",
+          "a b c must be noncollinear for circle.",
+          "a b h must be noncollinear for circle.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Squared length of the first segment minus squared length of the second",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2"
+        ]
+      }
+    ],
+    "latvia/school/2001-02_52/grade08/p2": [
+      {
+        "goal": "cong a n c m",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/school/2007-08_58/grade11/p3": [
+      {
+        "goal": "cong a h a d",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/school/2010-11_61/grade09/p2": [
+      {
+        "goal": "cong a b b m",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/school/2015-16_66/grade07/p2": [
+      {
+        "goal": "perp o x o y",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/tst/2021_bw/p10": [
+      {
+        "goal": "perp a s a m",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/tst/2021_bw/p9": [
+      {
+        "goal": "perp f g g q",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/tst/2022_bw/p9": [
+      {
+        "goal": "coll c r k",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/tst/2022_imo/day4/p4": [
+      {
+        "goal": "para o f p e",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/tst/2023_bw/p12": [
+      {
+        "goal": "cong m x m b",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      {
+        "goal": "cong o1 x o1 k",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/tst/2023_imo/day2/p5": [
+      {
+        "goal": "cyclic a e f d",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/tst/2023_imo/day3/p3": [
+      {
+        "goal": "cyclic b c x y",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/tst/2024_bw/day2/p10": [
+      {
+        "goal": "midp c a x",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/tst/2024_imo/day2/p1": [
+      {
+        "goal": "eqangle k a k b l a l c",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/tst/2024_imo/day3/p3": [
+      {
+        "goal": "cyclic a b c e",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ],
+    "latvia/tst/2025_bw/day2/p11": [
+      {
+        "goal": "perp a d h i",
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    ]
+  }
+}

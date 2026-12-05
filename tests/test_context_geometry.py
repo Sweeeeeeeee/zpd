@@ -1,33 +1,36 @@
 import json
 
+import pytest
+
 from bench.latvia.context_followup import check_witness
 from bench.latvia.context_geometry import (
     DESTINATION,
     OPEN_CASE,
     SCHOOL_CASE,
     analyze,
-    engine_traceback_example,
-    equilateral_branches,
-    obtuse_counterexample,
 )
 
 
-def test_exact_counterexamples_distinguish_angle_step_from_original_goal():
-    obtuse = obtuse_counterexample()
+@pytest.fixture(scope="module")
+def report():
+    return analyze()
+
+
+def test_exact_counterexamples_distinguish_angle_step_from_original_goal(report):
+    obtuse = report["branch_counterexamples"][OPEN_CASE]
     assert set(obtuse["nonzero_determinants"]) == {"A_E_C", "A_N_O", "C_M_O"}
     assert "0" not in obtuse["nonzero_determinants"].values()
-    school = equilateral_branches()
-    assert school["both_goal_squared_lengths"] == "7"
+    assert report["branch_counterexamples"][SCHOOL_CASE]["both_goal_squared_lengths"] == "7"
 
 
-def test_eliminated_equation_is_absent_from_newclid_traceback():
-    result = engine_traceback_example()
-    assert result["cited_labels"] == ["second"]
-    assert result["expr_delta"] and result["nonzero_constant_residual"] == "-1/2"
+def test_eliminated_equation_is_absent_from_newclid_traceback(report):
+    traceback = report["engine_example"]
+    assert traceback["cited_labels"] == ["second"]
+    assert traceback["expr_delta"] and traceback["nonzero_constant_residual"] == "-1/2"
 
 
-def test_report_reproduces_witnesses_and_branch_measurements():
-    result = analyze()
+def test_report_reproduces_witnesses_and_branch_measurements(report):
+    result = report
     assert result == json.loads(DESTINATION.read_text())
     assert result["outcomes"] == {"branch_only": 3, "geometry_identity": 4, "integer_lattice": 11}
     for record in result["cases"]:

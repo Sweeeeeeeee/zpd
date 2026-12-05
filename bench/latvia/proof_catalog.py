@@ -9,7 +9,7 @@ from bench.latvia.paired_ar import records
 FACT = re.compile(r"^\[([CN]\d+)\] : (.+)$", re.MULTILINE)
 STEP = re.compile(r"(\d+)\. \| (.*?) =\((.+?)\)> (.+) \[(\d+)\]")
 PREMISE = re.compile(r"(.*?) \[([CN]?\d+)\](?:, |$)")
-GOAL = re.compile(r"(.+) : Proved \[(\d+)\]")
+GOAL = re.compile(r"(.+) : Proved \[([CN]?\d+)\]")
 
 
 def anchor(name):
@@ -50,7 +50,8 @@ def parse_proof(row, audited_steps):
             if check:
                 raise ValueError(f"Unexpected AR audit in {row['name']}, step {key}")
             rule_id = printed_rule.split(" ", 1)[0]
-        rules[rule_id] += 1
+        if printed_rule != "Direct consequence":
+            rules[rule_id] += 1
         facts[key] = conclusion
         refs = [ref for _, ref in refs]
         depths[key] = 1 + max((depths.get(ref, 0) for ref in refs), default=0)
@@ -58,7 +59,7 @@ def parse_proof(row, audited_steps):
     goals = []
     for line in targets.strip().splitlines():
         match = GOAL.fullmatch(line)
-        if not match or match[2] not in steps or facts[match[2]] != match[1]:
+        if not match or facts.get(match[2]) != match[1]:
             raise ValueError(f"Goal differs from its proof in {row['name']}")
         goals.append(match[2])
     if not goals or audit or dict(rules) != row["rules_in_proof"]:
@@ -72,7 +73,7 @@ def parse_proof(row, audited_steps):
             reachable.add(key)
             todo.extend(steps[key]["refs"])
     return dict(initial=initial, steps=steps, goals=goals, rules=dict(rules),
-                used_steps=len(reachable), chain=max(depths[g] for g in goals))
+                used_steps=len(reachable), chain=max(depths.get(g, 0) for g in goals))
 
 
 def catalog(path, checked_steps):
@@ -99,7 +100,7 @@ def catalog(path, checked_steps):
 def render(name, proof, label, path, *, restricted=False):
     original = escape(anchor(name), quote=True)
     slug = "restricted-" + original if restricted else original
-    counterpart = f' · <a href="#{original}">Full-rule proof</a>' if restricted else ""
+    counterpart = f' · <a href="#{original}">Pilnās likumu kopas izvedums</a>' if restricted else ""
     css = "proof alternate" if restricted else "proof"
     def ref(key):
         return f'<a href="#{slug}-{key}">[{key}]</a>'
@@ -110,16 +111,17 @@ def render(name, proof, label, path, *, restricted=False):
         if not check:
             return ""
         if check["outcome"] == "follows":
-            note = "Follows from the printed equations."
+            note = "Izriet no norādītajiem vienādojumiem."
         elif check.get("additional_construction_equations"):
             extra = ", ".join(escape(x) for x in check["additional_construction_equations"])
-            note = f"Follows after adding construction facts: {extra}."
+            note = f"Pamatojumam vajadzīgas arī konstrukcijas sakarības: {extra}."
         elif check["outcome"] == "needs_context":
-            note = "Further context required for this printed inference."
+            note = "Šīs pārejas pārbaudei trūkst pamatojuma."
         else:
-            note = "The printed premises are inconsistent in this equation check."
+            note = "Šajā pārbaudē dotie vienādojumi ir pretrunīgi."
         return f' <span class="proof-audit">{note}</span>'
-    goals = " · ".join(f'{escape(proof["steps"][k]["conclusion"])} {ref(k)}' for k in proof["goals"])
+    facts_by_id = dict(proof["initial"]) | {k: step["conclusion"] for k, step in proof["steps"].items()}
+    goals = " · ".join(f'{escape(facts_by_id[k])} {ref(k)}' for k in proof["goals"])
     facts = "".join(fact(key, escape(text)) for key, text in proof["initial"])
     steps = []
     for key, step in proof["steps"].items():
@@ -130,10 +132,10 @@ def render(name, proof, label, path, *, restricted=False):
     rules = " · ".join(f'{escape(k)} × {v}' for k, v in sorted(proof["rules"].items()))
     return (
         f'<details class="{css}" id="{slug}"><summary>{escape(label)}</summary>'
-        f'<p><strong>Goal</strong> {goals}</p><p class="note">{len(steps)} numbered steps · '
-        f'{proof["chain"]} on the longest cited chain · <a href="#{slug}">Link to proof</a>{counterpart} · '
-        f'<a href="https://github.com/Sweeeeeeeee/zpd/blob/main/{escape(path, quote=True)}">Problem statement</a></p>'
-        f'<h4>Assumptions and numerical checks</h4><ul class="facts">{facts}</ul>'
-        f'<h4>Recorded deductions</h4><ol class="facts">{"".join(steps)}</ol>'
-        f'<p class="note">Rules in this proof: {rules}.</p></details>'
+        f'<p><strong>Mērķis</strong> {goals}</p><p class="note">{len(steps)} numurēti soļi · '
+        f'{proof["chain"]} soļi garākajā pamatojuma virknē · <a href="#{slug}">Saite uz izvedumu</a>{counterpart} · '
+        f'<a href="https://github.com/Sweeeeeeeee/zpd/blob/main/{escape(path, quote=True)}">Uzdevuma teksts</a></p>'
+        f'<h4>Dotie nosacījumi un skaitliskās pārbaudes</h4><ul class="facts">{facts}</ul>'
+        f'<h4>Risinājuma gaita</h4><ol class="facts">{"".join(steps)}</ol>'
+        f'<p class="note">Izmantotie likumi — {rules}.</p></details>'
     )

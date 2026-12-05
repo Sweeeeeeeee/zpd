@@ -1,50 +1,14 @@
-# Atsauces / References
+# Pētījuma avoti
 
-## Papers
+| Avots | Saistība ar ZPD |
+|---|---|
+| Chou, Gao un Zhang (2000). *A Deductive Database Approach to Automated Geometry Theorem Proving and Discovering*. Journal of Automated Reasoning 25, 219–246. | 6.3. nodaļas piemērs rāda, kā atļauto likumu kopā var izsmelt jaunus secinājumus, vēl nesasniedzot mērķi. Tas pamato izvēli salīdzināt risināšanas ceļus noteiktā likumu kopā. [Žurnāla publikācija](https://doi.org/10.1023/A:1006171315513) · [Autoru pilnteksts, 237. lpp.](https://www.researchgate.net/publication/220531926_A_Deductive_Database_Approach_to_Automated_Geometry_Theorem_Proving_and_Discovering) |
+| Trinh u. c. (2024). *Solving olympiad geometry without human demonstrations*. Nature 625, 476–482. | AlphaGeometry apvieno ģeometrijas likumus ar modeļa ieteiktām konstrukcijām. Autoru repozitorijā var salīdzināt sākotnējo pieeju un tās etalonuzdevumus. [Raksts](https://doi.org/10.1038/s41586-023-06747-5) · [Autoru kods un etaloni](https://github.com/google-deepmind/alphageometry) |
+| Sicca u. c. (2024). *Newclid: A User-Friendly Replacement for AlphaGeometry*. Pirmpublikācija, arXiv:2411.11938. | Autori apraksta simbolisko dzinēju un iespēju vadīt tā meklēšanu. ZPD izmanto Newclid, mainot atļautās ģeometrijas likumu kopas. [Pirmpublikācija](https://arxiv.org/abs/2411.11938) · [Projektā izmantotās konfigurācijas](../ddar/configs/domains/) |
+| Zhu u. c. (2025). *GenesisGeo: Technical Report*. Pirmpublikācijas 1. versija, arXiv:2509.21896v1. | 2. nodaļā aprakstīta sintētisko ģeometrijas uzdevumu izveide. No šīs saimes datiem atlasīti 100 000 piemēru vietējā modeļa apmācībai un validācijai. [Pirmpublikācija](https://arxiv.org/html/2509.21896v1) · [Autoru datu kopa](https://huggingface.co/datasets/ZJUVAI/GenesisGeo) · [Vietējās izlases metadati](../data/genesisgeo/meta.json) |
+| Vaswani u. c. (2017). *Attention Is All You Need*. Advances in Neural Information Processing Systems 30. | Rakstā ieviesta transformera arhitektūra. Vietējais palīgpunktu modelis izmanto dekoderi ar pašuzmanību. [Konferences publikācija](https://papers.nips.cc/paper/7181-attention-is-all-you-need) · [Geo-LM pirmkods](../geo-lm/geo_lm/) |
+| Loshchilov un Hutter (2019). *Decoupled Weight Decay Regularization*. International Conference on Learning Representations. | 2. nodaļā autori apraksta AdamW. Tas ļauj svaru dilšanu lietot atsevišķi no soļa, ko nosaka zuduma gradients. ZPD šo optimizatoru izmantoja visiem četriem vietējiem skrējieniem. [Raksts, 2.–3. lpp.](https://arxiv.org/pdf/1711.05101#page=2) · [Apmācības pirmkods](../geo-lm/geo_lm/train.py) |
+| LU A. Liepas Neklātienes matemātikas skola. 50. sagatavošanās olimpiāde, 10. klase, 00.29. uzdevums | Oriģinālā jāpierāda divu riņķa līniju rādiusu vienādība. Rīkotāju risinājumā izmanto augstumu krustpunkta atspulgu. Projekta eksperimentā modelis ieteica citas konstrukcijas punktu — kopīgās hordas viduspunktu. [Uzdevums, 4. lpp.](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/SOL/1990-2000/so50_uzd.pdf#page=4) · [Oficiālais atrisinājums, 7. lpp.](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/SOL/1990-2000/so50_atr.pdf#page=7) · [Ko ieteica modelis](../results/latvia-domains/circle-replays.json) |
+| LU A. Liepas Neklātienes matemātikas skola. 2022. gada Atklātā olimpiāde, 9. klase, 3. uzdevums | Sešstūra uzdevuma nosacījumi un oficiālais atrisinājums ļauj noteikt, kas skenerim dots sākumā un ko tas atradis meklēšanas laikā. [Uzdevums un atrisinājums, 8. lpp.](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/AMO/2020-2030/2022_AMO_uzd_atr.pdf#page=8) · [Datoram dotais pieraksts](../problems/latvia/geometry_translated/open/2021-22_47/grade09/p3.txt) |
 
-1. A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez,
-   Ł. Kaiser, I. Polosukhin. *Attention Is All You Need.* NeurIPS 2017.
-   arXiv:1706.03762. The transformer architecture behind `geo-lm`.
-2. A. Radford, J. Wu, R. Child, D. Luan, D. Amodei, I. Sutskever. *Language
-   Models are Unsupervised Multitask Learners* (GPT-2). OpenAI, 2019. The
-   decoder-only layout and weight initialisation used in `geo-lm`.
-3. T. H. Trinh, Y. Wu, Q. V. Le, H. He, T. Luong. *Solving olympiad geometry
-   without human demonstrations* (AlphaGeometry, "AG1"). Nature 625, 476–482
-   (2024). doi:10.1038/s41586-023-06747-5. The DDAR + language model approach.
-4. Y. Chervonyi, T. H. Trinh, M. Olšák, X. Yang, H. Nguyen, M. Menegali, J. Jung,
-   V. Verma, Q. V. Le, T. Luong. *Gold-medalist Performance in Solving Olympiad
-   Geometry with AlphaGeometry2* ("AG2"). arXiv:2502.03544 (2025).
-5. V. Sicca et al. *Newclid: A User-Friendly Replacement for AlphaGeometry.*
-   arXiv:2411.11938 (2024). The DDAR engine used here.
-6. M. Zhu, Z. Wang, et al. *GenesisGeo: Technical Report.* arXiv:2509.21896
-   (2025). Source of the training data.
-7. S.-C. Chou, X.-S. Gao, J.-Z. Zhang. *A Deductive Database Approach to
-   Automated Geometry Theorem Proving and Discovering.* Journal of Automated
-   Reasoning 25, 219–246 (2000). The deductive database (DD) method.
-8. A. Paszke et al. *PyTorch: An Imperative Style, High-Performance Deep
-   Learning Library.* NeurIPS 2019. arXiv:1912.01703.
-9. L. B. Allal et al. *SmolLM2: When Smol Goes Big -- Data-Centric Training of
-   a Small Language Model.* arXiv:2502.02737 (2025). SmolLM2-135M/360M, small
-   general models in the proposer comparison.
-10. Qwen Team. *Qwen2.5 Technical Report.* arXiv:2412.15115 (2024).
-    Qwen2.5-1.5B-Instruct in the proposer comparison.
-11. Qwen Team. *Qwen3 Technical Report.* arXiv:2505.09388 (2025). Qwen3-0.6B-Base,
-    the model GenesisGeo is fine-tuned from (control in the comparison).
-12. W.-T. Wu. *Basic Principles of Mechanical Theorem Proving in Elementary
-    Geometries.* Journal of Automated Reasoning 2, 221–252 (1986). Wu's
-    algebraic method (paper, chapter 1).
-13. D. Kapur. *Using Gröbner Bases to Reason About Geometry Problems.* Journal of
-    Symbolic Computation 2(4), 399–408 (1986). Gröbner-basis proving (paper, chapter 1).
-
-## Software and data
-
-| what | where | used for |
-|---|---|---|
-| Newclid 3.0.1 + py-yuclid 3.0.0 | https://github.com/Newclid/Newclid (formerly LMCRC/Newclid), PyPI `newclid[yuclid]` | DDAR engine, rules, constructions, example problems |
-| GenesisGeo dataset | https://huggingface.co/datasets/ZJUVAI/GenesisGeo (Apache-2.0) | 100k training examples (task 2) |
-| GenesisGeo code | https://github.com/ZJUVAI/GenesisGeo | checked for reusable generation code |
-| AlphaGeometry (DeepMind) | https://github.com/google-deepmind/alphageometry (main 6777cb5, meliad e8af054); checkpoint from its Google Drive folder (same sha256 as https://huggingface.co/Wauplin/alphageometry) | its language model as a proposer in the comparison (`pipeline/ag1_tool.py`); its DDAR is not used |
-| GenesisGeo model | https://huggingface.co/ZJUVAI/GenesisGeo | proposer in the comparison (`pipeline/hf_tool.py`) |
-| SmolLM2, Qwen3, Qwen2.5 | https://huggingface.co/HuggingFaceTB, https://huggingface.co/Qwen | general-model controls in the comparison; exact repos in `models/registry.json` |
-| Hugging Face transformers | https://github.com/huggingface/transformers | loads the models above |
-| PyTorch | https://pytorch.org | model and training |
+Pārējo salīdzinājumā lietoto modeļu versijas, svaru failus un lejupielādes avotus reģistrē [modeļu saraksts](../models/registry.json). Pilns šajā izdevumā citētās literatūras saraksts ir [rakstiskā darba beigās](../zpd_darbs/darbs/zpd.pdf).

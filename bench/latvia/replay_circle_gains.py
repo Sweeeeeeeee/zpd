@@ -2,17 +2,18 @@
 import argparse
 import json
 from dataclasses import asdict
+from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from bench.latvia.scan import prepare, write_json
 from bench.latvia.scan_plan import sha256
+from bench.latvia.scanner_records import trace_level
 from pipeline.solve import solve
 from pipeline.tools import AuxConstruction, ProofState
 
 
-def read_rows(folder, policy):
-    config = "circles-" + policy
+def read_rows(folder, config):
     rows = [json.loads(line) for line in (folder / (config + ".jsonl")).read_text().splitlines()]
     indexed = {row["name"]: row for row in rows}
     if len(rows) != len(indexed) or any(row["config"] != config for row in rows):
@@ -21,10 +22,10 @@ def read_rows(folder, policy):
 
 
 def original_gains(folder):
-    deduction = read_rows(folder, "deduction")
+    deduction = read_rows(folder, "circles-deduction")
     sources = {}
     for policy in ("heuristics", "combined"):
-        rows = read_rows(folder, policy)
+        rows = read_rows(folder, "circles-" + policy)
         if rows.keys() != deduction.keys():
             raise ValueError("Policy inputs differ from deduction")
         for name, row in rows.items():
@@ -35,6 +36,40 @@ def original_gains(folder):
             sources.setdefault(key, {})[policy] = row["proof"]
 
     return sources
+
+
+def fresh_search(folder, output):
+    """Search the original statements again, without injecting the archived point."""
+    names = sorted({name for name, _, _ in original_gains(folder)})
+    presets = ("circles-deduction", "circles-heuristics", "circles-combined", "full-deduction")
+    frozen = json.loads((folder / "original-inputs.json").read_text())
+    with TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        cases, _ = prepare(work)
+        manifest = json.loads((work / "inputs.json").read_text())
+        manifest["problems"] = {name: manifest["problems"][name] for name in names}
+        if any(frozen["problems"][name] != digest for name, digest in manifest["problems"].items()):
+            raise ValueError("Selected problem differs from the original scan")
+        manifest["configurations"] = {}
+        measurements = []
+        for index, preset in enumerate(presets):
+            archived = read_rows(folder, preset)
+            config = work / "configs" / (preset + ".json")
+            manifest["configurations"][preset] = sha256(config)
+            for name in (names if index % 2 == 0 else reversed(names)):
+                result = solve(cases[name], config)
+                previous = archived[name]
+                measurements.append(dict(
+                    name=name, config=preset, input=cases[name],
+                    observed_level=trace_level(result.proof, result.aux),
+                    archive_level=trace_level(previous["proof"], previous["aux"]),
+                    same_transcript=bool(result.proof and result.proof == previous["proof"]),
+                    result=asdict(result),
+                ))
+                print(preset, name, result.failure_reason or "solved", flush=True)
+        write_json(output, dict(date=date.today().isoformat(),
+                                selection="Both entries that first reached the goal with one auxiliary point in the original circle-rule scan.",
+                                manifest=manifest, measurements=measurements))
 
 
 def replay(folder, output):
@@ -98,5 +133,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("completed", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--fresh-search", action="store_true", help="start from the original problems without supplying the point")
     args = parser.parse_args()
-    replay(args.completed, args.output)
+    if args.fresh_search:
+        fresh_search(args.completed, args.output)
+    else:
+        replay(args.completed, args.output)

@@ -1,0 +1,66 @@
+<section id="atlase" class="collection" aria-labelledby="collection-title">
+  <header class="collection-heading">
+    <div><h1 id="collection-title">Ģeometrijas risinājumu skeneris</h1>
+    <p>Izvēlies mācību tēmu. Atrodi olimpiāžu uzdevumus un izpēti, kādi paņēmieni izmantoti to risinājumos.</p></div>
+    <a class="stage-link" href="prezentacija/index.html">Skatīt prezentāciju <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="collection-tool">
+    <form id="collection-form" class="collection-form">
+      <label>Tēma vai teorēmu kopa<select id="collection-topic" name="tema"></select></label>
+      <label>Algebra<select id="collection-algebra" name="algebra"></select></label>
+      <label>Ko meklēt<select id="collection-kind" name="atlase">
+        <option value="merits">Eksperimentā iegūtos risinājumus</option>
+        <option value="izmanto">Risinājumus, kuros izmanto tēmu</option>
+        <option value="tikai">Risinājumus tikai ar šiem likumiem</option>
+      </select></label>
+      <button type="submit" class="run-collection">Skenēt krājumu <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="scan-outcome"><div><h2 id="collection-count" aria-live="polite">Latvijas olimpiāžu krājums</h2>
+      <p id="collection-description"></p></div><div class="scan-coverage" aria-hidden="true"><i></i></div></div>
+    <div class="collection-work">
+      <aside class="scan-list" aria-label="Atlases rezultāti">
+        <label for="collection-search">Meklēt atlasē</label><input id="collection-search" type="search" placeholder="Olimpiāde, klase vai teksta fragments">
+        <div class="scan-list-scroll"><ul id="collection-rows"></ul><p id="collection-empty" hidden></p></div>
+        <div class="list-tools"><label><input type="checkbox" id="collection-all"> Rādīt arī pārējos ierakstus</label><button type="button" id="collection-download">Lejupielādēt CSV</button></div>
+      </aside>
+      <article class="method-card" id="collection-card" aria-label="Izvēlētā uzdevuma risinājuma raksturojums">
+        <p id="collection-choice" class="case-source"></p><h3 id="collection-subject">Risinājuma raksturojums</h3>
+        <p id="collection-statement"></p>
+        <div id="collection-route"></div>
+        <div id="collection-figure"></div>
+        <div id="collection-methods"></div>
+        <details id="collection-details"><summary>Soļu uzbūve un paņēmienu biežums</summary><div id="collection-metrics"></div></details>
+        <div class="method-actions"><button type="button" id="collection-inspect">Atvērt soļus un zīmējumu <span aria-hidden="true">↗</span></button><button type="button" id="collection-link">Kopēt saiti</button></div>
+        <p id="collection-link-status" role="status"></p>
+      </article>
+    </div>
+  </div>
+  <details class="own-collection" id="temas-likumi">
+    <summary>Ko tieši ietver izvēlētā tēma?</summary>
+    <div class="own-body"><h3 id="domain-name"></h3><p id="domain-description"></p>
+    <p>Katram likumam pa kreisi no bultas norādīti vajadzīgie nosacījumi, pa labi — ko no tiem drīkst secināt.</p>
+    <ul id="domain-statements"></ul></div>
+  </details>
+  <details class="own-collection" id="savs-krajums">
+    <summary>Skenēt savu uzdevumu sarakstu</summary>
+    <div class="own-body"><p>Katru konstrukciju ar tās mērķi ievieto savā rindā vai atver teksta datni. Viduspunktu un to sakarību pārbaude notiek tavā pārlūkā.</p>
+    <label for="collection-input">Figūras pieraksts un mērķis</label>
+    <textarea id="collection-input" rows="4" spellcheck="false" placeholder="a b = segment a b; m = midpoint m a b ? cong a m m b"></textarea>
+    <div class="batch-actions"><button type="button" id="collection-verify">Pārbaudīt sarakstu</button><button type="button" id="collection-format">Ievietot pieraksta paraugu</button><label for="collection-file">Atvērt teksta datni</label><input type="file" id="collection-file" accept=".txt,text/plain"></div>
+    <p id="batch-status" role="status"></p><ol id="batch-output"></ol>
+    <fieldset id="batch-server" hidden><legend>Meklēt risinājumus ar teorēmām</legend>
+      <p>Serverim var nosūtīt līdz pieciem uzdevumiem vienā sarakstā. Skeneris tos izskata pēc kārtas un parāda, kuri paņēmieni atkārtojas tavā krājumā.</p>
+      <div class="batch-settings"><label>Teorēmu kopa<select id="batch-domain"></select></label>
+      <label>Algebra<select id="batch-algebra"></select></label>
+      <label>Punkti<select id="batch-policy"><option value="deduction">Tikai dotie punkti</option><option value="one_point">Atļaut vienu palīgpunktu</option></select></label></div>
+      <div class="batch-actions"><button type="button" id="batch-send">Nosūtīt sarakstu skenerim</button><button type="button" id="batch-stop" hidden>Apturēt pēc šīs rindas</button><button type="button" id="batch-save" hidden>Saglabāt rezultātus (.json)</button></div>
+      <p id="batch-progress" role="status"></p><div id="batch-profile" class="report-view"></div>
+    </fieldset></div>
+  </details>
+  <details class="own-collection" id="savi-merijumi">
+    <summary>Apskatīt sava skenējuma rezultātus</summary>
+    <div class="own-body"><p>Ja krājumu skenēji savā datorā ar <code>bench.scanner_solver</code>, atver tā saglabāto JSON rezultātu datni. Izvēlies meklēšanas iestatījumus un apskati katra uzdevuma paņēmienus un pārbaudes iznākumu. Datne paliek tavā pārlūkā.</p>
+    <label for="report-file">Skenera rezultāti (.json)</label><input id="report-file" type="file" accept=".json,application/json">
+    <p id="report-status" role="status"></p><div id="report-results" class="report-view"></div></div>
+  </details>
+</section>

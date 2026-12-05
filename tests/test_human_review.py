@@ -13,9 +13,14 @@ import pytest
 from bench.latvia.human_review import CHECKS, ROOT, load_cases
 
 
+@pytest.fixture(scope="module")
+def source_queue():
+    return load_cases()
+
+
 @pytest.fixture
-def review_checkout(tmp_path):
-    cases, fingerprint = load_cases()
+def review_checkout(tmp_path, source_queue):
+    cases, fingerprint = source_queue
     checkout = tmp_path / "checkout"
     scripts = ("bench/__init__.py", "bench/store.py", "bench/latvia/__init__.py",
                "bench/latvia/human_review.py", "bench/latvia/translation_status.py",
@@ -45,8 +50,8 @@ def contents(draft):
     return json.loads(draft.read_text(encoding="utf-8"))
 
 
-def test_real_queue_has_all_purposes_and_correct_official_labels():
-    cases, fingerprint = load_cases()
+def test_real_queue_has_all_purposes_and_correct_official_labels(source_queue):
+    cases, fingerprint = source_queue
     assert len(cases) == 24
     assert Counter(p for case in cases.values() for p in case.purposes) == {"audit": 6, "pilot": 10, "flagged": 10}
     overlap_audit = cases["latvia/national/2008-09_59/grade10/p4"]

@@ -77,30 +77,34 @@ def config_budget(config: str | Path | dict, time_s: float | None = None, memory
 
 
 def solve(problem: str, config: str | Path | dict, budget: Budget | None = None,
-          *, observations: dict | None = None) -> SolveResult:
+          *, observations: dict | None = None, reuse_imports: bool = False) -> SolveResult:
     """Solve a JGEX problem with the pipeline config, inside `budget` (default: the config's own budget)."""
     if not isinstance(config, dict):
         path = Path(config)
         config = json.loads((path if path.is_absolute() else ROOT / path).read_text())
     budget = budget or config_budget(config)
     cpu_limit = budget.cpu_s
-    request = json.dumps({"problem": problem, "config": config, "capture_progress": observations is not None})
+    request = {"problem": problem, "config": config, "capture_progress": observations is not None}
 
     with tempfile.TemporaryDirectory() as tmp:
         out_path = Path(tmp) / "result.json"
         err_path = Path(tmp) / "stderr.txt"
         t0 = time.monotonic()
         with open(err_path, "w") as err:
-            proc = subprocess.Popen(
-                [sys.executable, "-m", "pipeline.solve", "--_child", str(out_path)],
-                stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=err,
-                cwd=ROOT, start_new_session=True,
-                preexec_fn=(lambda: _limit_cpu(cpu_limit)) if cpu_limit else None,
-            )
-            proc.stdin.write(request.encode())
-            proc.stdin.close()
+            if reuse_imports and len(os.listdir("/proc/self/task")) == 1:
+                pid = _fork_symbolic_child(out_path, err.fileno(), request, cpu_limit)
+            else:
+                proc = subprocess.Popen(
+                    [sys.executable, "-m", "pipeline.solve", "--_child", str(out_path)],
+                    stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=err,
+                    cwd=ROOT, start_new_session=True,
+                    preexec_fn=(lambda: _limit_cpu(cpu_limit)) if cpu_limit else None,
+                )
+                proc.stdin.write(json.dumps(request).encode())
+                proc.stdin.close()
+                pid = proc.pid
             loaded = Path(str(out_path) + ".loaded")
-            killed, peak_kb, usage, tree_cpu = _watch(proc.pid, budget, cpu_limit, t0, loaded)
+            killed, peak_kb, usage, tree_cpu = _watch(pid, budget, cpu_limit, t0, loaded)
         wall = time.monotonic() - t0
         load_time = (float(loaded.read_text()) - t0) if loaded.exists() else wall
         peak_mb = max(peak_kb, usage.ru_maxrss) / 1024
@@ -134,6 +138,35 @@ def solve(problem: str, config: str | Path | dict, budget: Budget | None = None,
             solved=False, proof=None, wall_time=round(wall, 3), peak_memory_mb=round(peak_mb, 1),
             cpu_time=round(cpu, 2), depth=0, failure_reason=killed, load_time=round(load_time, 3),
         )
+
+
+def _fork_symbolic_child(out_path, error_fd, request, cpu_limit):
+    """Reuse read-only imports in the single-threaded hosted worker, keeping each search isolated."""
+    pid = os.fork()
+    if pid != 0:
+        # Either parent or child can run first. Establish the process group
+        # before the watchdog can signal it, including on an overloaded host.
+        try:
+            os.setpgid(pid, pid)
+        except ProcessLookupError:
+            pass
+        return pid
+    try:
+        os.setpgid(0, 0)
+        os.chdir(ROOT)
+        os.dup2(error_fd, 2)
+        with open(os.devnull, "r+") as null:
+            os.dup2(null.fileno(), 0)
+            os.dup2(null.fileno(), 1)
+        if cpu_limit:
+            _limit_cpu(cpu_limit)
+        _child(str(out_path), request)
+    except BaseException:
+        import traceback
+        traceback.print_exc(file=sys.stderr)
+        sys.stderr.flush()
+        os._exit(1)
+    os._exit(0)
 
 
 def _limit_cpu(seconds: float) -> None:
@@ -205,10 +238,11 @@ def _tree_usage(root: int, tick: int) -> tuple[int, float]:
     return rss, cpu
 
 
-def _child(out_path: str) -> None:
+def _child(out_path: str, request=None) -> None:
     from pipeline.search import SearchLimits, load_tools, search
 
-    request = json.loads(sys.stdin.read())
+    if request is None:
+        request = json.load(sys.stdin)
     config = request["config"]
     ddar, proposers = load_tools(config)
     if request.get("capture_progress"):

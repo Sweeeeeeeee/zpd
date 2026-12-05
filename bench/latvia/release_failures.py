@@ -248,12 +248,3 @@ def guided_table(domain):
             '<table><caption>Returned Python proof transcripts on entries with an existing Yuclid solution. '
             'Search used up to 80 seconds, followed by up to 15 seconds for goal checking and proof extraction.</caption>'
             f'<thead><tr>{header}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
-
-
-def guided_paper_rows(domain):
-    groups = guided_groups(domain)
-    rows = []
-    for augmented, counts in groups:
-        label = "Ar palīgkonstrukciju" if augmented else "Sākotnējā"
-        rows.append(" & ".join([label, *map(str, counts)]) + r" \\")
-    return "\n".join(rows)

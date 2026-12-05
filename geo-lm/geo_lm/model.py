@@ -69,12 +69,20 @@ class CausalSelfAttention(nn.Module):
 class MLP(nn.Module):
     def __init__(self, cfg: ModelConfig):
         super().__init__()
-        self.fc_in = nn.Linear(cfg.n_embd, 4 * cfg.n_embd, bias=cfg.bias)
-        self.fc_out = nn.Linear(4 * cfg.n_embd, cfg.n_embd, bias=cfg.bias)
+        self.gated = cfg.feed_forward == "swiglu"
+        h = cfg.hidden_width
+        self.fc_in = nn.Linear(cfg.n_embd, 2 * h if self.gated else h, bias=cfg.bias)
+        self.fc_out = nn.Linear(h, cfg.n_embd, bias=cfg.bias)
         self.drop = nn.Dropout(cfg.dropout)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.drop(self.fc_out(F.gelu(self.fc_in(x))))
+        x = self.fc_in(x)
+        if self.gated:
+            gate, value = x.chunk(2, dim=-1)
+            x = F.silu(gate) * value
+        else:
+            x = F.gelu(x)
+        return self.drop(self.fc_out(x))
 
 
 class Block(nn.Module):

@@ -1,15 +1,19 @@
 """Replay a small rational-coordinate construction without the DD-AR proof graph."""
 
 import json
+import multiprocessing
+import os
 import subprocess
 import sys
 from collections import defaultdict, deque
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 ROOT = Path(__file__).resolve().parents[1]
 TIME_LIMIT = 6
-INITIAL = {"segment", "triangle", "quadrangle"}
+HOSTED_WALL_LIMIT = 12  # The shared server may suspend the process between CPU slices.
+INITIAL = {"segment", "triangle", "acute_triangle", "quadrangle"}
 DERIVED = {"free", "midpoint", "circle", "foot", "orthocenter"}
 GOALS = {"coll", "midp", "para", "perp", "cong"}
 
@@ -71,7 +75,41 @@ def perpendicular_bisector(setup, goal):
     return None
 
 
-def goal_certificate(problem):
+def _bounded_calculation(problem):
+    import resource
+
+    memory = 512 * 1024 * 1024
+    resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
+    resource.setrlimit(resource.RLIMIT_CPU, (TIME_LIMIT, TIME_LIMIT))
+    return calculate(problem)
+
+
+def _save_certificate(problem, path):
+    path.write_text(json.dumps(_bounded_calculation(problem)), encoding="utf-8")
+
+
+def _hosted_certificate(problem):
+    # Share the already loaded modules. This child never reads the solver's
+    # proof, state or answer. A file avoids pipe-buffer stalls on large proofs.
+    with TemporaryDirectory() as directory:
+        path = Path(directory) / "coordinates.json"
+        worker = multiprocessing.get_context("fork").Process(target=_save_certificate, args=(problem, path))
+        worker.start()
+        try:
+            worker.join(HOSTED_WALL_LIMIT)
+            if worker.is_alive():
+                raise subprocess.TimeoutExpired("coordinate calculation", HOSTED_WALL_LIMIT)
+            if worker.exitcode != 0:
+                raise subprocess.CalledProcessError(worker.exitcode, "coordinate calculation")
+            return json.loads(path.read_text(encoding="utf-8"))
+        finally:
+            if worker.is_alive():
+                worker.kill()
+            worker.join()
+            worker.close()
+
+
+def goal_certificate(problem, *, reuse_imports=False):
     """Check validated, normalized scanner input with a separate bounded process."""
     setup, goal = problem.split(" ? ")
     clauses = setup.split("; ")
@@ -83,13 +121,15 @@ def goal_certificate(problem):
             return metric
         return {"status": "outside_scope", "reason": "This construction or goal is outside the coordinate checker."}
     try:
+        if reuse_imports and len(os.listdir("/proc/self/task")) == 1:
+            return _hosted_certificate(problem)
         run = subprocess.run(
             [sys.executable, "-m", "bench.scanner_certificate"], input=problem, cwd=ROOT,
             capture_output=True, text=True, timeout=TIME_LIMIT, check=True,
         )
         return json.loads(run.stdout)
-    except subprocess.TimeoutExpired:
-        return {"status": "limit", "reason": f"The independent calculation reached its {TIME_LIMIT}-second limit."}
+    except subprocess.TimeoutExpired as exc:
+        return {"status": "limit", "reason": f"The independent calculation reached its {exc.timeout}-second wall limit."}
     except (subprocess.CalledProcessError, ValueError):
         return {"status": "unavailable", "reason": "The independent checker could not finish this calculation."}
 
@@ -100,6 +140,8 @@ def calculate(problem):
     clauses, (goal,) = parse(problem)
     diagram = Diagram(())
     conditions = ["The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0)."]
+    if clauses[0][1][0][0] == "acute_triangle":
+        conditions.append("The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.")
     steps = []
     try:
         for names, calls in clauses:
@@ -144,10 +186,4 @@ def calculate(problem):
 
 
 if __name__ == "__main__":
-    import resource
-
-    # This subprocess only imports the exact algebra checker and has no children.
-    memory = 512 * 1024 * 1024
-    resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
-    resource.setrlimit(resource.RLIMIT_CPU, (TIME_LIMIT, TIME_LIMIT))
-    print(json.dumps(calculate(sys.stdin.read())))
+    print(json.dumps(_bounded_calculation(sys.stdin.read())))

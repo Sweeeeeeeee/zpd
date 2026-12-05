@@ -30,7 +30,7 @@ Starting from `6988603`, diagnosed the missing SAS ratio substitution and checke
 
 Completed all 900 JGEX domain–case–light-policy cells (`9a66426`). Deduction covered ten of 60 problems. Mini added an eleventh after introducing the midpoint of AB. Six external CPU policies completed a separate 84-cell trial (`141b3ae`). The corrected private T4 notebook completed all 60 cells, with all 48 model attempts stopped during loading by host RSS limits (`fb6ffd0`). Two repeated local budget changes distinguished incomplete inference from unusable proposals (`229ff0b`). The raw manifests and 107 previously saved JGEX records were preserved. [Light comparison](../results/compare-full/) · [Kaggle verification](../results/compare-cloud/) · [Budget controls](../results/compare-external/budget-controls/)
 
-Rebuilt and inspected both 19-page papers and the eight-slide defense deck. The class counted 16 main pages and three appendices in the private Times New Roman edition. Corrected the talk's algebra-step breakdown (`11276cd`) and added an illustrated solution and a 13-case appendix (`aeba49a`). The final suite passed 277 tests and eight subtests. All 29 logged local jobs have end records. Interrupted SAS and JGEX runs, midpoint-position checks, and guarded starts of the archived Python comparison were recovered and their outputs verified. Four of 39 roadmap milestones remain open. [Roadmap](../docs/tasks.md) · [Paper](../zpd_darbs/preliminary/template_preliminary.pdf) · [Slides](../zpd_darbs/prezentacija/prezentacija.pdf)
+Rebuilt and inspected both 19-page papers and the eight-slide defense deck. The class counted 16 main pages and three appendices in the private Times New Roman edition. Corrected the talk's algebra-step breakdown (`11276cd`) and added an illustrated solution and a 13-case appendix (`aeba49a`). The final suite passed 277 tests and eight subtests. All 29 logged local jobs have end records. Interrupted SAS and JGEX runs, midpoint-position checks, and guarded starts of the archived Python comparison were recovered and their outputs verified. Four of 39 roadmap milestones remain open. [Roadmap](../docs/tasks.md) · [Paper](../zpd_darbs/darbs/zpd.pdf) · [Slides](../zpd_darbs/prezentacija/prezentacija.pdf)
 
 ## 2026-11-25 · Hosted benchmark and controlled deduction tests
 
@@ -289,7 +289,7 @@ codespaces with that repository"). It has to be done in the browser.
 
 Also cleaned up: the `mini_long` results are written into
 [docs/rezultati.md](../docs/rezultati.md), [docs/tasks.md](../docs/tasks.md)
-(8.1) and [docs/geo-lm.md](../docs/geo-lm.md); the empty
+(8.1) and [docs/geo-lm.md](../docs/models.md#geo-lm); the empty
 `results/jgex_ag_231/mini_long_model.jsonl` from the interrupted rerun was
 deleted; the leftover links to the dropped `docs/present.md` were removed.
 `setup.sh` was run here and passes (85 tests).

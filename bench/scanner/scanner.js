@@ -3,10 +3,10 @@
   const el = id => document.getElementById(id);
   const captions = {
     given:
-        'The tick marks show the equal sides AB and DE. Since these sides are also parallel, they form opposite sides of parallelogram ABDE.',
+        'Svītriņas apzīmē vienādās malas AB un DE. Tās ir arī paralēlas, tāpēc ABDE ir paralelograms.',
     triangles:
-        'ABDE is a parallelogram, so AE = BD. The parallel sides give two matching angles in triangles AEF and DBC.',
-    goal: 'The two triangles are congruent. Their corresponding sides give AF = CD and BC = EF.'
+        'ABDE ir paralelograms, tāpēc AE = BD. No malu paralelitātes trijstūros AEF un DBC iegūst arī divus vienādu leņķu pārus.',
+    goal: 'Abi trijstūri ir vienādi, tāpēc vienādi ir arī to atbilstošo malu garumi. Tātad AF = CD un BC = EF.'
   };
   for (const button of el('hexagon').querySelectorAll('button')) {
     button.onclick = () => {
@@ -18,62 +18,93 @@
   }
 
   const records = JSON.parse(el('record-data').textContent);
+  const proofRules = {
+    r03:'Ievilkto leņķu vienādība', r04:'Ievilktā četrstūra pazīme',
+    r06:'Trijstūra viduslīnija', r07:'Talēsa teorēma', r13:'Vienādsānu trijstūra pamata leņķi',
+    r14:'Vienādsānu trijstūra pazīme', r17:'Centra leņķis un ievilktais leņķis',
+    r26:'Paralelograma diagonāles', r28:'Paralēlas taisnes ar kopīgu punktu sakrīt',
+    r34:'Trijstūru līdzība pēc diviem leņķiem', r36:'Trijstūru vienādība pēc diviem leņķiem un malas',
+    r37:'Trijstūru vienādība pēc diviem leņķiem un malas', r52:'Līdzīgu trijstūru īpašības',
+    r53:'Līdzīgu trijstūru īpašības', r54:'Viduspunkta definīcija', r55:'Viduspunkta vienādie attālumi',
+    r56:'Viduspunkts uz taisnes', r61:'Trijstūru līdzība pēc trim malām',
+    r63:'Trijstūru līdzība pēc divām malām un ietvertā leņķa',
+    r66:'Trijstūru vienādība pēc divām malām un ietvertā leņķa',
+    r72:'Vienas riņķa līnijas rādiusi ir vienādi', r73:'Riņķa līnijas noteikšana pēc vienādiem rādiusiem',
+    r77:'Vienādu trijstūru atbilstošie elementi', r78:'Vienādu trijstūru atbilstošie elementi',
+    r79:'Garumu vienādības dalīšana', r82:'Nogriežņi uz vienas taisnes'
+  };
+  function proofRuleLabel(rule) {
+    if (rule === 'AR Deduction') return 'Algebriskie pārveidojumi';
+    const id = rule.split(' ')[0];
+    return proofRules[id] ? proofRules[id] + ' (' + id + ')' : rule;
+  }
+  function proofFactLabel(fact) {
+    return fact.replace(/(\S+) is the circumcenter of the circle ●(\S+)/g, '$1 ir trijstūra $2 apvilktās riņķa līnijas centrs')
+      .replace(/(\S+) is the midpoint of (\S+)/g, '$1 ir nogriežņa $2 viduspunkts')
+      .replace(/(▲\S+) has the same orientation as (▲\S+)/g, '$1 un $2 ir vienādi orientēti')
+      .replace(/(▲\S+) has the opposite orientation (?:as|to) (▲\S+)/g, '$1 un $2 ir pretēji orientēti')
+      .replace(/ are not collinear\b/g, ' neatrodas uz vienas taisnes')
+      .replace(/ are collinear\b/g, ' atrodas uz vienas taisnes');
+  }
   const examples = [
     [
-      'Quadrilateral midpoints',
+      'Četrstūra malu viduspunkti',
       'a b c d = quadrangle a b c d;\ne = midpoint e a b;\nf = midpoint f b c;\ng = midpoint g c d;\nh = midpoint h d a\n? para e f g h'
     ],
-    ['Triangle midline', 'a b c = triangle a b c;\nm = midpoint m a b;\nn = midpoint n a c\n? para m n b c'],
-    ['Two halves of a segment', 'a b = segment a b;\nm = midpoint m a b\n? cong a m m b'],
-    ['A claim that fails', 'a b c = triangle a b c;\nm = midpoint m a b\n? coll a m c'],
-    ['Equal sides on one drawing', 'a b c = triangle a b c ? cong a b a c']
+    ['Trijstūra viduslīnija', 'a b c = triangle a b c;\nm = midpoint m a b;\nn = midpoint n a c\n? para m n b c'],
+    ['Nogriežņa abas puses', 'a b = segment a b;\nm = midpoint m a b\n? cong a m m b'],
+    ['Apgalvojums ar pretpiemēru', 'a b c = triangle a b c;\nm = midpoint m a b\n? coll a m c'],
+    ['Vienādas malas vienā zīmējumā', 'a b c = triangle a b c ? cong a b a c']
   ];
   const searchExamples = [
-    ['Equal radii of a circumcircle', 'p q r = triangle p q r;\nt = circle t p q r\n? cong t p t r'],
-    ['Perpendicular foot', 'p q r = triangle p q r;\ns = foot s p q r\n? perp p s q r'],
+    ['Apvilktās riņķa līnijas rādiusi', 'p q r = triangle p q r;\nt = circle t p q r\n? cong t p t r'],
+    ['Perpendikula pamats', 'p q r = triangle p q r;\ns = foot s p q r\n? perp p s q r'],
     examples[1],
     examples[3]
   ];
-  const startRecord = 'latvia/school/1999-00_50/grade10/p4';
+  const examplesFromArchive = {
+    '#sessturis': ['latvia/open/2021-22_47/grade09/p3', 'no_similarity', 'deduction'],
+    '#hordas-viduspunkts': ['latvia/school/1999-00_50/grade10/p4', 'circles', 'combined'],
+  };
   const initialShapes = {free: 1, segment: 2, triangle: 3, quadrangle: 4};
   const arities = {para: 4, cong: 4, coll: 3, midp: 3};
-  const cap = name => name.toUpperCase();
+  const cap = name => name.toUpperCase().replace(/\d/g, digit => '₀₁₂₃₄₅₆₇₈₉'[Number(digit)]);
   const segment = (a, b) => cap(a) + cap(b);
   function goalLabel(type, names) {
     const [a, b, c, d] = names;
     if (type === 'para' || type === 'cong')
       return segment(a, b) + (type === 'para' ? ' ∥ ' : ' = ') + segment(c, d);
     if (type === 'coll')
-      return names.map(cap).join(', ') + ' collinear';
-    return cap(a) + ' is the midpoint of ' + segment(b, c);
+      return names.map(cap).join(', ') + ' atrodas uz vienas taisnes';
+    return cap(a) + ' ir viduspunkts nogrieznim ' + segment(b, c);
   }
 
   // Each free point is an independent vector. A common power-of-two denominator
   // makes all midpoint operations exact, even for nested constructions.
   function analyze(input) {
     if (input.length > 5000)
-      throw Error('Use a construction under 5,000 characters.');
+      throw Error('Konstrukcijas garums nedrīkst pārsniegt 5000 rakstzīmju.');
     const parts = input.trim().toLowerCase().split('?');
     if (parts.length !== 2 || !parts[0] || !parts[1].trim())
-      throw Error('Separate the construction from one goal with a question mark (?).');
+      throw Error('Atdali konstrukciju un vienu pierādāmo apgalvojumu ar jautājuma zīmi.');
     const clauses = parts[0].split(';').map(s => s.trim()).filter(Boolean);
     if (clauses.length > 64)
-      throw Error('Use at most 64 construction clauses.');
+      throw Error('Ievadi ne vairāk kā 64 konstrukcijas.');
     const points = new Map(), free = [], edges = [], trace = [];
     const unit = 1n << BigInt(clauses.length);
     for (const clause of clauses) {
       const sides = clause.split('=').map(s => s.trim());
       if (sides.length !== 2 || !sides[0] || !sides[1])
-        throw Error('Expected “point = construction” in: ' + clause);
+        throw Error('Šeit vajadzīgs pieraksts «punkts = konstrukcija»: ' + clause);
       const names = sides[0].split(/\s+/), [op, ...args] = sides[1].split(/\s+/);
       for (const n of names) {
         if (!/^[a-z][a-z0-9_]{0,11}$/.test(n) || points.has(n) || names.filter(x => x === n).length > 1)
           throw Error(
-              'Each point needs a unique name of up to 12 letters, digits or underscores, starting with a letter.');
+              'Punkta nosaukumu sāc ar burtu. Izmanto līdz 12 burtiem, cipariem vai pasvītrojumiem un neatkārto nosaukumu.');
       }
       if (Object.hasOwn(initialShapes, op)) {
         if (names.length !== initialShapes[op] || names.join(' ') !== args.join(' '))
-          throw Error('List the same ' + initialShapes[op] + ' point names on both sides of ' + op + '.');
+          throw Error('Atkārto tos pašus ' + initialShapes[op] + ' punktu nosaukumus abās pusēs konstrukcijā ' + op + '.');
         for (const n of names) {
           points.set(n, new Map([[n, unit]]));
           free.push(n);
@@ -88,7 +119,7 @@
         const [n, a, b] = args;
         if (names.length !== 1 || args.length !== 3 || names[0] !== n || !points.has(a) || !points.has(b) ||
             a === b)
-          throw Error('A midpoint needs two distinct, previously defined endpoints.');
+          throw Error('Viduspunktam jānorāda divi dažādi, iepriekš definēti galapunkti.');
         const v =
             new Map(free.map(k => [k, ((points.get(a).get(k) || 0n) + (points.get(b).get(k) || 0n)) / 2n]));
         points.set(n, v);
@@ -96,32 +127,32 @@
         trace.push(cap(n) + ' = (' + cap(a) + ' + ' + cap(b) + ') / 2');
       } else
         throw Error(
-            '“' + op + '” is outside the midpoint checker. Use DD-AR search for Newclid constructions.');
+            '“' + op + '” nevar pārbaudīt viduspunktu režīmā. Izvēlies pierādījuma meklēšanu.');
     }
     const [type, ...args] = parts[1].trim().split(/\s+/);
     if (!Object.hasOwn(arities, type) || args.length !== arities[type])
-      throw Error('Use one goal: para a b c d, cong a b c d, coll a b c, or midp m a b.');
+      throw Error('Norādi vienu mērķi (para a b c d, cong a b c d, coll a b c vai midp m a b).');
     for (const n of args)
       if (!points.has(n))
-        throw Error('The goal uses an undefined point: ' + n + '.');
+        throw Error('Mērķī izmantots nedefinēts punkts ' + n + '.');
     function diff(a, b) {
       return free.map(k => (points.get(b).get(k) || 0n) - (points.get(a).get(k) || 0n));
     }
     const [a, b, c, d] = args;
     const u = diff(a, b), v = d ? diff(c, d) : diff(a, c);
     if (!u.some(Boolean) || !v.some(Boolean))
-      throw Error('The goal uses a segment with identical endpoints.');
+      throw Error('Mērķī norādīts nogrieznis, kura galapunkti sakrīt.');
     let proved, rule;
     if (type === 'para' || type === 'coll') {
       const pivot = u.findIndex(x => x !== 0n);
       proved = u.every((x, i) => x * v[pivot] === v[i] * u[pivot]);
-      rule = 'The two direction vectors are proportional.';
+      rule = 'Abu nogriežņu virziena vektori ir proporcionāli.';
     } else if (type === 'cong') {
       proved = u.every((x, i) => x === v[i]) || u.every((x, i) => x === -v[i]);
-      rule = 'The segment vectors agree up to sign, so their lengths are equal.';
+      rule = 'Abu nogriežņu vektori sakrīt vai ir pretēji, tādēļ nogriežņi ir vienādi gari.';
     } else {
       proved = u.every((x, i) => x === -v[i]);
-      rule = 'The two endpoint vectors from the claimed midpoint are opposites.';
+      rule = 'Vektori no viduspunkta uz abiem galapunktiem ir pretēji.';
     }
     const describe = vec => vec.map((x, i) => x === 0n ? '' : String(x) + '·' + cap(free[i]))
                                 .filter(Boolean)
@@ -129,17 +160,18 @@
                                 .replaceAll('+ -', '− ') ||
         '0';
     trace.push(
-        '', 'After substitution (common denominator ' + unit + '):',
+        '', 'Pēc ievietošanas (kopējais saucējs ' + unit + '):',
         segment(a, b) + ' = (' + describe(u) + ') / ' + unit,
         (d ? segment(c, d) : segment(a, c)) + ' = (' + describe(v) + ') / ' + unit, '',
         proved ?
             rule :
-            'The coefficient identity fails.');
+            'Koeficientu vienādība neizpildās.');
     if (d)
       edges.push([a, b, 'goal'], [c, d, 'goal']);
     else
       edges.push([a, b, 'goal'], [a, c, 'goal']);
-    const base = free.map((n, i) => {
+    // Use an irregular example so the drawing does not suggest extra symmetries.
+    const base = free.length === 4 ? [[-1.10, -.58], [.48, -.82], [.94, .64], [-.72, .35]] : free.map((n, i) => {
       const theta = -Math.PI * .83 + i * 2 * Math.PI / free.length;
       return [Math.cos(theta) * (1 + .09 * (i % 2)), Math.sin(theta) * .72 + .05 * (i % 3)];
     });
@@ -155,26 +187,52 @@
   const svg = el('drawing'), ns = 'http://www.w3.org/2000/svg';
   let lastFigure = null, mode = null, frames = [];
   let revision = 0, searchActive = false, serviceAvailable = false, serviceCheck = null;
+  let serviceState = 'unknown';
+  const offline = location.protocol === 'file:';
   const drafts = new Map();
-  function draw(coords = [], edges = [], empty = 'No coordinates were saved for this run.', activePoints = []) {
+  function draw(coords = [], edges = [], empty = 'Šim mēģinājumam nav saglabātu koordinātu.', activePoints = []) {
     lastFigure = [coords, edges, empty, activePoints];
-    svg.replaceChildren();
     el('empty-figure').hidden = !!coords.length;
     el('empty-figure').textContent = empty;
-    el('point-count').textContent = coords.length ? coords.length + ' points' : '';
-    svg.setAttribute(
-        'aria-label',
-        coords.length ? 'Construction with points ' + coords.map(p => cap(p[0])).join(', ') : empty);
-    if (!coords.length)
-      return;
+    el('point-count').textContent = coords.length ? coords.length + ' punkti' : '';
+    paintFigure(svg, coords, edges, activePoints, el('labels').checked, empty);
+  }
+  function constructionCircle(edge, positions) {
+    const [a, b, kind, c] = edge;
+    if (!['circle','diameter','circumcircle'].includes(kind) || !positions.has(a) || !positions.has(b)) return null;
+    const [ax, ay] = positions.get(a), [bx, by] = positions.get(b);
+    let x = ax, y = ay, radius = Math.hypot(ax-bx, ay-by);
+    if (kind === 'diameter') {
+      x = (ax+bx)/2; y = (ay+by)/2; radius /= 2;
+    } else if (kind === 'circumcircle') {
+      if (!positions.has(c)) return null;
+      const [cx, cy] = positions.get(c);
+      const ux = bx-ax, uy = by-ay, vx = cx-ax, vy = cy-ay;
+      const det = 2*(ux*vy-uy*vx), u2 = ux*ux+uy*uy, v2 = vx*vx+vy*vy;
+      if (Math.abs(det) <= 1e-10*Math.max(u2,v2)) return null;
+      x += (u2*vy-v2*uy)/det; y += (ux*v2-vx*u2)/det;
+      radius = Math.hypot(x-ax,y-ay);
+    }
+    return Number.isFinite(radius) && radius > 0 ? [x,y,radius] : null;
+  }
+  function paintFigure(target, coords, edges, activePoints, labels, empty) {
+    target.replaceChildren();
+    target.setAttribute('aria-label', coords.length ? 'Figūra ar punktiem ' + coords.map(p => cap(p[0])).join(', ') : empty);
+    if (!coords.length) return;
     const xs = coords.map(p => p[1]), ys = coords.map(p => p[2]);
     const positions = new Map(coords.map(([name, x, y]) => [name, [x, y]]));
-    for (const [center, rim, kind] of edges) {
-      if (kind !== 'circle' || !positions.has(center) || !positions.has(rim)) continue;
-      const [x, y] = positions.get(center), [a, b] = positions.get(rim);
-      const radius = Math.hypot(a-x, b-y);
-      xs.push(x-radius, x+radius);
-      ys.push(y-radius, y+radius);
+    const span = Math.max(Math.max(...xs)-Math.min(...xs), Math.max(...ys)-Math.min(...ys));
+    const circles = new Map();
+    for (const edge of edges) {
+      const circle = constructionCircle(edge, positions);
+      if (!circle || circles.has(circle.join(','))) continue;
+      circles.set(circle.join(','), circle);
+      const [x, y, radius] = circle;
+      // A nearly straight arc may have a very distant center. Keep its named points legible.
+      if (radius <= 3*span) {
+        xs.push(x-radius, x+radius);
+        ys.push(y-radius, y+radius);
+      }
     }
     const loX = Math.min(...xs), hiX = Math.max(...xs), loY = Math.min(...ys), hiY = Math.max(...ys);
     const scale = Math.min(490 / Math.max(.0001, hiX - loX), 245 / Math.max(.0001, hiY - loY));
@@ -188,20 +246,24 @@
         n.setAttribute(k, v);
       if (label)
         n.textContent = label;
-      svg.appendChild(n);
+      target.appendChild(n);
+    }
+    for (const [x, y, radius] of circles.values()) {
+      node('circle', {cx:310+(x-(loX+hiX)/2)*scale, cy:175-(y-(loY+hiY)/2)*scale,
+        r:radius*scale, class:'construction-circle'});
     }
     for (const [a, b, kind] of edges) {
+      if (['circle','diameter','circumcircle'].includes(kind)) continue;
       if (!available.has(a) || !available.has(b))
         continue;
       const [x, y] = available.get(a), [xx, yy] = available.get(b);
-      if (kind === 'circle') node('circle', {cx:x, cy:y, r:Math.hypot(xx-x, yy-y), class:'construction-circle'});
-      else node('line', {x1: x, y1: y, x2: xx, y2: yy, class: 'edge-' + kind});
+      node('line', {x1: x, y1: y, x2: xx, y2: yy, class: 'edge-' + kind});
     }
     for (const [n, [x, y, built]] of available) {
       if (activePoints.includes(n))
         node('circle', {cx: x, cy: y, r: 10, class: 'step-halo'});
       node('circle', {cx: x, cy: y, r: 5, class: built ? 'dot-built' : 'dot-given'});
-      if (el('labels').checked)
+      if (labels)
         node(
             'text', {
               x: x + (x < 310 ? -10 : 10),
@@ -231,28 +293,94 @@
     s.dataset.kind = kind;
     el('transcript').hidden = !hasTrace;
   }
+  function levelLabel(level) {
+    return {1: 'I · dotajā figūrā', 2: 'II · ar vienu palīgpunktu'}[level] || 'Nav noteikts';
+  }
+  function archiveSetting() {
+    return el('rules').value + (el('use-ar').checked ? '' : '_no_ar');
+  }
+  function selectWitness(row) {
+    const filter = el('level-filter').value;
+    if (filter !== '1' && filter !== '2') return;
+    const setting = archiveSetting();
+    const options = el('policy');
+    if (row.runs[setting + '-' + options.value].level === Number(filter)) return;
+    const policy = ['deduction', 'heuristics', 'combined'].find(
+        name => row.runs[setting + '-' + name].level === Number(filter));
+    options.value = policy;
+  }
+  function filterArchive(preferred) {
+    const setting = archiveSetting(), filter = el('level-filter').value;
+    const rows = records.filter(row => filter === 'all' ||
+        (!row.invalid_input && String(row.levels[setting] ?? 'unknown') === filter));
+    const choices = el('example');
+    choices.replaceChildren(...rows.map(row => new Option(row.label, row.id)));
+    if (rows.some(row => row.id === preferred)) choices.value = preferred;
+    choices.disabled = el('scan').disabled = rows.length === 0;
+    el('archive-count').textContent = 'Atlasīto ierakstu skaits: ' + rows.length;
+    pending();
+    if (rows.length) {
+      selectWitness(rows.find(row => row.id === choices.value));
+      inspectRecord();
+    } else {
+      el('archive-statement').textContent = '';
+      el('archive-source').hidden = true;
+      state('Nav atbilstību', 'neutral');
+      el('goal-text').textContent = 'Nav atlasītu uzdevumu';
+      el('result-text').textContent = 'Šajos meklējumos tādu ierakstu nav. Izvēlies citu līmeni vai teorēmu kopu.';
+      draw([], [], 'Nav atlasīta uzdevuma.');
+    }
+  }
+  function describeAuxiliary(clause) {
+    const [names, rhs] = clause.split('=').map(part => part.trim());
+    if (!rhs) return clause;
+    const calls = rhs.split(',').map(call => call.trim().split(/\s+/));
+    const [op, point, a, b, c] = calls[0];
+    if (point !== names || !a || !b) return clause;
+    const label = cap(point);
+    if (calls.length === 1 && op === 'circle' && c)
+      return label + ' ir trijstūra ' + cap(a + b + c) + ' apvilktās riņķa līnijas centrs.';
+    const midpoint = calls.length === 1 && op === 'midpoint';
+    const onBisector = calls.length === 2 && op === 'on_line'
+        && calls[1].join(' ') === ['on_bline', point, a, b].join(' ');
+    if (midpoint || onBisector) return label + ' ir nogriežņa ' + cap(a + b) + ' viduspunkts.';
+    return clause;
+  }
   function inspectRecord() {
     const row = records.find(x => x.id === el('example').value);
+    el('archive-statement').textContent = row.statement;
+    const source = el('archive-source');
+    source.hidden = false;
+    source.href = (location.protocol === 'file:' ? '../../' : 'https://github.com/Sweeeeeeeee/zpd/blob/main/') + row.source_path;
     const cfg = el('rules').value + (el('use-ar').checked ? '' : '_no_ar') + '-' + el('policy').value;
     const r = row.runs[cfg], proof = r.proof || '';
     const names = {
-      proved: 'Recorded transcript',
-      resource_limit: 'Resource limit',
-      errors: 'Engine error',
-      other_unproved: 'No proof found'
+      proved: 'Saglabāti risinājuma soļi',
+      resource_limit: 'Sasniegts resursu ierobežojums',
+      errors: 'Risinātāja kļūda',
+      other_unproved: 'Pierādījumu neatrada'
     };
-    state(names[r.outcome], 'neutral', true);
-    el('goal-text').textContent = row.input.split('?').at(-1).trim();
+    state(row.invalid_input ? 'Kļūdains uzdevuma pieraksts' : names[r.outcome], row.invalid_input ? 'error' : 'neutral', true);
+    el('goal-text').textContent = row.input.split('?').at(-1).trim().split(';').map(clause => {
+      const [type, ...points] = clause.trim().split(/\s+/);
+      return arities[type] === points.length ? goalLabel(type, points) : clause.trim();
+    }).join(' un ');
     const aux = (r.aux || []).flatMap(a => a.clauses || []);
     el('result-text').textContent = aux.length ?
-        'Recorded auxiliary construction: ' + aux.join('; ') :
-        r.reason || 'The solver returned a transcript using the given construction.';
-    el('trace-title').textContent = proof ? 'Recorded proof transcript' : 'Recorded input and outcome';
+        aux.map(describeAuxiliary).join(' ') :
+        proof ? 'Risinātājs ieguva izvedumu no sākotnēji dotās konstrukcijas.' : 'Apturēšanas iemesls saglabāts mēģinājuma pierakstā.';
+    if (row.invalid_input) {
+      el('result-text').textContent = 'Oriģinālā dots 60° leņķis. Šajā pierakstā iespējami arī 120°, un tad apgalvojums nav spēkā. Saglabāto mēģinājumu var apskatīt arhīvā.';
+    }
+    el('trace-title').textContent = proof ? 'Saglabātie risinājuma soļi' : 'Saglabātā ievade un rezultāts';
     el('trace').textContent = row.input + '\n\n' + (proof || r.reason || names[r.outcome]);
-    readings([['Solver time', r.seconds + ' s'], ['Peak memory', r.memory + ' MiB']]);
-    drawTranscript(row.input, proof, aux);
+    const setting = archiveSetting();
+    readings([['Zemākais atrastais līmenis šajā jomā', row.invalid_input ? 'Izslēgts no vērtējuma' : levelLabel(row.levels[setting])],
+              ['Izvēlētajā mēģinājumā', row.invalid_input ? 'Izslēgts no vērtējuma' : levelLabel(r.level)],
+              ['Šī mēģinājuma laiks', r.seconds + ' s']]);
+    drawTranscript(row.input, proof, aux, undefined, row.id);
   }
-  function drawTranscript(input, proof, aux, originalFigure) {
+  function traceGeometry(input, proof, aux, originalFigure, sourceId) {
     // In Newclid's Point.__str__, each suffix letter or underscore is escaped
     // with an underscore. Suffix digits are printed as Unicode subscripts.
     const rawName = printed => printed.replace(/_(.)|[₀-₉]/gu,
@@ -262,6 +390,9 @@
         m => [rawName(m[1]), Number(m[2]), Number(m[3]), false]) :
         (originalFigure || []).map(([name, x, y]) => [name, x, y, false]);
     const edges = [];
+    // The contest statement names a second circle centered at O₂ through A.
+    // Its other intersection is encoded by a reflection in this archived input.
+    if (sourceId === 'latvia/open/1976-77_04/grade10/p1') edges.push(['o2', 'a', 'circle']);
     const auxiliary = new Set(aux.flatMap(clause => clause.toLowerCase().split('=')[0].trim().split(/\s+/)));
     const built = new Set(auxiliary);
     const [setup, goals] = input.toLowerCase().split('?');
@@ -282,7 +413,15 @@
         if (op === 'midpoint') edges.push([a, x, 'built'], [x, b, 'built']);
         if (op === 'foot') edges.push([a, x, 'built'], [b, c, 'given']);
         if (op === 'circle') edges.push([x, a, 'circle']);
+        if (op === 'on_circle') edges.push([a, b, 'circle']);
+        if (op === 'on_dia') edges.push([a, b, 'diameter']);
+        if (op === 'on_circum') edges.push([a, b, 'circumcircle', c]);
+        if (op === 'intersection_cc') edges.push([a, c, 'circle'], [b, c, 'circle']);
+        if (op === 'intersection_lc') edges.push([b, c, 'circle'], [a, c, 'given']);
         if (op === 'on_line') edges.push([a, b, 'given'], [x, a, 'built']);
+        if (op === 'on_pline') edges.push([x, a, 'built'], [b, c, 'given']);
+        if (op === 'parallelogram' && pts.length === 1)
+          edges.push([x, a, 'built'], [a, b, 'given'], [b, c, 'given'], [c, x, 'built']);
       }
       if (index < original.length) originalEdgeCount = edges.length;
     }
@@ -295,7 +434,12 @@
       }
     }
     coords.forEach(p => p[3] = built.has(p[0]));
-    draw(coords, edges, 'This run returned no diagram coordinates.');
+    return {coords, edges, auxiliary, built, originalEdgeCount, setup, printedPoints, rawName};
+  }
+  function drawTranscript(input, proof, aux, originalFigure, sourceId) {
+    const {coords, edges, auxiliary, built, originalEdgeCount, setup, printedPoints, rawName} =
+        traceGeometry(input, proof, aux, originalFigure, sourceId);
+    draw(coords, edges, 'Šim mēģinājumam nav zīmējuma koordinātu.');
     if (!coords.length || !proof.includes('# Proof:')) return;
     const body = proof.split('# Proof:')[1].split('# Appendix:')[0];
     const steps = [...body.matchAll(/^\s*(\d+)\.\s*\|\s*(.*?)\s*=\((.*?)\)>\s*(.+)$/gm)];
@@ -304,16 +448,21 @@
     const baseEdges = edges.filter(e => e[2] !== 'goal');
     const originalCoords = originalFigure?.length ? originalFigure.map(([n,x,y]) => [n,x,y,built.has(n)]) :
         coords.filter(p => !auxiliary.has(p[0]));
-    frames = [{label:'Original figure', coords:originalCoords,
+    frames = [{label:'Sākotnējā figūra', coords:originalCoords,
       edges:[...edges.slice(0, originalEdgeCount), ...edges.filter(e => e[2] === 'goal')],
-      active:[], caption:'Input construction\n' + setup.trim()}];
-    if (auxiliary.size) frames.push({label:'Added construction', coords, edges, active:[...auxiliary],
-      caption:aux.join('\n')});
+      active:[], caption:'Sākotnējā konstrukcija\n' + setup.trim()}];
+    if (auxiliary.size) frames.push({label:'Pievienotā konstrukcija', coords, edges, active:[...auxiliary],
+      caption:aux.map(describeAuxiliary).join('\n')});
     for (const [, number, premises, rule, conclusion] of steps) {
       const active = new Set(), stepEdges = [];
       // Geometry objects concatenate printed point names (e.g. AB, A₁B).
       // Ignore reference numbers, rule names and ordinary English words.
       const facts = (premises + ' ' + conclusion).replace(/\[[^\]]*\]/g, '');
+      for (const match of facts.matchAll(/▲((?:[A-Z](?:_.|[₀-₉])*){3})(?![A-Za-z_₀-₉])/gu)) {
+        const triangle = match[1].match(/[A-Z](?:_.|[₀-₉])*/gu).map(n => names.get(n));
+        if (triangle.every(Boolean))
+          triangle.forEach((point, i) => stepEdges.push([point, triangle[(i + 1) % 3], 'step']));
+      }
       for (const block of facts.match(/[A-Za-z_₀-₉]+/gu) || []) {
         const tokens = block.match(/[A-Z](?:_.|[₀-₉])*/gu) || [];
         if (tokens.join('') !== block || !tokens.every(n => names.has(n))) continue;
@@ -321,10 +470,10 @@
         ids.forEach(n => active.add(n));
         if (ids.length === 2) stepEdges.push([...ids, 'step']);
       }
-      frames.push({label:'Step ' + number + ' · ' + rule, coords, edges:[...baseEdges, ...stepEdges],
-        active:[...active], caption:premises + '\n' + rule + ' ⇒ ' + conclusion});
+      frames.push({label:'Solis ' + number + ' · ' + proofRuleLabel(rule), coords, edges:[...baseEdges, ...stepEdges],
+        active:[...active], caption:proofFactLabel(premises) + '\n' + proofRuleLabel(rule) + ' ⇒ ' + proofFactLabel(conclusion)});
     }
-    openFrames('Explore the transcript');
+    openFrames('Risinājuma soļi');
   }
 
   function openFrames(label) {
@@ -352,20 +501,20 @@
     const calculation = analyze(input);
     const certificate = ZpdAffine.verify(input);
     if (certificate.proved !== calculation.proved)
-      throw Error('The two exact calculations disagree. This goal requires review.');
+      throw Error('Abi precīzie aprēķini atšķiras. Mērķis jāpārbauda atsevišķi.');
     const refuted = certificate.status === 'counterexample';
-    state(certificate.proved ? 'Verified' : refuted ? 'Counterexample' : 'Inconclusive',
+    state(certificate.proved ? 'Pierādīts' : refuted ? 'Pretpiemērs' : 'Nav izšķirts',
           certificate.proved ? 'pass' : 'neutral', true);
     el('goal-text').textContent = calculation.goal;
     el('result-text').textContent = certificate.proved ?
-        'Two exact calculations verify this identity. ' + certificate.assumptions :
-        refuted ? 'The figure shows a construction where the stated goal fails. ' + certificate.assumptions :
-                  'The check produced no verified counterexample. ' + certificate.assumptions;
-    el('trace-title').textContent = refuted ? 'Counterexample coordinates and calculation' : 'Exact calculation and assumptions';
+        'Divi neatkarīgi aprēķini apstiprina sakarību visām figūrām, kas atbilst pārbaudes nosacījumiem.' :
+        refuted ? 'Zīmējumā dotie nosacījumi ir spēkā, bet apgalvojums neizpildās.' :
+                  'Pārbaudītu pretpiemēru neatrada.';
+    el('trace-title').textContent = refuted ? 'Pretpiemēra koordinātas un aprēķins' : 'Aprēķins un tā pieņēmumi';
     el('trace').textContent = [input, calculation.trace, certificate.trace].join('\n\n');
-    readings([['Free points', calculation.free], ['Midpoints', calculation.coords.length - calculation.free]]);
+    readings([['Brīvie punkti', calculation.free], ['Viduspunkti', calculation.coords.length - calculation.free]]);
     const coords = refuted ? certificate.witness.coords : calculation.coords, edges = calculation.edges;
-    frames = [{label:'Full construction', coords, edges, active:[], caption:calculation.goal}];
+    frames = [{label:'Visa figūra', coords, edges, active:[], caption:calculation.goal}];
     const visible = new Set();
     for (const clause of input.toLowerCase().split('?')[0].split(';').filter(s => s.trim())) {
       const [lhs, rhs] = clause.split('=').map(s => s.trim());
@@ -375,98 +524,147 @@
         coords:coords.filter(([n]) => visible.has(n)), edges:edges.filter(e => e[2] !== 'goal'),
         active:rhs.split(/\s+/).slice(1), caption:clause.trim()});
     }
-    frames.push({label:refuted ? 'Counterexample' : 'Goal calculation', coords, edges,
+    frames.push({label:refuted ? 'Pretpiemērs' : 'Mērķa pārbaude', coords, edges,
       active:certificate.goal.split(' ').slice(1),
       caption:refuted ? certificate.witness.residual : calculation.trace.split('\n').at(-1)});
     if (certificate.matchingDrawing) {
-      frames.push({label:'Second drawing · goal holds', coords:certificate.matchingDrawing.coords, edges,
-        active:certificate.goal.split(' ').slice(1), caption:'Same construction. ' + certificate.matchingDrawing.residual});
+      frames.push({label:'Otrs zīmējums — apgalvojums izpildās', coords:certificate.matchingDrawing.coords, edges,
+        active:certificate.goal.split(' ').slice(1), caption:'Tie paši nosacījumi. ' + certificate.matchingDrawing.residual});
     }
-    openFrames('Explore the calculation');
+    openFrames('Aprēķina soļi');
   }
 
   const searchLabels = {
-    transcript: 'Transcript returned',
-    goal_without_transcript: 'Goal reached, proof unavailable',
-    resource_limit: 'Resource limit',
-    saturated: 'Deduction exhausted',
-    search_exhausted: 'Search exhausted',
-    construction_failed: 'Construction failed',
-    engine_error: 'Engine error'
+    invalid_input: 'Ievades pierakstā ir kļūda',
+    timeout: 'Beidzies meklēšanai atvēlētais laiks',
+    transcript: 'Iegūti risinājuma soļi',
+    goal_without_transcript: 'Mērķis sasniegts, soļu pieraksts nav pieejams',
+    resource_limit: 'Sasniegts resursu ierobežojums',
+    saturated: 'Ar dotajiem punktiem meklēšana apstājusies',
+    search_exhausted: 'Meklēšana pabeigta bez pierādījuma',
+    construction_failed: 'Figūru neizdevās uzbūvēt',
+    engine_error: 'Risinātāja kļūda'
   };
 
   function ruleCounts(counts) {
-    if (counts == null) return 'Unavailable';
-    return Object.entries(counts).map(([rule, count]) => rule + ' × ' + count).join(', ') || 'None recorded';
+    if (counts == null) return 'Nav datu';
+    return Object.entries(counts).map(([rule, count]) => rule + ' × ' + count).join(', ') || 'Nav reģistrēts';
+  }
+  function certificateText(line) {
+    const terms = {
+      'Exact coordinates': 'Precīzs koordinātu aprēķins',
+      'Perpendicular-bisector identity': 'Vidusperpendikula īpašība',
+      'The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).':
+          'Pirmās divas virsotnes ir atšķirīgas. Ar līdzības pārveidojumu tās novieto punktos (0, 0) un (1, 0).',
+      'The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.':
+          'Uzdevumā dots šaurleņķu trijstūris. Sakarību pārbauda visiem nedeģenerētiem trijstūriem, kuriem iespējams izpildīt norādītās konstrukcijas.',
+      'Use nondegenerate figures with distinct named points and defined lines.':
+          'Figūra nav deģenerēta, nosauktie punkti ir atšķirīgi un taisnes ir definētas.',
+      'The input construction holds and both lines in the goal have distinct endpoints.':
+          'Izpildās ievades nosacījumi. Katru mērķī minēto taisni nosaka divi atšķirīgi punkti.',
+      'Difference of the two squared distances': 'Abu attālumu kvadrātu starpība',
+      'Squared length of the first segment minus squared length of the second': 'Nogriežņu garumu kvadrātu starpība',
+      'Twice the proposed midpoint minus the sum of the endpoints, coordinate by coordinate':
+          'Divkāršotas viduspunkta koordinātas mīnus galapunktu koordinātu summa',
+      'Dot product of the two direction vectors': 'Virziena vektoru skalārais reizinājums',
+      'Determinant of the two direction vectors (parallel directions include coincident lines)':
+          'Virziena vektoru determinants (taisnes var arī sakrist)',
+      'Determinant of the two vectors from the first point': 'No pirmā punkta vilkto vektoru determinants'
+    };
+    return terms[line] || line.replace(/ must be noncollinear for (.+)\.$/, ' nedrīkst atrasties uz vienas taisnes konstrukcijā $1.')
+        .replace(' by the input midpoint definition.', ' pēc viduspunkta definīcijas.')
+        .replace(' by expansion.', ' pēc iekavu atvēršanas.').replace(' by ', ' pēc konstrukcijas ');
   }
   function showSearchResult(r) {
     if (!Object.hasOwn(searchLabels, r.status))
-      throw Error('The local server returned an unknown search outcome.');
+      throw Error('Risinātājs atgrieza neatpazītu rezultātu.');
     const aux = (r.aux || []).flatMap(a => a.clauses);
     const limits = r.limits;
-    const policy = r.policy === 'deduction' ? 'Deduction only' : 'Deduction + one auxiliary point';
+    const policy = r.policy === 'deduction' ? 'Tikai dotie punkti' : 'Atļauts viens palīgpunkts';
     const parts = [
-      'Input\n' + r.input, 'Goal\n' + r.goal, 'Outcome\n' + r.reason,
-      'Policy\n' + policy + ', rule set ' + r.rule_set + ', algebraic reasoning ' + (r.ar ? 'on' : 'off') + '. Up to ' + limits.max_depth +
-        ' auxiliary points, ' + limits.max_ddar_calls + ' deduction calls, ' + limits.time_s +
-        ' s for search, ' + limits.load_s + ' s for loading, ' + limits.cpu_s + ' CPU s, ' +
+      'Ievade\n' + r.input, 'Mērķis\n' + r.goal, 'Meklēšanas iznākums\n' + searchLabels[r.status],
+      'Meklēšanas iestatījumi\n' + policy + ', likumu kopa ' + r.rule_set + ', algebriskie pārveidojumi ' + ({all:'leņķiem un attiecībām', none:'izslēgti', angles:'tikai leņķiem', ratios:'tikai garumu attiecībām'}[r.ar_mode] || (r.ar ? 'ieslēgti' : 'izslēgti')) + '. Ierobežojumi: ' + limits.max_depth +
+        ' palīgpunkti, ' + limits.max_ddar_calls + ' dedukcijas mēģinājumi, ' + limits.time_s +
+        ' s meklēšanai, ' + limits.load_s + ' s ielādei, ' + limits.cpu_s + ' CPU s, ' +
         limits.memory_mb + ' MiB.',
-      'Rules in the transcript\n' + ruleCounts(r.rules_in_proof),
-      'Rules fired in the reported deduction run\n' + ruleCounts(r.rules_fired),
-      'Added constructions in returned solution\n' + (aux.join('; ') || 'None recorded'),
+      'Izvedumā izmantotie likumi\n' + ruleCounts(r.rules_in_proof),
+      'Visi mēģinājumā lietotie likumi\n' + ruleCounts(r.rules_fired),
+      'Atrisinājumā pievienotās konstrukcijas\n' + (aux.join('; ') || 'Nav reģistrēts'),
     ];
-    if (Number.isFinite(r.ddar_calls)) parts.push('Deduction calls used\n' + r.ddar_calls);
-    if (r.proof) parts.push('Solver transcript\n' + r.proof);
+    if (Number.isFinite(r.ddar_calls)) parts.push('Dedukcijas mēģinājumu skaits\n' + r.ddar_calls);
     const certificate = r.goal_certificate;
     const checked = certificate?.status === 'verified';
     if (checked) {
-      parts.push(['Independent proof of the input goal', certificate.method, ...certificate.assumptions,
-          ...(certificate.parameters ? ['Free real parameters: ' + (certificate.parameters.join(', ') || 'none')] : []),
-          ...certificate.steps, certificate.goal, certificate.criterion + ' = ' + certificate.residuals.join(', ')
+      parts.push(['Ievades mērķa neatkarīgais pierādījums', certificateText(certificate.method),
+          ...certificate.assumptions.map(certificateText),
+          ...(certificate.parameters ? ['Brīvie reālie parametri: ' + (certificate.parameters.join(', ') || 'nav')] : []),
+          ...certificate.steps.map(certificateText), certificate.goal, certificateText(certificate.criterion) + ' = ' + certificate.residuals.join(', ')
         ].join('\n'));
     } else if (certificate) {
-      parts.push('Independent goal check\n' + certificate.reason);
+      const outcomes = {outside_scope:'Koordinātu pārbaudītājs neatbalsta šo konstrukciju vai mērķi.',
+        limit:'Pārsniegta neatkarīgā aprēķina robeža.', unavailable:'Aprēķinu neizdevās pabeigt.',
+        inapplicable:'Figūrai vai mērķim nevar piemērot šo aprēķinu.',
+        unverified:'Mērķa sakarībai aprēķinātā izteiksme nav identiski nulle.'};
+      parts.push('Neatkarīgā mērķa pārbaude\n' + (outcomes[certificate.status] || 'Mērķis nav apstiprināts.'));
     }
     if (r.transcript_check) {
-      parts.push('Independent step replay\n' + (r.independently_verified ?
-          r.transcript_check.steps.map(s => 'Step ' + s.step + ' · ' + s.rule + ' from [' + s.premise + '] ⇒ ' + s.conclusion)
-            .concat(['Goal follows from ' + r.transcript_check.goal_reference]).join('\n') : r.transcript_check.reason));
+      parts.push('Neatkarīgā soļu pārbaude\n' + (r.independently_verified ?
+          r.transcript_check.steps.map(s => 'Solis ' + s.step + ' · ' + s.rule + ' no [' + s.premise + '] ⇒ ' + s.conclusion)
+            .concat(['Mērķis izriet no ' + r.transcript_check.goal_reference]).join('\n') :
+          !r.proof ? 'Nav soļu izdrukas.' : aux.length ? 'Palīgpunkta pastāvēšana un soļi jāpārbauda atsevišķi.' :
+          checked ? 'Pārbaudītājam neizdevās atkārtot visus izdrukātos soļus.' : 'Vispirms vajadzīgs neatkarīgs sākuma figūras mērķa pamatojums.'));
     }
-    const outcome = r.independently_verified ? (r.within_easy_limits ? 'Solved · easy under selected limits' : 'Solved') :
+    parts.push('Dzinēja sākotnējais ziņojums\n' + r.reason);
+    if (r.proof) parts.push('Dzinēja sākotnējais izvedums\n' + r.proof);
+    if (certificate?.reason) parts.push('Koordinātu pārbaudītāja sākotnējais ziņojums\n' + certificate.reason);
+    if (r.proof && r.transcript_check?.reason) parts.push('Soļu pārbaudītāja sākotnējais ziņojums\n' + r.transcript_check.reason);
+    const outcome = r.independently_verified ? (r.within_easy_limits ? 'Pierādīts izvēlētajās robežās' : 'Pierādīts') :
         searchLabels[r.status];
     state(outcome, r.independently_verified ? 'pass' : 'neutral', true);
     el('goal-text').textContent = r.goal;
     el('result-text').textContent = r.independently_verified ?
-        'Each numbered deduction and the input goal passed independent checks.' : checked ?
-        'An independent proof verifies the input goal on nondegenerate figures. ' +
-        (r.proof ? 'The solver transcript is available separately.' : r.reason) : r.status === 'transcript' ?
-        'Newclid returned a deduction transcript. Its steps still require independent verification.' : r.reason;
-    el('trace-title').textContent = checked ? 'Independent proof and search record' :
-        r.proof ? 'Input, rules and solver transcript' : 'Input, rules and stopping reason';
+        'Atsevišķi pārbaudīts gan katra soļa pamatojums, gan sākotnējais apgalvojums.' : checked ?
+        'Sākotnējais apgalvojums atsevišķi pierādīts nedeģenerētām figūrām. ' +
+        (r.proof ? 'Risinātāja soļus var aplūkot atsevišķi.' : 'Soļu pieraksts nav pieejams.') : r.status === 'transcript' ?
+        'Newclid ieguva izvedumu. Tā soļu pamatojums vēl jāpārbauda.' : 'Meklēšanas apstākļus un apturēšanas iemeslu var apskatīt pierakstā.';
+    el('trace-title').textContent = checked ? 'Neatkarīgais pierādījums un meklēšanas pieraksts' :
+        r.proof ? 'Ievade, likumi un izvedums' : 'Ievade, likumi un meklēšanas apturēšanas iemesls';
     el('trace').textContent = parts.join('\n\n');
-    const measurements = [];
-    if (Number.isFinite(r.wall_time)) measurements.push(['Solver time', r.wall_time.toFixed(2) + ' s']);
-    if (Number.isFinite(r.peak_memory_mb)) measurements.push(['Peak memory', Math.round(r.peak_memory_mb) + ' MiB']);
+    const measurements = [['Iegūtā izveduma līmenis', levelLabel(r.trace_level)]];
+    if (Number.isFinite(r.wall_time)) measurements.push(['Izpildes laiks', r.wall_time.toFixed(2) + ' s']);
+    if (Number.isFinite(r.peak_memory_mb)) measurements.push(['Lielākais atmiņas patēriņš', Math.round(r.peak_memory_mb) + ' MiB']);
+    if (r.footprint?.status === 'parsed') {
+      const uses = globalThis.ZpdCollection.methods(r.footprint);
+      const total = uses.reduce((sum,[,count]) => sum + count, 0);
+      measurements.unshift(['Atšķirīgi paņēmieni', uses.length], ['Atkārtotas lietošanas reizes', total - uses.length],
+        ['Garākā pamatojuma ķēde', r.footprint.chain + ' soļi']);
+      const names = uses.map(([id,n]) => {
+        const label = id === 'AR:angles' ? 'Leņķu algebra' : id === 'AR:ratios' ? 'Garumu attiecību algebra' : proofRuleLabel(id);
+        return label + ' × ' + n;
+      });
+      if (names.length) el('result-text').append(document.createTextNode(' Izmantotie paņēmieni: ' + names.join(', ') + '.'));
+    }
     readings(measurements);
     drawTranscript(r.input, r.proof || '', aux, r.original_figure);
   }
   function updateSearchControls() {
     if (mode !== 'engine') return;
-    el('scan').disabled = searchActive || !serviceAvailable;
-    el('engine-start').hidden = serviceAvailable || !!serviceCheck;
+    el('scan').disabled = searchActive || !!serviceCheck || (offline && !serviceAvailable);
+    el('engine-start').hidden = serviceAvailable || !!serviceCheck || !offline;
     el('engine-service').textContent = serviceAvailable ?
-        (searchActive && el('scan-state').textContent === 'Ready' ? 'The previous search is finishing.' : '') :
-        serviceCheck ? 'Checking for the local solver…' : 'DD-AR requires the local scanner server.';
+        (searchActive && el('scan-state').textContent === 'Gatavs' ? 'Vēl tiek pabeigta iepriekšējā meklēšana.' : '') :
+        serviceCheck ? 'Savienojas ar risinātāju…' : offline ? 'Šim režīmam vajadzīgs skenera serveris.' : serviceState === 'warming' ? 'Risinātājs vēl ielādē ģeometrijas bibliotēku. Pēc brīža spied meklēšanas pogu.' : 'Risinātājs pašlaik nav sasniedzams. Spied meklēšanas pogu, lai mēģinātu vēlreiz.';
   }
   async function checkService() {
     if (!serviceCheck && !serviceAvailable && ['http:', 'https:'].includes(location.protocol)) {
       serviceCheck = (async () => {
         try {
           const response = await fetch('/api/scanner-info', {
-            cache: 'no-store', headers: {Accept: 'application/json'}, signal: AbortSignal.timeout(6000)
+            cache: 'no-store', headers: {Accept: 'application/json'}, signal: AbortSignal.timeout(12000)
           });
           if (response.ok && response.headers.get('Content-Type')?.includes('application/json')) {
             const info = await response.json();
+            serviceState = info.state || 'unknown';
             serviceAvailable = info.available === true && ['deduction', 'one_point'].every(p => info.policies?.includes(p));
           }
         } catch {
@@ -479,38 +677,44 @@
     }
     updateSearchControls();
   }
+  async function requestScan(construction, policy, domain, ar) {
+    const response = await fetch('/api/scan', {
+      method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+      body: JSON.stringify({construction, policy, domain, ar}), signal: AbortSignal.timeout(90000)
+    });
+    const data = response.headers.get('Content-Type')?.includes('application/json') ? await response.json() : {};
+    return {response, data};
+  }
   async function search() {
+    if (searchActive) return;
+    if (!serviceAvailable) await checkService();
     if (!serviceAvailable || searchActive) return;
     const input = el('construction-input').value;
     const policy = el('engine-policy').value;
-    const domain = el('engine-domain').value, ar = el('engine-ar').checked;
+    const domain = el('engine-domain').value, ar = el('engine-algebra').value;
     const current = ++revision;
     const started = Date.now();
     searchActive = true;
-    state('Searching', 'neutral');
+    state('Meklē pierādījumu', 'neutral');
     updateSearchControls();
-    el('goal-text').textContent = input.split('?').at(1)?.trim() || 'Checking input';
+    el('goal-text').textContent = input.split('?').at(1)?.trim() || 'Pārbauda ievadi';
     el('result-text').textContent = el('engine-policy').selectedOptions[0].textContent;
-    draw([], [], 'The diagram will appear if the solver returns coordinates.');
-    readings([['Elapsed', '0 s']]);
+    draw([], [], 'Zīmējums parādīsies, ja risinātājs iegūs koordinātas.');
+    readings([['Pagājušais laiks', '0 s']]);
     const tick = setInterval(() => {
-      if (current === revision) readings([['Elapsed', Math.floor((Date.now() - started) / 1000) + ' s']]);
+      if (current === revision) readings([['Pagājušais laiks', Math.floor((Date.now() - started) / 1000) + ' s']]);
     }, 1000);
     try {
-      const response = await fetch('/api/scan', {
-        method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-        body: JSON.stringify({construction: input, policy, domain, ar}), signal: AbortSignal.timeout(90000)
-      });
-      const json = await response.json();
+      const {response, data: json} = await requestScan(input, policy, domain, ar);
       if (current !== revision) return;
       if (!response.ok) {
-        const label = response.status === 400 ? 'Check input' : response.status === 429 ? 'Solver busy' : 'Search failed';
-        showError(label, json.error || 'The solver could not process this request.');
+        const label = response.status === 400 ? 'Pārbaudi ievadi' : response.status === 429 ? 'Risinātājs ir aizņemts' : 'Meklēšana neizdevās';
+        showError(label, json.error || (response.status === 429 ? 'Pagaidi brīdi un mēģini vēlreiz.' : 'Risinātājs nevarēja apstrādāt šo pieprasījumu.'));
         return;
       }
       showSearchResult(json);
     } catch (error) {
-      if (current === revision) showError('Search failed', 'Could not read the solver response. ' + error.message);
+      if (current === revision) showError('Meklēšana neizdevās', 'Neizdevās nolasīt risinātāja atbildi. ' + error.message);
     } finally {
       clearInterval(tick);
       searchActive = false;
@@ -523,7 +727,7 @@
     el('result-text').textContent = message;
     readings([]);
     el('trace').textContent = '';
-    draw([], [], 'No figure is available for this input.');
+    draw([], [], 'Šai ievadei nav zīmējuma.');
   }
   function scan() {
     if (mode === 'engine') return search();
@@ -531,27 +735,29 @@
       if (mode === 'records') inspectRecord();
       else checkMidpoints();
     } catch (error) {
-      showError('Check input', error.message);
+      showError('Pārbaudi ievadi', error.message);
     }
   }
   function pending() {
     revision++;
-    state('Ready', 'neutral');
+    state('Gatavs', 'neutral');
     updateSearchControls();
-    el('goal-text').textContent = 'Awaiting scan';
+    el('goal-text').textContent = 'Gaida pārbaudi';
     const prompt = {
-      live: 'Run the scan to check the edited construction.',
-      engine: 'Start a search on the construction shown above.',
-      records: 'Load this configuration to inspect its recorded outcome.'
+      live: 'Lai pārbaudītu ievadīto konstrukciju, spied «Pārbaudīt».',
+      engine: 'Sāc ievadītās konstrukcijas pārbaudi.',
+      records: 'Ielādē ierakstu, lai apskatītu rezultātu ar šiem iestatījumiem.'
     };
     el('result-text').textContent = prompt[mode];
     readings([]);
     el('trace').textContent = '';
     el('transcript').open = false;
-    draw([], [], 'The next scan will update this view.');
+    draw([], [], 'Zīmējums parādīsies pēc pārbaudes.');
   }
   function chooseExample() {
-    if (mode !== 'records') {
+    if (mode === 'records') {
+      selectWitness(records.find(row => row.id === el('example').value));
+    } else {
       const choices = mode === 'engine' ? searchExamples : examples;
       el('construction-input').value = choices[Number(el('example').value)][1];
     }
@@ -570,25 +776,26 @@
       el('use-' + choice).setAttribute('aria-pressed', mode === choice);
     el('live-fields').hidden = recorded;
     el('record-fields').hidden = !recorded;
+    el('archive-filter').hidden = !recorded;
+    el('example').disabled = false;
     el('engine-fields').hidden = !engine;
     el('midpoint-help').hidden = engine;
     el('construction-input').setAttribute('aria-describedby', engine ? 'engine-help' : 'input-help');
     el('scan').disabled = false;
-    el('scan').querySelector('span').textContent = engine ? 'Start search' : recorded ? 'Load record' : 'Run scan';
+    el('scan').querySelector('span').textContent = engine ? 'Meklēt pierādījumu' : recorded ? 'Ielādēt ierakstu' : 'Pārbaudīt';
     el('example').replaceChildren();
     if (recorded) {
-      for (const row of records) el('example').add(new Option(row.label, row.id));
-      if (records.some(r => r.id === startRecord)) el('example').value = startRecord;
-      el('rules').value = 'circles';
-      el('policy').value = 'combined';
+      const [id, rules, policy] = examplesFromArchive[location.hash] || examplesFromArchive['#sessturis'];
+      el('rules').value = rules;
+      el('policy').value = policy;
       el('use-ar').checked = true;
-      pending();
-      scan();
+      el('level-filter').value = 'all';
+      filterArchive(id);
       return;
     }
     const choices = engine ? searchExamples : examples;
     choices.forEach(([label], i) => el('example').add(new Option(label, String(i))));
-    const custom = new Option('Edited construction', 'custom');
+    const custom = new Option('Lietotāja konstrukcija', 'custom');
     custom.disabled = true;
     el('example').add(custom);
     const previous = drafts.get(mode);
@@ -597,7 +804,7 @@
     if (engine && reset) {
       el('engine-policy').value = 'deduction';
       el('engine-domain').value = 'full';
-      el('engine-ar').checked = true;
+      el('engine-algebra').value = 'all';
     }
     pending();
     if (engine) checkService();
@@ -618,11 +825,48 @@
       scan();
     }
   };
-  for (const key of ['policy', 'rules', 'use-ar', 'engine-policy', 'engine-domain', 'engine-ar'])
+  for (const key of ['rules', 'use-ar', 'level-filter'])
+    el(key).onchange = () => filterArchive(el('example').value);
+  el('policy').onchange = () => { if (!el('example').disabled) inspectRecord(); };
+  for (const key of ['engine-policy', 'engine-domain', 'engine-algebra'])
     el(key).onchange = pending;
   el('labels').onchange = () => {
     if (lastFigure)
       draw(...lastFigure);
   };
-  setMode('live');
+  globalThis.ZpdArchive = Object.freeze({
+    records, ruleLabel: proofRuleLabel, requestScan,
+    outcomeLabel: status => Object.hasOwn(searchLabels, status) ? searchLabels[status] : String(status),
+    figure(row, path) {
+      const auxiliary = path.run.aux.flatMap(a => a.clauses);
+      const {coords, edges} = traceGeometry(row.input, path.run.proof, auxiliary, undefined, row.id);
+      if (!coords.length) return null;
+      const picture = document.createElementNS(ns,'svg');
+      picture.setAttribute('viewBox','0 0 620 350');
+      picture.setAttribute('role','img');
+      paintFigure(picture, coords, edges, [], true, '');
+      return picture;
+    },
+    open(row,path) {
+      el('single-workbench').open = true;
+      setMode('records');
+      const [setting, policy] = path.config.split('-');
+      el('rules').value = setting.replace(/_no_ar$/, '');
+      el('use-ar').checked = !setting.endsWith('_no_ar');
+      el('policy').value = policy;
+      el('level-filter').value = 'all';
+      filterArchive(row.id);
+      el('scanner').scrollIntoView();
+      el('proof-frame').focus({preventScroll:true});
+    }
+  });
+  function openArchiveExample() {
+    if (!Object.hasOwn(examplesFromArchive, location.hash) || !records.length) return false;
+    el('single-workbench').open = true;
+    setMode('records', true);
+    el('scanner').scrollIntoView();
+    return true;
+  }
+  window.addEventListener('hashchange', openArchiveExample);
+  if (!openArchiveExample()) setMode('live');
 })();
