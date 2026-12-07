@@ -228,6 +228,7 @@ def pack(destination):
         raise ValueError("--pack vajadzīgs ZIP datnes nosaukums.")
     files = set(source_versions()) | {
         "geo-lm/geo_lm/__init__.py", "geo-lm/scripts/eval_aux.py", "geo-lm/configs/hardware.json",
+        "geo-lm/scripts/overnight.py", "geo-lm/scripts/overnight_results.py",
         "data/genesisgeo/meta.json", "data/genesisgeo/train.txt.gz", "datagen/__init__.py",
         "datagen/GenesisGeo-LICENSE.txt", "START-WINDOWS.cmd",
         "pipeline/__init__.py", "pipeline/tools.py", "pipeline/translate.py", "docs/apmacibas-palaisana.md",
@@ -278,7 +279,7 @@ def is_complete(out, max_steps):
     return False
 
 
-def run_experiment(args, config, model, source_sha, facts, micro):
+def run_experiment(args, config, model, source_sha, facts, micro, *, deadline=None):
     from geo_lm.train import TrainConfig, train, training_precision
     import torch
 
@@ -315,7 +316,7 @@ def run_experiment(args, config, model, source_sha, facts, micro):
         cfg = TrainConfig(model_config=str(out / "model.json"), train_data=str(data / "train.txt"),
                           val_data=str(data / "val.txt"), out_dir=str(out), **options)
         print(f"Dalījums: {split['rows']}. Apmācības precizitāte: {precision}.", flush=True)
-        return train(cfg)
+        return train(cfg, deadline=deadline) if deadline is not None else train(cfg)
 
 
 def test_checkpoint(args, config, source_sha, facts):

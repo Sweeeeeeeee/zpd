@@ -11,6 +11,7 @@ own directory.
 Writes to out_dir:
     last.pt      latest checkpoint (model, tokenizer, optimizer, step); resumed automatically
     best.pt      checkpoint with the lowest validation loss
+    step-NNNNNN.pt  optional numbered checkpoints for inference
     log.jsonl    one JSON line per log / eval event
     config.json  the resolved training config
 
@@ -67,6 +68,8 @@ class TrainConfig:
     precision: str = "auto"  # fp32, native CUDA bf16 or automatic selection
     token_weighted_accum: bool = False  # keep historical microbatch averaging as default
     inference_only_best: bool = False   # last.pt always includes optimizer and RNG
+    snapshot_every: int = 0  # optimizer steps between weight snapshots (0 = disabled)
+    snapshot_keep: int = 0   # retain this many numbered snapshots (0 = all)
 
     @classmethod
     def load(cls, path: str | None, overrides: dict) -> "TrainConfig":
@@ -162,7 +165,7 @@ def training_precision(device, requested: str) -> str:
     return "bf16" if native else "fp32"
 
 
-def recover_log(path, step):
+def recover_log(path, step, *, pending_eval=False):
     """Keep only complete measurements from updates included in last.pt."""
     if not path.exists():
         return
@@ -172,7 +175,9 @@ def recover_log(path, step):
             line = stream.readline()
             if not line:
                 break
-            if not line.endswith(b"\n") or json.loads(line).get("step", 0) > step:
+            event = json.loads(line) if line.endswith(b"\n") else None
+            if (event is None or event.get("step", 0) > step
+                    or (pending_eval and event.get("step") == step and event.get("event") == "eval")):
                 stream.truncate(offset)
                 break
 
@@ -186,34 +191,48 @@ def recover_best(out, best_step):
             path.unlink()  # last.pt predates this interrupted evaluation
 
 
+def _deadline_reached(deadline: float | None) -> bool:
+    return deadline is not None and time.monotonic() >= deadline
+
+
 @torch.no_grad()
-def evaluate(model, tok, val_examples, val_pairs, cfg: TrainConfig, device) -> dict:
+def evaluate(model, tok, val_examples, val_pairs, cfg: TrainConfig, device,
+             *, deadline: float | None = None) -> dict | None:
     model.eval()
-    total, count = 0.0, 0
-    for i in range(0, len(val_examples), cfg.batch_size):
-        x, y = make_batch(val_examples[i : i + cfg.batch_size], tok.pad_id, device)
-        _, loss = model(x, y)
-        n = int((y != -100).sum())
-        total += loss.item() * n
-        count += n
-    result = {"val_loss": total / max(count, 1)}
-    if cfg.eval_generate and val_pairs:
-        hits = 0
-        sample = val_pairs[: cfg.eval_generate]
-        for problem, aux in sample:
-            prompt = torch.tensor(tok.encode_prompt(problem))
-            room = model.cfg.context_length - len(prompt)
-            if room <= 0:
-                continue
-            out = model.generate(prompt, max_new_tokens=min(room, 128), eos_id=tok.eos_id)
-            pred = tok.decode(out[0, len(prompt) :].tolist())
-            hits += pred == normalize(aux)
-        result["exact_match"] = hits / len(sample)
-    model.train()
-    return result
+    try:
+        total, count = 0.0, 0
+        for i in range(0, len(val_examples), cfg.batch_size):
+            if _deadline_reached(deadline):
+                return None
+            x, y = make_batch(val_examples[i : i + cfg.batch_size], tok.pad_id, device)
+            _, loss = model(x, y)
+            n = int((y != -100).sum())
+            total += loss.item() * n
+            count += n
+        result = {"val_loss": total / max(count, 1)}
+        if cfg.eval_generate and val_pairs:
+            hits = 0
+            sample = val_pairs[: cfg.eval_generate]
+            for problem, aux in sample:
+                if _deadline_reached(deadline):
+                    return None
+                prompt = torch.tensor(tok.encode_prompt(problem))
+                room = model.cfg.context_length - len(prompt)
+                if room <= 0:
+                    continue
+                out = model.generate(prompt, max_new_tokens=min(room, 128), eos_id=tok.eos_id)
+                pred = tok.decode(out[0, len(prompt) :].tolist())
+                hits += pred == normalize(aux)
+            result["exact_match"] = hits / len(sample)
+        return result
+    finally:
+        model.train()
 
 
-def train(cfg: TrainConfig) -> dict:
+def train(cfg: TrainConfig, *, deadline: float | None = None) -> dict:
+    """Train until completion or checkpoint at a monotonic time deadline."""
+    if cfg.snapshot_every < 0 or cfg.snapshot_keep < 0:
+        raise ValueError("snapshot interval and retention must be nonnegative")
     session_start = time.monotonic()
     cpu_start = time.process_time()
     random.seed(cfg.seed)
@@ -248,14 +267,16 @@ def train(cfg: TrainConfig) -> dict:
         model = create_model(model_cfg, tok).to(device)
         ckpt = None
 
-    if cfg.inference_only_best and ckpt is not None:
+    saved = ckpt["extra"] if ckpt else {}
+    pending_eval = saved.get("pending_eval", False)
+    stage_best = cfg.inference_only_best or deadline is not None or saved.get("stage_best", False)
+    if stage_best and ckpt is not None:
         recover_best(out, best_step)
-        recover_log(out / "log.jsonl", step)
-    log_file = open(out / "log.jsonl", "a")
+        recover_log(out / "log.jsonl", step, pending_eval=pending_eval)
 
     def log(event: dict) -> None:
-        log_file.write(json.dumps(event) + "\n")
-        log_file.flush()
+        with (out / "log.jsonl").open("a") as log_file:
+            log_file.write(json.dumps(event) + "\n")
         print(" ".join(f"{k}={v:.4g}" if isinstance(v, float) else f"{k}={v}" for k, v in event.items()), flush=True)
 
     def resources() -> dict:
@@ -274,12 +295,6 @@ def train(cfg: TrainConfig) -> dict:
     if not train_ex or not val_ex:
         raise ValueError("training and validation must each contain examples that fit the context length")
     unk = sum(s.count(tok.unk_id) for s, _ in val_ex)
-    log({"event": "start", "device": str(device), "precision": precision,
-         "torch_version": str(torch.__version__), "python_version": platform.python_version(),
-         "threads": torch.get_num_threads(), "params": model.num_parameters(),
-         "vocab": len(tok), "train": len(train_ex), "val": len(val_ex),
-         "dropped_too_long": dropped + val_dropped, "val_unk_tokens": unk, "step": step})
-
     decay = [p for p in model.parameters() if p.dim() >= 2]
     no_decay = [p for p in model.parameters() if p.dim() < 2]
     opt = torch.optim.AdamW(
@@ -287,12 +302,12 @@ def train(cfg: TrainConfig) -> dict:
          {"params": no_decay, "weight_decay": 0.0}],
         lr=cfg.lr, betas=(cfg.beta1, cfg.beta2),
     )
-    if ckpt is not None and "optimizer_state" in ckpt:
+    has_optimizer = ckpt is not None and "optimizer_state" in ckpt
+    if has_optimizer:
         opt.load_state_dict(ckpt.pop("optimizer_state"))
 
     use_amp = precision == "bf16"
     # Older checkpoints started a new shuffle at seed + step on resume.
-    saved = ckpt["extra"] if ckpt else {}
     batch_seed = saved.get("batch_seed", cfg.seed + step)
     consumed = saved.get("batches_consumed", 0)
     stream = batches(train_ex, cfg.batch_size, random.Random(batch_seed))
@@ -305,7 +320,7 @@ def train(cfg: TrainConfig) -> dict:
     if device.type == "mps" and "mps_rng" in saved:
         torch.mps.set_rng_state(saved["mps_rng"].cpu())
     model.train()
-    t0, seen_tokens, running = time.monotonic(), 0, saved.get("loss_avg")
+    running = saved.get("loss_avg")
 
     def checkpoint(path: Path) -> None:
         state = {
@@ -313,16 +328,95 @@ def train(cfg: TrainConfig) -> dict:
             "batch_seed": batch_seed, "batches_consumed": consumed,
             "torch_rng": torch.get_rng_state(), "loss_avg": running,
         }
+        if stage_best:
+            state["stage_best"] = True
+        if pending_eval:
+            state["pending_eval"] = True
         if device.type == "cuda":
             state["cuda_rng"] = torch.cuda.get_rng_state(device)
         if device.type == "mps":
             state["mps_rng"] = torch.mps.get_rng_state()
         save_checkpoint(path, model, tok, opt, step=step, extra=state)
 
-    if cfg.inference_only_best and ckpt is None:
-        checkpoint(ckpt_path)  # Resume even if the first 250-step interval is interrupted.
+    last_saved = (step, pending_eval) if has_optimizer and "torch_rng" in saved else None
+
+    def save_last() -> None:
+        nonlocal last_saved
+        checkpoint(ckpt_path)
+        last_saved = step, pending_eval
+
+    def pause() -> dict:
+        if last_saved != (step, pending_eval):
+            save_last()
+        log({"event": "pause", "step": step, **resources()})
+        return {"paused": True, "step": step}
+
+    def snapshot_due() -> bool:
+        return cfg.snapshot_every > 0 and step > 0 and (step % cfg.snapshot_every == 0 or step == cfg.max_steps)
+
+    def snapshot(*, replace: bool = True) -> None:
+        path = out / f"step-{step:06d}.pt"
+        if replace or not path.is_file():
+            save_checkpoint(path, model, tok, step=step)
+        if cfg.snapshot_keep:
+            snapshots = sorted(
+                (int(p.stem[5:]), p) for p in out.glob("step-*.pt") if p.stem[5:].isdecimal()
+            )
+            for _, old in snapshots[:-cfg.snapshot_keep]:
+                old.unlink()
+
+    def finish_step() -> bool:
+        nonlocal best, best_step, pending_eval
+        pending_best = None
+        if pending_eval:
+            result = evaluate(model, tok, val_ex, val_pairs, cfg, device, deadline=deadline)
+            if result is None:
+                return False
+            pending_eval = False
+            if not math.isfinite(result["val_loss"]):
+                raise FloatingPointError(f"non-finite validation loss at step {step}")
+            if result["val_loss"] < best:
+                best, best_step = result["val_loss"], step
+                best_path = out / "best.pt"
+                if stage_best:
+                    pending_best = best_path = out / f"best.{step}.pending.pt"
+                if cfg.inference_only_best:
+                    save_checkpoint(best_path, model, tok, step=step, extra={"best_val_loss": best})
+                else:
+                    checkpoint(best_path)
+            log({"event": "eval", "step": step, **result, "best_val_loss": best, **resources()})
+        make_snapshot = snapshot_due()
+        if (pending_best or make_snapshot or last_saved == (step, True)
+                or step % cfg.ckpt_every == 0 or step == cfg.max_steps):
+            save_last()
+        if pending_best:
+            pending_best.replace(out / "best.pt")
+        if make_snapshot:
+            snapshot()
+        return True
+
+    # Leave an atomic resume point before the first update in a scheduled run.
+    if stage_best and ckpt is None:
+        save_last()
+    log({"event": "start", "device": str(device), "precision": precision,
+         "torch_version": str(torch.__version__), "python_version": platform.python_version(),
+         "threads": torch.get_num_threads(), "params": model.num_parameters(),
+         "vocab": len(tok), "train": len(train_ex), "val": len(val_ex),
+         "dropped_too_long": dropped + val_dropped, "val_unk_tokens": unk, "step": step})
+    t0, seen_tokens = time.monotonic(), 0
+
+    if pending_eval:
+        if not finish_step():
+            return pause()
+    elif snapshot_due():
+        # A previous interruption may have landed between the two atomic writes.
+        if step < cfg.max_steps and _deadline_reached(deadline):
+            return pause()
+        snapshot(replace=False)
 
     while step < cfg.max_steps:
+        if _deadline_reached(deadline):
+            return pause()
         for group in opt.param_groups:
             group["lr"] = lr_at(step, cfg)
         loss_sum = 0.0
@@ -353,26 +447,11 @@ def train(cfg: TrainConfig) -> dict:
                  "lr": lr_at(step, cfg), "lr_applied": opt.param_groups[0]["lr"],
                  "target_tok_per_s": seen_tokens / max(dt, 1e-9)})
             t0, seen_tokens = time.monotonic(), 0
-        pending_best = None
-        if step % cfg.eval_every == 0 or step == cfg.max_steps:
-            result = evaluate(model, tok, val_ex, val_pairs, cfg, device)
-            if not math.isfinite(result["val_loss"]):
-                raise FloatingPointError(f"non-finite validation loss at step {step}")
-            if result["val_loss"] < best:
-                best, best_step = result["val_loss"], step
-                if cfg.inference_only_best:
-                    pending_best = out / f"best.{step}.pending.pt"
-                    save_checkpoint(pending_best, model, tok, step=step, extra={"best_val_loss": best})
-                else:
-                    checkpoint(out / "best.pt")
-            log({"event": "eval", "step": step, **result, "best_val_loss": best, **resources()})
-        if pending_best or step % cfg.ckpt_every == 0 or step == cfg.max_steps:
-            checkpoint(ckpt_path)
-        if pending_best:
-            pending_best.replace(out / "best.pt")
+        pending_eval = step % cfg.eval_every == 0 or step == cfg.max_steps
+        if not finish_step():
+            return pause()
 
     log({"event": "finish", "step": step, **resources()})
-    log_file.close()
     return {"step": step, "best_val_loss": best}
 
 

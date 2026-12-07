@@ -15,7 +15,7 @@ Skeneris palīdz izvēlēties olimpiādes uzdevumu pēc tā, kā to var risināt
 | Parādīt skeneri auditorijai | [Pārlūka prezentācija](https://zpd.aniwe.me/prezentacija/) · [Lokālā prezentācija](docs/results/prezentacija/index.html) · [Slaidi, plakāts un runātāja piezīmes](zpd_darbs/README.md) |
 | Lasīt pētījumu | [Darbs PDF formātā](zpd_darbs/darbs/zpd.pdf) · [LaTeX avots](zpd_darbs/darbs/zpd.tex) · [Dati un to interpretācija](docs/rezultati.md) |
 | Pārbaudīt savus uzdevumus | [Iesniegt sarakstu vietnē](https://zpd.aniwe.me/#savs-krajums) · [Lokālā servera palaišana un testi](docs/README.md) · [Formālais pieraksts](docs/translation_guide.md) · [Teorēmu un algebras izvēle](docs/domains.md) |
-| Apmācīt modeli citā datorā | [Aparatūras profili un darbību secība](docs/apmacibas-palaisana.md) · [Līdzšinējās CPU apmācības](docs/apmaciba.md) |
+| Apmācīt vairākus modeļus Windows datorā | [Lejupielādēt automātisko palaidēju](https://github.com/Sweeeeeeeee/zpd/raw/refs/heads/main/geo-lm/runs/ZPD-OVERNIGHT.cmd?download=1) · [Kontrolpunkti un rezultātu nodošana](docs/apmacibas-palaisana.md) |
 | Turpināt pētījumu | [Atliktie darbi](docs/tasks.md) · [Ievades nākamajai pārbaudei](results/scanner-evaluation/) |
 
 ## Kods un avota dati

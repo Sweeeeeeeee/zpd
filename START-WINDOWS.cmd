@@ -43,19 +43,22 @@ set "installed=1"
 goto :find_python
 :ready
 if not "%~1"=="" goto :command
-echo Preparing the local runtime and detecting the training device...
+echo Preparing the local runtime for the automatic training queue...
 "%exe%" %ver% "%SCRIPT%" --setup
 if errorlevel 1 goto :failed
-echo Setup complete. You can close this window and return later.
-choice /c YN /m "Open the training wizard now?"
-if errorlevel 2 goto :cancel
-if not errorlevel 1 goto :cancel
-"%exe%" %ver% "%SCRIPT%"
+echo Starting or resuming the 12-hour queue. Press Ctrl+C to stop early.
+".venv-zpd\Scripts\python.exe" -u "geo-lm\scripts\overnight.py"
 if errorlevel 1 goto :failed
 pause
 goto :cancel
 :command
+if /i "%~1"=="--wizard" goto :wizard
 "%exe%" %ver% "%SCRIPT%" %*
+set "rc=%errorlevel%"
+popd
+exit /b %rc%
+:wizard
+"%exe%" %ver% "%SCRIPT%"
 set "rc=%errorlevel%"
 popd
 exit /b %rc%
