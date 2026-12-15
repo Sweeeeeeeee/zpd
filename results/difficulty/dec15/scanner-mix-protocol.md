@@ -1,0 +1,7 @@
+# Bounded symbolic follow-up
+
+Reuse the two archived seed-2 Kaggle checkpoints and three fixed Latvian encodings. The school case from 2010–11 is the previously verified positive control. The national 1982–83 and open 1988–89 cases previously began candidate deduction without producing independently verified proofs. These are diagnostic examples chosen from observed behaviour, so the results do not estimate coverage on a new contest.
+
+Compare four translated proposals from Medium, four from Medium SwiGLU, and up to two translated proposals from each checkpoint in that order. Translation failures and duplicates may reduce the number of branches. Use one CPU thread, four candidate branches at depth one, an initial six-second deduction slice and a six-second slice per candidate. Across each complete attempt allow 30 seconds for loading, 35 seconds for search, 45 CPU seconds and 2,048 MiB. Disable heuristic proposals in all arms. The arms share the same rule set and original problem, and arm order rotates across cases.
+
+Report the number of deduction starts, returned transcripts, independent verification and terminal reason. A verified proof can use an auxiliary only when the original goal and auxiliary construction pass their certificates. This test tries translated proposals in the solver. It uses a different proposal-selection stage from the exact-rank study and does not infer a runtime speedup from that study.

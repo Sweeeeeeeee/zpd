@@ -1,0 +1,272 @@
+"""Build the English paper's charts and TeX tables from verified study output."""
+
+import argparse
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+ANALYSIS = ROOT / "results/difficulty/dec14/analysis.json"
+OUTPUT = ROOT / "zpd_darbs/darbs/english-figures"
+PROPOSAL_BUDGET = ROOT / "results/difficulty/dec15/proposal-budget.json"
+POINT_BINS = ("one", "two", "three_plus")
+MODEL_NAMES = {"small": "Small", "medium": "Medium", "medium-gated": "Medium SwiGLU", "large": "Large"}
+NAVY, AMBER = "#20597C", "#A64F13"
+GREY = "#4B5664"
+
+plt.rcParams.update({
+    "font.family": "DejaVu Sans", "font.size": 9, "pdf.fonttype": 42,
+    "axes.spines.top": False, "axes.spines.right": False, "axes.axisbelow": True,
+    "axes.labelcolor": "#25333F", "text.color": "#182631", "xtick.color": GREY, "ytick.color": GREY,
+})
+
+
+def percent(x):
+    return f"{100 * x:.1f}"
+
+
+def row(*cells):
+    return " & ".join(map(str, cells)) + r" \\"
+
+
+def save_table(folder, name, rows):
+    (folder / f"{name}.tex").write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+
+def construction_chart(holdout, output):
+    models = [(key, model) for key, model in holdout["models"].items() if model["profile"] in ("medium", "medium-gated")]
+    x = np.arange(len(POINT_BINS))
+    fig, axis = plt.subplots(figsize=(6.55, 3.2), layout="constrained")
+    offsets = np.linspace(-0.15, 0.15, len(models))
+    for offset, (_, model) in zip(offsets, models, strict=True):
+        profile = model["profile"]
+        counts = [model["strata"][key] for key in POINT_BINS]
+        rates = np.array([group["rate"] for group in counts])
+        bounds = np.array([group["figure_bootstrap_95"] for group in counts])
+        axis.errorbar(x + offset, rates, yerr=np.maximum(0, [rates - bounds[:, 0], bounds[:, 1] - rates]),
+                      marker="s" if model["seed"] == 2 else "o", markersize=5.5, capsize=3,
+                      linestyle="-" if model["seed"] == 2 else "--", lw=1.15,
+                      color=NAVY if profile == "medium" else AMBER,
+                      alpha=1 if model["seed"] == 2 else 0.7,
+                      label=f"{MODEL_NAMES[profile]}, seed {model['seed']}")
+    axis.set_xticks(x, [f"{label}\n(n={holdout['strata'][key]['rows']:,})"
+                        for label, key in zip(("1 point", "2 points", "3+ points"), POINT_BINS, strict=True)])
+    axis.set_ylim(0, 1)
+    axis.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    axis.set_ylabel("Exact match among four proposals")
+    axis.set_xlabel("Points in the supplied reference construction")
+    axis.grid(axis="y", color="#E3E8EE")
+    axis.legend(loc="upper right", fontsize=8, frameon=False, ncol=1)
+    fig.savefig(output, metadata={"Title": "Exact construction matching by reference point count"})
+    plt.close(fig)
+
+
+def scores_chart(cohorts, output):
+    imo = [group for group in cohorts if group["cohort"] == "IMO"]
+    nnv = [group for group in cohorts if group["cohort"] == "NNV"]
+    fig, axes = plt.subplots(1, 2, figsize=(6.55, 3.05), layout="constrained", sharex=True,
+                             gridspec_kw={"width_ratios": [1.32, 1]})
+    for i, group in enumerate(imo):
+        levels = [item["mean"] for item in group["items"]]
+        items = [item["number"] for item in group["items"]]
+        axes[0].plot(levels, [i, i], color="#ACB9C1", lw=2, zorder=1)
+        for value, item in zip(levels, items, strict=True):
+            high = value == max(levels)
+            axes[0].scatter(value, i, color=NAVY if high else AMBER, s=22, zorder=2)
+            axes[0].annotate(f"P{item}", (value, i), xytext=(5, 0), textcoords="offset points",
+                             va="center", fontsize=7, color=GREY)
+    axes[0].set_yticks(range(len(imo)), [group["label"].removeprefix("IMO ") for group in imo])
+    axes[0].set_ylim(len(imo) - 0.4, -0.55)
+    axes[0].set_title("International Mathematical Olympiad", loc="left", fontsize=9, weight="bold")
+    for group in nnv:
+        marker, color = ("o", NAVY) if group is nnv[0] else ("s", AMBER)
+        axes[1].plot([item["mean"] for item in group["items"]],
+                     [item["number"] for item in group["items"]],
+                     marker=marker, markersize=4, color=color, label=group["label"].removeprefix("NNV ").capitalize())
+    axes[1].set_yticks([1, 2, 3, 4], ["Problem 1", "Problem 2", "Problem 3", "Problem 4"])
+    axes[1].set_ylim(4.35, 0.65)
+    axes[1].set_title("Latvian NNV homework", loc="left", fontsize=9, weight="bold")
+    axes[1].legend(loc="upper left", fontsize=7.6, frameon=False)
+    for axis in axes:
+        axis.set_xlim(0, 7)
+        axis.set_xticks([0, 1, 2, 3, 4, 5, 6, 7])
+        axis.set_xlabel("Mean awarded score out of 7")
+        axis.grid(axis="x", color="#E3E8EE")
+    fig.savefig(output, metadata={"Title": "Within-cohort official geometry scores"})
+    plt.close(fig)
+
+
+def midpoint_chart(output):
+    fig, axis = plt.subplots(figsize=(3.05, 2.15), layout="constrained")
+    points = {"A": (0, 0), "B": (2, 0), "E": (0, 1.5), "D": (2, 0.85),
+              "F": (1, 0), "C": (1, 1.175)}
+    for left, right in (("A", "B"), ("A", "E"), ("B", "D"), ("E", "D")):
+        x, y = zip(points[left], points[right])
+        axis.plot(x, y, color=NAVY, lw=1.6)
+    axis.plot([1, 1], [0, 1.175], color=AMBER, ls="--", lw=1.35)
+    for name, (x, y) in points.items():
+        axis.scatter(x, y, s=22, facecolor="white" if name == "F" else NAVY, edgecolor=NAVY, zorder=3)
+        axis.annotate(name, (x, y), xytext=(3, -13 if name in "ABF" else 7),
+                      textcoords="offset points", fontsize=9, weight="bold")
+    axis.plot([0, .13, .13], [.13, .13, 0], color=NAVY, lw=0.8)
+    axis.plot([2, 1.87, 1.87], [.13, .13, 0], color=NAVY, lw=0.8)
+    axis.set_aspect("equal")
+    axis.set(xlim=(-.17, 2.28), ylim=(-.22, 1.78))
+    axis.axis("off")
+    fig.savefig(output, metadata={"Title": "JGEX L058-9 midpoint construction"})
+    plt.close(fig)
+
+
+def proposal_budget_tables(budget, digest, output):
+    windows = json.loads(budget.read_text(encoding="utf-8"))
+    kaggle = json.loads(budget.with_name("kaggle-proposal-budget.json").read_text(encoding="utf-8"))
+    if windows["test_sha256"] != digest or kaggle["test_sha256"] != digest:
+        raise ValueError("The proposal-budget studies used a different held-out split")
+    labels = {"reserve-size": "Small--Large A", "replicate-size": "Small--Large B",
+              "small-swiglu": "Small--Medium SwiGLU", "medium-swiglu": "Medium--Medium SwiGLU",
+              "swiglu-microbatch": "SwiGLU batch 2--8", "kaggle-seed": "Kaggle Medium--SwiGLU"}
+    table, gains, misses, early_losses, candidate_losses = [], [], [], [], []
+    for study in (windows, kaggle):
+        if table:
+            table.append(r"\midrule")
+        for pair, strata in sorted(study["candidate_policies"].items(), key=lambda item: int(item[0].rsplit("-", 1)[1])):
+            family, seed = pair.rsplit("-", 1)
+            overall, multi = (strata[key] for key in ("all", "multiple"))
+            left, right, split, union = (overall[key] for key in ("left_four", "right_four",
+                                                                  "split_two_plus_two", "union_eight"))
+            table.append(row(labels[family], seed, left, right, split, union, multi["split_two_plus_two"]))
+            if study is windows:
+                gains.append(split - max(left, right))
+                misses.append(multi["n"] - multi["union_eight"])
+                early_losses.append(split - overall["agreement_stop_hits"])
+                compatible = windows["scanner_candidates"][pair]
+                candidate_losses.append(max(compatible[arm]["total_distinct"] for arm in ("left_four", "right_four"))
+                                        - compatible["split_two_plus_two"]["total_distinct"])
+    save_table(output, "proposal-budget-table", table)
+    if not gains:
+        raise ValueError("The proposal-budget study has no completed Windows pairs")
+    return {"NWindowsBudgetPairs": len(gains), "NWindowsBudgetWins": sum(gain > 0 for gain in gains),
+            "WindowsBudgetGainMin": min(gains), "WindowsBudgetGainMax": max(gains),
+            "WindowsBudgetJointMissMin": min(misses), "WindowsBudgetJointMissMax": max(misses),
+            "AgreementLossMin": min(early_losses), "AgreementLossMax": max(early_losses),
+            "NWindowsScannerCandidateLosses": sum(loss > 0 for loss in candidate_losses)}
+
+
+def training_budget_table(path, digest, output):
+    evidence = json.loads(path.read_text(encoding="utf-8"))
+    if evidence["test_sha256"] != digest:
+        raise ValueError("The training budgets used a different held-out split")
+    table = []
+    for pair in evidence["paired_training_budgets"]:
+        for key, label in (("all", "All"), ("multiple", "2+ points")):
+            data = pair["outcomes"][key]
+            short, long = data["hits"]["3000"], data["hits"]["10000"]
+            low, high = map(percent, data["figure_bootstrap_95"])
+            table.append(row(pair["seed"], label, short["medium"], short["medium-gated"],
+                             long["medium"], long["medium-gated"],
+                             percent(data["architecture_difference_short_minus_long"]), f"[{low}, {high}]"))
+    save_table(output, "training-budget-table", table)
+
+
+def build(analysis, output, proposal_budget=PROPOSAL_BUDGET):
+    data = json.loads(analysis.read_text(encoding="utf-8"))
+    holdout = data["holdout"]
+    output.mkdir(parents=True, exist_ok=True)
+    construction_chart(holdout, output / "construction-difficulty.pdf")
+    scores_chart(data["scores"]["cohorts"], output / "human-difficulty.pdf")
+    midpoint_chart(output / "midpoint-example.pdf")
+
+    def rates(model, keys):
+        counts = []
+        for key in keys:
+            result = model["strata"][key]
+            n = holdout["strata"][key]["rows"]
+            counts.append(f"{result['hits']:,}/{n:,} ({percent(result['rate'])})")
+        return counts
+
+    save_table(output, "construction-table", [
+        row(MODEL_NAMES[model["profile"]], model["seed"], *rates(model, ("all", *POINT_BINS)))
+        for model in holdout["models"].values()
+    ])
+    save_table(output, "prompt-table", [
+        row(MODEL_NAMES[model["profile"]], model["seed"], *rates(
+            model, ("short_one", "long_one", "short_multiple", "long_multiple")))
+        for model in holdout["models"].values()
+    ])
+    table = []
+    for seed, pair in holdout["matched_medium_pairs"].items():
+        for stratum, label in (("all", "All"), ("one", "1 point"), ("multiple", "2+ points")):
+            result = pair[stratum]
+            low, high = (percent(v) for v in result["figure_bootstrap_95"])
+            table.append(row(seed, label, result["both"], result["plain_only"], result["gated_only"],
+                             result["neither"], percent(result["gated_minus_plain_rate"]), f"[{low}, {high}]"))
+    save_table(output, "matched-table", table)
+    save_table(output, "human-table", [
+        row(group["label"], group["participants"], ", ".join(str(item["number"]) for item in group["items"]),
+            " / ".join(f"{item['mean']:.2f}" for item in group["items"]),
+            ", ".join("/".join(map(str, item["depth"])) for item in group["items"]))
+        for group in data["scores"]["cohorts"]
+    ])
+    archive = data["archive"]
+    split = data["split"]
+    macros = {"NTrain": split["rows"]["train"], "NValidation": split["rows"]["val"], "NTest": split["rows"]["test"],
+              "NTestFigures": split["unique_figures"]["test"], "NArchive": archive["entries"],
+              "NGoals": archive["goal_submissions"], "NCircle": archive["eligible_circle_entries"],
+              "PromptCutoff": holdout["short_prompt_max"],
+              "ConstructionShortCount": holdout["strata"]["short"]["rows"],
+              "ConstructionLongCount": holdout["strata"]["long"]["rows"]}
+    if "scanner_budgets" in data:
+        budget_rows = []
+        for arm in ("15s", "60s"):
+            for cohort, item in data["scanner_budgets"][arm]["outcomes"].items():
+                c = item["encoding_outcomes"]
+                budget_rows.append(row(cohort, arm.replace("s", " s"), sum(c.values()),
+                                       c.get("transcript", 0), item["verified_encodings"],
+                                       c.get("resource_limit", 0), c.get("invalid_input", 0),
+                                       sum(c.values()) - sum(c.get(key, 0) for key in ("transcript", "resource_limit", "invalid_input"))))
+        save_table(output, "budget-table", budget_rows)
+    windows_path = analysis.with_name("windows-paired.json")
+    if windows_path.is_file():
+        windows = json.loads(windows_path.read_text(encoding="utf-8"))
+        if windows["test_sha256"] != data["split"]["sha256"]["test"]:
+            raise ValueError("Windows evidence and paper analysis use different test splits")
+        window_rows = []
+        for pair in windows["pairs"]:
+            left, right = pair["left"], pair["right"]
+            if left["profile"] == right["profile"]:
+                label = f"Microbatch {left['microbatch']} vs. {right['microbatch']}"
+            else:
+                label = f"{MODEL_NAMES[left['profile']]} vs. {MODEL_NAMES[right['profile']]}"
+            all_rows, multiple = (pair["strata"][key] for key in ("all", "multiple"))
+            low, high = map(percent, all_rows["figure_bootstrap_95"])
+            window_rows.append(row(label, left["seed"], f"{left['training_steps']:,}",
+                                   all_rows["left_hits"], all_rows["right_hits"],
+                                   percent(all_rows["right_minus_left_rate"]), f"[{low}, {high}]",
+                                   f"{multiple['left_hits']} / {multiple['right_hits']}"))
+        save_table(output, "windows-table", window_rows)
+    training = proposal_budget.with_name("training-budget.json")
+    flags = [r"\newif\ifbudgetresults", r"\newif\ifsecondseed",
+             r"\newif\ifwindowsresults", r"\newif\iftrainingbudget",
+             r"\budgetresultstrue" if "scanner_budgets" in data else r"\budgetresultsfalse",
+             r"\secondseedtrue" if "11" in holdout["matched_medium_pairs"] else r"\secondseedfalse",
+             r"\windowsresultstrue" if windows_path.is_file() else r"\windowsresultsfalse",
+             r"\trainingbudgettrue" if training.is_file() else r"\trainingbudgetfalse"]
+    macros.update(proposal_budget_tables(proposal_budget, split["sha256"]["test"], output))
+    if training.is_file():
+        training_budget_table(training, split["sha256"]["test"], output)
+    save_table(output, "numbers", [*(f"\\newcommand{{\\{key}}}{{{value:,}}}" for key, value in macros.items()), *flags])
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--analysis", type=Path, default=ANALYSIS)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--proposal-budget", type=Path, default=PROPOSAL_BUDGET)
+    options = parser.parse_args()
+    build(options.analysis, options.output, options.proposal_budget)

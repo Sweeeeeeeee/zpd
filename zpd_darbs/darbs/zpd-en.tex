@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage[english]{babel}
+\usepackage{amsmath,booktabs,graphicx,microtype,needspace,tabularx,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!55!black]{hyperref}
+\input{english-figures/numbers.tex}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.72}
+\setcounter{totalnumber}{4}
+\hypersetup{pdftitle={Measuring Difficulty in Olympiad Geometry},
+  pdfauthor={Aleksandrs Adrians Bičkovs},pdflang={en}}
+\newcommand{\repo}{\href{https://github.com/Sweeeeeeeee/zpd}{ZPD project repository}}
+\makeatletter
+\newcommand{\generatedrows}[1]{\@@input #1 }
+\makeatother
+
+\title{Measuring Difficulty in Olympiad Geometry\\[0.4em]
+\large A resource-bounded solution scanner and an auxiliary-construction study}
+\author{Aleksandrs Adrians Bičkovs\\
+RTU Engineering High School, Riga\\[0.3em]
+\small Supervised by Artūrs Ķempelis}
+\date{15 December 2026 \quad\textbar\quad English research draft for author review}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Olympiad geometry difficulty can refer to finding a proof under a search budget, reproducing an auxiliary construction, or earning marks in a contest. We measure these outcomes separately. On \NTest{} figure-separated GenesisGeo examples, standard Medium matched 83.1\% of one-point references and 29.6\% of multi-point references at seed 2. At seed 11, the respective rates were 82.6\% and 33.3\%. A four-slot policy mixing two ranks per checkpoint increased exact matching in \NWindowsBudgetWins{} of \NWindowsBudgetPairs{} Windows pairs compared with either checkpoint alone. Multi-point references remained the main source of joint misses. In nine bounded solver checks with translated proposals, every attempt reached its time limit. The scored geometry study likewise had too few verified proofs to order its 18 pairs. Problem position agreed with official scores on all 18 pairs and on six further within-day comparisons at the 2026 IMO. These findings distinguish a hard reference from weak solver coverage and from difficulty observed in a contestant cohort.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Automated theorem proving, olympiad geometry, auxiliary constructions, item difficulty, bounded search
+
+\section{Introduction}
+A collection may label a problem as involving circles even when a useful proof relies on isosceles triangles or on an auxiliary point whose purpose is visible only in the proof. A teacher selecting practice problems needs to see these methods and their dependencies. The ZPD scanner starts from a formal figure, searches under defined rule and resource limits, and presents the resulting routes for inspection. Different admissible rules and different auxiliary constructions can expose different routes for the same statement.
+
+The project follows the division of labour used by AlphaGeometry. A symbolic engine draws consequences, and a proposer can suggest a construction when the search stalls. The implementation uses Newclid and records which transcripts can be replayed independently. As AlphaGeometry's analysis illustrates, proof length in an engine's vocabulary depends on its choice of primitives, and its association with contestant scores can differ by subgroup. \cite{trinh2024,chervonyi2025,newclid}
+
+This English version puts difficulty at the centre of the study. It asks three questions.
+
+\begin{enumerate}
+\item How strongly does auxiliary-reference complexity affect exact matching, and can two checkpoints improve coverage under the same proposal-slot limit?
+\item Which proof routes can the scanner expose under a fixed search budget, and how often can those routes be verified?
+\item How well do formal proxies agree with observed score order within a cohort?
+\end{enumerate}
+
+The three questions use different denominators. A transcript counts as a computational outcome. A string match counts as a model prediction outcome. An awarded score counts as a human outcome for a specified population.
+
+\section{Data and methods}
+\subsection{The scanner and the cost of a proof route}
+The input consists of a JGEX-style sequence of point constructions and a target relation. DD--AR combines a deductive database of geometric facts with algebraic reasoning for angles and ratios. The search can be restricted to the given points or allowed to try a small number of one-point proposals. The full rule set and the narrower circle and no-similarity collections trade theorem coverage for a smaller search space. \cite{chou2000,newclid}
+
+The scanner distinguishes a missing transcript, a printed transcript, and a proof accepted by independent replay. The replay checks cited premises and the original goal for supported steps. If a proof depends on an added point, its existence under the input conditions also matters. Unsupported steps, numerical preflight failures, and interrupted extraction are recorded separately. An unchecked transcript can still suggest a human proof route worth inspecting.
+
+A parsed route is described by the minimum number of catalogue topics covering its used geometric rules, the algebra families it uses, the number of auxiliary points, and the length of its longest chain of dependencies. If $R$ is the set of geometric rules used and $T_j$ is the set covered by topic $j$, the topic count is the smallest $|J|$ such that $R \subseteq \bigcup_{j\in J} T_j$. We retain alternative routes when reducing one cost increases another. This is a Pareto comparison over the observed routes and the chosen catalogue. A compact route in this catalogue cannot establish a lower bound on all possible proofs. \cite{setcover,pareto}
+
+The archived one-core study covered \NArchive{} entries and \NGoals{} goals from Latvian competition problems. It evaluated three rule sets under deduction and one-point policies, for 492 goal-level attempts. Each attempt had 15 seconds of search after loading and a process-tree memory limit of 1,024 MiB. The primary comparison used deduction on the frozen \NCircle{} circle-related entries. For entries with multiple goals, the printed steps for all goals had to be available and jointly fit within one catalogue topic. The protocol distinguishes this entry-level endpoint from the count of solver invocations. \cite{latvianarchive}
+
+\subsection{Auxiliary-construction difficulty}
+Geo-LM models propose text for an auxiliary construction. The frozen GenesisGeo subset has \NTrain{} training, \NValidation{} validation and \NTest{} held-out rows. The split assigns all rows sharing the repository's normalized starting-figure key to the same partition. The audit recomputed the file hashes and found no shared normalized figure keys between partitions. The test set contains \NTestFigures{} distinct normalized starting figures. The normalizer identifies the declared point order and sorts predicates within declarations. More general geometric equivalence can remain across partitions. \cite{genesisgeo}
+
+The primary model outcome is an exact match among four candidate ranks within a 64-token generation budget, counting only candidates that finished. Additional outputs report exact first-rank matching and whether any candidate can be translated into supported Newclid clauses. The translator can parse a sequence with one new point per clause. The scored-cohort scanner tries one-point heuristic proposals. The separate Geo-LM replay uses one layer of proposals, and a translated model proposal can contain several clauses. Translation establishes representability in the construction vocabulary. Proof replay is a separate step.
+
+Reference difficulty is described by the number of declared points in the supplied answer. We report one, two, and three or more points. We also split inputs by their serialized length at the pooled test median of \PromptCutoff{} fields. Commas and semicolons are separated before counting whitespace-delimited fields. The short and long bins contain \ConstructionShortCount{} and \ConstructionLongCount{} examples. We use this length only as a transparent encoding feature and compare the reference-size strata within each length band.
+
+The main matched comparison uses standard Medium and Medium SwiGLU, the same test rows, the same initialization seed within a pair, and 10,000 AdamW updates of 64 examples per update. Both models have 32,745,024 parameters. The standard feed-forward block uses a GELU activation and hidden width of 2,304. The gated block uses SwiGLU and width 1,536 to match the parameter count. Each Kaggle run uses the same pinned public code, figure split, and decoder. In the archived seed-2 comparison both models trained in FP32 on Tesla T4 GPUs. Each variant used its own best validation checkpoint, with the held-out rows reserved for evaluation. The archive's Small and Large rows describe their individual checkpoints. Their training histories and seeds differ from the matched runs. \cite{adamw,shazeer,kaggle}
+
+We compute 95\% percentile intervals by resampling normalized starting figures within each reported stratum, retaining every row of a resampled figure. There are 3,000 draws per estimate. For architecture contrasts, each resampled row preserves both models' outcomes. These intervals describe variation across resampled figures for the evaluated checkpoints. They leave variation across training seeds open.
+
+The proposal-budget study compares each checkpoint's four ranks with the first two ranks from each checkpoint. The eight-rank union gives the coverage ceiling for the two saved beams. The comparison fixes the number of supplied ranks. Generating two beams can cost more than generating one. An exploratory stopping rule inspects both first ranks and stops if they agree on a finished proposal. Otherwise it inspects two ranks from each. A separate count records distinct finished one-point proposals accepted by the translator, the type of candidate the scanner can attempt.
+
+\subsection{Human difficulty and an abstaining comparison}
+We use official awarded scores. For a problem with maximum $M=7$, mean score $\bar{s}$, and $n$ contestants, the descriptive difficulty is
+\[
+   D = 100\left(1-\frac{\bar{s}}{M}\right),
+   \qquad \bar{s}=\frac{\sum_{i=1}^{n}s_i}{n}.
+\]
+Zero scores remain in the denominator. We also report the proportion receiving full marks. We form comparisons only within the same participant group and the same scoring scale. The IMO sample includes every edition with at least two distinct official items in the frozen local geometry comparison. Its six pairs contain 12 official problems and 13 encodings because one problem has two. The Latvian NNV sample contains two four-problem homework sets from the same 15 participants. Comparisons are within each set. \cite{imo,nnv,itemanalysis}
+
+An inexpensive structural proxy is the maximum construction depth among the points mentioned in a goal. Free points have depth zero. A constructed point has depth one plus the largest depth among the points its declaration uses. We omit the reference auxiliary construction and use the archived formalization. If encodings disagree about the ordering, the proxy abstains. A second baseline uses the problem's position within its contest day or homework sheet.
+
+The paired scanner follow-up keeps the archived scored inputs, the applicable rule set within each cohort, seed zero, the one-point proposal limit, and 1,024 MiB memory fixed. Its two arms use 15 and 60 seconds of search, with a 15-second load allowance. The corresponding process CPU limits are 25 and 70 seconds. All 21 encodings are included in both arms. We alternate which arm runs first and use one logical CPU. The main reporting ladder distinguishes search completion, transcript return, and independent verification. A separate ranking based on availability of independently verified proofs abstains unless the encodings agree and one problem has a verified proof while the other lacks one. This availability ranking is an exploratory baseline.
+
+A scheduling follow-up uses the same encodings and 60-second overall budget with two policies. The ordinary policy repeats the original 60-second settings. The sliced policy checks an eight-second target during initial deduction and a ten-second target during each candidate's deduction. The Python engine checks these deadlines between search steps, so a single step and related processing can overrun a target. We record whether a candidate reached symbolic deduction, whether any transcript returned, and whether it passed independent verification.
+
+\section{Results}
+\subsection{Auxiliary proposals on the held-out set}
+\begin{table}[htbp]
+\centering\small
+\caption{Exact reference match among the first four proposals. Cells give hits over examples and percentages. Each row describes one trained checkpoint.}
+\label{tab:construction}
+\begin{tabular}{@{}lrllll@{}}
+\toprule
+Checkpoint & Seed & All & 1 point & 2 points & 3+ points \\
+\midrule
+\generatedrows{english-figures/construction-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the four archived checkpoints, exact matching is about 83--84\% for the 1,479 one-point references. For the 504 multi-point references, it ranges from 23.0\% for Small to 34.9\% for Large. The three-or-more-point bin contributes 115 observations and has the lowest recall for every archived checkpoint. For standard Medium at seed 2, the figure-bootstrap intervals are 80.5--85.5\% for one-point references and 24.5--35.1\% for multi-point references. Longer outputs allow more opportunities for disagreement, and the synthetic generator provides one reference among potentially many alternatives.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{english-figures/construction-difficulty.pdf}
+\caption{Reference matching by number of declared auxiliary points. Bars show 95\% percentile intervals from resampling normalized starting figures. The results describe the evaluated checkpoints and the frozen split.}
+\label{fig:construction}
+\end{figure}
+
+The pattern persists within both prompt-length bands (Table~\ref{tab:prompt}). Standard Medium at seed 2 matched 643 of 790 one-point and 69 of 245 multi-point short examples. On long inputs, it matched 586 of 689 one-point and 80 of 259 multi-point examples. The comparison leaves open effects of construction family, target type, and the equivalence of alternative loci.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Reference matching within the same prompt-length band. Each cell gives hits over examples and percentages. Short means at most \PromptCutoff{} formatted fields.}
+\label{tab:prompt}
+\begin{tabular}{@{}lrllll@{}}
+\toprule
+Checkpoint & Seed & Short, 1 pt & Long, 1 pt & Short, 2+ pts & Long, 2+ pts \\
+\midrule
+\generatedrows{english-figures/prompt-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Matched Medium runs. The difference is SwiGLU minus standard Medium in percentage points on the same rows. The 95\% figure-bootstrap intervals are conditional on each checkpoint pair.}
+\label{tab:paired}
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+Seed & Ref. size & Both & Std only & SwiGLU only & Neither & Diff. & 95\% interval \\
+\midrule
+\generatedrows{english-figures/matched-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the Kaggle seed-2 pair, both versions matched 1,244 references. The 134 standard-only and 131 SwiGLU-only matches give a SwiGLU difference of $-0.15$ percentage points, with an interval of approximately $[-2.13,1.82]$ points. At this seed, trained checkpoints have similar overall recall while making different predictions on 265 examples. Table~\ref{tab:paired} reports the pairs separately because they share the same held-out figures.
+
+\ifsecondseed
+Both seed-11 runs finished 10,000 updates on Kaggle Tesla T4 GPUs in FP32, and both selected their final checkpoint. Standard Medium matched 1,389 of \NTest{} references and SwiGLU matched 1,357. The paired difference was $-1.61$ percentage points, with a figure-bootstrap interval of $[-3.85,0.56]$. Standard Medium matched 82.6\% of one-point references and 33.3\% of multi-point references. SwiGLU matched 81.3\% and 30.8\%. The figure intervals measure test-set variation within each pair. With two training seeds, the comparison leaves uncertainty about how much the variants differ across repeated training.
+
+Of the 474 references missed by both models at seed 2, 362 were also missed by both models at seed 11. All four checkpoints missed 242 of 504 multi-point references (48.0\%) and 120 of 1,479 one-point references (8.1\%). This overlap measures repeatable exact-reference difficulty on the same test examples.
+
+A local portability check used the first 96 frozen test rows and the downloaded seed-11 checkpoints. CPU inference reproduced the ordered candidate strings and completion flags for every row for both models. Each matched 68 of the 96 references on this prefix.
+\fi
+
+Suitable proposals can still matter when exact reconstruction fails. In a JGEX L058-9 replay, the deduction control exhausted its search and Geo-LM mini proposed a midpoint of $AB$. With that point, Newclid returned steps to $CD=CE$. In the archived 15-second Latvian replay of each seed-2 checkpoint, two of eight cases returned initial-figure transcripts under both policies and six timed out under both. At 60 seconds with the current solver, each checkpoint and its matched heuristic control returned one shared initial-figure transcript, with six shared timeouts and one shared extraction failure. The one returned goal was outside the proof replay language. Across a broader CPU proposer comparison, 978 attempts added no successful proof after a suggested point. These outcomes depend on the proposal interface and the search budget.
+
+One of the eight Latvian cases illustrates the role of extraction. On the 1982--83 national problem, the archived run printed an angle proof. Repeating the same input and starting coordinates with the newer solver reached the goal and stopped at a circular proof dependency. Independent replay of the older transcript also flagged a printed assumption it could not match to the input. The code revisions differed between the two runs, so the change in transcript status cannot identify an effect of additional search time.
+
+A same-revision follow-up held the standard Medium seed-2 checkpoint fixed and added cooperative deduction slices to both proposer policies. Under the overall 60-second cap, the heuristic arm started 17 candidate deductions compared with 10 under ordinary scheduling. The model-assisted arm started 15 compared with 10. Candidate deduction began in four of eight cases in each sliced arm, up from three of eight. Each pair retained its previous transcript outcome. In this small, exploratory replay, a scheduler increased candidate exploration without returning more transcripts.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[c]{0.41\linewidth}
+\includegraphics[width=\linewidth]{english-figures/midpoint-example.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\linewidth}\small
+Place $A=(0,0)$ and $B=(2,0)$. The perpendiculars at $A$ and $B$ give $E=(0,e)$ and $D=(2,d)$.
+The perpendicular bisector of $AB$ has $x=1$ and contains $C$. On line $ED$, the $x$ coordinate is affine in the parameter from $E$ to $D$. Hence $x(C)=1$ occurs at its midpoint, so $CD=CE$.
+\end{minipage}
+\caption{A separate coordinate proof of JGEX L058-9. The added point $F$ makes the perpendicular bisector explicit. The machine replay reached the same goal in nine numbered steps. A proof length depends on how reasoning is represented.}
+\label{fig:midpoint}
+\end{figure}
+
+We also normalized supported Newclid locus expressions by fresh point naming, predicate order, and designated endpoint symmetries. Among one-point examples, 1,471 of 1,479 references could be translated. The normalized match counts were 1,230 for Medium and 1,225 for Medium SwiGLU, one additional example per model over exact text. Among references with at least three points, 64 of 115 were translatable, and only four and two examples, respectively, matched an available normalized expression. The comparison is limited to construction expressions that the translator represents and to its designated normalization rules.
+
+The saved ranks also show what the extra proposals recover. For standard Medium at seed 2, the first candidate in the four-wide search matched 1,062 one-point and 91 multi-point references. Counting all four recovered another 167 and 58, respectively. The absolute increases are 11.3 and 11.5 percentage points. Expanding the scored prefix improved both strata by a similar amount and left a substantial gap between them. The comparison uses ranks from the same four-wide decoding run.
+
+The reference required at most 55 generated tokens including its ending marker, and every prompt plus reference fit into the 512-token Medium context. Among 2,016 proposals for the 504 multi-point rows, ten were unfinished for standard Medium at seed 2 and zero for Medium SwiGLU. Only one row lacked a finished proposal in standard Medium. The generation cap therefore ruled out none of the reference strings by length, and almost all rows had a finished candidate. A different cap might still change which strings the search returns.
+
+We also tested whether a later reference clause uses a point introduced by an earlier one. Both seed-2 models matched two-point references with such a dependency more often than references with independent clauses. Standard Medium matched 31 of 74 dependent references and 101 of 306 independent references. At seed 11 the direction reversed slightly for standard Medium, which matched 27 of 74 and 116 of 306. SwiGLU retained the earlier direction. Nine references introducing two points in one clause form a separate group. This descriptive comparison holds the point count fixed, while the clause groups can differ in construction family.
+
+Among the 495 multi-point references starting with a one-point clause, exactly matching the full reference was less common than finding its first clause. At seed 2, standard Medium matched the first clause in 384 rows and SwiGLU in 397, compared with 149 full matches each in this subset. An exact first clause appeared as a complete, translatable proposal in 228 and 255 cases, respectively. At seed 11 the corresponding standalone counts were 249 and 254. A one-point interface could therefore draw on parts of multi-point answers. The audit measures agreement with the known first clause. A proof experiment must still establish whether that clause advances deduction.
+
+\ifwindowsresults
+\subsection{What the Windows worker experiments add}
+The earlier Windows study completed seven matched held-out pairs. The analysis verifies the split and compressed prediction digests. The runner selected each checkpoint from the named training directory, so the recorded training configuration determines the profile and seed even where the test command used default labels. These pairs used BF16 training on Windows.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Completed Windows test pairs. Left and right each use all 1,983 test rows. $\Delta$ is right minus left in percentage points, with a figure-bootstrap interval. The final column gives the two hit counts on the 504 multi-point rows.}
+\label{tab:windows}
+\begin{tabular}{@{}lrrrrrll@{}}
+\toprule
+Comparison & Seed & Steps & Left & Right & $\Delta$ & 95\% interval & 2+ points \\
+\midrule
+\generatedrows{english-figures/windows-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+SwiGLU improved overall exact matching in both 3,000-step comparisons, by 64 hits at seed 101 and 26 at seed 307. The 10,000-step comparisons showed smaller observed differences, 11 and 15 hits. The training budgets used different seed sets, which confounds a comparison of the architectural gain by duration. Only the seed-101 overall interval excludes zero among the four Medium comparisons.
+
+Large matched more references than Small at both 10,000-step seeds. Its gain on multi-point rows was 39 hits at seed 29 and zero at seed 43. The same apparent overall advantage can come from different reference-size strata. In the 1,000-step microbatch comparison, both variants used 64 examples per update. Microbatch 16 gained 38 hits compared with microbatch 4 and its recorded training session took 78 seconds compared with 164 seconds. That comparison still needs an independent seed.
+
+A separate 10,000-update comparison on one Windows GPU slot held the effective batch at 64 while changing the Medium SwiGLU microbatch from two to eight. The recorded training sessions took about 35.5 minutes at two and 13.8 minutes at eight for both seeds 840 and 841. Microbatch eight also matched 47 and 24 more held-out references, respectively. Its multi-point gains were six and three. A third seed took 35.5 and 13.8 minutes, respectively. At this seed, microbatch eight matched six fewer references overall. The intermediate microbatch-four run took 20.1 minutes and matched 1,391 references, one fewer than microbatch two and five more than microbatch eight. These are measurements on one device with the recorded mixed-precision settings.
+\fi
+
+\iftrainingbudget
+The same-seed follow-up evaluated both architectures after 3,000 and 10,000 updates on one Windows GPU slot. The short and long schedules each selected their own validation checkpoint. Table~\ref{tab:same-seed-budget} compares complete training regimens. It reports the difference between the short-budget architecture gap and the long-budget architecture gap on the same test rows, with uncertainty across normalized figures.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Same-seed Medium architecture comparisons across training budgets. M denotes standard Medium. The four model columns give exact-reference hits. $\Delta\Delta$ is the SwiGLU effect at 3,000 updates minus the SwiGLU effect at 10,000 updates, in percentage points.}
+\label{tab:same-seed-budget}
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+Seed & Stratum & M 3k & SwiGLU 3k & M 10k & SwiGLU 10k & $\Delta\Delta$ & 95\% interval \\
+\midrule
+\generatedrows{english-figures/training-budget-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+SwiGLU led by 51 and 19 exact hits at 3,000 updates for seeds 640 and 641. At 10,000 updates, standard Medium led by 12 and eight. The change in the architecture gap was 3.18 and 1.36 percentage points. The figure-level interval excluded zero at seed 640 and included zero at seed 641. Most of the change in each seed came from multi-point references. Both architectures improved with the longer regimen, which makes the observed short-regimen advantage insufficient for selecting an architecture at 10,000 updates.
+\fi
+
+\subsection{Mixed checkpoint proposals at a fixed rank budget}
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Exact reference hits in the four-slot policies and the eight-rank union. The final column gives mixed-policy hits on the 504 multi-point rows. Each complete pair covers the same \NTest{} examples.}
+\label{tab:proposal-budget}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Comparison & Seed & Left 4 & Right 4 & Mixed 4 & Union 8 & Mixed 4, 2+ points \\
+\midrule
+\generatedrows{english-figures/proposal-budget-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mixed policy had more exact hits than either individual four-rank beam in \NWindowsBudgetWins{} of \NWindowsBudgetPairs{} Windows pairs. Its gain against the better observed individual beam ranged from \WindowsBudgetGainMin{} to \WindowsBudgetGainMax{} hits. In the Kaggle seed-11 pair it matched 1,431 references, compared with 1,389 and 1,357 from the individual beams. The eight-rank union still missed between \WindowsBudgetJointMissMin{} and \WindowsBudgetJointMissMax{} of the 504 multi-point references per Windows pair. All rows in each contrast share the same frozen figures. The comparison describes the tested checkpoints, seeds and rank allocation.
+
+The mixed policy supplied fewer distinct finished one-point proposals accepted by the translator than the better individual beam in \NWindowsScannerCandidateLosses{} Windows pairs. The exploratory first-rank agreement rule lost \AgreementLossMin{} to \AgreementLossMax{} exact matches per Windows pair relative to inspecting both top-two lists throughout. This combination of findings separates three decisions: which ranks to retain for complete reference matching, which translated proposals to attempt in a one-point scanner, and when agreement is strong enough to stop exploring.
+
+\subsection{Can visible inputs predict model difficulty?}
+For an exploratory prediction task, a joint miss is an example where neither seed-2 Medium checkpoint exactly matched the reference among four proposals. There were 474 joint misses in 1,983 examples. A fixed-penalty logistic model trained in five folds, with all examples sharing a normalized figure kept in the same fold. The input-only model used serialized length, starting points, construction clauses, predicate diversity, and goal features. We also included a reference-count model as a diagnostic, since the supplied answer is unavailable before a new case is solved.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Predicting joint seed-2 misses on held-out figure folds. Higher AUC and lower Brier scores are preferable. AUC pools concordance within folds.}
+\label{tab:predictability}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Features & AUC & Brier score \\
+\midrule
+Training-fold prevalence & 0.500 & 0.182 \\
+Serialized prompt length & 0.556 & 0.182 \\
+Visible input features & 0.559 & 0.181 \\
+Reference point count & 0.759 & 0.137 \\
+Visible features and reference point count & 0.807 & 0.136 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The visible features give only modest discrimination above prevalence on the grouped folds. The much stronger reference-count result depends on knowing something about the answer. It describes the benchmark's error structure and cannot be used directly to rank a new problem with an unknown construction. This experiment predicts model outcomes on synthetic figures. Human outcomes remain a distinct target.
+
+A second predictor used outputs observable after both models proposed constructions. Its features included first-rank agreement, overlap between the completed strings, completion and translation counts, and the sizes of the proposals. With the same folds and fixed penalty, these features yielded an AUC of 0.696 and a Brier score of 0.167, compared with 0.559 and 0.181 for input features alone. Selecting the highest-scored fifth in each fold flagged 173 of 474 joint misses in 399 selected rows, compared with 123 for the input-only predictor. This measured how well proposals could flag reference misses on the frozen benchmark. The selection uses two sets of generated candidates and has yet to be validated as a way to allocate geometric proof search.
+
+Reusing the seed-2 fold fits for seed 11 gave AUC 0.558 for visible inputs, 0.741 for the reference-count diagnostic, and 0.705 for proposal features. Joint misses fell from 474 to 452. With the proposal features recomputed from seed 11, the highest-scored fifth captured 163 of those 452 misses. This transfer test uses new checkpoints on the same figures.
+
+\subsection{Search budget and proof-route visibility}
+In the original archive comparison, the full rule set with algebra returned a trace in 19 of 64 entries. The fixed circle-related subset gave the paired outcomes in Table~\ref{tab:archive}. The net gain of two narrow transcripts is 6.25 percentage points across the subset. The exact two-sided paired sign test over its two discordant entries gives $p=0.50$. The result describes a small advantage in this development cohort. The experiment leaves substantial uncertainty about new circle problems.
+
+\begin{table}[htbp]
+\centering
+\caption{Availability of a complete transcript using at most one theorem topic. The unit is a circle-related archive entry.}
+\label{tab:archive}
+\begin{tabular}{lrrrr}
+\toprule
+Rule sets returning a narrow transcript & Both & Circles only & Full only & Neither \\
+\midrule
+Entries ($n=32$) & 5 & 2 & 0 & 25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two circle-only transcripts used isosceles-triangle reasoning in problems about circles. Both transcripts still required further independent verification. Independent geometric explanations for the two statements use reflection and inversion, respectively. An ARM repeat on 12 fixed entries reproduced the recorded outcomes and transcript signatures across the two devices.
+
+Across all six low-resource rule-policy combinations, at least one complete parsed transcript appeared for 11 of 49 single-goal entries and three of 15 multi-goal entries. All six configurations hit a resource limit for 23 single-goal and nine multi-goal entries. These are entry-level counts. The observed proportions provide little basis for ranking machine difficulty by goal count alone, and no contestant-score ranking follows from them.
+
+The historical profile export contained 25 distinct routes within 20 entries. One catalogue topic covered 17 routes and two topics covered eight. In two entries the route using fewer topics also required a longer chain. Route selection therefore depends on which property matters for the lesson. A learner practising one theorem may welcome repetitions of that theorem, while another learner may prefer fewer linked steps.
+
+A follow-up tried translated proposals from Medium, Medium SwiGLU, and both together in the same symbolic search. It allocated up to four branches per attempt on one CPU, with one historical positive encoding and two development cases that previously entered candidate deduction. All nine attempts entered deduction on a candidate and reached the 35-second search limit without a transcript. Repeating the positive encoding under its historical circle rules and heuristic proposal settings recovered the same independently verified six-step proof. The mixed-policy trial therefore establishes a limit of the tested search settings. It supplies no estimate of a verified-proof gain for the mixed policy.
+
+\subsection{Human difficulty, baseline ordering, and missing profiles}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{english-figures/human-difficulty.pdf}
+\caption{Mean official marks within each scored cohort. Left, the two selected problems per IMO edition. Right, the four tasks on each NNV homework sheet. Lines preserve grouping. The cohorts differ in participant population and assessment conditions.}
+\label{fig:human}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Official score and goal-construction depth by problem. Mean points and depths follow the problem order printed in the third column.}
+\label{tab:human}
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+Cohort & People & Problems & Mean points out of 7 & Goal depths \\
+\midrule
+\generatedrows{english-figures/human-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 2008 IMO illustrates how input coverage obstructs an ordering. The same 535 participants averaged 4.98 on problem 1 and 0.26 on problem 6. Full marks were earned by 321 (60.0\%) and 12 (2.2\%) contestants, respectively. One encoding for problem 1 timed out, and its other encoding used a six-point concyclicity goal outside the scanner's four-point interface. The encoding for problem 6 used explicit coordinate annotations that the scanner rejected. For the 2015 pair both encodings timed out at both budgets. The corresponding means were 0.65 on problem 3 and 4.79 on problem 4. A common resource limit therefore covers an observed difference of 4.14 points on a seven-point scale.
+
+Starting-figure goal depth recovered three of six IMO pair orders and reversed the other three. A previous single-engine deduction-availability baseline got the order right in three of the six pairs and abstained on three. Breaking ties by proof length introduced one reversal, reducing abstention to two. The reversal was in 2004. The engine used 38 rule applications for problem 1 and 21 for problem 5, while contestants averaged 4.60 and 2.51 points, respectively. The number of given points agreed three times and reversed three times. Day position agreed in six of six cases, an important retrospective baseline for this selected geometry set.
+
+The Latvian homework depth baseline agreed on ten pairs and abstained on two ties. Earlier problems had higher mean scores in all 12 comparisons. Each six-pair set comes from four items, so these pair counts are descriptive and share tasks. Both homework sheets involve the same 15 participants. Students could choose which solutions to submit, and non-submission could receive zero. Their score ordering reflects that assessment setting.
+
+As a separate check on the position baseline, we analysed all 36 IMO problems from 2020 through 2025, across all mathematical topics. The source tables list 3,681 contestant rows. We summed each item from the individual table and reconciled it against the team totals plus individual entries whose country field is blank, six in each edition from 2022 onward. The earlier problem had the higher mean and the higher full-mark rate in all 36 within-day pairs. It also had a greater share of contestants reaching every integer threshold from one to seven in 35 pairs. The exception was problems 2 and 3 in 2021. Problem 2 had 97 contestants with any credit compared with 131 for problem 3, but more contestants earned at least two points on problem 2. It also led on the mean by only $2/619$ points. Position gives a strong baseline, while the score distributions show which parts of the cohort reached each threshold. These years are outside the six scored geometry pairs used to assess the scanner. \cite{imo}
+
+Applying the same position rule to the 2026 IMO gives a later-year check across mathematical topics. The six within-day comparisons use 666 individual score rows reconciled with 117 team totals. In all six, the earlier item had the higher mean, the higher full-credit rate, and the higher share reaching every threshold from one through seven. The mean advantage ranged from 1.10 to 4.87 marks. This check supports position as a baseline for this competition format. It shares neither the selected scored geometry cohort nor the homework assessment conditions. \cite{imo2026individual,imo2026team}
+
+\ifbudgetresults
+\begin{table}[htbp]
+\centering\small
+\caption{Same scored encodings at two search budgets. Verified is a subset of transcript. Other covers non-timeout engine or search outcomes without a transcript.}
+\label{tab:budget}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Cohort & Budget & Encodings & Transcript & Verified & Limited & Invalid & Other \\
+\midrule
+\generatedrows{english-figures/budget-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+Increasing the search budget from 15 to 60 seconds let two NNV encodings finish exploring their configured search space. Both finished without proving the target. Eleven IMO and six NNV encodings still reached a resource limit, and the same two IMO encodings failed input validation in both arms. Neither budget returned an independently verified proof. The verified-availability ranking therefore abstained on all 18 human pairs. This distinguishes a ceiling on what the search measured from the wide range of scores observed among contestants.
+
+A positive control used a previously verified Latvian school problem from 2010--11. The scanner reproduced the same starting coordinates and six-step verified transcript at both budgets. The proof uses isosceles-triangle relations and angle algebra to establish $AB=BM$. This input was selected because a verified proof was already known. It checks the replay path separately from the reported coverage on the scored cohorts.
+
+With a 60-second cap, a candidate reached deduction in six encodings under ordinary scheduling and eleven with slices. The five additional starts came from three IMO and two NNV encodings. Initial coordinates agreed across all 19 valid encoding pairs. No arm returned a transcript. The ordinary 60-second repeat reproduced the outcome category of all 21 previous encodings. Two additional NNV searches ended within budget under sliced scheduling. Slicing improved access to auxiliary search in this sample, while the verified-proof ranking still had no coverage.
+\fi
+
+\section{Discussion}
+\subsection{What a difficulty label can substantiate}
+\textbf{For selecting lessons}, the useful output is a proof profile with trace status and resource budget. It lets a teacher identify a candidate whose route uses a specific theorem and inspect the cost of reading that route. Independent geometric reasoning or full replay can then establish which suggested solutions are sound. A favourable topic footprint may reflect the chosen rule grouping or a fortuitous formalization.
+
+\textbf{For evaluating models}, stratifying by reference point count reveals errors hidden by an overall exact-match number. Single-point cases dominate the denominator, so an overall rate can be high while multi-point reconstruction remains weak. The scanner's one-point search policy makes a complete multi-point reference a different target from a usable next action. Follow-up evaluation should test the compatibility of alternative constructions, then measure whether the solver reaches and verifies the original goal.
+
+\textbf{For predicting human difficulty}, position is a strong baseline because contest and homework design often order tasks deliberately. Formal depth can retrieve some of that ordering without executing the solver, but performance differs across cohorts. A solver outcome should be accompanied by its budget and by a missingness category. A robust human prediction study should freeze its ranking rule before viewing the scores, require sufficiently covered new cohorts, and report both fraction ranked and agreement conditional on ranking.
+
+\subsection{Limitations and the next validation}
+The 64-entry Latvian archive is a development sample. The 20 Latvian and 10 USAMO groups reserved for future comparison have their own protocol, source checks, and acceptance criteria. This paper keeps those groups separate from the development sample and reports the completed cohorts only. The historical and follow-up solver measurements have different code revisions. The budget comparison uses a single implementation within both of its arms.
+
+Official scores describe a particular cohort under a specific assessment and marking policy. The samples here are too small for a general human-difficulty scale, and available proof routes depend on the input encoding. For a prospective test, fix units by official problem and cohort, preserve multiple encodings as replicate views of that problem, and include problem position as a baseline. Declare an ordering based on Pareto dominance only when both problems have independently verified routes and the direction agrees across credible encodings. Report abstentions, inversions, and absolute score gaps.
+
+The synthetic figures are grouped by a concrete normalization key, while mathematical isomorphism is broader. Exact string matching rewards one chosen reference. The figure-bootstrap intervals condition on the trained checkpoints and resample repeated starting figures together. An architecture claim needs further matched seeds and a proof-level evaluation on held-out geometry. The largest stable model contrast is the drop from one-point to multi-point reference matching. Mixing checkpoints can improve exact reference coverage with four supplied ranks while reducing the number of distinct usable one-point proposals. A proof-level evaluation on a new set of formalized problems remains necessary.
+
+\Needspace{6\baselineskip}
+\section{Conclusions}
+The scanner exposes alternative proof routes and allows them to be compared by theorem topics, algebra, auxiliary points, and reasoning depth. Under the historical one-core conditions, circles-only deduction gave two extra narrow transcripts on 32 eligible archive entries. Independent verification remains essential for interpreting those transcripts.
+
+Auxiliary-construction difficulty is visible in the held-out error distribution. All evaluated checkpoints matched one-point references much more frequently than multi-point references, including within shorter and longer prompts. In the two matched Kaggle pairs, the checkpoint-specific intervals for the overall SwiGLU difference included zero. Proposal agreement helped flag exact-reference misses on the same figures across seeds. Mixing checkpoints improved exact-reference coverage under a four-slot limit. The solver trials remained resource-limited, and first-rank agreement alone was insufficient for early stopping.
+
+Human difficulty requires cohort-level score evidence. Starting-figure depth was a useful descriptive cue for the two Latvian homework sheets and split evenly on the IMO pairs. The position rule also agreed with all six within-day score comparisons at the 2026 IMO. Solver coverage remains too low to rank the scored geometry pairs. A sound comparison therefore includes verified proof availability, abstains on ambiguous pairs, and reports what its budget can and cannot distinguish.
+
+\section*{Reproducibility and author review}
+The \repo{} includes the Latvian paper, the scanner, public-source citations, the split audit, and the experimental records. The paper's published aggregates and source hashes are in \path{results/difficulty/dec14/} and \path{results/difficulty/dec15/}. Its plots and tables are generated from these records. The Windows comparison verifies the exported prediction files against their test receipts. The private CPU-only Kaggle replay reused the hosted seed-11 archive and reproduced its local proposal-budget counts and archive digest. The original T4 pair and the seed-11 replication used the same \href{https://github.com/Sweeeeeeeee/zpd/tree/6f82b23fae1a281974e446d8d562371438b252c9}{pinned training revision}. The original predictions and full checkpoint evidence remain in the private experiment archives. The public human score tables are linked from the evidence records.
+
+Claude Code and OpenAI Codex assisted with parts of the original project and its analysis. Codex assisted with this English draft, the follow-up measurements, and the figures. The author should review the interpretations and conclusions before submission.
+
+\begin{thebibliography}{99}
+\bibitem{trinh2024} Trinh, T. H., Wu, Y., Le, Q. V., He, H., and Luong, T. (2024). Solving olympiad geometry without human demonstrations. \textit{Nature}, 625, 476--482. \url{https://doi.org/10.1038/s41586-023-06747-5}
+\bibitem{chervonyi2025} Chervonyi, Y., Trinh, T. H., Olšák, M., et al. (2025). Gold-medalist performance in solving olympiad geometry with AlphaGeometry2. \textit{Journal of Machine Learning Research}, 26(241), 1--39. \url{https://jmlr.org/papers/v26/25-1654.html}
+\bibitem{newclid} Sicca, V., Xia, T., Fédérico, M., Gorinski, P. J., Frieder, S., and Jui, S. (2024). Newclid: A user-friendly replacement for AlphaGeometry. \textit{arXiv:2411.11938}. \url{https://arxiv.org/abs/2411.11938}
+\bibitem{chou2000} Chou, S.-C., Gao, X.-S., and Zhang, J.-Z. (2000). A deductive database approach to automated geometry theorem proving and discovering. \textit{Journal of Automated Reasoning}, 25, 219--246. \url{https://doi.org/10.1023/A:1006171315513}
+\bibitem{genesisgeo} Zhu, M., Wang, Z., Ji, S., et al. (2025). GenesisGeo: Technical report, version 1. \textit{arXiv:2509.21896v1}. \url{https://arxiv.org/abs/2509.21896v1}
+\bibitem{setcover} Cornell University. \textit{Set covering problem}. Computational Optimization Open Textbook. \url{https://optimization.cbe.cornell.edu/index.php?title=Set_covering_problem}
+\bibitem{pareto} Rostami, S., Neri, F., and Gyaurski, D. (2020). On algorithmic descriptions and software implementations for multi-objective optimisation: A comparative study. \textit{SN Computer Science}, 1, 247. \url{https://doi.org/10.1007/s42979-020-00265-1}
+\bibitem{adamw} Loshchilov, I., and Hutter, F. (2019). Decoupled weight decay regularization. \textit{International Conference on Learning Representations}. \url{https://arxiv.org/abs/1711.05101}
+\bibitem{shazeer} Shazeer, N. (2020). GLU variants improve Transformer. \textit{arXiv:2002.05202}. \url{https://arxiv.org/abs/2002.05202}
+\bibitem{kaggle} Kaggle. \textit{Getting started on Kaggle}, notebook versions and hardware accelerators. \url{https://www.kaggle.com/docs/notebooks}
+\bibitem{imo} International Mathematical Olympiad. \textit{Official individual results}. \url{https://www.imo-official.org/results/}
+\bibitem{imo2026individual} International Mathematical Olympiad. \textit{67th IMO 2026, individual results}. \url{https://www.imo-official.org/results/individual/year/2026/}
+\bibitem{imo2026team} International Mathematical Olympiad. \textit{67th IMO 2026, team results}. \url{https://www.imo-official.org/results/team/year/2026/}
+\bibitem{latvianarchive} University of Latvia, A. Liepa Correspondence Mathematics School. \textit{Latvian mathematics competition problem archive}. \url{https://www.nms.lu.lv/arhivs-un-materjali/uzdevumu-arhivs/}
+\bibitem{nnv} University of Latvia, A. Liepa Correspondence Mathematics School (2025). \textit{Neklātienes nodarbības vidusskolēniem}, 2024/25, round 5. \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_rezultati.pdf}{Official results PDF}.
+\bibitem{itemanalysis} University of Washington. \textit{Understanding item analyses}. \url{https://www.washington.edu/assessment/scanning-scoring/scoring/reports/item-analysis/}
+\end{thebibliography}
+\end{document}

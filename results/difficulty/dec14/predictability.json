@@ -1,0 +1,115 @@
+{
+  "test_sha256": "2d420de1cb7796222ef8a4338eb54a3bba90118fb902d56b4092f2ecd6b3b40d",
+  "folds": [
+    {
+      "fold": 0,
+      "rows": 432,
+      "figures": 272,
+      "seed2_misses": 91
+    },
+    {
+      "fold": 1,
+      "rows": 380,
+      "figures": 232,
+      "seed2_misses": 93
+    },
+    {
+      "fold": 2,
+      "rows": 381,
+      "figures": 242,
+      "seed2_misses": 77
+    },
+    {
+      "fold": 3,
+      "rows": 344,
+      "figures": 233,
+      "seed2_misses": 104
+    },
+    {
+      "fold": 4,
+      "rows": 446,
+      "figures": 262,
+      "seed2_misses": 109
+    }
+  ],
+  "regularization": 0.02,
+  "visible_features": [
+    "prompt_fields",
+    "starting_points",
+    "setup_clauses",
+    "predicate_families",
+    "goal_arguments",
+    "angle",
+    "ratio",
+    "similarity",
+    "congruence",
+    "perp",
+    "para",
+    "circle",
+    "coll"
+  ],
+  "joint_misses_seed2": 474,
+  "joint_misses_seed11": 452,
+  "models": {
+    "prevalence": {
+      "seed2_out_of_fold": {
+        "auc_within_fold_pooled": 0.5,
+        "brier": 0.182476,
+        "log_loss": 0.551568
+      },
+      "seed11_same_figures": {
+        "auc_within_fold_pooled": 0.5,
+        "brier": 0.17674,
+        "log_loss": 0.538869
+      }
+    },
+    "prompt_length": {
+      "seed2_out_of_fold": {
+        "auc_within_fold_pooled": 0.5558,
+        "brier": 0.181812,
+        "log_loss": 0.550086
+      },
+      "seed11_same_figures": {
+        "auc_within_fold_pooled": 0.555783,
+        "brier": 0.17598,
+        "log_loss": 0.537056
+      }
+    },
+    "visible": {
+      "seed2_out_of_fold": {
+        "auc_within_fold_pooled": 0.558982,
+        "brier": 0.181443,
+        "log_loss": 0.550165
+      },
+      "seed11_same_figures": {
+        "auc_within_fold_pooled": 0.55813,
+        "brier": 0.175995,
+        "log_loss": 0.538156
+      }
+    },
+    "reference_only": {
+      "seed2_out_of_fold": {
+        "auc_within_fold_pooled": 0.759293,
+        "brier": 0.136562,
+        "log_loss": 0.43693
+      },
+      "seed11_same_figures": {
+        "auc_within_fold_pooled": 0.741314,
+        "brier": 0.138703,
+        "log_loss": 0.443844
+      }
+    },
+    "visible_and_reference": {
+      "seed2_out_of_fold": {
+        "auc_within_fold_pooled": 0.806915,
+        "brier": 0.136243,
+        "log_loss": 0.432114
+      },
+      "seed11_same_figures": {
+        "auc_within_fold_pooled": 0.785579,
+        "brier": 0.139573,
+        "log_loss": 0.442432
+      }
+    }
+  }
+}

@@ -1,0 +1,670 @@
+{
+  "scope": "Known positive control, selected because the archive already verifies this input. Excluded from the scored cohorts.",
+  "id": "latvia/school/2010-11_61/grade09/p2",
+  "input": "b c = segment b c; m = midpoint m b c; l = on_circle l b c; c1 = reflect c1 c b l; a = on_line a b c1, on_tline a m b l ? cong a b b m",
+  "settings": {
+    "15s": {},
+    "60s": {},
+    "60s_sliced": {
+      "initial_deduction_slice_s": 8,
+      "candidate_deduction_slice_s": 10
+    }
+  },
+  "archive_sha256": "d4362d2c85c9fb61dba88a218f9cb28d8fac0722ce7463b7254771a97bd47ede",
+  "analysis_sources": {
+    "bench/difficulty_budget_study.py": "76e0298b29a2161bf470bbfb8f75495bc7a7a5024fd2c84af74c232d4f4c66d4",
+    "bench/scanner_solver.py": "ea93a806a07ddff7837361d29d52210a8b5da9c28c9fadab3b5a1339176e2465",
+    "bench/scanner_replay.py": "f3384ef6293b0e1ce5443204cbdeead59cc12cffda3531bb568f27e8ec11bf55",
+    "bench/scanner_certificate.py": "7512581b7e9aa2460a5d7795976950ae76060d30ab3fb68c7c5268db99bb4ea4",
+    "bench/scanner_auxiliary.py": "6477063ce0c2d04d205484f744ff17be3846f912398b4f6cd1c404e8ceb8617b",
+    "pipeline/solve.py": "b959ed35ba2e1ecb104fcfb66d590ad0c8f61416ef5a870a73067dece1382ce5",
+    "pipeline/search.py": "a96ef9a51179207313e7e112dbe968fdefa1be3a23ec7145baa61d9df498d96f",
+    "pipeline/tools.py": "5048588411044ea4d4fad72a75f05927eb1d484cf7e68e270702e328fe631b53",
+    "pipeline/configs/domains/full.json": "048ee7d33f91e85d0836ffb26257663e78941f722ade9d10ee22f2ae97e2dcbf",
+    "ddar/configs/domains/full.json": "78080052fd7b1354f13f49f29f72544765941458d68bba6f3f6b4b0d20a3d492",
+    "ddar/configs/domains/circles.json": "be3c10e3677e5514faba62ac532473b3a9dfb906e6a13b1a3ea23d8c2abaec39",
+    "ddar/engine.py": "85da713478ac77d0787344964b2c550057d0d17b3adececa4211f9dfdee28ede",
+    "ddar/runner.py": "b026fd12ff5e8915c3d84ca6cb1080e8222210a6cad92007b81d33f491f0fabf"
+  },
+  "arms": {
+    "15s": {
+      "input": "b c = segment b c; m = midpoint m b c; l = on_circle l b c; c1 = reflect c1 c b l; a = on_line a b c1, on_tline a m b l ? cong a b b m",
+      "goal": "cong a b b m",
+      "policy": "one_point",
+      "status": "transcript",
+      "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+      "proof": "# Problem setup:\n\n## Points\n\n- A(0.8721, -0.2123)\n- B(0.2739, -0.4604)\n- C(-0.9181, -0.9669)\n- L(0.7753, -1.6546)\n- M(-0.3221, -0.7137)\n- C₁(1.4702, 0.0359)\n\n## Assumptions:\n\n[C0] : BC₁ = BC\n[C1] : A, B, C₁ are collinear\n[C2] : M is the midpoint of BC\n[C3] : AM ⟂ BL\n[C4] : BL ⟂ CC₁\n\n## Numerical checks\n\n[N0] : B, C, C₁ are not collinear\n[N1] : A, B, M are not collinear\n\n\n# Goals\n\nBM = AB : Proved [5]\n\n\n# Proof:\n\n000. | BC₁ = BC [C0], B, C, C₁ are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(BC,CC₁) = ∠(CC₁,BC₁) [0]\n001. | A, B, C₁ are collinear [C1] =(r82 Parallel from collinear)> AB ∥ BC₁ [1]\n002. | M is the midpoint of BC [C2] =(r56 Properties of midpoint (coll))> B, C, M are collinear [2]\n003. | B, C, M are collinear [2] =(r82 Parallel from collinear)> BM ∥ BC [3]\n004. | ∠(BC,CC₁) = ∠(CC₁,BC₁) [0], AB ∥ BC₁ [1], BM ∥ BC [3], AM ⟂ BL [C3], BL ⟂ CC₁ [C4] =(AR Deduction)> ∠(AB,AM) = ∠(AM,BM) [4]\n005. | ∠(AB,AM) = ∠(AM,BM) [4], A, B, M are not collinear [N1] =(r14 Equal base angles imply isosceles)> BM = AB [5]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove ∠(AB,AM) = ∠(AM,BM):\n| Premise ∠(BC,CC₁) = ∠(CC₁,BC₁) gives a linear equation with coefficients {}\n| Premise AB ∥ BC₁ gives a linear equation with coefficients {}\n| Premise BM ∥ BC gives a linear equation with coefficients {}\n| Premise AM ⟂ BL gives a linear equation with coefficients {}\n| Premise BL ⟂ CC₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AM) = ∠(AM,BM)\n\nEnd of proof.",
+      "trace_level": 1,
+      "footprint": {
+        "status": "parsed",
+        "steps": 6,
+        "chain": 4,
+        "goal_steps": 6,
+        "rules": {
+          "r13": 1,
+          "r82": 2,
+          "r56": 1,
+          "r14": 1
+        },
+        "algebra": {
+          "angles": 1
+        },
+        "direct": 0,
+        "signature": "90e85e72b266256de8f9bc378b72c26dd98cada4de5b90636dc4aa761dbd75d7"
+      },
+      "original_figure": [
+        [
+          "a",
+          0.8720580710868655,
+          -0.21227956661922345
+        ],
+        [
+          "b",
+          0.2739233746429086,
+          -0.4604265724722594
+        ],
+        [
+          "c",
+          -0.9180529521276106,
+          -0.9669447289429418
+        ],
+        [
+          "l",
+          0.7753340533933878,
+          -1.6545603747116826
+        ],
+        [
+          "m",
+          -0.322064788742351,
+          -0.7136856507076006
+        ],
+        [
+          "c1",
+          1.4701927675308506,
+          0.03586743923381919
+        ]
+      ],
+      "deduction_starts_s": [
+        0.010146
+      ],
+      "initial_deduction_slice_s": null,
+      "candidate_deduction_slice_s": null,
+      "independently_verified": true,
+      "within_easy_limits": true,
+      "aux": [],
+      "proof_uses_auxiliary": false,
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "cong a b b m",
+        "steps": [
+          "b = (0, 0)   [segment]",
+          "c = (1, 0)   [segment]",
+          "m = (1/2, 0)   [midpoint b c]",
+          "l = (-(t1 - 1)*(t1 + 1)/(t1**2 + 1), 2*t1/(t1**2 + 1))   [on_circle b c]",
+          "c1 = ((t1**2 - 2*t1 - 1)*(t1**2 + 2*t1 - 1)/(t1**2 + 1)**2, -4*t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2)   [reflect c b l]",
+          "a = ((t1**2 - 2*t1 - 1)*(t1**2 + 2*t1 - 1)/(2*(t1**2 + 1)**2), -2*t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2)   [on_line b c1, on_tline m b l]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+          "The two lines defining a must meet at a unique point.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Squared length of the first segment minus squared length of the second",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1"
+        ],
+        "noncollinear": [
+          {
+            "points": [
+              "a",
+              "b",
+              "m"
+            ],
+            "determinant": "-t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2",
+            "conditions": [
+              "The two lines defining a must meet at a unique point.",
+              "a and m are distinct"
+            ]
+          },
+          {
+            "points": [
+              "b",
+              "c",
+              "c1"
+            ],
+            "determinant": "-4*t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2",
+            "conditions": [
+              "The two lines defining a must meet at a unique point.",
+              "a and m are distinct"
+            ]
+          }
+        ]
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "r13",
+            "premises": [
+              "C0",
+              "N0"
+            ],
+            "conclusion": "∠(BC,CC₁) = ∠(CC₁,BC₁)"
+          },
+          {
+            "step": 1,
+            "rule": "r82",
+            "premise": "C1",
+            "conclusion": "AB ∥ BC₁"
+          },
+          {
+            "step": 2,
+            "rule": "r56",
+            "premise": "C2",
+            "conclusion": "B, C, M are collinear"
+          },
+          {
+            "step": 3,
+            "rule": "r82",
+            "premise": "2",
+            "conclusion": "BM ∥ BC"
+          },
+          {
+            "step": 4,
+            "rule": "AR:angle",
+            "premises": [
+              "0",
+              "1",
+              "3",
+              "C3",
+              "C4"
+            ],
+            "conclusion": "∠(AB,AM) = ∠(AM,BM)"
+          },
+          {
+            "step": 5,
+            "rule": "r14",
+            "premises": [
+              "4",
+              "N1"
+            ],
+            "conclusion": "BM = AB"
+          }
+        ],
+        "goal_reference": "[5]"
+      },
+      "auxiliary_certificate": null,
+      "source_reviewed": false,
+      "rules_in_proof": {
+        "r13": 1,
+        "r82": 2,
+        "r56": 1,
+        "AR:angle": 1,
+        "r14": 1
+      },
+      "rules_fired": {
+        "AR:angle": 216,
+        "AR:ratio": 57,
+        "r13": 4,
+        "r51": 2,
+        "r55": 1,
+        "r56": 1,
+        "r73": 1,
+        "r82": 6,
+        "r04": 1,
+        "r14": 1
+      },
+      "depth": 0,
+      "ddar_calls": 1,
+      "wall_time": 2.632,
+      "load_time": 1.348,
+      "cpu_time": 2.57,
+      "peak_memory_mb": 190.2,
+      "rule_set": "circles",
+      "ar": true,
+      "ar_mode": "all",
+      "seed": 0,
+      "limits": {
+        "time_s": 15,
+        "memory_mb": 1024,
+        "cpu_s": 25,
+        "load_s": 15,
+        "max_depth": 1,
+        "branching": 4,
+        "max_ddar_calls": 5
+      }
+    },
+    "60s": {
+      "input": "b c = segment b c; m = midpoint m b c; l = on_circle l b c; c1 = reflect c1 c b l; a = on_line a b c1, on_tline a m b l ? cong a b b m",
+      "goal": "cong a b b m",
+      "policy": "one_point",
+      "status": "transcript",
+      "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+      "proof": "# Problem setup:\n\n## Points\n\n- A(0.8721, -0.2123)\n- B(0.2739, -0.4604)\n- C(-0.9181, -0.9669)\n- L(0.7753, -1.6546)\n- M(-0.3221, -0.7137)\n- C₁(1.4702, 0.0359)\n\n## Assumptions:\n\n[C0] : BC₁ = BC\n[C1] : A, B, C₁ are collinear\n[C2] : M is the midpoint of BC\n[C3] : AM ⟂ BL\n[C4] : BL ⟂ CC₁\n\n## Numerical checks\n\n[N0] : B, C, C₁ are not collinear\n[N1] : A, B, M are not collinear\n\n\n# Goals\n\nBM = AB : Proved [5]\n\n\n# Proof:\n\n000. | BC₁ = BC [C0], B, C, C₁ are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(BC,CC₁) = ∠(CC₁,BC₁) [0]\n001. | A, B, C₁ are collinear [C1] =(r82 Parallel from collinear)> AB ∥ BC₁ [1]\n002. | M is the midpoint of BC [C2] =(r56 Properties of midpoint (coll))> B, C, M are collinear [2]\n003. | B, C, M are collinear [2] =(r82 Parallel from collinear)> BM ∥ BC [3]\n004. | ∠(BC,CC₁) = ∠(CC₁,BC₁) [0], AB ∥ BC₁ [1], BM ∥ BC [3], AM ⟂ BL [C3], BL ⟂ CC₁ [C4] =(AR Deduction)> ∠(AB,AM) = ∠(AM,BM) [4]\n005. | ∠(AB,AM) = ∠(AM,BM) [4], A, B, M are not collinear [N1] =(r14 Equal base angles imply isosceles)> BM = AB [5]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove ∠(AB,AM) = ∠(AM,BM):\n| Premise ∠(BC,CC₁) = ∠(CC₁,BC₁) gives a linear equation with coefficients {}\n| Premise AB ∥ BC₁ gives a linear equation with coefficients {}\n| Premise BM ∥ BC gives a linear equation with coefficients {}\n| Premise AM ⟂ BL gives a linear equation with coefficients {}\n| Premise BL ⟂ CC₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AM) = ∠(AM,BM)\n\nEnd of proof.",
+      "trace_level": 1,
+      "footprint": {
+        "status": "parsed",
+        "steps": 6,
+        "chain": 4,
+        "goal_steps": 6,
+        "rules": {
+          "r13": 1,
+          "r82": 2,
+          "r56": 1,
+          "r14": 1
+        },
+        "algebra": {
+          "angles": 1
+        },
+        "direct": 0,
+        "signature": "90e85e72b266256de8f9bc378b72c26dd98cada4de5b90636dc4aa761dbd75d7"
+      },
+      "original_figure": [
+        [
+          "a",
+          0.8720580710868655,
+          -0.21227956661922345
+        ],
+        [
+          "b",
+          0.2739233746429086,
+          -0.4604265724722594
+        ],
+        [
+          "c",
+          -0.9180529521276106,
+          -0.9669447289429418
+        ],
+        [
+          "l",
+          0.7753340533933878,
+          -1.6545603747116826
+        ],
+        [
+          "m",
+          -0.322064788742351,
+          -0.7136856507076006
+        ],
+        [
+          "c1",
+          1.4701927675308506,
+          0.03586743923381919
+        ]
+      ],
+      "deduction_starts_s": [
+        0.011247
+      ],
+      "initial_deduction_slice_s": null,
+      "candidate_deduction_slice_s": null,
+      "independently_verified": true,
+      "within_easy_limits": true,
+      "aux": [],
+      "proof_uses_auxiliary": false,
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "cong a b b m",
+        "steps": [
+          "b = (0, 0)   [segment]",
+          "c = (1, 0)   [segment]",
+          "m = (1/2, 0)   [midpoint b c]",
+          "l = (-(t1 - 1)*(t1 + 1)/(t1**2 + 1), 2*t1/(t1**2 + 1))   [on_circle b c]",
+          "c1 = ((t1**2 - 2*t1 - 1)*(t1**2 + 2*t1 - 1)/(t1**2 + 1)**2, -4*t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2)   [reflect c b l]",
+          "a = ((t1**2 - 2*t1 - 1)*(t1**2 + 2*t1 - 1)/(2*(t1**2 + 1)**2), -2*t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2)   [on_line b c1, on_tline m b l]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+          "The two lines defining a must meet at a unique point.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Squared length of the first segment minus squared length of the second",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1"
+        ],
+        "noncollinear": [
+          {
+            "points": [
+              "a",
+              "b",
+              "m"
+            ],
+            "determinant": "-t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2",
+            "conditions": [
+              "The two lines defining a must meet at a unique point.",
+              "a and m are distinct"
+            ]
+          },
+          {
+            "points": [
+              "b",
+              "c",
+              "c1"
+            ],
+            "determinant": "-4*t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2",
+            "conditions": [
+              "The two lines defining a must meet at a unique point.",
+              "a and m are distinct"
+            ]
+          }
+        ]
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "r13",
+            "premises": [
+              "C0",
+              "N0"
+            ],
+            "conclusion": "∠(BC,CC₁) = ∠(CC₁,BC₁)"
+          },
+          {
+            "step": 1,
+            "rule": "r82",
+            "premise": "C1",
+            "conclusion": "AB ∥ BC₁"
+          },
+          {
+            "step": 2,
+            "rule": "r56",
+            "premise": "C2",
+            "conclusion": "B, C, M are collinear"
+          },
+          {
+            "step": 3,
+            "rule": "r82",
+            "premise": "2",
+            "conclusion": "BM ∥ BC"
+          },
+          {
+            "step": 4,
+            "rule": "AR:angle",
+            "premises": [
+              "0",
+              "1",
+              "3",
+              "C3",
+              "C4"
+            ],
+            "conclusion": "∠(AB,AM) = ∠(AM,BM)"
+          },
+          {
+            "step": 5,
+            "rule": "r14",
+            "premises": [
+              "4",
+              "N1"
+            ],
+            "conclusion": "BM = AB"
+          }
+        ],
+        "goal_reference": "[5]"
+      },
+      "auxiliary_certificate": null,
+      "source_reviewed": false,
+      "rules_in_proof": {
+        "r13": 1,
+        "r82": 2,
+        "r56": 1,
+        "AR:angle": 1,
+        "r14": 1
+      },
+      "rules_fired": {
+        "AR:angle": 216,
+        "AR:ratio": 57,
+        "r13": 4,
+        "r51": 2,
+        "r55": 1,
+        "r56": 1,
+        "r73": 1,
+        "r82": 6,
+        "r04": 1,
+        "r14": 1
+      },
+      "depth": 0,
+      "ddar_calls": 1,
+      "wall_time": 2.683,
+      "load_time": 1.364,
+      "cpu_time": 2.61,
+      "peak_memory_mb": 191.9,
+      "rule_set": "circles",
+      "ar": true,
+      "ar_mode": "all",
+      "seed": 0,
+      "limits": {
+        "time_s": 60,
+        "memory_mb": 1024,
+        "cpu_s": 70,
+        "load_s": 15,
+        "max_depth": 1,
+        "branching": 4,
+        "max_ddar_calls": 5
+      }
+    },
+    "60s_sliced": {
+      "input": "b c = segment b c; m = midpoint m b c; l = on_circle l b c; c1 = reflect c1 c b l; a = on_line a b c1, on_tline a m b l ? cong a b b m",
+      "goal": "cong a b b m",
+      "policy": "one_point",
+      "status": "transcript",
+      "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+      "proof": "# Problem setup:\n\n## Points\n\n- A(0.8721, -0.2123)\n- B(0.2739, -0.4604)\n- C(-0.9181, -0.9669)\n- L(0.7753, -1.6546)\n- M(-0.3221, -0.7137)\n- C₁(1.4702, 0.0359)\n\n## Assumptions:\n\n[C0] : BC₁ = BC\n[C1] : A, B, C₁ are collinear\n[C2] : M is the midpoint of BC\n[C3] : AM ⟂ BL\n[C4] : BL ⟂ CC₁\n\n## Numerical checks\n\n[N0] : B, C, C₁ are not collinear\n[N1] : A, B, M are not collinear\n\n\n# Goals\n\nBM = AB : Proved [5]\n\n\n# Proof:\n\n000. | BC₁ = BC [C0], B, C, C₁ are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(BC,CC₁) = ∠(CC₁,BC₁) [0]\n001. | A, B, C₁ are collinear [C1] =(r82 Parallel from collinear)> AB ∥ BC₁ [1]\n002. | M is the midpoint of BC [C2] =(r56 Properties of midpoint (coll))> B, C, M are collinear [2]\n003. | B, C, M are collinear [2] =(r82 Parallel from collinear)> BM ∥ BC [3]\n004. | ∠(BC,CC₁) = ∠(CC₁,BC₁) [0], AB ∥ BC₁ [1], BM ∥ BC [3], AM ⟂ BL [C3], BL ⟂ CC₁ [C4] =(AR Deduction)> ∠(AB,AM) = ∠(AM,BM) [4]\n005. | ∠(AB,AM) = ∠(AM,BM) [4], A, B, M are not collinear [N1] =(r14 Equal base angles imply isosceles)> BM = AB [5]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove ∠(AB,AM) = ∠(AM,BM):\n| Premise ∠(BC,CC₁) = ∠(CC₁,BC₁) gives a linear equation with coefficients {}\n| Premise AB ∥ BC₁ gives a linear equation with coefficients {}\n| Premise BM ∥ BC gives a linear equation with coefficients {}\n| Premise AM ⟂ BL gives a linear equation with coefficients {}\n| Premise BL ⟂ CC₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AM) = ∠(AM,BM)\n\nEnd of proof.",
+      "trace_level": 1,
+      "footprint": {
+        "status": "parsed",
+        "steps": 6,
+        "chain": 4,
+        "goal_steps": 6,
+        "rules": {
+          "r13": 1,
+          "r82": 2,
+          "r56": 1,
+          "r14": 1
+        },
+        "algebra": {
+          "angles": 1
+        },
+        "direct": 0,
+        "signature": "90e85e72b266256de8f9bc378b72c26dd98cada4de5b90636dc4aa761dbd75d7"
+      },
+      "original_figure": [
+        [
+          "a",
+          0.8720580710868655,
+          -0.21227956661922345
+        ],
+        [
+          "b",
+          0.2739233746429086,
+          -0.4604265724722594
+        ],
+        [
+          "c",
+          -0.9180529521276106,
+          -0.9669447289429418
+        ],
+        [
+          "l",
+          0.7753340533933878,
+          -1.6545603747116826
+        ],
+        [
+          "m",
+          -0.322064788742351,
+          -0.7136856507076006
+        ],
+        [
+          "c1",
+          1.4701927675308506,
+          0.03586743923381919
+        ]
+      ],
+      "deduction_starts_s": [
+        0.0102
+      ],
+      "initial_deduction_slice_s": 8,
+      "candidate_deduction_slice_s": 10,
+      "independently_verified": true,
+      "within_easy_limits": true,
+      "aux": [],
+      "proof_uses_auxiliary": false,
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "cong a b b m",
+        "steps": [
+          "b = (0, 0)   [segment]",
+          "c = (1, 0)   [segment]",
+          "m = (1/2, 0)   [midpoint b c]",
+          "l = (-(t1 - 1)*(t1 + 1)/(t1**2 + 1), 2*t1/(t1**2 + 1))   [on_circle b c]",
+          "c1 = ((t1**2 - 2*t1 - 1)*(t1**2 + 2*t1 - 1)/(t1**2 + 1)**2, -4*t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2)   [reflect c b l]",
+          "a = ((t1**2 - 2*t1 - 1)*(t1**2 + 2*t1 - 1)/(2*(t1**2 + 1)**2), -2*t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2)   [on_line b c1, on_tline m b l]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+          "The two lines defining a must meet at a unique point.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Squared length of the first segment minus squared length of the second",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1"
+        ],
+        "noncollinear": [
+          {
+            "points": [
+              "a",
+              "b",
+              "m"
+            ],
+            "determinant": "-t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2",
+            "conditions": [
+              "The two lines defining a must meet at a unique point.",
+              "a and m are distinct"
+            ]
+          },
+          {
+            "points": [
+              "b",
+              "c",
+              "c1"
+            ],
+            "determinant": "-4*t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2",
+            "conditions": [
+              "The two lines defining a must meet at a unique point.",
+              "a and m are distinct"
+            ]
+          }
+        ]
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "r13",
+            "premises": [
+              "C0",
+              "N0"
+            ],
+            "conclusion": "∠(BC,CC₁) = ∠(CC₁,BC₁)"
+          },
+          {
+            "step": 1,
+            "rule": "r82",
+            "premise": "C1",
+            "conclusion": "AB ∥ BC₁"
+          },
+          {
+            "step": 2,
+            "rule": "r56",
+            "premise": "C2",
+            "conclusion": "B, C, M are collinear"
+          },
+          {
+            "step": 3,
+            "rule": "r82",
+            "premise": "2",
+            "conclusion": "BM ∥ BC"
+          },
+          {
+            "step": 4,
+            "rule": "AR:angle",
+            "premises": [
+              "0",
+              "1",
+              "3",
+              "C3",
+              "C4"
+            ],
+            "conclusion": "∠(AB,AM) = ∠(AM,BM)"
+          },
+          {
+            "step": 5,
+            "rule": "r14",
+            "premises": [
+              "4",
+              "N1"
+            ],
+            "conclusion": "BM = AB"
+          }
+        ],
+        "goal_reference": "[5]"
+      },
+      "auxiliary_certificate": null,
+      "source_reviewed": false,
+      "rules_in_proof": {
+        "r13": 1,
+        "r82": 2,
+        "r56": 1,
+        "AR:angle": 1,
+        "r14": 1
+      },
+      "rules_fired": {
+        "AR:angle": 216,
+        "AR:ratio": 57,
+        "r13": 4,
+        "r51": 2,
+        "r55": 1,
+        "r56": 1,
+        "r73": 1,
+        "r82": 6,
+        "r04": 1,
+        "r14": 1
+      },
+      "depth": 0,
+      "ddar_calls": 1,
+      "wall_time": 2.631,
+      "load_time": 1.357,
+      "cpu_time": 2.58,
+      "peak_memory_mb": 191.8,
+      "rule_set": "circles",
+      "ar": true,
+      "ar_mode": "all",
+      "seed": 0,
+      "limits": {
+        "time_s": 60,
+        "memory_mb": 1024,
+        "cpu_s": 70,
+        "load_s": 15,
+        "max_depth": 1,
+        "branching": 4,
+        "max_ddar_calls": 5
+      }
+    }
+  }
+}

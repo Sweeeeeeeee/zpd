@@ -2,7 +2,7 @@
 PY ?= $(shell if test -x ../.venv-newclid/bin/python; then echo ../.venv-newclid/bin/python; else echo python3; fi)
 LATEXMK ?= latexmk
 
-.PHONY: all figures paper preliminary draft presentation poster template publication submission submission-preview check clean
+.PHONY: all figures english-figures paper paper-english preliminary draft presentation poster template publication submission submission-preview check clean
 all: paper presentation poster draft
 
 # Ātra gatavo failu pārbaude bez apmācības vai jaunas PDF salikšanas.
@@ -11,6 +11,9 @@ check:
 
 figures:
 	$(PY) scripts/make_figures.py
+
+english-figures:
+	$(PY) scripts/make_english_figures.py
 
 # Salikšanas starpfaili paliek pagaidu mapē. Esošo PDF aizstāj tikai pēc sekmīgas salikšanas.
 define compile_tex
@@ -23,6 +26,9 @@ preliminary: paper
 
 paper: figures
 	$(call compile_tex,darbs,zpd,-lualatex)
+
+paper-english: english-figures
+	$(call compile_tex,darbs,zpd-en,-lualatex)
 
 draft: figures
 	$(call compile_tex,melnraksti,darbs,-lualatex)
