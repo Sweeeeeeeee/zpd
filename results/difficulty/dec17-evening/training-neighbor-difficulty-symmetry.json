@@ -1,0 +1,614 @@
+{
+  "sha256": {
+    "train": "8d73b2f4fcc457f7ee3d1b49d7cdb8ceb9426a61d5e1b7bbc9745801e0b56501",
+    "test": "2d420de1cb7796222ef8a4338eb54a3bba90118fb902d56b4092f2ecd6b3b40d"
+  },
+  "training_rows": 94091,
+  "training_figures": 58817,
+  "checkpoints": 63,
+  "neighbor_cosine_threshold": 0.75,
+  "bands": {
+    "all": {
+      "rows": 1983,
+      "persistent_misses": 181,
+      "median_max_training_cosine": 0.674128,
+      "median_near_training_figures": 0.0,
+      "retrieved_same_point_count": 1983,
+      "retrieved_reference_matches": 870
+    },
+    "one": {
+      "rows": 1479,
+      "persistent_misses": 49,
+      "median_max_training_cosine": 0.667549,
+      "median_near_training_figures": 0.0,
+      "retrieved_same_point_count": 1479,
+      "retrieved_reference_matches": 746
+    },
+    "two": {
+      "rows": 389,
+      "persistent_misses": 78,
+      "median_max_training_cosine": 0.692722,
+      "median_near_training_figures": 0.0,
+      "retrieved_same_point_count": 389,
+      "retrieved_reference_matches": 102
+    },
+    "three_plus": {
+      "rows": 115,
+      "persistent_misses": 54,
+      "median_max_training_cosine": 0.67891,
+      "median_near_training_figures": 0.0,
+      "retrieved_same_point_count": 115,
+      "retrieved_reference_matches": 22
+    }
+  },
+  "group_heldout_models": {
+    "input_only": {
+      "auc_within_fold_pooled": 0.629432,
+      "brier": 0.081632,
+      "log_loss": 0.298454
+    },
+    "training_neighbors_only": {
+      "auc_within_fold_pooled": 0.526165,
+      "brier": 0.083023,
+      "log_loss": 0.30577
+    },
+    "input_and_training_neighbors": {
+      "auc_within_fold_pooled": 0.620598,
+      "brier": 0.081934,
+      "log_loss": 0.299339
+    }
+  },
+  "proposal_comparison": {
+    "columns": [
+      "normalized_beam_four",
+      "replace_fourth",
+      "replace_fourth_when_near"
+    ],
+    "bands": {
+      "all": {
+        "rows": 1983,
+        "near_rows": 330,
+        "same_figure_with_reordered_clauses": 28,
+        "retrieval_matches_after_normalization": 876,
+        "retrieval_matches_on_persistent_exact_misses": 31,
+        "rates": [
+          0.697356,
+          0.768156,
+          0.709315
+        ],
+        "effects": {
+          "replace_fourth": {
+            "delta": 0.0708,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.058406,
+              0.084558
+            ]
+          },
+          "replace_when_near": {
+            "delta": 0.011959,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.007302,
+              0.017603
+            ]
+          }
+        },
+        "same_figure_with_symmetric_arguments": 84
+      },
+      "one": {
+        "rows": 1479,
+        "near_rows": 260,
+        "same_figure_with_reordered_clauses": 24,
+        "retrieval_matches_after_normalization": 747,
+        "retrieval_matches_on_persistent_exact_misses": 10,
+        "rates": [
+          0.832684,
+          0.877438,
+          0.840529
+        ],
+        "effects": {
+          "replace_fourth": {
+            "delta": 0.044754,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.033642,
+              0.056736
+            ]
+          },
+          "replace_when_near": {
+            "delta": 0.007845,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.004274,
+              0.012192
+            ]
+          }
+        },
+        "same_figure_with_symmetric_arguments": 73
+      },
+      "two": {
+        "rows": 389,
+        "near_rows": 54,
+        "same_figure_with_reordered_clauses": 3,
+        "retrieval_matches_after_normalization": 104,
+        "retrieval_matches_on_persistent_exact_misses": 11,
+        "rates": [
+          0.348268,
+          0.489044,
+          0.371771
+        ],
+        "effects": {
+          "replace_fourth": {
+            "delta": 0.140776,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.098928,
+              0.181424
+            ]
+          },
+          "replace_when_near": {
+            "delta": 0.023503,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.008508,
+              0.041709
+            ]
+          }
+        },
+        "same_figure_with_symmetric_arguments": 9
+      },
+      "three_plus": {
+        "rows": 115,
+        "near_rows": 16,
+        "same_figure_with_reordered_clauses": 1,
+        "retrieval_matches_after_normalization": 25,
+        "retrieval_matches_on_persistent_exact_misses": 10,
+        "rates": [
+          0.13775,
+          0.306832,
+          0.163561
+        ],
+        "effects": {
+          "replace_fourth": {
+            "delta": 0.169082,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.093651,
+              0.258036
+            ]
+          },
+          "replace_when_near": {
+            "delta": 0.025811,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              -0.000529,
+              0.070516
+            ]
+          }
+        },
+        "same_figure_with_symmetric_arguments": 2
+      },
+      "multiple": {
+        "rows": 504,
+        "near_rows": 70,
+        "same_figure_with_reordered_clauses": 4,
+        "retrieval_matches_after_normalization": 129,
+        "retrieval_matches_on_persistent_exact_misses": 21,
+        "rates": [
+          0.300233,
+          0.447468,
+          0.324263
+        ],
+        "effects": {
+          "replace_fourth": {
+            "delta": 0.147235,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.110388,
+              0.187749
+            ]
+          },
+          "replace_when_near": {
+            "delta": 0.02403,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.010012,
+              0.042298
+            ]
+          }
+        },
+        "same_figure_with_symmetric_arguments": 11
+      },
+      "distinct_retrieved_figures": {
+        "rows": 1955,
+        "near_rows": 322,
+        "same_figure_with_reordered_clauses": 0,
+        "retrieval_matches_after_normalization": 854,
+        "retrieval_matches_on_persistent_exact_misses": 31,
+        "rates": [
+          0.695944,
+          0.766443,
+          0.707742
+        ],
+        "effects": {
+          "replace_fourth": {
+            "delta": 0.070499,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.057967,
+              0.083772
+            ]
+          },
+          "replace_when_near": {
+            "delta": 0.011797,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.007007,
+              0.017096
+            ]
+          }
+        },
+        "same_figure_with_symmetric_arguments": 56
+      },
+      "multiple_distinct_retrieved_figures": {
+        "rows": 500,
+        "near_rows": 70,
+        "same_figure_with_reordered_clauses": 0,
+        "retrieval_matches_after_normalization": 129,
+        "retrieval_matches_on_persistent_exact_misses": 21,
+        "rates": [
+          0.299143,
+          0.447937,
+          0.323365
+        ],
+        "effects": {
+          "replace_fourth": {
+            "delta": 0.148794,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.111175,
+              0.186805
+            ]
+          },
+          "replace_when_near": {
+            "delta": 0.024222,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.009357,
+              0.041131
+            ]
+          }
+        },
+        "same_figure_with_symmetric_arguments": 7
+      },
+      "distinct_up_to_predicate_symmetries": {
+        "rows": 1899,
+        "near_rows": 307,
+        "same_figure_with_reordered_clauses": 0,
+        "retrieval_matches_after_normalization": 836,
+        "retrieval_matches_on_persistent_exact_misses": 31,
+        "rates": [
+          0.691617,
+          0.764404,
+          0.703821
+        ],
+        "effects": {
+          "replace_fourth": {
+            "delta": 0.072787,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.059799,
+              0.086383
+            ]
+          },
+          "replace_when_near": {
+            "delta": 0.012204,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.007275,
+              0.017929
+            ]
+          }
+        },
+        "same_figure_with_symmetric_arguments": 0
+      },
+      "multiple_distinct_up_to_predicate_symmetries": {
+        "rows": 493,
+        "near_rows": 69,
+        "same_figure_with_reordered_clauses": 0,
+        "retrieval_matches_after_normalization": 128,
+        "retrieval_matches_on_persistent_exact_misses": 21,
+        "rates": [
+          0.29782,
+          0.448727,
+          0.322612
+        ],
+        "effects": {
+          "replace_fourth": {
+            "delta": 0.150906,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.115297,
+              0.189046
+            ]
+          },
+          "replace_when_near": {
+            "delta": 0.024792,
+            "fixed_checkpoint_figure_bootstrap_95": [
+              0.010192,
+              0.0429
+            ]
+          }
+        },
+        "same_figure_with_symmetric_arguments": 0
+      }
+    },
+    "archived_kaggle": {
+      "columns": [
+        "normalized_beam_four",
+        "replace_fourth",
+        "replace_fourth_when_near"
+      ],
+      "bands": {
+        "all": {
+          "rows": 1983,
+          "near_rows": 330,
+          "same_figure_with_reordered_clauses": 28,
+          "retrieval_matches_after_normalization": 876,
+          "retrieval_matches_on_persistent_exact_misses": 31,
+          "rates": [
+            0.695915,
+            0.767524,
+            0.708018
+          ],
+          "effects": {
+            "replace_fourth": {
+              "delta": 0.071609,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.058603,
+                0.085565
+              ]
+            },
+            "replace_when_near": {
+              "delta": 0.012103,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.006777,
+                0.017884
+              ]
+            }
+          },
+          "same_figure_with_symmetric_arguments": 84
+        },
+        "one": {
+          "rows": 1479,
+          "near_rows": 260,
+          "same_figure_with_reordered_clauses": 24,
+          "retrieval_matches_after_normalization": 747,
+          "retrieval_matches_on_persistent_exact_misses": 10,
+          "rates": [
+            0.824882,
+            0.87593,
+            0.833502
+          ],
+          "effects": {
+            "replace_fourth": {
+              "delta": 0.051048,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.038164,
+                0.06498
+              ]
+            },
+            "replace_when_near": {
+              "delta": 0.008621,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.004203,
+                0.013832
+              ]
+            }
+          },
+          "same_figure_with_symmetric_arguments": 73
+        },
+        "two": {
+          "rows": 389,
+          "near_rows": 54,
+          "same_figure_with_reordered_clauses": 3,
+          "retrieval_matches_after_normalization": 104,
+          "retrieval_matches_on_persistent_exact_misses": 11,
+          "rates": [
+            0.359897,
+            0.485861,
+            0.381105
+          ],
+          "effects": {
+            "replace_fourth": {
+              "delta": 0.125964,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.086411,
+                0.168381
+              ]
+            },
+            "replace_when_near": {
+              "delta": 0.021208,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.006526,
+                0.039642
+              ]
+            }
+          },
+          "same_figure_with_symmetric_arguments": 9
+        },
+        "three_plus": {
+          "rows": 115,
+          "near_rows": 16,
+          "same_figure_with_reordered_clauses": 1,
+          "retrieval_matches_after_normalization": 25,
+          "retrieval_matches_on_persistent_exact_misses": 10,
+          "rates": [
+            0.173913,
+            0.326087,
+            0.2
+          ],
+          "effects": {
+            "replace_fourth": {
+              "delta": 0.152174,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.077268,
+                0.2395
+              ]
+            },
+            "replace_when_near": {
+              "delta": 0.026087,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.0,
+                0.070796
+              ]
+            }
+          },
+          "same_figure_with_symmetric_arguments": 2
+        },
+        "multiple": {
+          "rows": 504,
+          "near_rows": 70,
+          "same_figure_with_reordered_clauses": 4,
+          "retrieval_matches_after_normalization": 129,
+          "retrieval_matches_on_persistent_exact_misses": 21,
+          "rates": [
+            0.31746,
+            0.449405,
+            0.339782
+          ],
+          "effects": {
+            "replace_fourth": {
+              "delta": 0.131944,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.096927,
+                0.171201
+              ]
+            },
+            "replace_when_near": {
+              "delta": 0.022321,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.008399,
+                0.040182
+              ]
+            }
+          },
+          "same_figure_with_symmetric_arguments": 11
+        },
+        "distinct_retrieved_figures": {
+          "rows": 1955,
+          "near_rows": 322,
+          "same_figure_with_reordered_clauses": 0,
+          "retrieval_matches_after_normalization": 854,
+          "retrieval_matches_on_persistent_exact_misses": 31,
+          "rates": [
+            0.696292,
+            0.76624,
+            0.707928
+          ],
+          "effects": {
+            "replace_fourth": {
+              "delta": 0.069949,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.056517,
+                0.083798
+              ]
+            },
+            "replace_when_near": {
+              "delta": 0.011637,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.006615,
+                0.017302
+              ]
+            }
+          },
+          "same_figure_with_symmetric_arguments": 56
+        },
+        "multiple_distinct_retrieved_figures": {
+          "rows": 500,
+          "near_rows": 70,
+          "same_figure_with_reordered_clauses": 0,
+          "retrieval_matches_after_normalization": 129,
+          "retrieval_matches_on_persistent_exact_misses": 21,
+          "rates": [
+            0.318,
+            0.451,
+            0.3405
+          ],
+          "effects": {
+            "replace_fourth": {
+              "delta": 0.133,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.096455,
+                0.171688
+              ]
+            },
+            "replace_when_near": {
+              "delta": 0.0225,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.007796,
+                0.039773
+              ]
+            }
+          },
+          "same_figure_with_symmetric_arguments": 7
+        },
+        "distinct_up_to_predicate_symmetries": {
+          "rows": 1899,
+          "near_rows": 307,
+          "same_figure_with_reordered_clauses": 0,
+          "retrieval_matches_after_normalization": 836,
+          "retrieval_matches_on_persistent_exact_misses": 31,
+          "rates": [
+            0.692601,
+            0.764876,
+            0.704581
+          ],
+          "effects": {
+            "replace_fourth": {
+              "delta": 0.072275,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.058807,
+                0.086393
+              ]
+            },
+            "replace_when_near": {
+              "delta": 0.01198,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.006658,
+                0.017877
+              ]
+            }
+          },
+          "same_figure_with_symmetric_arguments": 0
+        },
+        "multiple_distinct_up_to_predicate_symmetries": {
+          "rows": 493,
+          "near_rows": 69,
+          "same_figure_with_reordered_clauses": 0,
+          "retrieval_matches_after_normalization": 128,
+          "retrieval_matches_on_persistent_exact_misses": 21,
+          "rates": [
+            0.317951,
+            0.45284,
+            0.340771
+          ],
+          "effects": {
+            "replace_fourth": {
+              "delta": 0.134888,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.099364,
+                0.172223
+              ]
+            },
+            "replace_when_near": {
+              "delta": 0.022819,
+              "fixed_checkpoint_figure_bootstrap_95": [
+                0.008839,
+                0.040357
+              ]
+            }
+          },
+          "same_figure_with_symmetric_arguments": 0
+        }
+      },
+      "checkpoint_sha256": [
+        "98a91b064d741756a8db5e25a1b37db6c531c3f8572aa15213adc9ced838192f",
+        "03b3e3becffcf19473d0407e9edd4f84f036d4c15e76d7fb59a9ad7f0ea58004",
+        "e5e3c201b9d5bce29a500d68e1a9d56688b6a97e0a6274dffb5088150e3a5257",
+        "f64b60071a1f687416e47aa4585082bb615d0da8381427e750d8fe1f74aa16f6"
+      ],
+      "predictions_sha256": [
+        "d75580d1860ecec70ac73298785f39497bee94b134d0167a1fed46a255f9793a",
+        "1029264cae201de42c81a8906d5c6dd25a34d38bd9f7035989cdb6f05aa73d08",
+        "1e8b130e732718522804d93170a67a59c3c4ddfd138d80aaefc63a49eb1ec112",
+        "e45052281d9e7ec7c333bd9c98eb8863d481db62b892158887524736e74ed5b8"
+      ],
+      "kaggle_archive_sha256": "e4964850af438d1a3dbac634144d37a9e4422ebd9a6808872e97779ee9f638ca"
+    }
+  }
+}

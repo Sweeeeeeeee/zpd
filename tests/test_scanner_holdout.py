@@ -52,6 +52,13 @@ def test_source_branch_checks_detect_wrong_intersections():
     assert not segment(3+0j, a, b, closed=True)
 
 
+def test_convexity_rejects_a_star_with_consistent_local_turns():
+    pentagon = (0j, 3+0j, 4+2j, 1+4j, -1+2j)
+    assert convex(*pentagon)
+    assert convex(*reversed(pentagon))
+    assert not convex(*(pentagon[i] for i in (0, 2, 4, 1, 3)))
+
+
 def test_ray_and_triangle_interior_enforce_source_side_of_boundary():
     a, b, c = 0j, 2+0j, 2j
     assert ray(3+0j, a, b)

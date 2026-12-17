@@ -39,7 +39,11 @@ def segment(p, a, b, *, closed=False):
 
 
 def convex(*points):
-    distances = [side(points[i-2], points[i-1], p) for i, p in enumerate(points)]
+    if len(points) < 3:
+        return False
+    distances = [side(points[i - 1], vertex, point)
+                 for i, vertex in enumerate(points)
+                 for j, point in enumerate(points) if j not in (i, (i - 1) % len(points))]
     return min(distances) > TOL or max(distances) < -TOL
 
 

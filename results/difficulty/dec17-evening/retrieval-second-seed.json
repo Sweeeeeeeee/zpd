@@ -1,0 +1,455 @@
+{
+  "archive_sha256": "3f3a0696ee0328e28f82f9b769eca37ea5dfb4e63be4c1cbf6107d4bfdfdac4f",
+  "preflight_sha256": "36d91e87dd682b9b0e90f03fef69cba6fc3136c6af23fed4674387a80e0421c2",
+  "policies": [
+    "given_8s",
+    "given_14s",
+    "retrieve_8s_plus_6s"
+  ],
+  "budget": {
+    "time_s": 22,
+    "memory_mb": 1024,
+    "cpu_s": 30,
+    "load_s": 15
+  },
+  "seeds_by_row": {
+    "1259": 2,
+    "1516": 2
+  },
+  "source_sha256": {
+    "bench/difficulty_retrieval_solver.py": "c3a80c3b1dede53bf1e2e0ee42b1a16206a4d64d04171282596ab66a82c765d0",
+    "bench/difficulty_scanner_mix.py": "c5914c89e629f019785c44061fc011015bdba7c3f800a803ed0439e9da70447a",
+    "bench/difficulty_staged_solver.py": "e285bb308d1945fcb5431acfaeda0727afdc7564e6ced8042ae4d33cea572769",
+    "bench/scanner_certificate.py": "dbcadd98ce8370eb47ee5842184bfb6f36b44cd15d55730e54fb9ca450489db2",
+    "bench/scanner_replay.py": "b33ee442eb357b9593bd31aff6747c73bf5220d36fc86763eef4b6b87e62aacb",
+    "bench/scanner_source_drawing.py": "f0fd5aca7635f8e235741232d043a049b900d51914c4317add5d02515c85c4e1",
+    "pipeline/solve.py": "a82f8a1d25db0ee642c85a73a4c12d310cc8ea9279363b919e2c1d9a2e33c49c",
+    "pipeline/tools.py": "1db534c5b250eda1db40a028ad1d106d3d5db816ae5f6a776847d4191bd20011"
+  },
+  "selection": "First numerically valid seed after seed-zero goal failure",
+  "comparison": {
+    "given_8s": {
+      "DDAR saturated and no proposer tools are enabled": 2
+    },
+    "given_14s": {
+      "DDAR saturated and no proposer tools are enabled": 2
+    },
+    "retrieve_8s_plus_6s": {
+      "time limit": 2
+    }
+  },
+  "measured": [
+    {
+      "row": 1259,
+      "seed": 2,
+      "input": "a = free a; b = free b; c = on_tline c a a b, on_circle c a b; d = on_tline d b a b, eqdistance d b a c; e = on_line e a d, on_bline e a d; f = on_line f a c, on_bline f a c; g = on_line g c d, on_bline g c d; h = on_line h c e, on_line h d f; i = on_pline i c a h; j = on_tline j g d g ? eqangle a j b g c i b j",
+      "proposal": [
+        "k = on_line k c f, on_bline k c f",
+        "l = on_line l c g, on_bline l c g"
+      ],
+      "results": {
+        "given_8s": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              -0.4767757315013672,
+              -0.4030177131717534
+            ],
+            [
+              "b",
+              0.6284514811885606,
+              -0.8161681157298062
+            ],
+            [
+              "c",
+              -0.88992613405942,
+              -1.508244925861681
+            ],
+            [
+              "d",
+              0.21530107863050804,
+              -1.9213953284197336
+            ],
+            [
+              "e",
+              -0.13073732643542957,
+              -1.1622065207957437
+            ],
+            [
+              "f",
+              -0.6833509327803937,
+              -0.9556313195167172
+            ],
+            [
+              "g",
+              -0.3373125277144559,
+              -1.7148201271407073
+            ],
+            [
+              "h",
+              -0.38380026231009307,
+              -1.277552655817723
+            ],
+            [
+              "i",
+              -0.8216147401093111,
+              -2.1507875396270717
+            ],
+            [
+              "j",
+              -0.4703435665340132,
+              -2.0706942188163784
+            ]
+          ],
+          "wall_time_s": 19.554,
+          "peak_memory_mb": 200.3
+        },
+        "given_14s": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              -0.4767757315013672,
+              -0.4030177131717534
+            ],
+            [
+              "b",
+              0.6284514811885606,
+              -0.8161681157298062
+            ],
+            [
+              "c",
+              -0.88992613405942,
+              -1.508244925861681
+            ],
+            [
+              "d",
+              0.21530107863050804,
+              -1.9213953284197336
+            ],
+            [
+              "e",
+              -0.13073732643542957,
+              -1.1622065207957437
+            ],
+            [
+              "f",
+              -0.6833509327803937,
+              -0.9556313195167172
+            ],
+            [
+              "g",
+              -0.3373125277144559,
+              -1.7148201271407073
+            ],
+            [
+              "h",
+              -0.38380026231009307,
+              -1.277552655817723
+            ],
+            [
+              "i",
+              -0.8216147401093111,
+              -2.1507875396270717
+            ],
+            [
+              "j",
+              -0.4703435665340132,
+              -2.0706942188163784
+            ]
+          ],
+          "wall_time_s": 18.89,
+          "peak_memory_mb": 200.3
+        },
+        "retrieve_8s_plus_6s": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (22s)",
+          "deduction_starts": 2,
+          "original_figure": [
+            [
+              "a",
+              -0.4767757315013672,
+              -0.4030177131717534
+            ],
+            [
+              "b",
+              0.6284514811885606,
+              -0.8161681157298062
+            ],
+            [
+              "c",
+              -0.88992613405942,
+              -1.508244925861681
+            ],
+            [
+              "d",
+              0.21530107863050804,
+              -1.9213953284197336
+            ],
+            [
+              "e",
+              -0.13073732643542957,
+              -1.1622065207957437
+            ],
+            [
+              "f",
+              -0.6833509327803937,
+              -0.9556313195167172
+            ],
+            [
+              "g",
+              -0.3373125277144559,
+              -1.7148201271407073
+            ],
+            [
+              "h",
+              -0.38380026231009307,
+              -1.277552655817723
+            ],
+            [
+              "i",
+              -0.8216147401093111,
+              -2.1507875396270717
+            ],
+            [
+              "j",
+              -0.4703435665340132,
+              -2.0706942188163784
+            ]
+          ],
+          "wall_time_s": 23.739,
+          "peak_memory_mb": 201.2
+        }
+      }
+    },
+    {
+      "row": 1516,
+      "seed": 2,
+      "input": "a = free a; b = free b; c = on_tline c a a b, on_circle c a b; d = on_tline d b a b, eqdistance d b a c; e = on_line e a d, on_bline e a d; f = on_line f a c, on_bline f a c; g = on_line g c d, on_bline g c d; h = on_line h c e, on_line h d f; i = on_pline i c a h; j = on_tline j g d g ? eqangle b g c j d j c i",
+      "proposal": [
+        "k = on_line k c f, on_bline k c f",
+        "l = on_line l c g, on_bline l c g"
+      ],
+      "results": {
+        "given_14s": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              -0.4767757315013672,
+              -0.4030177131717534
+            ],
+            [
+              "b",
+              0.6284514811885606,
+              -0.8161681157298062
+            ],
+            [
+              "c",
+              -0.88992613405942,
+              -1.508244925861681
+            ],
+            [
+              "d",
+              0.21530107863050804,
+              -1.9213953284197336
+            ],
+            [
+              "e",
+              -0.13073732643542957,
+              -1.1622065207957437
+            ],
+            [
+              "f",
+              -0.6833509327803937,
+              -0.9556313195167172
+            ],
+            [
+              "g",
+              -0.3373125277144559,
+              -1.7148201271407073
+            ],
+            [
+              "h",
+              -0.38380026231009307,
+              -1.277552655817723
+            ],
+            [
+              "i",
+              -0.8216147401093111,
+              -2.1507875396270717
+            ],
+            [
+              "j",
+              -0.4703435665340132,
+              -2.0706942188163784
+            ]
+          ],
+          "wall_time_s": 21.265,
+          "peak_memory_mb": 199.9
+        },
+        "retrieve_8s_plus_6s": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (22s)",
+          "deduction_starts": 2,
+          "original_figure": [
+            [
+              "a",
+              -0.4767757315013672,
+              -0.4030177131717534
+            ],
+            [
+              "b",
+              0.6284514811885606,
+              -0.8161681157298062
+            ],
+            [
+              "c",
+              -0.88992613405942,
+              -1.508244925861681
+            ],
+            [
+              "d",
+              0.21530107863050804,
+              -1.9213953284197336
+            ],
+            [
+              "e",
+              -0.13073732643542957,
+              -1.1622065207957437
+            ],
+            [
+              "f",
+              -0.6833509327803937,
+              -0.9556313195167172
+            ],
+            [
+              "g",
+              -0.3373125277144559,
+              -1.7148201271407073
+            ],
+            [
+              "h",
+              -0.38380026231009307,
+              -1.277552655817723
+            ],
+            [
+              "i",
+              -0.8216147401093111,
+              -2.1507875396270717
+            ],
+            [
+              "j",
+              -0.4703435665340132,
+              -2.0706942188163784
+            ]
+          ],
+          "wall_time_s": 23.692,
+          "peak_memory_mb": 201.2
+        },
+        "given_8s": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              -0.4767757315013672,
+              -0.4030177131717534
+            ],
+            [
+              "b",
+              0.6284514811885606,
+              -0.8161681157298062
+            ],
+            [
+              "c",
+              -0.88992613405942,
+              -1.508244925861681
+            ],
+            [
+              "d",
+              0.21530107863050804,
+              -1.9213953284197336
+            ],
+            [
+              "e",
+              -0.13073732643542957,
+              -1.1622065207957437
+            ],
+            [
+              "f",
+              -0.6833509327803937,
+              -0.9556313195167172
+            ],
+            [
+              "g",
+              -0.3373125277144559,
+              -1.7148201271407073
+            ],
+            [
+              "h",
+              -0.38380026231009307,
+              -1.277552655817723
+            ],
+            [
+              "i",
+              -0.8216147401093111,
+              -2.1507875396270717
+            ],
+            [
+              "j",
+              -0.4703435665340132,
+              -2.0706942188163784
+            ]
+          ],
+          "wall_time_s": 18.495,
+          "peak_memory_mb": 200.0
+        }
+      }
+    }
+  ]
+}

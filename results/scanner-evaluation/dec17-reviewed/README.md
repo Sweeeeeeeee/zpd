@@ -46,6 +46,10 @@ A drawing-sensitivity check repeated deduction with recovery on all 26 goals at 
 
 A separate check compared the first 32 whole-figure attempts with longer continuations of the same random streams. It reproduced every outcome and accepted drawing from the original preflight before checking 64 additional seeds. Across the 18 included Latvian goals and eight USAMO goals, 2,467 of 2,496 goal–seed combinations found a source-conforming drawing and passed numerical validation by attempt 32. The count was 2,493 at attempt 64 and 2,496 at attempt 128. The goal was attached only after a drawing passed the source conditions. New reviewed runs allow up to 128 drawing attempts under the same wall limits. These counts measure drawing availability and numerical consistency. [Latvian retry comparison](latvian-placement-retries.json) · [USAMO retry comparison](usamo-placement-retries.json)
 
+A separate scheduling test tried six seconds of full-rule deduction, then assigned the remaining time to a reduced-similarity rule set after an unverified outcome. It compared this workflow with 20 seconds of full-rule deduction under the same 28-second outer cap. Both verified the same five Latvian goals in four groups and zero USAMO goals. Full-rule deduction returned ten transcripts and the fallback returned nine. The median paired elapsed-time ratio for the fallback was 1.39. Two development control goals verified in both workflows. [Rule portfolio diagnostic](exploratory-rule-portfolio.json)
+
+An end-to-end rerun of both 15-second policies with the expanded checker retained the same 24 groups and 26 goals. Both policies verified the same three Latvian groups and zero USAMO groups. Local p95 ranged from 18.48 to 19.15 seconds, with zero unhandled engine errors. This repeat used the previously evaluated cohort. The net gain stayed at zero. [Latvian outcomes](latvian-final-policy-summary.json) · [USAMO outcomes](usamo-final-policy-summary.json)
+
 ## Reproduce the analysis
 
 The paired reports and exact figures can be analyzed without proof search. Use the archived source-reviewed register for this comparison.

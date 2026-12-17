@@ -1,0 +1,977 @@
+{
+  "id": "latvia/open/2021-22_47/grade09/p3",
+  "source": "https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/AMO/2020-2030/_2022_AMO_uzdevumi.pdf#page=5",
+  "results": [
+    {
+      "result": {
+        "input": "a b c d = quadrangle a b c d; e = parallelogram e a b d; f = on_pline f e b c, on_pline f a c d ? cong b c e f",
+        "goal": "cong b c e f",
+        "policy": "deduction",
+        "status": "transcript",
+        "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+        "proof": "# Problem setup:\n\n## Points\n\n- A(-0.7627, -0.2213)\n- B(-0.5529, 0.4746)\n- C(-0.2244, 0.2302)\n- D(-0.2319, -0.2807)\n- E(-0.4417, -0.9766)\n- F(-0.7702, -0.7322)\n\n## Assumptions:\n\n[C0] : AE = BD\n[C1] : AE ∥ BD\n[C2] : AF ∥ CD\n[C3] : BC ∥ EF\n\n## Numerical checks\n\n[N0] : A ≠ E\n[N1] : A ≠ F\n[N2] : B ≠ C\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : E ≠ F\n[N6] : B, C, D are not collinear\n[N7] : ▲AEF has the same orientation as ▲BCD\n\n\n# Goals\n\nBC = EF : Proved [4]\n\n\n# Proof:\n\n000. | AE ∥ BD [C1], AF ∥ CD [C2] =(AR Deduction)> ∠(AE,AF) = ∠(BD,CD) [0]\n001. | AF ∥ CD [C2], BC ∥ EF [C3] =(AR Deduction)> ∠(AF,EF) = ∠(CD,BC) [1]\n002. | A ≠ E [N0], A ≠ F [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], E ≠ F [N5], ∠(AE,AF) = ∠(BD,CD) [0], ∠(AF,EF) = ∠(CD,BC) [1], B, C, D are not collinear [N6], ▲AEF has the same orientation as ▲BCD [N7] =(r34 AA Similarity of triangles (Direct))> ▲AEF ≅ ▲DBC [2]\n003. | A ≠ E [N0], A ≠ F [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], E ≠ F [N5], ▲AEF ≅ ▲DBC [2] =(r52 Properties of similar triangles (Direct))> AE:BD = EF:BC [3]\n004. | AE = BD [C0], AE:BD = EF:BC [3] =(AR Deduction)> BC = EF [4]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(AE,AF) = ∠(BD,CD):\n| Premise AE ∥ BD gives a linear equation with coefficients {}\n| Premise AF ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AE,AF) = ∠(BD,CD)\n\n\n\n001. | Angle Chasing to prove ∠(AF,EF) = ∠(CD,BC):\n| Premise AF ∥ CD gives a linear equation with coefficients {}\n| Premise BC ∥ EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AF,EF) = ∠(CD,BC)\n\n\n\n004. | Ratio Chasing to prove BC = EF:\n| Premise AE = BD gives a linear equation with coefficients {}\n| Premise AE:BD = EF:BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BC = EF\n\nEnd of proof.",
+        "trace_level": 1,
+        "footprint": {
+          "status": "parsed",
+          "steps": 5,
+          "chain": 4,
+          "goal_steps": 5,
+          "rules": {
+            "r34": 1,
+            "r52": 1
+          },
+          "algebra": {
+            "angles": 2,
+            "ratios": 1
+          },
+          "direct": 0,
+          "signature": "68837d049b5bb8262c85fe06689dfe1c1815a3661456d05ec098056da02502e8"
+        },
+        "original_figure": [
+          [
+            "a",
+            -0.7627175174106879,
+            -0.22132120256943644
+          ],
+          [
+            "b",
+            -0.5529301387474359,
+            0.4746135565336673
+          ],
+          [
+            "c",
+            -0.22436808828794044,
+            0.23022009947577732
+          ],
+          [
+            "d",
+            -0.23189097710658935,
+            -0.2806778736342011
+          ],
+          [
+            "e",
+            -0.4416783557698413,
+            -0.9766126327373047
+          ],
+          [
+            "f",
+            -0.7702404062293369,
+            -0.7322191756794145
+          ]
+        ],
+        "deduction_starts_s": [
+          0.005371
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "traceback_recovered": false,
+        "independently_verified": true,
+        "within_easy_limits": true,
+        "aux": [],
+        "proof_uses_auxiliary": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong b c e f",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "e = (t3 - 1, t4)   [parallelogram a b d]",
+            "f = (-t1 + t3, -t2 + t4)   [on_pline e b c, on_pline a c d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "a b d must be noncollinear for parallelogram.",
+            "The two lines defining f must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            },
+            {
+              "points": [
+                "a",
+                "e",
+                "f"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "AR:angle",
+              "premises": [
+                "C1",
+                "C2"
+              ],
+              "conclusion": "∠(AE,AF) = ∠(BD,CD)"
+            },
+            {
+              "step": 1,
+              "rule": "AR:angle",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "∠(AF,EF) = ∠(CD,BC)"
+            },
+            {
+              "step": 2,
+              "rule": "r34",
+              "premises": [
+                "N0",
+                "N1",
+                "N2",
+                "N3",
+                "N4",
+                "N5",
+                "0",
+                "1",
+                "N6",
+                "N7"
+              ],
+              "conclusion": "▲AEF ≅ ▲DBC"
+            },
+            {
+              "step": 3,
+              "rule": "r52",
+              "premises": [
+                "N0",
+                "N1",
+                "N2",
+                "N3",
+                "N4",
+                "N5",
+                "2"
+              ],
+              "conclusion": "AE:BD = EF:BC"
+            },
+            {
+              "step": 4,
+              "rule": "AR:ratio",
+              "premises": [
+                "C0",
+                "3"
+              ],
+              "conclusion": "BC = EF"
+            }
+          ],
+          "goal_reference": "[4]"
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": {
+          "AR:angle": 2,
+          "r34": 1,
+          "r52": 1,
+          "AR:ratio": 1
+        },
+        "rules_fired": {
+          "AR:angle": 36,
+          "AR:ratio": 12,
+          "r34": 1,
+          "r36": 1,
+          "r52": 3
+        },
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 0.358,
+        "load_time": 0.009,
+        "cpu_time": 0.33,
+        "peak_memory_mb": 148.0,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 12,
+          "memory_mb": 1024,
+          "cpu_s": 24,
+          "load_s": 15,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        }
+      },
+      "placement_review": {
+        "draft_sha256": "58c3b4533550bc0a119a0e1329734f2f19fd317f3673026b20709c9bfdefa53e",
+        "checks": [
+          [
+            "convex a b c d e f",
+            "Strictly convex hexagon in source order"
+          ]
+        ]
+      },
+      "failed_placement_checks": []
+    },
+    {
+      "result": {
+        "input": "a b c d = quadrangle a b c d; e = parallelogram e a b d; f = on_pline f e b c, on_pline f a c d ? cong b c e f",
+        "goal": "cong b c e f",
+        "policy": "deduction",
+        "status": "transcript",
+        "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+        "proof": "# Problem setup:\n\n## Points\n\n- A(-0.7627, -0.2213)\n- B(-0.5529, 0.4746)\n- C(-0.2244, 0.2302)\n- D(-0.2319, -0.2807)\n- E(-0.4417, -0.9766)\n- F(-0.7702, -0.7322)\n\n## Assumptions:\n\n[C0] : AE = BD\n[C1] : AE ∥ BD\n[C2] : AF ∥ CD\n[C3] : BC ∥ EF\n\n## Numerical checks\n\n[N0] : A ≠ E\n[N1] : A ≠ F\n[N2] : B ≠ C\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : E ≠ F\n[N6] : A, E, F are not collinear\n[N7] : ▲AEF has the same orientation as ▲BCD\n\n\n# Goals\n\nBC = EF : Proved [3]\n\n\n# Proof:\n\n000. | AE ∥ BD [C1], AF ∥ CD [C2] =(AR Deduction)> ∠(AE,AF) = ∠(BD,CD) [0]\n001. | AF ∥ CD [C2], BC ∥ EF [C3] =(AR Deduction)> ∠(AF,EF) = ∠(CD,BC) [1]\n002. | AE = BD [C0], A ≠ E [N0], A ≠ F [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], E ≠ F [N5], ∠(AE,AF) = ∠(BD,CD) [0], ∠(AF,EF) = ∠(CD,BC) [1], A, E, F are not collinear [N6], ▲AEF has the same orientation as ▲BCD [N7] =(r36 ASA Congruence of triangles (Direct))> ▲AEF ≡ ▲DBC [2]\n003. | ▲AEF ≡ ▲DBC [2] =(r77 Properties of congruent triangles (Direct))> BC = EF [3]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(AE,AF) = ∠(BD,CD):\n| Premise AE ∥ BD gives a linear equation with coefficients {}\n| Premise AF ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AE,AF) = ∠(BD,CD)\n\n\n\n001. | Angle Chasing to prove ∠(AF,EF) = ∠(CD,BC):\n| Premise AF ∥ CD gives a linear equation with coefficients {}\n| Premise BC ∥ EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AF,EF) = ∠(CD,BC)\n\nEnd of proof.",
+        "trace_level": 1,
+        "footprint": {
+          "status": "parsed",
+          "steps": 4,
+          "chain": 3,
+          "goal_steps": 4,
+          "rules": {
+            "r36": 1,
+            "r77": 1
+          },
+          "algebra": {
+            "angles": 2
+          },
+          "direct": 0,
+          "signature": "22d4a0855e925600499f62ad1054dde2a2bc8b3e27a090b675de62ad0f8bdb96"
+        },
+        "original_figure": [
+          [
+            "a",
+            -0.7627175174106879,
+            -0.22132120256943644
+          ],
+          [
+            "b",
+            -0.5529301387474359,
+            0.4746135565336673
+          ],
+          [
+            "c",
+            -0.22436808828794044,
+            0.23022009947577732
+          ],
+          [
+            "d",
+            -0.23189097710658935,
+            -0.2806778736342011
+          ],
+          [
+            "e",
+            -0.4416783557698413,
+            -0.9766126327373047
+          ],
+          [
+            "f",
+            -0.7702404062293369,
+            -0.7322191756794145
+          ]
+        ],
+        "deduction_starts_s": [
+          0.005625
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "traceback_recovered": false,
+        "independently_verified": true,
+        "within_easy_limits": true,
+        "aux": [],
+        "proof_uses_auxiliary": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong b c e f",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "e = (t3 - 1, t4)   [parallelogram a b d]",
+            "f = (-t1 + t3, -t2 + t4)   [on_pline e b c, on_pline a c d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "a b d must be noncollinear for parallelogram.",
+            "The two lines defining f must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "e",
+                "f"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            },
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "AR:angle",
+              "premises": [
+                "C1",
+                "C2"
+              ],
+              "conclusion": "∠(AE,AF) = ∠(BD,CD)"
+            },
+            {
+              "step": 1,
+              "rule": "AR:angle",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "∠(AF,EF) = ∠(CD,BC)"
+            },
+            {
+              "step": 2,
+              "rule": "r36",
+              "premises": [
+                "C0",
+                "N0",
+                "N1",
+                "N2",
+                "N3",
+                "N4",
+                "N5",
+                "0",
+                "1",
+                "N6",
+                "N7"
+              ],
+              "conclusion": "▲AEF ≡ ▲DBC"
+            },
+            {
+              "step": 3,
+              "rule": "r77",
+              "premise": "2",
+              "conclusion": "BC = EF"
+            }
+          ],
+          "goal_reference": "[3]"
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": {
+          "AR:angle": 2,
+          "r36": 1,
+          "r77": 1
+        },
+        "rules_fired": {
+          "AR:angle": 36,
+          "AR:ratio": 12,
+          "r36": 1,
+          "r66": 2,
+          "r77": 7
+        },
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 0.206,
+        "load_time": 0.008,
+        "cpu_time": 0.19,
+        "peak_memory_mb": 146.9,
+        "rule_set": "no_similarity",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 12,
+          "memory_mb": 1024,
+          "cpu_s": 24,
+          "load_s": 15,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        }
+      },
+      "placement_review": {
+        "draft_sha256": "58c3b4533550bc0a119a0e1329734f2f19fd317f3673026b20709c9bfdefa53e",
+        "checks": [
+          [
+            "convex a b c d e f",
+            "Strictly convex hexagon in source order"
+          ]
+        ]
+      },
+      "failed_placement_checks": []
+    },
+    {
+      "result": {
+        "input": "a b c d = quadrangle a b c d; e = parallelogram e a b d; f = on_pline f e b c, on_pline f a c d ? cong c d a f",
+        "goal": "cong c d a f",
+        "policy": "deduction",
+        "status": "transcript",
+        "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+        "proof": "# Problem setup:\n\n## Points\n\n- A(-0.7627, -0.2213)\n- B(-0.5529, 0.4746)\n- C(-0.2244, 0.2302)\n- D(-0.2319, -0.2807)\n- E(-0.4417, -0.9766)\n- F(-0.7702, -0.7322)\n\n## Assumptions:\n\n[C0] : AE = BD\n[C1] : AE ∥ BD\n[C2] : AF ∥ CD\n[C3] : BC ∥ EF\n\n## Numerical checks\n\n[N0] : A ≠ E\n[N1] : A ≠ F\n[N2] : B ≠ C\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : E ≠ F\n[N6] : B, C, D are not collinear\n[N7] : ▲AEF has the same orientation as ▲BCD\n\n\n# Goals\n\nAF = CD : Proved [5]\n\n\n# Proof:\n\n000. | AE ∥ BD [C1], AF ∥ CD [C2] =(AR Deduction)> ∠(AE,AF) = ∠(BD,CD) [0]\n001. | AF ∥ CD [C2], BC ∥ EF [C3] =(AR Deduction)> ∠(AF,EF) = ∠(CD,BC) [1]\n002. | A ≠ E [N0], A ≠ F [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], E ≠ F [N5], ∠(AE,AF) = ∠(BD,CD) [0], ∠(AF,EF) = ∠(CD,BC) [1], B, C, D are not collinear [N6], ▲AEF has the same orientation as ▲BCD [N7] =(r34 AA Similarity of triangles (Direct))> ▲AEF ≅ ▲DBC [2]\n003. | A ≠ E [N0], A ≠ F [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], E ≠ F [N5], ▲AEF ≅ ▲DBC [2] =(r52 Properties of similar triangles (Direct))> AE:BD = EF:BC [3]\n004. | A ≠ E [N0], A ≠ F [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], E ≠ F [N5], ▲AEF ≅ ▲DBC [2] =(r52 Properties of similar triangles (Direct))> AF:CD = EF:BC [4]\n005. | AE = BD [C0], AE:BD = EF:BC [3], AF:CD = EF:BC [4] =(AR Deduction)> AF = CD [5]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(AE,AF) = ∠(BD,CD):\n| Premise AE ∥ BD gives a linear equation with coefficients {}\n| Premise AF ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AE,AF) = ∠(BD,CD)\n\n\n\n001. | Angle Chasing to prove ∠(AF,EF) = ∠(CD,BC):\n| Premise AF ∥ CD gives a linear equation with coefficients {}\n| Premise BC ∥ EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AF,EF) = ∠(CD,BC)\n\n\n\n005. | Ratio Chasing to prove AF = CD:\n| Premise AE = BD gives a linear equation with coefficients {}\n| Premise AE:BD = EF:BC gives a linear equation with coefficients {}\n| Premise AF:CD = EF:BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AF = CD\n\nEnd of proof.",
+        "trace_level": 1,
+        "footprint": {
+          "status": "parsed",
+          "steps": 6,
+          "chain": 4,
+          "goal_steps": 6,
+          "rules": {
+            "r34": 1,
+            "r52": 2
+          },
+          "algebra": {
+            "angles": 2,
+            "ratios": 1
+          },
+          "direct": 0,
+          "signature": "8d06b4469739a8373ccee30f92529460a16d72461075e23511708703341bc69c"
+        },
+        "original_figure": [
+          [
+            "a",
+            -0.7627175174106879,
+            -0.22132120256943644
+          ],
+          [
+            "b",
+            -0.5529301387474359,
+            0.4746135565336673
+          ],
+          [
+            "c",
+            -0.22436808828794044,
+            0.23022009947577732
+          ],
+          [
+            "d",
+            -0.23189097710658935,
+            -0.2806778736342011
+          ],
+          [
+            "e",
+            -0.4416783557698413,
+            -0.9766126327373047
+          ],
+          [
+            "f",
+            -0.7702404062293369,
+            -0.7322191756794145
+          ]
+        ],
+        "deduction_starts_s": [
+          0.004586
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "traceback_recovered": false,
+        "independently_verified": true,
+        "within_easy_limits": true,
+        "aux": [],
+        "proof_uses_auxiliary": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong c d a f",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "e = (t3 - 1, t4)   [parallelogram a b d]",
+            "f = (-t1 + t3, -t2 + t4)   [on_pline e b c, on_pline a c d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "a b d must be noncollinear for parallelogram.",
+            "The two lines defining f must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            },
+            {
+              "points": [
+                "a",
+                "e",
+                "f"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "AR:angle",
+              "premises": [
+                "C1",
+                "C2"
+              ],
+              "conclusion": "∠(AE,AF) = ∠(BD,CD)"
+            },
+            {
+              "step": 1,
+              "rule": "AR:angle",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "∠(AF,EF) = ∠(CD,BC)"
+            },
+            {
+              "step": 2,
+              "rule": "r34",
+              "premises": [
+                "N0",
+                "N1",
+                "N2",
+                "N3",
+                "N4",
+                "N5",
+                "0",
+                "1",
+                "N6",
+                "N7"
+              ],
+              "conclusion": "▲AEF ≅ ▲DBC"
+            },
+            {
+              "step": 3,
+              "rule": "r52",
+              "premises": [
+                "N0",
+                "N1",
+                "N2",
+                "N3",
+                "N4",
+                "N5",
+                "2"
+              ],
+              "conclusion": "AE:BD = EF:BC"
+            },
+            {
+              "step": 4,
+              "rule": "r52",
+              "premises": [
+                "N0",
+                "N1",
+                "N2",
+                "N3",
+                "N4",
+                "N5",
+                "2"
+              ],
+              "conclusion": "AF:CD = EF:BC"
+            },
+            {
+              "step": 5,
+              "rule": "AR:ratio",
+              "premises": [
+                "C0",
+                "3",
+                "4"
+              ],
+              "conclusion": "AF = CD"
+            }
+          ],
+          "goal_reference": "[5]"
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": {
+          "AR:angle": 2,
+          "r34": 1,
+          "r52": 2,
+          "AR:ratio": 1
+        },
+        "rules_fired": {
+          "AR:angle": 36,
+          "AR:ratio": 12,
+          "r34": 1,
+          "r36": 1,
+          "r52": 3
+        },
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 0.36,
+        "load_time": 0.008,
+        "cpu_time": 0.31,
+        "peak_memory_mb": 148.3,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 12,
+          "memory_mb": 1024,
+          "cpu_s": 24,
+          "load_s": 15,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        }
+      },
+      "placement_review": {
+        "draft_sha256": "46ac1f59d1b971a98f9985930ed2e9c130037285be27cc18d82ac1f23a0fa66b",
+        "checks": [
+          [
+            "convex a b c d e f",
+            "Strictly convex hexagon in source order"
+          ]
+        ]
+      },
+      "failed_placement_checks": []
+    },
+    {
+      "result": {
+        "input": "a b c d = quadrangle a b c d; e = parallelogram e a b d; f = on_pline f e b c, on_pline f a c d ? cong c d a f",
+        "goal": "cong c d a f",
+        "policy": "deduction",
+        "status": "transcript",
+        "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+        "proof": "# Problem setup:\n\n## Points\n\n- A(-0.7627, -0.2213)\n- B(-0.5529, 0.4746)\n- C(-0.2244, 0.2302)\n- D(-0.2319, -0.2807)\n- E(-0.4417, -0.9766)\n- F(-0.7702, -0.7322)\n\n## Assumptions:\n\n[C0] : AE = BD\n[C1] : AE ∥ BD\n[C2] : AF ∥ CD\n[C3] : BC ∥ EF\n\n## Numerical checks\n\n[N0] : A ≠ E\n[N1] : A ≠ F\n[N2] : B ≠ C\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : E ≠ F\n[N6] : A, E, F are not collinear\n[N7] : ▲AEF has the same orientation as ▲BCD\n\n\n# Goals\n\nAF = CD : Proved [3]\n\n\n# Proof:\n\n000. | AE ∥ BD [C1], AF ∥ CD [C2] =(AR Deduction)> ∠(AE,AF) = ∠(BD,CD) [0]\n001. | AF ∥ CD [C2], BC ∥ EF [C3] =(AR Deduction)> ∠(AF,EF) = ∠(CD,BC) [1]\n002. | AE = BD [C0], A ≠ E [N0], A ≠ F [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], E ≠ F [N5], ∠(AE,AF) = ∠(BD,CD) [0], ∠(AF,EF) = ∠(CD,BC) [1], A, E, F are not collinear [N6], ▲AEF has the same orientation as ▲BCD [N7] =(r36 ASA Congruence of triangles (Direct))> ▲AEF ≡ ▲DBC [2]\n003. | ▲AEF ≡ ▲DBC [2] =(r77 Properties of congruent triangles (Direct))> AF = CD [3]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(AE,AF) = ∠(BD,CD):\n| Premise AE ∥ BD gives a linear equation with coefficients {}\n| Premise AF ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AE,AF) = ∠(BD,CD)\n\n\n\n001. | Angle Chasing to prove ∠(AF,EF) = ∠(CD,BC):\n| Premise AF ∥ CD gives a linear equation with coefficients {}\n| Premise BC ∥ EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AF,EF) = ∠(CD,BC)\n\nEnd of proof.",
+        "trace_level": 1,
+        "footprint": {
+          "status": "parsed",
+          "steps": 4,
+          "chain": 3,
+          "goal_steps": 4,
+          "rules": {
+            "r36": 1,
+            "r77": 1
+          },
+          "algebra": {
+            "angles": 2
+          },
+          "direct": 0,
+          "signature": "27c53c41e797289dd60b613155c2ca5164cc25d2360d949ca865438de1a9ff44"
+        },
+        "original_figure": [
+          [
+            "a",
+            -0.7627175174106879,
+            -0.22132120256943644
+          ],
+          [
+            "b",
+            -0.5529301387474359,
+            0.4746135565336673
+          ],
+          [
+            "c",
+            -0.22436808828794044,
+            0.23022009947577732
+          ],
+          [
+            "d",
+            -0.23189097710658935,
+            -0.2806778736342011
+          ],
+          [
+            "e",
+            -0.4416783557698413,
+            -0.9766126327373047
+          ],
+          [
+            "f",
+            -0.7702404062293369,
+            -0.7322191756794145
+          ]
+        ],
+        "deduction_starts_s": [
+          0.005237
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "traceback_recovered": false,
+        "independently_verified": true,
+        "within_easy_limits": true,
+        "aux": [],
+        "proof_uses_auxiliary": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong c d a f",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "e = (t3 - 1, t4)   [parallelogram a b d]",
+            "f = (-t1 + t3, -t2 + t4)   [on_pline e b c, on_pline a c d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "a b d must be noncollinear for parallelogram.",
+            "The two lines defining f must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "e",
+                "f"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            },
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "AR:angle",
+              "premises": [
+                "C1",
+                "C2"
+              ],
+              "conclusion": "∠(AE,AF) = ∠(BD,CD)"
+            },
+            {
+              "step": 1,
+              "rule": "AR:angle",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "∠(AF,EF) = ∠(CD,BC)"
+            },
+            {
+              "step": 2,
+              "rule": "r36",
+              "premises": [
+                "C0",
+                "N0",
+                "N1",
+                "N2",
+                "N3",
+                "N4",
+                "N5",
+                "0",
+                "1",
+                "N6",
+                "N7"
+              ],
+              "conclusion": "▲AEF ≡ ▲DBC"
+            },
+            {
+              "step": 3,
+              "rule": "r77",
+              "premise": "2",
+              "conclusion": "AF = CD"
+            }
+          ],
+          "goal_reference": "[3]"
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": {
+          "AR:angle": 2,
+          "r36": 1,
+          "r77": 1
+        },
+        "rules_fired": {
+          "AR:angle": 36,
+          "AR:ratio": 12,
+          "r36": 1,
+          "r66": 2,
+          "r77": 7
+        },
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 0.206,
+        "load_time": 0.008,
+        "cpu_time": 0.19,
+        "peak_memory_mb": 146.8,
+        "rule_set": "no_similarity",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 12,
+          "memory_mb": 1024,
+          "cpu_s": 24,
+          "load_s": 15,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        }
+      },
+      "placement_review": {
+        "draft_sha256": "46ac1f59d1b971a98f9985930ed2e9c130037285be27cc18d82ac1f23a0fa66b",
+        "checks": [
+          [
+            "convex a b c d e f",
+            "Strictly convex hexagon in source order"
+          ]
+        ]
+      },
+      "failed_placement_checks": []
+    }
+  ]
+}

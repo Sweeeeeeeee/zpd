@@ -1,13 +1,14 @@
 # ZPD materiāli
 
-Aizstāvēšanu sāk ar prezentāciju pārlūkā. Tajā no slaida var atvērt krājuma skeneri ar jau izvēlētu teorēmu kopu, mainīt algebras iestatījumu un parādīt, kā mainās atlase. [Prezentācija vietnē](https://zpd.aniwe.me/prezentacija/) · [Lokālā prezentācija](../docs/results/prezentacija/index.html) · [Runas teksts un demonstrācijas gaita](prezentacija/README.md)
+9. decembra priekšaizstāvēšanai sagatavota viena PowerPoint prezentācija ar olimpiādes uzdevuma skenera izvedumu un mērījumu tabulu. [Prezentācija](prezentacija/prezentacija.pptx) · [Pētījuma rezultāti un turpinājums](../docs/best-parskats.md)
 
 | Materiāls | Apskatīšanai vai drukai | Rediģēšanai |
 |---|---|---|
-| Rakstiskais darbs | [Publiskais PDF](darbs/zpd.pdf) | [LaTeX avots](darbs/zpd.tex) |
-| Prezentācija | [Pārlūka slaidi](../docs/results/prezentacija/index.html) · [PDF](prezentacija/prezentacija.pdf) | [PowerPoint ar piezīmēm](prezentacija/prezentacija.pptx) |
+| Rakstiskais darbs | [Aktuālais lasīšanas PDF](darbs/zpd-review.pdf) · [Iepriekšējais PDF](darbs/zpd.pdf) | [Aktuālais LaTeX avots](darbs/zpd.tex) |
+| Raksts angļu valodā | [PDF](darbs/zpd-en.pdf) | [LaTeX avots](darbs/zpd-en.tex) · [Grūtības analīze](../results/difficulty/dec15/) |
+| Prezentācija | [Skenera demonstrācija](../docs/results/index.html#atlase) | [PowerPoint](prezentacija/prezentacija.pptx) |
 | Plakāts | [A0 drukas PDF](plakats/plakats.pdf) | [SVG](plakats/plakats.svg) |
-| Nākamās pārbaudes redakcija | [Darba melnraksts](melnraksti/darbs.pdf) | [LaTeX](melnraksti/darbs.tex) · [Slaidu melnraksts](melnraksti/prezentacija.pptx) · [Plakāta melnraksts](melnraksti/plakats.svg) |
+| Nākamās pārbaudes redakcija | [Iepriekšējais darba melnraksta PDF](melnraksti/darbs.pdf) | [Aktuālais LaTeX](melnraksti/darbs.tex) · [Plakāta melnraksts](melnraksti/plakats.svg) |
 
 Melnrakstā atstāta atsevišķa vieta turpmākajam salīdzinājumam iepriekš atlasītās 20 Latvijas un 10 ASV uzdevumu grupās. Pamatteksts visām raksta redakcijām ir kopīgs. [Pārbaudes plāns](../docs/tasks.md) · [Pagaidām sagatavotie ievadi](../results/scanner-evaluation/)
 
@@ -21,21 +22,24 @@ Darbs un uzstāšanās materiāli sagatavoti latviski. Rakstā norādīts, kur i
 
 ## Failu atjaunošana
 
-No repozitorija saknes ar aktivizētu projekta Python vidi var izpildīt atsevišķus mērķus. Darbam vajag Matplotlib, LuaLaTeX, latviešu valodas TeX pakotnes un `latexmk`. Slaidu PDF eksportam vajag LibreOffice Impress. Plakāta PDF veido rīks `rsvg-convert`.
+No repozitorija saknes ar aktivizētu projekta Python vidi var izpildīt atsevišķus mērķus. Darbam vajag Matplotlib, LuaLaTeX, latviešu valodas TeX pakotnes un `latexmk`. Plakāta PDF veido rīks `rsvg-convert`.
 
 ```sh
-make -C zpd_darbs PY="$(command -v python)" paper
+make -C zpd_darbs PY="$(command -v python)" paper-review
+make -C zpd_darbs PY="$(command -v python)" paper-english
 make -C zpd_darbs presentation
 make -C zpd_darbs poster
 ```
 
-Pēc raksta rediģēšanas darba melnrakstu atjauno ar `make -C zpd_darbs draft`. Slaidu un plakāta melnraksti ir rediģējami tieši PowerPoint un SVG failos. Mērķis `all` saliek pašreizējos materiālus un darba melnrakstu.
+Pēc raksta rediģēšanas darba melnrakstu atjauno ar `make -C zpd_darbs draft`. `make presentation` pārbauda PowerPoint failu. Mērķis `all` pārbauda prezentāciju un saliek rakstiskos materiālus un plakātu.
 
-Pirms nodošanas no repozitorija saknes palaiž `make -C zpd_darbs check`. Tas ar Poppler un Python pārbauda A4 izmēru, darba apjomu un abas anotācijas otrajā lapā, iegultos titullapas un anotāciju fontus, PowerPoint un PDF slaidu skaitu, piezīmju klātbūtni, A0 PDF un noslēguma melnrakstu nolasāmību.
+Pirms nodošanas no repozitorija saknes palaiž `make -C zpd_darbs check`. Tas ar Poppler un Python pārbauda A4 izmēru, darba apjomu un abas anotācijas otrajā lapā, iegultos titullapas un anotāciju fontus, PowerPoint slaidu failu, A0 plakātu un darba melnraksta nolasāmību.
 
 Ar `make -C zpd_darbs figures` atjauno apmācības līknes, IMO dalībnieku punktu diagrammu un darbā izmantotos skaitļus no saglabātajiem mērījumiem. Ja mainās paši mērījumi, vispirms atjauno attiecīgo eksperimenta kopsavilkumu. `python -m bench.publish` repozitorija saknē pārrēķina vietējo CPU rezultātu kopsavilkumu un skenera lapu. [Apmācības datu izcelsme](../docs/apmaciba.md) · [Rezultātu atkārtošana](../docs/README.md)
 
 Rakstiskā darba pamatteksts salikts ar Times New Roman. Saliekot lasīšanas eksemplāru bez šī fonta, veidne izmanto TeX Gyre Termes vai Liberation Serif. Iesniegšanai vadlīnijās prasīts Times New Roman. Privātam eksemplāram ar skolas tituldatiem paredzēts `make submission` mapē `zpd_darbs/`. Tam vajag lokālo `preliminary/tituldati.local.tex`, četrus licencētus Times New Roman fonta variantus un Poppler. Tituldatu laukus var skatīt [paraugā](preliminary/tituldati.example.tex). Privātais PDF top mapē `preliminary/submission-build/`.
+
+Aktuālajā lasīšanas PDF ir 16 pamatlappuses un viena pielikuma lappuse. Titullapā un anotācijās iegults Times New Roman fonts. [Darba stāvoklis un materiāli pārskatīšanai](../docs/review-start.md)
 
 <details>
 <summary>Rakstiskā darba salikšana datorā ar Docker bez vietējā TeX</summary>

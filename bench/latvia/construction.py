@@ -5,8 +5,14 @@ SECANT_LINES = {"on_line", "on_pline", "on_tline", "on_aline"}
 
 
 def expand_intersection(call):
-    """Expand named line intersections into the same two defining lines."""
+    """Expand native intersections into their two defining loci."""
     operation, *points = call
+    if operation == "intersection_cc":
+        x, o, p, a = points
+        return (["on_circle", x, o, a], ["on_circle", x, p, a])
+    if operation == "intersection_lc":
+        x, a, o, b = points
+        return (["on_circle", x, o, b], ["on_line", x, a, b])
     forms = {"intersection_ll": "on_line", "intersection_lp": "on_pline", "intersection_lt": "on_tline"}
     other = forms.get(operation)
     if other is None:

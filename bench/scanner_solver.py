@@ -9,7 +9,7 @@ from dataclasses import asdict
 from bench.latvia.scanner_records import trace_level, trace_footprint
 from bench.scanner_auxiliary import certify_construction
 from bench.scanner_certificate import goal_certificate
-from bench.scanner_replay import noncollinear_requests, replay
+from bench.scanner_replay import noncollinear_requests, orientation_requests, replay
 from ddar.domains import DOMAIN_IDS, algebra_mode, domain_config
 from pipeline.solve import ROOT, Budget, SolveResult, solve
 from pipeline.tools import HeuristicsTool
@@ -167,13 +167,15 @@ def scan_problem(construction: str, policy: str = "deduction", domain: str = "fu
     result = solve(problem, config, budget, observations=observed, reuse_imports=reuse_imports)
     status, reason = _outcome(result)
     queries = noncollinear_requests(problem, result.proof) if status == "transcript" else ()
-    certificate = goal_certificate(problem, reuse_imports=reuse_imports, noncollinear=queries)
+    orientations = orientation_requests(problem, result.proof) if status == "transcript" else ()
+    certificate = goal_certificate(problem, reuse_imports=reuse_imports, noncollinear=queries, orientations=orientations)
     step_check = {"status": "unchecked", "reason": "No transcript was returned."}
     auxiliary = None
     if status == "transcript":
         replay_options = {"ratio_algebra": ar_mode in ("all", "ratios"),
                           "angle_algebra": ar_mode in ("all", "angles"),
-                          "noncollinear": certificate.get("noncollinear", ())}
+                          "noncollinear": certificate.get("noncollinear", ()),
+                          "orientations": certificate.get("orientations", ())}
         if certificate["status"] == "verified":
             step_check = replay(problem, result.proof, rules["enabled_rules"], **replay_options)
         else:

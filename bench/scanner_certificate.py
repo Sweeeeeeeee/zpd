@@ -19,7 +19,7 @@ HOSTED_WALL_LIMIT = 12  # The shared server may suspend the process between CPU 
 INITIAL = {"segment", "between", "triangle", "acute_triangle", "r_triangle", "ieq_triangle", "iso_triangle0",
            "quadrangle", "trapezoid", "eq_quadrangle", "eqdia_quadrangle"}
 DERIVED = {"free", "segment", "midpoint", "circle", "circumcenter", "foot", "orthocenter", "on_circle", "on_circum",
-           "reflect", "mirror", "between_bound", "shift", "eqdistance"}
+           "parallelogram", "reflect", "mirror", "between_bound", "shift", "eqdistance"}
 LINE_OPERATIONS = {"on_line", "on_pline", "on_pline0", "on_tline", "on_bline", "on_aline", "lc_tangent",
                    "iso_triangle_vertex", "iso_triangle_vertex_angle"}
 GOALS = {"coll", "midp", "para", "perp", "cong", "cyclic", "circle", "eqangle", "eqratio"}
@@ -121,7 +121,7 @@ def _bounded_calculation(request):
     resource.setrlimit(resource.RLIMIT_CPU, (TIME_LIMIT, TIME_LIMIT))
     if request.startswith("{"):
         payload = json.loads(request)
-        return calculate(payload["problem"], payload["noncollinear"])
+        return calculate(payload["problem"], payload["noncollinear"], payload.get("orientations", ()))
     return calculate(request)
 
 
@@ -150,7 +150,7 @@ def _hosted_certificate(problem):
             worker.close()
 
 
-def goal_certificate(problem, *, reuse_imports=False, noncollinear=()):
+def goal_certificate(problem, *, reuse_imports=False, noncollinear=(), orientations=()):
     """Check validated, normalized scanner input with a separate bounded process."""
     setup, goal = problem.split(" ? ")
     clauses = [[call for text in clause.split(" = ")[1].split(", ") for call in expand_intersection(text.split())]
@@ -168,7 +168,9 @@ def goal_certificate(problem, *, reuse_imports=False, noncollinear=()):
         if metric is not None:
             return metric
         return {"status": "outside_scope", "reason": "This construction or goal is outside the coordinate checker."}
-    request = json.dumps({"problem": problem, "noncollinear": noncollinear}) if noncollinear else problem
+    request = problem
+    if noncollinear or orientations:
+        request = json.dumps({"problem": problem, "noncollinear": noncollinear, "orientations": orientations})
     try:
         if reuse_imports and len(os.listdir("/proc/self/task")) == 1:
             return _hosted_certificate(request)
@@ -259,14 +261,34 @@ def noncollinear_certificates(diagram, triples, required_nonzero, circle_paramet
     return certificates
 
 
-def calculate(problem, noncollinear=()):
+def orientation_certificates(diagram, orientations, noncollinear):
+    from bench.latvia.exact_coordinates import det, reduced
+
+    def area(names):
+        a, b, c = (diagram.points[name] for name in names)
+        return det(b - a, c - a)
+
+    triangles = {tuple(proof["points"]) for proof in noncollinear if len(proof["points"]) == 3}
+    checked = []
+    for left, right in orientations:
+        if tuple(sorted(left)) not in triangles or tuple(sorted(right)) not in triangles:
+            continue
+        ratio = reduced(area(left) / area(right))
+        if ratio.is_positive or ratio.is_negative:
+            checked.append({"triangles": [left, right], "sign": 1 if ratio.is_positive else -1,
+                            "determinant_ratio": str(ratio)})
+    return checked
+
+
+def calculate(problem, noncollinear=(), orientations=()):
     from bench.latvia.exact_coordinates import Diagram, Degenerate, Unsupported, det, parse, reduced
 
     clauses, (goal,) = parse(problem)
     initial = clauses[0][1][0][0]
     diagram = Diagram((1,) if initial == "ieq_triangle" else ())
     cyclic = tuple(sorted(goal[1:])) if goal[0] == "cyclic" else None
-    triples = tuple(tuple(group) for group in noncollinear)
+    orientation_triangles = (tuple(sorted(group)) for pair in orientations for group in pair)
+    triples = tuple(dict.fromkeys([*(tuple(group) for group in noncollinear), *orientation_triangles]))
     if cyclic and cyclic not in triples:
         triples = (*triples, cyclic)
     conditions = ["The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0)."]
@@ -288,7 +310,7 @@ def calculate(problem, noncollinear=()):
         for names, calls in clauses:
             for op, *args in calls:
                 parents = args[len(names):]
-                if op in ("circle", "circumcenter", "on_circum", "foot", "orthocenter", "on_aline"):
+                if op in ("circle", "circumcenter", "on_circum", "foot", "orthocenter", "on_aline", "parallelogram"):
                     if op == "on_aline":
                         parents = parents[2:]
                     a, b, c = (diagram.points[n] for n in parents)
@@ -323,6 +345,10 @@ def calculate(problem, noncollinear=()):
             raise Degenerate("the goal needs three distinct points")
         if goal[0] in ("circle", "cyclic") and len(set(goal[1:])) != 4:
             raise Degenerate("a circle goal needs four distinct points")
+        if triples and goal[0] in ("para", "perp", "eqangle"):
+            for a, b in zip(goal[1::2], goal[2::2], strict=True):
+                direction = diagram.points[a] - diagram.points[b]
+                required_nonzero.append((direction.dot(direction), f"The goal line {a}{b} has distinct endpoints."))
         residuals = [reduced(value) for value in diagram.residuals(goal)]
     except (Degenerate, Unsupported) as exc:
         return {"status": "inapplicable", "reason": str(exc)}
@@ -353,6 +379,8 @@ def calculate(problem, noncollinear=()):
         if cyclic and not any(set(proof["points"]) == set(cyclic) for proof in proofs):
             return {"status": "unverified", "reason": "The calculation could not prove a noncollinear triple on the circle."}
         result["noncollinear"] = proofs
+        if orientations:
+            result["orientations"] = orientation_certificates(diagram, orientations, proofs)
     return result
 
 

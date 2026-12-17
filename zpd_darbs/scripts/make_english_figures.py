@@ -133,6 +133,70 @@ def scanner_coverage_chart(initial_path, current_path, replay_path, output):
     plt.close(fig)
 
 
+def imo_correlation_chart(report, output):
+    items = [item for edition in report["editions"] for item in edition["items"]]
+    fig, axes = plt.subplots(1, 2, figsize=(7.8, 3.25), sharey=True, layout="constrained")
+    styles = ((1, "First", NAVY, "o"), (2, "Middle", AMBER, "s"), (3, "Last", "#45715C", "^"))
+    measures = (("Pearson", "other_day_correlation"), ("Spearman", "other_day_rank_correlation"))
+    for axis, (measure, field) in zip(axes, measures, strict=True):
+        for position, title, color, marker in styles:
+            matched = [item for item in items if item["position"] == position]
+            axis.scatter([item["difficulty_percent"] / 100 for item in matched], [item[field] for item in matched],
+                         color=color, marker=marker, s=27, alpha=0.8, label=title)
+        axis.set(xlim=(0, 1), ylim=(0, 0.80), title=measure)
+        axis.xaxis.set_major_formatter(PercentFormatter(1))
+        axis.grid(color="#E3E8EE")
+    axes[0].set_ylabel("Correlation with other-day marks")
+    axes[1].legend(title="Within-day position", frameon=False, loc="lower left", ncol=3, fontsize=8)
+    fig.supxlabel("Difficulty (share of available marks lost)", fontsize=9)
+    fig.savefig(output, metadata={"Title": "Difficulty and other-day score correlation in IMO 2020–2026"})
+    plt.close(fig)
+
+
+def reference_retrieval_chart(report, output):
+    values = report["proposal_comparison"]
+    fig, axis = plt.subplots(figsize=(6.55, 2.7), layout="constrained")
+    labels = []
+    for name, data, color, marker in (("Windows", values, NAVY, "o"),
+                                      ("Archived Kaggle", values["archived_kaggle"], AMBER, "s")):
+        for band, readable in (("one", "one point"), ("multiple", "multiple points")):
+            effect = data["bands"][band]["effects"]["replace_fourth"]
+            delta = effect["delta"] * 100
+            lower, upper = [bound * 100 for bound in effect["fixed_checkpoint_figure_bootstrap_95"]]
+            at = len(labels)
+            labels.append(f"{name}, {readable}")
+            axis.errorbar(delta, at, xerr=[[delta - lower], [upper - delta]], color=color, marker=marker, capsize=3)
+            axis.annotate(f"{delta:+.1f}", (upper, at), xytext=(5, 0), textcoords="offset points", va="center")
+    axis.set_yticks(range(len(labels)), labels)
+    axis.invert_yaxis()
+    axis.axvline(0, color="#9DA9B3", linewidth=1)
+    axis.set_xlim(0, 23)
+    axis.set_xlabel("Change in normalized matching (percentage points)")
+    axis.grid(axis="x", color="#E3E8EE")
+    fig.savefig(output, metadata={"Title": "Replacing the fourth beam rank with a retrieved training reference"})
+    plt.close(fig)
+
+
+def convex_hexagon_chart(report, output):
+    vertices = {name: np.array([x, y]) for name, x, y in report["results"][0]["result"]["original_figure"]}
+    center = np.mean(list(vertices.values()), axis=0)
+    fig, axis = plt.subplots(figsize=(3.4, 4.1), layout="constrained")
+    for edges, color in (("ab de", NAVY), ("bc ef", AMBER), ("cd fa", "#376A55")):
+        for a, b in edges.split():
+            axis.plot(*np.array([vertices[a], vertices[b]]).T, color=color, linewidth=2.3)
+    for a, b in ("ae", "bd"):
+        axis.plot(*np.array([vertices[a], vertices[b]]).T, color=GREY, linewidth=1.1, linestyle="--")
+    for name, xy in vertices.items():
+        offset = 12 * (xy - center) / np.linalg.norm(xy - center)
+        axis.scatter(*xy, s=12, color="#182631", zorder=3)
+        axis.annotate(name.upper(), xy, xytext=offset, textcoords="offset points", ha="center", va="center")
+    axis.set_aspect("equal")
+    axis.margins(0.20)
+    axis.set_axis_off()
+    fig.savefig(output)
+    plt.close(fig)
+
+
 def scores_chart(cohorts, output):
     imo = [group for group in cohorts if group["cohort"] == "IMO"]
     nnv = [group for group in cohorts if group["cohort"] == "NNV"]
@@ -340,12 +404,25 @@ if __name__ == "__main__":
     parser.add_argument("--analysis", type=Path, default=ANALYSIS)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--proposal-budget", type=Path, default=PROPOSAL_BUDGET)
-    parser.add_argument("--scanner-coverage-only", action="store_true", help="draw the external scanner coverage figure")
+    supplemental = parser.add_mutually_exclusive_group()
+    supplemental.add_argument("--scanner-coverage-only", action="store_true", help="draw the external scanner coverage figure")
+    supplemental.add_argument("--imo-correlation-only", action="store_true", help="draw the IMO correlation figure")
+    supplemental.add_argument("--reference-retrieval-only", action="store_true", help="draw the reference retrieval comparison")
+    supplemental.add_argument("--convex-hexagon-only", action="store_true", help="draw the verified convex hexagon example")
     options = parser.parse_args()
     if options.scanner_coverage_only:
         base = ROOT / "results/difficulty"
         scanner_coverage_chart(base / "dec17/jgexdiv.json", base / "dec17-evening/jgexdiv-current.json",
                                base / "dec17-evening/jgexdiv-expanded-verifier.json",
                                options.output / "scanner-coverage.pdf")
+    elif options.imo_correlation_only:
+        source = ROOT / "results/difficulty/dec17-evening/imo-other-day-correlation.json"
+        imo_correlation_chart(json.loads(source.read_text()), options.output / "imo-other-day-correlation.pdf")
+    elif options.reference_retrieval_only:
+        source = ROOT / "results/difficulty/dec17-evening/training-neighbor-difficulty.json"
+        reference_retrieval_chart(json.loads(source.read_text()), options.output / "reference-retrieval.pdf")
+    elif options.convex_hexagon_only:
+        source = ROOT / "results/difficulty/dec17-evening/convex-hexagon-demo.json"
+        convex_hexagon_chart(json.loads(source.read_text()), options.output / "convex-hexagon-demo.pdf")
     else:
         build(options.analysis, options.output, options.proposal_budget)

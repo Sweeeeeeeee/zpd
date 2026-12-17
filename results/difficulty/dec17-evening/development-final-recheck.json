@@ -1,0 +1,3666 @@
+{
+  "lane0-deduction.json": {
+    "kind": "Exploratory verification of saved transcripts without new search",
+    "input_sha256": "2045798d39386eed28e6ed2af4b87bd16082a468da5794190646c7e195854750",
+    "source_conditions": false,
+    "cases": [
+      {
+        "id": "latvia/open/2021-22_47/grade09/p3-g1",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "a4742199a132f2a5e54f93837d6cde50603275b56bd964e17f4b7377acfa4786",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong b c e f",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "e = (t3 - 1, t4)   [parallelogram a b d]",
+            "f = (-t1 + t3, -t2 + t4)   [on_pline e b c, on_pline a c d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "a b d must be noncollinear for parallelogram.",
+            "The two lines defining f must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            },
+            {
+              "points": [
+                "a",
+                "e",
+                "f"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited length relations do not establish this ratio step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/open/2021-22_47/grade09/p3-g1",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "8d368270ccd7e8bd646d3f86dc95c8914a5342bf965d628cdb01a8e3ca67b2d0",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong b c e f",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "e = (t3 - 1, t4)   [parallelogram a b d]",
+            "f = (-t1 + t3, -t2 + t4)   [on_pline e b c, on_pline a c d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "a b d must be noncollinear for parallelogram.",
+            "The two lines defining f must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "e",
+                "f"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            },
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "AR:angle",
+              "premises": [
+                "C1",
+                "C2"
+              ],
+              "conclusion": "∠(AE,AF) = ∠(BD,CD)"
+            },
+            {
+              "step": 1,
+              "rule": "AR:angle",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "∠(AF,EF) = ∠(CD,BC)"
+            },
+            {
+              "step": 2,
+              "rule": "r36",
+              "premises": [
+                "C0",
+                "N0",
+                "N1",
+                "N2",
+                "N3",
+                "N4",
+                "N5",
+                "0",
+                "1",
+                "N6",
+                "N7"
+              ],
+              "conclusion": "▲AEF ≡ ▲DBC"
+            },
+            {
+              "step": 3,
+              "rule": "r77",
+              "premise": "2",
+              "conclusion": "BC = EF"
+            }
+          ],
+          "goal_reference": "[3]"
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/open/2021-22_47/grade09/p3-g2",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "63c5c01f7e065e5214249b3e7126a084c71aa7f2279e0149fb6f3b3cb962aaf0",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong c d a f",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "e = (t3 - 1, t4)   [parallelogram a b d]",
+            "f = (-t1 + t3, -t2 + t4)   [on_pline e b c, on_pline a c d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "a b d must be noncollinear for parallelogram.",
+            "The two lines defining f must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "e",
+                "f"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            },
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "AR:angle",
+              "premises": [
+                "C1",
+                "C2"
+              ],
+              "conclusion": "∠(AE,AF) = ∠(BD,CD)"
+            },
+            {
+              "step": 1,
+              "rule": "AR:angle",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "∠(AF,EF) = ∠(CD,BC)"
+            },
+            {
+              "step": 2,
+              "rule": "r36",
+              "premises": [
+                "C0",
+                "N0",
+                "N1",
+                "N2",
+                "N3",
+                "N4",
+                "N5",
+                "0",
+                "1",
+                "N6",
+                "N7"
+              ],
+              "conclusion": "▲AEF ≡ ▲DBC"
+            },
+            {
+              "step": 3,
+              "rule": "r77",
+              "premise": "2",
+              "conclusion": "AF = CD"
+            }
+          ],
+          "goal_reference": "[3]"
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/open/2021-22_47/grade09/p3-g2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "b14682a9d9a90082620e5f9a13e78a3cc9d9f09d63e5a1ecba45232b4bb9fbaa",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong c d a f",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "e = (t3 - 1, t4)   [parallelogram a b d]",
+            "f = (-t1 + t3, -t2 + t4)   [on_pline e b c, on_pline a c d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "a b d must be noncollinear for parallelogram.",
+            "The two lines defining f must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            },
+            {
+              "points": [
+                "a",
+                "e",
+                "f"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited length relations do not establish this ratio step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1993-94_44/grade09/p2",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "097a76efff486b3d64a79f282db3925d5a9fa2fd032353eccd5ed8bbf5d68b53",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1993-94_44/grade09/p2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "097a76efff486b3d64a79f282db3925d5a9fa2fd032353eccd5ed8bbf5d68b53",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1993-94_44/grade09/p2",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "097a76efff486b3d64a79f282db3925d5a9fa2fd032353eccd5ed8bbf5d68b53",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/1987-88_38/grade07/p2-g1",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "a9f4b898dfa33f9e3e10cc3f259566a698f80261ebbf876e7311e8b84555687d",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para m p k n",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "m = (1/2, 0)   [midpoint a b]",
+            "n = ((t1 + t3)/2, (t2 + t4)/2)   [midpoint c d]",
+            "p = (t1/2, t2/2)   [midpoint a c]",
+            "k = ((t3 + 1)/2, t4/2)   [midpoint b d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "r06",
+              "premises": [
+                "C0",
+                "C1"
+              ],
+              "conclusion": "BC ∥ MP"
+            },
+            {
+              "step": 1,
+              "rule": "r06",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "KN ∥ BC"
+            },
+            {
+              "step": 2,
+              "rule": "AR:angle",
+              "premises": [
+                "0",
+                "1"
+              ],
+              "conclusion": "KN ∥ MP"
+            }
+          ],
+          "goal_reference": "[2]"
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/1987-88_38/grade07/p2-g1",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "a9f4b898dfa33f9e3e10cc3f259566a698f80261ebbf876e7311e8b84555687d",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para m p k n",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "m = (1/2, 0)   [midpoint a b]",
+            "n = ((t1 + t3)/2, (t2 + t4)/2)   [midpoint c d]",
+            "p = (t1/2, t2/2)   [midpoint a c]",
+            "k = ((t3 + 1)/2, t4/2)   [midpoint b d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "r06",
+              "premises": [
+                "C0",
+                "C1"
+              ],
+              "conclusion": "BC ∥ MP"
+            },
+            {
+              "step": 1,
+              "rule": "r06",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "KN ∥ BC"
+            },
+            {
+              "step": 2,
+              "rule": "AR:angle",
+              "premises": [
+                "0",
+                "1"
+              ],
+              "conclusion": "KN ∥ MP"
+            }
+          ],
+          "goal_reference": "[2]"
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/1987-88_38/grade07/p2-g2",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "9a213c432a17582ef17ec88784c7d0ec6ec09228e36e194edb361ab8928853c1",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para m k p n",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "m = (1/2, 0)   [midpoint a b]",
+            "n = ((t1 + t3)/2, (t2 + t4)/2)   [midpoint c d]",
+            "p = (t1/2, t2/2)   [midpoint a c]",
+            "k = ((t3 + 1)/2, t4/2)   [midpoint b d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "r06",
+              "premises": [
+                "C0",
+                "C1"
+              ],
+              "conclusion": "KM ∥ AD"
+            },
+            {
+              "step": 1,
+              "rule": "r06",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "NP ∥ AD"
+            },
+            {
+              "step": 2,
+              "rule": "AR:angle",
+              "premises": [
+                "0",
+                "1"
+              ],
+              "conclusion": "KM ∥ NP"
+            }
+          ],
+          "goal_reference": "[2]"
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/1987-88_38/grade07/p2-g2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "9a213c432a17582ef17ec88784c7d0ec6ec09228e36e194edb361ab8928853c1",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para m k p n",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "m = (1/2, 0)   [midpoint a b]",
+            "n = ((t1 + t3)/2, (t2 + t4)/2)   [midpoint c d]",
+            "p = (t1/2, t2/2)   [midpoint a c]",
+            "k = ((t3 + 1)/2, t4/2)   [midpoint b d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "r06",
+              "premises": [
+                "C0",
+                "C1"
+              ],
+              "conclusion": "KM ∥ AD"
+            },
+            {
+              "step": 1,
+              "rule": "r06",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "NP ∥ AD"
+            },
+            {
+              "step": 2,
+              "rule": "AR:angle",
+              "premises": [
+                "0",
+                "1"
+              ],
+              "conclusion": "KM ∥ NP"
+            }
+          ],
+          "goal_reference": "[2]"
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1998-99_49/grade12/p2-g1",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "360452a5e94ad13b76a06e597c14c9e8cea1bafb6e77f8ae88a1e143e8b26b75",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "inapplicable",
+          "reason": "The secant has no named, established point on the circle."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1998-99_49/grade12/p2-g2",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "6405b32a45ce285f14058f00c497b6729c3c2f2b4eb09a7659b3e63e43bcf1a8",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "inapplicable",
+          "reason": "The secant has no named, established point on the circle."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1976-77_27/grade09/p1",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "c7ac580fb68943d70d9126c33f1d42e5c45318b376c3f61d8feedda7282cfb2b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1976-77_27/grade09/p1",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "c7ac580fb68943d70d9126c33f1d42e5c45318b376c3f61d8feedda7282cfb2b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1976-77_27/grade09/p1",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "c7ac580fb68943d70d9126c33f1d42e5c45318b376c3f61d8feedda7282cfb2b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      }
+    ],
+    "source_sha256": {
+      "bench/scanner_recheck.py": "f418b7f0ad9f8b192853e8426690512e079069a4b93341a96ff113bc74beebe6",
+      "bench/scanner_certificate.py": "dbcadd98ce8370eb47ee5842184bfb6f36b44cd15d55730e54fb9ca450489db2",
+      "bench/scanner_replay.py": "b33ee442eb357b9593bd31aff6747c73bf5220d36fc86763eef4b6b87e62aacb",
+      "bench/scanner_auxiliary.py": "6477063ce0c2d04d205484f744ff17be3846f912398b4f6cd1c404e8ceb8617b",
+      "bench/latvia/exact_coordinates.py": "768297554592c992c5a67dc69fcb66e0573224f7d49c61d82ce110e74353a638",
+      "bench/latvia/construction.py": "3379b16dba110ce8b7715defd443b8ea0780f9e925b56c5c30b22f86b158cad3",
+      "bench/latvia/ar_audit.py": "29f3ccd75dbda01623ad2d5cc6c9c686174130a82304af3d0ad89acadae9e117",
+      "bench/scanner_reviewed.py": "ea261833a782a126bce3967ad4f1e6f49c3fa3f77b3cd2e75871fb06d783a3aa",
+      "bench/scanner_placements.py": "1667f790ce2b3107f9779465f864abb6893e5022ad8c21b4926f4c64f3e684ac",
+      "results/scanner-evaluation/ievadu-parbaude.json": "08924d96a61e264749204c7c701546e24e2f1cabe61ef6119a8c436f87402909"
+    }
+  },
+  "lane0-one_point.json": {
+    "kind": "Exploratory verification of saved transcripts without new search",
+    "input_sha256": "0313638f76cd3985f31aa2bdacc014b3b0e026cfe965c536d8a29293f587e72b",
+    "source_conditions": false,
+    "cases": [
+      {
+        "id": "latvia/open/2021-22_47/grade09/p3-g1",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "a4742199a132f2a5e54f93837d6cde50603275b56bd964e17f4b7377acfa4786",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong b c e f",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "e = (t3 - 1, t4)   [parallelogram a b d]",
+            "f = (-t1 + t3, -t2 + t4)   [on_pline e b c, on_pline a c d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "a b d must be noncollinear for parallelogram.",
+            "The two lines defining f must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            },
+            {
+              "points": [
+                "a",
+                "e",
+                "f"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited length relations do not establish this ratio step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/open/2021-22_47/grade09/p3-g1",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "8d368270ccd7e8bd646d3f86dc95c8914a5342bf965d628cdb01a8e3ca67b2d0",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong b c e f",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "e = (t3 - 1, t4)   [parallelogram a b d]",
+            "f = (-t1 + t3, -t2 + t4)   [on_pline e b c, on_pline a c d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "a b d must be noncollinear for parallelogram.",
+            "The two lines defining f must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "e",
+                "f"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            },
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "AR:angle",
+              "premises": [
+                "C1",
+                "C2"
+              ],
+              "conclusion": "∠(AE,AF) = ∠(BD,CD)"
+            },
+            {
+              "step": 1,
+              "rule": "AR:angle",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "∠(AF,EF) = ∠(CD,BC)"
+            },
+            {
+              "step": 2,
+              "rule": "r36",
+              "premises": [
+                "C0",
+                "N0",
+                "N1",
+                "N2",
+                "N3",
+                "N4",
+                "N5",
+                "0",
+                "1",
+                "N6",
+                "N7"
+              ],
+              "conclusion": "▲AEF ≡ ▲DBC"
+            },
+            {
+              "step": 3,
+              "rule": "r77",
+              "premise": "2",
+              "conclusion": "BC = EF"
+            }
+          ],
+          "goal_reference": "[3]"
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/open/2021-22_47/grade09/p3-g2",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "63c5c01f7e065e5214249b3e7126a084c71aa7f2279e0149fb6f3b3cb962aaf0",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong c d a f",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "e = (t3 - 1, t4)   [parallelogram a b d]",
+            "f = (-t1 + t3, -t2 + t4)   [on_pline e b c, on_pline a c d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "a b d must be noncollinear for parallelogram.",
+            "The two lines defining f must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "e",
+                "f"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            },
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "AR:angle",
+              "premises": [
+                "C1",
+                "C2"
+              ],
+              "conclusion": "∠(AE,AF) = ∠(BD,CD)"
+            },
+            {
+              "step": 1,
+              "rule": "AR:angle",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "∠(AF,EF) = ∠(CD,BC)"
+            },
+            {
+              "step": 2,
+              "rule": "r36",
+              "premises": [
+                "C0",
+                "N0",
+                "N1",
+                "N2",
+                "N3",
+                "N4",
+                "N5",
+                "0",
+                "1",
+                "N6",
+                "N7"
+              ],
+              "conclusion": "▲AEF ≡ ▲DBC"
+            },
+            {
+              "step": 3,
+              "rule": "r77",
+              "premise": "2",
+              "conclusion": "AF = CD"
+            }
+          ],
+          "goal_reference": "[3]"
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/open/2021-22_47/grade09/p3-g2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "b14682a9d9a90082620e5f9a13e78a3cc9d9f09d63e5a1ecba45232b4bb9fbaa",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong c d a f",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "e = (t3 - 1, t4)   [parallelogram a b d]",
+            "f = (-t1 + t3, -t2 + t4)   [on_pline e b c, on_pline a c d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "a b d must be noncollinear for parallelogram.",
+            "The two lines defining f must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            },
+            {
+              "points": [
+                "a",
+                "e",
+                "f"
+              ],
+              "determinant": "t1*t4 - t2*t3 + t2 - t4",
+              "conditions": [
+                "The two lines defining f must meet at a unique point."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited length relations do not establish this ratio step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1993-94_44/grade09/p2",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "097a76efff486b3d64a79f282db3925d5a9fa2fd032353eccd5ed8bbf5d68b53",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1993-94_44/grade09/p2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "097a76efff486b3d64a79f282db3925d5a9fa2fd032353eccd5ed8bbf5d68b53",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1993-94_44/grade09/p2",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "097a76efff486b3d64a79f282db3925d5a9fa2fd032353eccd5ed8bbf5d68b53",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/1987-88_38/grade07/p2-g1",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "a9f4b898dfa33f9e3e10cc3f259566a698f80261ebbf876e7311e8b84555687d",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para m p k n",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "m = (1/2, 0)   [midpoint a b]",
+            "n = ((t1 + t3)/2, (t2 + t4)/2)   [midpoint c d]",
+            "p = (t1/2, t2/2)   [midpoint a c]",
+            "k = ((t3 + 1)/2, t4/2)   [midpoint b d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "r06",
+              "premises": [
+                "C0",
+                "C1"
+              ],
+              "conclusion": "BC ∥ MP"
+            },
+            {
+              "step": 1,
+              "rule": "r06",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "KN ∥ BC"
+            },
+            {
+              "step": 2,
+              "rule": "AR:angle",
+              "premises": [
+                "0",
+                "1"
+              ],
+              "conclusion": "KN ∥ MP"
+            }
+          ],
+          "goal_reference": "[2]"
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/1987-88_38/grade07/p2-g1",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "a9f4b898dfa33f9e3e10cc3f259566a698f80261ebbf876e7311e8b84555687d",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para m p k n",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "m = (1/2, 0)   [midpoint a b]",
+            "n = ((t1 + t3)/2, (t2 + t4)/2)   [midpoint c d]",
+            "p = (t1/2, t2/2)   [midpoint a c]",
+            "k = ((t3 + 1)/2, t4/2)   [midpoint b d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "r06",
+              "premises": [
+                "C0",
+                "C1"
+              ],
+              "conclusion": "BC ∥ MP"
+            },
+            {
+              "step": 1,
+              "rule": "r06",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "KN ∥ BC"
+            },
+            {
+              "step": 2,
+              "rule": "AR:angle",
+              "premises": [
+                "0",
+                "1"
+              ],
+              "conclusion": "KN ∥ MP"
+            }
+          ],
+          "goal_reference": "[2]"
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/1987-88_38/grade07/p2-g2",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "9a213c432a17582ef17ec88784c7d0ec6ec09228e36e194edb361ab8928853c1",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para m k p n",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "m = (1/2, 0)   [midpoint a b]",
+            "n = ((t1 + t3)/2, (t2 + t4)/2)   [midpoint c d]",
+            "p = (t1/2, t2/2)   [midpoint a c]",
+            "k = ((t3 + 1)/2, t4/2)   [midpoint b d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "r06",
+              "premises": [
+                "C0",
+                "C1"
+              ],
+              "conclusion": "KM ∥ AD"
+            },
+            {
+              "step": 1,
+              "rule": "r06",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "NP ∥ AD"
+            },
+            {
+              "step": 2,
+              "rule": "AR:angle",
+              "premises": [
+                "0",
+                "1"
+              ],
+              "conclusion": "KM ∥ NP"
+            }
+          ],
+          "goal_reference": "[2]"
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/1987-88_38/grade07/p2-g2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "9a213c432a17582ef17ec88784c7d0ec6ec09228e36e194edb361ab8928853c1",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para m k p n",
+          "steps": [
+            "a = (0, 0)   [quadrangle]",
+            "b = (1, 0)   [quadrangle]",
+            "c = (t1, t2)   [quadrangle]",
+            "d = (t3, t4)   [quadrangle]",
+            "m = (1/2, 0)   [midpoint a b]",
+            "n = ((t1 + t3)/2, (t2 + t4)/2)   [midpoint c d]",
+            "p = (t1/2, t2/2)   [midpoint a c]",
+            "k = ((t3 + 1)/2, t4/2)   [midpoint b d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ]
+        },
+        "transcript_check": {
+          "status": "verified",
+          "steps": [
+            {
+              "step": 0,
+              "rule": "r06",
+              "premises": [
+                "C0",
+                "C1"
+              ],
+              "conclusion": "KM ∥ AD"
+            },
+            {
+              "step": 1,
+              "rule": "r06",
+              "premises": [
+                "C2",
+                "C3"
+              ],
+              "conclusion": "NP ∥ AD"
+            },
+            {
+              "step": 2,
+              "rule": "AR:angle",
+              "premises": [
+                "0",
+                "1"
+              ],
+              "conclusion": "KM ∥ NP"
+            }
+          ],
+          "goal_reference": "[2]"
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1998-99_49/grade12/p2-g1",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "360452a5e94ad13b76a06e597c14c9e8cea1bafb6e77f8ae88a1e143e8b26b75",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "inapplicable",
+          "reason": "The secant has no named, established point on the circle."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1998-99_49/grade12/p2-g2",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "6405b32a45ce285f14058f00c497b6729c3c2f2b4eb09a7659b3e63e43bcf1a8",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "inapplicable",
+          "reason": "The secant has no named, established point on the circle."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1976-77_27/grade09/p1",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "c7ac580fb68943d70d9126c33f1d42e5c45318b376c3f61d8feedda7282cfb2b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1976-77_27/grade09/p1",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "c7ac580fb68943d70d9126c33f1d42e5c45318b376c3f61d8feedda7282cfb2b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1976-77_27/grade09/p1",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "c7ac580fb68943d70d9126c33f1d42e5c45318b376c3f61d8feedda7282cfb2b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      }
+    ],
+    "source_sha256": {
+      "bench/scanner_recheck.py": "f418b7f0ad9f8b192853e8426690512e079069a4b93341a96ff113bc74beebe6",
+      "bench/scanner_certificate.py": "dbcadd98ce8370eb47ee5842184bfb6f36b44cd15d55730e54fb9ca450489db2",
+      "bench/scanner_replay.py": "b33ee442eb357b9593bd31aff6747c73bf5220d36fc86763eef4b6b87e62aacb",
+      "bench/scanner_auxiliary.py": "6477063ce0c2d04d205484f744ff17be3846f912398b4f6cd1c404e8ceb8617b",
+      "bench/latvia/exact_coordinates.py": "768297554592c992c5a67dc69fcb66e0573224f7d49c61d82ce110e74353a638",
+      "bench/latvia/construction.py": "3379b16dba110ce8b7715defd443b8ea0780f9e925b56c5c30b22f86b158cad3",
+      "bench/latvia/ar_audit.py": "29f3ccd75dbda01623ad2d5cc6c9c686174130a82304af3d0ad89acadae9e117",
+      "bench/scanner_reviewed.py": "ea261833a782a126bce3967ad4f1e6f49c3fa3f77b3cd2e75871fb06d783a3aa",
+      "bench/scanner_placements.py": "1667f790ce2b3107f9779465f864abb6893e5022ad8c21b4926f4c64f3e684ac",
+      "results/scanner-evaluation/ievadu-parbaude.json": "08924d96a61e264749204c7c701546e24e2f1cabe61ef6119a8c436f87402909"
+    }
+  },
+  "lane1-deduction.json": {
+    "kind": "Exploratory verification of saved transcripts without new search",
+    "input_sha256": "602618528df5fd0753ec8e7cbde6b02aea52135426b6727c73d3e81cccca6844",
+    "source_conditions": false,
+    "cases": [
+      {
+        "id": "latvia/school/2010-11_61/grade09/p2",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "e49b08b41ac9f6c8cf889a43753bc7b3fe26e5315548cc202c452080a5550c87",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong a b b m",
+          "steps": [
+            "b = (0, 0)   [segment]",
+            "c = (1, 0)   [segment]",
+            "m = (1/2, 0)   [midpoint b c]",
+            "l = (-(t1 - 1)*(t1 + 1)/(t1**2 + 1), 2*t1/(t1**2 + 1))   [on_circle b c]",
+            "c1 = ((t1**2 - 2*t1 - 1)*(t1**2 + 2*t1 - 1)/(t1**2 + 1)**2, -4*t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2)   [reflect c b l]",
+            "a = ((t1**2 - 2*t1 - 1)*(t1**2 + 2*t1 - 1)/(2*(t1**2 + 1)**2), -2*t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2)   [on_line b c1, on_tline m b l]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+            "The two lines defining a must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "b",
+                "m"
+              ],
+              "determinant": "-t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2",
+              "conditions": [
+                "The two lines defining a must meet at a unique point.",
+                "a and m are distinct"
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1982-83_33/grade11/p5",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "d2d6d3ee3f15add83e2d3265292bdb07bc371475e32df68548c7a5a00ee8f6b4",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "inapplicable",
+          "reason": "The secant has no named, established point on the circle."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/tst/2023_bw/p12-g2",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "8d82d0d4dc1b61545dc7656091f4662995ae5220110af742e6375ad7ddf0b45d",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Construction-length chain",
+          "goal": "cong o1 x o1 k",
+          "steps": [
+            "|o1 x| = |m o1| by mirror x m o1",
+            "|m o1| = |k o1| by circle o1 k m l"
+          ],
+          "assumptions": [
+            "The input construction holds and the goal segments have distinct endpoints."
+          ],
+          "criterion": "Difference of the two squared distances",
+          "residuals": [
+            "0"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited length relations do not establish this ratio step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/tst/2023_bw/p12-g2",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "8d82d0d4dc1b61545dc7656091f4662995ae5220110af742e6375ad7ddf0b45d",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Construction-length chain",
+          "goal": "cong o1 x o1 k",
+          "steps": [
+            "|o1 x| = |m o1| by mirror x m o1",
+            "|m o1| = |k o1| by circle o1 k m l"
+          ],
+          "assumptions": [
+            "The input construction holds and the goal segments have distinct endpoints."
+          ],
+          "criterion": "Difference of the two squared distances",
+          "residuals": [
+            "0"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited length relations do not establish this ratio step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/tst/2023_bw/p12-g2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "8d82d0d4dc1b61545dc7656091f4662995ae5220110af742e6375ad7ddf0b45d",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Construction-length chain",
+          "goal": "cong o1 x o1 k",
+          "steps": [
+            "|o1 x| = |m o1| by mirror x m o1",
+            "|m o1| = |k o1| by circle o1 k m l"
+          ],
+          "assumptions": [
+            "The input construction holds and the goal segments have distinct endpoints."
+          ],
+          "criterion": "Difference of the two squared distances",
+          "residuals": [
+            "0"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited length relations do not establish this ratio step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2001-02_52/grade09/p2-g1",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "97267894ce4cd815b6c5460bdf802f5510086cb9d42662fa77c9c153d35b7193",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para a h c d",
+          "steps": [
+            "a = (0, 0)   [acute_triangle]",
+            "b = (1, 0)   [acute_triangle]",
+            "c = (t1, t2)   [acute_triangle]",
+            "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+            "o = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle a b c]",
+            "d = (0, (t1**2 - t1 + t2**2)/t2)   [mirror b o]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+            "a b c must be noncollinear for orthocenter.",
+            "a b c must be noncollinear for circle.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "c",
+                "d",
+                "o"
+              ],
+              "determinant": "t1*(t1**2 - 2*t1 + t2**2 + 1)/(2*t2)",
+              "conditions": [
+                "The goal line ah has distinct endpoints."
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2001-02_52/grade09/p2-g1",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "97267894ce4cd815b6c5460bdf802f5510086cb9d42662fa77c9c153d35b7193",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para a h c d",
+          "steps": [
+            "a = (0, 0)   [acute_triangle]",
+            "b = (1, 0)   [acute_triangle]",
+            "c = (t1, t2)   [acute_triangle]",
+            "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+            "o = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle a b c]",
+            "d = (0, (t1**2 - t1 + t2**2)/t2)   [mirror b o]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+            "a b c must be noncollinear for orthocenter.",
+            "a b c must be noncollinear for circle.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "c",
+                "d",
+                "o"
+              ],
+              "determinant": "t1*(t1**2 - 2*t1 + t2**2 + 1)/(2*t2)",
+              "conditions": [
+                "The goal line ah has distinct endpoints."
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2001-02_52/grade09/p2-g1",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "97267894ce4cd815b6c5460bdf802f5510086cb9d42662fa77c9c153d35b7193",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para a h c d",
+          "steps": [
+            "a = (0, 0)   [acute_triangle]",
+            "b = (1, 0)   [acute_triangle]",
+            "c = (t1, t2)   [acute_triangle]",
+            "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+            "o = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle a b c]",
+            "d = (0, (t1**2 - t1 + t2**2)/t2)   [mirror b o]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+            "a b c must be noncollinear for orthocenter.",
+            "a b c must be noncollinear for circle.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "c",
+                "d",
+                "o"
+              ],
+              "determinant": "t1*(t1**2 - 2*t1 + t2**2 + 1)/(2*t2)",
+              "conditions": [
+                "The goal line ah has distinct endpoints."
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2001-02_52/grade09/p2-g2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "bc7a20fc7e5ecd4e296d3b46fefb3bc53cb4a8b173fefde5484ce055fd6bef45",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para a d h c",
+          "steps": [
+            "a = (0, 0)   [acute_triangle]",
+            "b = (1, 0)   [acute_triangle]",
+            "c = (t1, t2)   [acute_triangle]",
+            "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+            "o = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle a b c]",
+            "d = (0, (t1**2 - t1 + t2**2)/t2)   [mirror b o]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+            "a b c must be noncollinear for orthocenter.",
+            "a b c must be noncollinear for circle.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "b",
+                "o"
+              ],
+              "determinant": "(t1**2 - t1 + t2**2)/(2*t2)",
+              "conditions": [
+                "The goal line ad has distinct endpoints."
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2001-02_52/grade09/p2-g2",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "bc7a20fc7e5ecd4e296d3b46fefb3bc53cb4a8b173fefde5484ce055fd6bef45",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para a d h c",
+          "steps": [
+            "a = (0, 0)   [acute_triangle]",
+            "b = (1, 0)   [acute_triangle]",
+            "c = (t1, t2)   [acute_triangle]",
+            "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+            "o = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle a b c]",
+            "d = (0, (t1**2 - t1 + t2**2)/t2)   [mirror b o]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+            "a b c must be noncollinear for orthocenter.",
+            "a b c must be noncollinear for circle.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "b",
+                "o"
+              ],
+              "determinant": "(t1**2 - t1 + t2**2)/(2*t2)",
+              "conditions": [
+                "The goal line ad has distinct endpoints."
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2001-02_52/grade09/p2-g2",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "bc7a20fc7e5ecd4e296d3b46fefb3bc53cb4a8b173fefde5484ce055fd6bef45",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para a d h c",
+          "steps": [
+            "a = (0, 0)   [acute_triangle]",
+            "b = (1, 0)   [acute_triangle]",
+            "c = (t1, t2)   [acute_triangle]",
+            "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+            "o = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle a b c]",
+            "d = (0, (t1**2 - t1 + t2**2)/t2)   [mirror b o]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+            "a b c must be noncollinear for orthocenter.",
+            "a b c must be noncollinear for circle.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "b",
+                "o"
+              ],
+              "determinant": "(t1**2 - t1 + t2**2)/(2*t2)",
+              "conditions": [
+                "The goal line ad has distinct endpoints."
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/2021-22_72/grade12/p3",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "b774c5ace1ab5c4820c1724fa000eca043eee029c221e9c0532de167cae581c3",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/2021-22_72/grade12/p3",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "b774c5ace1ab5c4820c1724fa000eca043eee029c221e9c0532de167cae581c3",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/2021-22_72/grade12/p3",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "b774c5ace1ab5c4820c1724fa000eca043eee029c221e9c0532de167cae581c3",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      }
+    ],
+    "source_sha256": {
+      "bench/scanner_recheck.py": "f418b7f0ad9f8b192853e8426690512e079069a4b93341a96ff113bc74beebe6",
+      "bench/scanner_certificate.py": "dbcadd98ce8370eb47ee5842184bfb6f36b44cd15d55730e54fb9ca450489db2",
+      "bench/scanner_replay.py": "b33ee442eb357b9593bd31aff6747c73bf5220d36fc86763eef4b6b87e62aacb",
+      "bench/scanner_auxiliary.py": "6477063ce0c2d04d205484f744ff17be3846f912398b4f6cd1c404e8ceb8617b",
+      "bench/latvia/exact_coordinates.py": "768297554592c992c5a67dc69fcb66e0573224f7d49c61d82ce110e74353a638",
+      "bench/latvia/construction.py": "3379b16dba110ce8b7715defd443b8ea0780f9e925b56c5c30b22f86b158cad3",
+      "bench/latvia/ar_audit.py": "29f3ccd75dbda01623ad2d5cc6c9c686174130a82304af3d0ad89acadae9e117",
+      "bench/scanner_reviewed.py": "ea261833a782a126bce3967ad4f1e6f49c3fa3f77b3cd2e75871fb06d783a3aa",
+      "bench/scanner_placements.py": "1667f790ce2b3107f9779465f864abb6893e5022ad8c21b4926f4c64f3e684ac",
+      "results/scanner-evaluation/ievadu-parbaude.json": "08924d96a61e264749204c7c701546e24e2f1cabe61ef6119a8c436f87402909"
+    }
+  },
+  "lane1-one_point.json": {
+    "kind": "Exploratory verification of saved transcripts without new search",
+    "input_sha256": "fdb19ac6a97df1fa3fc9f4a02f7926bd963567fb209bd10b0837e2fee567bf80",
+    "source_conditions": false,
+    "cases": [
+      {
+        "id": "latvia/school/2010-11_61/grade09/p2",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "e49b08b41ac9f6c8cf889a43753bc7b3fe26e5315548cc202c452080a5550c87",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "cong a b b m",
+          "steps": [
+            "b = (0, 0)   [segment]",
+            "c = (1, 0)   [segment]",
+            "m = (1/2, 0)   [midpoint b c]",
+            "l = (-(t1 - 1)*(t1 + 1)/(t1**2 + 1), 2*t1/(t1**2 + 1))   [on_circle b c]",
+            "c1 = ((t1**2 - 2*t1 - 1)*(t1**2 + 2*t1 - 1)/(t1**2 + 1)**2, -4*t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2)   [reflect c b l]",
+            "a = ((t1**2 - 2*t1 - 1)*(t1**2 + 2*t1 - 1)/(2*(t1**2 + 1)**2), -2*t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2)   [on_line b c1, on_tline m b l]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+            "The two lines defining a must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Squared length of the first segment minus squared length of the second",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "b",
+                "m"
+              ],
+              "determinant": "-t1*(t1 - 1)*(t1 + 1)/(t1**2 + 1)**2",
+              "conditions": [
+                "The two lines defining a must meet at a unique point.",
+                "a and m are distinct"
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/1982-83_33/grade11/p5",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "d2d6d3ee3f15add83e2d3265292bdb07bc371475e32df68548c7a5a00ee8f6b4",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "inapplicable",
+          "reason": "The secant has no named, established point on the circle."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/tst/2023_bw/p12-g2",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "8d82d0d4dc1b61545dc7656091f4662995ae5220110af742e6375ad7ddf0b45d",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Construction-length chain",
+          "goal": "cong o1 x o1 k",
+          "steps": [
+            "|o1 x| = |m o1| by mirror x m o1",
+            "|m o1| = |k o1| by circle o1 k m l"
+          ],
+          "assumptions": [
+            "The input construction holds and the goal segments have distinct endpoints."
+          ],
+          "criterion": "Difference of the two squared distances",
+          "residuals": [
+            "0"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited length relations do not establish this ratio step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/tst/2023_bw/p12-g2",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "8d82d0d4dc1b61545dc7656091f4662995ae5220110af742e6375ad7ddf0b45d",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Construction-length chain",
+          "goal": "cong o1 x o1 k",
+          "steps": [
+            "|o1 x| = |m o1| by mirror x m o1",
+            "|m o1| = |k o1| by circle o1 k m l"
+          ],
+          "assumptions": [
+            "The input construction holds and the goal segments have distinct endpoints."
+          ],
+          "criterion": "Difference of the two squared distances",
+          "residuals": [
+            "0"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited length relations do not establish this ratio step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/tst/2023_bw/p12-g2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "8d82d0d4dc1b61545dc7656091f4662995ae5220110af742e6375ad7ddf0b45d",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Construction-length chain",
+          "goal": "cong o1 x o1 k",
+          "steps": [
+            "|o1 x| = |m o1| by mirror x m o1",
+            "|m o1| = |k o1| by circle o1 k m l"
+          ],
+          "assumptions": [
+            "The input construction holds and the goal segments have distinct endpoints."
+          ],
+          "criterion": "Difference of the two squared distances",
+          "residuals": [
+            "0"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited length relations do not establish this ratio step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2001-02_52/grade09/p2-g1",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "97267894ce4cd815b6c5460bdf802f5510086cb9d42662fa77c9c153d35b7193",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para a h c d",
+          "steps": [
+            "a = (0, 0)   [acute_triangle]",
+            "b = (1, 0)   [acute_triangle]",
+            "c = (t1, t2)   [acute_triangle]",
+            "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+            "o = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle a b c]",
+            "d = (0, (t1**2 - t1 + t2**2)/t2)   [mirror b o]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+            "a b c must be noncollinear for orthocenter.",
+            "a b c must be noncollinear for circle.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "c",
+                "d",
+                "o"
+              ],
+              "determinant": "t1*(t1**2 - 2*t1 + t2**2 + 1)/(2*t2)",
+              "conditions": [
+                "The goal line ah has distinct endpoints."
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2001-02_52/grade09/p2-g1",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "97267894ce4cd815b6c5460bdf802f5510086cb9d42662fa77c9c153d35b7193",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para a h c d",
+          "steps": [
+            "a = (0, 0)   [acute_triangle]",
+            "b = (1, 0)   [acute_triangle]",
+            "c = (t1, t2)   [acute_triangle]",
+            "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+            "o = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle a b c]",
+            "d = (0, (t1**2 - t1 + t2**2)/t2)   [mirror b o]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+            "a b c must be noncollinear for orthocenter.",
+            "a b c must be noncollinear for circle.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "c",
+                "d",
+                "o"
+              ],
+              "determinant": "t1*(t1**2 - 2*t1 + t2**2 + 1)/(2*t2)",
+              "conditions": [
+                "The goal line ah has distinct endpoints."
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2001-02_52/grade09/p2-g1",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "97267894ce4cd815b6c5460bdf802f5510086cb9d42662fa77c9c153d35b7193",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para a h c d",
+          "steps": [
+            "a = (0, 0)   [acute_triangle]",
+            "b = (1, 0)   [acute_triangle]",
+            "c = (t1, t2)   [acute_triangle]",
+            "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+            "o = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle a b c]",
+            "d = (0, (t1**2 - t1 + t2**2)/t2)   [mirror b o]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+            "a b c must be noncollinear for orthocenter.",
+            "a b c must be noncollinear for circle.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "c",
+                "d",
+                "o"
+              ],
+              "determinant": "t1*(t1**2 - 2*t1 + t2**2 + 1)/(2*t2)",
+              "conditions": [
+                "The goal line ah has distinct endpoints."
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2001-02_52/grade09/p2-g2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "bc7a20fc7e5ecd4e296d3b46fefb3bc53cb4a8b173fefde5484ce055fd6bef45",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para a d h c",
+          "steps": [
+            "a = (0, 0)   [acute_triangle]",
+            "b = (1, 0)   [acute_triangle]",
+            "c = (t1, t2)   [acute_triangle]",
+            "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+            "o = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle a b c]",
+            "d = (0, (t1**2 - t1 + t2**2)/t2)   [mirror b o]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+            "a b c must be noncollinear for orthocenter.",
+            "a b c must be noncollinear for circle.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "b",
+                "o"
+              ],
+              "determinant": "(t1**2 - t1 + t2**2)/(2*t2)",
+              "conditions": [
+                "The goal line ad has distinct endpoints."
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2001-02_52/grade09/p2-g2",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "bc7a20fc7e5ecd4e296d3b46fefb3bc53cb4a8b173fefde5484ce055fd6bef45",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para a d h c",
+          "steps": [
+            "a = (0, 0)   [acute_triangle]",
+            "b = (1, 0)   [acute_triangle]",
+            "c = (t1, t2)   [acute_triangle]",
+            "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+            "o = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle a b c]",
+            "d = (0, (t1**2 - t1 + t2**2)/t2)   [mirror b o]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+            "a b c must be noncollinear for orthocenter.",
+            "a b c must be noncollinear for circle.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "b",
+                "o"
+              ],
+              "determinant": "(t1**2 - t1 + t2**2)/(2*t2)",
+              "conditions": [
+                "The goal line ad has distinct endpoints."
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2001-02_52/grade09/p2-g2",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "bc7a20fc7e5ecd4e296d3b46fefb3bc53cb4a8b173fefde5484ce055fd6bef45",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "para a d h c",
+          "steps": [
+            "a = (0, 0)   [acute_triangle]",
+            "b = (1, 0)   [acute_triangle]",
+            "c = (t1, t2)   [acute_triangle]",
+            "h = (t1, -t1*(t1 - 1)/t2)   [orthocenter a b c]",
+            "o = (1/2, (t1**2 - t1 + t2**2)/(2*t2))   [circle a b c]",
+            "d = (0, (t1**2 - t1 + t2**2)/t2)   [mirror b o]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.",
+            "a b c must be noncollinear for orthocenter.",
+            "a b c must be noncollinear for circle.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "b",
+                "o"
+              ],
+              "determinant": "(t1**2 - t1 + t2**2)/(2*t2)",
+              "conditions": [
+                "The goal line ad has distinct endpoints."
+              ]
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/2021-22_72/grade12/p3",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "b774c5ace1ab5c4820c1724fa000eca043eee029c221e9c0532de167cae581c3",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/2021-22_72/grade12/p3",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "b774c5ace1ab5c4820c1724fa000eca043eee029c221e9c0532de167cae581c3",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/2021-22_72/grade12/p3",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "b774c5ace1ab5c4820c1724fa000eca043eee029c221e9c0532de167cae581c3",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      }
+    ],
+    "source_sha256": {
+      "bench/scanner_recheck.py": "f418b7f0ad9f8b192853e8426690512e079069a4b93341a96ff113bc74beebe6",
+      "bench/scanner_certificate.py": "dbcadd98ce8370eb47ee5842184bfb6f36b44cd15d55730e54fb9ca450489db2",
+      "bench/scanner_replay.py": "b33ee442eb357b9593bd31aff6747c73bf5220d36fc86763eef4b6b87e62aacb",
+      "bench/scanner_auxiliary.py": "6477063ce0c2d04d205484f744ff17be3846f912398b4f6cd1c404e8ceb8617b",
+      "bench/latvia/exact_coordinates.py": "768297554592c992c5a67dc69fcb66e0573224f7d49c61d82ce110e74353a638",
+      "bench/latvia/construction.py": "3379b16dba110ce8b7715defd443b8ea0780f9e925b56c5c30b22f86b158cad3",
+      "bench/latvia/ar_audit.py": "29f3ccd75dbda01623ad2d5cc6c9c686174130a82304af3d0ad89acadae9e117",
+      "bench/scanner_reviewed.py": "ea261833a782a126bce3967ad4f1e6f49c3fa3f77b3cd2e75871fb06d783a3aa",
+      "bench/scanner_placements.py": "1667f790ce2b3107f9779465f864abb6893e5022ad8c21b4926f4c64f3e684ac",
+      "results/scanner-evaluation/ievadu-parbaude.json": "08924d96a61e264749204c7c701546e24e2f1cabe61ef6119a8c436f87402909"
+    }
+  },
+  "lane2-deduction.json": {
+    "kind": "Exploratory verification of saved transcripts without new search",
+    "input_sha256": "065ae09999f9a980e7094041739d296ecb7e87143684746f0fffd2f0f141e9aa",
+    "source_conditions": false,
+    "cases": [
+      {
+        "id": "latvia/school/2001-02_52/grade08/p2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "5ec8aa0637524108d42d69ce5a4292d4d4615f4a31dcb2b4e17eb2b7380fe19b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/school/2001-02_52/grade08/p2",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "5ec8aa0637524108d42d69ce5a4292d4d4615f4a31dcb2b4e17eb2b7380fe19b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/school/1987-88_38/grade07/p2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "56677122747ef537cea80ab7e503cf0e8235c0d896f75c4fb18bfadb8e39847e",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "perp a c b d",
+          "steps": [
+            "a = (0, 0)   [segment]",
+            "b = (1, 0)   [segment]",
+            "c = (2*t1**2/(t1**2 + 1), -2*t1/(t1**2 + 1))   [on_circle b a]",
+            "d = (t1*(t1 + 2*t2)/(t1**2 + 1), t1*(2*t1*t2 - 1)/(t1**2 + 1))   [on_bline a c]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Dot product of the two direction vectors",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "b",
+                "d"
+              ],
+              "determinant": "t1*(2*t1*t2 - 1)/(t1**2 + 1)",
+              "conditions": [
+                "The goal line ac has distinct endpoints.",
+                "The goal line bd has distinct endpoints."
+              ]
+            },
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*(2*t1*t2 - 1)/(t1**2 + 1)",
+              "conditions": [
+                "The goal line ac has distinct endpoints.",
+                "The goal line bd has distinct endpoints."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "b",
+                  "d"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "A proof step did not follow from its cited premise under the selected rules."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/2015-16_66/grade11/p3",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "35a4dd8fda91fab440cdea961688e5444ac9dbffdeb766165b60cbaa99469d57",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2016-17_67/grade11/p3",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "e5557f65a6bafd10841820158b59e216c4d4f11f4a800ea2e8d615d1ce16e74b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "coll b r c",
+          "steps": [
+            "o = (0, 0)   [quadrangle]",
+            "p = (1, 0)   [quadrangle]",
+            "r = (t1, t2)   [quadrangle]",
+            "s = (t3, t4)   [quadrangle]",
+            "a = (t5*(t3**2 - t3 + t4**2 + t4*t5)/(t4*(t5**2 + 1)), t5*(t3**2*t5 - t3*t5 + t4**2*t5 - t4)/(t4*(t5**2 + 1)))   [on_circum o p s]",
+            "b = (t5*(t1**2 - t1 + t2**2 + t2*t5)/(t2*(t5**2 + 1)), t5*(t1**2*t5 - t1*t5 + t2**2*t5 - t2)/(t2*(t5**2 + 1)))   [on_line a p, on_circum o p r]",
+            "c = (-t5*(t1**2*t3 - t1**2*t4*t5 - t1*t3**2 - t1*t4**2 + t2**2*t3 - t2**2*t4*t5 + t2*t3**2*t5 + t2*t4**2*t5)/((t5**2 + 1)*(t1*t4 - t2*t3)), -t5*(t1**2*t3*t5 + t1**2*t4 - t1*t3**2*t5 - t1*t4**2*t5 + t2**2*t3*t5 + t2**2*t4 - t2*t3**2 - t2*t4**2)/((t5**2 + 1)*(t1*t4 - t2*t3)))   [on_line a s, on_circum o r s]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+            "o p s must be noncollinear for on_circum.",
+            "o p r must be noncollinear for on_circum.",
+            "b is the second intersection, distinct from p.",
+            "o r s must be noncollinear for on_circum.",
+            "c is the second intersection, distinct from s.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two vectors from the first point",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2016-17_67/grade11/p3",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "e5557f65a6bafd10841820158b59e216c4d4f11f4a800ea2e8d615d1ce16e74b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "coll b r c",
+          "steps": [
+            "o = (0, 0)   [quadrangle]",
+            "p = (1, 0)   [quadrangle]",
+            "r = (t1, t2)   [quadrangle]",
+            "s = (t3, t4)   [quadrangle]",
+            "a = (t5*(t3**2 - t3 + t4**2 + t4*t5)/(t4*(t5**2 + 1)), t5*(t3**2*t5 - t3*t5 + t4**2*t5 - t4)/(t4*(t5**2 + 1)))   [on_circum o p s]",
+            "b = (t5*(t1**2 - t1 + t2**2 + t2*t5)/(t2*(t5**2 + 1)), t5*(t1**2*t5 - t1*t5 + t2**2*t5 - t2)/(t2*(t5**2 + 1)))   [on_line a p, on_circum o p r]",
+            "c = (-t5*(t1**2*t3 - t1**2*t4*t5 - t1*t3**2 - t1*t4**2 + t2**2*t3 - t2**2*t4*t5 + t2*t3**2*t5 + t2*t4**2*t5)/((t5**2 + 1)*(t1*t4 - t2*t3)), -t5*(t1**2*t3*t5 + t1**2*t4 - t1*t3**2*t5 - t1*t4**2*t5 + t2**2*t3*t5 + t2**2*t4 - t2*t3**2 - t2*t4**2)/((t5**2 + 1)*(t1*t4 - t2*t3)))   [on_line a s, on_circum o r s]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+            "o p s must be noncollinear for on_circum.",
+            "o p r must be noncollinear for on_circum.",
+            "b is the second intersection, distinct from p.",
+            "o r s must be noncollinear for on_circum.",
+            "c is the second intersection, distinct from s.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two vectors from the first point",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2016-17_67/grade11/p3",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "e5557f65a6bafd10841820158b59e216c4d4f11f4a800ea2e8d615d1ce16e74b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "coll b r c",
+          "steps": [
+            "o = (0, 0)   [quadrangle]",
+            "p = (1, 0)   [quadrangle]",
+            "r = (t1, t2)   [quadrangle]",
+            "s = (t3, t4)   [quadrangle]",
+            "a = (t5*(t3**2 - t3 + t4**2 + t4*t5)/(t4*(t5**2 + 1)), t5*(t3**2*t5 - t3*t5 + t4**2*t5 - t4)/(t4*(t5**2 + 1)))   [on_circum o p s]",
+            "b = (t5*(t1**2 - t1 + t2**2 + t2*t5)/(t2*(t5**2 + 1)), t5*(t1**2*t5 - t1*t5 + t2**2*t5 - t2)/(t2*(t5**2 + 1)))   [on_line a p, on_circum o p r]",
+            "c = (-t5*(t1**2*t3 - t1**2*t4*t5 - t1*t3**2 - t1*t4**2 + t2**2*t3 - t2**2*t4*t5 + t2*t3**2*t5 + t2*t4**2*t5)/((t5**2 + 1)*(t1*t4 - t2*t3)), -t5*(t1**2*t3*t5 + t1**2*t4 - t1*t3**2*t5 - t1*t4**2*t5 + t2**2*t3*t5 + t2**2*t4 - t2*t3**2 - t2*t4**2)/((t5**2 + 1)*(t1*t4 - t2*t3)))   [on_line a s, on_circum o r s]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+            "o p s must be noncollinear for on_circum.",
+            "o p r must be noncollinear for on_circum.",
+            "b is the second intersection, distinct from p.",
+            "o r s must be noncollinear for on_circum.",
+            "c is the second intersection, distinct from s.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two vectors from the first point",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      }
+    ],
+    "source_sha256": {
+      "bench/scanner_recheck.py": "f418b7f0ad9f8b192853e8426690512e079069a4b93341a96ff113bc74beebe6",
+      "bench/scanner_certificate.py": "dbcadd98ce8370eb47ee5842184bfb6f36b44cd15d55730e54fb9ca450489db2",
+      "bench/scanner_replay.py": "b33ee442eb357b9593bd31aff6747c73bf5220d36fc86763eef4b6b87e62aacb",
+      "bench/scanner_auxiliary.py": "6477063ce0c2d04d205484f744ff17be3846f912398b4f6cd1c404e8ceb8617b",
+      "bench/latvia/exact_coordinates.py": "768297554592c992c5a67dc69fcb66e0573224f7d49c61d82ce110e74353a638",
+      "bench/latvia/construction.py": "3379b16dba110ce8b7715defd443b8ea0780f9e925b56c5c30b22f86b158cad3",
+      "bench/latvia/ar_audit.py": "29f3ccd75dbda01623ad2d5cc6c9c686174130a82304af3d0ad89acadae9e117",
+      "bench/scanner_reviewed.py": "ea261833a782a126bce3967ad4f1e6f49c3fa3f77b3cd2e75871fb06d783a3aa",
+      "bench/scanner_placements.py": "1667f790ce2b3107f9779465f864abb6893e5022ad8c21b4926f4c64f3e684ac",
+      "results/scanner-evaluation/ievadu-parbaude.json": "08924d96a61e264749204c7c701546e24e2f1cabe61ef6119a8c436f87402909"
+    }
+  },
+  "lane2-one_point.json": {
+    "kind": "Exploratory verification of saved transcripts without new search",
+    "input_sha256": "ff72459aa79367c16df708bc6868053ac15e48307e0b7bfbc42cd7a26ab40e57",
+    "source_conditions": false,
+    "cases": [
+      {
+        "id": "latvia/school/2001-02_52/grade08/p2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "5ec8aa0637524108d42d69ce5a4292d4d4615f4a31dcb2b4e17eb2b7380fe19b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/school/2001-02_52/grade08/p2",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "5ec8aa0637524108d42d69ce5a4292d4d4615f4a31dcb2b4e17eb2b7380fe19b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/school/1987-88_38/grade07/p2",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "56677122747ef537cea80ab7e503cf0e8235c0d896f75c4fb18bfadb8e39847e",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "perp a c b d",
+          "steps": [
+            "a = (0, 0)   [segment]",
+            "b = (1, 0)   [segment]",
+            "c = (2*t1**2/(t1**2 + 1), -2*t1/(t1**2 + 1))   [on_circle b a]",
+            "d = (t1*(t1 + 2*t2)/(t1**2 + 1), t1*(2*t1*t2 - 1)/(t1**2 + 1))   [on_bline a c]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Dot product of the two direction vectors",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": [
+            {
+              "points": [
+                "a",
+                "b",
+                "d"
+              ],
+              "determinant": "t1*(2*t1*t2 - 1)/(t1**2 + 1)",
+              "conditions": [
+                "The goal line ac has distinct endpoints.",
+                "The goal line bd has distinct endpoints."
+              ]
+            },
+            {
+              "points": [
+                "b",
+                "c",
+                "d"
+              ],
+              "determinant": "t1*(2*t1*t2 - 1)/(t1**2 + 1)",
+              "conditions": [
+                "The goal line ac has distinct endpoints.",
+                "The goal line bd has distinct endpoints."
+              ]
+            }
+          ],
+          "orientations": [
+            {
+              "triangles": [
+                [
+                  "a",
+                  "b",
+                  "d"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ]
+              ],
+              "sign": 1,
+              "determinant_ratio": "1"
+            }
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "A proof step did not follow from its cited premise under the selected rules."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/regional/2015-16_66/grade11/p3",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "35a4dd8fda91fab440cdea961688e5444ac9dbffdeb766165b60cbaa99469d57",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The original goal needs a coordinate certificate."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2016-17_67/grade11/p3",
+        "domain": "full",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "e5557f65a6bafd10841820158b59e216c4d4f11f4a800ea2e8d615d1ce16e74b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "coll b r c",
+          "steps": [
+            "o = (0, 0)   [quadrangle]",
+            "p = (1, 0)   [quadrangle]",
+            "r = (t1, t2)   [quadrangle]",
+            "s = (t3, t4)   [quadrangle]",
+            "a = (t5*(t3**2 - t3 + t4**2 + t4*t5)/(t4*(t5**2 + 1)), t5*(t3**2*t5 - t3*t5 + t4**2*t5 - t4)/(t4*(t5**2 + 1)))   [on_circum o p s]",
+            "b = (t5*(t1**2 - t1 + t2**2 + t2*t5)/(t2*(t5**2 + 1)), t5*(t1**2*t5 - t1*t5 + t2**2*t5 - t2)/(t2*(t5**2 + 1)))   [on_line a p, on_circum o p r]",
+            "c = (-t5*(t1**2*t3 - t1**2*t4*t5 - t1*t3**2 - t1*t4**2 + t2**2*t3 - t2**2*t4*t5 + t2*t3**2*t5 + t2*t4**2*t5)/((t5**2 + 1)*(t1*t4 - t2*t3)), -t5*(t1**2*t3*t5 + t1**2*t4 - t1*t3**2*t5 - t1*t4**2*t5 + t2**2*t3*t5 + t2**2*t4 - t2*t3**2 - t2*t4**2)/((t5**2 + 1)*(t1*t4 - t2*t3)))   [on_line a s, on_circum o r s]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+            "o p s must be noncollinear for on_circum.",
+            "o p r must be noncollinear for on_circum.",
+            "b is the second intersection, distinct from p.",
+            "o r s must be noncollinear for on_circum.",
+            "c is the second intersection, distinct from s.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two vectors from the first point",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2016-17_67/grade11/p3",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "e5557f65a6bafd10841820158b59e216c4d4f11f4a800ea2e8d615d1ce16e74b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "coll b r c",
+          "steps": [
+            "o = (0, 0)   [quadrangle]",
+            "p = (1, 0)   [quadrangle]",
+            "r = (t1, t2)   [quadrangle]",
+            "s = (t3, t4)   [quadrangle]",
+            "a = (t5*(t3**2 - t3 + t4**2 + t4*t5)/(t4*(t5**2 + 1)), t5*(t3**2*t5 - t3*t5 + t4**2*t5 - t4)/(t4*(t5**2 + 1)))   [on_circum o p s]",
+            "b = (t5*(t1**2 - t1 + t2**2 + t2*t5)/(t2*(t5**2 + 1)), t5*(t1**2*t5 - t1*t5 + t2**2*t5 - t2)/(t2*(t5**2 + 1)))   [on_line a p, on_circum o p r]",
+            "c = (-t5*(t1**2*t3 - t1**2*t4*t5 - t1*t3**2 - t1*t4**2 + t2**2*t3 - t2**2*t4*t5 + t2*t3**2*t5 + t2*t4**2*t5)/((t5**2 + 1)*(t1*t4 - t2*t3)), -t5*(t1**2*t3*t5 + t1**2*t4 - t1*t3**2*t5 - t1*t4**2*t5 + t2**2*t3*t5 + t2**2*t4 - t2*t3**2 - t2*t4**2)/((t5**2 + 1)*(t1*t4 - t2*t3)))   [on_line a s, on_circum o r s]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+            "o p s must be noncollinear for on_circum.",
+            "o p r must be noncollinear for on_circum.",
+            "b is the second intersection, distinct from p.",
+            "o r s must be noncollinear for on_circum.",
+            "c is the second intersection, distinct from s.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two vectors from the first point",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/national/2016-17_67/grade11/p3",
+        "domain": "no_similarity",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "e5557f65a6bafd10841820158b59e216c4d4f11f4a800ea2e8d615d1ce16e74b",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "coll b r c",
+          "steps": [
+            "o = (0, 0)   [quadrangle]",
+            "p = (1, 0)   [quadrangle]",
+            "r = (t1, t2)   [quadrangle]",
+            "s = (t3, t4)   [quadrangle]",
+            "a = (t5*(t3**2 - t3 + t4**2 + t4*t5)/(t4*(t5**2 + 1)), t5*(t3**2*t5 - t3*t5 + t4**2*t5 - t4)/(t4*(t5**2 + 1)))   [on_circum o p s]",
+            "b = (t5*(t1**2 - t1 + t2**2 + t2*t5)/(t2*(t5**2 + 1)), t5*(t1**2*t5 - t1*t5 + t2**2*t5 - t2)/(t2*(t5**2 + 1)))   [on_line a p, on_circum o p r]",
+            "c = (-t5*(t1**2*t3 - t1**2*t4*t5 - t1*t3**2 - t1*t4**2 + t2**2*t3 - t2**2*t4*t5 + t2*t3**2*t5 + t2*t4**2*t5)/((t5**2 + 1)*(t1*t4 - t2*t3)), -t5*(t1**2*t3*t5 + t1**2*t4 - t1*t3**2*t5 - t1*t4**2*t5 + t2**2*t3*t5 + t2**2*t4 - t2*t3**2 - t2*t4**2)/((t5**2 + 1)*(t1*t4 - t2*t3)))   [on_line a s, on_circum o r s]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+            "o p s must be noncollinear for on_circum.",
+            "o p r must be noncollinear for on_circum.",
+            "b is the second intersection, distinct from p.",
+            "o r s must be noncollinear for on_circum.",
+            "c is the second intersection, distinct from s.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two vectors from the first point",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "The cited directions do not establish this angle step in the selected mode."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      }
+    ],
+    "source_sha256": {
+      "bench/scanner_recheck.py": "f418b7f0ad9f8b192853e8426690512e079069a4b93341a96ff113bc74beebe6",
+      "bench/scanner_certificate.py": "dbcadd98ce8370eb47ee5842184bfb6f36b44cd15d55730e54fb9ca450489db2",
+      "bench/scanner_replay.py": "b33ee442eb357b9593bd31aff6747c73bf5220d36fc86763eef4b6b87e62aacb",
+      "bench/scanner_auxiliary.py": "6477063ce0c2d04d205484f744ff17be3846f912398b4f6cd1c404e8ceb8617b",
+      "bench/latvia/exact_coordinates.py": "768297554592c992c5a67dc69fcb66e0573224f7d49c61d82ce110e74353a638",
+      "bench/latvia/construction.py": "3379b16dba110ce8b7715defd443b8ea0780f9e925b56c5c30b22f86b158cad3",
+      "bench/latvia/ar_audit.py": "29f3ccd75dbda01623ad2d5cc6c9c686174130a82304af3d0ad89acadae9e117",
+      "bench/scanner_reviewed.py": "ea261833a782a126bce3967ad4f1e6f49c3fa3f77b3cd2e75871fb06d783a3aa",
+      "bench/scanner_placements.py": "1667f790ce2b3107f9779465f864abb6893e5022ad8c21b4926f4c64f3e684ac",
+      "results/scanner-evaluation/ievadu-parbaude.json": "08924d96a61e264749204c7c701546e24e2f1cabe61ef6119a8c436f87402909"
+    }
+  },
+  "lane3-deduction.json": {
+    "kind": "Exploratory verification of saved transcripts without new search",
+    "input_sha256": "b53291c8e6399c67ca450de10fa14b6a49d45602623eede0b43625b8b697d60e",
+    "source_conditions": false,
+    "cases": [
+      {
+        "id": "latvia/open/1976-77_04/grade10/p1",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "deduction",
+        "proof_sha256": "dc4fb9e95040bc67c98eca0293fed9687a4daba28298fad37ea4ac8288d3d95f",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "coll o2 p q",
+          "steps": [
+            "o1 = (0, 0)   [free]",
+            "a = (1, 0)   [free]",
+            "o2 = (-(t1 - 1)*(t1 + 1)/(t1**2 + 1), 2*t1/(t1**2 + 1))   [on_circle o1 a]",
+            "o3 = (-(t2 - 1)*(t2 + 1)/(t2**2 + 1), 2*t2/(t2**2 + 1))   [on_circle o1 a]",
+            "p = (-(3*t1**2*t2**2 - t1**2 - 4*t1*t2 - t2**2 - 1)/((t1**2 + 1)*(t2**2 + 1)), 4*t1*t2*(t1 + t2)/((t1**2 + 1)*(t2**2 + 1)))   [reflect a o2 o3]",
+            "q = ((t2**2 - 2*t2 - 1)*(t2**2 + 2*t2 - 1)/(t2**2 + 1)**2, -4*t2*(t2 - 1)*(t2 + 1)/(t2**2 + 1)**2)   [on_circle o1 a, on_circle o3 a]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+            "q is the second intersection, distinct from a.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two vectors from the first point",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": []
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "A printed assumption could not be matched to the input."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      }
+    ],
+    "source_sha256": {
+      "bench/scanner_recheck.py": "f418b7f0ad9f8b192853e8426690512e079069a4b93341a96ff113bc74beebe6",
+      "bench/scanner_certificate.py": "dbcadd98ce8370eb47ee5842184bfb6f36b44cd15d55730e54fb9ca450489db2",
+      "bench/scanner_replay.py": "b33ee442eb357b9593bd31aff6747c73bf5220d36fc86763eef4b6b87e62aacb",
+      "bench/scanner_auxiliary.py": "6477063ce0c2d04d205484f744ff17be3846f912398b4f6cd1c404e8ceb8617b",
+      "bench/latvia/exact_coordinates.py": "768297554592c992c5a67dc69fcb66e0573224f7d49c61d82ce110e74353a638",
+      "bench/latvia/construction.py": "3379b16dba110ce8b7715defd443b8ea0780f9e925b56c5c30b22f86b158cad3",
+      "bench/latvia/ar_audit.py": "29f3ccd75dbda01623ad2d5cc6c9c686174130a82304af3d0ad89acadae9e117",
+      "bench/scanner_reviewed.py": "ea261833a782a126bce3967ad4f1e6f49c3fa3f77b3cd2e75871fb06d783a3aa",
+      "bench/scanner_placements.py": "1667f790ce2b3107f9779465f864abb6893e5022ad8c21b4926f4c64f3e684ac",
+      "results/scanner-evaluation/ievadu-parbaude.json": "08924d96a61e264749204c7c701546e24e2f1cabe61ef6119a8c436f87402909"
+    }
+  },
+  "lane3-one_point.json": {
+    "kind": "Exploratory verification of saved transcripts without new search",
+    "input_sha256": "d7c5cf2babb952d0168020e39f61e78e25e8b94bc2d25796d8a34cf77147f287",
+    "source_conditions": false,
+    "cases": [
+      {
+        "id": "latvia/open/1976-77_04/grade10/p1",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "dc4fb9e95040bc67c98eca0293fed9687a4daba28298fad37ea4ac8288d3d95f",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "coll o2 p q",
+          "steps": [
+            "o1 = (0, 0)   [free]",
+            "a = (1, 0)   [free]",
+            "o2 = (-(t1 - 1)*(t1 + 1)/(t1**2 + 1), 2*t1/(t1**2 + 1))   [on_circle o1 a]",
+            "o3 = (-(t2 - 1)*(t2 + 1)/(t2**2 + 1), 2*t2/(t2**2 + 1))   [on_circle o1 a]",
+            "p = (-(3*t1**2*t2**2 - t1**2 - 4*t1*t2 - t2**2 - 1)/((t1**2 + 1)*(t2**2 + 1)), 4*t1*t2*(t1 + t2)/((t1**2 + 1)*(t2**2 + 1)))   [reflect a o2 o3]",
+            "q = ((t2**2 - 2*t2 - 1)*(t2**2 + 2*t2 - 1)/(t2**2 + 1)**2, -4*t2*(t2 - 1)*(t2 + 1)/(t2**2 + 1)**2)   [on_circle o1 a, on_circle o3 a]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+            "q is the second intersection, distinct from a.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Determinant of the two vectors from the first point",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2"
+          ],
+          "noncollinear": []
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "A printed assumption could not be matched to the input."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": null
+      },
+      {
+        "id": "latvia/open/2002-03_30/grade07/p4",
+        "domain": "circles",
+        "ar_mode": "all",
+        "policy": "one_point",
+        "proof_sha256": "69756efd2908363c77a1a6ef0855a763df7304401f38d019691ac11ed0c991f2",
+        "originally_verified": false,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Perpendicular-bisector identity",
+          "goal": "perp e e1 b c",
+          "steps": [
+            "|b e| = |b d| by on_circle e b d",
+            "|b d| = |a d| by on_circle b d a",
+            "|a d| = |a c| by on_circle d a c",
+            "|a c| = |c e| by on_circle e c a",
+            "e1 = (b + c)/2 by the input midpoint definition.",
+            "2(e − e1)·(c − b) = |e − b|² − |e − c|² by expansion."
+          ],
+          "assumptions": [
+            "The input construction holds and both lines in the goal have distinct endpoints."
+          ],
+          "criterion": "Difference of the two squared distances",
+          "residuals": [
+            "0"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "A printed assumption could not be matched to the input."
+        },
+        "source_conditions_used": [],
+        "auxiliary_certificate": {
+          "status": "verified",
+          "construction": "circle",
+          "clause": "f = circle f b c e",
+          "point": "f",
+          "parents": [
+            "b",
+            "c",
+            "e"
+          ],
+          "distinct_from": [
+            "b",
+            "c",
+            "e"
+          ],
+          "justification": "e is equidistant from b and c and differs from their midpoint e1. A point on bc equidistant from b and c must be e1. The perpendicular bisectors of the three vertices meet at a unique center with positive radius."
+        }
+      }
+    ],
+    "source_sha256": {
+      "bench/scanner_recheck.py": "f418b7f0ad9f8b192853e8426690512e079069a4b93341a96ff113bc74beebe6",
+      "bench/scanner_certificate.py": "dbcadd98ce8370eb47ee5842184bfb6f36b44cd15d55730e54fb9ca450489db2",
+      "bench/scanner_replay.py": "b33ee442eb357b9593bd31aff6747c73bf5220d36fc86763eef4b6b87e62aacb",
+      "bench/scanner_auxiliary.py": "6477063ce0c2d04d205484f744ff17be3846f912398b4f6cd1c404e8ceb8617b",
+      "bench/latvia/exact_coordinates.py": "768297554592c992c5a67dc69fcb66e0573224f7d49c61d82ce110e74353a638",
+      "bench/latvia/construction.py": "3379b16dba110ce8b7715defd443b8ea0780f9e925b56c5c30b22f86b158cad3",
+      "bench/latvia/ar_audit.py": "29f3ccd75dbda01623ad2d5cc6c9c686174130a82304af3d0ad89acadae9e117",
+      "bench/scanner_reviewed.py": "ea261833a782a126bce3967ad4f1e6f49c3fa3f77b3cd2e75871fb06d783a3aa",
+      "bench/scanner_placements.py": "1667f790ce2b3107f9779465f864abb6893e5022ad8c21b4926f4c64f3e684ac",
+      "results/scanner-evaluation/ievadu-parbaude.json": "08924d96a61e264749204c7c701546e24e2f1cabe61ef6119a8c436f87402909"
+    }
+  }
+}

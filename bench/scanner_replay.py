@@ -14,6 +14,9 @@ from bench.latvia.construction import expand_intersection
 PRINTED_POINT = re.compile(r"[A-Z](?:_[a-z_]|[₀-₉])*")
 REFERENCE = re.compile(r"(.+?) \[([A-Z]*[0-9]+)\]")
 STEP = re.compile(r"(\d+)\.\s*\|\s*(.*?) =\((r\d+ (?:[^()\r\n]|\([^()\r\n]*\))+|AR Deduction|Direct consequence)\)> (.+)")
+ORIENTATION = re.compile(r"▲(\S+) has the same orientation as ▲(\S+)")
+TRIANGLE_RELATION = re.compile(r"▲(\S+) ([≡≅]) ▲(\S+)")
+TRIANGLE_RULES = {"r34", "r35", "r36", "r37", "r52", "r53", "r62", "r63", "r77", "r78"}
 
 
 def printed(name):
@@ -32,6 +35,20 @@ def noncollinear_requests(problem, proof):
         if len(points) in (3, 4) and len(set(points)) == len(points) and all(point in names for point in points):
             groups.add(tuple(sorted(names[point] for point in points)))
     return sorted(groups)[:8]
+
+
+def orientation_requests(problem, proof):
+    setup = problem.split(" ? ", 1)[0]
+    names = {printed(name): name for clause in setup.split("; ")
+             for name in clause.partition(" = ")[0].split()}
+    pairs = set()
+    for text in re.findall(r"^\[N\d+\] : (.+)$", proof, re.MULTILINE):
+        if match := ORIENTATION.fullmatch(text):
+            triangles = [PRINTED_POINT.findall(token) for token in match.groups()]
+            if all(len(group) == len(set(group)) == 3 and "".join(group) == token and set(group) <= names.keys()
+                   for group, token in zip(triangles, match.groups(), strict=True)):
+                pairs.add(tuple(tuple(names[name] for name in group) for group in triangles))
+    return sorted(pairs)[:4]
 
 
 def segment(a, b):
@@ -59,6 +76,50 @@ def angle_fact(first, second, other_first=None, other_second=None, *, turn=Fract
 def ratio_fact(first, second, other_first, other_second):
     terms, _ = linear_terms((first, other_second), (second, other_first))
     return "ratio", terms
+
+
+def orientation_fact(left, right, sign=1):
+    inversions = sum(a > b for group in (left, right) for a, b in combinations(group, 2))
+    return "orientation", *sorted((tuple(sorted(left)), tuple(sorted(right)))), sign * (-1) ** inversions
+
+
+def triangle_fact(kind, left, right):
+    pairs = tuple(sorted(zip(left, right, strict=True)))
+    inverse = tuple(sorted((b, a) for a, b in pairs))
+    return kind, min(pairs, inverse)
+
+
+def triangle_rule_follows(rule, premises, conclusion, orientations):
+    introductory = rule in ("r34", "r35", "r36", "r37", "r62", "r63")
+    kind = "congruent" if rule in ("r36", "r37", "r77", "r78") else "similar"
+    relation = conclusion if introductory else next((item for item in premises if item[0] == kind), ())
+    if not relation or relation[0] != kind:
+        return False
+    left, right = zip(*relation[1], strict=True)
+    sign = -1 if rule in ("r35", "r37", "r53", "r63", "r78") else 1
+    orientation = orientation_fact(left, right, sign)
+    sides = [(segment(left[i], left[j]), segment(right[i], right[j])) for i, j in combinations(range(3), 2)]
+    lengths = {("length", *sorted((a, b)), Fraction(1)) for a, b in sides}
+    angles_and_ratios = []
+    for i in range(3):
+        j, k = (slot for slot in range(3) if slot != i)
+        a, b = segment(left[i], left[j]), segment(left[i], left[k])
+        c, d = segment(right[i], right[j]), segment(right[i], right[k])
+        angles_and_ratios.append((angle_fact(a, b, c, d) if sign == 1 else angle_fact(a, b, d, c),
+                                  ratio_fact(a, b, c, d)))
+    if introductory:
+        if orientation not in premises:
+            return False
+        if rule in ("r62", "r63"):
+            return any(angle in premises and ratio in premises for angle, ratio in angles_and_ratios)
+        two_angles = sum(angle in premises for angle, _ in angles_and_ratios) >= 2
+        return two_angles and (kind == "similar" or bool(lengths.intersection(premises)))
+    if orientation not in orientations:
+        return False
+    if kind == "congruent" and conclusion in lengths | {triangle_fact("similar", left, right)}:
+        return True
+    ratios = {ratio_fact(a, b, c, d) for (a, c), (b, d) in combinations(sides, 2)}
+    return conclusion in ratios or any(conclusion == angle for angle, _ in angles_and_ratios)
 
 
 def same_arc_angle(names, relation):
@@ -176,6 +237,11 @@ def construction_facts(call):
             yield "midp", m, segment(a, b)
         case "on_bline", [x, a, b]:
             yield "length", *sorted((segment(a, x), segment(b, x))), Fraction(1)
+            yield angle_fact(segment(a, b), segment(a, x), segment(b, x), segment(a, b))
+        case "parallelogram", [x, a, b, c]:
+            for left, right in ((segment(a, b), segment(c, x)), (segment(a, x), segment(b, c))):
+                yield "length", *sorted((left, right)), Fraction(1)
+                yield angle_fact(left, right)
         case ("on_line" | "between_bound" | "between"), [x, a, b]:
             yield "coll", tuple(sorted((x, a, b)))
         case "lc_tangent", [x, a, center]:
@@ -261,7 +327,7 @@ def ratio_follows(premises, goal):
 
 
 def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=False,
-           auxiliary=None, noncollinear=()):
+           auxiliary=None, noncollinear=(), orientations=()):
     """Return checked numbered steps or the first limit of this replay language."""
 
     def pending(reason):
@@ -287,10 +353,15 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
         return tuple(sorted(names))
 
     def points(token, count):
+        return tuple(sorted(ordered_points(token, count)))
+
+    def ordered_points(token, count):
         names = PRINTED_POINT.findall(token)
         if "".join(names) != token or len(names) != count or len(set(names)) != count:
             raise ValueError("unrecognized geometric object")
-        return checked_names([point_names[n] for n in names])
+        translated = tuple(point_names[n] for n in names)
+        checked_names(translated)
+        return translated
 
     def proportion(left, right, value):
         if value <= 0:
@@ -300,6 +371,14 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
         return "length", left, right, value
 
     def fact(value):
+        if match := ORIENTATION.fullmatch(value):
+            return orientation_fact(*(ordered_points(token, 3) for token in match.groups()))
+        if match := TRIANGLE_RELATION.fullmatch(value):
+            left, op, right = match.groups()
+            return triangle_fact("similar" if op == "≅" else "congruent", ordered_points(left, 3), ordered_points(right, 3))
+        if " ≠ " in value:
+            a, b = (point_names[name] for name in value.split(" ≠ "))
+            return "different", checked_names((a, b))
         if " is the circumcenter of the circle ●" in value:
             name, vertices = value.split(" is the circumcenter of the circle ●")
             center, vertices = point_names[name], points(vertices, 3)
@@ -354,6 +433,8 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
             return False
         if rule == "r73":
             return circle_radii_follow(premises, conclusion)
+        if rule in TRIANGLE_RULES:
+            return triangle_rule_follows(rule, premises, conclusion, checked_orientations)
         if rule == "r54" and conclusion[0] == "midp" and len(premises) == 2:
             _, center, vertices = conclusion
             halves = sorted(tuple(sorted((center, vertex))) for vertex in vertices)
@@ -457,9 +538,15 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
         if not lines or lines[-1] != "End of proof." or len(lines) != expected_lines:
             return pending("The algebra appendix contains unrecognized text.")
         given_text, _, numerical_text = assumptions.partition("## Numerical checks")
+        checked_orientations = {orientation_fact(left, right, row["sign"])
+                                for row in orientations for left, right in (row["triangles"],)}
+        geometric_checks = {("ncoll", tuple(row["points"])) for row in noncollinear}
+        for row in noncollinear:
+            geometric_checks.update(("different", segment(*pair))
+                                    for pair in combinations(row.get("witness", row["points"]), 2))
         for text, prefix, established in (
             (given_text, "C", givens),
-            (numerical_text, "N", {("ncoll", tuple(row["points"])) for row in noncollinear}),
+            (numerical_text, "N", geometric_checks | checked_orientations),
         ):
             for line in text.strip().splitlines():
                 ref, statement = line.split(" : ", 1)
@@ -509,7 +596,7 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
                 step = {"rule": "AR:" + entry["kind"].lower(), "premises": ids}
             else:
                 rule = label.partition(" ")[0]
-                if ((rule in ("r51", "r29", "r07")) != (":" in statement)
+                if ((rule not in TRIANGLE_RULES and (rule in ("r51", "r29", "r07")) != (":" in statement))
                         or not follows(rule, [known[key] for key in ids], parsed)):
                     return pending("A proof step did not follow from its cited premise under the selected rules.")
                 step = {"rule": rule, **({"premise": ids[0]} if len(ids) == 1 else {"premises": ids})}

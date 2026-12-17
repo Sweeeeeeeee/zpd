@@ -83,7 +83,7 @@ def scores(outcomes, predictions, folds):
         concordance += rankdata(probability[mask])[y].sum() - positive * (positive + 1) / 2
         comparisons += positive * negative
     return {
-        "auc_within_fold_pooled": round(float(concordance / comparisons), 6),
+        "auc_within_fold_pooled": round(float(concordance / comparisons), 6) if comparisons else None,
         "brier": round(float(np.square(probability - outcomes).mean()), 6),
         "log_loss": round(float(-np.mean(np.where(outcomes, np.log(probability),
                                                   np.log1p(-probability)))), 6),

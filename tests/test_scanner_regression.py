@@ -470,3 +470,59 @@ def test_circumcenter_goal_needs_two_equalities_covering_three_radii():
     assert replay(problem, proof, [])["status"] == "verified"
     assert replay(problem, proof.replace("AO = BO, BO = CO", "AO = BO, AO = BO"), [])["status"] == "unchecked"
     assert goal_certificate(problem.replace("? circle o a b c", "? circle o a b a"))["status"] == "inapplicable"
+
+
+def test_triangle_congruence_replay_checks_orientation_and_a_corresponding_side():
+    from bench.scanner_replay import noncollinear_requests, orientation_requests
+
+    problem = ("a b c d = quadrangle a b c d; e = parallelogram e a b d; "
+               "f = on_pline f e b c, on_pline f a c d ? cong b c e f")
+    proof = """## Assumptions:
+[C0] : AE = BD
+[C1] : AE ∥ BD
+[C2] : AF ∥ CD
+[C3] : BC ∥ EF
+## Numerical checks
+[N0] : B ≠ C
+[N1] : A, E, F are not collinear
+[N2] : ▲AEF has the same orientation as ▲BCD
+# Goals
+BC = EF : Proved [3]
+# Proof:
+000. | AE ∥ BD [C1], AF ∥ CD [C2] =(AR Deduction)> ∠(AE,AF) = ∠(BD,CD) [0]
+001. | AF ∥ CD [C2], BC ∥ EF [C3] =(AR Deduction)> ∠(AF,EF) = ∠(CD,BC) [1]
+002. | AE = BD [C0], B ≠ C [N0], ∠(AE,AF) = ∠(BD,CD) [0], ∠(AF,EF) = ∠(CD,BC) [1], A, E, F are not collinear [N1], ▲AEF has the same orientation as ▲BCD [N2] =(r36 ASA Congruence of triangles (Direct))> ▲AEF ≡ ▲DBC [2]
+003. | ▲AEF ≡ ▲DBC [2] =(r77 Properties of congruent triangles (Direct))> BC = EF [3]
+# Appendix: AR deductions:
+000. | Angle Chasing to prove ∠(AE,AF) = ∠(BD,CD):
+| Premise AE ∥ BD gives a linear equation with coefficients {}
+| Premise AF ∥ CD gives a linear equation with coefficients {}
+We are left with a linear equation with coefficients {} that gives ∠(AE,AF) = ∠(BD,CD)
+001. | Angle Chasing to prove ∠(AF,EF) = ∠(CD,BC):
+| Premise AF ∥ CD gives a linear equation with coefficients {}
+| Premise BC ∥ EF gives a linear equation with coefficients {}
+We are left with a linear equation with coefficients {} that gives ∠(AF,EF) = ∠(CD,BC)
+End of proof."""
+
+    def checked(text):
+        certificate = goal_certificate(problem, noncollinear=noncollinear_requests(problem, text),
+                                       orientations=orientation_requests(problem, text))
+        assert certificate["status"] == "verified"
+        return replay(problem, text, ["r36", "r77"], angle_algebra=True,
+                      noncollinear=certificate["noncollinear"], orientations=certificate["orientations"])
+
+    assert checked(proof)["status"] == "verified"
+    assert checked(proof.replace("orientation as ▲BCD", "orientation as ▲BDC"))["status"] == "unchecked"
+    assert checked(proof.replace("AE = BD [C0], ", ""))["status"] == "unchecked"
+
+
+def test_native_circle_intersections_use_the_other_intersection():
+    both_circles = "a b c = triangle a b c; x = intersection_cc x a b c ? cong a x a c"
+    circle_and_line = "a b c = triangle a b c; x = intersection_lc x a b c ? coll c x a"
+    both_result = goal_certificate(both_circles)
+    assert both_result["status"] == "verified"
+    assert "distinct from c" in " ".join(both_result["assumptions"])
+    assert goal_certificate(circle_and_line)["status"] == "verified"
+    assert goal_certificate(both_circles.replace("cong a x a c", "cong a x b c"))["status"] == "unverified"
+    named_pair = "a b = segment a b; m = midpoint m a b; x = intersection_lc x a m b ? coll a b x"
+    assert goal_certificate(named_pair)["status"] == "inapplicable"

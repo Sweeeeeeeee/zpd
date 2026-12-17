@@ -57,10 +57,10 @@ def split_evidence(folder):
     return test, {**manifest, "unique_figures": {k: len(v) for k, v in figures.items()}, "figure_overlap": overlap}
 
 
-def prediction_evidence(test, metrics, compressed, data_hash):
+def prediction_evidence(test, metrics, compressed, data_hash, *, beam_width=4):
     rows = [json.loads(line) for line in gzip.decompress(compressed).splitlines()]
     if (metrics["data_sha256"] != data_hash or metrics["predictions_sha256"] != sha256(compressed)
-            or metrics["beam"] != 4 or metrics["max_new_tokens"] != 64
+            or metrics["beam"] != beam_width or metrics["max_new_tokens"] != 64
             or metrics["problems"] != len(test) or len(rows) != len(test)):
         raise ValueError("Held-out evidence differs from the frozen test or decoding setup")
     values = []
