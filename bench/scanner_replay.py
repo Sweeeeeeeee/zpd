@@ -8,6 +8,7 @@ from itertools import combinations, permutations
 from sympy import Matrix, factorint
 
 from bench.latvia.ar_audit import ANGLE, CONSTANT, angle_implication, parse_appendix
+from bench.latvia.construction import expand_intersection
 
 
 PRINTED_POINT = re.compile(r"[A-Z](?:_[a-z_]|[₀-₉])*")
@@ -97,6 +98,15 @@ def cyclic_union_follows(premises, conclusion):
     return any(set(conclusion[1]) <= group for group in components)
 
 
+def circle_radii_follow(premises, conclusion):
+    if conclusion[0] != "circle" or len(premises) != 2:
+        return False
+    _, center, vertices = conclusion
+    radii = {segment(center, name) for name in vertices}
+    edges = [set((item[1], item[2])) for item in premises if item[0] == "length" and item[3] == 1]
+    return len(edges) == 2 and all(len(edge) == 2 for edge in edges) and edges[0] | edges[1] == radii
+
+
 def parallel_lines(item):
     if item[0] == "angle" and item[2] == 0 and tuple(value for _, value in item[1]) == (1, -1):
         return tuple(line for line, _ in item[1])
@@ -150,15 +160,23 @@ def angle_follows(premises, goal):
 
 
 def construction_facts(call):
+    expanded = expand_intersection(call)
+    if len(expanded) == 2:
+        for expression in expanded:
+            yield from construction_facts(expression)
+        return
     op, *args = call
     match op, args:
         case "circle", [o, a, b, c]:
             yield "circle", o, tuple(sorted((a, b, c)))
+        case "circumcenter", [o, a, b, c]:
+            for left, right in ((a, b), (a, c), (b, c)):
+                yield "length", *sorted((segment(o, left), segment(o, right))), Fraction(1)
         case "midpoint", [m, a, b]:
             yield "midp", m, segment(a, b)
         case "on_bline", [x, a, b]:
             yield "length", *sorted((segment(a, x), segment(b, x))), Fraction(1)
-        case ("on_line" | "between_bound"), [x, a, b]:
+        case ("on_line" | "between_bound" | "between"), [x, a, b]:
             yield "coll", tuple(sorted((x, a, b)))
         case "lc_tangent", [x, a, center]:
             yield angle_fact(segment(a, x), segment(a, center), turn=Fraction(1, 2))
@@ -170,6 +188,22 @@ def construction_facts(call):
             yield "cyclic", tuple(sorted((x, a, b, c)))
         case "mirror", [x, a, o]:
             yield "length", *sorted((segment(o, a), segment(o, x))), Fraction(1)
+            yield "coll", tuple(sorted((a, o, x)))
+        case "eqdistance", [x, a, b, c]:
+            yield "length", *sorted((segment(x, a), segment(b, c))), Fraction(1)
+        case "shift", [x, a, b, c]:
+            yield "length", *sorted((segment(x, a), segment(b, c))), Fraction(1)
+            yield "length", *sorted((segment(x, b), segment(a, c))), Fraction(1)
+        case ("iso_triangle0" | "iso_triangle_vertex"), [a, b, c]:
+            yield "length", *sorted((segment(a, b), segment(a, c))), Fraction(1)
+        case "iso_triangle_vertex_angle", [a, b, c]:
+            yield angle_fact(segment(a, b), segment(b, c), segment(b, c), segment(a, c))
+        case "trapezoid", [a, b, c, d]:
+            yield angle_fact(segment(a, b), segment(c, d))
+        case "eq_quadrangle", [a, b, c, d]:
+            yield "length", *sorted((segment(d, a), segment(b, c))), Fraction(1)
+        case "eqdia_quadrangle", [a, b, c, d]:
+            yield "length", *sorted((segment(d, b), segment(a, c))), Fraction(1)
         case "reflect", [x, a, b, c]:
             yield "length", *sorted((segment(b, a), segment(b, x))), Fraction(1)
             yield "length", *sorted((segment(c, a), segment(c, x))), Fraction(1)
@@ -318,6 +352,8 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
             if ("ncoll", names) in premises:
                 return any(same_arc_angle(names, item) for item in premises if item[0] == "angle")
             return False
+        if rule == "r73":
+            return circle_radii_follow(premises, conclusion)
         if rule == "r54" and conclusion[0] == "midp" and len(premises) == 2:
             _, center, vertices = conclusion
             halves = sorted(tuple(sorted((center, vertex))) for vertex in vertices)
@@ -397,6 +433,9 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
             target = ("midp", args[0], tuple(sorted(args[1:])))
         elif op in ("coll", "cyclic"):
             target = (op, checked_names(args))
+        elif op == "circle":
+            checked_names(args)
+            target = ("circle", args[0], tuple(sorted(args[1:])))
         elif op in ("para", "perp"):
             a, b, c, d = args
             target = angle_fact(segment(a, b), segment(c, d), turn=Fraction(1, 2) if op == "perp" else Fraction(0))
@@ -452,8 +491,9 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
                     any(key not in known or known[key] != fact(text) for key, text in zip(ids, texts))):
                 return pending("A proof step cites a missing or different fact.")
             if label == "Direct consequence":
-                if not cyclic_union_follows([known[key] for key in ids], parsed):
-                    return pending("The earlier checked circles do not establish this cyclicity step.")
+                premises = [known[key] for key in ids]
+                if not cyclic_union_follows(premises, parsed) and not circle_radii_follow(premises, parsed):
+                    return pending("The earlier checked facts do not establish this direct consequence.")
                 step = {"rule": label, "premises": ids}
             elif label == "AR Deduction":
                 entry = algebra.pop(int(number), None)

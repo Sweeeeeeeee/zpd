@@ -47,18 +47,20 @@ def features(test):
     return np.asarray(rows, dtype=float), np.asarray(folds), np.asarray(figures)
 
 
-def fit(train_x, train_y, heldout_x):
+def fit(train_x, train_y, heldout_x, *, sample_weight=None):
     center = train_x.mean(axis=0)
     scale = train_x.std(axis=0)
     scale[scale == 0] = 1
     train = np.column_stack((np.ones(len(train_x)), (train_x - center) / scale))
     heldout = np.column_stack((np.ones(len(heldout_x)), (heldout_x - center) / scale))
-    n = len(train_y)
+    weight = np.ones(len(train_y)) if sample_weight is None else sample_weight
+    total_weight = weight.sum()
 
     def objective(weights):
         linear = train @ weights
-        risk = np.mean(np.logaddexp(0, linear) - train_y * linear) + RIDGE / 2 * np.sum(weights[1:]**2)
-        gradient = train.T @ (expit(linear) - train_y) / n
+        losses = np.logaddexp(0, linear) - train_y * linear
+        risk = np.dot(weight, losses) / total_weight + RIDGE / 2 * np.sum(weights[1:]**2)
+        gradient = train.T @ (weight * (expit(linear) - train_y)) / total_weight
         gradient[1:] += RIDGE * weights[1:]
         return risk, gradient
 

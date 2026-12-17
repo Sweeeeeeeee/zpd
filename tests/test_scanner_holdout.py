@@ -10,6 +10,15 @@ from bench.scanner_placements import (
 )
 
 
+def test_empty_placement_constraints_accept_finite_figures_with_arbitrary_names():
+    problem = "p q = segment p q; m = midpoint m p q ? cong m p m q"
+    review = {"placement_review": {"draft_sha256": sha256(problem.encode()).hexdigest(), "checks": []}}
+    figure = [["p", 0, 0], ["q", 2, 0], ["m", 1, 0]]
+    assert check_drawing(review, {"input": problem, "original_figure": figure}) == []
+    with pytest.raises(ValueError):
+        check_drawing(review, {"input": problem, "original_figure": [["p", float("inf"), 0]]})
+
+
 def test_endpoint_distances_distinguish_the_two_sides_of_a_line_segment():
     source = {"point": "x", "from": "a", "to": "b", "parameter": "1/3"}
     check_segment_divisions("x = rconst a b a x 3/1, rconst b a b x 3/2", [source])
@@ -206,3 +215,16 @@ def test_selected_source_figure_is_reused_when_adding_an_auxiliary():
     assert child.points[:-1] == picked.setup.points
     assert child.goals == picked.setup.goals
     assert str(child.points[-1].name) == "n" and nc_problem_is_valid(child)
+
+
+def test_reviewed_scanner_can_build_the_regional_disk_case_at_seed_31():
+    from bench.scanner_placements import check_drawing, placement_reviews
+    from newclid.jgex.problem_builder import JGEXProblemBuilder
+    from pipeline.tools import DDARTool, ProofState
+
+    case = placement_reviews("latvian")["latvia/regional/2000-01_51/grade12/p2"]
+    problem = case["revised_draft"]
+    engine = DDARTool(source_review=case["placement_review"], seed=31)
+    setup = engine._build_with_source_review(ProofState.from_text(problem), JGEXProblemBuilder(rng=31))
+    points = [[str(point.name), float(point.num.x), float(point.num.y)] for point in setup.points]
+    assert check_drawing(case, {"input": problem, "original_figure": points}) == []

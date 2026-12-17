@@ -184,6 +184,9 @@ def check_drawing(row, result):
     text = result.get("input")
     if not isinstance(text, str) or hashlib.sha256(text.encode()).hexdigest() != review["draft_sha256"]:
         raise ValueError("Skenera ievade atšķiras no pārskatītās skices.")
+    if not review["checks"]:
+        figure_points(result.get("original_figure"))
+        return []
     points = normalized_points(result.get("original_figure"))
     failed = []
     for expression, label in review["checks"]:

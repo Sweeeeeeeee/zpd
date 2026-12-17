@@ -1,12 +1,14 @@
 """Run paired scanner diagnostics on the frozen source-reviewed figures."""
 
 import argparse
+from collections import Counter
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+from statistics import median
 from time import perf_counter
 
 from bench.latvia.scan import ROOT, write_json
@@ -51,6 +53,35 @@ def measure(source, case, policy, options):
     return {**result, "process_elapsed_s": perf_counter() - started}
 
 
+def summarize(results, primary, arms):
+    report = {}
+    for cohort in ("latvian", "usamo", "combined"):
+        cases = [row for row in results if cohort == "combined" or row["cohort"] == cohort]
+        if not cases:
+            continue
+        group_map = {}
+        for name in ("latvian", "usamo") if cohort == "combined" else (cohort,):
+            group_map.update(json.loads((primary / "plan" / f"{name}-groups.json").read_text()))
+        recorded = {row["id"]: row["results"] for row in cases}
+        arms_summary = {}
+        for arm in arms:
+            values = [row["results"][arm] for row in cases]
+            verified = {ident for ident, outcomes in recorded.items() if outcomes[arm]["within_easy_limits"]}
+            arms_summary[arm] = {"statuses": dict(Counter(item["status"] for item in values)),
+                                 "verified_goals": sorted(verified),
+                                 "verified_groups": [ident for ident, goals in group_map.items()
+                                                     if goals and set(goals) <= verified],
+                                 "recovered_transcripts": sum(item.get("traceback_recovered", False) for item in values),
+                                 "candidate_search_started": sum(len(item["deduction_starts_s"]) > 1 for item in values),
+                                 "median_process_s": median(item["process_elapsed_s"] for item in values)}
+        left, right = arms
+        ratio = median(row["results"][right]["process_elapsed_s"] / row["results"][left]["process_elapsed_s"]
+                       for row in cases)
+        report[cohort] = {"groups_selected": len(group_map), "goals": len(cases),
+                          "arms": arms_summary, "median_paired_time_ratio": ratio}
+    return report
+
+
 def run(primary, output, mode, current, baseline=None):
     require_single_thread()
     affinity = sorted(os.sched_getaffinity(0))
@@ -84,7 +115,7 @@ def run(primary, output, mode, current, baseline=None):
                 pair[arm] = result
                 print(case["id"], arm, result["status"], round(result["process_elapsed_s"], 2), flush=True)
             results.append({**case, "results": pair})
-        write_json(output, {**settings, "cases": results})
+        write_json(output, {**settings, "cases": results, "summary": summarize(results, primary, arms)})
 
 
 def main():

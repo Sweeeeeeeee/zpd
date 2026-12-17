@@ -29,7 +29,7 @@ def pair(raw, visible):
     return np.column_stack((visible, one_beam(raw[0]))), np.asarray(outcomes, dtype=np.int64)
 
 
-def priority(training, development, folds, excluded=None):
+def priority(training, development, folds, excluded=None, *, weights=None):
     """Predict gain minus loss, holding out each figure fold and the evaluated seed."""
     probabilities = np.empty(len(folds))
     for fold in range(FOLDS):
@@ -37,8 +37,10 @@ def priority(training, development, folds, excluded=None):
         values = np.concatenate([data[~heldout] for seed, (data, _) in training.items() if seed != excluded])
         deltas = np.concatenate([(hit[~heldout, 1] - hit[~heldout, 0]) for seed, (_, hit) in training.items()
                                  if seed != excluded])
-        probabilities[heldout] = (fit(values, deltas > 0, development[heldout])
-                                  - fit(values, deltas < 0, development[heldout]))
+        count = len(training) - (excluded is not None)
+        sample_weight = np.tile(weights[~heldout], count) if weights is not None else None
+        probabilities[heldout] = (fit(values, deltas > 0, development[heldout], sample_weight=sample_weight)
+                                  - fit(values, deltas < 0, development[heldout], sample_weight=sample_weight))
     return probabilities
 
 
@@ -68,14 +70,14 @@ def summarize(plans, groups, masks):
     return result
 
 
-def compare(seeds, priorities, rows, folds, groups, masks):
+def compare(seeds, priorities, weighted, rows, folds, groups, masks):
     arbitrary = np.array([int.from_bytes(sha256(line.partition("<aux>")[0].encode()).digest()[:8], "big")
                           for line in rows], dtype=np.uint64)
     arbitrary = np.argsort(np.argsort(arbitrary, kind="stable"), kind="stable").astype(float)
     report = {}
     for percent in (10, 20, 40, 100):
         schemes = {"hash_order": {seed: arbitrary for seed in seeds},
-                   "learned_priority": priorities}
+                   "learned_priority": priorities, "weighted_toward_multi_point": weighted}
         for name, ranking in schemes.items():
             report[f"{percent}%/{name}"] = summarize(
                 {seed: (hits, selected(ranking[seed], folds, percent)) for seed, (_, hits) in seeds.items()}, groups, masks)
@@ -87,6 +89,7 @@ def audit(evidence, kaggle_archive, split_path):
     visible, folds, _ = features(test)
     visible = visible[:, :len(VISIBLE)]
     groups, _, masks = strata(test)
+    weights = np.where(masks["multiple"], 4.0, 1.0)
     seeds, arms = STUDIES["activation"]
     windows, digests = {}, {}
     for seed in seeds:
@@ -99,8 +102,10 @@ def audit(evidence, kaggle_archive, split_path):
         digests[seed] = [row[1]["checkpoint_sha256"] for row in loaded]
         windows[seed] = pair(raw, visible)
     priorities = {seed: priority(windows, data, folds, seed) for seed, (data, _) in windows.items()}
+    weighted = {seed: priority(windows, data, folds, seed, weights=weights) for seed, (data, _) in windows.items()}
     result = {"test_sha256": split["sha256"]["test"], "windows_checkpoints": digests,
-              "windows": compare(windows, priorities, test, folds, groups, masks)}
+              "reference_training_weights": {"one": 1, "multiple": 4},
+              "windows": compare(windows, priorities, weighted, test, folds, groups, masks)}
 
     test_hash = split["sha256"]["test"]
     archives = {2: pair([(ARCHIVE / profile / PREDICTIONS).read_bytes() for profile in PROFILES], visible)}
@@ -113,8 +118,9 @@ def audit(evidence, kaggle_archive, split_path):
     with ZipFile(kaggle_archive) as bundle:
         archives[11] = pair([bundle.read(f"{profile}/{PREDICTIONS}") for profile in PROFILES], visible)
     priorities = {seed: priority(windows, data, folds) for seed, (data, _) in archives.items()}
+    weighted = {seed: priority(windows, data, folds, weights=weights) for seed, (data, _) in archives.items()}
     result.update(kaggle_checkpoints={f"{name}-s{seed}": digest for (seed, name), digest in old.items()},
-                  kaggle=compare(archives, priorities, test, folds, groups, masks))
+                  kaggle=compare(archives, priorities, weighted, test, folds, groups, masks))
     return result
 
 

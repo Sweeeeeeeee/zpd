@@ -1,0 +1,3426 @@
+{
+  "dataset": "https://github.com/fieldsmodelorg/JGEXDiv/blob/main/data/dataset",
+  "dataset_blob": "bff92fba693052814c35aafb52bb2e4e7539f162",
+  "source_sha256": {
+    "bench/scanner_jgexdiv.py": "ee5d5c8a5d71978edc981fe0558147f69a8248c02e48a70bd17537703fc82c43",
+    "bench/scanner_solver.py": "18bd416012cafc9a3ebc09eed01764a5fe1b14a5a329b2524daf6b46d03bcc7a",
+    "bench/scanner_replay.py": "b8e3ce4cb2a7e4c4153f7784387592bea89d26aa9b8c80aa907bf9a77a74dc53",
+    "bench/scanner_certificate.py": "c2ed1765059d0b78975b9266906c3857d17fe210052517040e6bdc2239d4b34e",
+    "bench/scanner_auxiliary.py": "6477063ce0c2d04d205484f744ff17be3846f912398b4f6cd1c404e8ceb8617b",
+    "bench/latvia/construction.py": "71bb7007034feb33b301c6ad20598eb9d10b18719885f094e222945cd8486eda",
+    "bench/latvia/exact_coordinates.py": "43fe72c07255ee8e5a513bf9f83349c54d36200832a7518a543b6fd25c51cfa7",
+    "pipeline/solve.py": "b959ed35ba2e1ecb104fcfb66d590ad0c8f61416ef5a870a73067dece1382ce5",
+    "pipeline/search.py": "a96ef9a51179207313e7e112dbe968fdefa1be3a23ec7145baa61d9df498d96f",
+    "pipeline/tools.py": "5048588411044ea4d4fad72a75f05927eb1d484cf7e68e270702e328fe631b53",
+    "ddar/engine.py": "853e4b1c5c9896d4b40a8e6ba67925f8ae015291b3b88c2852e5903befd92e82",
+    "ddar/runner.py": "b026fd12ff5e8915c3d84ca6cb1080e8222210a6cad92007b81d33f491f0fabf"
+  },
+  "budget": {
+    "time_s": 15,
+    "memory_mb": 1024,
+    "cpu_s": 25,
+    "load_s": 15
+  },
+  "one_point_slices": {
+    "initial_deduction_slice_s": 5,
+    "candidate_deduction_slice_s": 3
+  },
+  "logical_cpu": 2,
+  "summary": {
+    "eligible_rows": 83,
+    "same_figure_rows": 83,
+    "excluded_rows": 57,
+    "upstream_reported_runnable": 128,
+    "helper_stripped_rows": 13,
+    "policies": {
+      "deduction": {
+        "outcomes": {
+          "resource_limit": 36,
+          "goal_without_transcript": 5,
+          "saturated": 5,
+          "transcript": 37
+        },
+        "verified_rows": 7,
+        "verified_problems": 7,
+        "verified_rows_using_auxiliary": 0
+      },
+      "one_point": {
+        "outcomes": {
+          "resource_limit": 39,
+          "goal_without_transcript": 5,
+          "transcript": 39
+        },
+        "verified_rows": 7,
+        "verified_problems": 7,
+        "verified_rows_using_auxiliary": 0
+      }
+    },
+    "paired_matching_figures": {
+      "00": 76,
+      "11": 7
+    }
+  },
+  "records": [
+    {
+      "row": 1,
+      "id": 1,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": true,
+      "input_sha256": "973ba7de17fc4133f13388d6004ee344e060b4221a981a88e00736ecea07c265",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "05a6d3df34f710d6e31e2bfbe2be504a51e6832802467f698c9d7b2c76d59f00",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.227,
+          "cpu_s": 16.1,
+          "place_and_load_s": 1.136,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "05a6d3df34f710d6e31e2bfbe2be504a51e6832802467f698c9d7b2c76d59f00",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.13,
+          "cpu_s": 15.99,
+          "place_and_load_s": 1.043,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 2,
+      "id": 2,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "input_sha256": "b98f11bf6baf24185d040f33a6c06e0ae7305395a66c465e3c04b8611a9651ed",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "6b48a301142560f4bff8586920c8b7dfcfcce47ba906e2151e98f24873f45982",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.183,
+          "cpu_s": 16.05,
+          "place_and_load_s": 1.093,
+          "deductions_started": 4
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "6b48a301142560f4bff8586920c8b7dfcfcce47ba906e2151e98f24873f45982",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.025,
+          "cpu_s": 15.89,
+          "place_and_load_s": 0.965,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 3,
+      "id": 2,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "input_sha256": "2b87d12b2f8d385e031715092e4eacd293a6c0f7e1c4b57a59591c752d114572",
+      "measurements": {
+        "deduction": {
+          "status": "goal_without_transcript",
+          "reason": "DD-AR reached the goal. Extraction stopped (circular proof dependencies).",
+          "figure_sha256": "6b48a301142560f4bff8586920c8b7dfcfcce47ba906e2151e98f24873f45982",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 5.096,
+          "cpu_s": 5.05,
+          "place_and_load_s": 0.912,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "goal_without_transcript",
+          "reason": "DD-AR reached the goal. Extraction stopped (time limit (15s)).",
+          "figure_sha256": "6b48a301142560f4bff8586920c8b7dfcfcce47ba906e2151e98f24873f45982",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.048,
+          "cpu_s": 15.9,
+          "place_and_load_s": 0.972,
+          "deductions_started": 4
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 4,
+      "id": 3,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": true,
+      "input_sha256": "f4394fef58bc16ed4af16016457996c57429defbbccb046ca003ed8a371789ca",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "c9c42199e75d8541d68352f573d025220db782ff6c508e7659c08f2d0d78a022",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.97,
+          "cpu_s": 15.84,
+          "place_and_load_s": 0.911,
+          "deductions_started": 4
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "c9c42199e75d8541d68352f573d025220db782ff6c508e7659c08f2d0d78a022",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.026,
+          "cpu_s": 15.9,
+          "place_and_load_s": 0.93,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 5,
+      "id": 4,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "2809d7859b03926b53117835c91058baaa4289a0565d820c45b06232c0326997",
+      "measurements": {
+        "deduction": {
+          "status": "saturated",
+          "reason": "Deduction saturated on the original construction.",
+          "figure_sha256": "2816266d04801616f68247f999aeba0f0afc151659306aa9cce7392487d287d2",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 4.391,
+          "cpu_s": 4.32,
+          "place_and_load_s": 0.933,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "2816266d04801616f68247f999aeba0f0afc151659306aa9cce7392487d287d2",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.032,
+          "cpu_s": 15.9,
+          "place_and_load_s": 0.932,
+          "deductions_started": 5
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 6,
+      "id": 5,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "c3465611c716aff397b3c4b543c3249411f1f68d4a2b7ad5f66eabba8ffeb728",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "f644112169a6ae1126a8e316a98e3bb45997581d5cbd5a65335647bffdfee85b",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.991,
+          "cpu_s": 15.85,
+          "place_and_load_s": 0.937,
+          "deductions_started": 2
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "f644112169a6ae1126a8e316a98e3bb45997581d5cbd5a65335647bffdfee85b",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.279,
+          "cpu_s": 16.14,
+          "place_and_load_s": 1.186,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 7,
+      "id": 6,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "ad5552090c1f0fd16186e718cda4a31d2ca24199398736d5b633e0333b3d01cd",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "ab0b1833c391209e339e74e7522c6cac717216e1d06613070ac19a26bfdf041d",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.04,
+          "cpu_s": 15.89,
+          "place_and_load_s": 0.982,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "ab0b1833c391209e339e74e7522c6cac717216e1d06613070ac19a26bfdf041d",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.44,
+          "cpu_s": 16.29,
+          "place_and_load_s": 1.372,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 8,
+      "id": 7,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "0e6c8864d9827f1eb35ef93ed4dc1764e2bd4daa0be53017aa95b15b3d159c5e",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "99cf2a5547c2259c84c185710e71475a883b86db66055ad206fea8705b24cafb",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.227,
+          "cpu_s": 16.09,
+          "place_and_load_s": 1.13,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "99cf2a5547c2259c84c185710e71475a883b86db66055ad206fea8705b24cafb",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.976,
+          "cpu_s": 15.85,
+          "place_and_load_s": 0.914,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 9,
+      "id": 8,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": true,
+      "input_sha256": "d399facfc26e9f74ad31e193b1f4ff0dff055583db65f16b20c53884996ad068",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "6597c96391256e4edb6a1844c048b4ef14fa2ab9b9a3a21af6cadf2ddb334cf1",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.024,
+          "cpu_s": 15.9,
+          "place_and_load_s": 0.966,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "6597c96391256e4edb6a1844c048b4ef14fa2ab9b9a3a21af6cadf2ddb334cf1",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.028,
+          "cpu_s": 15.9,
+          "place_and_load_s": 0.931,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 10,
+      "id": 8,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": true,
+      "excluded": "Mērķim «cyclic» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 11,
+      "id": 9,
+      "upstream_runnable": false,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "JGEX pierakstā izmanto punktu nosaukumus, konstrukcijas, skaitļus un vienu mērķi."
+    },
+    {
+      "row": 12,
+      "id": 10,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": true,
+      "input_sha256": "73b6c7ef6ec60db12a7d6bf3ba21e1d87ec42b0eb3ca2485d7ac0fbdcbb91aa8",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "2f3be66408da79bafc7448132bf64cbe7a73706f3be9501411c8102065fb17e9",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.027,
+          "cpu_s": 15.9,
+          "place_and_load_s": 0.939,
+          "deductions_started": 3
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "2f3be66408da79bafc7448132bf64cbe7a73706f3be9501411c8102065fb17e9",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.084,
+          "cpu_s": 15.95,
+          "place_and_load_s": 1.014,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 13,
+      "id": 11,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": true,
+      "input_sha256": "d1337fcb9d963e84e427eef7df4dd96f4732cd9895c9636ee00600b3427d04d0",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "662f2fb246e5eb95adc31bcc0ca022dc2362b64a250f9343a594c5979bccdfc7",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.815,
+          "cpu_s": 16.63,
+          "place_and_load_s": 1.731,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "662f2fb246e5eb95adc31bcc0ca022dc2362b64a250f9343a594c5979bccdfc7",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.381,
+          "cpu_s": 16.24,
+          "place_and_load_s": 1.296,
+          "deductions_started": 3
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 14,
+      "id": 12,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "8bcb5dbf50a282e53f5c75f39b4e0f08946b09414d5ce745ed79a88561f6933e",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "a984b5b583b55e846efff294c8423aad31deabceef2b137cec083a52d5b2ac42",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.185,
+          "cpu_s": 16.04,
+          "place_and_load_s": 1.104,
+          "deductions_started": 3
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "a984b5b583b55e846efff294c8423aad31deabceef2b137cec083a52d5b2ac42",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.233,
+          "cpu_s": 16.09,
+          "place_and_load_s": 1.174,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 15,
+      "id": 13,
+      "upstream_runnable": false,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "854985ebb00da2c12f515ad1f778aa5e2c8b0ae843b306127cbc37c7300ba67e",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "2310e3732f57cf6257ece32c5d6d30fadf9d48d523277e1790a64db9b4e29c72",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.186,
+          "cpu_s": 16.05,
+          "place_and_load_s": 1.101,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "2310e3732f57cf6257ece32c5d6d30fadf9d48d523277e1790a64db9b4e29c72",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.392,
+          "cpu_s": 14.84,
+          "place_and_load_s": 1.322,
+          "deductions_started": 4
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 16,
+      "id": 14,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "ecd5f1ba0dcb28a4bc3878c3fe49eedac22fc58a6e8ea90f545d1057c0097e12",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "52914f743a9c8695c94a4e6f17bfe7fc50aa236f506acf21c1df0ea476ef3d18",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 17.97,
+          "cpu_s": 13.72,
+          "place_and_load_s": 2.898,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "52914f743a9c8695c94a4e6f17bfe7fc50aa236f506acf21c1df0ea476ef3d18",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 19.478,
+          "cpu_s": 12.23,
+          "place_and_load_s": 4.401,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 17,
+      "id": 15,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": true,
+      "input_sha256": "c08068f7aa6a58bb537de0aab3c7bd60af118b855cde9c72d04e8942242b28b9",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "4a350fa1eb866baff82bad22caff58c1904f09180b534d3ea59fa1af5be89240",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 18.327,
+          "cpu_s": 12.94,
+          "place_and_load_s": 3.203,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "4a350fa1eb866baff82bad22caff58c1904f09180b534d3ea59fa1af5be89240",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 19.454,
+          "cpu_s": 13.16,
+          "place_and_load_s": 4.368,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 18,
+      "id": 16,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "fa8bd0044dd855184df6c59158349b199d99551ba80bf69dbe383905dd229629",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "9c4f882f9aa9c4ae804b02bc3f3a97e300eaefd8450e04137bce61f7d797e897",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 17.229,
+          "cpu_s": 15.15,
+          "place_and_load_s": 2.143,
+          "deductions_started": 2
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "9c4f882f9aa9c4ae804b02bc3f3a97e300eaefd8450e04137bce61f7d797e897",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 17.313,
+          "cpu_s": 13.63,
+          "place_and_load_s": 2.261,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 19,
+      "id": 17,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "b286e6144ffbbfc6c2ba7f22086245b79834a8832ae82864b016b31a3ee29333",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "066ceb4c157c221870443d2566cd761e922b4d165a23f00b2796dd87b9b7c8c0",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.126,
+          "cpu_s": 16.0,
+          "place_and_load_s": 1.054,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "066ceb4c157c221870443d2566cd761e922b4d165a23f00b2796dd87b9b7c8c0",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.176,
+          "cpu_s": 16.05,
+          "place_and_load_s": 1.116,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 20,
+      "id": 18,
+      "upstream_runnable": false,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "input_sha256": "d0684764f6bd9ff20210c63e375c144889b4210827878571ee2faed8f42c1ad4",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "9f2ed4419ec82807c0609cb780e225762f6074215d5676e5eaaea447a361c5d2",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.129,
+          "cpu_s": 15.99,
+          "place_and_load_s": 1.072,
+          "deductions_started": 2
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "9f2ed4419ec82807c0609cb780e225762f6074215d5676e5eaaea447a361c5d2",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.429,
+          "cpu_s": 16.29,
+          "place_and_load_s": 1.366,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 21,
+      "id": 19,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "62acc165b9a2233311decde35b947b2fc60e549840e452e3d23fc5a2e54a304d",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "a6c4e97434894a60f264ba6faba71643aa44e154fc781569c91045e8d78889d2",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.126,
+          "cpu_s": 16.0,
+          "place_and_load_s": 1.029,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "a6c4e97434894a60f264ba6faba71643aa44e154fc781569c91045e8d78889d2",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.22,
+          "cpu_s": 16.09,
+          "place_and_load_s": 1.158,
+          "deductions_started": 3
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 22,
+      "id": 20,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "input_sha256": "049948f49995a4941aa50ef1602c99993abf3f834be38dc9c32f797b494a474e",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "01ba7d1645c4a45b093c0a9283d6bdc15e82f8d8acad01f945ee47c0c31c6c0a",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.282,
+          "cpu_s": 16.14,
+          "place_and_load_s": 1.23,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "01ba7d1645c4a45b093c0a9283d6bdc15e82f8d8acad01f945ee47c0c31c6c0a",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.177,
+          "cpu_s": 16.04,
+          "place_and_load_s": 1.12,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 23,
+      "id": 21,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "0e2bf678706acfd135cd0e97d7d30e0b182a0e0ba21c670ac8c3794aa6d13c79",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "0c914159505298454d1baea562763390f76ba8830dc744fc7383637ec1ddd9ff",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.072,
+          "cpu_s": 15.95,
+          "place_and_load_s": 0.98,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "0c914159505298454d1baea562763390f76ba8830dc744fc7383637ec1ddd9ff",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.024,
+          "cpu_s": 15.9,
+          "place_and_load_s": 0.971,
+          "deductions_started": 4
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 24,
+      "id": 22,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": true,
+      "input_sha256": "6629c0a8666e268793d523d48e29db4f17d4c1e7b080a12681e41116133a709e",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "ac0797735567e6d4cf53d633f524f90546ae0c1908a5b56f0d37131c95a70053",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.972,
+          "cpu_s": 15.85,
+          "place_and_load_s": 0.914,
+          "deductions_started": 4
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "ac0797735567e6d4cf53d633f524f90546ae0c1908a5b56f0d37131c95a70053",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.025,
+          "cpu_s": 15.89,
+          "place_and_load_s": 0.953,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 25,
+      "id": 23,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": true,
+      "input_sha256": "8a1093bd9762c931e028f55e963962c44055f059b85a848b27ebf31bf04cabb9",
+      "measurements": {
+        "deduction": {
+          "status": "saturated",
+          "reason": "Deduction saturated on the original construction.",
+          "figure_sha256": "f85015df495f1597f24d9564b229346b1e007361aec76c0830a6291a9f3c1aba",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 10.783,
+          "cpu_s": 10.72,
+          "place_and_load_s": 1.029,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "f85015df495f1597f24d9564b229346b1e007361aec76c0830a6291a9f3c1aba",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.973,
+          "cpu_s": 15.85,
+          "place_and_load_s": 0.917,
+          "deductions_started": 3
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 26,
+      "id": 24,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": true,
+      "input_sha256": "fb45dfa20e40aaa3bce294f8066a7bef853b080d549b04ab945d33615355ed2d",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "c6955e327b52665c62cf54883ca53d7da61c534e70fdf3db34e0f34e9bce0202",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.079,
+          "cpu_s": 15.95,
+          "place_and_load_s": 1.0,
+          "deductions_started": 3
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "c6955e327b52665c62cf54883ca53d7da61c534e70fdf3db34e0f34e9bce0202",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.02,
+          "cpu_s": 15.89,
+          "place_and_load_s": 0.962,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 27,
+      "id": 25,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": true,
+      "input_sha256": "a4f320e1156399b00bb23c1c16297275df4ce4160108f162a5f5c6a8ee4f324a",
+      "measurements": {
+        "deduction": {
+          "status": "saturated",
+          "reason": "Deduction saturated on the original construction.",
+          "figure_sha256": "5e532ff47250577151b74a10ced34515ab57d95817261158b0fb3886e2c41423",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 3.48,
+          "cpu_s": 3.44,
+          "place_and_load_s": 0.917,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "5e532ff47250577151b74a10ced34515ab57d95817261158b0fb3886e2c41423",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.123,
+          "cpu_s": 16.0,
+          "place_and_load_s": 1.06,
+          "deductions_started": 5
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 28,
+      "id": 26,
+      "upstream_runnable": false,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "876e73594bb7574f208805c7ce0add36aa656f70b18ccc28ba74be393f6aa4e7",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "b328199e97f40c9b2d34247e14bb416a8596f6c585b00a09b3e7ed152fb240be",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.024,
+          "cpu_s": 15.9,
+          "place_and_load_s": 0.959,
+          "deductions_started": 2
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "b328199e97f40c9b2d34247e14bb416a8596f6c585b00a09b3e7ed152fb240be",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.972,
+          "cpu_s": 15.85,
+          "place_and_load_s": 0.917,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 29,
+      "id": 27,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "485d99d6aefb9c74c432411bddaec20efcdce4782ded58e16da6ed0f297a5d52",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "cdbc049107ae6f8bff336914ee69b4a666b5a6c5291ac537ca6df7c440a26d29",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.071,
+          "cpu_s": 15.95,
+          "place_and_load_s": 0.983,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "cdbc049107ae6f8bff336914ee69b4a666b5a6c5291ac537ca6df7c440a26d29",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.021,
+          "cpu_s": 15.9,
+          "place_and_load_s": 0.949,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 30,
+      "id": 28,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": true,
+      "excluded": "Mērķim «perp» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 31,
+      "id": 29,
+      "upstream_runnable": false,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "972936fda1fce6b93027b6afe89bcdb59b73b5e6c9527a6fb248d58b6b93d93e",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "106a411210ce3b306d44972e8b67c538a7a660bb30e9912bf3d4740b60390835",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.021,
+          "cpu_s": 15.9,
+          "place_and_load_s": 0.952,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "106a411210ce3b306d44972e8b67c538a7a660bb30e9912bf3d4740b60390835",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.181,
+          "cpu_s": 16.05,
+          "place_and_load_s": 1.114,
+          "deductions_started": 5
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 32,
+      "id": 30,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "e2867f676bb5d554df8078a9318214ac63a2ff88482a249a1c785195fe449a30",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "eef2152d359d22aff67cf74a3835405a61431cb1f378ef19a642e285bbe18416",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.97,
+          "cpu_s": 15.85,
+          "place_and_load_s": 0.909,
+          "deductions_started": 3
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "eef2152d359d22aff67cf74a3835405a61431cb1f378ef19a642e285bbe18416",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.069,
+          "cpu_s": 15.95,
+          "place_and_load_s": 0.988,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 33,
+      "id": 31,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "input_sha256": "9e3001ff30528e9e87b824d3dbd5da8ac188b43dd90094522718540961587702",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "337496f75437a7bb0f971828514c3dd7f44f649effe773f56d743e9f951f6df9",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 70.304,
+          "cpu_s": 11.63,
+          "place_and_load_s": 0.903,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "337496f75437a7bb0f971828514c3dd7f44f649effe773f56d743e9f951f6df9",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.129,
+          "cpu_s": 15.95,
+          "place_and_load_s": 1.041,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 34,
+      "id": 32,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": true,
+      "excluded": "Mērķim «cong» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 35,
+      "id": 33,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "485d99d6aefb9c74c432411bddaec20efcdce4782ded58e16da6ed0f297a5d52",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "cdbc049107ae6f8bff336914ee69b4a666b5a6c5291ac537ca6df7c440a26d29",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.97,
+          "cpu_s": 15.84,
+          "place_and_load_s": 0.909,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "cdbc049107ae6f8bff336914ee69b4a666b5a6c5291ac537ca6df7c440a26d29",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.97,
+          "cpu_s": 15.85,
+          "place_and_load_s": 0.91,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 36,
+      "id": 34,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "9f35b815c042cbc52807c69141f07a51b36e7e168904e7f0649d01cba4acff7b",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "7ae34380e3f4101b1bf8639102e6b48c8f96db74c53d20f205aa4ba052cab553",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.085,
+          "cpu_s": 15.95,
+          "place_and_load_s": 0.993,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "7ae34380e3f4101b1bf8639102e6b48c8f96db74c53d20f205aa4ba052cab553",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.97,
+          "cpu_s": 15.85,
+          "place_and_load_s": 0.916,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 37,
+      "id": 35,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "62822bf81920760eee0db36f54b96b3d95ce0c8183e41b5e56b3eb198b019aaa",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "caa6701fd5d267c269fedc4fcee59d0d734e0badb0a2bed563e6d2fe37f36e9d",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.119,
+          "cpu_s": 16.0,
+          "place_and_load_s": 1.05,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "caa6701fd5d267c269fedc4fcee59d0d734e0badb0a2bed563e6d2fe37f36e9d",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.014,
+          "cpu_s": 15.9,
+          "place_and_load_s": 0.934,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 38,
+      "id": 36,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "f4394fef58bc16ed4af16016457996c57429defbbccb046ca003ed8a371789ca",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "c9c42199e75d8541d68352f573d025220db782ff6c508e7659c08f2d0d78a022",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.972,
+          "cpu_s": 15.85,
+          "place_and_load_s": 0.92,
+          "deductions_started": 4
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "c9c42199e75d8541d68352f573d025220db782ff6c508e7659c08f2d0d78a022",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.972,
+          "cpu_s": 15.85,
+          "place_and_load_s": 0.92,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 39,
+      "id": 37,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "cd9c5dd6d14e4b799caa09c4a6b33daa30924dc90583ce46ec3bc82eed89d33e",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "c2465d6d4395dc3890d98da4cb5523e5583ec42869b84d354e6680c140009b35",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.124,
+          "cpu_s": 15.99,
+          "place_and_load_s": 1.055,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "c2465d6d4395dc3890d98da4cb5523e5583ec42869b84d354e6680c140009b35",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.981,
+          "cpu_s": 15.85,
+          "place_and_load_s": 0.927,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 40,
+      "id": 38,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "input_sha256": "47a90590df23c280adacef95cfdb19676f8f90971bcfecbb224735e2d0c2e41d",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "f64682f527eb9a2ff0a711d105f37a9d2ac742203cb02f7516bb882efeead51f",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.251,
+          "cpu_s": 13.93,
+          "place_and_load_s": 1.194,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "f64682f527eb9a2ff0a711d105f37a9d2ac742203cb02f7516bb882efeead51f",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 18.856,
+          "cpu_s": 14.23,
+          "place_and_load_s": 3.795,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 41,
+      "id": 38,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "input_sha256": "fcb2ff66e0055f7299dabd28eda5d37124a1db948ce5079b016b6d7a8aa53945",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "f64682f527eb9a2ff0a711d105f37a9d2ac742203cb02f7516bb882efeead51f",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 19.987,
+          "cpu_s": 12.93,
+          "place_and_load_s": 4.906,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "f64682f527eb9a2ff0a711d105f37a9d2ac742203cb02f7516bb882efeead51f",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 17.138,
+          "cpu_s": 13.13,
+          "place_and_load_s": 2.023,
+          "deductions_started": 2
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 42,
+      "id": 39,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "ce58ae506124fb1defb983337ae83218d36bd6f71702d354b2ea149cf9a847af",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "f77fccde7ceeebb133a2ccf2685dbf94d609df44821b7dbd329fad5c58998a71",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 18.783,
+          "cpu_s": 15.9,
+          "place_and_load_s": 3.682,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "f77fccde7ceeebb133a2ccf2685dbf94d609df44821b7dbd329fad5c58998a71",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 17.206,
+          "cpu_s": 16.75,
+          "place_and_load_s": 2.11,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 43,
+      "id": 40,
+      "upstream_runnable": false,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 44,
+      "id": 41,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "38147d1d03637f731a4a1d47882e34332e92ba1d9a20d5f60aec61549142f8b5",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "9e79e072ca3bbf33e34c4f9c7a507d8d415d4afb67bcf544698bc30c175960d1",
+          "verified_in_budget": true,
+          "proof_sha256": "faa44d5633b3fe1b4d2140c2909b1f98dd52aaeb78251068d83bce821dcf005b",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.264,
+          "cpu_s": 1.21,
+          "place_and_load_s": 0.968,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "9e79e072ca3bbf33e34c4f9c7a507d8d415d4afb67bcf544698bc30c175960d1",
+          "verified_in_budget": true,
+          "proof_sha256": "faa44d5633b3fe1b4d2140c2909b1f98dd52aaeb78251068d83bce821dcf005b",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.163,
+          "cpu_s": 1.12,
+          "place_and_load_s": 0.917,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 45,
+      "id": 42,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "9494b6e3cb7fc2ce0403d83c92392548101e60cc628babd2c8eeabb0226ebd18",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "93d56377c1c2e144e595c4bae7cbfa11229325e048b74cd9c6e85e085fd877f0",
+          "verified_in_budget": false,
+          "proof_sha256": "baf54eb683cdf64a8902b3e8458d0a0660529f0c66dc92a2307a1eb0bd3c6eab",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.163,
+          "cpu_s": 1.13,
+          "place_and_load_s": 0.921,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "93d56377c1c2e144e595c4bae7cbfa11229325e048b74cd9c6e85e085fd877f0",
+          "verified_in_budget": false,
+          "proof_sha256": "baf54eb683cdf64a8902b3e8458d0a0660529f0c66dc92a2307a1eb0bd3c6eab",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.162,
+          "cpu_s": 1.12,
+          "place_and_load_s": 0.908,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 46,
+      "id": 43,
+      "upstream_runnable": false,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 47,
+      "id": 44,
+      "upstream_runnable": false,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 48,
+      "id": 45,
+      "upstream_runnable": false,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 49,
+      "id": 46,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "8454e91713b7059fadccf283d6b799d3b8f7fbf2502818b24d22851d0e14dcc8",
+      "measurements": {
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "afba0cb27591d1a8684abdce3118f2f3d21dcff8749f570491a9c9fd56eed5e3",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.024,
+          "cpu_s": 15.89,
+          "place_and_load_s": 0.957,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "afba0cb27591d1a8684abdce3118f2f3d21dcff8749f570491a9c9fd56eed5e3",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.975,
+          "cpu_s": 15.84,
+          "place_and_load_s": 0.915,
+          "deductions_started": 4
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 50,
+      "id": 47,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 51,
+      "id": 48,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 52,
+      "id": 49,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 53,
+      "id": 50,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 54,
+      "id": 51,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "5385aa75ef48abc77172f440167135e3452f5627702529c568bbfcdf891bf16d",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "af123be9976f36eec162f3542b3be3869895cf09416a3d70c2461e1e9fd9b853",
+          "verified_in_budget": false,
+          "proof_sha256": "69f6c24203e57e9c52b0a7a146f181da380feef04a3103b44db6ff457ef25e88",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.517,
+          "cpu_s": 1.48,
+          "place_and_load_s": 1.092,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "af123be9976f36eec162f3542b3be3869895cf09416a3d70c2461e1e9fd9b853",
+          "verified_in_budget": false,
+          "proof_sha256": "69f6c24203e57e9c52b0a7a146f181da380feef04a3103b44db6ff457ef25e88",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.315,
+          "cpu_s": 1.28,
+          "place_and_load_s": 0.955,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 55,
+      "id": 52,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "d5833d0f62af5c9f9a602da83f9f92ad752fb1b783adfe03fcd5d60456d481d7",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "d740c0b89555b776f724c3cc2b2b890990256f623bb4ca2a58165226b5a1444c",
+          "verified_in_budget": false,
+          "proof_sha256": "c47fc31e0978c0dbda6753c5d7d9ed7430300d304c3e9378a0c81cd65a2ba36c",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.213,
+          "cpu_s": 1.19,
+          "place_and_load_s": 0.909,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "d740c0b89555b776f724c3cc2b2b890990256f623bb4ca2a58165226b5a1444c",
+          "verified_in_budget": false,
+          "proof_sha256": "c47fc31e0978c0dbda6753c5d7d9ed7430300d304c3e9378a0c81cd65a2ba36c",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.264,
+          "cpu_s": 1.24,
+          "place_and_load_s": 0.952,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 56,
+      "id": 53,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "ebd72b081d3b4da8da6777ade5ffbfd706cf99dc777bb7f0dd40f7780d2e7b85",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "1b5a19104b1ce3b8edb4b295753d70791bccbb557f47a30cd8b4f8002e0492f1",
+          "verified_in_budget": false,
+          "proof_sha256": "0d13d775ab42f7fd2930d42b6e6a2c4d41a1f0bffb7b883a72ab8e69872f239f",
+          "proof_uses_auxiliary": null,
+          "wall_s": 4.488,
+          "cpu_s": 4.44,
+          "place_and_load_s": 0.981,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "1b5a19104b1ce3b8edb4b295753d70791bccbb557f47a30cd8b4f8002e0492f1",
+          "verified_in_budget": false,
+          "proof_sha256": "0d13d775ab42f7fd2930d42b6e6a2c4d41a1f0bffb7b883a72ab8e69872f239f",
+          "proof_uses_auxiliary": null,
+          "wall_s": 4.639,
+          "cpu_s": 4.6,
+          "place_and_load_s": 0.996,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 57,
+      "id": 54,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 58,
+      "id": 55,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 59,
+      "id": 56,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 60,
+      "id": 57,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "d8c320fdd220f64add952f60259760cb3cf3e17d5306a94f4070f422caad0d7d",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "e1cae4763c0a88b85edc270b2fa27f1f59bd30c885a7ac4574fce23782a80281",
+          "verified_in_budget": false,
+          "proof_sha256": "a4ceb421f59c83d45816af49a04f410b08de233b6b97924bfc2ae41afd914304",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.314,
+          "cpu_s": 1.26,
+          "place_and_load_s": 1.0,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "e1cae4763c0a88b85edc270b2fa27f1f59bd30c885a7ac4574fce23782a80281",
+          "verified_in_budget": false,
+          "proof_sha256": "a4ceb421f59c83d45816af49a04f410b08de233b6b97924bfc2ae41afd914304",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.162,
+          "cpu_s": 1.14,
+          "place_and_load_s": 0.913,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 61,
+      "id": 58,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Punktiem pa kreisi no vienādības zīmes jāsakrīt ar «centroid» jaunajiem punktiem tādā pašā secībā."
+    },
+    {
+      "row": 62,
+      "id": 59,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Newclid neatpazīst konstrukciju «ninepoints»."
+    },
+    {
+      "row": 63,
+      "id": 60,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "cf65ea5bb3d15c81e63f3679f4acb0d97f525abb4aa500bc6c2412e68ca73960",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "b069ba128af412ed53a7c4d3aac0eeca354122452b3d46159b0b9fceb987dcba",
+          "verified_in_budget": false,
+          "proof_sha256": "86da71884946cd395c31039ac97aa33aad274ebc7e5a8b4a62be9fcb7b4c3a4a",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.212,
+          "cpu_s": 1.17,
+          "place_and_load_s": 0.925,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "b069ba128af412ed53a7c4d3aac0eeca354122452b3d46159b0b9fceb987dcba",
+          "verified_in_budget": false,
+          "proof_sha256": "86da71884946cd395c31039ac97aa33aad274ebc7e5a8b4a62be9fcb7b4c3a4a",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.162,
+          "cpu_s": 1.14,
+          "place_and_load_s": 0.902,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 64,
+      "id": 61,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "fc9cdc009bf716fbf0e76c705ee6a6ee933300bb2e90fe1c83fb39299f1143ab",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "53dfc9e77ab8d56afcc81b57de56ae9f607afd4db3c485f7150b0f99ca7ee758",
+          "verified_in_budget": false,
+          "proof_sha256": "b7f199d89c6b360da2d761beecb45d5775b1135ed6c404af360925f49f3017fe",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.264,
+          "cpu_s": 1.22,
+          "place_and_load_s": 0.981,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "53dfc9e77ab8d56afcc81b57de56ae9f607afd4db3c485f7150b0f99ca7ee758",
+          "verified_in_budget": false,
+          "proof_sha256": "b7f199d89c6b360da2d761beecb45d5775b1135ed6c404af360925f49f3017fe",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.263,
+          "cpu_s": 1.24,
+          "place_and_load_s": 1.005,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 65,
+      "id": 62,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «para» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 66,
+      "id": 63,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "4c8f97249e91e78e061f549fe3e1a4abf09f730aae0052b80d5092bba1ba5379",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "9fcf3e341c0d690019441877047a3ddeef3c886430175bcdec63d94c28718131",
+          "verified_in_budget": true,
+          "proof_sha256": "1e4de140988214cc676dcaa3a7067de2a679b105d7c33058f4cff6dbc1b4bda8",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.163,
+          "cpu_s": 1.14,
+          "place_and_load_s": 0.911,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "9fcf3e341c0d690019441877047a3ddeef3c886430175bcdec63d94c28718131",
+          "verified_in_budget": true,
+          "proof_sha256": "1e4de140988214cc676dcaa3a7067de2a679b105d7c33058f4cff6dbc1b4bda8",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.162,
+          "cpu_s": 1.15,
+          "place_and_load_s": 0.904,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 67,
+      "id": 64,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «perp» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 68,
+      "id": 65,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "b6d5572117b126d2a8661f5a472d21a7bdb6ef69435f875222f28b29ea8c63c1",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "883af109df5f2fb8a4c252505f1ea27243fd8b0d7f46c9744cea9259d47d796d",
+          "verified_in_budget": true,
+          "proof_sha256": "ac5ba1cf61e70dc842875257d809d0d02dc98e98b895cc03f81f01c1aef21db1",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.263,
+          "cpu_s": 1.2,
+          "place_and_load_s": 0.982,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "883af109df5f2fb8a4c252505f1ea27243fd8b0d7f46c9744cea9259d47d796d",
+          "verified_in_budget": true,
+          "proof_sha256": "ac5ba1cf61e70dc842875257d809d0d02dc98e98b895cc03f81f01c1aef21db1",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.213,
+          "cpu_s": 1.16,
+          "place_and_load_s": 0.944,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 69,
+      "id": 66,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «perp» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 70,
+      "id": 67,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "c609467fad71aee192c26cd4d11ed70b53f7e81dfccca9170d4e19d7f9703654",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "88ff92634734e495610d18a2e65dbdb9f45753dcfe040a8c4a8a915f7bc52d3e",
+          "verified_in_budget": true,
+          "proof_sha256": "f342f110dd62773914179cdc0143eb5d49d57e53584dcf9b88bb97a22b9a69c8",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.164,
+          "cpu_s": 1.11,
+          "place_and_load_s": 0.916,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "88ff92634734e495610d18a2e65dbdb9f45753dcfe040a8c4a8a915f7bc52d3e",
+          "verified_in_budget": true,
+          "proof_sha256": "f342f110dd62773914179cdc0143eb5d49d57e53584dcf9b88bb97a22b9a69c8",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.163,
+          "cpu_s": 1.12,
+          "place_and_load_s": 0.911,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 71,
+      "id": 68,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «para» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 72,
+      "id": 69,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «para» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 73,
+      "id": 70,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 74,
+      "id": 71,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 75,
+      "id": 72,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «perp» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 76,
+      "id": 73,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «perp» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 77,
+      "id": 74,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "69e631307b4555875882c20486b7f5e4d040c398d95c13860e6f2b1badb71f05",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "61673fdad3a4517839ed0f12d8efe3ba58c97fb5a6926697d1239cb64015114b",
+          "verified_in_budget": false,
+          "proof_sha256": "529952bdaeea7a4ff092a77b4049a5a08a45b14dbb9a790508e998d4f4f40ffe",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.264,
+          "cpu_s": 1.21,
+          "place_and_load_s": 0.959,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "61673fdad3a4517839ed0f12d8efe3ba58c97fb5a6926697d1239cb64015114b",
+          "verified_in_budget": false,
+          "proof_sha256": "529952bdaeea7a4ff092a77b4049a5a08a45b14dbb9a790508e998d4f4f40ffe",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.214,
+          "cpu_s": 1.19,
+          "place_and_load_s": 0.95,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 78,
+      "id": 75,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «eqangle» jānorāda 8 punktu nosaukumi."
+    },
+    {
+      "row": 79,
+      "id": 76,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «cong» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 80,
+      "id": 77,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "e2660fdd68e040c6584ea71ba6d1997cf9cec2916db111d91d99807d36afd09d",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "96bf5bb9e0cb16023273da966271c82973568bd8b909729a231f013c97125d61",
+          "verified_in_budget": false,
+          "proof_sha256": "4d91a98fc4e7f3cb616ed080bed6c66867c0329d01737363f000c8cb16eb9ce0",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.415,
+          "cpu_s": 1.4,
+          "place_and_load_s": 0.902,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "96bf5bb9e0cb16023273da966271c82973568bd8b909729a231f013c97125d61",
+          "verified_in_budget": false,
+          "proof_sha256": "4d91a98fc4e7f3cb616ed080bed6c66867c0329d01737363f000c8cb16eb9ce0",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.515,
+          "cpu_s": 1.47,
+          "place_and_load_s": 0.922,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 81,
+      "id": 78,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "7545eb0e0d406edccf65408f585cc9001a97291784f1c15e9ac62f59c3e9a5ef",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "dffd5bc627fa2a7bafca86431305ed3bb2a1c9755a4845b1d2bcbfea0415ecd6",
+          "verified_in_budget": false,
+          "proof_sha256": "51551add8d9237cbdcb8e08ddcbd5a2570f31a3fa4d47a292c39dc504157c3b5",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.365,
+          "cpu_s": 1.32,
+          "place_and_load_s": 1.005,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "dffd5bc627fa2a7bafca86431305ed3bb2a1c9755a4845b1d2bcbfea0415ecd6",
+          "verified_in_budget": false,
+          "proof_sha256": "51551add8d9237cbdcb8e08ddcbd5a2570f31a3fa4d47a292c39dc504157c3b5",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.313,
+          "cpu_s": 1.25,
+          "place_and_load_s": 0.919,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 82,
+      "id": 79,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 83,
+      "id": 80,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "db1a4cdbbbbfdab3a9af64f50fc63fa6ab53783b1e1971a80c20e2fbd7f87e61",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "be2084c4b172699d238570b0771b580b4c564093c5df9a0ffb6e19f3d8eeb02d",
+          "verified_in_budget": false,
+          "proof_sha256": "3458bbba0e1b2b49466a40c6d96395270e0c385829769c466494454432eb35db",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.212,
+          "cpu_s": 1.18,
+          "place_and_load_s": 0.944,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "be2084c4b172699d238570b0771b580b4c564093c5df9a0ffb6e19f3d8eeb02d",
+          "verified_in_budget": false,
+          "proof_sha256": "3458bbba0e1b2b49466a40c6d96395270e0c385829769c466494454432eb35db",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.263,
+          "cpu_s": 1.25,
+          "place_and_load_s": 0.991,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 84,
+      "id": 81,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "970ef6ee0c88892a7b7cd3238edcbd8970b7d7a58e010962afad95c39e12c874",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "9a7bc9532cc8876b8bf22669dfa9494f7520afb01f29f6c753c9059062d8d287",
+          "verified_in_budget": false,
+          "proof_sha256": "09518985802b189c84ed7aef2dffa3bc7b3f69bef33edccfb3c81b2d0c016875",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.264,
+          "cpu_s": 1.24,
+          "place_and_load_s": 0.983,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "9a7bc9532cc8876b8bf22669dfa9494f7520afb01f29f6c753c9059062d8d287",
+          "verified_in_budget": false,
+          "proof_sha256": "09518985802b189c84ed7aef2dffa3bc7b3f69bef33edccfb3c81b2d0c016875",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.315,
+          "cpu_s": 1.28,
+          "place_and_load_s": 1.022,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 85,
+      "id": 82,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 86,
+      "id": 83,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 87,
+      "id": 84,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 88,
+      "id": 85,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 89,
+      "id": 86,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 90,
+      "id": 87,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "b0eff1c4bd600c7d2c76bd545e114f218b9ffe46dd7ecf7bd1f85d0e6dfc0f7c",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "6e0a217ba957d0fd0230db54ee531f53b3dc5e060f796791804b5cdd3ffd05db",
+          "verified_in_budget": true,
+          "proof_sha256": "0c507c06822f9e592e42bcce2deb665d12751c8fa1620e699d3cd9485685117c",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.213,
+          "cpu_s": 1.17,
+          "place_and_load_s": 0.926,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "6e0a217ba957d0fd0230db54ee531f53b3dc5e060f796791804b5cdd3ffd05db",
+          "verified_in_budget": true,
+          "proof_sha256": "0c507c06822f9e592e42bcce2deb665d12751c8fa1620e699d3cd9485685117c",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.214,
+          "cpu_s": 1.18,
+          "place_and_load_s": 0.943,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 91,
+      "id": 88,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «cong» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 92,
+      "id": 89,
+      "upstream_runnable": false,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 93,
+      "id": 90,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "e5f6c0d0cf7c47d15e191dec585cd3e262ada65f35f2eb2071173d63de8df44a",
+      "measurements": {
+        "deduction": {
+          "status": "goal_without_transcript",
+          "reason": "DD-AR reached the goal. Extraction stopped (circular proof dependencies).",
+          "figure_sha256": "b08fd7fab9b94fbc4eeff3fb2a6e205b3fa0274a7643191834ceff3e95288792",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.364,
+          "cpu_s": 1.3,
+          "place_and_load_s": 0.918,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "goal_without_transcript",
+          "reason": "DD-AR reached the goal. Extraction stopped (circular proof dependencies).",
+          "figure_sha256": "b08fd7fab9b94fbc4eeff3fb2a6e205b3fa0274a7643191834ceff3e95288792",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.869,
+          "cpu_s": 1.84,
+          "place_and_load_s": 1.038,
+          "deductions_started": 5
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 94,
+      "id": 91,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «cong» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 95,
+      "id": 92,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «perp» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 96,
+      "id": 93,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «eqratio» jānorāda 8 punktu nosaukumi."
+    },
+    {
+      "row": 97,
+      "id": 94,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "d97a0cad7de209ea532e8afa2dbb345cc4a3dfae3827ef9e1bac9c53e785ab82",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "27b951de84583baf7c91f982e9e9ce6882af9a2920adc777c5f74c6d60ec6fc1",
+          "verified_in_budget": false,
+          "proof_sha256": "609256911c6f79ad5150903f27f89c63bcbf0797538394f666278d0c18aa8e21",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.315,
+          "cpu_s": 1.3,
+          "place_and_load_s": 1.025,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "27b951de84583baf7c91f982e9e9ce6882af9a2920adc777c5f74c6d60ec6fc1",
+          "verified_in_budget": false,
+          "proof_sha256": "609256911c6f79ad5150903f27f89c63bcbf0797538394f666278d0c18aa8e21",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.366,
+          "cpu_s": 1.34,
+          "place_and_load_s": 1.072,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 98,
+      "id": 95,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "88fa0c2e9ee969111b771c47b218c160b6980f98135a0a18736e1babfa57b716",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "d0a1b907b2313260684ae5acb1e16cf1200adbb07ae362f4edfe82c82c0c116e",
+          "verified_in_budget": false,
+          "proof_sha256": "5df5e8abc06a598aa23b08b847e32e36c1d174473aef43513145744576b5cf3a",
+          "proof_uses_auxiliary": null,
+          "wall_s": 3.128,
+          "cpu_s": 3.07,
+          "place_and_load_s": 1.011,
+          "deductions_started": 2
+        },
+        "deduction": {
+          "status": "saturated",
+          "reason": "Deduction saturated on the original construction.",
+          "figure_sha256": "d0a1b907b2313260684ae5acb1e16cf1200adbb07ae362f4edfe82c82c0c116e",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.465,
+          "cpu_s": 1.4,
+          "place_and_load_s": 1.004,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 99,
+      "id": 96,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «cong» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 100,
+      "id": 97,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «cong» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 101,
+      "id": 98,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "28e3589330a1ff6cdb004e80645ac84a1f72579320d78a8513c845f6d34f8c9f",
+      "measurements": {
+        "deduction": {
+          "status": "saturated",
+          "reason": "Deduction saturated on the original construction.",
+          "figure_sha256": "13c6b4fcb44a96c1aee1ff63a50aeed34287fa6c421d941b9e6cebb04ed6c64f",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 4.389,
+          "cpu_s": 4.31,
+          "place_and_load_s": 0.994,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "13c6b4fcb44a96c1aee1ff63a50aeed34287fa6c421d941b9e6cebb04ed6c64f",
+          "verified_in_budget": false,
+          "proof_sha256": "e59b7abefc17a2719ea505bcf2580f9df1f70e1abe8af6714e065494677d00bb",
+          "proof_uses_auxiliary": null,
+          "wall_s": 5.548,
+          "cpu_s": 5.48,
+          "place_and_load_s": 1.051,
+          "deductions_started": 2
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 102,
+      "id": 99,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "ce87d5cfea926ce7bf19e4bfb7aee84da1f97063d60b42f853150675fcaf0e22",
+      "measurements": {
+        "one_point": {
+          "status": "goal_without_transcript",
+          "reason": "DD-AR reached the goal. Extraction stopped (circular proof dependencies).",
+          "figure_sha256": "0eedf091bea762c3c36619edc733e9f38dc5e9c5c4500ca1576ca6df7aa8eb7b",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 15.113,
+          "cpu_s": 14.92,
+          "place_and_load_s": 1.508,
+          "deductions_started": 5
+        },
+        "deduction": {
+          "status": "goal_without_transcript",
+          "reason": "DD-AR reached the goal. Extraction stopped (circular proof dependencies).",
+          "figure_sha256": "0eedf091bea762c3c36619edc733e9f38dc5e9c5c4500ca1576ca6df7aa8eb7b",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 2.727,
+          "cpu_s": 2.66,
+          "place_and_load_s": 1.207,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 103,
+      "id": 100,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "16f9bcc4c6878afb206fe990ae6f41fbbe997bbf69fbcdda0d6296322b5ee63d",
+      "measurements": {
+        "deduction": {
+          "status": "goal_without_transcript",
+          "reason": "DD-AR reached the goal. Extraction stopped (circular proof dependencies).",
+          "figure_sha256": "4d572b6efeed8c1b90012d375400397d3cc4a38698f3830516926161ab248849",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.466,
+          "cpu_s": 1.45,
+          "place_and_load_s": 1.065,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "goal_without_transcript",
+          "reason": "DD-AR reached the goal. Extraction stopped (circular proof dependencies).",
+          "figure_sha256": "4d572b6efeed8c1b90012d375400397d3cc4a38698f3830516926161ab248849",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 2.223,
+          "cpu_s": 2.17,
+          "place_and_load_s": 1.084,
+          "deductions_started": 5
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 104,
+      "id": 101,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "551ac240c40a2e0f9134854a7eea3834f190c24162ad1f7ee105c5f1f78dbd20",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "ffbacd8f686973bb5e761f41ece28328be9ae054eaaffa9d870b6643f65e3502",
+          "verified_in_budget": false,
+          "proof_sha256": "6889131da0ad0a77e1779caaf0f032891ed53de266e26976a8d4a3b717cb8965",
+          "proof_uses_auxiliary": null,
+          "wall_s": 4.339,
+          "cpu_s": 4.27,
+          "place_and_load_s": 1.096,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "ffbacd8f686973bb5e761f41ece28328be9ae054eaaffa9d870b6643f65e3502",
+          "verified_in_budget": false,
+          "proof_sha256": "6889131da0ad0a77e1779caaf0f032891ed53de266e26976a8d4a3b717cb8965",
+          "proof_uses_auxiliary": null,
+          "wall_s": 4.389,
+          "cpu_s": 4.34,
+          "place_and_load_s": 1.174,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 105,
+      "id": 102,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «para» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 106,
+      "id": 103,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "9e0c1b5251ac0aec4115df50df446504645293692ad240f7e578105f2aef5ba8",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "edd5db7521f568158ef0a02044309ab6d3ffb4ebc0bd595706a3ca3d0b7eedc2",
+          "verified_in_budget": true,
+          "proof_sha256": "9bbb3a6f97b9fe307e9d580d0de2bcc881e30ee753e4a7a8a5f7c3b9fc2f582a",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.467,
+          "cpu_s": 1.42,
+          "place_and_load_s": 1.143,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "edd5db7521f568158ef0a02044309ab6d3ffb4ebc0bd595706a3ca3d0b7eedc2",
+          "verified_in_budget": true,
+          "proof_sha256": "9bbb3a6f97b9fe307e9d580d0de2bcc881e30ee753e4a7a8a5f7c3b9fc2f582a",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.62,
+          "cpu_s": 1.57,
+          "place_and_load_s": 1.309,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 107,
+      "id": 104,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «perp» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 108,
+      "id": 105,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "c87e69aaada919de1c3443b14819ccacff4da2955673f5935b244b5bb28ab332",
+      "measurements": {
+        "one_point": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "9457102e402cc9b1cf5c1257db51e880115f2978913288c8f9d9dac1063e45c0",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.073,
+          "cpu_s": 15.94,
+          "place_and_load_s": 1.011,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "resource_limit",
+          "reason": "time limit (15s)",
+          "figure_sha256": "9457102e402cc9b1cf5c1257db51e880115f2978913288c8f9d9dac1063e45c0",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 16.126,
+          "cpu_s": 16.0,
+          "place_and_load_s": 1.058,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 109,
+      "id": 106,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "433e16a2b683e27180c643b74c02a3234c9e99df5db2c8326d01e95037bcca37",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "2f50aa7b37f3c31877d321e3949b45b52595cb7f7aa0ba4a9c6e8647913961cb",
+          "verified_in_budget": false,
+          "proof_sha256": "3ff3561ccad886bdc84fa2bb3b661b1e43f5cfce20e6c5dea5dea94df918324e",
+          "proof_uses_auxiliary": null,
+          "wall_s": 2.526,
+          "cpu_s": 2.47,
+          "place_and_load_s": 1.297,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "2f50aa7b37f3c31877d321e3949b45b52595cb7f7aa0ba4a9c6e8647913961cb",
+          "verified_in_budget": false,
+          "proof_sha256": "3ff3561ccad886bdc84fa2bb3b661b1e43f5cfce20e6c5dea5dea94df918324e",
+          "proof_uses_auxiliary": null,
+          "wall_s": 2.173,
+          "cpu_s": 2.15,
+          "place_and_load_s": 1.022,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 110,
+      "id": 107,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "8439065d71b3d0548a229f1c23a2fa3881c4ff9e7e8f50748f86a75aedec06cb",
+      "measurements": {
+        "one_point": {
+          "status": "goal_without_transcript",
+          "reason": "DD-AR reached the goal. Extraction stopped (circular proof dependencies).",
+          "figure_sha256": "aba650c6ef5cdf759ae5c7e79eedb34a69273a0c2c7dd5e88cba5d03c9c76411",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 3.231,
+          "cpu_s": 3.19,
+          "place_and_load_s": 0.974,
+          "deductions_started": 5
+        },
+        "deduction": {
+          "status": "goal_without_transcript",
+          "reason": "DD-AR reached the goal. Extraction stopped (circular proof dependencies).",
+          "figure_sha256": "aba650c6ef5cdf759ae5c7e79eedb34a69273a0c2c7dd5e88cba5d03c9c76411",
+          "verified_in_budget": false,
+          "proof_sha256": null,
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.667,
+          "cpu_s": 1.64,
+          "place_and_load_s": 0.98,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 111,
+      "id": 108,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "input_sha256": "5badbf5ffdef4a3d71a99a290db8ebe3b5a914f9a1bf845f44bf4ed07a1732f9",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "fcae63753cf58ca6cd37ffe70921b8a6ca23245500826ad4dbe6428a49aba5ec",
+          "verified_in_budget": false,
+          "proof_sha256": "1d5ad1fd12e0e5c0f41e36ae485b06917157e96e44c98ab0ee43fe13308de084",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.516,
+          "cpu_s": 1.48,
+          "place_and_load_s": 1.025,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "fcae63753cf58ca6cd37ffe70921b8a6ca23245500826ad4dbe6428a49aba5ec",
+          "verified_in_budget": false,
+          "proof_sha256": "1d5ad1fd12e0e5c0f41e36ae485b06917157e96e44c98ab0ee43fe13308de084",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.77,
+          "cpu_s": 1.71,
+          "place_and_load_s": 1.155,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 112,
+      "id": 109,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "2f31716e59aa7f6e0dccbd50c87ddca643c011541e9e60cdbf3225438cb797c3",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "b8dc092f9f2a57fb9a544dcb210ff50fa96f86669fd82961ddb8fa57044297dc",
+          "verified_in_budget": false,
+          "proof_sha256": "42870e6b75a305e425ed727e7dff3cb07ecbb72471f22e000aa165aced32cd41",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.872,
+          "cpu_s": 1.84,
+          "place_and_load_s": 1.425,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "b8dc092f9f2a57fb9a544dcb210ff50fa96f86669fd82961ddb8fa57044297dc",
+          "verified_in_budget": false,
+          "proof_sha256": "42870e6b75a305e425ed727e7dff3cb07ecbb72471f22e000aa165aced32cd41",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.719,
+          "cpu_s": 1.68,
+          "place_and_load_s": 1.284,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 113,
+      "id": 110,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "252e830ee4b627a953d3c671c5aed35c66a3bee72918c81b29c1f35b185f7d4d",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "6761f21f351a67cdd18cbda805f9391694b79b9ed5128f4a58e974793a571ba3",
+          "verified_in_budget": false,
+          "proof_sha256": "cc69e2c9b2530145ffb0e768d2db7869aaef8f76e2c08c236a7ad2be531c64a1",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.718,
+          "cpu_s": 1.66,
+          "place_and_load_s": 1.247,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "6761f21f351a67cdd18cbda805f9391694b79b9ed5128f4a58e974793a571ba3",
+          "verified_in_budget": false,
+          "proof_sha256": "cc69e2c9b2530145ffb0e768d2db7869aaef8f76e2c08c236a7ad2be531c64a1",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.669,
+          "cpu_s": 1.64,
+          "place_and_load_s": 1.247,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 114,
+      "id": 111,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "1bedcb3068707f93151c18a0ddbba1ab8c1ea8d6d08cd095f87a1815a970c2fe",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "6761f21f351a67cdd18cbda805f9391694b79b9ed5128f4a58e974793a571ba3",
+          "verified_in_budget": false,
+          "proof_sha256": "54bf45601fb608644debee576466027d3b22b4b1bc7b45340b6b559c0b162e68",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.872,
+          "cpu_s": 1.81,
+          "place_and_load_s": 1.325,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "6761f21f351a67cdd18cbda805f9391694b79b9ed5128f4a58e974793a571ba3",
+          "verified_in_budget": false,
+          "proof_sha256": "54bf45601fb608644debee576466027d3b22b4b1bc7b45340b6b559c0b162e68",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.669,
+          "cpu_s": 1.65,
+          "place_and_load_s": 1.255,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 115,
+      "id": 112,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 116,
+      "id": 113,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "e0394c930f22edb53252dcefc3a70b8e957e709e312541d370fd92cd0e5d86ff",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "a279ad2587e1d2c2cf75bf89a001b982cc154025ffaed1c5a3eb748804efc2dc",
+          "verified_in_budget": true,
+          "proof_sha256": "1838ad745f0ddf140cce958cedbd5cd6029137edac21f8cc369aa75b80499e9d",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.618,
+          "cpu_s": 1.58,
+          "place_and_load_s": 1.3,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "The numbered deductions, their cited premises and the submitted goal passed independent replay.",
+          "figure_sha256": "a279ad2587e1d2c2cf75bf89a001b982cc154025ffaed1c5a3eb748804efc2dc",
+          "verified_in_budget": true,
+          "proof_sha256": "1838ad745f0ddf140cce958cedbd5cd6029137edac21f8cc369aa75b80499e9d",
+          "proof_uses_auxiliary": false,
+          "wall_s": 1.567,
+          "cpu_s": 1.55,
+          "place_and_load_s": 1.282,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 117,
+      "id": 114,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "fa8d7c55a7600d2901cb0a7d06d66382ffd7e4735f8c27b39facfc335146cf73",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "75c229289fb80e1e3d0524b842c5cf5dfdbc62d19e40ad0da7ea25d87fa1ec14",
+          "verified_in_budget": false,
+          "proof_sha256": "56dc2890a4b734c174453cfc51de2bf4f695c465bd8a7ad79f22cbed2e670453",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.619,
+          "cpu_s": 1.57,
+          "place_and_load_s": 1.288,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "75c229289fb80e1e3d0524b842c5cf5dfdbc62d19e40ad0da7ea25d87fa1ec14",
+          "verified_in_budget": false,
+          "proof_sha256": "56dc2890a4b734c174453cfc51de2bf4f695c465bd8a7ad79f22cbed2e670453",
+          "proof_uses_auxiliary": null,
+          "wall_s": 1.567,
+          "cpu_s": 1.54,
+          "place_and_load_s": 1.211,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 118,
+      "id": 115,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "ef18f1090e989eed5689d3cb80b10e1df0522d37853821ec3a1380d9bd4a78a3",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "9c5414adba4529cf86aada20e65f21540fd7b73e4f33b53dd1704a960d0f74c9",
+          "verified_in_budget": false,
+          "proof_sha256": "b4cfe2862adacfbdd9a3377073863eab5e0ff0c2e9b49c1d3a08881d993387b1",
+          "proof_uses_auxiliary": null,
+          "wall_s": 2.443,
+          "cpu_s": 1.83,
+          "place_and_load_s": 2.06,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "9c5414adba4529cf86aada20e65f21540fd7b73e4f33b53dd1704a960d0f74c9",
+          "verified_in_budget": false,
+          "proof_sha256": "b4cfe2862adacfbdd9a3377073863eab5e0ff0c2e9b49c1d3a08881d993387b1",
+          "proof_uses_auxiliary": null,
+          "wall_s": 3.428,
+          "cpu_s": 2.59,
+          "place_and_load_s": 2.924,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 119,
+      "id": 116,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "34cac79b9e9212462fe4a69d46ac8f61ea23a6b918fef00949342e5d90f78d02",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "6cce7315b7ba758fdf26d090eb6c3b9db8cd8660b509330674aa1a7606a8a38a",
+          "verified_in_budget": false,
+          "proof_sha256": "bb350d67656fb4d7f6e5901e0496ffdbaf2f00c650913ab94110ea4206b0c399",
+          "proof_uses_auxiliary": null,
+          "wall_s": 3.642,
+          "cpu_s": 2.58,
+          "place_and_load_s": 3.125,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "6cce7315b7ba758fdf26d090eb6c3b9db8cd8660b509330674aa1a7606a8a38a",
+          "verified_in_budget": false,
+          "proof_sha256": "bb350d67656fb4d7f6e5901e0496ffdbaf2f00c650913ab94110ea4206b0c399",
+          "proof_uses_auxiliary": null,
+          "wall_s": 3.939,
+          "cpu_s": 2.65,
+          "place_and_load_s": 3.232,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 120,
+      "id": 117,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "987c391ce748d4dbf093b0569e142a79d00e93775d85563fcf3fc6f53e4ed827",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "f85c6036f2878c6972506d03ed5afcfe385c9ba41a8d0dc2ba2c2cadb14d7d78",
+          "verified_in_budget": false,
+          "proof_sha256": "b0d8e3b6a4efabd2077321002c5930349e420d24df351c6f2a5c0c8ca751c7c5",
+          "proof_uses_auxiliary": null,
+          "wall_s": 4.569,
+          "cpu_s": 2.69,
+          "place_and_load_s": 4.082,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "f85c6036f2878c6972506d03ed5afcfe385c9ba41a8d0dc2ba2c2cadb14d7d78",
+          "verified_in_budget": false,
+          "proof_sha256": "b0d8e3b6a4efabd2077321002c5930349e420d24df351c6f2a5c0c8ca751c7c5",
+          "proof_uses_auxiliary": null,
+          "wall_s": 3.378,
+          "cpu_s": 2.68,
+          "place_and_load_s": 2.752,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 121,
+      "id": 118,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "d32e022fc33fed4af562280d09bcb685d41cb10b55d4021d9199493d880986f2",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "2ad705a7008d5ed60eea1d474712a8ec58d3b686f723f73e1feeac9cbf297cb7",
+          "verified_in_budget": false,
+          "proof_sha256": "55d93341b5af808917146a44f555bf319bb2c97a2954d0bbe1cafca226765063",
+          "proof_uses_auxiliary": null,
+          "wall_s": 4.986,
+          "cpu_s": 2.56,
+          "place_and_load_s": 4.239,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "2ad705a7008d5ed60eea1d474712a8ec58d3b686f723f73e1feeac9cbf297cb7",
+          "verified_in_budget": false,
+          "proof_sha256": "55d93341b5af808917146a44f555bf319bb2c97a2954d0bbe1cafca226765063",
+          "proof_uses_auxiliary": null,
+          "wall_s": 3.782,
+          "cpu_s": 2.66,
+          "place_and_load_s": 3.37,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 122,
+      "id": 119,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 123,
+      "id": 120,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 124,
+      "id": 121,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "input_sha256": "28830f1fa71e9dd49eb624443e144a45c5957baef580226dad138b7c90cbfbb9",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "0dd4be4e08e0b21357f191b85d4aae3defb15e32ad1cd40e161d167cd49b15d2",
+          "verified_in_budget": false,
+          "proof_sha256": "912b669ff46a3241bda4239136180bda9c02c8ceb160799353d67370eabca261",
+          "proof_uses_auxiliary": null,
+          "wall_s": 6.217,
+          "cpu_s": 2.89,
+          "place_and_load_s": 4.972,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "0dd4be4e08e0b21357f191b85d4aae3defb15e32ad1cd40e161d167cd49b15d2",
+          "verified_in_budget": false,
+          "proof_sha256": "912b669ff46a3241bda4239136180bda9c02c8ceb160799353d67370eabca261",
+          "proof_uses_auxiliary": null,
+          "wall_s": 3.529,
+          "cpu_s": 2.73,
+          "place_and_load_s": 2.442,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 125,
+      "id": 122,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "input_sha256": "3dfeec3e83e06dda5a22380e187a280242a32ee6f72c2046f0d795abce0aa762",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "6142ab1b73a58e82cb6f911f8be86919122e508c1243555055d187d16654427d",
+          "verified_in_budget": false,
+          "proof_sha256": "37e3b2556e273c74336be854e500d94a42dbb002352b9c7fc6d5c4bb03dc1d54",
+          "proof_uses_auxiliary": null,
+          "wall_s": 3.665,
+          "cpu_s": 2.76,
+          "place_and_load_s": 2.797,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "6142ab1b73a58e82cb6f911f8be86919122e508c1243555055d187d16654427d",
+          "verified_in_budget": false,
+          "proof_sha256": "37e3b2556e273c74336be854e500d94a42dbb002352b9c7fc6d5c4bb03dc1d54",
+          "proof_uses_auxiliary": null,
+          "wall_s": 5.33,
+          "cpu_s": 2.88,
+          "place_and_load_s": 4.227,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 126,
+      "id": 123,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «cong» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 127,
+      "id": 124,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «cong» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 128,
+      "id": 125,
+      "upstream_runnable": false,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «coll» jānorāda 3 punktu nosaukumi."
+    },
+    {
+      "row": 129,
+      "id": 126,
+      "upstream_runnable": false,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 130,
+      "id": 127,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 131,
+      "id": 128,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "excluded": "Mērķim «perp» jānorāda 4 punktu nosaukumi."
+    },
+    {
+      "row": 132,
+      "id": 129,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "6554bf9fc14864f6fa847866eddfc5cc3371318d2359334b571ea3b44ed92aca",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "2d4b26c4802f4db1109ae4360cc61dc8ed1af26f620cb0c851e0c9b441e9e8c8",
+          "verified_in_budget": false,
+          "proof_sha256": "f9bc1ed20cfac5e1838e313789f063c1cc3242e3e1f150782d5e755088104aa7",
+          "proof_uses_auxiliary": null,
+          "wall_s": 5.182,
+          "cpu_s": 2.63,
+          "place_and_load_s": 4.294,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "2d4b26c4802f4db1109ae4360cc61dc8ed1af26f620cb0c851e0c9b441e9e8c8",
+          "verified_in_budget": false,
+          "proof_sha256": "f9bc1ed20cfac5e1838e313789f063c1cc3242e3e1f150782d5e755088104aa7",
+          "proof_uses_auxiliary": null,
+          "wall_s": 4.16,
+          "cpu_s": 2.57,
+          "place_and_load_s": 3.403,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 133,
+      "id": 130,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "0e0433d01ace132d3437a5135b3465cfe71c6238b7156f12707a971c4e44672a",
+      "measurements": {
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "9bf06599ec15eb7f212ab583791534b11b0d9f4088b424893d6ff11e86d167f0",
+          "verified_in_budget": false,
+          "proof_sha256": "248327b6ec0e1e552c4106361ff2f9b48473c2d3fff7a68e915b22296ac7832d",
+          "proof_uses_auxiliary": null,
+          "wall_s": 3.123,
+          "cpu_s": 2.47,
+          "place_and_load_s": 2.697,
+          "deductions_started": 1
+        },
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "9bf06599ec15eb7f212ab583791534b11b0d9f4088b424893d6ff11e86d167f0",
+          "verified_in_budget": false,
+          "proof_sha256": "248327b6ec0e1e552c4106361ff2f9b48473c2d3fff7a68e915b22296ac7832d",
+          "proof_uses_auxiliary": null,
+          "wall_s": 2.917,
+          "cpu_s": 2.54,
+          "place_and_load_s": 2.483,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 134,
+      "id": 131,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 135,
+      "id": 132,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 136,
+      "id": 133,
+      "upstream_runnable": true,
+      "numerical": false,
+      "removed_reference_helpers": false,
+      "input_sha256": "75b619fb6612a0eb5ec7c1c4e17ba0c613a34f4612f42f1ee603176e2f036d6f",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "bff0cc288a638db06e833038903baca3268064e7fe867671d9015c12e887f623",
+          "verified_in_budget": false,
+          "proof_sha256": "e6d5764be8da6a52a62475e5a5523fe6f7a2e14089b0847e76ebf0be1197e9d0",
+          "proof_uses_auxiliary": null,
+          "wall_s": 4.443,
+          "cpu_s": 2.73,
+          "place_and_load_s": 3.237,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "bff0cc288a638db06e833038903baca3268064e7fe867671d9015c12e887f623",
+          "verified_in_budget": false,
+          "proof_sha256": "e6d5764be8da6a52a62475e5a5523fe6f7a2e14089b0847e76ebf0be1197e9d0",
+          "proof_uses_auxiliary": null,
+          "wall_s": 3.893,
+          "cpu_s": 2.81,
+          "place_and_load_s": 3.252,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    },
+    {
+      "row": 137,
+      "id": 134,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 138,
+      "id": 135,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 139,
+      "id": 136,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "excluded": "Norādi vienu no atbalstītajiem mērķiem: coll, midp, para, perp, cong, circle, cyclic, simtri, simtrir, contri, contrir, eqangle, eqratio."
+    },
+    {
+      "row": 140,
+      "id": 137,
+      "upstream_runnable": true,
+      "numerical": true,
+      "removed_reference_helpers": false,
+      "input_sha256": "a5b31c87d58e74b69b340533bd764488c8b7482f410c364ad06f99e035004fd0",
+      "measurements": {
+        "one_point": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "3f9988695ecfb2790d90cb76260bfbe420a039f88d1ae599f6ca7cd6531d6ee9",
+          "verified_in_budget": false,
+          "proof_sha256": "a8478d2f42365af879c0ceaf54c63d4f8b7c1b716392a8ccfa600df33ab35435",
+          "proof_uses_auxiliary": null,
+          "wall_s": 4.048,
+          "cpu_s": 3.02,
+          "place_and_load_s": 2.825,
+          "deductions_started": 1
+        },
+        "deduction": {
+          "status": "transcript",
+          "reason": "DD-AR returned a proof transcript. Its steps have not been independently checked.",
+          "figure_sha256": "3f9988695ecfb2790d90cb76260bfbe420a039f88d1ae599f6ca7cd6531d6ee9",
+          "verified_in_budget": false,
+          "proof_sha256": "a8478d2f42365af879c0ceaf54c63d4f8b7c1b716392a8ccfa600df33ab35435",
+          "proof_uses_auxiliary": null,
+          "wall_s": 4.616,
+          "cpu_s": 2.95,
+          "place_and_load_s": 3.767,
+          "deductions_started": 1
+        }
+      },
+      "same_figure": true
+    }
+  ]
+}

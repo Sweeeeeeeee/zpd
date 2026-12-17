@@ -1,0 +1,1798 @@
+{
+  "previous_sha256": "4bc0a366a935caa244a4448e171bed471d1a5d0cf847022000ce32b315f48f48",
+  "budget": {
+    "time_s": 65,
+    "memory_mb": 1024,
+    "cpu_s": 75,
+    "load_s": 15
+  },
+  "config": {
+    "_comment": "Domain 'full' in the easy setting: DDAR, then at most one auxiliary point from the heuristics, 60 s and 2 GB.",
+    "tools": {
+      "ddar": {
+        "enabled": true,
+        "options": {
+          "config": {
+            "name": "full",
+            "engine": "python",
+            "enabled_rules": [
+              "r03",
+              "r04",
+              "r06",
+              "r07",
+              "r11",
+              "r12",
+              "r13",
+              "r14",
+              "r15",
+              "r16",
+              "r17",
+              "r18",
+              "r19",
+              "r20",
+              "r21",
+              "r24",
+              "r25",
+              "r26",
+              "r27",
+              "r28",
+              "r34",
+              "r35",
+              "r36",
+              "r37",
+              "r41",
+              "r42",
+              "r43",
+              "r44",
+              "r46",
+              "r49",
+              "r50",
+              "r51",
+              "r52",
+              "r53",
+              "r54",
+              "r55",
+              "r56",
+              "r58",
+              "r59",
+              "r60",
+              "r61",
+              "r62",
+              "r63",
+              "r64",
+              "r65",
+              "r66",
+              "r67",
+              "r68",
+              "r69",
+              "r70",
+              "r71",
+              "r72",
+              "r73",
+              "r74",
+              "r77",
+              "r78",
+              "r79",
+              "r80",
+              "r81",
+              "r82",
+              "r83",
+              "r84",
+              "r85",
+              "r86",
+              "r87",
+              "r88",
+              "r89",
+              "r90",
+              "r91",
+              "r92"
+            ],
+            "ar": true
+          },
+          "seed": 0,
+          "initial_slice_s": 8,
+          "candidate_slice_s": 50
+        }
+      }
+    },
+    "proposer_order": [
+      "cached"
+    ],
+    "search": {
+      "max_depth": 1,
+      "branching": 4,
+      "max_frontier": 8,
+      "max_ddar_calls": 5,
+      "time_limit": 0
+    },
+    "budget": {
+      "time_s": 60,
+      "memory_mb": 2048,
+      "cpu_s": 0
+    },
+    "strict_tools": true
+  },
+  "source_sha256": {
+    "bench/difficulty_reference_oracle.py": "f27d109ecf702ca49d6d83f79e3fe578bc3f9fef8de22f0febf5491ea1a95c9a",
+    "bench/difficulty_staged_solver.py": "e285bb308d1945fcb5431acfaeda0727afdc7564e6ced8042ae4d33cea572769",
+    "bench/difficulty_scanner_mix.py": "0541666898824421c5cb65ee67f9a1fa2262b4df08d535bb844e026999dd6221",
+    "bench/scanner_source_drawing.py": "f0fd5aca7635f8e235741232d043a049b900d51914c4317add5d02515c85c4e1",
+    "bench/scanner_replay.py": "b8e3ce4cb2a7e4c4153f7784387592bea89d26aa9b8c80aa907bf9a77a74dc53",
+    "bench/scanner_certificate.py": "c2ed1765059d0b78975b9266906c3857d17fe210052517040e6bdc2239d4b34e",
+    "pipeline/translate.py": "97fa472142e28ebde24c0a5324f866da20f3f3f88cc9664cab2764e44a1b987e",
+    "pipeline/search.py": "2c4192f4df4aae8c5aa3620f95b07c3c8761e50a3e79a500649b14208cf7325c",
+    "pipeline/solve.py": "a82f8a1d25db0ee642c85a73a4c12d310cc8ea9279363b919e2c1d9a2e33c49c",
+    "ddar/engine.py": "853e4b1c5c9896d4b40a8e6ba67925f8ae015291b3b88c2852e5903befd92e82"
+  },
+  "logical_cpu": 6,
+  "rows": [
+    {
+      "row": 1123,
+      "reference_points": 1,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (22s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.6265404784005448,
+            0.8255111545554434
+          ],
+          [
+            "d",
+            -0.13500715636771982,
+            0.5018992711948667
+          ],
+          [
+            "e",
+            -0.1457562368635329,
+            -0.07071678719374916
+          ],
+          [
+            "f",
+            -0.5265300542476652,
+            -0.23252272887403758
+          ],
+          [
+            "g",
+            0.24576666101641256,
+            0.663705212875155
+          ],
+          [
+            "h",
+            -0.6954340715390782,
+            0.6938904625272807
+          ],
+          [
+            "i",
+            -0.5546867678741613,
+            0.8916090564733768
+          ],
+          [
+            "j",
+            0.15727204492453806,
+            0.2809387461149129
+          ]
+        ],
+        "wall_time_s": 73.68,
+        "peak_memory_mb": 318.5
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (65s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.6265404784005448,
+            0.8255111545554434
+          ],
+          [
+            "d",
+            -0.13500715636771982,
+            0.5018992711948667
+          ],
+          [
+            "e",
+            -0.1457562368635329,
+            -0.07071678719374916
+          ],
+          [
+            "f",
+            -0.5265300542476652,
+            -0.23252272887403758
+          ],
+          [
+            "g",
+            0.24576666101641256,
+            0.663705212875155
+          ],
+          [
+            "h",
+            -0.6954340715390782,
+            0.6938904625272807
+          ],
+          [
+            "i",
+            -0.5546867678741613,
+            0.8916090564733768
+          ],
+          [
+            "j",
+            0.15727204492453806,
+            0.2809387461149129
+          ]
+        ],
+        "wall_time_s": 67.631,
+        "peak_memory_mb": 246.3
+      }
+    },
+    {
+      "row": 1514,
+      "reference_points": 1,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (22s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.6265404784005448,
+            0.8255111545554434
+          ],
+          [
+            "d",
+            0.21327155153435973,
+            0.4589931219679968
+          ],
+          [
+            "e",
+            0.19098866736704584,
+            0.7967788883693306
+          ],
+          [
+            "f",
+            0.16870578319973195,
+            1.1345646547706645
+          ],
+          [
+            "g",
+            0.8701448475755365,
+            0.6317071082430643
+          ],
+          [
+            "h",
+            -0.1457562368635329,
+            -0.07071678719374916
+          ],
+          [
+            "i",
+            0.7483426629880406,
+            0.7286091313992538
+          ],
+          [
+            "j",
+            0.19287745794949046,
+            0.16342451128518884
+          ]
+        ],
+        "wall_time_s": 23.704,
+        "peak_memory_mb": 318.5
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "not solved within depth 1",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.6265404784005448,
+            0.8255111545554434
+          ],
+          [
+            "d",
+            0.21327155153435973,
+            0.4589931219679968
+          ],
+          [
+            "e",
+            0.19098866736704584,
+            0.7967788883693306
+          ],
+          [
+            "f",
+            0.16870578319973195,
+            1.1345646547706645
+          ],
+          [
+            "g",
+            0.8701448475755365,
+            0.6317071082430643
+          ],
+          [
+            "h",
+            -0.1457562368635329,
+            -0.07071678719374916
+          ],
+          [
+            "i",
+            0.7483426629880406,
+            0.7286091313992538
+          ],
+          [
+            "j",
+            0.19287745794949046,
+            0.16342451128518884
+          ]
+        ],
+        "wall_time_s": 64.886,
+        "peak_memory_mb": 235.7
+      }
+    },
+    {
+      "row": 5,
+      "reference_points": 1,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (22s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.11659280223932111,
+            -1.7459674304005315
+          ],
+          [
+            "d",
+            0.1952580884410902,
+            -1.1031970014363925
+          ],
+          [
+            "e",
+            -0.322064788742351,
+            -0.7136856507076007
+          ],
+          [
+            "f",
+            0.23459073154199941,
+            -0.7818117869543258
+          ]
+        ],
+        "wall_time_s": 23.809,
+        "peak_memory_mb": 318.5
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (65s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.11659280223932111,
+            -1.7459674304005315
+          ],
+          [
+            "d",
+            0.1952580884410902,
+            -1.1031970014363925
+          ],
+          [
+            "e",
+            -0.322064788742351,
+            -0.7136856507076007
+          ],
+          [
+            "f",
+            0.23459073154199941,
+            -0.7818117869543258
+          ]
+        ],
+        "wall_time_s": 67.388,
+        "peak_memory_mb": 217.7
+      }
+    },
+    {
+      "row": 102,
+      "reference_points": 1,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "not solved within depth 1",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.06485518056720468,
+            0.03156830438528435
+          ],
+          [
+            "d",
+            -1.089365008033093,
+            -0.4589057670881339
+          ],
+          [
+            "e",
+            -0.4265988857802029,
+            -0.46768821227882884
+          ],
+          [
+            "f",
+            -0.4077208166950922,
+            -0.45966616978019653
+          ]
+        ],
+        "wall_time_s": 18.031,
+        "peak_memory_mb": 318.5
+      },
+      "long": {
+        "transcript": true,
+        "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.0649, 0.0316)\n- D(-1.0894, -0.4589)\n- E(-0.4266, -0.4677)\n- F(-0.4077, -0.4597)\n- G(-0.3221, -0.7137)\n\n## Assumptions:\n\n[C0] : ∠(AC,AE) = ∠(CE,AC)\n[C1] : A, D, F are collinear\n[C2] : DF = AF\n[C3] : AB ∥ CD\n[C4] : AB ⟂ AC\n[C5] : AE = CE\n\n## Numerical checks\n\n[N0] : A ≠ E\n[N1] : A ≠ F\n[N2] : C ≠ E\n[N3] : C ≠ F\n[N4] : E ≠ F\n[N5] : A, C, F are not collinear\n[N6] : C, E, F are not collinear\n[N7] : ▲AEF has the same orientation as ▲CFE\n\n\n# Goals\n\nCD ∥ EF : Proved [8]\n\n\n# Proof:\n\n000. | A, D, F are collinear [C1], DF = AF [C2] =(r54 Definition of midpoint)> F is the midpoint of AD [0]\n001. | AB ∥ CD [C3], AB ⟂ AC [C4] =(AR Deduction)> AC ⟂ CD [1]\n002. | F is the midpoint of AD [0], AC ⟂ CD [1] =(r19 Hypotenuse is diameter)> AF = CF [2]\n003. | AF = CF [2], A, C, F are not collinear [N5] =(r13 Isosceles triangle equal angles)> ∠(AC,AF) = ∠(CF,AC) [3]\n004. | ∠(AC,AE) = ∠(CE,AC) [C0], ∠(AC,AF) = ∠(CF,AC) [3] =(AR Deduction)> ∠(AE,AF) = ∠(CF,CE) [4]\n005. | AE = CE [C5], AF = CF [2] =(AR Deduction)> AE:AF = CE:CF [5]\n006. | A ≠ E [N0], A ≠ F [N1], C ≠ E [N2], C ≠ F [N3], E ≠ F [N4], ∠(AE,AF) = ∠(CF,CE) [4], AE:AF = CE:CF [5], C, E, F are not collinear [N6], ▲AEF has the same orientation as ▲CFE [N7] =(r63 SAS Similarity of triangles (Reverse))> ▲AEF ≅ ▲CEF [6]\n007. | A ≠ E [N0], A ≠ F [N1], C ≠ E [N2], C ≠ F [N3], E ≠ F [N4], ▲AEF ≅ ▲CEF [6] =(r53 Properties of similar triangles (Reverse))> ∠(AE,EF) = ∠(EF,CE) [7]\n008. | ∠(AC,AE) = ∠(CE,AC) [C0], ∠(AE,EF) = ∠(EF,CE) [7], AB ∥ CD [C3], AB ⟂ AC [C4] =(AR Deduction)> CD ∥ EF [8]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Angle Chasing to prove AC ⟂ CD:\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AB ⟂ AC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AC ⟂ CD\n\n\n\n004. | Angle Chasing to prove ∠(AE,AF) = ∠(CF,CE):\n| Premise ∠(AC,AE) = ∠(CE,AC) gives a linear equation with coefficients {}\n| Premise ∠(AC,AF) = ∠(CF,AC) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AE,AF) = ∠(CF,CE)\n\n\n\n005. | Ratio Chasing to prove AE:AF = CE:CF:\n| Premise AE = CE gives a linear equation with coefficients {}\n| Premise AF = CF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AE:AF = CE:CF\n\n\n\n008. | Angle Chasing to prove CD ∥ EF:\n| Premise ∠(AC,AE) = ∠(CE,AC) gives a linear equation with coefficients {}\n| Premise ∠(AE,EF) = ∠(EF,CE) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AB ⟂ AC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CD ∥ EF\n\nEnd of proof.",
+        "aux": [
+          {
+            "clauses": [
+              "g = on_line g a b, on_bline g a b"
+            ],
+            "source": "cached",
+            "note": ""
+          }
+        ],
+        "verification": {
+          "status": "unchecked",
+          "reason": "A printed assumption could not be matched to the input."
+        },
+        "reason": null,
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.06485518056720468,
+            0.03156830438528435
+          ],
+          [
+            "d",
+            -1.089365008033093,
+            -0.4589057670881339
+          ],
+          [
+            "e",
+            -0.4265988857802029,
+            -0.46768821227882884
+          ],
+          [
+            "f",
+            -0.4077208166950922,
+            -0.45966616978019653
+          ]
+        ],
+        "wall_time_s": 42.467,
+        "peak_memory_mb": 207.9
+      }
+    },
+    {
+      "row": 1390,
+      "reference_points": 1,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "not solved within depth 1",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.7804415311135909,
+            -1.6524028992427784
+          ],
+          [
+            "d",
+            0.5271824528782498,
+            -1.056414735857519
+          ],
+          [
+            "e",
+            -0.06880571050700995,
+            -1.3096738140928603
+          ],
+          [
+            "f",
+            1.5620542073715868,
+            -2.129650976788107
+          ],
+          [
+            "g",
+            0.21327155153435973,
+            0.4589931219679968
+          ],
+          [
+            "h",
+            0.08724998293084574,
+            0.8701448475755365
+          ],
+          [
+            "i",
+            0.49840170853838706,
+            0.996166416179051
+          ]
+        ],
+        "wall_time_s": 18.503,
+        "peak_memory_mb": 317.2
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "not solved within depth 1",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.7804415311135909,
+            -1.6524028992427784
+          ],
+          [
+            "d",
+            0.5271824528782498,
+            -1.056414735857519
+          ],
+          [
+            "e",
+            -0.06880571050700995,
+            -1.3096738140928603
+          ],
+          [
+            "f",
+            1.5620542073715868,
+            -2.129650976788107
+          ],
+          [
+            "g",
+            0.21327155153435973,
+            0.4589931219679968
+          ],
+          [
+            "h",
+            0.08724998293084574,
+            0.8701448475755365
+          ],
+          [
+            "i",
+            0.49840170853838706,
+            0.996166416179051
+          ]
+        ],
+        "wall_time_s": 63.575,
+        "peak_memory_mb": 271.7
+      }
+    },
+    {
+      "row": 1324,
+      "reference_points": 2,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (22s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.7804415311135909,
+            -1.6524028992427784
+          ],
+          [
+            "d",
+            -0.06880571050700995,
+            -1.3096738140928603
+          ],
+          [
+            "e",
+            0.5271824528782498,
+            -1.056414735857519
+          ],
+          [
+            "f",
+            0.7740488331662562,
+            -0.9515113908583321
+          ],
+          [
+            "g",
+            1.474940341550454,
+            -0.9451186929109996
+          ]
+        ],
+        "wall_time_s": 23.756,
+        "peak_memory_mb": 317.2
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "not solved within depth 1",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.7804415311135909,
+            -1.6524028992427784
+          ],
+          [
+            "d",
+            -0.06880571050700995,
+            -1.3096738140928603
+          ],
+          [
+            "e",
+            0.5271824528782498,
+            -1.056414735857519
+          ],
+          [
+            "f",
+            0.7740488331662562,
+            -0.9515113908583321
+          ],
+          [
+            "g",
+            1.474940341550454,
+            -0.9451186929109996
+          ]
+        ],
+        "wall_time_s": 62.027,
+        "peak_memory_mb": 267.0
+      }
+    },
+    {
+      "row": 169,
+      "reference_points": 2,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "not solved within depth 1",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            -0.4115347956569282,
+            -2.1589210557134613
+          ],
+          [
+            "d",
+            0.7804415311135912,
+            -1.6524028992427788
+          ],
+          [
+            "e",
+            0.09498336081375439,
+            -3.3508973824839803
+          ],
+          [
+            "f",
+            0.18445336772833154,
+            -1.9056619774781198
+          ]
+        ],
+        "wall_time_s": 17.422,
+        "peak_memory_mb": 317.2
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "not solved within depth 1",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            -0.4115347956569282,
+            -2.1589210557134613
+          ],
+          [
+            "d",
+            0.7804415311135912,
+            -1.6524028992427788
+          ],
+          [
+            "e",
+            0.09498336081375439,
+            -3.3508973824839803
+          ],
+          [
+            "f",
+            0.18445336772833154,
+            -1.9056619774781198
+          ]
+        ],
+        "wall_time_s": 61.85,
+        "peak_memory_mb": 253.4
+      }
+    },
+    {
+      "row": 323,
+      "reference_points": 2,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (22s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.6265404784005448,
+            0.8255111545554434
+          ],
+          [
+            "d",
+            -0.322064788742351,
+            -0.7136856507076007
+          ],
+          [
+            "e",
+            -0.1457562368635329,
+            -0.07071678719374916
+          ],
+          [
+            "f",
+            0.4502319265217268,
+            0.18254229104159203
+          ],
+          [
+            "g",
+            0.06408356888968786,
+            -0.26557167983300434
+          ]
+        ],
+        "wall_time_s": 24.588,
+        "peak_memory_mb": 200.2
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (65s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.6265404784005448,
+            0.8255111545554434
+          ],
+          [
+            "d",
+            -0.322064788742351,
+            -0.7136856507076007
+          ],
+          [
+            "e",
+            -0.1457562368635329,
+            -0.07071678719374916
+          ],
+          [
+            "f",
+            0.4502319265217268,
+            0.18254229104159203
+          ],
+          [
+            "g",
+            0.06408356888968786,
+            -0.26557167983300434
+          ]
+        ],
+        "wall_time_s": 67.508,
+        "peak_memory_mb": 200.4
+      }
+    },
+    {
+      "row": 256,
+      "reference_points": 2,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "not solved within depth 1",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.06485518056720468,
+            0.03156830438528435
+          ],
+          [
+            "d",
+            0.8701448475755365,
+            0.6317071082430643
+          ],
+          [
+            "e",
+            -0.9261215164151478,
+            -0.1315979228928612
+          ],
+          [
+            "f",
+            0.7148085531751387,
+            -0.9328288493890713
+          ],
+          [
+            "g",
+            0.5113967407262032,
+            -1.0192666199487805
+          ],
+          [
+            "h",
+            -0.1056564816200046,
+            -0.5322133861409662
+          ]
+        ],
+        "wall_time_s": 16.342,
+        "peak_memory_mb": 208.4
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (65s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.06485518056720468,
+            0.03156830438528435
+          ],
+          [
+            "d",
+            0.8701448475755365,
+            0.6317071082430643
+          ],
+          [
+            "e",
+            -0.9261215164151478,
+            -0.1315979228928612
+          ],
+          [
+            "f",
+            0.7148085531751387,
+            -0.9328288493890713
+          ],
+          [
+            "g",
+            0.5113967407262032,
+            -1.0192666199487805
+          ],
+          [
+            "h",
+            -0.1056564816200046,
+            -0.5322133861409662
+          ]
+        ],
+        "wall_time_s": 67.505,
+        "peak_memory_mb": 220.0
+      }
+    },
+    {
+      "row": 1631,
+      "reference_points": 2,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (22s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.6265404784005448,
+            0.8255111545554434
+          ],
+          [
+            "d",
+            -0.1596341892274996,
+            -0.08682174845672472
+          ],
+          [
+            "e",
+            0.21327155153435973,
+            0.4589931219679968
+          ],
+          [
+            "f",
+            0.08724998293084574,
+            0.8701448475755365
+          ],
+          [
+            "g",
+            -0.1457562368635329,
+            -0.07071678719374916
+          ],
+          [
+            "h",
+            -0.41540148459838244,
+            -0.04839994068370268
+          ],
+          [
+            "i",
+            -0.322064788742351,
+            -0.7136856507076007
+          ]
+        ],
+        "wall_time_s": 24.367,
+        "peak_memory_mb": 187.8
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (65s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.6265404784005448,
+            0.8255111545554434
+          ],
+          [
+            "d",
+            -0.1596341892274996,
+            -0.08682174845672472
+          ],
+          [
+            "e",
+            0.21327155153435973,
+            0.4589931219679968
+          ],
+          [
+            "f",
+            0.08724998293084574,
+            0.8701448475755365
+          ],
+          [
+            "g",
+            -0.1457562368635329,
+            -0.07071678719374916
+          ],
+          [
+            "h",
+            -0.41540148459838244,
+            -0.04839994068370268
+          ],
+          [
+            "i",
+            -0.322064788742351,
+            -0.7136856507076007
+          ]
+        ],
+        "wall_time_s": 67.4,
+        "peak_memory_mb": 215.5
+      }
+    },
+    {
+      "row": 1220,
+      "reference_points": 3,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "not solved within depth 1",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.7804415311135909,
+            -1.6524028992427784
+          ],
+          [
+            "d",
+            1.97241785788411,
+            -1.145884742772096
+          ],
+          [
+            "e",
+            -0.322064788742351,
+            -0.7136856507076007
+          ]
+        ],
+        "wall_time_s": 11.472,
+        "peak_memory_mb": 203.5
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [
+          {
+            "clauses": [
+              "f = on_line f b d, on_bline f b d",
+              "g = on_line g a d, on_bline g a d",
+              "h = on_bline h f g, on_bline h g e"
+            ],
+            "source": "cached",
+            "note": ""
+          }
+        ],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "goal reached before extraction stopped: circular proof dependencies",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.7804415311135909,
+            -1.6524028992427784
+          ],
+          [
+            "d",
+            1.97241785788411,
+            -1.145884742772096
+          ],
+          [
+            "e",
+            -0.322064788742351,
+            -0.7136856507076007
+          ]
+        ],
+        "wall_time_s": 51.43,
+        "peak_memory_mb": 239.4
+      }
+    },
+    {
+      "row": 330,
+      "reference_points": 3,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (22s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            -0.322064788742351,
+            -0.7136856507076007
+          ],
+          [
+            "d",
+            0.6265404784005448,
+            0.8255111545554434
+          ],
+          [
+            "e",
+            0.21327155153435973,
+            0.4589931219679968
+          ],
+          [
+            "f",
+            0.24359746308863414,
+            -0.0007167252521312895
+          ],
+          [
+            "g",
+            -0.02407070704972117,
+            -0.5870561115899301
+          ],
+          [
+            "h",
+            0.1522378448290969,
+            0.055912751923921374
+          ]
+        ],
+        "wall_time_s": 23.791,
+        "peak_memory_mb": 195.7
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (65s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            -0.322064788742351,
+            -0.7136856507076007
+          ],
+          [
+            "d",
+            0.6265404784005448,
+            0.8255111545554434
+          ],
+          [
+            "e",
+            0.21327155153435973,
+            0.4589931219679968
+          ],
+          [
+            "f",
+            0.24359746308863414,
+            -0.0007167252521312895
+          ],
+          [
+            "g",
+            -0.02407070704972117,
+            -0.5870561115899301
+          ],
+          [
+            "h",
+            0.1522378448290969,
+            0.055912751923921374
+          ]
+        ],
+        "wall_time_s": 67.745,
+        "peak_memory_mb": 196.0
+      }
+    },
+    {
+      "row": 871,
+      "reference_points": 3,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (22s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.7753340533933878,
+            -1.6545603747116826
+          ],
+          [
+            "d",
+            -0.322064788742351,
+            -0.7136856507076007
+          ],
+          [
+            "e",
+            0.5246287140181484,
+            -1.0574934735919712
+          ],
+          [
+            "f",
+            0.04373482530289535,
+            -1.0273105587089615
+          ],
+          [
+            "g",
+            -0.6896604090853196,
+            -0.5644200079219907
+          ]
+        ],
+        "wall_time_s": 23.538,
+        "peak_memory_mb": 204.4
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (65s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.7753340533933878,
+            -1.6545603747116826
+          ],
+          [
+            "d",
+            -0.322064788742351,
+            -0.7136856507076007
+          ],
+          [
+            "e",
+            0.5246287140181484,
+            -1.0574934735919712
+          ],
+          [
+            "f",
+            0.04373482530289535,
+            -1.0273105587089615
+          ],
+          [
+            "g",
+            -0.6896604090853196,
+            -0.5644200079219907
+          ]
+        ],
+        "wall_time_s": 67.544,
+        "peak_memory_mb": 203.7
+      }
+    },
+    {
+      "row": 224,
+      "reference_points": 3,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (22s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.6265404784005448,
+            0.8255111545554434
+          ],
+          [
+            "d",
+            1.818516805171064,
+            1.3320293110261257
+          ],
+          [
+            "e",
+            0.4502319265217267,
+            0.1825422910415919
+          ],
+          [
+            "f",
+            1.0462200899069862,
+            0.43580136927693297
+          ],
+          [
+            "g",
+            0.39146240922878717,
+            -0.03178066346302535
+          ],
+          [
+            "h",
+            0.7482260082143565,
+            0.3091718301592624
+          ]
+        ],
+        "wall_time_s": 23.581,
+        "peak_memory_mb": 208.2
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "not solved within depth 1",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.6265404784005448,
+            0.8255111545554434
+          ],
+          [
+            "d",
+            1.818516805171064,
+            1.3320293110261257
+          ],
+          [
+            "e",
+            0.4502319265217267,
+            0.1825422910415919
+          ],
+          [
+            "f",
+            1.0462200899069862,
+            0.43580136927693297
+          ],
+          [
+            "g",
+            0.39146240922878717,
+            -0.03178066346302535
+          ],
+          [
+            "h",
+            0.7482260082143565,
+            0.3091718301592624
+          ]
+        ],
+        "wall_time_s": 66.191,
+        "peak_memory_mb": 280.8
+      }
+    },
+    {
+      "row": 1573,
+      "reference_points": 3,
+      "short": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (22s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.06485518056720468,
+            0.03156830438528435
+          ],
+          [
+            "d",
+            0.8701448475755365,
+            0.6317071082430643
+          ],
+          [
+            "e",
+            -0.023954052276037103,
+            -0.16761881034993878
+          ],
+          [
+            "f",
+            0.46750001407137054,
+            0.3316377063141743
+          ],
+          [
+            "g",
+            -0.42659888578020305,
+            -0.4676882122788288
+          ],
+          [
+            "h",
+            0.6688224308234535,
+            0.4816724072786193
+          ]
+        ],
+        "wall_time_s": 23.735,
+        "peak_memory_mb": 197.7
+      },
+      "long": {
+        "transcript": false,
+        "proof": null,
+        "aux": [],
+        "verification": {
+          "status": "unchecked",
+          "reason": "No transcript returned"
+        },
+        "reason": "time limit (65s)",
+        "deduction_starts": 2,
+        "original_figure": [
+          [
+            "a",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "b",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "c",
+            0.06485518056720468,
+            0.03156830438528435
+          ],
+          [
+            "d",
+            0.8701448475755365,
+            0.6317071082430643
+          ],
+          [
+            "e",
+            -0.023954052276037103,
+            -0.16761881034993878
+          ],
+          [
+            "f",
+            0.46750001407137054,
+            0.3316377063141743
+          ],
+          [
+            "g",
+            -0.42659888578020305,
+            -0.4676882122788288
+          ],
+          [
+            "h",
+            0.6688224308234535,
+            0.4816724072786193
+          ]
+        ],
+        "wall_time_s": 67.55,
+        "peak_memory_mb": 193.4
+      }
+    }
+  ]
+}

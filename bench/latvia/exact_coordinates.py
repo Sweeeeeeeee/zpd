@@ -12,17 +12,18 @@ from pathlib import Path
 
 import sympy as sp
 
-from bench.latvia.construction import second_intersection
+from bench.latvia.construction import expand_intersection, second_intersection
 from bench.latvia.translation_status import GT, ROOT, problem_line
 
 OUTCOMES = ROOT / "results/latvia-domains/failure-audit/problem-outcomes.jsonl"
-INITIAL = {"segment", "triangle", "acute_triangle", "r_triangle", "iso_triangle",
-           "ieq_triangle", "iso_trapezoid", "quadrangle"}
-LINES = {"on_line", "on_pline", "on_tline", "on_bline", "on_aline", "s_angle", "lc_tangent"}
+INITIAL = {"segment", "between", "triangle", "acute_triangle", "r_triangle", "iso_triangle", "iso_triangle0",
+           "ieq_triangle", "iso_trapezoid", "trapezoid", "quadrangle", "eqdia_quadrangle", "eq_quadrangle"}
+LINES = {"on_line", "on_pline", "on_pline0", "on_tline", "on_bline", "on_aline", "s_angle", "lc_tangent",
+         "iso_triangle_vertex", "iso_triangle_vertex_angle"}
 DIRECT = {"free", "midpoint", "trisegment", "mirror", "reflect", "foot", "circle",
           "orthocenter", "parallelogram", "eq_triangle", "psquare", "intersection_lc",
-          "on_circle", "on_circum", "between_bound"}
-GOALS = {"coll", "para", "perp", "midp", "cong", "cyclic", "eqratio", "eqangle"}
+          "on_circle", "on_circum", "between_bound", "shift", "eqdistance", "circumcenter"}
+GOALS = {"coll", "para", "perp", "midp", "cong", "cyclic", "circle", "eqratio", "eqangle"}
 
 
 class Unsupported(ValueError):
@@ -80,7 +81,7 @@ def parse(text):
     clauses = []
     for clause in setup.strip().split(";"):
         lhs, rhs = clause.split("=")
-        clauses.append((lhs.split(), [part.split() for part in rhs.split(",")]))
+        clauses.append((lhs.split(), [call for part in rhs.split(",") for call in expand_intersection(part.split())]))
     return clauses, [goal.split() for goal in goals.strip().split(";")]
 
 
@@ -97,10 +98,16 @@ class Diagram:
         self.parameters.append(t)
         return t
 
+    def circle_point(self, center, radius):
+        t = self.parameter()
+        return center + ((1 - t**2) * radius + 2 * t * normal(radius)) / (1 + t**2)
+
     def initial(self, kind):
         origin, unit = point(0, 0), point(1, 0)
         if kind == "segment":
-            return [origin, unit]
+            return [point(self.parameter(), self.parameter()) for _ in range(2)] if self.points else [origin, unit]
+        if kind == "between":
+            return [point(self.parameter(), 0), origin, unit]
         if kind in ("triangle", "acute_triangle", "quadrangle"):
             pts = [origin, unit, point(self.parameter(), self.parameter())]
             if kind == "quadrangle":
@@ -108,17 +115,24 @@ class Diagram:
             return pts
         if kind == "r_triangle":
             return [origin, unit, point(0, self.parameter())]
-        if kind == "iso_triangle":
+        if kind in ("iso_triangle", "iso_triangle0"):
             return [point(0, self.parameter()), point(-1, 0), unit]
         if kind == "ieq_triangle":
             return [origin, unit, point(sp.S.Half, next(self.signs) * sp.sqrt(3) / 2)]
         if kind == "iso_trapezoid":
             t, h = self.parameter(), self.parameter()
             return [point(-1, 0), unit, point(t, h), point(-t, h)]
+        if kind == "trapezoid":
+            x, y, h = self.parameter(), self.parameter(), self.parameter()
+            return [origin, unit, point(x, h), point(y, h)]
+        if kind in ("eqdia_quadrangle", "eq_quadrangle"):
+            c = point(self.parameter(), self.parameter())
+            center, radius = (unit, c - origin) if kind == "eqdia_quadrangle" else (origin, c - unit)
+            return [origin, unit, c, self.circle_point(center, radius)]
         raise Unsupported(kind)
 
     def line(self, op, pts, angle=None):
-        if op == "on_bline":
+        if op in ("on_bline", "iso_triangle_vertex", "iso_triangle_vertex_angle"):
             return bisector(*pts)
         if op == "on_line":
             a, b = pts
@@ -137,7 +151,7 @@ class Diagram:
             theta = sp.Rational(angle.removesuffix("o")) * sp.pi / 180
             return b, (a - b) * sp.cos(theta) + normal(a - b) * sp.sin(theta)
         p, a, b = pts
-        return p, b - a if op == "on_pline" else normal(b - a)
+        return p, b - a if op in ("on_pline", "on_pline0") else normal(b - a)
 
     def construct(self, op, pts):
         if op == "free":
@@ -152,7 +166,10 @@ class Diagram:
             a, b, c = pts
             center = meet(bisector(a, b), bisector(a, c))
             return self.construct("on_circle", [center, a])
-        if op in {"midpoint", "trisegment", "psquare", "eq_triangle", "on_circle", "between_bound"}:
+        if op == "on_circle":
+            center, radius = pts
+            return [self.circle_point(center, radius - center)]
+        if op in {"midpoint", "trisegment", "psquare", "eq_triangle", "between_bound"}:
             a, b = pts
             v = b - a
             if op == "midpoint":
@@ -163,10 +180,7 @@ class Diagram:
                 return [a + normal(v)]
             if op == "eq_triangle":
                 return [(a + b + next(self.signs) * sp.sqrt(3) * normal(v)) / 2]
-            t = self.parameter()
-            if op == "between_bound":
-                return [a + t * v]
-            return [a + ((1 - t**2) * v + 2 * t * normal(v)) / (1 + t**2)]
+            return [a + self.parameter() * v]
         if op == "mirror":
             a, center = pts
             return [2 * center - a]
@@ -176,8 +190,12 @@ class Diagram:
             return [h if op == "foot" else 2 * h - a]
         if op == "parallelogram":
             return [a - b + c]
-        if op == "circle":
+        if op in ("circle", "circumcenter"):
             return [meet(bisector(a, b), bisector(a, c))]
+        if op == "eqdistance":
+            return [self.circle_point(a, c - b)]
+        if op == "shift":
+            return [a + b - c]
         if op == "orthocenter":
             return [meet((a, normal(c - b)), (b, normal(c - a)))]
         if op == "intersection_lc":
@@ -192,7 +210,7 @@ class Diagram:
         self.construction = ", ".join(" ".join(call) for call in calls)
         self.intersection_witness = None
         if len(calls) == 1 and calls[0][0] in INITIAL:
-            if self.points or calls[0][1:] != names:
+            if (self.points and calls[0][0] != "segment") or calls[0][1:] != names:
                 raise Unsupported(f"noninitial figure {calls[0][0]}")
             values = self.initial(calls[0][0])
         elif pair := second_intersection(calls):
@@ -267,6 +285,10 @@ class Diagram:
             # Translate a to the origin and expand the circle determinant.
             u, v, w = b - a, c - a, d - a
             return [u.dot(u) * det(v, w) - v.dot(v) * det(u, w) + w.dot(w) * det(u, v)]
+        if op == "circle":
+            o, a, b, c = pts
+            u, v, w = a - o, b - o, c - o
+            return [u.dot(u) - v.dot(v), u.dot(u) - w.dot(w)]
         dirs = [b - a for a, b in zip(pts[::2], pts[1::2], strict=True)]
         if any(all(reduced(component) == 0 for component in v) for v in dirs):
             raise Degenerate(f"zero segment in {op}")

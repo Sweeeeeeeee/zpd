@@ -10,16 +10,19 @@ from itertools import combinations
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from bench.latvia.construction import second_intersection
+from bench.latvia.construction import expand_intersection, second_intersection
 
 
 ROOT = Path(__file__).resolve().parents[1]
 TIME_LIMIT = 6
 HOSTED_WALL_LIMIT = 12  # The shared server may suspend the process between CPU slices.
-INITIAL = {"segment", "triangle", "acute_triangle", "r_triangle", "ieq_triangle", "quadrangle"}
-DERIVED = {"free", "midpoint", "circle", "foot", "orthocenter", "on_circle", "on_circum", "reflect", "between_bound"}
-LINE_OPERATIONS = {"on_line", "on_pline", "on_tline", "on_bline", "on_aline", "lc_tangent"}
-GOALS = {"coll", "midp", "para", "perp", "cong", "cyclic", "eqangle", "eqratio"}
+INITIAL = {"segment", "between", "triangle", "acute_triangle", "r_triangle", "ieq_triangle", "iso_triangle0",
+           "quadrangle", "trapezoid", "eq_quadrangle", "eqdia_quadrangle"}
+DERIVED = {"free", "segment", "midpoint", "circle", "circumcenter", "foot", "orthocenter", "on_circle", "on_circum",
+           "reflect", "mirror", "between_bound", "shift", "eqdistance"}
+LINE_OPERATIONS = {"on_line", "on_pline", "on_pline0", "on_tline", "on_bline", "on_aline", "lc_tangent",
+                   "iso_triangle_vertex", "iso_triangle_vertex_angle"}
+GOALS = {"coll", "midp", "para", "perp", "cong", "cyclic", "circle", "eqangle", "eqratio"}
 
 
 def side(a, b):
@@ -44,13 +47,16 @@ def given_lengths(setup):
             elif cmd == "on_circle":
                 x, o, a = args
                 equal(side(o, x), side(o, a), expression)
-            elif cmd == "circle":
+            elif cmd in ("circle", "circumcenter"):
                 o, a, b, c = args
                 equal(side(o, a), side(o, b), expression)
                 equal(side(o, a), side(o, c), expression)
             elif cmd == "mirror":
                 x, a, o = args
                 equal(side(o, x), side(o, a), expression)
+            elif cmd == "eqdistance":
+                x, o, a, b = args
+                equal(side(o, x), side(a, b), expression)
     return sides, midpoints
 
 
@@ -147,7 +153,8 @@ def _hosted_certificate(problem):
 def goal_certificate(problem, *, reuse_imports=False, noncollinear=()):
     """Check validated, normalized scanner input with a separate bounded process."""
     setup, goal = problem.split(" ? ")
-    clauses = [[call.split() for call in clause.split(" = ")[1].split(", ")] for clause in setup.split("; ")]
+    clauses = [[call for text in clause.split(" = ")[1].split(", ") for call in expand_intersection(text.split())]
+               for clause in setup.split("; ")]
     operations = [tuple(call[0] for call in clause) for clause in clauses]
     # Diagram uses the same unit-segment gauge for two independent free points.
     free_segment = operations[:2] == [("free",), ("free",)]
@@ -263,11 +270,14 @@ def calculate(problem, noncollinear=()):
     if cyclic and cyclic not in triples:
         triples = (*triples, cyclic)
     conditions = ["The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0)."]
+    if initial in ("between", "iso_triangle0"):
+        conditions = ["A Euclidean similarity fixes the length and direction of the original base segment."]
     if initial == "acute_triangle":
         conditions.append("The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.")
     if initial == "ieq_triangle":
         conditions.append("Reflection places the equilateral triangle above its first side. The supported constructions and goals are invariant under reflection of the whole figure.")
-    if any(len(calls) == 1 and calls[0][0] in ("on_circle", "on_circum") for _, calls in clauses):
+    chart_ops = ("on_circle", "on_circum", "eqdistance", "eq_quadrangle", "eqdia_quadrangle")
+    if any(len(calls) == 1 and calls[0][0] in chart_ops for _, calls in clauses):
         conditions.append("The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.")
     if any(call[0] == "between_bound" for _, calls in clauses for call in calls):
         conditions.append("A point between the endpoints lies on the full line used for the calculation.")
@@ -278,7 +288,7 @@ def calculate(problem, noncollinear=()):
         for names, calls in clauses:
             for op, *args in calls:
                 parents = args[len(names):]
-                if op in ("circle", "on_circum", "foot", "orthocenter", "on_aline"):
+                if op in ("circle", "circumcenter", "on_circum", "foot", "orthocenter", "on_aline"):
                     if op == "on_aline":
                         parents = parents[2:]
                     a, b, c = (diagram.points[n] for n in parents)
@@ -297,7 +307,7 @@ def calculate(problem, noncollinear=()):
             diagram.clause(names, calls)
             if diagram.intersection_witness:
                 conditions.append(f"{names[0]} is the second intersection, distinct from {diagram.intersection_witness}.")
-            if len(calls) == 1 and calls[0][0] in ("on_circle", "on_circum"):
+            if len(calls) == 1 and calls[0][0] in chart_ops:
                 circle_parameters.append(diagram.parameters[-1])
             construction = ", ".join(" ".join([op, *args[len(names):]]) for op, *args in calls)
             for name in names:
@@ -311,8 +321,8 @@ def calculate(problem, noncollinear=()):
                 steps.append(f"{name} = ({x}, {y})   [{construction}]")
         if goal[0] in ("coll", "midp") and len(set(goal[1:])) != 3:
             raise Degenerate("the goal needs three distinct points")
-        if cyclic and len(set(cyclic)) != 4:
-            raise Degenerate("a cyclic goal needs four distinct points")
+        if goal[0] in ("circle", "cyclic") and len(set(goal[1:])) != 4:
+            raise Degenerate("a circle goal needs four distinct points")
         residuals = [reduced(value) for value in diagram.residuals(goal)]
     except (Degenerate, Unsupported) as exc:
         return {"status": "inapplicable", "reason": str(exc)}
@@ -328,6 +338,7 @@ def calculate(problem, noncollinear=()):
         "eqratio": "Difference of the cross-products of squared segment lengths",
         "coll": "Determinant of the two vectors from the first point",
         "cyclic": "Circle determinant for four distinct points with a proved noncollinear triple",
+        "circle": "Differences of squared distances from the center to three distinct vertices",
     }
     result = {
         "status": "verified", "method": "Exact coordinates", "goal": " ".join(goal), "steps": steps, "assumptions": conditions,
@@ -335,7 +346,7 @@ def calculate(problem, noncollinear=()):
         "parameters": [str(t) for t in diagram.parameters],
     }
     if triples:
-        if initial in ("triangle", "acute_triangle", "r_triangle", "ieq_triangle"):
+        if initial in ("triangle", "acute_triangle", "r_triangle", "ieq_triangle", "iso_triangle0"):
             a, b, c = (diagram.points[name] for name in clauses[0][0])
             required_nonzero.append((det(b - a, c - a), "The original triangle is nondegenerate."))
         proofs = noncollinear_certificates(diagram, triples, required_nonzero, circle_parameters)

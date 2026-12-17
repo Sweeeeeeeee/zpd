@@ -1,6 +1,7 @@
 """Build the English paper's charts and TeX tables from verified study output."""
 
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -84,6 +85,51 @@ def persistent_miss_chart(windows, output):
     axis.invert_yaxis()
     axis.grid(axis="x", color="#E3E8EE")
     fig.savefig(output, metadata={"Title": "Persistent misses by reference point count"})
+    plt.close(fig)
+
+
+def scanner_coverage_chart(initial_path, current_path, replay_path, output):
+    initial = json.loads(initial_path.read_bytes())["summary"]
+    current_bytes = current_path.read_bytes()
+    current = json.loads(current_bytes)["summary"]
+    replay = json.loads(replay_path.read_bytes())
+    if replay["report_sha256"] != sha256(current_bytes).hexdigest():
+        raise ValueError("The replay did not use this scanner report.")
+    first, second = (report["policies"]["deduction"] for report in (initial, current))
+    verified = [first["verified_rows"], second["verified_rows"], replay["transcript_check_counts"]["verified"]]
+    transcripts = [first["outcomes"]["transcript"], second["outcomes"]["transcript"]]
+    if replay["matching_replays"] != transcripts[-1]:
+        raise ValueError("The number of identical replays differs from the original transcripts.")
+    transcripts.append(replay["matching_replays"])
+    accepted = [initial["eligible_rows"], current["eligible_rows"], current["eligible_rows"]]
+    current_total = current["eligible_rows"] + current["excluded_rows"]
+    totals = [initial["eligible_rows"] + initial["excluded_rows"], current_total, current_total]
+    bands = np.diff(np.asarray([[0] * 3, verified, transcripts, accepted, totals]), axis=0)
+    labels = ("Original scanner", "Revised matcher and checker", "Same transcripts, expanded checker")
+    colors = (NAVY, "#E3A85B", "#B6C5CE", "#E9EDF1")
+    headings = ("Verified transcript", "Unchecked transcript", "Accepted, no transcript", "Excluded at validation")
+    fig, axis = plt.subplots(figsize=(7.1, 2.64), layout="constrained")
+    start = np.zeros(3)
+    for band, color, title in zip(bands, colors, headings, strict=True):
+        bars = axis.barh(labels, band, left=start, color=color, height=0.56, label=title)
+        if title == headings[0]:
+            axis.bar_label(bars, labels=[f"{count}" if count >= 7 else "" for count in band],
+                           label_type="center", color="white", weight="bold")
+            for index, count in enumerate(band):
+                if count < 7:
+                    axis.annotate(str(count), (int(count), index), xytext=(3, 0), textcoords="offset points",
+                                  ha="left", va="center", weight="bold")
+        else:
+            axis.bar_label(bars, label_type="center")
+        start += band
+    axis.invert_yaxis()
+    axis.yaxis.set_ticks_position("none")
+    axis.spines["left"].set_visible(False)
+    axis.set_xticks(np.arange(0, totals[-1] + 1, 20))
+    axis.set_xlim(0, totals[-1])
+    axis.set_xlabel("JGEXDiv encodings in given-point deduction")
+    axis.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, fontsize=8, frameon=False)
+    fig.savefig(output, metadata={"Title": "Scanner coverage on the external JGEXDiv dataset"})
     plt.close(fig)
 
 
@@ -294,5 +340,12 @@ if __name__ == "__main__":
     parser.add_argument("--analysis", type=Path, default=ANALYSIS)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--proposal-budget", type=Path, default=PROPOSAL_BUDGET)
+    parser.add_argument("--scanner-coverage-only", action="store_true", help="draw the external scanner coverage figure")
     options = parser.parse_args()
-    build(options.analysis, options.output, options.proposal_budget)
+    if options.scanner_coverage_only:
+        base = ROOT / "results/difficulty"
+        scanner_coverage_chart(base / "dec17/jgexdiv.json", base / "dec17-evening/jgexdiv-current.json",
+                               base / "dec17-evening/jgexdiv-expanded-verifier.json",
+                               options.output / "scanner-coverage.pdf")
+    else:
+        build(options.analysis, options.output, options.proposal_budget)

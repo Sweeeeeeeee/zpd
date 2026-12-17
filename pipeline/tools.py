@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SOURCE_DRAWING_ATTEMPTS = 128
 
 
 
@@ -152,9 +153,9 @@ class DDARTool(Tool):
 
         if not state.aux:
             row = {"placement_review": self.source_review}
-            selected = select_source_drawing(state.text(), row, builder, limit=32)
+            selected = select_source_drawing(state.text(), row, builder, limit=SOURCE_DRAWING_ATTEMPTS)
             if selected.setup is None:
-                raise ValueError("No source-conforming drawing was found in 32 attempts.")
+                raise ValueError(f"No source-conforming drawing was found in {SOURCE_DRAWING_ATTEMPTS} attempts.")
             if self.on_original_figure:
                 self.on_original_figure(selected.setup)
             self._source_setup = selected.setup

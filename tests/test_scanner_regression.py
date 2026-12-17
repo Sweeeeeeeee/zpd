@@ -448,3 +448,25 @@ def test_reviewed_scans_keep_the_same_goal_blind_original_figure_in_both_policie
     wrong = run(wrong_goal, "deduction")
     assert wrong["status"] == "construction_failed" and not wrong["independently_verified"]
     assert wrong["original_figure"] == left["original_figure"]
+
+
+def test_coordinate_checker_accepts_native_line_intersections_and_between():
+    perpendicular = ("a b c = triangle a b c; d e = segment d e; "
+                     "x = intersection_lt x a b c d e ? perp c x d e")
+    assert goal_certificate(perpendicular)["status"] == "verified"
+    assert goal_certificate(perpendicular.replace("perp c", "para c"))["status"] == "unverified"
+    between = "m a b = between m a b ? coll a m b"
+    assert goal_certificate(between)["status"] == "verified"
+    assert goal_certificate(between.replace("coll a m b", "cong a m m b"))["status"] == "unverified"
+
+
+def test_circumcenter_goal_needs_two_equalities_covering_three_radii():
+    problem = "a b c = triangle a b c; o = circumcenter o a b c ? circle o a b c"
+    assert goal_certificate(problem)["status"] == "verified"
+    proof = ("## Assumptions:\n[C0] : AO = BO\n[C1] : BO = CO\n"
+             "# Goals\nO is the circumcenter of the circle ●ABC : Proved [0]\n# Proof:\n"
+             "000. | AO = BO, BO = CO =(Direct consequence)> O is the circumcenter of the circle ●ABC [0]\n"
+             "# Appendix: AR deductions:\nEnd of proof.")
+    assert replay(problem, proof, [])["status"] == "verified"
+    assert replay(problem, proof.replace("AO = BO, BO = CO", "AO = BO, AO = BO"), [])["status"] == "unchecked"
+    assert goal_certificate(problem.replace("? circle o a b c", "? circle o a b a"))["status"] == "inapplicable"
