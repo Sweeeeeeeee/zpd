@@ -1,0 +1,1037 @@
+{
+  "kind": "Exploratory verification of saved transcripts without new search",
+  "input_sha256": "8ac636543bd30f9251842c8394c4f859375e4e8d3949a1968b5bed2f5a686955",
+  "cases": [
+    {
+      "id": "latvia/national/1976-77_27/grade08/p3",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "deduction",
+      "proof_sha256": "019d3751731fd881cb924009d8ee990500f844acaaed5184530e5e019bb8bde1",
+      "originally_verified": false,
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "cyclic m x y z",
+        "steps": [
+          "m = (0, 0)   [triangle]",
+          "a = (1, 0)   [triangle]",
+          "b = (t1, t2)   [triangle]",
+          "c = (t3*(t1**2 - t1 + t2**2 + t2*t3)/(t2*(t3**2 + 1)), t3*(t1**2*t3 - t1*t3 + t2**2*t3 - t2)/(t2*(t3**2 + 1)))   [on_circum m a b]",
+          "x = (1/2, 0)   [midpoint m a]",
+          "y = (t1/2, t2/2)   [midpoint m b]",
+          "z = (t3*(t1**2 - t1 + t2**2 + t2*t3)/(2*t2*(t3**2 + 1)), t3*(t1**2*t3 - t1*t3 + t2**2*t3 - t2)/(2*t2*(t3**2 + 1)))   [midpoint m c]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+          "m a b must be noncollinear for on_circum.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Circle determinant for four distinct points with a proved noncollinear triple",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2",
+          "t3"
+        ],
+        "noncollinear": [
+          {
+            "points": [
+              "m",
+              "x",
+              "y",
+              "z"
+            ],
+            "determinant": "t2/4",
+            "conditions": [
+              "m a b must be noncollinear for on_circum."
+            ],
+            "witness": [
+              "m",
+              "x",
+              "y"
+            ]
+          }
+        ]
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "r03",
+            "premise": "C0",
+            "conclusion": "∠(AB,AC) = ∠(BM,CM)"
+          },
+          {
+            "step": 1,
+            "rule": "r06",
+            "premises": [
+              "C1",
+              "C2"
+            ],
+            "conclusion": "AC ∥ XZ"
+          },
+          {
+            "step": 2,
+            "rule": "r56",
+            "premise": "C3",
+            "conclusion": "B, M, Y are collinear"
+          },
+          {
+            "step": 3,
+            "rule": "r82",
+            "premise": "2",
+            "conclusion": "BM ∥ MY"
+          },
+          {
+            "step": 4,
+            "rule": "r56",
+            "premise": "C2",
+            "conclusion": "C, M, Z are collinear"
+          },
+          {
+            "step": 5,
+            "rule": "r82",
+            "premise": "4",
+            "conclusion": "CM ∥ MZ"
+          },
+          {
+            "step": 6,
+            "rule": "r06",
+            "premises": [
+              "C1",
+              "C3"
+            ],
+            "conclusion": "XY ∥ AB"
+          },
+          {
+            "step": 7,
+            "rule": "AR:angle",
+            "premises": [
+              "0",
+              "1",
+              "3",
+              "5",
+              "6"
+            ],
+            "conclusion": "∠(MY,XY) = ∠(MZ,XZ)"
+          },
+          {
+            "step": 8,
+            "rule": "r04",
+            "premises": [
+              "7",
+              "N0"
+            ],
+            "conclusion": "MXYZ are cyclic"
+          }
+        ],
+        "goal_reference": "[8]"
+      },
+      "auxiliary_certificate": null
+    },
+    {
+      "id": "latvia/national/1976-77_27/grade08/p3",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "one_point",
+      "proof_sha256": "019d3751731fd881cb924009d8ee990500f844acaaed5184530e5e019bb8bde1",
+      "originally_verified": false,
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "cyclic m x y z",
+        "steps": [
+          "m = (0, 0)   [triangle]",
+          "a = (1, 0)   [triangle]",
+          "b = (t1, t2)   [triangle]",
+          "c = (t3*(t1**2 - t1 + t2**2 + t2*t3)/(t2*(t3**2 + 1)), t3*(t1**2*t3 - t1*t3 + t2**2*t3 - t2)/(t2*(t3**2 + 1)))   [on_circum m a b]",
+          "x = (1/2, 0)   [midpoint m a]",
+          "y = (t1/2, t2/2)   [midpoint m b]",
+          "z = (t3*(t1**2 - t1 + t2**2 + t2*t3)/(2*t2*(t3**2 + 1)), t3*(t1**2*t3 - t1*t3 + t2**2*t3 - t2)/(2*t2*(t3**2 + 1)))   [midpoint m c]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+          "m a b must be noncollinear for on_circum.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Circle determinant for four distinct points with a proved noncollinear triple",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2",
+          "t3"
+        ],
+        "noncollinear": [
+          {
+            "points": [
+              "m",
+              "x",
+              "y",
+              "z"
+            ],
+            "determinant": "t2/4",
+            "conditions": [
+              "m a b must be noncollinear for on_circum."
+            ],
+            "witness": [
+              "m",
+              "x",
+              "y"
+            ]
+          }
+        ]
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "r03",
+            "premise": "C0",
+            "conclusion": "∠(AB,AC) = ∠(BM,CM)"
+          },
+          {
+            "step": 1,
+            "rule": "r06",
+            "premises": [
+              "C1",
+              "C2"
+            ],
+            "conclusion": "AC ∥ XZ"
+          },
+          {
+            "step": 2,
+            "rule": "r56",
+            "premise": "C3",
+            "conclusion": "B, M, Y are collinear"
+          },
+          {
+            "step": 3,
+            "rule": "r82",
+            "premise": "2",
+            "conclusion": "BM ∥ MY"
+          },
+          {
+            "step": 4,
+            "rule": "r56",
+            "premise": "C2",
+            "conclusion": "C, M, Z are collinear"
+          },
+          {
+            "step": 5,
+            "rule": "r82",
+            "premise": "4",
+            "conclusion": "CM ∥ MZ"
+          },
+          {
+            "step": 6,
+            "rule": "r06",
+            "premises": [
+              "C1",
+              "C3"
+            ],
+            "conclusion": "XY ∥ AB"
+          },
+          {
+            "step": 7,
+            "rule": "AR:angle",
+            "premises": [
+              "0",
+              "1",
+              "3",
+              "5",
+              "6"
+            ],
+            "conclusion": "∠(MY,XY) = ∠(MZ,XZ)"
+          },
+          {
+            "step": 8,
+            "rule": "r04",
+            "premises": [
+              "7",
+              "N0"
+            ],
+            "conclusion": "MXYZ are cyclic"
+          }
+        ],
+        "goal_reference": "[8]"
+      },
+      "auxiliary_certificate": null
+    },
+    {
+      "id": "latvia/national/1981-82_32/grade11/p2",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "deduction",
+      "proof_sha256": "ac529016abc7f1a2ed449525300cfb473048d899151b731cd5932864ec40e347",
+      "originally_verified": false,
+      "goal_certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      "transcript_check": {
+        "status": "unchecked",
+        "reason": "The original goal needs a coordinate certificate."
+      },
+      "auxiliary_certificate": null
+    },
+    {
+      "id": "latvia/national/1981-82_32/grade11/p2",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "one_point",
+      "proof_sha256": "ac529016abc7f1a2ed449525300cfb473048d899151b731cd5932864ec40e347",
+      "originally_verified": false,
+      "goal_certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      "transcript_check": {
+        "status": "unchecked",
+        "reason": "The original goal needs a coordinate certificate."
+      },
+      "auxiliary_certificate": null
+    },
+    {
+      "id": "latvia/open/2018-19_46/grade12/p3",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "one_point",
+      "proof_sha256": "b49a5b8d12a86c34d5258c9c650de47eb35a3a7eaae7acd667ead3f1133565c7",
+      "originally_verified": false,
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "cong e g f g",
+        "steps": [
+          "a = (0, 0)   [triangle]",
+          "b = (1, 0)   [triangle]",
+          "c = (t1, t2)   [triangle]",
+          "d = ((t1 - t2)*(t1 + t2)/(t1**2 + t2**2), 2*t1*t2/(t1**2 + t2**2))   [on_circle a b, on_circle c b]",
+          "e = ((t1 - t2)*(t1 + t2)*(2*t1 - 1)/(t1**2 + t2**2), 2*t1*t2*(2*t1 - 1)/(t1**2 + t2**2))   [on_line a d, on_circum a b c]",
+          "f = (-(t1**2 - t1 + t2**2 - t2)*(t1**2 - t1 + t2**2 + t2)/((t1**2 + t2**2)*(t1**2 - 2*t1 + t2**2 + 1)), 2*t2*(t1**2 - t1 + t2**2)/((t1**2 + t2**2)*(t1**2 - 2*t1 + t2**2 + 1)))   [on_line c d, on_circum a b c]",
+          "g = (-t1*(t1**2 - 2*t1 + t2**2)/(t1**2 + t2**2), t1*(t1**3 - t1**2 + t1*t2**2 + t2**2)/(t2*(t1**2 + t2**2)))   [on_line b d, on_circum a b c]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "d is the second intersection, distinct from b.",
+          "a b c must be noncollinear for on_circum.",
+          "e is the second intersection, distinct from a.",
+          "a b c must be noncollinear for on_circum.",
+          "f is the second intersection, distinct from c.",
+          "a b c must be noncollinear for on_circum.",
+          "g is the second intersection, distinct from b.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Squared length of the first segment minus squared length of the second",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2"
+        ],
+        "noncollinear": [
+          {
+            "points": [
+              "a",
+              "b",
+              "c"
+            ],
+            "determinant": "t2",
+            "conditions": [
+              "a b c must be noncollinear for on_circum."
+            ]
+          },
+          {
+            "points": [
+              "a",
+              "b",
+              "d"
+            ],
+            "determinant": "2*t1*t2/(t1**2 + t2**2)",
+            "conditions": [
+              "a and g are distinct",
+              "a b c must be noncollinear for on_circum."
+            ]
+          },
+          {
+            "points": [
+              "b",
+              "c",
+              "d"
+            ],
+            "determinant": "2*t2*(t1**2 - t1 + t2**2)/(t1**2 + t2**2)",
+            "conditions": [
+              "a b c must be noncollinear for on_circum.",
+              "b and f are distinct"
+            ]
+          },
+          {
+            "points": [
+              "d",
+              "e",
+              "g"
+            ],
+            "determinant": "2*t1*(t1 - 1)**2/t2",
+            "conditions": [
+              "a and g are distinct",
+              "d and e are distinct"
+            ]
+          },
+          {
+            "points": [
+              "d",
+              "f",
+              "g"
+            ],
+            "determinant": "-2*(t1 - 1)**2*(t1**2 - t1 + t2**2)/(t2*(t1**2 - 2*t1 + t2**2 + 1))",
+            "conditions": [
+              "b and f are distinct",
+              "d and e are distinct"
+            ]
+          }
+        ]
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "r03",
+            "premise": "C0",
+            "conclusion": "∠(AB,BC) = ∠(AG,CG)"
+          },
+          {
+            "step": 1,
+            "rule": "r13",
+            "premises": [
+              "C1",
+              "N0"
+            ],
+            "conclusion": "∠(AB,BD) = ∠(BD,AD)"
+          },
+          {
+            "step": 2,
+            "rule": "Direct consequence",
+            "premises": [
+              "C0",
+              "C2",
+              "C3",
+              "N1"
+            ],
+            "conclusion": "ACEG are cyclic"
+          },
+          {
+            "step": 3,
+            "rule": "r03",
+            "premise": "2",
+            "conclusion": "∠(AE,CE) = ∠(AG,CG)"
+          },
+          {
+            "step": 4,
+            "rule": "Direct consequence",
+            "premises": [
+              "C2",
+              "C3",
+              "N1"
+            ],
+            "conclusion": "BCEF are cyclic"
+          },
+          {
+            "step": 5,
+            "rule": "r03",
+            "premise": "4",
+            "conclusion": "∠(BC,CE) = ∠(BF,EF)"
+          },
+          {
+            "step": 6,
+            "rule": "Direct consequence",
+            "premises": [
+              "C0",
+              "C2",
+              "C3",
+              "N1"
+            ],
+            "conclusion": "BEFG are cyclic"
+          },
+          {
+            "step": 7,
+            "rule": "r03",
+            "premise": "6",
+            "conclusion": "∠(BF,BG) = ∠(EF,EG)"
+          },
+          {
+            "step": 8,
+            "rule": "r82",
+            "premise": "C4",
+            "conclusion": "BG ∥ BD"
+          },
+          {
+            "step": 9,
+            "rule": "r82",
+            "premise": "C4",
+            "conclusion": "BG ∥ DG"
+          },
+          {
+            "step": 10,
+            "rule": "r82",
+            "premise": "C5",
+            "conclusion": "DE ∥ AD"
+          },
+          {
+            "step": 11,
+            "rule": "r82",
+            "premise": "C5",
+            "conclusion": "DE ∥ AE"
+          },
+          {
+            "step": 12,
+            "rule": "AR:angle",
+            "premises": [
+              "0",
+              "1",
+              "3",
+              "5",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11"
+            ],
+            "conclusion": "∠(DE,DG) = ∠(EG,DE)"
+          },
+          {
+            "step": 13,
+            "rule": "r14",
+            "premises": [
+              "12",
+              "N2"
+            ],
+            "conclusion": "DG = EG"
+          },
+          {
+            "step": 14,
+            "rule": "r03",
+            "premise": "C2",
+            "conclusion": "∠(AB,AF) = ∠(BC,CF)"
+          },
+          {
+            "step": 15,
+            "rule": "Direct consequence",
+            "premises": [
+              "C0",
+              "C2",
+              "C3",
+              "N1"
+            ],
+            "conclusion": "ABFG are cyclic"
+          },
+          {
+            "step": 16,
+            "rule": "r03",
+            "premise": "15",
+            "conclusion": "∠(AF,BF) = ∠(AG,BG)"
+          },
+          {
+            "step": 17,
+            "rule": "r13",
+            "premises": [
+              "C6",
+              "N3"
+            ],
+            "conclusion": "∠(BC,BD) = ∠(BD,CD)"
+          },
+          {
+            "step": 18,
+            "rule": "Direct consequence",
+            "premises": [
+              "C0",
+              "C2",
+              "C3",
+              "N1"
+            ],
+            "conclusion": "BCFG are cyclic"
+          },
+          {
+            "step": 19,
+            "rule": "r03",
+            "premise": "18",
+            "conclusion": "∠(BC,BF) = ∠(CG,FG)"
+          },
+          {
+            "step": 20,
+            "rule": "r82",
+            "premise": "C7",
+            "conclusion": "DF ∥ CD"
+          },
+          {
+            "step": 21,
+            "rule": "r82",
+            "premise": "C7",
+            "conclusion": "DF ∥ CF"
+          },
+          {
+            "step": 22,
+            "rule": "AR:angle",
+            "premises": [
+              "14",
+              "0",
+              "16",
+              "17",
+              "19",
+              "8",
+              "9",
+              "20",
+              "21"
+            ],
+            "conclusion": "∠(DF,DG) = ∠(FG,DF)"
+          },
+          {
+            "step": 23,
+            "rule": "r14",
+            "premises": [
+              "22",
+              "N4"
+            ],
+            "conclusion": "DG = FG"
+          },
+          {
+            "step": 24,
+            "rule": "AR:ratio",
+            "premises": [
+              "13",
+              "23"
+            ],
+            "conclusion": "FG = EG"
+          }
+        ],
+        "goal_reference": "[24]"
+      },
+      "auxiliary_certificate": null
+    },
+    {
+      "id": "latvia/open/2018-19_46/grade12/p3",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "deduction",
+      "proof_sha256": "b49a5b8d12a86c34d5258c9c650de47eb35a3a7eaae7acd667ead3f1133565c7",
+      "originally_verified": false,
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "cong e g f g",
+        "steps": [
+          "a = (0, 0)   [triangle]",
+          "b = (1, 0)   [triangle]",
+          "c = (t1, t2)   [triangle]",
+          "d = ((t1 - t2)*(t1 + t2)/(t1**2 + t2**2), 2*t1*t2/(t1**2 + t2**2))   [on_circle a b, on_circle c b]",
+          "e = ((t1 - t2)*(t1 + t2)*(2*t1 - 1)/(t1**2 + t2**2), 2*t1*t2*(2*t1 - 1)/(t1**2 + t2**2))   [on_line a d, on_circum a b c]",
+          "f = (-(t1**2 - t1 + t2**2 - t2)*(t1**2 - t1 + t2**2 + t2)/((t1**2 + t2**2)*(t1**2 - 2*t1 + t2**2 + 1)), 2*t2*(t1**2 - t1 + t2**2)/((t1**2 + t2**2)*(t1**2 - 2*t1 + t2**2 + 1)))   [on_line c d, on_circum a b c]",
+          "g = (-t1*(t1**2 - 2*t1 + t2**2)/(t1**2 + t2**2), t1*(t1**3 - t1**2 + t1*t2**2 + t2**2)/(t2*(t1**2 + t2**2)))   [on_line b d, on_circum a b c]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "d is the second intersection, distinct from b.",
+          "a b c must be noncollinear for on_circum.",
+          "e is the second intersection, distinct from a.",
+          "a b c must be noncollinear for on_circum.",
+          "f is the second intersection, distinct from c.",
+          "a b c must be noncollinear for on_circum.",
+          "g is the second intersection, distinct from b.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Squared length of the first segment minus squared length of the second",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2"
+        ],
+        "noncollinear": [
+          {
+            "points": [
+              "a",
+              "b",
+              "c"
+            ],
+            "determinant": "t2",
+            "conditions": [
+              "a b c must be noncollinear for on_circum."
+            ]
+          },
+          {
+            "points": [
+              "a",
+              "b",
+              "d"
+            ],
+            "determinant": "2*t1*t2/(t1**2 + t2**2)",
+            "conditions": [
+              "a and g are distinct",
+              "a b c must be noncollinear for on_circum."
+            ]
+          },
+          {
+            "points": [
+              "b",
+              "c",
+              "d"
+            ],
+            "determinant": "2*t2*(t1**2 - t1 + t2**2)/(t1**2 + t2**2)",
+            "conditions": [
+              "a b c must be noncollinear for on_circum.",
+              "b and f are distinct"
+            ]
+          },
+          {
+            "points": [
+              "d",
+              "e",
+              "g"
+            ],
+            "determinant": "2*t1*(t1 - 1)**2/t2",
+            "conditions": [
+              "a and g are distinct",
+              "d and e are distinct"
+            ]
+          },
+          {
+            "points": [
+              "d",
+              "f",
+              "g"
+            ],
+            "determinant": "-2*(t1 - 1)**2*(t1**2 - t1 + t2**2)/(t2*(t1**2 - 2*t1 + t2**2 + 1))",
+            "conditions": [
+              "b and f are distinct",
+              "d and e are distinct"
+            ]
+          }
+        ]
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "r03",
+            "premise": "C0",
+            "conclusion": "∠(AB,BC) = ∠(AG,CG)"
+          },
+          {
+            "step": 1,
+            "rule": "r13",
+            "premises": [
+              "C1",
+              "N0"
+            ],
+            "conclusion": "∠(AB,BD) = ∠(BD,AD)"
+          },
+          {
+            "step": 2,
+            "rule": "Direct consequence",
+            "premises": [
+              "C0",
+              "C2",
+              "C3",
+              "N1"
+            ],
+            "conclusion": "ACEG are cyclic"
+          },
+          {
+            "step": 3,
+            "rule": "r03",
+            "premise": "2",
+            "conclusion": "∠(AE,CE) = ∠(AG,CG)"
+          },
+          {
+            "step": 4,
+            "rule": "Direct consequence",
+            "premises": [
+              "C2",
+              "C3",
+              "N1"
+            ],
+            "conclusion": "BCEF are cyclic"
+          },
+          {
+            "step": 5,
+            "rule": "r03",
+            "premise": "4",
+            "conclusion": "∠(BC,CE) = ∠(BF,EF)"
+          },
+          {
+            "step": 6,
+            "rule": "Direct consequence",
+            "premises": [
+              "C0",
+              "C2",
+              "C3",
+              "N1"
+            ],
+            "conclusion": "BEFG are cyclic"
+          },
+          {
+            "step": 7,
+            "rule": "r03",
+            "premise": "6",
+            "conclusion": "∠(BF,BG) = ∠(EF,EG)"
+          },
+          {
+            "step": 8,
+            "rule": "r82",
+            "premise": "C4",
+            "conclusion": "BG ∥ BD"
+          },
+          {
+            "step": 9,
+            "rule": "r82",
+            "premise": "C4",
+            "conclusion": "BG ∥ DG"
+          },
+          {
+            "step": 10,
+            "rule": "r82",
+            "premise": "C5",
+            "conclusion": "DE ∥ AD"
+          },
+          {
+            "step": 11,
+            "rule": "r82",
+            "premise": "C5",
+            "conclusion": "DE ∥ AE"
+          },
+          {
+            "step": 12,
+            "rule": "AR:angle",
+            "premises": [
+              "0",
+              "1",
+              "3",
+              "5",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11"
+            ],
+            "conclusion": "∠(DE,DG) = ∠(EG,DE)"
+          },
+          {
+            "step": 13,
+            "rule": "r14",
+            "premises": [
+              "12",
+              "N2"
+            ],
+            "conclusion": "DG = EG"
+          },
+          {
+            "step": 14,
+            "rule": "r03",
+            "premise": "C2",
+            "conclusion": "∠(AB,AF) = ∠(BC,CF)"
+          },
+          {
+            "step": 15,
+            "rule": "Direct consequence",
+            "premises": [
+              "C0",
+              "C2",
+              "C3",
+              "N1"
+            ],
+            "conclusion": "ABFG are cyclic"
+          },
+          {
+            "step": 16,
+            "rule": "r03",
+            "premise": "15",
+            "conclusion": "∠(AF,BF) = ∠(AG,BG)"
+          },
+          {
+            "step": 17,
+            "rule": "r13",
+            "premises": [
+              "C6",
+              "N3"
+            ],
+            "conclusion": "∠(BC,BD) = ∠(BD,CD)"
+          },
+          {
+            "step": 18,
+            "rule": "Direct consequence",
+            "premises": [
+              "C0",
+              "C2",
+              "C3",
+              "N1"
+            ],
+            "conclusion": "BCFG are cyclic"
+          },
+          {
+            "step": 19,
+            "rule": "r03",
+            "premise": "18",
+            "conclusion": "∠(BC,BF) = ∠(CG,FG)"
+          },
+          {
+            "step": 20,
+            "rule": "r82",
+            "premise": "C7",
+            "conclusion": "DF ∥ CD"
+          },
+          {
+            "step": 21,
+            "rule": "r82",
+            "premise": "C7",
+            "conclusion": "DF ∥ CF"
+          },
+          {
+            "step": 22,
+            "rule": "AR:angle",
+            "premises": [
+              "14",
+              "0",
+              "16",
+              "17",
+              "19",
+              "8",
+              "9",
+              "20",
+              "21"
+            ],
+            "conclusion": "∠(DF,DG) = ∠(FG,DF)"
+          },
+          {
+            "step": 23,
+            "rule": "r14",
+            "premises": [
+              "22",
+              "N4"
+            ],
+            "conclusion": "DG = FG"
+          },
+          {
+            "step": 24,
+            "rule": "AR:ratio",
+            "premises": [
+              "13",
+              "23"
+            ],
+            "conclusion": "FG = EG"
+          }
+        ],
+        "goal_reference": "[24]"
+      },
+      "auxiliary_certificate": null
+    },
+    {
+      "id": "latvia/regional/2000-01_51/grade12/p2",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "deduction",
+      "proof_sha256": "82d1c92266066aa96d57eb0a5553da8bf5da9c26474b01ee7529843c98b81cdd",
+      "originally_verified": false,
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "perp o m c d",
+        "steps": [
+          "o = (0, 0)   [segment]",
+          "a = (1, 0)   [segment]",
+          "b = (-(t1 - 1)*(t1 + 1)/(t1**2 + 1), 2*t1/(t1**2 + 1))   [on_circle o a]",
+          "d = (t2, t3)   [free]",
+          "m = ((t1*t2 - t1*t3 + t1 - t2 - t3 + 1)*(t1*t2 + t1*t3 + t1 + t2 - t3 - 1)/(t1**2*t2**2 + 2*t1**2*t2 + t1**2*t3**2 + t1**2 - 4*t1*t3 + t2**2 - 2*t2 + t3**2 + 1), 2*(t1*t2 + t1 - t3)*(t1*t3 + t2 - 1)/(t1**2*t2**2 + 2*t1**2*t2 + t1**2*t3**2 + t1**2 - 4*t1*t3 + t2**2 - 2*t2 + t3**2 + 1))   [on_line b d, on_circle o a]",
+          "c = (-(t1**2*t2**3 + t1**2*t2*t3**2 - 3*t1**2*t2 + 2*t1**2*t3**2 - 2*t1**2 - 2*t1*t2**2*t3 + 4*t1*t2*t3 - 2*t1*t3**3 + 2*t1*t3 - t2**3 + 2*t2**2 - t2*t3**2 - t2)/(t1**2*t2**2 + 2*t1**2*t2 + t1**2*t3**2 + t1**2 - 4*t1*t3 + t2**2 - 2*t2 + t3**2 + 1), (t1*t2 + t1 - t3)*(t1**2*t2**3 + t1**2*t2**2 + t1**2*t2*t3**2 - t1**2*t2 + 3*t1**2*t3**2 - t1**2 - 2*t1*t2**2*t3 + 4*t1*t2*t3 - 2*t1*t3**3 - 2*t1*t3 - t2**3 + 3*t2**2 - t2*t3**2 - 3*t2 + t3**2 + 1)/((t1*t3 + t2 - 1)*(t1**2*t2**2 + 2*t1**2*t2 + t1**2*t3**2 + t1**2 - 4*t1*t3 + t2**2 - 2*t2 + t3**2 + 1)))   [on_circum a b d, on_line a m]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+          "m is the second intersection, distinct from b.",
+          "a b d must be noncollinear for on_circum.",
+          "c is the second intersection, distinct from a.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Dot product of the two direction vectors",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2",
+          "t3"
+        ],
+        "noncollinear": []
+      },
+      "transcript_check": {
+        "status": "unchecked",
+        "reason": "A printed assumption could not be matched to the input."
+      },
+      "auxiliary_certificate": null
+    },
+    {
+      "id": "latvia/regional/2000-01_51/grade12/p2",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "one_point",
+      "proof_sha256": "82d1c92266066aa96d57eb0a5553da8bf5da9c26474b01ee7529843c98b81cdd",
+      "originally_verified": false,
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "perp o m c d",
+        "steps": [
+          "o = (0, 0)   [segment]",
+          "a = (1, 0)   [segment]",
+          "b = (-(t1 - 1)*(t1 + 1)/(t1**2 + 1), 2*t1/(t1**2 + 1))   [on_circle o a]",
+          "d = (t2, t3)   [free]",
+          "m = ((t1*t2 - t1*t3 + t1 - t2 - t3 + 1)*(t1*t2 + t1*t3 + t1 + t2 - t3 - 1)/(t1**2*t2**2 + 2*t1**2*t2 + t1**2*t3**2 + t1**2 - 4*t1*t3 + t2**2 - 2*t2 + t3**2 + 1), 2*(t1*t2 + t1 - t3)*(t1*t3 + t2 - 1)/(t1**2*t2**2 + 2*t1**2*t2 + t1**2*t3**2 + t1**2 - 4*t1*t3 + t2**2 - 2*t2 + t3**2 + 1))   [on_line b d, on_circle o a]",
+          "c = (-(t1**2*t2**3 + t1**2*t2*t3**2 - 3*t1**2*t2 + 2*t1**2*t3**2 - 2*t1**2 - 2*t1*t2**2*t3 + 4*t1*t2*t3 - 2*t1*t3**3 + 2*t1*t3 - t2**3 + 2*t2**2 - t2*t3**2 - t2)/(t1**2*t2**2 + 2*t1**2*t2 + t1**2*t3**2 + t1**2 - 4*t1*t3 + t2**2 - 2*t2 + t3**2 + 1), (t1*t2 + t1 - t3)*(t1**2*t2**3 + t1**2*t2**2 + t1**2*t2*t3**2 - t1**2*t2 + 3*t1**2*t3**2 - t1**2 - 2*t1*t2**2*t3 + 4*t1*t2*t3 - 2*t1*t3**3 - 2*t1*t3 - t2**3 + 3*t2**2 - t2*t3**2 - 3*t2 + t3**2 + 1)/((t1*t3 + t2 - 1)*(t1**2*t2**2 + 2*t1**2*t2 + t1**2*t3**2 + t1**2 - 4*t1*t3 + t2**2 - 2*t2 + t3**2 + 1)))   [on_circum a b d, on_line a m]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+          "m is the second intersection, distinct from b.",
+          "a b d must be noncollinear for on_circum.",
+          "c is the second intersection, distinct from a.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Dot product of the two direction vectors",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2",
+          "t3"
+        ],
+        "noncollinear": []
+      },
+      "transcript_check": {
+        "status": "unchecked",
+        "reason": "A printed assumption could not be matched to the input."
+      },
+      "auxiliary_certificate": null
+    }
+  ],
+  "source_sha256": {
+    "bench/scanner_recheck.py": "b8fbdeecf7d81c00d1f0856af4de0772577471184de46079fbc2c41d18359000",
+    "bench/scanner_certificate.py": "c2ed1765059d0b78975b9266906c3857d17fe210052517040e6bdc2239d4b34e",
+    "bench/scanner_replay.py": "b8e3ce4cb2a7e4c4153f7784387592bea89d26aa9b8c80aa907bf9a77a74dc53",
+    "bench/scanner_auxiliary.py": "6477063ce0c2d04d205484f744ff17be3846f912398b4f6cd1c404e8ceb8617b",
+    "bench/latvia/exact_coordinates.py": "43fe72c07255ee8e5a513bf9f83349c54d36200832a7518a543b6fd25c51cfa7",
+    "bench/latvia/construction.py": "71bb7007034feb33b301c6ad20598eb9d10b18719885f094e222945cd8486eda",
+    "bench/latvia/ar_audit.py": "29f3ccd75dbda01623ad2d5cc6c9c686174130a82304af3d0ad89acadae9e117"
+  }
+}

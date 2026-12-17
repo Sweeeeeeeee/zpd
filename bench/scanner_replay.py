@@ -1,15 +1,18 @@
-"""Replay supported geometric steps and exact constant-length ratios from their cited premises."""
+"""Replay supported geometric and algebraic steps from their cited premises."""
 
 import re
-from collections import defaultdict
+from collections import Counter
 from fractions import Fraction
+from itertools import combinations, permutations
 
-from bench.latvia.ar_audit import parse_appendix
+from sympy import Matrix, factorint
+
+from bench.latvia.ar_audit import ANGLE, CONSTANT, angle_implication, parse_appendix
 
 
 PRINTED_POINT = re.compile(r"[A-Z](?:_[a-z_]|[₀-₉])*")
 REFERENCE = re.compile(r"(.+?) \[([A-Z]*[0-9]+)\]")
-STEP = re.compile(r"(\d+)\.\s*\|\s*(.+?) =\((r\d+ (?:[^()\r\n]|\([^()\r\n]*\))+|AR Deduction)\)> (.+)")
+STEP = re.compile(r"(\d+)\.\s*\|\s*(.*?) =\((r\d+ (?:[^()\r\n]|\([^()\r\n]*\))+|AR Deduction|Direct consequence)\)> (.+)")
 
 
 def printed(name):
@@ -17,59 +20,247 @@ def printed(name):
     return name[0].upper() + "".join(subscripts[int(c)] if c.isdigit() else "_" + c for c in name[1:])
 
 
-def ratio_follows(premises, goal):
-    """Prove a single equality of lengths up to a positive rational multiple."""
-    if goal[0] != "length" or not premises or any(row[0] != "length" for row in premises):
+def noncollinear_requests(problem, proof):
+    """Extract recognized noncollinearity checks from the printed proof."""
+    setup = problem.split(" ? ", 1)[0]
+    names = {printed(name): name for clause in setup.split("; ")
+             for name in clause.partition(" = ")[0].split()}
+    groups = set()
+    for text in re.findall(r"^\[N\d+\] : (.+) are not collinear$", proof, re.MULTILINE):
+        points = text.split(", ")
+        if len(points) in (3, 4) and len(set(points)) == len(points) and all(point in names for point in points):
+            groups.add(tuple(sorted(names[point] for point in points)))
+    return sorted(groups)[:8]
+
+
+def segment(a, b):
+    if a == b:
+        raise ValueError("A line or length needs two distinct points")
+    return tuple(sorted((a, b)))
+
+
+def linear_terms(positive, negative):
+    coeff = Counter(positive)
+    coeff.subtract(negative)
+    terms = tuple(sorted((line, value) for line, value in coeff.items() if value))
+    sign = -1 if terms and terms[0][1] < 0 else 1
+    return tuple((line, sign * value) for line, value in terms), sign
+
+
+def angle_fact(first, second, other_first=None, other_second=None, *, turn=Fraction(0)):
+    if other_first is not None:
+        terms, sign = linear_terms((second, other_first), (first, other_second))
+    else:
+        terms, sign = linear_terms((second,), (first,))
+    return "angle", terms, turn * sign % 1
+
+
+def ratio_fact(first, second, other_first, other_second):
+    terms, _ = linear_terms((first, other_second), (second, other_first))
+    return "ratio", terms
+
+
+def same_arc_angle(names, relation):
+    return any(relation == angle_fact(segment(p, a), segment(p, b), segment(q, a), segment(q, b))
+               for a, b, p, q in permutations(names))
+
+
+def direct_sources(cite, earlier):
+    """Resolve unnumbered premises in the upstream direct-consequence format."""
+    sources = []
+    while cite:
+        text = next((fact for fact in earlier if cite == fact or cite.startswith(fact + ", ")), None)
+        if text is None:
+            raise ValueError("An unnumbered premise has no earlier checked fact")
+        sources.append((text, earlier[text]))
+        if cite == text:
+            break
+        cite = cite[len(text) + 2:]
+        if not cite:
+            raise ValueError("A direct-consequence premise is missing")
+    return sources
+
+
+def cyclic_union_follows(premises, conclusion):
+    if conclusion[0] != "cyclic" or any(item[0] not in ("cyclic", "ncoll") for item in premises):
         return False
-    _, left, right, expected = goal
-    links = defaultdict(list)
-    for _, first, second, ratio in premises:
-        if ratio <= 0 or first[0] == first[1] or second[0] == second[1]:
+    components = []
+    for kind, names in premises:
+        if kind != "cyclic":
+            continue
+        points = set(names)
+        # Three distinct points on an already established circle determine it.
+        while shared := next((group for group in components if len(group & points) >= 3), None):
+            components.remove(shared)
+            points.update(shared)
+        components.append(points)
+    return any(set(conclusion[1]) <= group for group in components)
+
+
+def parallel_lines(item):
+    if item[0] == "angle" and item[2] == 0 and tuple(value for _, value in item[1]) == (1, -1):
+        return tuple(line for line, _ in item[1])
+    return ()
+
+
+def thales_ratio_follows(premises, conclusion):
+    """Check proportional segments on two intersecting lines cut by parallel lines."""
+    if len(premises) != 4 or conclusion[0] != "ratio":
+        return False
+    arms = [set(item[1]) for item in premises if item[0] == "coll"]
+    witnesses = [set(item[1]) for item in premises if item[0] == "ncoll"]
+    cuts = [line for item in premises for line in parallel_lines(item)]
+    if len(arms) != 2 or len(witnesses) != 1 or len(cuts) != 2:
+        return False
+    left, right = arms
+    common = left & right
+    if len(common) != 1:
+        return False
+    apex, = common
+    left, right = left - common, right - common
+    if set(cuts[0]) | set(cuts[1]) != left | right:
+        return False
+    if any(len(set(cut) & left) != 1 or len(set(cut) & right) != 1 for cut in cuts):
+        return False
+    a, b = (next(iter(set(cut) & left)) for cut in cuts)
+    c, d = (next(iter(set(cut) & right)) for cut in cuts)
+    if witnesses[0] not in ({apex, a, c}, {apex, b, d}):
+        return False
+    # One homothety about the common endpoint maps each cut to the other.
+    # Its absolute scale preserves the ratios even on opposite rays.
+    left_segments = (segment(apex, a), segment(apex, b), segment(a, b))
+    right_segments = (segment(apex, c), segment(apex, d), segment(c, d))
+    return any(conclusion == ratio_fact(left_segments[i], left_segments[j], right_segments[i], right_segments[j])
+               for i, j in combinations(range(3), 2))
+
+
+def angle_follows(premises, goal):
+    if goal[0] != "angle":
+        return False
+    equations = []
+    for kind, *args in premises:
+        if kind == "angle":
+            equations.append((dict(args[0]), args[1]))
+        elif kind == "coll":
+            ab, ac, bc = combinations(args[0], 2)
+            equations.extend(({ab: -1, line: 1}, Fraction(0)) for line in (ac, bc))
+        else:
             return False
-        # A ratio states first = ratio * second. Store distances from the left
-        # segment as exact quotients, in both directions.
-        links[first].append((second, ratio))
-        links[second].append((first, 1 / ratio))
-    if left not in links or right not in links:
-        return False
-    scale = {left: Fraction(1)}
-    pending = [left]
-    while pending:
-        current = pending.pop()
-        for other, factor in links[current]:
-            value = scale[current] * factor
-            if other in scale:
-                if scale[other] != value:
-                    return False
-            else:
-                scale[other] = value
-                pending.append(other)
-    return scale.get(right) == expected
+    return angle_implication([*equations, (dict(goal[1]), goal[2])]) == "follows"
 
 
-def replay(problem, proof, allowed_rules, *, ratio_algebra=False):
+def construction_facts(call):
+    op, *args = call
+    match op, args:
+        case "circle", [o, a, b, c]:
+            yield "circle", o, tuple(sorted((a, b, c)))
+        case "midpoint", [m, a, b]:
+            yield "midp", m, segment(a, b)
+        case "on_bline", [x, a, b]:
+            yield "length", *sorted((segment(a, x), segment(b, x))), Fraction(1)
+        case ("on_line" | "between_bound"), [x, a, b]:
+            yield "coll", tuple(sorted((x, a, b)))
+        case "lc_tangent", [x, a, center]:
+            yield angle_fact(segment(a, x), segment(a, center), turn=Fraction(1, 2))
+        case "on_aline", [x, a, b, c, d, e]:
+            yield angle_fact(segment(a, x), segment(a, b), segment(d, c), segment(d, e))
+        case "on_circle", [x, o, a]:
+            yield "length", *sorted((segment(o, a), segment(o, x))), Fraction(1)
+        case "on_circum", [x, a, b, c]:
+            yield "cyclic", tuple(sorted((x, a, b, c)))
+        case "mirror", [x, a, o]:
+            yield "length", *sorted((segment(o, a), segment(o, x))), Fraction(1)
+        case "reflect", [x, a, b, c]:
+            yield "length", *sorted((segment(b, a), segment(b, x))), Fraction(1)
+            yield "length", *sorted((segment(c, a), segment(c, x))), Fraction(1)
+            yield angle_fact(segment(b, c), segment(a, x), turn=Fraction(1, 2))
+        case ("on_pline" | "on_pline0"), [x, a, b, c]:
+            yield angle_fact(segment(x, a), segment(b, c))
+        case ("on_tline" | "foot"), [x, a, b, c]:
+            yield angle_fact(segment(x, a), segment(b, c), turn=Fraction(1, 2))
+            if op == "foot":
+                yield "coll", tuple(sorted((x, b, c)))
+        case "orthocenter", [h, a, b, c]:
+            for x, y, z in ((a, b, c), (b, c, a), (c, a, b)):
+                yield angle_fact(segment(h, x), segment(y, z), turn=Fraction(1, 2))
+        case "r_triangle", [a, b, c]:
+            yield angle_fact(segment(a, b), segment(a, c), turn=Fraction(1, 2))
+        case "ieq_triangle", [a, b, c]:
+            ab, ac, bc = segment(a, b), segment(a, c), segment(b, c)
+            yield angle_fact(ab, ac, ac, bc)
+            yield angle_fact(ac, bc, bc, ab)
+        case "angle_bisector", [x, a, b, c]:
+            arm = segment(b, x)
+            yield angle_fact(segment(b, a), arm, arm, segment(b, c))
+        case "s_angle", [a, b, x, turn]:
+            turn = Fraction(turn[:-1]) / 180 if turn.endswith("o") else Fraction(turn.replace("pi/", "/"))
+            yield angle_fact(segment(a, b), segment(b, x), turn=turn)
+
+
+def ratio_follows(premises, goal):
+    """Check exact linear implication in logs of positive lengths and constants."""
+    coefficients, constants = [], []
+    for kind, *args in [*premises, goal]:
+        if kind == "length":
+            left, right, scale = args
+            terms, sign = linear_terms((left,), (right,))
+            # Treat any unfactored composite as one factor. This can only hide
+            # relationships between constants, so incomplete factoring is safe.
+            factors = Counter(factorint(scale.numerator, limit=1024))
+            factors.subtract(factorint(scale.denominator, limit=1024))
+            constants.append({factor: sign * power for factor, power in factors.items() if power})
+        elif kind == "ratio":
+            terms, = args
+            constants.append({})
+        else:
+            return False
+        coefficients.append(dict(terms))
+    lengths = sorted(set().union(*coefficients))
+    factor_names = sorted(set().union(*constants))
+    if not lengths and not factor_names:
+        return True
+    rows = Matrix([[*(coeff.get(line, 0) for line in lengths), *(powers.get(f, 0) for f in factor_names)]
+                   for coeff, powers in zip(coefficients, constants)])
+    # Increasing the premise rank by adding constants signals a contradiction.
+    rank = rows[:-1, :len(lengths)].rank()
+    return rank == rows[:-1, :].rank() == rows.rank()
+
+
+def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=False,
+           auxiliary=None, noncollinear=()):
     """Return checked numbered steps or the first limit of this replay language."""
+
+    def pending(reason):
+        return {"status": "unchecked", "reason": reason}
+
     givens, point_names = set(), {}
-    setup, goal = problem.split(" ? ")
-    for clause in setup.split("; "):
-        names, rhs = clause.split(" = ")
-        point_names.update((printed(n), n) for n in names.split())
-        for expression in rhs.split(", "):
-            call = expression.split()
-            if call[0] == "circle" and len(call) == 5:
-                givens.add(("circle", call[1], tuple(sorted(call[2:]))))
-            if call[0] == "midpoint" and len(call) == 4:
-                givens.add(("midp", call[1], tuple(sorted(call[2:]))))
-            if call[0] == "on_line" and len(call) == 4:
-                givens.add(("coll", tuple(sorted(call[1:]))))
+    try:
+        setup, goal = problem.split(" ? ")
+        if auxiliary is not None:
+            setup += "; " + auxiliary.clause
+        for clause in setup.split("; "):
+            names, rhs = clause.split(" = ")
+            point_names.update((printed(n), n) for n in names.split())
+            for expression in rhs.split(", "):
+                givens.update(construction_facts(expression.split()))
+    except (ValueError, ZeroDivisionError):
+        return pending("The input is outside the current construction-replay language.")
+
+    def checked_names(names):
+        if auxiliary is not None and not all(auxiliary.segment_is_defined(a, b)
+                                              for a, b in combinations(names, 2)):
+            raise ValueError("An auxiliary point could coincide with another endpoint")
+        return tuple(sorted(names))
 
     def points(token, count):
         names = PRINTED_POINT.findall(token)
-        if "".join(names) != token or len(names) != count:
+        if "".join(names) != token or len(names) != count or len(set(names)) != count:
             raise ValueError("unrecognized geometric object")
-        return tuple(sorted(point_names[n] for n in names))
+        return checked_names([point_names[n] for n in names])
 
     def proportion(left, right, value):
+        if value <= 0:
+            raise ValueError("A length ratio must be positive")
         if left > right:
             left, right, value = right, left, 1 / value
         return "length", left, right, value
@@ -77,35 +268,109 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False):
     def fact(value):
         if " is the circumcenter of the circle ●" in value:
             name, vertices = value.split(" is the circumcenter of the circle ●")
-            return "circle", point_names[name], points(vertices, 3)
+            center, vertices = point_names[name], points(vertices, 3)
+            checked_names((center, *vertices))
+            return "circle", center, vertices
         if " is the midpoint of " in value:
             name, side = value.split(" is the midpoint of ")
-            return "midp", point_names[name], points(side, 2)
+            center, vertices = point_names[name], points(side, 2)
+            checked_names((center, *vertices))
+            return "midp", center, vertices
+        if value.endswith(" are cyclic"):
+            return "cyclic", points(value.removesuffix(" are cyclic"), 4)
         if value.endswith(" are collinear"):
             names = value.removesuffix(" are collinear").split(", ")
             if len(names) != 3 or len(set(names)) != 3:
                 raise ValueError("Expected three distinct points")
-            return "coll", tuple(sorted(point_names[name] for name in names))
+            return "coll", checked_names([point_names[name] for name in names])
+        if value.endswith(" are not collinear"):
+            names = value.removesuffix(" are not collinear").split(", ")
+            if len(names) not in (3, 4) or len(set(names)) != len(names):
+                raise ValueError("Expected three or four distinct points")
+            return "ncoll", checked_names([point_names[name] for name in names])
+        if " ∥ " in value or " ⟂ " in value:
+            left, right = re.split(" [∥⟂] ", value)
+            turn = Fraction(1, 2) if " ⟂ " in value else Fraction(0)
+            return angle_fact(points(left, 2), points(right, 2), turn=turn)
         left, right = value.split(" = ")
+        if angle := ANGLE.fullmatch(left):
+            first, second = (points(side, 2) for side in angle.groups())
+            if other := ANGLE.fullmatch(right):
+                return angle_fact(first, second, *(points(side, 2) for side in other.groups()))
+            if const := CONSTANT.fullmatch(right):
+                return angle_fact(first, second, turn=Fraction(int(const[1]), int(const[2])))
+            raise ValueError("Unsupported directed angle relation")
         if ":" in left:
             a, b = left.split(":")
+            if ":" in right:
+                c, d = right.split(":")
+                return ratio_fact(*(points(side, 2) for side in (a, b, c, d)))
             return proportion(points(a, 2), points(b, 2), Fraction(right))
         return proportion(points(left, 2), points(right, 2), Fraction(1))
 
     def follows(rule, premises, conclusion):
         if rule not in allowed_rules:
             return False
+        if rule == "r03" and len(premises) == 1 and premises[0][0] == "cyclic":
+            return same_arc_angle(premises[0][1], conclusion)
+        if rule == "r04" and len(premises) == 2 and conclusion[0] == "cyclic":
+            _, names = conclusion
+            if ("ncoll", names) in premises:
+                return any(same_arc_angle(names, item) for item in premises if item[0] == "angle")
+            return False
         if rule == "r54" and conclusion[0] == "midp" and len(premises) == 2:
             _, center, vertices = conclusion
             halves = sorted(tuple(sorted((center, vertex))) for vertex in vertices)
             return (("coll", tuple(sorted((center, *vertices)))) in premises and
                     ("length", *halves, Fraction(1)) in premises)
+        if rule == "r06" and len(premises) == 2 and all(item[0] == "midp" for item in premises):
+            (_, m, first), (_, n, second) = premises
+            outer = set(first) ^ set(second)
+            return len(outer) == 2 and conclusion == angle_fact(segment(m, n), segment(*outer))
+        if rule == "r07":
+            return thales_ratio_follows(premises, conclusion)
+        if rule == "r29" and len(premises) == 2 and all(item[0] == "midp" for item in premises):
+            (_, m, first), (_, n, second) = premises
+            return any(conclusion == ratio_fact(segment(m, a), first, segment(n, b), second)
+                       for a in first for b in second)
+        if rule == "r19" and len(premises) == 2:
+            midpoint = next((item for item in premises if item[0] == "midp"), None)
+            right = next((item for item in premises if item[0] == "angle"), None)
+            if midpoint is None or right is None:
+                return False
+            _, center, (a, c) = midpoint
+            apex = set().union(*(line for line, _ in right[1])) - {a, c}
+            if len(apex) != 1 or center in apex:
+                return False
+            b, = apex
+            return (right == angle_fact(segment(a, b), segment(b, c), turn=Fraction(1, 2))
+                    and any(conclusion == proportion(segment(center, b), segment(center, endpoint), Fraction(1))
+                            for endpoint in (a, c)))
+        if rule in ("r13", "r14") and len(premises) == 2:
+            triples = [item[1] for item in premises if item[0] == "ncoll"]
+            if len(triples) != 1 or len(triples[0]) != 3:
+                return False
+            for apex in triples[0]:
+                a, b = (point for point in triples[0] if point != apex)
+                base, leg_a, leg_b = segment(a, b), segment(apex, a), segment(apex, b)
+                length = proportion(leg_a, leg_b, Fraction(1))
+                angle = angle_fact(leg_a, base, base, leg_b)
+                given, inferred = (length, angle) if rule == "r13" else (angle, length)
+                if given in premises and inferred == conclusion:
+                    return True
+            return False
         if len(premises) != 1:
             return False
         premise, = premises
         if rule == "r56" and premise[0] == "midp":
             _, center, vertices = premise
             return conclusion == ("coll", tuple(sorted((center, *vertices))))
+        if rule == "r28" and conclusion[0] == "coll":
+            names = set().union(*parallel_lines(premise))
+            return len(names) == 3 and tuple(sorted(names)) == conclusion[1]
+        if rule == "r82" and premise[0] == "coll":
+            lines = parallel_lines(conclusion)
+            return bool(lines) and set().union(*lines) == set(premise[1])
         if conclusion[0] != "length" or premise[0] not in ("circle", "midp"):
             return False
         _, left, right, scale = conclusion
@@ -123,20 +388,27 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False):
                     and Fraction(lengths[left], lengths[right]) == scale)
         return False
 
-    def pending(reason):
-        return {"status": "unchecked", "reason": reason}
-
     try:
         op, *args = goal.split()
         if op == "cong":
-            target = proportion(tuple(sorted(args[:2])), tuple(sorted(args[2:])), Fraction(1))
+            a, b, c, d = args
+            target = proportion(segment(a, b), segment(c, d), Fraction(1))
         elif op == "midp":
             target = ("midp", args[0], tuple(sorted(args[1:])))
-        elif op == "coll":
-            target = ("coll", tuple(sorted(args)))
+        elif op in ("coll", "cyclic"):
+            target = (op, checked_names(args))
+        elif op in ("para", "perp"):
+            a, b, c, d = args
+            target = angle_fact(segment(a, b), segment(c, d), turn=Fraction(1, 2) if op == "perp" else Fraction(0))
+        elif op == "eqangle":
+            a, b, c, d, e, f, g, h = args
+            target = angle_fact(segment(a, b), segment(c, d), segment(e, f), segment(g, h))
+        elif op == "eqratio":
+            a, b, c, d, e, f, g, h = args
+            target = ratio_fact(segment(a, b), segment(c, d), segment(e, f), segment(g, h))
         else:
-            return pending("Step replay currently supports length, midpoint and collinearity goals.")
-        known, steps = {}, []
+            return pending("The submitted goal is outside the current step-replay language.")
+        known, earlier, steps = {}, {}, []
         assumptions, rest = proof.split("## Assumptions:", 1)[1].split("# Goals", 1)
         goals, proof_text = rest.split("# Proof:", 1)
         body, appendix = proof_text.split("# Appendix: AR deductions:", 1)
@@ -145,45 +417,65 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False):
         expected_lines = 1 + sum(2 + len(entry["premises"]) for entry in algebra.values())
         if not lines or lines[-1] != "End of proof." or len(lines) != expected_lines:
             return pending("The algebra appendix contains unrecognized text.")
-        for line in assumptions.strip().splitlines():
-            ref, text = line.split(" : ", 1)
-            if not re.fullmatch(r"\[C\d+\]", ref) or ref[1:-1] in known:
-                return pending("A printed assumption needs separate verification.")
-            item = fact(text)
-            if item not in givens:
-                return pending("A printed assumption could not be matched to the input.")
-            known[ref[1:-1]] = item
+        given_text, _, numerical_text = assumptions.partition("## Numerical checks")
+        for text, prefix, established in (
+            (given_text, "C", givens),
+            (numerical_text, "N", {("ncoll", tuple(row["points"])) for row in noncollinear}),
+        ):
+            for line in text.strip().splitlines():
+                ref, statement = line.split(" : ", 1)
+                if not re.fullmatch(rf"\[{prefix}\d+\]", ref) or ref[1:-1] in known:
+                    return pending("A printed assumption needs separate verification.")
+                item = fact(statement)
+                if item not in established:
+                    return pending("A printed assumption could not be matched to the input.")
+                earlier[statement] = ref[1:-1]
+                known[ref[1:-1]] = item
         for line in body.strip().splitlines():
             match = STEP.fullmatch(line.strip())
             if not match:
-                return pending("A numbered inference is outside the midpoint and circumradius rule replay.")
+                return pending("A numbered inference is outside the current step-replay language.")
             number, cite, label, conclusion = match.groups()
             output = REFERENCE.fullmatch(conclusion)
-            sources = [REFERENCE.fullmatch(item) for item in re.split(r"(?<=\]), ", cite)]
-            if not output or not all(sources):
+            if label == "Direct consequence":
+                sources = direct_sources(cite, earlier)
+            else:
+                terms = [REFERENCE.fullmatch(item) for item in re.split(r"(?<=\]), ", cite)] if cite else []
+                sources = [term.groups() if term else None for term in terms]
+            if not output or not all(sources) or (not sources and label != "AR Deduction"):
                 return pending("A proof step has unsupported premises or references.")
             statement, target_id = output.groups()
             parsed = fact(statement)
-            ids = [source[2] for source in sources]
-            texts = [source[1] for source in sources]
+            texts = [source[0] for source in sources]
+            ids = [source[1] for source in sources]
             if (target_id in known or target_id != str(int(number)) or
                     any(key not in known or known[key] != fact(text) for key, text in zip(ids, texts))):
                 return pending("A proof step cites a missing or different fact.")
-            if label == "AR Deduction":
+            if label == "Direct consequence":
+                if not cyclic_union_follows([known[key] for key in ids], parsed):
+                    return pending("The earlier checked circles do not establish this cyclicity step.")
+                step = {"rule": label, "premises": ids}
+            elif label == "AR Deduction":
                 entry = algebra.pop(int(number), None)
-                if (not ratio_algebra or not entry or entry["kind"] != "Ratio" or entry["goal"] != statement
-                        or sorted(entry["premises"]) != sorted(texts)
-                        or not ratio_follows([known[key] for key in ids], parsed)):
-                    return pending("The cited length relations do not establish this ratio step in the selected mode.")
-                step = {"rule": "AR:ratio", "premises": ids}
+                premises = [known[key] for key in ids]
+                if not entry or entry["goal"] != statement or sorted(entry["premises"]) != sorted(texts):
+                    return pending("The algebra appendix does not match the cited step.")
+                if entry["kind"] == "Ratio":
+                    if not ratio_algebra or not ratio_follows(premises, parsed):
+                        return pending("The cited length relations do not establish this ratio step in the selected mode.")
+                else:
+                    if not angle_algebra or not angle_follows(premises, parsed):
+                        return pending("The cited directions do not establish this angle step in the selected mode.")
+                step = {"rule": "AR:" + entry["kind"].lower(), "premises": ids}
             else:
                 rule = label.partition(" ")[0]
-                if ((rule == "r51") != (":" in statement)
+                if ((rule in ("r51", "r29", "r07")) != (":" in statement)
                         or not follows(rule, [known[key] for key in ids], parsed)):
                     return pending("A proof step did not follow from its cited premise under the selected rules.")
                 step = {"rule": rule, **({"premise": ids[0]} if len(ids) == 1 else {"premises": ids})}
             steps.append({"step": int(number), **step, "conclusion": statement})
             known[target_id] = parsed
+            earlier[statement] = target_id
         if algebra:
             return pending("An algebra appendix entry has no matching numbered step.")
         printed_goal, ref = goals.strip().split(" : Proved ")

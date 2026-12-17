@@ -11,14 +11,48 @@ from bench.latvia.exact_coordinates import Diagram, ROOT, point
 from bench.latvia.scanner_records import fits_domain, trace_footprint
 from bench.latvia.guided_branch_witness import BASE, NAME, SETUP
 from bench.latvia.guided_exact_steps import predicate
-from bench.scanner_replay import replay
-from pipeline.solve import SolveResult
+from bench.scanner_replay import noncollinear_requests, replay
+from ddar.domains import domain_config
+from pipeline.solve import Budget, SolveResult
 
 
 def verified_circle_run():
     rows = json.loads((ROOT / "results/scanner-live/browser-runs.json").read_text())
     row, = [r for r in rows if r["independently_verified"]]
     return row
+
+
+def test_real_circular_ar_dependency_stops_without_a_transcript(monkeypatch):
+    row = json.loads((ROOT / "results/scanner-live/extraction-stop.json").read_text())
+    monkeypatch.setenv("PYTHONHASHSEED", "0")
+    result = scanner_solver.scan_problem(row["input"], budget=Budget(time_s=5))
+    assert result["status"] == "goal_without_transcript"
+    assert result["reason"] == "DD-AR reached the goal. Extraction stopped (circular proof dependencies)."
+    assert result["proof"] is None and not result["independently_verified"]
+    assert result["depth"] == 0 and result["ddar_calls"] == 1
+
+
+def test_optional_traceback_recovery_still_replays_the_reported_goal(monkeypatch):
+    from bench.scanner_placements import placement_reviews
+
+    problem = ("x y a = triangle x y a; b = on_line b x a; d = on_circum d x y a, on_pline d y x a; "
+               "c = on_circum c x y b, on_pline c y x a ? para a b c d")
+    ident = "latvia/regional/2021-22_72/grade10/p3-goal1"
+    review = placement_reviews("latvian")[ident]["placement_review"]
+    monkeypatch.setenv("PYTHONHASHSEED", "0")
+    result = scanner_solver.scan_problem(problem, traceback_recovery_s=3, source_review=review)
+    assert result["traceback_recovered"]
+    assert result["status"] == "transcript" and result["independently_verified"]
+
+
+def test_live_angle_trace_cites_both_perpendiculars(monkeypatch):
+    problem = ("a b c = triangle a b c; h = orthocenter h a b c; "
+               "o = foot o c a b ? para c o c h")
+    monkeypatch.setenv("PYTHONHASHSEED", "0")
+    result = scanner_solver.scan_problem(problem, ar="angles", budget=Budget(time_s=5))
+    assert result["status"] == "transcript" and result["independently_verified"]
+    assert result["rules_in_proof"] == {"AR:angle": 1}
+    assert "AB ⟂ CH" in result["proof"] and "AB ⟂ CO" in result["proof"]
 
 
 def test_six_true_premises_and_true_final_goal_do_not_certify_the_printed_angle():
@@ -55,6 +89,163 @@ def test_acute_triangle_radii_certificate_applies_to_the_original_goal_only():
     different_goal = goal_certificate(setup + " ? cong o1 a a b")
     assert different_goal["status"] == "unverified"
     assert "coordinates" not in different_goal
+
+
+def test_certificate_handles_a_circle_reflection_and_two_line_intersection():
+    setup = ("b c = segment b c; m = midpoint m b c; l = on_circle l b c; "
+             "c1 = reflect c1 c b l; a = on_line a b c1, on_tline a m b l")
+    certificate = goal_certificate(setup + " ? cong a b b m")
+    assert certificate["status"] == "verified" and certificate["residuals"] == ["0"]
+    assert any("continuity" in condition for condition in certificate["assumptions"])
+    assert any("unique point" in condition for condition in certificate["assumptions"])
+    assert goal_certificate(setup + " ? cong a b b c")["status"] == "unverified"
+
+
+def test_cyclic_certificate_requires_a_noncollinear_witness():
+    problem = "a b c = triangle a b c; d = on_circum d a b c ? cyclic a b c d"
+    checked = goal_certificate(problem)
+    assert checked["status"] == "verified" and checked["residuals"] == ["0"]
+    assert checked["noncollinear"][0]["witness"] == ["a", "b", "c"]
+    proof = ("## Assumptions:\n[C0] : ABCD are cyclic\n# Goals\nABCD are cyclic : Proved [C0]\n"
+             "# Proof:\n# Appendix: AR deductions:\nEnd of proof.")
+    assert replay(problem, proof, [])["status"] == "verified"
+
+    collinear = "a b = segment a b; c = midpoint c a b; d = midpoint d a c ? cyclic a b c d"
+    assert goal_certificate(collinear)["status"] == "inapplicable"
+    assert goal_certificate(problem.replace("on_circum d a b c", "free d"))["status"] == "unverified"
+
+
+def test_coordinate_certificate_checks_the_second_intersection():
+    setup = ("a b c = triangle a b c; d = on_circle d a b, on_circle d c b; "
+             "e = on_line e a d, on_circum e a b c")
+    assert goal_certificate(setup + " ? perp a c b d")["status"] == "verified"
+    assert goal_certificate(setup + " ? cyclic a b c e")["status"] == "verified"
+    assert goal_certificate(setup + " ? cong a b a c")["status"] == "unverified"
+    unsupported = "a b c = triangle a b c; d = free d; e = on_line e d c, on_circle e a b"
+    assert goal_certificate(unsupported + " ? coll e d c")["status"] == "inapplicable"
+    chord = ("a b c = triangle a b c; d = on_circle d a b; e = free e; "
+             "f = on_line f d e, on_circle f a b")
+    assert goal_certificate(chord + " ? cong a b a f")["status"] == "verified"
+
+
+def test_equal_radii_prove_noncollinearity_across_circle_charts():
+    problem = ("o a = segment o a; b = on_circle b o a; c = on_circle c o a "
+               "? cong o a o b")
+    checked = goal_certificate(problem, noncollinear=[("a", "b", "c")])
+    assert checked["status"] == "verified"
+    assert checked["noncollinear"][0]["points"] == ["a", "b", "c"]
+    assert "same circle centered at o" in checked["noncollinear"][0]["conditions"][0]
+
+
+def test_source_disk_check_needs_both_radii_endpoints_inside_the_closed_disk():
+    from bench.scanner_holdout import digest
+    from bench.scanner_reviewed import disc_noncollinearity
+
+    problem = ("o a = segment o a; b = on_circle b o a; c = free c; d = free d "
+               "? cong o a o b")
+    exterior = ["outside_circumcircle o a c d", "O is outside the disk."]
+    interior = ["inside_circumcircle b a c d", "B is inside the disk."]
+    review = {"draft_sha256": digest(problem), "checks": [exterior, interior]}
+    groups = [("a", "b", "o")]
+    assert disc_noncollinearity(problem, review, groups)[0]["points"] == ["a", "b", "o"]
+    assert disc_noncollinearity(problem, {**review, "checks": [exterior]}, groups) == []
+
+
+def test_certificate_and_replay_accept_a_bisector_after_two_free_points():
+    setup = "a = free a; b = free b; x = on_bline x a b"
+    problem = setup + " ? cong a x b x"
+    assert goal_certificate(problem)["status"] == "verified"
+    assert goal_certificate(setup + " ? cong a x a b")["status"] == "unverified"
+    proof = ("## Assumptions:\n[C0] : AX = BX\n# Goals\nAX = BX : Proved [C0]\n"
+             "# Proof:\n# Appendix: AR deductions:\nEnd of proof.")
+    assert replay(problem, proof, [])["status"] == "verified"
+    assert replay(setup + " ? cong a x a b", proof, [])["status"] == "unchecked"
+
+
+@pytest.mark.parametrize(("setup", "goal", "wrong_goal"), [
+    ("o a = segment o a; t = lc_tangent t a o", "perp o a a t", "para o a a t"),
+    ("a b = segment a b; x = between_bound x a b", "coll a x b", "perp a b a x"),
+])
+def test_original_tangent_and_bounded_segment_facts_are_verified(setup, goal, wrong_goal):
+    result = scanner_solver.scan_problem(setup + " ? " + goal)
+    assert result["goal_certificate"]["status"] == "verified"
+    assert result["within_easy_limits"]
+    assert result["transcript_check"]["goal_reference"] == "[C0]"
+    assert goal_certificate(setup + " ? " + wrong_goal)["status"] == "unverified"
+    assert replay(setup + " ? " + wrong_goal, result["proof"], [])["status"] == "unchecked"
+
+
+def test_archived_isosceles_steps_require_independently_proved_noncollinearity():
+    cases = json.loads((ROOT / "results/scanner-live/dec10-development-repeat.json").read_text())["records"]
+    row = next(item["result"] for item in cases if item["ids"] == ["latvia/school/2010-11_61/grade09/p2"])
+    problem, proof = row["input"], row["proof"]
+    queries = noncollinear_requests(problem, proof)
+    certificate = goal_certificate(problem, noncollinear=queries)
+    assert certificate["status"] == "verified"
+    assert [item["points"] for item in certificate["noncollinear"]] == [list(triple) for triple in queries]
+    rules = domain_config("circles", "all")["enabled_rules"]
+    assert replay(problem, proof, rules, angle_algebra=True)["status"] == "unchecked"
+    assert replay(problem, proof, rules, angle_algebra=True,
+                  noncollinear=certificate["noncollinear"])["status"] == "verified"
+
+    collinear = "a b = segment a b; m = midpoint m a b ? coll a b m"
+    countercheck = goal_certificate(collinear, noncollinear=[("a", "b", "m")])
+    assert countercheck["status"] == "verified" and countercheck["noncollinear"] == []
+
+
+def test_recovered_right_triangle_proof_requires_checked_collinearity_citations():
+    recovery = json.loads((ROOT / "results/scanner-live/dec10-circular-traceback-recovery.json").read_text())
+    first = next(case for case in recovery["cases"] if case["id"] == "latvia/national/1977-78_28/grade08/p3")
+    problem, proof = first["input"], first["proof"]
+    goal = goal_certificate(problem, noncollinear=noncollinear_requests(problem, proof))
+    assert goal["status"] == "verified" and len(goal["noncollinear"]) == 2
+    rules = domain_config("circles", "all")["enabled_rules"]
+    result = replay(problem, proof, rules, angle_algebra=True, noncollinear=goal["noncollinear"])
+    assert result["status"] == "verified" and len(result["steps"]) == 9
+
+    without_collinearity = proof.replace("B₁, B₂, O are collinear [C4], ", "")
+    without_collinearity = "\n".join(line for line in without_collinearity.splitlines()
+                                     if not line.startswith("| Premise B₁, B₂, O are collinear "))
+    rejected = replay(problem, without_collinearity, rules, angle_algebra=True, noncollinear=goal["noncollinear"])
+    assert rejected["status"] == "unchecked"
+    assert "cited directions" in rejected["reason"]
+
+
+@pytest.mark.parametrize("ident, witness", [
+    ("latvia/national/1998-99_49/grade09/p2", ["b", "c", "m"]),
+    ("latvia/school/1993-94_44/grade11/p1", ["a", "b", "c"]),
+])
+def test_recovered_cyclic_proofs_require_a_proved_noncollinear_witness(ident, witness):
+    recovery = json.loads((ROOT / "results/scanner-live/dec10-circular-traceback-recovery.json").read_text())
+    case = next(row for row in recovery["cases"] if row["id"] == ident)
+    problem, proof = case["input"], case["proof"]
+    goal = goal_certificate(problem, noncollinear=noncollinear_requests(problem, proof))
+    assert goal["status"] == "verified"
+    checks = goal["noncollinear"]
+    assert len(checks) == 1 and len(checks[0]["points"]) == 4 and checks[0]["witness"] == witness
+    rules = domain_config("circles", "all")["enabled_rules"]
+    verified = replay(problem, proof, rules, angle_algebra=True, noncollinear=checks)
+    assert verified["status"] == "verified" and len(verified["steps"]) == case["steps"]
+    assert replay(problem, proof, rules, angle_algebra=True)["status"] == "unchecked"
+    assert replay(problem, proof, [r for r in rules if r != "r04"], angle_algebra=True,
+                  noncollinear=checks)["status"] == "unchecked"
+
+
+def test_search_branch_point_is_not_required_by_a_proof_from_the_original_figure(monkeypatch):
+    from bench.scanner_comparison import proof_checked
+
+    report = json.loads((ROOT / "results/scanner-live/dec10-deduction-slice/full.json").read_text())
+    pair = next(row for row in report["pairs"] if row["id"] == "latvia/tst/2023_bw/p12" and row["goal"] == 2)
+    row = pair["results"]["initial_slice"]
+    result = SolveResult(solved=True, proof=row["proof"], depth=1, ddar_calls=row["ddar_calls"], aux=row["aux"],
+                         rules_in_proof=row["rules_in_proof"], load_time=row["load_time"], wall_time=row["wall_time"],
+                         cpu_time=row["cpu_time"], peak_memory_mb=row["peak_memory_mb"])
+    monkeypatch.setattr(scanner_solver, "solve", lambda *args, **kwargs: result)
+    checked = scanner_solver.scan_problem(row["input"], "one_point", "full", "all")
+    assert checked["independently_verified"] and checked["within_easy_limits"]
+    assert checked["aux"] == row["aux"] and checked["proof_uses_auxiliary"] is False
+    assert checked["trace_level"] == 1 and len(checked["transcript_check"]["steps"]) == 2
+    assert proof_checked(checked)
 
 
 def test_verified_proof_outside_search_budget_loses_easy_label(monkeypatch):
@@ -237,3 +428,23 @@ def test_real_midpoint_labels_and_comma_separated_points_replay():
         assert replay(setup + " ? " + target, proof, rules[:-1])["status"] == "unchecked"
     altered = proof.replace("M is the midpoint of PQ [2]", "Q is the midpoint of MP [2]")
     assert replay(setup + " ? midp q m p", altered, rules)["status"] == "unchecked"
+
+
+def test_reviewed_scans_keep_the_same_goal_blind_original_figure_in_both_policies():
+    from hashlib import sha256
+
+    problem = "a b c = triangle a b c; m = midpoint m b c ? cong b m m c"
+    wrong_goal = "a b c = triangle a b c; m = midpoint m b c ? cong a b a c"
+
+    def run(text, policy):
+        review = {"draft_sha256": sha256(text.encode()).hexdigest(),
+                  "checks": [["acute a b c", "ABC is acute."]]}
+        return scanner_solver.scan_problem(text, policy, source_review=review)
+
+    left, right = (run(problem, policy) for policy in ("deduction", "one_point"))
+    assert left["source_reviewed"] and right["source_reviewed"]
+    assert left["independently_verified"] and right["independently_verified"]
+    assert left["original_figure"] == right["original_figure"]
+    wrong = run(wrong_goal, "deduction")
+    assert wrong["status"] == "construction_failed" and not wrong["independently_verified"]
+    assert wrong["original_figure"] == left["original_figure"]

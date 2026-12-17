@@ -1,0 +1,340 @@
+{
+  "extraction_review_sha256": "16d7926ce878e851c729cb95332c1bc2546bb40a4d698089de7cf11462755a4e",
+  "recovered_transcripts_sha256": "9ca2e2b94725cb3b33b8a17db50357159d0b7d2d7eef6017fe1062b6b764655e",
+  "source_sha256": {
+    "bench/latvia/circular_traceback_replay.py": "33e8eed468c3b021118db61ec5aaf304cde8046d8c9a0e2cdb6f6301a7b55169",
+    "bench/scanner_certificate.py": "76c62a7466397ed3f3b3d9469564ecc4a07964f0d782785103b141d3532831e9",
+    "bench/scanner_replay.py": "1da93e0105fea138ba59a1d783d856593f6b74511f165ffd559e1946f5cedf13",
+    "bench/latvia/ar_audit.py": "29f3ccd75dbda01623ad2d5cc6c9c686174130a82304af3d0ad89acadae9e117",
+    "bench/latvia/exact_coordinates.py": "0ad7b3b679960f3937824eb234b05c644eac3a11913779738e8c3bf33aed6db3"
+  },
+  "coordinate_cpu_limit_seconds": 6,
+  "coordinate_wall_limit_seconds": 12,
+  "validation": {
+    "named_steps": 13,
+    "verified_angle_steps": 6,
+    "tested_missing_collinear_premises": 9,
+    "rejected_missing_collinear_premises": 9
+  },
+  "cases": [
+    {
+      "id": "latvia/national/1977-78_28/grade08/p3",
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "coll o m1 m2",
+        "steps": [
+          "o = (0, 0)   [r_triangle]",
+          "a1 = (1, 0)   [r_triangle]",
+          "b1 = (0, t1)   [r_triangle]",
+          "a2 = (t2, 0)   [on_line o a1]",
+          "b2 = (0, t1*t2)   [on_pline a2 a1 b1, on_line o b1]",
+          "m1 = (1/2, t1/2)   [midpoint a1 b1]",
+          "m2 = (t2/2, t1*t2/2)   [midpoint a2 b2]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The two lines defining b2 must meet at a unique point.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Determinant of the two vectors from the first point",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2"
+        ],
+        "noncollinear": [
+          {
+            "points": [
+              "a1",
+              "m1",
+              "o"
+            ],
+            "determinant": "t1/2",
+            "conditions": [
+              "The two lines defining b2 must meet at a unique point."
+            ]
+          },
+          {
+            "points": [
+              "a2",
+              "m2",
+              "o"
+            ],
+            "determinant": "t1*t2**2/2",
+            "conditions": [
+              "The two lines defining b2 must meet at a unique point.",
+              "a2 and m2 are distinct"
+            ]
+          }
+        ]
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "r56",
+            "premise": "C1",
+            "conclusion": "A₁, B₁, M₁ are collinear"
+          },
+          {
+            "step": 1,
+            "rule": "r56",
+            "premise": "C2",
+            "conclusion": "A₂, B₂, M₂ are collinear"
+          },
+          {
+            "step": 2,
+            "rule": "r19",
+            "premises": [
+              "C1",
+              "C3"
+            ],
+            "conclusion": "A₁M₁ = M₁O"
+          },
+          {
+            "step": 3,
+            "rule": "r13",
+            "premises": [
+              "2",
+              "N0"
+            ],
+            "conclusion": "∠(A₁M₁,A₁O) = ∠(A₁O,M₁O)"
+          },
+          {
+            "step": 4,
+            "rule": "AR:angle",
+            "premises": [
+              "C0",
+              "C4",
+              "C3"
+            ],
+            "conclusion": "A₂O ⟂ B₂O"
+          },
+          {
+            "step": 5,
+            "rule": "r19",
+            "premises": [
+              "C2",
+              "4"
+            ],
+            "conclusion": "M₂O = A₂M₂"
+          },
+          {
+            "step": 6,
+            "rule": "r13",
+            "premises": [
+              "5",
+              "N1"
+            ],
+            "conclusion": "∠(A₂M₂,A₂O) = ∠(A₂O,M₂O)"
+          },
+          {
+            "step": 7,
+            "rule": "AR:angle",
+            "premises": [
+              "C0",
+              "0",
+              "1",
+              "3",
+              "6",
+              "C5"
+            ],
+            "conclusion": "M₂O ∥ M₁O"
+          },
+          {
+            "step": 8,
+            "rule": "r28",
+            "premise": "7",
+            "conclusion": "M₁, M₂, O are collinear"
+          }
+        ],
+        "goal_reference": "[8]"
+      }
+    },
+    {
+      "id": "latvia/national/1998-99_49/grade09/p2",
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "para b n a c",
+        "steps": [
+          "a = (0, 0)   [ieq_triangle]",
+          "b = (1, 0)   [ieq_triangle]",
+          "c = (1/2, sqrt(3)/2)   [ieq_triangle]",
+          "m = (t1, 0)   [on_line a b]",
+          "n = ((t1 + 2)/2, sqrt(3)*t1/2)   [on_aline c m b c a, on_aline m c b a c]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "Reflection places the equilateral triangle above its first side. The supported constructions and goals are invariant under reflection of the whole figure.",
+          "b c a must be noncollinear for on_aline.",
+          "b a c must be noncollinear for on_aline.",
+          "The two lines defining n must meet at a unique point.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1"
+        ],
+        "noncollinear": [
+          {
+            "points": [
+              "b",
+              "c",
+              "m",
+              "n"
+            ],
+            "determinant": "-sqrt(3)*(t1 - 1)/2",
+            "conditions": [
+              "b and m are distinct"
+            ],
+            "witness": [
+              "b",
+              "c",
+              "m"
+            ]
+          }
+        ]
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "AR:angle",
+            "premises": [
+              "C2",
+              "C1",
+              "C3"
+            ],
+            "conclusion": "∠(BC,CN) = ∠(BM,MN)"
+          },
+          {
+            "step": 1,
+            "rule": "r04",
+            "premises": [
+              "0",
+              "N0"
+            ],
+            "conclusion": "BCMN are cyclic"
+          },
+          {
+            "step": 2,
+            "rule": "r03",
+            "premise": "1",
+            "conclusion": "∠(BC,CM) = ∠(BN,MN)"
+          },
+          {
+            "step": 3,
+            "rule": "AR:angle",
+            "premises": [
+              "C0",
+              "C1",
+              "2"
+            ],
+            "conclusion": "AC ∥ BN"
+          }
+        ],
+        "goal_reference": "[3]"
+      }
+    },
+    {
+      "id": "latvia/regional/2024-25_75/grade07/p3",
+      "goal_certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      "transcript_check": {
+        "status": "unchecked",
+        "reason": "A printed assumption could not be matched to the input."
+      }
+    },
+    {
+      "id": "latvia/school/1993-94_44/grade11/p1",
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "eqangle c b c a d b d a",
+        "steps": [
+          "a = (0, 0)   [triangle]",
+          "b = (1, 0)   [triangle]",
+          "c = (t1, t2)   [triangle]",
+          "u = (2*t3**2/(t3**2 + 1), -2*t3/(t3**2 + 1))   [on_circle b a]",
+          "d = (-2*t3*(t1**2*t3**2 - t1**2 - t1*t3**2 + t1 + t2**2*t3**2 - t2**2 - 2*t2*t3)/(t2*(t3**2 + 1)**2), 2*t3*(2*t1**2*t3 - 2*t1*t3 + 2*t2**2*t3 + t2*t3**2 - t2)/(t2*(t3**2 + 1)**2))   [on_line b u, on_aline c a u b a]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+          "u b a must be noncollinear for on_aline.",
+          "The two lines defining d must meet at a unique point.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Determinant of the two pairs of dot and cross products, comparing angles modulo π",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2",
+          "t3"
+        ],
+        "noncollinear": [
+          {
+            "points": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "determinant": "t2",
+            "conditions": [
+              "The two lines defining d must meet at a unique point."
+            ],
+            "witness": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ]
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "AR:angle",
+            "premises": [
+              "C0",
+              "C1"
+            ],
+            "conclusion": "∠(AB,BD) = ∠(AC,CD)"
+          },
+          {
+            "step": 1,
+            "rule": "r04",
+            "premises": [
+              "0",
+              "N0"
+            ],
+            "conclusion": "ABCD are cyclic"
+          },
+          {
+            "step": 2,
+            "rule": "r03",
+            "premise": "1",
+            "conclusion": "∠(AC,BC) = ∠(AD,BD)"
+          }
+        ],
+        "goal_reference": "[2]"
+      }
+    }
+  ]
+}

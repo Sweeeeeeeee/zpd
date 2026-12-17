@@ -1,0 +1,16 @@
+1988_p4
+a b c = triangle a b c; i = incenter i a b c; a1 = circle a1 i b c; b1 = circle b1 i c a; c1 = circle c1 i a b; o = circle o a b c ? circle o a1 b1 c1
+1990_p5
+a b c = acute_triangle a b c; c1 = foot c1 c a b; m = on_dia m a b, on_line m c c1; n = on_dia n a b, on_line n c c1; b1 = foot b1 b a c; p = on_dia p a c, on_line p b b1; q = on_dia q a c, on_line q b b1 ? cyclic m n p q
+1997_p2
+a b c = triangle a b c; d = on_bline d b c; e = on_bline e c a; f = on_bline f a b; z = on_tline z a e f, on_tline z b f d ? perp z c d e
+2001_p2
+a b c = triangle a b c; o = incenter o a b c; d1 = foot d1 o b c; e1 = foot e1 o a c; d2 = on_line d2 b c, eqdistance d2 c b d1; e2 = on_line e2 a c, eqdistance e2 c a e1; p = on_line p a d2, on_line p b e2; q = on_circle q o d1, on_line q a d2 ? cong a q d2 p
+2005_p3
+a b c = acute_triangle a b c; p = between_bound p b c; q = between_bound q b c; c1 = on_circum c1 a p b, on_pline c1 q c a; b1 = on_circum b1 a p c, on_pline b1 q b a ? cyclic b1 c1 p q
+2008_p2
+a b c = acute_triangle a b c; m = midpoint m b c; n = midpoint n c a; p = midpoint p a b; d = on_bline d a b, on_line d a m; e = on_bline e a c, on_line e a m; f = on_line f c e, on_line f b d ? cyclic a n f p
+2013_p1
+a b c = triangle a b c; p = between_bound p b c; q = between_bound q c a; r = between_bound r a b; x = on_line x a p, on_circum x a q r; y = on_line y a p, on_circum y b r p; z = on_line z a p, on_circum z c p q ? eqratio y x x z b p p c
+2023_p1
+a b c = acute_triangle a b c; m = midpoint m b c; p = foot p c a m; q = on_line q b c, on_circum q a b p; n = midpoint n a q ? cong n b n c

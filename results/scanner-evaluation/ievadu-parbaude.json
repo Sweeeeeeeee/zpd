@@ -37,6 +37,16 @@
             "to": "c",
             "parameter": "1/5"
           }
+        ],
+        "checks": [
+          [
+            "open_segment d a b",
+            "D jāatrodas AB iekšienē."
+          ],
+          [
+            "open_segment e a c",
+            "E jāatrodas AC iekšienē."
+          ]
         ]
       },
       "earlier_input": {
@@ -67,9 +77,38 @@
         "page": 2,
         "sha256": "e09e840b1820ed7fb4c365efe39ac2ff58f78ec0b756e18c13a4f4d0e82bc458"
       },
-      "status": "jāprecizē vairāki mērķi",
-      "source_conditions": "Abu riņķa līniju kopīgie punkti ir A un B. Uz sekantēm C–B–E un D–B–F. M un N ir CE un DF viduspunkti. Jāpieņem arī spoguļattēla līdzība un jāpamato virsotņu atbilstība katram pārim.",
-      "source_goal": "Trīs trijstūri ACD, AEF un AMN ir savstarpēji līdzīgi."
+      "status": "konstrukcijas un divu mērķu skice",
+      "source_conditions": "Abas riņķa līnijas iet caur A un B. B atrodas stingri starp C un E un starp D un F. Punkti M un N ir nogriežņu CE un DF viduspunkti.",
+      "source_goal": "Trīs trijstūri ACD, AEF un AMN ir savstarpēji līdzīgi.",
+      "construction_draft": "a b = segment a b; o = on_bline o a b; p = on_bline p a b; c = on_circle c o a; d = on_circle d o a; e = intersection_lc e c p b; f = intersection_lc f d p b; m = midpoint m c e; n = midpoint n d f",
+      "goal_drafts": [
+        "simtri a c d a e f",
+        "simtri a c d a m n"
+      ],
+      "source_domain_review": {
+        "status": "salīdzināti avota secantes nosacījumi un virsotņu atbilstība",
+        "explanation": "Centri O un P ir uz AB vidusperpendikula. E un F ir attiecīgo sekantu otrie krustpunkti ar riņķa līniju, kuras centrs ir P. Avota punktu secību pārbauda pirms dedukcijas. Abās līdzībās atbilst A, C, D norādītajā kārtībā, un trešā trijstūru pāra līdzība seko no abām pārbaudēm.",
+        "pending": "Fiksēt ievades pieņemšanas lēmumu kopā ar pārējām izlasē atlasītajām ievadēm.",
+        "draft_sha256": "bda0cbe99340625e784aab00c3514991421047f84fadaf059463495caffee394",
+        "checks": [
+          [
+            "different o p",
+            "Riņķa līnijām jābūt atšķirīgām."
+          ],
+          [
+            "open_segment b c e",
+            "B jāatrodas nogriežņa CE iekšienē."
+          ],
+          [
+            "open_segment b d f",
+            "B jāatrodas nogriežņa DF iekšienē."
+          ],
+          [
+            "noncollinear a c d",
+            "Trijstūrim ACD jābūt nedeģenerētam."
+          ]
+        ]
+      }
     },
     {
       "id": "latvia/national/2023-24_74/grade12/p2",
@@ -90,7 +129,25 @@
         "status": "jāprecizē sākuma nosacījumi un mērķis",
         "explanation": "Pierakstā D drīkst atrasties uz AB pagarinājuma, un CE = BD izvēlas kādu no abām vietām uz taisnes AC. Turklāt vienādība starp vērstiem taisņu leņķiem ir spēkā abām perpendikulārajām bisektrišu taisnēm. Pat izvēlēta taisne viena pati nenosaka stara AT virzienu.",
         "pending": "Fiksēt dažādmalu nosacījumu, iekšējos dalījumus, T atšķirību no A un AT piederību iekšējam leņķim.",
-        "draft_sha256": "8f950ec3eaa5d1e503565c9e40859a97b97cc24c71d23686c10c0e55ae14aeb0"
+        "draft_sha256": "8f950ec3eaa5d1e503565c9e40859a97b97cc24c71d23686c10c0e55ae14aeb0",
+        "checks": [
+          [
+            "scalene a b c",
+            "Trijstūrim ABC jābūt dažādmalu."
+          ],
+          [
+            "open_segment d a b",
+            "D jāatrodas AB iekšienē."
+          ],
+          [
+            "open_segment e a c",
+            "E jāatrodas AC iekšienē."
+          ],
+          [
+            "different t a",
+            "Otrais krustpunkts T atšķiras no A."
+          ]
+        ]
       }
     },
     {
@@ -112,7 +169,29 @@
         "status": "jānošķir bisektrises zari",
         "explanation": "Newclid angle_bisector pievieno leņķu vienādību pēc moduļa π. Ja bisektrises taisnes virzienu pagriež par π/2, šī vienādība saglabājas. Zīmēšanas funkcija izvēlas iekšējo bisektrisi. Lai tā pati izvēle izrietētu no nosacījumiem, pietiek prasīt M un N uz pretējo malu atvērtajiem nogriežņiem.",
         "pending": "Pievienot iekšējā dalījuma nosacījumus. Pamatot, kuru no orientācijām izvēlas 60° konstrukcija un kā atgūst spoguļattēlu.",
-        "draft_sha256": "3e37252df43183104767b31a096d3b0ded30f66fb491f5855c4b7e01189c996a"
+        "draft_sha256": "3e37252df43183104767b31a096d3b0ded30f66fb491f5855c4b7e01189c996a",
+        "checks": [
+          [
+            "angle_60 a b c",
+            "Iekšējam leņķim ABC jābūt 60°."
+          ],
+          [
+            "internal_bisector m a b c",
+            "AM jābūt leņķa BAC iekšējai bisektrisei."
+          ],
+          [
+            "internal_bisector n c b a",
+            "CN jābūt leņķa BCA iekšējai bisektrisei."
+          ],
+          [
+            "open_segment m b c",
+            "M jāatrodas BC iekšienē."
+          ],
+          [
+            "open_segment n a b",
+            "N jāatrodas AB iekšienē."
+          ]
+        ]
       }
     },
     {
@@ -134,7 +213,21 @@
         "status": "atbilst dažādu hordu gadījumā",
         "explanation": "No trim atšķirīgām hordām ar kopīgu galapunktu M iegūst četrus dažādus punktus M, A, B un C uz vienas riņķa līnijas. Taisne nevar saturēt trīs dažādus šīs riņķa līnijas punktus, tādēļ MAB ir trijstūris. Pretēji, pēc MAB noteiktā riņķa līnija un uz tās izvēlēts ceturtais punkts C dod tieši avotā minētās trīs hordas. Katrs no trim midpoint pierakstiem lieto pareizos hordu galapunktus. Mērķī izmantoti M un šo hordu trīs viduspunkti.",
         "pending": "Pie galīgās ievades jāsaglabā prasība, ka C nesakrīt ar M, A vai B.",
-        "draft_sha256": "49e959238670b36dc9c6f4e1938296298a92549f02f4cd7c5df61adb4b953669"
+        "draft_sha256": "49e959238670b36dc9c6f4e1938296298a92549f02f4cd7c5df61adb4b953669",
+        "checks": [
+          [
+            "different c m",
+            "C un M jābūt atšķirīgiem punktiem."
+          ],
+          [
+            "different c a",
+            "C un A jābūt atšķirīgiem hordu galapunktiem."
+          ],
+          [
+            "different c b",
+            "C un B jābūt atšķirīgiem hordu galapunktiem."
+          ]
+        ]
       }
     },
     {
@@ -145,9 +238,25 @@
         "page": 2,
         "sha256": "e09e840b1820ed7fb4c365efe39ac2ff58f78ec0b756e18c13a4f4d0e82bc458"
       },
-      "status": "jāizsaka leņķu summa",
+      "status": "konstrukcijas un attiecību mērķa skice",
       "source_conditions": "M ir BC viduspunkts, K pieder mediānai AM. Iekšējo leņķu BAC un BKC summa ir 180°. Šai summai vajag avotam atbilstošu nosacījumu attiecīgajos staros.",
-      "source_goal": "AB · KC = AC · KB."
+      "source_goal": "AB · KC = AC · KB.",
+      "construction_draft": "a b c = triangle a b c; m = midpoint m b c; x = reflect x a b c; o = circle o x b c; k = on_line k a m, on_circle k o b",
+      "goal_drafts": [
+        "eqratio a b a c k b k c"
+      ],
+      "source_domain_review": {
+        "status": "leņķu summa izteikta ar atspoguļojumu un ievilktiem leņķiem",
+        "explanation": "X ir A atspoguļojums pret BC. Ja K atrodas AM iekšienē, X un K ir pretējās BC pusēs. Tad riņķa līnija caur B, C un X tieši izsaka avotā doto iekšējo leņķu papildleņķu nosacījumu. Mērķī saglabāta attiecība AB/AC = KB/KC. Ja pieļauj K sakritību ar A, reizinājumu vienādība seko uzreiz.",
+        "pending": "Fiksēt ievades pieņemšanas lēmumu kopā ar pārējām izlasē atlasītajām ievadēm.",
+        "draft_sha256": "47d429cfc194acf25b80072a53b4227d3fb0464b9f7c13d20b5d46cb96868e4f",
+        "checks": [
+          [
+            "open_segment k a m",
+            "K jāatrodas AM iekšienē."
+          ]
+        ]
+      }
     },
     {
       "id": "latvia/national/1981-82_32/grade11/p2",
@@ -157,9 +266,41 @@
         "page": 3,
         "sha256": "106c1fbb45cca294d184aa93f77cf66db7f1f11c7e9cef3bd270d2a0ee1d649e"
       },
-      "status": "jāizsaka laukumu vienādība un ietveršana",
+      "status": "laukumu vienādības un punktu secības skice",
       "source_conditions": "ABCD ir izliekts. Abi pagarinājumu krustpunkti E un F dod trijstūrus ADE un ABF, kuros ietverts viss četrstūris. Šiem diviem trijstūriem ir vienādi laukumi.",
-      "source_goal": "BD un EF ir paralēlas taisnes."
+      "source_goal": "BD un EF ir paralēlas taisnes.",
+      "construction_draft": "a e d = triangle a e d; b = between_bound b a e; f = on_line f a d, eqratio f a b a e a d a; c = on_line c d e, on_line c b f",
+      "goal_drafts": [
+        "para b d e f"
+      ],
+      "source_domain_review": {
+        "status": "kopīgā leņķa sinuss ļauj izteikt laukumu vienādību ar garumu attiecību",
+        "explanation": "Punktu secība uz stariem no A nodrošina, ka ADE un ABF leņķi pie A sakrīt. Abu laukumu vienādība tad ir līdzvērtīga AB/AE = AD/AF. Šī attiecība nosaka F uz taisnes AD. Punktu secības pārbaude izvēlas pareizo staru un saglabā četrstūra ietveršanu abos trijstūros.",
+        "pending": "Fiksēt ievades pieņemšanas lēmumu kopā ar pārējām izlasē atlasītajām ievadēm.",
+        "draft_sha256": "5ea2cab55e860f35b77c0582475c1a34dd5a8122ba48a05f624f621d6780682b",
+        "checks": [
+          [
+            "open_segment b a e",
+            "B jāatrodas nogriežņa AE iekšienē."
+          ],
+          [
+            "open_segment d a f",
+            "D jāatrodas nogriežņa AF iekšienē."
+          ],
+          [
+            "open_segment c d e",
+            "C jāatrodas nogriežņa DE iekšienē."
+          ],
+          [
+            "open_segment c b f",
+            "C jāatrodas nogriežņa BF iekšienē."
+          ],
+          [
+            "convex a b c d",
+            "Četrstūrim ABCD jābūt izliektam."
+          ]
+        ]
+      }
     },
     {
       "id": "latvia/national/2015-16_66/grade10/p2",
@@ -180,7 +321,33 @@
         "status": "jānošķir bisektrises zari",
         "explanation": "Zīmējumā angle_bisector izvēlas iekšējo bisektrisi, bet vienādība starp taisņu leņķiem viena pati pieļauj arī ārējo. Taisne AI un apvilktā riņķa līnija vienmēr krustojas arī punktā A. Līdzīgi CQ krustpunktu pierakstā atkal iespējams C.",
         "pending": "Nodrošināt, ka I ir trijstūra iekšienē, P atšķiras no A un Q no C. Izslēgt arī sakritības, kurās mērķa taisne nav definēta.",
-        "draft_sha256": "7ffaaefb836a29d41e28071a52498d5917d36b44a5317701fa5a7e15a95db198"
+        "draft_sha256": "7ffaaefb836a29d41e28071a52498d5917d36b44a5317701fa5a7e15a95db198",
+        "checks": [
+          [
+            "inside_triangle i a b c",
+            "I jāatrodas trijstūra ABC iekšienē."
+          ],
+          [
+            "internal_bisector i a b c",
+            "AI jābūt leņķa CAB iekšējai bisektrisei."
+          ],
+          [
+            "internal_bisector i c b a",
+            "CI jābūt leņķa BCA iekšējai bisektrisei."
+          ],
+          [
+            "different p a",
+            "P ir otrs krustpunkts un atšķiras no A."
+          ],
+          [
+            "different q c",
+            "Q ir otrs krustpunkts un atšķiras no C."
+          ],
+          [
+            "different p q",
+            "P un Q jānosaka taisne."
+          ]
+        ]
       }
     },
     {
@@ -202,7 +369,17 @@
         "status": "zīmējuma orientācija precizēta pēc konstrukcijas koda",
         "explanation": "isquare nejauši atspoguļo kvadrātu, bet s_angle vienmēr veic pozitīvu pagriezienu. Tāpēc iepriekšējā skice vienā no orientācijām novietoja E ārpus kvadrāta. Konstrukcija square no AB izvēlas noteiktu orientāciju. Ja A = (0,0) un B = (1,0), tad C = (1,1), D = (0,1), bet malai AD vidusperpendikuls ir y = 1/2. Pagriežot staru BC par 15° pretēji pulksteņrādītāja virzienam, E koordinātas ir (1 − tan(15°)/2, 1/2), tātad punkts ir kvadrāta iekšpusē. Rotācija, pārbīde un mērogs šo secinājumu nemaina. Atspoguļojot visu figūru, saglabājas avota nosacījumi. No jau dotā AE = ED pietiek mērķī prasīt AE = AD.",
         "pending": "Pirms mērījuma jānorāda, kā neatkarīgais pārbaudītājs saglabā kvadrāta un stara orientāciju, jo simboliskās kvadrāta vienādības vien orientāciju nenosaka.",
-        "draft_sha256": "37c45f035483e16f89d45c2e4dacfbf8e6a75f5290e22c5d10a6103c85e11afc"
+        "draft_sha256": "37c45f035483e16f89d45c2e4dacfbf8e6a75f5290e22c5d10a6103c85e11afc",
+        "checks": [
+          [
+            "inside_quadrilateral e a b c d",
+            "E jāatrodas kvadrāta ABCD iekšienē."
+          ],
+          [
+            "angle_15 c b e",
+            "Iekšējam leņķim CBE jābūt 15°."
+          ]
+        ]
       },
       "earlier_input": {
         "construction_draft": "a b c d = isquare a b c d; e = on_bline e a d, s_angle c b e 15o",
@@ -234,7 +411,33 @@
         "status": "jāsaglabā prasība par punktiem uz nogriežņiem",
         "explanation": "No divām vienādībām D iegūst kā riņķa līniju krustpunktu, kur viens kandidāts ir pats B. Izslēdzot šo sakritību, četrstūra simetrija vēl nenodrošina avotā prasīto E, F un G atrašanos uz konkrētajiem nogriežņiem. Taisne un riņķa līnija arī var iet caur jau nosauktu punktu.",
         "pending": "Izteikt A–E–D, C–F–D un G atrašanos uz BD. Pārbaudīt krustpunktu atšķirību un mērķa nogriežņu nedeģenerētību.",
-        "draft_sha256": "09193fa6f6091c123600ef153f069099a87b46fa8709a220e87c6ac99861c1fd"
+        "draft_sha256": "09193fa6f6091c123600ef153f069099a87b46fa8709a220e87c6ac99861c1fd",
+        "checks": [
+          [
+            "open_segment e a d",
+            "E jāatrodas AD iekšienē."
+          ],
+          [
+            "open_segment f c d",
+            "F jāatrodas CD iekšienē."
+          ],
+          [
+            "segment g b d",
+            "G jāatrodas uz nogriežņa BD."
+          ],
+          [
+            "different g b",
+            "Riņķa līnijas otrais krustpunkts G atšķiras no B."
+          ],
+          [
+            "different g e",
+            "G un E jābūt atšķirīgiem punktiem."
+          ],
+          [
+            "different g f",
+            "G un F jābūt atšķirīgiem punktiem."
+          ]
+        ]
       }
     },
     {
@@ -245,9 +448,29 @@
         "page": 4,
         "sha256": "bc574987970551bc05de27e1b5f9ba2d16fefe4a960ac99293a1c40486e5b446"
       },
-      "status": "jāizsaka leņķu summa un ārējās pusplaknes",
+      "status": "ārējo vienādsānu trijstūru un papildleņķu skice",
       "source_conditions": "AMB un BNC ir vienādsānu trijstūri ārpus ABC uz attiecīgajām malām. To virsotņu M un N iekšējo leņķu summa ir 180°. K ir AC viduspunkts.",
-      "source_goal": "MK un NK ir perpendikulāri."
+      "source_goal": "MK un NK ir perpendikulāri.",
+      "construction_draft": "a b c = triangle a b c; p = midpoint p a b; m = on_bline m a b; n = on_bline n b c, on_aline n b c b m p; k = midpoint k a c",
+      "goal_drafts": [
+        "perp m k n k"
+      ],
+      "source_domain_review": {
+        "status": "papildleņķi izteikti ar virsotnes leņķa pusi",
+        "explanation": "P ir AB viduspunkts, tāpēc MP dala AMB virsotnes leņķi uz pusēm. Abu virsotņu leņķu summa ir 180° tieši tad, ja NBC ir vienāds ar BMP. Virzītā vienādība no BN līdz BC un no MB līdz MP dod šo sakarību, kad abi trijstūri novietoti ārpus ABC.",
+        "pending": "Fiksēt ievades pieņemšanas lēmumu kopā ar pārējām izlasē atlasītajām ievadēm.",
+        "draft_sha256": "5473f9f24b79f75f550169c50e51a361fe88b006109f357888b26bab0600bae1",
+        "checks": [
+          [
+            "opposite a b c m",
+            "M jāatrodas taisnes AB pretējā pusē no C."
+          ],
+          [
+            "opposite b c a n",
+            "N jāatrodas taisnes BC pretējā pusē no A."
+          ]
+        ]
+      }
     },
     {
       "id": "latvia/open/1993-94_21/grade12/p3",
@@ -269,9 +492,41 @@
         "page": 7,
         "sha256": "a818625ed3709aa188e5730f944180cbb8ec0abbb215ca9d3a22e0fab94a4c3b"
       },
-      "status": "jāizsaka garumu summa",
+      "status": "garumu summas un iekšējo bisektrišu skice",
       "source_conditions": "ABCD ir trapece ar pamatiem AB un CD, un AB + CD = AD. Jānosaka abu leņķu iekšējās bisektrises. To krustpunktu nedrīkst iepriekš definēt par BC viduspunktu.",
-      "source_goal": "Leņķu DAB un CDA bisektrises krustojas malas BC viduspunktā."
+      "source_goal": "Leņķu DAB un CDA bisektrises krustojas malas BC viduspunktā.",
+      "construction_draft": "a d = segment a d; x = between_bound x a d; b = on_circle b a x; c = on_pline c d a b, on_circle c d x; m = angle_bisector m b a d, angle_bisector m a d c",
+      "goal_drafts": [
+        "midp m b c"
+      ],
+      "source_domain_review": {
+        "status": "garumu summa izteikta ar punkta X novietojumu",
+        "explanation": "Punkts X dala AD posmos AX un XD. Riņķa līnijas nodrošina AB = AX un CD = XD. Nosacījums AB + CD = AD ļauj arī otrādi izvēlēties tieši vienu šādu X. Punkts M konstruēts kā abu bisektrišu krustpunkts. Novietojuma pārbaude izvēlas izliektu trapeci un iekšējās bisektrises.",
+        "pending": "Fiksēt ievades pieņemšanas lēmumu kopā ar pārējām izlasē atlasītajām ievadēm.",
+        "draft_sha256": "ff191e85981802c6fc216211bb2bb8ef5de9115a34fceb5074eebac66dcce1a3",
+        "checks": [
+          [
+            "open_segment x a d",
+            "X jāatrodas nogriežņa AD iekšienē."
+          ],
+          [
+            "convex a b c d",
+            "Četrstūrim ABCD jābūt izliektam."
+          ],
+          [
+            "nonparallel b c a d",
+            "Trapeces sānmalas BC un AD nedrīkst būt paralēlas."
+          ],
+          [
+            "internal_bisector m a b d",
+            "M jāatrodas leņķa DAB iekšējā bisektrisē."
+          ],
+          [
+            "internal_bisector m d a c",
+            "M jāatrodas leņķa CDA iekšējā bisektrisē."
+          ]
+        ]
+      }
     },
     {
       "id": "latvia/regional/2024-25_75/grade10/p3",
@@ -323,6 +578,24 @@
             "to": "f",
             "parameter": "3/2"
           }
+        ],
+        "checks": [
+          [
+            "open_segment f a c",
+            "F jāatrodas AC iekšienē."
+          ],
+          [
+            "open_segment e b c",
+            "E jāatrodas BC iekšienē."
+          ],
+          [
+            "open_segment e a k",
+            "K jāatrodas uz stara AE aiz E."
+          ],
+          [
+            "open_segment f b l",
+            "L jāatrodas uz stara BF aiz F."
+          ]
         ]
       }
     },
@@ -346,7 +619,45 @@
         "status": "atbilst ar atšķirības un nedeģenerētības nosacījumiem",
         "explanation": "No avota var izvēlēties X, Y, A par trim pirmās riņķa līnijas punktiem un B uz XA. Pretējā virzienā trijnieki XYA un XYB nosaka abas riņķa līnijas. D un C atrodas uz vienas paralēles caur Y. Ja D un C atšķiras no Y, tie ir prasītie otrie krustpunkti. Abi mērķi kopā prasa abu pretējo malu pāru paralelitāti.",
         "pending": "Pārbaudīt ka X, Y, A un X, Y, B katrā trijniekā nav kolineāri, riņķa līnijas ir dažādas un četrstūra virsotnes ir atšķirīgas.",
-        "draft_sha256": "f3d8eb4a82d0f92e1d5a3a7b3a4fee2bffd65bb146dee38ac1426e26b62e79c9"
+        "draft_sha256": "f3d8eb4a82d0f92e1d5a3a7b3a4fee2bffd65bb146dee38ac1426e26b62e79c9",
+        "checks": [
+          [
+            "noncollinear x y a",
+            "Punktiem X, Y, A jānosaka riņķa līnija."
+          ],
+          [
+            "noncollinear x y b",
+            "Punktiem X, Y, B jānosaka riņķa līnija."
+          ],
+          [
+            "off_circumcircle b x y a",
+            "Riņķa līnijām jābūt dažādām."
+          ],
+          [
+            "different a b",
+            "Virsotnēm A un B jābūt atšķirīgām."
+          ],
+          [
+            "different a c",
+            "Virsotnēm A un C jābūt atšķirīgām."
+          ],
+          [
+            "different a d",
+            "Virsotnēm A un D jābūt atšķirīgām."
+          ],
+          [
+            "different b c",
+            "Virsotnēm B un C jābūt atšķirīgām."
+          ],
+          [
+            "different b d",
+            "Virsotnēm B un D jābūt atšķirīgām."
+          ],
+          [
+            "different c d",
+            "Virsotnēm C un D jābūt atšķirīgām."
+          ]
+        ]
       }
     },
     {
@@ -360,16 +671,35 @@
       "status": "jāpārbauda novietojumi",
       "source_conditions": "O ir pirmās riņķa līnijas centrs. O atrodas ārpus otrās riņķa līnijas un M tās iekšpusē. Stariem AM un BM vajadzīgi otrie krustpunkti C un D. Ierakstam jāsaglabā abas piederības prasības un pareizā punktu secība.",
       "source_goal": "OM un CD ir perpendikulāri.",
-      "construction_draft": "o a = segment o a; b = on_circle b o a; m = on_circle m o a; c = on_line c a m; d = on_circum d a b c, on_line d b m",
+      "construction_draft": "o a = segment o a; b = on_circle b o a; d = free d; m = on_line m b d, on_circle m o a; c = on_circum c a b d, on_line c a m",
       "goal_drafts": [
         "perp o m c d"
       ],
       "source_domain_review": {
         "status": "jāpievieno piederība riņķa iekšpusei un ārpusei",
-        "explanation": "Pirmo riņķa līniju nosaka centrs O un punkts A. B un M tiek izvēlēti uz tās. Ja A, B un C nav kolineāri, tie nosaka otru riņķa līniju. Brīva C izvēle uz taisnes AM neuzliek prasību, ka M ir otrā riņķa iekšpusē un O ārpusē. Taisne BM viena pati arī neizsaka stara nosacījumu.",
-        "pending": "Pievienot otrā riņķa iekšpuses un ārpuses nosacījumus, kā arī A–M–C un B–M–D secību.",
-        "draft_sha256": "6329e212405514fc20cbf0b1cb2d7514deb92d93a7107568cd9b23c7da6bdb53"
-      }
+        "explanation": "M definē kā pirmās riņķa līnijas otro krustpunktu ar BD. C iegūst no taisnes AM un otrās riņķa līnijas. Avota novietojumus par stariem, iekšpusi un ārpusi pārbauda pirms mērķa.",
+        "pending": "Pirms pāru mērījuma jāapstiprina avota un ievades atbilstība. Izmanto novietojuma atlasi pirms mērķa pārbaudes.",
+        "draft_sha256": "79dfec058df9bb3545cab8e119a666a16b51d86796e374a1491067409af0e330",
+        "checks": [
+          [
+            "inside_circumcircle m a b c",
+            "M jāatrodas otrās riņķa līnijas iekšienē."
+          ],
+          [
+            "outside_circumcircle o a b c",
+            "O jāatrodas ārpus otrās riņķa līnijas."
+          ],
+          [
+            "open_segment m a c",
+            "C jāatrodas uz stara AM aiz M."
+          ],
+          [
+            "open_segment m b d",
+            "D jāatrodas uz stara BM aiz M."
+          ]
+        ]
+      },
+      "previous_construction_draft": "o a = segment o a; b = on_circle b o a; m = on_circle m o a; c = on_line c a m; d = on_circum d a b c, on_line d b m"
     },
     {
       "id": "latvia/school/2003-04_54/grade10/p4",
@@ -402,6 +732,20 @@
             "to": "b",
             "parameter": "-1/2"
           }
+        ],
+        "checks": [
+          [
+            "open_segment m a b",
+            "M jāatrodas AB iekšienē."
+          ],
+          [
+            "inside_triangle o m c b",
+            "O jāatrodas trijstūra MCB iekšienē."
+          ],
+          [
+            "open_segment k c m",
+            "Pieskaršanās punkts K jāatrodas nogriežņa CM iekšienē."
+          ]
         ]
       }
     },
@@ -450,7 +794,13 @@
           ]
         },
         "pending": "Jānodrošina, ka abu diagonāļu nogriežņi krustojas to iekšpusē.",
-        "draft_sha256": "c2e57ace14636c66bc5a6bedc6f95e00b644a22f38a82f594b58f70369a1016f"
+        "draft_sha256": "c2e57ace14636c66bc5a6bedc6f95e00b644a22f38a82f594b58f70369a1016f",
+        "checks": [
+          [
+            "convex a b c d",
+            "Četrstūrim ABCD jābūt izliektam."
+          ]
+        ]
       }
     },
     {
@@ -473,9 +823,33 @@
         "page": 4,
         "sha256": "28ab7755a0f25edcf4781bd6484fe080111330861b3c7c87c1eb8a923fb3ee0e"
       },
-      "status": "jāpārbauda abu iekšējo leņķu orientācija",
+      "status": "ievades melnraksts ar iekšējā leņķa novietojumu",
       "source_conditions": "Četrstūris ABCD ir izliekts. X pieder nogrieznim AD un abu malu AB un CD vidusperpendikuliem, tātad XA = XB un XC = XD. Jāsaglabā tieši iekšējo leņķu BAD un CDA vienādība.",
-      "source_goal": "AC = BD."
+      "source_goal": "AC = BD.",
+      "construction_draft": "a d = segment a d; x = between_bound x a d; b = on_circle b x a; c = on_circle c x d, on_aline c d a d a b",
+      "goal_drafts": [
+        "cong a c b d"
+      ],
+      "source_domain_review": {
+        "status": "iekšējā leņķa zars saglabāts ar riņķa līnijām un pārbaudāmu novietojumu",
+        "explanation": "X atrodas starp A un D. B un C pieder attiecīgajām riņķa līnijām ar centru X. Tādēļ stari AB un DC vērsti uz AD iekšpusi. Izliektā figūrā tie atrodas AD vienā pusē, un dotā virzīto leņķu sakarība ir līdzvērtīga abu iekšējo leņķu vienādībai.",
+        "pending": "Pirms pāru mērījuma jāapstiprina avota un ievades atbilstība un jāsaglabā pieņemtā ievade.",
+        "draft_sha256": "047f40221a93223d23efabc6cc3ce44a60e7d596e6bf084b51d422e1c1a3284c",
+        "checks": [
+          [
+            "convex a b c d",
+            "Četrstūrim ABCD jābūt izliektam."
+          ],
+          [
+            "open_segment x a d",
+            "X jāatrodas nogriežņa AD iekšienē."
+          ],
+          [
+            "equal_interior_angles b a d c d a",
+            "Iekšējiem leņķiem BAD un CDA jābūt vienādiem."
+          ]
+        ]
+      }
     }
   ],
   "usamo": [
@@ -491,7 +865,18 @@
       },
       "unnamed_points": [],
       "source_review": "Visi ievadē nosauktie punkti ir minēti apgalvojumā: I un trīs trijstūru apvilkto riņķa līniju centri, kā arī ABC apvilktās riņķa līnijas centrs. Mērķis prasa vienādus attālumus no pēdējā centra. Salīdzināts arhīva teksta pārpublicējums.",
-      "syntax_accepted": true
+      "syntax_accepted": true,
+      "revised_draft": "a b c = triangle a b c; i = incenter i a b c; a1 = circle a1 i b c; b1 = circle b1 i c a; c1 = circle c1 i a b; o = circle o a b c ? circle o a1 b1 c1",
+      "placement_review": {
+        "draft_sha256": "1742f5259dbc825b0b5c904e06fb79a3e5adbe6fe79ea79e083352900778441e",
+        "checks": [
+          [
+            "inside_triangle i a b c",
+            "I jāatrodas ABC iekšienē."
+          ]
+        ],
+        "interpretation": "Nosaukti tikai avotā dotie ievilktās riņķa līnijas un apvilkto riņķa līniju centri. Mērķis pārbauda, ka trim aplūkotajiem centriem ir vienāds attālums līdz ABC apvilktās riņķa līnijas centram."
+      }
     },
     {
       "id": "1990_p5",
@@ -543,7 +928,30 @@
         "z"
       ],
       "source_review": "Punkts Z pierakstā ir divu mērķī minēto taisņu krustpunkts. Tādā veidā izsaka triju taisņu krustošanos vienā punktā. Avotā D, E un F atrodas ārpus ABC attiecīgajās pusplaknēs. Vidusperpendikuls viens pats katrā vietā pieļauj abas puses.",
-      "syntax_accepted": true
+      "syntax_accepted": true,
+      "revised_draft": "a b c = triangle a b c; d = on_bline d b c; e = on_bline e c a; f = on_bline f a b; z = on_tline z a e f, on_tline z b f d ? perp z c d e",
+      "placement_review": {
+        "draft_sha256": "f3ec99d8a505ad56189b8a55b46ee66f632ddb08487bbd118ec4a755e96088db",
+        "checks": [
+          [
+            "opposite b c a d",
+            "D atrodas ārpus ABC pie malas BC."
+          ],
+          [
+            "opposite c a b e",
+            "E atrodas ārpus ABC pie malas CA."
+          ],
+          [
+            "opposite a b c f",
+            "F atrodas ārpus ABC pie malas AB."
+          ],
+          [
+            "noncollinear d e f",
+            "D, E un F nosaka divus dažādus vajadzīgo taisņu virzienus."
+          ]
+        ],
+        "interpretation": "Avotā dotie ārējie novietojumi jāpārbauda pirms mērķa. Z dod pirmo divu prasīto taišņu krustpunktu un nepieņem sakarību par trešo taisni."
+      }
     },
     {
       "id": "1999_p6",
@@ -579,7 +987,38 @@
         "o"
       ],
       "source_review": "Avotā dota ievilktā riņķa līnija un divi pieskaršanās punkti. incenter2 tām pievieno trešo pieskaršanās punktu un centru. Jāsaglabā D₂ un E₂ atrašanās uz malām, P piederība abiem nogriežņiem un tieši A tuvākais no abiem krustpunktiem Q uz AD₂.",
-      "syntax_accepted": true
+      "syntax_accepted": true,
+      "revised_draft": "a b c = triangle a b c; o = incenter o a b c; d1 = foot d1 o b c; e1 = foot e1 o a c; d2 = on_line d2 b c, eqdistance d2 c b d1; e2 = on_line e2 a c, eqdistance e2 c a e1; p = on_line p a d2, on_line p b e2; q = on_circle q o d1, on_line q a d2 ? cong a q d2 p",
+      "placement_review": {
+        "draft_sha256": "a564ebd8aa00ad10e1e6bddd37f22d151b83ea389efa30a924edc2b8f0c952f6",
+        "checks": [
+          [
+            "inside_triangle o a b c",
+            "O jābūt ievilktās riņķa līnijas centram."
+          ],
+          [
+            "open_segment d2 b c",
+            "D₂ jāpieder malai BC."
+          ],
+          [
+            "open_segment e2 a c",
+            "E₂ jāpieder malai AC."
+          ],
+          [
+            "segment p a d2",
+            "P jāpieder nogrieznim AD₂."
+          ],
+          [
+            "segment p b e2",
+            "P jāpieder nogrieznim BE₂."
+          ],
+          [
+            "nearer_circle_hit q a d2 o",
+            "Q ir A tuvākais no diviem riņķa līnijas krustpunktiem uz nogriežņa AD₂."
+          ]
+        ],
+        "interpretation": "Ievilktās riņķa līnijas centrs O kalpo dotās riņķa līnijas pierakstam. Trešais pieskaršanās punkts izņemts. Q izvēlas pēc secības uz AD₂, neizmantojot mērķa garumu vienādību."
+      }
     },
     {
       "id": "2005_p3",
@@ -650,7 +1089,34 @@
       },
       "unnamed_points": [],
       "source_review": "Visi punkti doti avotā. Tajā ABC ir šaurleņķa dažādmalu trijstūris, bet ievadē izmantots neierobežots trijstūris. D un E atrodas uz stara AM, un F atrodas trijstūra iekšpusē. Taisņu krustpunkti vien šo novietojumu nenodrošina.",
-      "syntax_accepted": true
+      "revised_draft": "a b c = acute_triangle a b c; m = midpoint m b c; n = midpoint n c a; p = midpoint p a b; d = on_bline d a b, on_line d a m; e = on_bline e a c, on_line e a m; f = on_line f c e, on_line f b d ? cyclic a n f p",
+      "syntax_accepted": true,
+      "placement_review": {
+        "draft_sha256": "75f18cf9ae587f6ad02b24ba615cc7f8097ebcaa50d4bb93df23c4b9e6d7f8a8",
+        "checks": [
+          [
+            "acute a b c",
+            "Trijstūrim ABC jābūt šaurleņķa."
+          ],
+          [
+            "scalene a b c",
+            "Trijstūrim ABC jābūt dažādmalu."
+          ],
+          [
+            "ray d a m",
+            "D jāatrodas uz stara AM."
+          ],
+          [
+            "ray e a m",
+            "E jāatrodas uz stara AM."
+          ],
+          [
+            "inside_triangle f a b c",
+            "F jāatrodas trijstūra ABC iekšienē."
+          ]
+        ],
+        "interpretation": "Stariem lieto A kā sākumpunktu. D un E nesakrīt ar A, jo katrs atrodas uz attiecīgās malas vidusperpendikula. F nedrīkst atrasties uz trijstūra robežas."
+      }
     },
     {
       "id": "2013_p1",

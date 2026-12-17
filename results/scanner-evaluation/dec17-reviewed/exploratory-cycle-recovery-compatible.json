@@ -1,0 +1,1033 @@
+{
+  "kind": "Experimental traceback recovery outside the primary scanner budget",
+  "software": {
+    "python": "3.12.1",
+    "newclid": "3.0.1",
+    "sympy": "1.14.0",
+    "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "symengine": "0.15.0",
+      "pydantic": "2.14.3"
+    }
+  },
+  "source_sha256": {
+    "bench/latvia/circular_traceback.py": "b00e485cc8d9ba666623b4cae6a5c0173387440ca389617d38060819b851c679",
+    "bench/scanner_certificate.py": "8ad0d9ae6b1c1f90450cc30e9a9f33dac386d3bb77bcf0eaacf29cb1fa8d681d",
+    "bench/scanner_replay.py": "2e7e959c239191adb789eb5bd2e19a8eb04382a05a858a03b0850ebdc60dfcdf",
+    "bench/scanner_source_drawing.py": "f0fd5aca7635f8e235741232d043a049b900d51914c4317add5d02515c85c4e1",
+    "ddar/engine.py": "85da713478ac77d0787344964b2c550057d0d17b3adececa4211f9dfdee28ede",
+    "ddar/incidence.py": "f93f6f8a39b824a0c4e54e590dc0a9284c20a8d056cd37e353fd324213c5fdfa"
+  },
+  "inputs_sha256": {
+    "latvian-runs.json": "8ac636543bd30f9251842c8394c4f859375e4e8d3949a1968b5bed2f5a686955",
+    "usamo-runs.json": "44485c97fcab489363377effdba0ad817b12d74a18bc2244bc9f440c0dfed33c"
+  },
+  "cases": [
+    {
+      "cohort": "latvian",
+      "id": "latvia/national/1978-79_29/grade08/p3",
+      "same_original_figure": true,
+      "input": "b c = segment b c; a = s_angle c b a 60o; m = angle_bisector m b a c, on_line m b c; n = angle_bisector n b c a, on_line n a b; o = on_line o a m, on_line o c n ? cong o m o n",
+      "graph_size": 524,
+      "success": false,
+      "goals": [
+        "NO = MO"
+      ],
+      "failures": [
+        {
+          "at": 163,
+          "fact": "∠(AO,CO) = ∠(BC,BN)",
+          "reason": "no earlier witness recovered (prefix 163), full prefix: needs_context"
+        },
+        {
+          "at": 164,
+          "fact": "∠(AO,NO) = ∠(BC,BN)",
+          "reason": "no earlier witness recovered (prefix 164), full prefix: follows"
+        },
+        {
+          "at": 165,
+          "fact": "∠(AO,CN) = ∠(BC,BN)",
+          "reason": "no earlier witness recovered (prefix 165), full prefix: follows"
+        },
+        {
+          "at": 166,
+          "fact": "∠(BC,BN) = ∠(MO,CO)",
+          "reason": "no earlier witness recovered (prefix 166), full prefix: follows"
+        },
+        {
+          "at": 167,
+          "fact": "∠(BC,BN) = ∠(MO,NO)",
+          "reason": "no earlier witness recovered (prefix 167), full prefix: follows"
+        },
+        {
+          "at": 168,
+          "fact": "∠(BC,BN) = ∠(MO,CN)",
+          "reason": "no earlier witness recovered (prefix 168), full prefix: follows"
+        },
+        {
+          "at": 169,
+          "fact": "∠(AM,CO) = ∠(BC,BN)",
+          "reason": "no earlier witness recovered (prefix 169), full prefix: follows"
+        },
+        {
+          "at": 170,
+          "fact": "∠(AM,NO) = ∠(BC,BN)",
+          "reason": "no earlier witness recovered (prefix 170), full prefix: follows"
+        },
+        {
+          "at": 171,
+          "fact": "∠(AM,CN) = ∠(BC,BN)",
+          "reason": "no earlier witness recovered (prefix 171), full prefix: follows"
+        },
+        {
+          "at": 172,
+          "fact": "∠(AB,BC) = ∠(CO,AO)",
+          "reason": "no earlier witness recovered (prefix 172), full prefix: follows"
+        },
+        {
+          "at": 173,
+          "fact": "∠(AB,BC) = ∠(NO,AO)",
+          "reason": "no earlier witness recovered (prefix 173), full prefix: follows"
+        },
+        {
+          "at": 174,
+          "fact": "∠(AB,BC) = ∠(CN,AO)",
+          "reason": "no earlier witness recovered (prefix 174), full prefix: follows"
+        },
+        {
+          "at": 175,
+          "fact": "∠(AB,BC) = ∠(CO,MO)",
+          "reason": "no earlier witness recovered (prefix 175), full prefix: follows"
+        },
+        {
+          "at": 176,
+          "fact": "∠(AB,BC) = ∠(NO,MO)",
+          "reason": "no earlier witness recovered (prefix 176), full prefix: follows"
+        },
+        {
+          "at": 177,
+          "fact": "∠(AB,BC) = ∠(CN,MO)",
+          "reason": "no earlier witness recovered (prefix 177), full prefix: follows"
+        },
+        {
+          "at": 178,
+          "fact": "∠(AB,BC) = ∠(CO,AM)",
+          "reason": "no earlier witness recovered (prefix 178), full prefix: follows"
+        },
+        {
+          "at": 179,
+          "fact": "∠(AB,BC) = ∠(NO,AM)",
+          "reason": "no earlier witness recovered (prefix 179), full prefix: follows"
+        },
+        {
+          "at": 180,
+          "fact": "∠(AB,BC) = ∠(CN,AM)",
+          "reason": "no earlier witness recovered (prefix 180), full prefix: follows"
+        },
+        {
+          "at": 181,
+          "fact": "∠(AN,BC) = ∠(CO,AO)",
+          "reason": "no earlier witness recovered (prefix 181), full prefix: follows"
+        },
+        {
+          "at": 182,
+          "fact": "∠(AN,BC) = ∠(NO,AO)",
+          "reason": "no earlier witness recovered (prefix 182), full prefix: follows"
+        },
+        {
+          "at": 183,
+          "fact": "∠(AN,BC) = ∠(CN,AO)",
+          "reason": "no earlier witness recovered (prefix 183), full prefix: follows"
+        },
+        {
+          "at": 184,
+          "fact": "∠(AN,BC) = ∠(CO,MO)",
+          "reason": "no earlier witness recovered (prefix 184), full prefix: follows"
+        },
+        {
+          "at": 185,
+          "fact": "∠(AN,BC) = ∠(NO,MO)",
+          "reason": "no earlier witness recovered (prefix 185), full prefix: follows"
+        },
+        {
+          "at": 186,
+          "fact": "∠(AN,BC) = ∠(CN,MO)",
+          "reason": "no earlier witness recovered (prefix 186), full prefix: follows"
+        },
+        {
+          "at": 187,
+          "fact": "∠(AM,CO) = ∠(BC,AN)",
+          "reason": "no earlier witness recovered (prefix 187), full prefix: follows"
+        },
+        {
+          "at": 188,
+          "fact": "∠(AM,NO) = ∠(BC,AN)",
+          "reason": "no earlier witness recovered (prefix 188), full prefix: follows"
+        },
+        {
+          "at": 189,
+          "fact": "∠(AM,CN) = ∠(BC,AN)",
+          "reason": "no earlier witness recovered (prefix 189), full prefix: follows"
+        },
+        {
+          "at": 190,
+          "fact": "∠(AO,CO) = ∠(BM,BN)",
+          "reason": "no earlier witness recovered (prefix 190), full prefix: follows"
+        },
+        {
+          "at": 191,
+          "fact": "∠(AO,NO) = ∠(BM,BN)",
+          "reason": "no earlier witness recovered (prefix 191), full prefix: follows"
+        },
+        {
+          "at": 192,
+          "fact": "∠(AO,CN) = ∠(BM,BN)",
+          "reason": "no earlier witness recovered (prefix 192), full prefix: follows"
+        },
+        {
+          "at": 193,
+          "fact": "∠(BM,BN) = ∠(MO,CO)",
+          "reason": "no earlier witness recovered (prefix 193), full prefix: follows"
+        },
+        {
+          "at": 194,
+          "fact": "∠(BM,BN) = ∠(MO,NO)",
+          "reason": "no earlier witness recovered (prefix 194), full prefix: follows"
+        },
+        {
+          "at": 195,
+          "fact": "∠(BM,BN) = ∠(MO,CN)",
+          "reason": "no earlier witness recovered (prefix 195), full prefix: follows"
+        },
+        {
+          "at": 196,
+          "fact": "∠(AM,CO) = ∠(BM,BN)",
+          "reason": "no earlier witness recovered (prefix 196), full prefix: follows"
+        },
+        {
+          "at": 197,
+          "fact": "∠(AM,NO) = ∠(BM,BN)",
+          "reason": "no earlier witness recovered (prefix 197), full prefix: follows"
+        },
+        {
+          "at": 198,
+          "fact": "∠(AM,CN) = ∠(BM,BN)",
+          "reason": "no earlier witness recovered (prefix 198), full prefix: follows"
+        },
+        {
+          "at": 199,
+          "fact": "∠(AB,BM) = ∠(CO,AO)",
+          "reason": "no earlier witness recovered (prefix 199), full prefix: follows"
+        },
+        {
+          "at": 200,
+          "fact": "∠(AB,BM) = ∠(NO,AO)",
+          "reason": "no earlier witness recovered (prefix 200), full prefix: follows"
+        },
+        {
+          "at": 514,
+          "fact": "▲ABM ≅ ▲AON",
+          "reason": "unavailable earlier native premises: ['∠(AB,BM) = ∠(NO,AO)']"
+        },
+        {
+          "at": 522,
+          "fact": "AB:AO = BM:NO",
+          "reason": "unavailable earlier native premises: ['▲ABM ≅ ▲AON']"
+        },
+        {
+          "at": 201,
+          "fact": "∠(AB,BM) = ∠(CN,AO)",
+          "reason": "no earlier witness recovered (prefix 201), full prefix: follows"
+        },
+        {
+          "at": 202,
+          "fact": "∠(AB,BM) = ∠(CO,MO)",
+          "reason": "no earlier witness recovered (prefix 202), full prefix: follows"
+        },
+        {
+          "at": 203,
+          "fact": "∠(AB,BM) = ∠(NO,MO)",
+          "reason": "no earlier witness recovered (prefix 203), full prefix: follows"
+        },
+        {
+          "at": 204,
+          "fact": "∠(AB,BM) = ∠(CN,MO)",
+          "reason": "no earlier witness recovered (prefix 204), full prefix: follows"
+        },
+        {
+          "at": 205,
+          "fact": "∠(AB,BM) = ∠(CO,AM)",
+          "reason": "no earlier witness recovered (prefix 205), full prefix: follows"
+        },
+        {
+          "at": 206,
+          "fact": "∠(AB,BM) = ∠(NO,AM)",
+          "reason": "no earlier witness recovered (prefix 206), full prefix: follows"
+        },
+        {
+          "at": 207,
+          "fact": "∠(AB,BM) = ∠(CN,AM)",
+          "reason": "no earlier witness recovered (prefix 207), full prefix: follows"
+        },
+        {
+          "at": 208,
+          "fact": "∠(AN,BM) = ∠(CO,AO)",
+          "reason": "no earlier witness recovered (prefix 208), full prefix: follows"
+        },
+        {
+          "at": 209,
+          "fact": "∠(AN,BM) = ∠(NO,AO)",
+          "reason": "no earlier witness recovered (prefix 209), full prefix: follows"
+        },
+        {
+          "at": 210,
+          "fact": "∠(AN,BM) = ∠(CN,AO)",
+          "reason": "no earlier witness recovered (prefix 210), full prefix: follows"
+        },
+        {
+          "at": 211,
+          "fact": "∠(AN,BM) = ∠(CO,MO)",
+          "reason": "no earlier witness recovered (prefix 211), full prefix: follows"
+        },
+        {
+          "at": 212,
+          "fact": "∠(AN,BM) = ∠(NO,MO)",
+          "reason": "no earlier witness recovered (prefix 212), full prefix: follows"
+        },
+        {
+          "at": 213,
+          "fact": "∠(AN,BM) = ∠(CN,MO)",
+          "reason": "no earlier witness recovered (prefix 213), full prefix: follows"
+        },
+        {
+          "at": 214,
+          "fact": "∠(AM,CO) = ∠(BM,AN)",
+          "reason": "no earlier witness recovered (prefix 214), full prefix: follows"
+        },
+        {
+          "at": 215,
+          "fact": "∠(AM,NO) = ∠(BM,AN)",
+          "reason": "no earlier witness recovered (prefix 215), full prefix: follows"
+        },
+        {
+          "at": 216,
+          "fact": "∠(AM,CN) = ∠(BM,AN)",
+          "reason": "no earlier witness recovered (prefix 216), full prefix: follows"
+        },
+        {
+          "at": 217,
+          "fact": "∠(AO,CO) = ∠(CM,BN)",
+          "reason": "no earlier witness recovered (prefix 217), full prefix: follows"
+        },
+        {
+          "at": 218,
+          "fact": "∠(AO,NO) = ∠(CM,BN)",
+          "reason": "no earlier witness recovered (prefix 218), full prefix: follows"
+        },
+        {
+          "at": 219,
+          "fact": "∠(AO,CN) = ∠(CM,BN)",
+          "reason": "no earlier witness recovered (prefix 219), full prefix: follows"
+        },
+        {
+          "at": 220,
+          "fact": "∠(BN,CM) = ∠(CO,MO)",
+          "reason": "no earlier witness recovered (prefix 220), full prefix: follows"
+        },
+        {
+          "at": 221,
+          "fact": "∠(BN,CM) = ∠(NO,MO)",
+          "reason": "no earlier witness recovered (prefix 221), full prefix: follows"
+        },
+        {
+          "at": 222,
+          "fact": "∠(BN,CM) = ∠(CN,MO)",
+          "reason": "no earlier witness recovered (prefix 222), full prefix: follows"
+        },
+        {
+          "at": 223,
+          "fact": "∠(AM,CO) = ∠(CM,BN)",
+          "reason": "no earlier witness recovered (prefix 223), full prefix: follows"
+        },
+        {
+          "at": 224,
+          "fact": "∠(AM,NO) = ∠(CM,BN)",
+          "reason": "no earlier witness recovered (prefix 224), full prefix: follows"
+        },
+        {
+          "at": 225,
+          "fact": "∠(AM,CN) = ∠(CM,BN)",
+          "reason": "no earlier witness recovered (prefix 225), full prefix: follows"
+        },
+        {
+          "at": 226,
+          "fact": "∠(AB,CM) = ∠(CO,AO)",
+          "reason": "no earlier witness recovered (prefix 226), full prefix: follows"
+        },
+        {
+          "at": 227,
+          "fact": "∠(AB,CM) = ∠(NO,AO)",
+          "reason": "no earlier witness recovered (prefix 227), full prefix: follows"
+        },
+        {
+          "at": 228,
+          "fact": "∠(AB,CM) = ∠(CN,AO)",
+          "reason": "no earlier witness recovered (prefix 228), full prefix: follows"
+        },
+        {
+          "at": 229,
+          "fact": "∠(AB,CM) = ∠(CO,MO)",
+          "reason": "no earlier witness recovered (prefix 229), full prefix: follows"
+        },
+        {
+          "at": 230,
+          "fact": "∠(AB,CM) = ∠(NO,MO)",
+          "reason": "no earlier witness recovered (prefix 230), full prefix: follows"
+        },
+        {
+          "at": 231,
+          "fact": "∠(AB,CM) = ∠(CN,MO)",
+          "reason": "no earlier witness recovered (prefix 231), full prefix: follows"
+        },
+        {
+          "at": 232,
+          "fact": "∠(AB,CM) = ∠(CO,AM)",
+          "reason": "no earlier witness recovered (prefix 232), full prefix: follows"
+        },
+        {
+          "at": 233,
+          "fact": "∠(AB,CM) = ∠(NO,AM)",
+          "reason": "no earlier witness recovered (prefix 233), full prefix: follows"
+        },
+        {
+          "at": 234,
+          "fact": "∠(AB,CM) = ∠(CN,AM)",
+          "reason": "no earlier witness recovered (prefix 234), full prefix: follows"
+        },
+        {
+          "at": 235,
+          "fact": "∠(AN,CM) = ∠(CO,AO)",
+          "reason": "no earlier witness recovered (prefix 235), full prefix: follows"
+        },
+        {
+          "at": 236,
+          "fact": "∠(AN,CM) = ∠(NO,AO)",
+          "reason": "no earlier witness recovered (prefix 236), full prefix: follows"
+        },
+        {
+          "at": 237,
+          "fact": "∠(AN,CM) = ∠(CN,AO)",
+          "reason": "no earlier witness recovered (prefix 237), full prefix: follows"
+        },
+        {
+          "at": 238,
+          "fact": "∠(AN,CM) = ∠(CO,MO)",
+          "reason": "no earlier witness recovered (prefix 238), full prefix: follows"
+        },
+        {
+          "at": 239,
+          "fact": "∠(AN,CM) = ∠(NO,MO)",
+          "reason": "no earlier witness recovered (prefix 239), full prefix: follows"
+        },
+        {
+          "at": 240,
+          "fact": "∠(AN,CM) = ∠(CN,MO)",
+          "reason": "no earlier witness recovered (prefix 240), full prefix: follows"
+        },
+        {
+          "at": 241,
+          "fact": "∠(AM,CO) = ∠(CM,AN)",
+          "reason": "no earlier witness recovered (prefix 241), full prefix: follows"
+        },
+        {
+          "at": 242,
+          "fact": "∠(AM,NO) = ∠(CM,AN)",
+          "reason": "no earlier witness recovered (prefix 242), full prefix: follows"
+        },
+        {
+          "at": 243,
+          "fact": "∠(AM,CN) = ∠(CM,AN)",
+          "reason": "no earlier witness recovered (prefix 243), full prefix: follows"
+        },
+        {
+          "at": 244,
+          "fact": "∠(AO,BC) = ∠(CO,BN)",
+          "reason": "no earlier witness recovered (prefix 244), full prefix: follows"
+        },
+        {
+          "at": 245,
+          "fact": "∠(AO,BM) = ∠(CO,BN)",
+          "reason": "no earlier witness recovered (prefix 245), full prefix: follows"
+        },
+        {
+          "at": 246,
+          "fact": "∠(AO,CM) = ∠(CO,BN)",
+          "reason": "no earlier witness recovered (prefix 246), full prefix: follows"
+        },
+        {
+          "at": 247,
+          "fact": "∠(BC,MO) = ∠(BN,CO)",
+          "reason": "no earlier witness recovered (prefix 247), full prefix: follows"
+        },
+        {
+          "at": 248,
+          "fact": "∠(BM,MO) = ∠(BN,CO)",
+          "reason": "no earlier witness recovered (prefix 248), full prefix: follows"
+        },
+        {
+          "at": 249,
+          "fact": "∠(BN,CO) = ∠(CM,MO)",
+          "reason": "no earlier witness recovered (prefix 249), full prefix: follows"
+        },
+        {
+          "at": 250,
+          "fact": "∠(AM,BC) = ∠(CO,BN)",
+          "reason": "no earlier witness recovered (prefix 250), full prefix: follows"
+        },
+        {
+          "at": 251,
+          "fact": "∠(AM,BM) = ∠(CO,BN)",
+          "reason": "no earlier witness recovered (prefix 251), full prefix: follows"
+        },
+        {
+          "at": 252,
+          "fact": "∠(AM,CM) = ∠(CO,BN)",
+          "reason": "no earlier witness recovered (prefix 252), full prefix: follows"
+        },
+        {
+          "at": 253,
+          "fact": "∠(AB,CO) = ∠(BC,AO)",
+          "reason": "no earlier witness recovered (prefix 253), full prefix: follows"
+        },
+        {
+          "at": 254,
+          "fact": "∠(AB,CO) = ∠(BM,AO)",
+          "reason": "no earlier witness recovered (prefix 254), full prefix: follows"
+        },
+        {
+          "at": 255,
+          "fact": "∠(AB,CO) = ∠(CM,AO)",
+          "reason": "no earlier witness recovered (prefix 255), full prefix: follows"
+        },
+        {
+          "at": 256,
+          "fact": "∠(AB,CO) = ∠(BC,MO)",
+          "reason": "no earlier witness recovered (prefix 256), full prefix: follows"
+        },
+        {
+          "at": 257,
+          "fact": "∠(AB,CO) = ∠(BM,MO)",
+          "reason": "no earlier witness recovered (prefix 257), full prefix: follows"
+        },
+        {
+          "at": 258,
+          "fact": "∠(AB,CO) = ∠(CM,MO)",
+          "reason": "no earlier witness recovered (prefix 258), full prefix: follows"
+        },
+        {
+          "at": 259,
+          "fact": "∠(AB,CO) = ∠(BC,AM)",
+          "reason": "no earlier witness recovered (prefix 259), full prefix: follows"
+        },
+        {
+          "at": 260,
+          "fact": "∠(AB,CO) = ∠(BM,AM)",
+          "reason": "no earlier witness recovered (prefix 260), full prefix: follows"
+        },
+        {
+          "at": 261,
+          "fact": "∠(AB,CO) = ∠(CM,AM)",
+          "reason": "no earlier witness recovered (prefix 261), full prefix: follows"
+        },
+        {
+          "at": 262,
+          "fact": "∠(AN,CO) = ∠(BC,AO)",
+          "reason": "no earlier witness recovered (prefix 262), full prefix: follows"
+        },
+        {
+          "at": 263,
+          "fact": "∠(AN,CO) = ∠(BM,AO)",
+          "reason": "no earlier witness recovered (prefix 263), full prefix: follows"
+        },
+        {
+          "at": 264,
+          "fact": "∠(AN,CO) = ∠(CM,AO)",
+          "reason": "no earlier witness recovered (prefix 264), full prefix: follows"
+        },
+        {
+          "at": 271,
+          "fact": "∠(AO,BC) = ∠(NO,BN)",
+          "reason": "no earlier witness recovered (prefix 271), full prefix: follows"
+        },
+        {
+          "at": 265,
+          "fact": "∠(AN,CO) = ∠(BC,MO)",
+          "reason": "no earlier witness recovered (prefix 265), full prefix: follows"
+        },
+        {
+          "at": 266,
+          "fact": "∠(AN,CO) = ∠(BM,MO)",
+          "reason": "no earlier witness recovered (prefix 266), full prefix: follows"
+        },
+        {
+          "at": 272,
+          "fact": "∠(AO,BM) = ∠(NO,BN)",
+          "reason": "no earlier witness recovered (prefix 272), full prefix: follows"
+        },
+        {
+          "at": 273,
+          "fact": "∠(AO,CM) = ∠(NO,BN)",
+          "reason": "no earlier witness recovered (prefix 273), full prefix: follows"
+        },
+        {
+          "at": 267,
+          "fact": "∠(AN,CO) = ∠(CM,MO)",
+          "reason": "no earlier witness recovered (prefix 267), full prefix: follows"
+        },
+        {
+          "at": 274,
+          "fact": "∠(BC,MO) = ∠(BN,NO)",
+          "reason": "no earlier witness recovered (prefix 274), full prefix: follows"
+        },
+        {
+          "at": 275,
+          "fact": "∠(BM,MO) = ∠(BN,NO)",
+          "reason": "no earlier witness recovered (prefix 275), full prefix: follows"
+        },
+        {
+          "at": 276,
+          "fact": "∠(BN,NO) = ∠(CM,MO)",
+          "reason": "no earlier witness recovered (prefix 276), full prefix: follows"
+        },
+        {
+          "at": 268,
+          "fact": "∠(AM,BC) = ∠(CO,AN)",
+          "reason": "no earlier witness recovered (prefix 268), full prefix: follows"
+        },
+        {
+          "at": 269,
+          "fact": "∠(AM,BM) = ∠(CO,AN)",
+          "reason": "no earlier witness recovered (prefix 269), full prefix: follows"
+        },
+        {
+          "at": 270,
+          "fact": "∠(AM,CM) = ∠(CO,AN)",
+          "reason": "no earlier witness recovered (prefix 270), full prefix: follows"
+        },
+        {
+          "at": 277,
+          "fact": "∠(AM,BC) = ∠(NO,BN)",
+          "reason": "no earlier witness recovered (prefix 277), full prefix: follows"
+        },
+        {
+          "at": 278,
+          "fact": "∠(AM,BM) = ∠(NO,BN)",
+          "reason": "no earlier witness recovered (prefix 278), full prefix: follows"
+        },
+        {
+          "at": 279,
+          "fact": "∠(AM,CM) = ∠(NO,BN)",
+          "reason": "no earlier witness recovered (prefix 279), full prefix: follows"
+        },
+        {
+          "at": 280,
+          "fact": "∠(AB,NO) = ∠(BC,AO)",
+          "reason": "no earlier witness recovered (prefix 280), full prefix: follows"
+        },
+        {
+          "at": 281,
+          "fact": "∠(AB,NO) = ∠(BM,AO)",
+          "reason": "no earlier witness recovered (prefix 281), full prefix: follows"
+        },
+        {
+          "at": 282,
+          "fact": "∠(AB,NO) = ∠(CM,AO)",
+          "reason": "no earlier witness recovered (prefix 282), full prefix: follows"
+        },
+        {
+          "at": 283,
+          "fact": "∠(AB,NO) = ∠(BC,MO)",
+          "reason": "no earlier witness recovered (prefix 283), full prefix: follows"
+        },
+        {
+          "at": 284,
+          "fact": "∠(AB,NO) = ∠(BM,MO)",
+          "reason": "no earlier witness recovered (prefix 284), full prefix: follows"
+        },
+        {
+          "at": 285,
+          "fact": "∠(AB,NO) = ∠(CM,MO)",
+          "reason": "no earlier witness recovered (prefix 285), full prefix: follows"
+        },
+        {
+          "at": 286,
+          "fact": "∠(AB,NO) = ∠(BC,AM)",
+          "reason": "no earlier witness recovered (prefix 286), full prefix: follows"
+        },
+        {
+          "at": 287,
+          "fact": "∠(AB,NO) = ∠(BM,AM)",
+          "reason": "no earlier witness recovered (prefix 287), full prefix: follows"
+        },
+        {
+          "at": 288,
+          "fact": "∠(AB,NO) = ∠(CM,AM)",
+          "reason": "no earlier witness recovered (prefix 288), full prefix: follows"
+        },
+        {
+          "at": 289,
+          "fact": "∠(AN,NO) = ∠(BC,AO)",
+          "reason": "no earlier witness recovered (prefix 289), full prefix: follows"
+        },
+        {
+          "at": 290,
+          "fact": "∠(AN,NO) = ∠(BM,AO)",
+          "reason": "no earlier witness recovered (prefix 290), full prefix: follows"
+        },
+        {
+          "at": 291,
+          "fact": "∠(AN,NO) = ∠(CM,AO)",
+          "reason": "no earlier witness recovered (prefix 291), full prefix: follows"
+        },
+        {
+          "at": 298,
+          "fact": "∠(AO,BC) = ∠(CN,BN)",
+          "reason": "no earlier witness recovered (prefix 298), full prefix: follows"
+        },
+        {
+          "at": 299,
+          "fact": "∠(AO,BM) = ∠(CN,BN)",
+          "reason": "no earlier witness recovered (prefix 299), full prefix: follows"
+        },
+        {
+          "at": 292,
+          "fact": "∠(AN,NO) = ∠(BC,MO)",
+          "reason": "no earlier witness recovered (prefix 292), full prefix: follows"
+        },
+        {
+          "at": 293,
+          "fact": "∠(AN,NO) = ∠(BM,MO)",
+          "reason": "no earlier witness recovered (prefix 293), full prefix: follows"
+        },
+        {
+          "at": 294,
+          "fact": "∠(AN,NO) = ∠(CM,MO)",
+          "reason": "no earlier witness recovered (prefix 294), full prefix: follows"
+        },
+        {
+          "at": 295,
+          "fact": "∠(AM,BC) = ∠(NO,AN)",
+          "reason": "no earlier witness recovered (prefix 295), full prefix: follows"
+        },
+        {
+          "at": 296,
+          "fact": "∠(AM,BM) = ∠(NO,AN)",
+          "reason": "no earlier witness recovered (prefix 296), full prefix: follows"
+        },
+        {
+          "at": 297,
+          "fact": "∠(AM,CM) = ∠(NO,AN)",
+          "reason": "no earlier witness recovered (prefix 297), full prefix: follows"
+        },
+        {
+          "at": 300,
+          "fact": "∠(AO,CM) = ∠(CN,BN)",
+          "reason": "no earlier witness recovered (prefix 300), full prefix: follows"
+        },
+        {
+          "at": 301,
+          "fact": "∠(BC,MO) = ∠(BN,CN)",
+          "reason": "no earlier witness recovered (prefix 301), full prefix: follows"
+        },
+        {
+          "at": 302,
+          "fact": "∠(BM,MO) = ∠(BN,CN)",
+          "reason": "no earlier witness recovered (prefix 302), full prefix: follows"
+        },
+        {
+          "at": 303,
+          "fact": "∠(BN,CN) = ∠(CM,MO)",
+          "reason": "no earlier witness recovered (prefix 303), full prefix: follows"
+        },
+        {
+          "at": 515,
+          "fact": "▲BCN ≅ ▲OCM",
+          "reason": "unavailable earlier native premises: ['∠(BC,BN) = ∠(MO,CO)', '∠(BN,CN) = ∠(CM,MO)']"
+        },
+        {
+          "at": 517,
+          "fact": "BC:BN = CO:MO",
+          "reason": "unavailable earlier native premises: ['▲BCN ≅ ▲OCM']"
+        },
+        {
+          "at": 519,
+          "fact": "BN:CN = MO:CM",
+          "reason": "unavailable earlier native premises: ['▲BCN ≅ ▲OCM']"
+        },
+        {
+          "at": 521,
+          "fact": "BC:CN = CO:CM",
+          "reason": "unavailable earlier native premises: ['▲BCN ≅ ▲OCM']"
+        },
+        {
+          "at": 518,
+          "fact": "AM:AN = BM:NO",
+          "reason": "unavailable earlier native premises: ['▲ABM ≅ ▲AON']"
+        },
+        {
+          "at": 520,
+          "fact": "AB:AM = AO:AN",
+          "reason": "unavailable earlier native premises: ['▲ABM ≅ ▲AON']"
+        },
+        {
+          "at": 523,
+          "fact": "NO = MO",
+          "reason": "no earlier witness recovered (prefix 523), full prefix: follows"
+        }
+      ],
+      "elapsed_s": 17.147
+    },
+    {
+      "cohort": "latvian",
+      "id": "latvia/national/2015-16_66/grade10/p2",
+      "same_original_figure": true,
+      "input": "a b c = triangle a b c; i = angle_bisector i c a b, angle_bisector i a c b; p = on_line p a i, on_circum p a b c; q = on_line q c i, on_circum q a b c ? perp p q b i",
+      "graph_size": 60,
+      "success": false,
+      "goals": [
+        "BI ⟂ PQ"
+      ],
+      "failures": [
+        {
+          "at": 59,
+          "fact": "BI ⟂ PQ",
+          "reason": "no earlier witness recovered (prefix 59), full prefix: needs_context"
+        }
+      ],
+      "elapsed_s": 0.423
+    },
+    {
+      "cohort": "latvian",
+      "id": "latvia/regional/2017-18_68/grade11/p3",
+      "same_original_figure": true,
+      "input": "a d = segment a d; x = between_bound x a d; b = on_circle b a x; c = on_pline c d a b, on_circle c d x; m = angle_bisector m b a d, angle_bisector m a d c ? midp m b c",
+      "success": false,
+      "reason": "The graph rebuild did not reach the goal.",
+      "elapsed_s": 30.012
+    },
+    {
+      "cohort": "latvian",
+      "id": "latvia/regional/2021-22_72/grade10/p3-goal1",
+      "same_original_figure": true,
+      "input": "x y a = triangle x y a; b = on_line b x a; d = on_circum d x y a, on_pline d y x a; c = on_circum c x y b, on_pline c y x a ? para a b c d",
+      "graph_size": 81,
+      "success": true,
+      "goals": [
+        "AB ∥ CD"
+      ],
+      "proof": "# Problem setup:\n\n## Points\n\n- A(0.5468, 1.2823)\n- B(0.4774, 0.8932)\n- C(0.9074, 0.5924)\n- D(0.9768, 0.9814)\n- X(0.4127, 0.5303)\n- Y(0.9202, 0.6639)\n\n## Assumptions:\n\n[C0] : A, B, X are collinear\n[C1] : AX ∥ DY\n[C2] : CY ∥ AX\n\n\n# Goals\n\nAB ∥ CD : Proved [2]\n\n\n# Proof:\n\n000. | AX ∥ DY [C1], CY ∥ AX [C2] =(AR Deduction)> CY ∥ DY [0]\n001. | CY ∥ DY [0] =(r28 Overlapping parallels)> C, D, Y are collinear [1]\n002. | A, B, X are collinear [C0], C, D, Y are collinear [1], AX ∥ DY [C1] =(AR Deduction)> AB ∥ CD [2]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove CY ∥ DY:\n| Premise AX ∥ DY gives a linear equation with coefficients {}\n| Premise CY ∥ AX gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CY ∥ DY\n\n\n\n002. | Angle Chasing to prove AB ∥ CD:\n| Premise A, B, X are collinear gives a linear equation with coefficients {}\n| Premise C, D, Y are collinear gives a linear equation with coefficients {}\n| Premise AX ∥ DY gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB ∥ CD\n\nEnd of proof.",
+      "algebra": [
+        {
+          "fact": "CY ∥ DY",
+          "order": 10,
+          "premises": [
+            {
+              "fact": "AX ∥ DY",
+              "order": 6
+            },
+            {
+              "fact": "CY ∥ AX",
+              "order": 7
+            }
+          ]
+        },
+        {
+          "fact": "AB ∥ CD",
+          "order": 80,
+          "premises": [
+            {
+              "fact": "A, B, X are collinear",
+              "order": 0
+            },
+            {
+              "fact": "C, D, Y are collinear",
+              "order": 39
+            },
+            {
+              "fact": "AX ∥ DY",
+              "order": 6
+            }
+          ]
+        }
+      ],
+      "numerical_checks": 0,
+      "steps": 3,
+      "goal_certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "AR:angle",
+            "premises": [
+              "C1",
+              "C2"
+            ],
+            "conclusion": "CY ∥ DY"
+          },
+          {
+            "step": 1,
+            "rule": "r28",
+            "premise": "0",
+            "conclusion": "C, D, Y are collinear"
+          },
+          {
+            "step": 2,
+            "rule": "AR:angle",
+            "premises": [
+              "C0",
+              "1",
+              "C1"
+            ],
+            "conclusion": "AB ∥ CD"
+          }
+        ],
+        "goal_reference": "[2]"
+      },
+      "elapsed_s": 0.445
+    },
+    {
+      "cohort": "latvian",
+      "id": "latvia/regional/2021-22_72/grade10/p3-goal2",
+      "same_original_figure": true,
+      "input": "x y a = triangle x y a; b = on_line b x a; d = on_circum d x y a, on_pline d y x a; c = on_circum c x y b, on_pline c y x a ? para b c a d",
+      "graph_size": 52,
+      "success": true,
+      "goals": [
+        "AD ∥ BC"
+      ],
+      "proof": "# Problem setup:\n\n## Points\n\n- A(0.5468, 1.2823)\n- B(0.4774, 0.8932)\n- C(0.9074, 0.5924)\n- D(0.9768, 0.9814)\n- X(0.4127, 0.5303)\n- Y(0.9202, 0.6639)\n\n## Assumptions:\n\n[C0] : A, B, X are collinear\n[C1] : ADXY are cyclic\n[C2] : BCXY are cyclic\n[C3] : AX ∥ DY\n[C4] : CY ∥ AX\n\n\n# Goals\n\nAD ∥ BC : Proved [2]\n\n\n# Proof:\n\n000. | ADXY are cyclic [C1] =(r03 Arc determines internal angles)> ∠(AD,AX) = ∠(DY,XY) [0]\n001. | BCXY are cyclic [C2] =(r03 Arc determines internal angles)> ∠(BC,CY) = ∠(BX,XY) [1]\n002. | A, B, X are collinear [C0], ∠(AD,AX) = ∠(DY,XY) [0], ∠(BC,CY) = ∠(BX,XY) [1], AX ∥ DY [C3], CY ∥ AX [C4] =(AR Deduction)> AD ∥ BC [2]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove AD ∥ BC:\n| Premise A, B, X are collinear gives a linear equation with coefficients {}\n| Premise ∠(AD,AX) = ∠(DY,XY) gives a linear equation with coefficients {}\n| Premise ∠(BC,CY) = ∠(BX,XY) gives a linear equation with coefficients {}\n| Premise AX ∥ DY gives a linear equation with coefficients {}\n| Premise CY ∥ AX gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AD ∥ BC\n\nEnd of proof.",
+      "algebra": [
+        {
+          "fact": "AD ∥ BC",
+          "order": 51,
+          "premises": [
+            {
+              "fact": "∠(BC,CY) = ∠(BX,XY)",
+              "order": 40
+            },
+            {
+              "fact": "∠(AD,AX) = ∠(DY,XY)",
+              "order": 42
+            },
+            {
+              "fact": "A, B, X are collinear",
+              "order": 0
+            },
+            {
+              "fact": "AX ∥ DY",
+              "order": 6
+            },
+            {
+              "fact": "CY ∥ AX",
+              "order": 7
+            }
+          ]
+        }
+      ],
+      "numerical_checks": 0,
+      "steps": 3,
+      "goal_certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "r03",
+            "premise": "C1",
+            "conclusion": "∠(AD,AX) = ∠(DY,XY)"
+          },
+          {
+            "step": 1,
+            "rule": "r03",
+            "premise": "C2",
+            "conclusion": "∠(BC,CY) = ∠(BX,XY)"
+          },
+          {
+            "step": 2,
+            "rule": "AR:angle",
+            "premises": [
+              "C0",
+              "0",
+              "1",
+              "C3",
+              "C4"
+            ],
+            "conclusion": "AD ∥ BC"
+          }
+        ],
+        "goal_reference": "[2]"
+      },
+      "elapsed_s": 0.105
+    },
+    {
+      "cohort": "latvian",
+      "id": "latvia/school/2015-16_66/grade11/p2",
+      "same_original_figure": true,
+      "input": "a d = segment a d; x = between_bound x a d; b = on_circle b x a; c = on_circle c x d, on_aline c d a d a b ? cong a c b d",
+      "graph_size": 162,
+      "success": true,
+      "goals": [
+        "AC = BD"
+      ],
+      "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(0.2035, -1.4213)\n- C(-0.7480, -1.1084)\n- D(-0.9181, -0.9669)\n- X(-0.6955, -0.8724)\n\n## Assumptions:\n\n[C0] : BX = AX\n[C1] : DX = CX\n[C2] : A, D, X are collinear\n[C3] : ∠(AB,AD) = ∠(AD,CD)\n\n## Numerical checks\n\n[N0] : A ≠ C\n[N1] : A ≠ X\n[N2] : B ≠ D\n[N3] : B ≠ X\n[N4] : C ≠ X\n[N5] : D ≠ X\n[N6] : A, B, X are not collinear\n[N7] : C, D, X are not collinear\n[N8] : B, D, X are not collinear\n[N9] : ▲ACX has the same orientation as ▲BDX\n\n\n# Goals\n\nAC = BD : Proved [5]\n\n\n# Proof:\n\n000. | BX = AX [C0], A, B, X are not collinear [N6] =(r13 Isosceles triangle equal angles)> ∠(AB,AX) = ∠(BX,AB) [0]\n001. | DX = CX [C1], C, D, X are not collinear [N7] =(r13 Isosceles triangle equal angles)> ∠(CD,CX) = ∠(DX,CD) [1]\n002. | A, D, X are collinear [C2] =(r82 Parallel from collinear)> DX ∥ AD [2]\n003. | A, D, X are collinear [C2], ∠(AB,AD) = ∠(AD,CD) [C3], ∠(AB,AX) = ∠(BX,AB) [0], ∠(CD,CX) = ∠(DX,CD) [1], DX ∥ AD [2] =(AR Deduction)> ∠(AX,CX) = ∠(BX,DX) [3]\n004. | BX = AX [C0], DX = CX [C1], A ≠ C [N0], A ≠ X [N1], B ≠ D [N2], B ≠ X [N3], C ≠ X [N4], D ≠ X [N5], ∠(AX,CX) = ∠(BX,DX) [3], B, D, X are not collinear [N8], ▲ACX has the same orientation as ▲BDX [N9] =(r66 SAS Congruence of triangles (Direct))> ▲ACX ≡ ▲BDX [4]\n005. | ▲ACX ≡ ▲BDX [4] =(r77 Properties of congruent triangles (Direct))> AC = BD [5]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Angle Chasing to prove ∠(AX,CX) = ∠(BX,DX):\n| Premise A, D, X are collinear gives a linear equation with coefficients {}\n| Premise ∠(AB,AD) = ∠(AD,CD) gives a linear equation with coefficients {}\n| Premise ∠(AB,AX) = ∠(BX,AB) gives a linear equation with coefficients {}\n| Premise ∠(CD,CX) = ∠(DX,CD) gives a linear equation with coefficients {}\n| Premise DX ∥ AD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AX,CX) = ∠(BX,DX)\n\nEnd of proof.",
+      "algebra": [
+        {
+          "fact": "∠(AX,CX) = ∠(BX,DX)",
+          "order": 119,
+          "premises": [
+            {
+              "fact": "A, D, X are collinear",
+              "order": 0
+            },
+            {
+              "fact": "∠(CD,CX) = ∠(DX,CD)",
+              "order": 31
+            },
+            {
+              "fact": "∠(AB,AX) = ∠(BX,AB)",
+              "order": 32
+            },
+            {
+              "fact": "DX ∥ AD",
+              "order": 94
+            },
+            {
+              "fact": "∠(AB,AD) = ∠(AD,CD)",
+              "order": 6
+            }
+          ]
+        }
+      ],
+      "numerical_checks": 10,
+      "steps": 6,
+      "goal_certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      },
+      "transcript_check": {
+        "status": "unchecked",
+        "reason": "The printed facts are outside the current step-replay language."
+      },
+      "elapsed_s": 4.345
+    }
+  ]
+}

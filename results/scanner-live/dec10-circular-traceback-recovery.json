@@ -1,0 +1,274 @@
+{
+  "date": "2026-12-10",
+  "scope": "Development-set traceback diagnostic, run directly outside the scanner search budget",
+  "inputs_from": "results/scanner-live/dec10-extraction-review.json",
+  "inputs_archive_sha256": "16d7926ce878e851c729cb95332c1bc2546bb40a4d698089de7cf11462755a4e",
+  "rule_set": "circles",
+  "algebra_mode": "all",
+  "seed": 0,
+  "software": {
+    "newclid": "3.0.1",
+    "sympy": "1.14.0",
+    "scipy": "1.18.1"
+  },
+  "source_sha256": {
+    "ddar/engine.py": "41d721e87b2af19e5c57362d32d39972b1cdaafe43f858e39d94fab92dbaaca4",
+    "ddar/incidence.py": "f93f6f8a39b824a0c4e54e590dc0a9284c20a8d056cd37e353fd324213c5fdfa",
+    "bench/latvia/ar_audit.py": "29f3ccd75dbda01623ad2d5cc6c9c686174130a82304af3d0ad89acadae9e117",
+    "bench/scanner_replay.py": "5ce1b6519e4c221318da0556cb99d2ddefb3ebf72e4ff9ae9eeea7edf0f8a082"
+  },
+  "scratch_prototype": {
+    "/tmp/zpd-cycles-repair/recover.py": "b8cb4d3016e1acf8fe10231a052518426a58bf8b8afe6f7585204c07a1d63269",
+    "/tmp/zpd-cycles-repair/validate_recovered.py": "5c6838d01030d2f61371a8e1d29ffe3d645870bc6b57ad3b2ddfe077a217da61"
+  },
+  "recovery_time_limit_s_per_case": 15,
+  "milp_time_limit_s_per_attempt": 0.4,
+  "validation": {
+    "named_steps": 13,
+    "verified_angle_steps": 6,
+    "tested_missing_collinear_premises": 9,
+    "rejected_missing_collinear_premises": 9
+  },
+  "cases": [
+    {
+      "id": "latvia/national/1977-78_28/grade08/p3",
+      "input": "o a1 b1 = r_triangle o a1 b1; a2 = on_line a2 o a1; b2 = on_pline b2 a2 a1 b1, on_line b2 o b1; m1 = midpoint m1 a1 b1; m2 = midpoint m2 a2 b2 ? coll o m1 m2",
+      "graph_size": 916,
+      "success": true,
+      "goals": [
+        "M₁, M₂, O are collinear"
+      ],
+      "proof": "# Problem setup:\n\n## Points\n\n- O(0.5383, 0.5390)\n- A₁(0.3439, 1.2776)\n- B₁(0.9974, 0.6599)\n- M₁(0.6706, 0.9688)\n- A₂(0.4617, 0.8302)\n- B₂(0.7193, 0.5867)\n- M₂(0.5905, 0.7084)\n\n## Assumptions:\n\n[C0] : A₁, A₂, O are collinear\n[C1] : M₁ is the midpoint of A₁B₁\n[C2] : M₂ is the midpoint of A₂B₂\n[C3] : A₁O ⟂ B₁O\n[C4] : B₁, B₂, O are collinear\n[C5] : A₁B₁ ∥ A₂B₂\n\n## Numerical checks\n\n[N0] : A₁, M₁, O are not collinear\n[N1] : A₂, M₂, O are not collinear\n\n\n# Goals\n\nM₁, M₂, O are collinear : Proved [8]\n\n\n# Proof:\n\n000. | M₁ is the midpoint of A₁B₁ [C1] =(r56 Properties of midpoint (coll))> A₁, B₁, M₁ are collinear [0]\n001. | M₂ is the midpoint of A₂B₂ [C2] =(r56 Properties of midpoint (coll))> A₂, B₂, M₂ are collinear [1]\n002. | M₁ is the midpoint of A₁B₁ [C1], A₁O ⟂ B₁O [C3] =(r19 Hypotenuse is diameter)> A₁M₁ = M₁O [2]\n003. | A₁M₁ = M₁O [2], A₁, M₁, O are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(A₁M₁,A₁O) = ∠(A₁O,M₁O) [3]\n004. | A₁, A₂, O are collinear [C0], B₁, B₂, O are collinear [C4], A₁O ⟂ B₁O [C3] =(AR Deduction)> A₂O ⟂ B₂O [4]\n005. | M₂ is the midpoint of A₂B₂ [C2], A₂O ⟂ B₂O [4] =(r19 Hypotenuse is diameter)> M₂O = A₂M₂ [5]\n006. | M₂O = A₂M₂ [5], A₂, M₂, O are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(A₂M₂,A₂O) = ∠(A₂O,M₂O) [6]\n007. | A₁, A₂, O are collinear [C0], A₁, B₁, M₁ are collinear [0], A₂, B₂, M₂ are collinear [1], ∠(A₁M₁,A₁O) = ∠(A₁O,M₁O) [3], ∠(A₂M₂,A₂O) = ∠(A₂O,M₂O) [6], A₁B₁ ∥ A₂B₂ [C5] =(AR Deduction)> M₂O ∥ M₁O [7]\n008. | M₂O ∥ M₁O [7] =(r28 Overlapping parallels)> M₁, M₂, O are collinear [8]\n\n\n# Appendix: AR deductions:\n\n\n\n004. | Angle Chasing to prove A₂O ⟂ B₂O:\n| Premise A₁, A₂, O are collinear gives a linear equation with coefficients {}\n| Premise B₁, B₂, O are collinear gives a linear equation with coefficients {}\n| Premise A₁O ⟂ B₁O gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives A₂O ⟂ B₂O\n\n\n\n007. | Angle Chasing to prove M₂O ∥ M₁O:\n| Premise A₁, A₂, O are collinear gives a linear equation with coefficients {}\n| Premise A₁, B₁, M₁ are collinear gives a linear equation with coefficients {}\n| Premise A₂, B₂, M₂ are collinear gives a linear equation with coefficients {}\n| Premise ∠(A₁M₁,A₁O) = ∠(A₁O,M₁O) gives a linear equation with coefficients {}\n| Premise ∠(A₂M₂,A₂O) = ∠(A₂O,M₂O) gives a linear equation with coefficients {}\n| Premise A₁B₁ ∥ A₂B₂ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives M₂O ∥ M₁O\n\nEnd of proof.",
+      "algebra": [
+        {
+          "fact": "A₂O ⟂ B₂O",
+          "order": 17,
+          "premises": [
+            {
+              "fact": "A₁, A₂, O are collinear",
+              "order": 0
+            },
+            {
+              "fact": "B₁, B₂, O are collinear",
+              "order": 1
+            },
+            {
+              "fact": "A₁O ⟂ B₁O",
+              "order": 10
+            }
+          ]
+        },
+        {
+          "fact": "M₂O ∥ M₁O",
+          "order": 582,
+          "premises": [
+            {
+              "fact": "∠(A₁M₁,A₁O) = ∠(A₁O,M₁O)",
+              "order": 578
+            },
+            {
+              "fact": "∠(A₂M₂,A₂O) = ∠(A₂O,M₂O)",
+              "order": 579
+            },
+            {
+              "fact": "A₁, A₂, O are collinear",
+              "order": 0
+            },
+            {
+              "fact": "A₂, B₂, M₂ are collinear",
+              "order": 173
+            },
+            {
+              "fact": "A₁, B₁, M₁ are collinear",
+              "order": 174
+            },
+            {
+              "fact": "A₁B₁ ∥ A₂B₂",
+              "order": 9
+            }
+          ]
+        }
+      ],
+      "numerical_checks": 2,
+      "steps": 9
+    },
+    {
+      "id": "latvia/national/1982-83_33/grade11/p5",
+      "input": "p = free p; o = free o; w = on_line w p o; a = on_circle a w p; b = on_tline b a w a, on_circle b o p; c = intersection_lc c a o b ? eqangle p b p a p a p c",
+      "graph_size": 89,
+      "success": false,
+      "goals": [
+        "∠(AP,BP) = ∠(CP,AP)"
+      ],
+      "failures": [
+        {
+          "at": 88,
+          "fact": "∠(AP,BP) = ∠(CP,AP)",
+          "reason": "no earlier witness recovered (prefix 88), full prefix: needs_context"
+        }
+      ]
+    },
+    {
+      "id": "latvia/national/1998-99_49/grade09/p2",
+      "input": "a b c = ieq_triangle a b c; m = on_line m a b; n = on_aline n c m b c a, on_aline n m c b a c ? para b n a c",
+      "graph_size": 173,
+      "success": true,
+      "goals": [
+        "AC ∥ BN"
+      ],
+      "proof": "# Problem setup:\n\n## Points\n\n- A(-0.8211, -0.4537)\n- B(-1.4110, -1.1396)\n- C(-0.5220, -1.3075)\n- M(-1.0864, -0.7621)\n- N(-1.2765, -1.5235)\n\n## Assumptions:\n\n[C0] : ∠(AB,AC) = ∠(AC,BC)\n[C1] : ∠(AB,AC) = ∠(MN,CM)\n[C2] : A, B, M are collinear\n[C3] : ∠(AC,BC) = ∠(CM,CN)\n\n## Numerical checks\n\n[N0] : B, C, M, N are not collinear\n\n\n# Goals\n\nAC ∥ BN : Proved [3]\n\n\n# Proof:\n\n000. | A, B, M are collinear [C2], ∠(AB,AC) = ∠(MN,CM) [C1], ∠(AC,BC) = ∠(CM,CN) [C3] =(AR Deduction)> ∠(BC,CN) = ∠(BM,MN) [0]\n001. | ∠(BC,CN) = ∠(BM,MN) [0], B, C, M, N are not collinear [N0] =(r04 Congruent angles are in a cyclic)> BCMN are cyclic [1]\n002. | BCMN are cyclic [1] =(r03 Arc determines internal angles)> ∠(BC,CM) = ∠(BN,MN) [2]\n003. | ∠(AB,AC) = ∠(AC,BC) [C0], ∠(AB,AC) = ∠(MN,CM) [C1], ∠(BC,CM) = ∠(BN,MN) [2] =(AR Deduction)> AC ∥ BN [3]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(BC,CN) = ∠(BM,MN):\n| Premise A, B, M are collinear gives a linear equation with coefficients {}\n| Premise ∠(AB,AC) = ∠(MN,CM) gives a linear equation with coefficients {}\n| Premise ∠(AC,BC) = ∠(CM,CN) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(BC,CN) = ∠(BM,MN)\n\n\n\n003. | Angle Chasing to prove AC ∥ BN:\n| Premise ∠(AB,AC) = ∠(AC,BC) gives a linear equation with coefficients {}\n| Premise ∠(AB,AC) = ∠(MN,CM) gives a linear equation with coefficients {}\n| Premise ∠(BC,CM) = ∠(BN,MN) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AC ∥ BN\n\nEnd of proof.",
+      "algebra": [
+        {
+          "fact": "∠(BC,CN) = ∠(BM,MN)",
+          "order": 61,
+          "premises": [
+            {
+              "fact": "A, B, M are collinear",
+              "order": 0
+            },
+            {
+              "fact": "∠(AB,AC) = ∠(MN,CM)",
+              "order": 5
+            },
+            {
+              "fact": "∠(AC,BC) = ∠(CM,CN)",
+              "order": 7
+            }
+          ]
+        },
+        {
+          "fact": "AC ∥ BN",
+          "order": 172,
+          "premises": [
+            {
+              "fact": "∠(AB,AC) = ∠(AC,BC)",
+              "order": 4
+            },
+            {
+              "fact": "∠(AB,AC) = ∠(MN,CM)",
+              "order": 5
+            },
+            {
+              "fact": "∠(BC,CM) = ∠(BN,MN)",
+              "order": 168
+            }
+          ]
+        }
+      ],
+      "numerical_checks": 1,
+      "steps": 4
+    },
+    {
+      "id": "latvia/regional/2024-25_75/grade07/p3",
+      "input": "b c = segment b c; u = on_circle u c b; t1 t2 = trisect t1 t2 b c u; w = reflect w t1 c u; n = on_line n c u, on_pline n b c w; v = angle_bisector v t2 c u, on_line v b u; v1 = reflect v1 v b c; m = on_pline m b c v1, eqangle3 m c b c b v; a = on_line a b n, on_line a c m ? eqangle b a b c c b c a",
+      "graph_size": 568,
+      "success": true,
+      "goals": [
+        "∠(AB,BC) = ∠(BC,AC)"
+      ],
+      "proof": "# Problem setup:\n\n## Points\n\n- A(-0.1782, -1.0521)\n- B(0.2739, -0.4604)\n- C(-0.9181, -0.9669)\n- M(0.3686, -1.1151)\n- N(-0.6326, -1.6467)\n- U(-0.4166, -2.1611)\n- V(-0.2705, -1.8012)\n- W(-1.4926, -1.7188)\n- T₁(0.0210, -1.0832)\n- V₁(-1.0692, 0.0783)\n- T₂(-0.1637, -1.5383)\n\n## Assumptions:\n\n[C0] : A, B, N are collinear\n[C1] : A, C, M are collinear\n[C2] : ∠(BC,CT₁) = ∠(CT₁,CT₂)\n[C3] : ∠(BC,CV) = ∠(CM,BM)\n[C4] : ∠(CT₁,CT₂) = ∠(CT₂,CU)\n[C5] : CT₁ = CW\n[C6] : ∠(CT₂,CV) = ∠(CV,CU)\n[C7] : CV₁ = CV\n[C8] : BN ∥ CW\n[C9] : CV₁ ∥ BM\n[C10] : BC ⟂ VV₁\n[C11] : CU ⟂ T₁W\n\n## Numerical checks\n\n[N0] : C, T₁, W are not collinear\n[N1] : C, V, V₁ are not collinear\n\n\n# Goals\n\n∠(AB,BC) = ∠(BC,AC) : Proved [2]\n\n\n# Proof:\n\n000. | CT₁ = CW [C5], C, T₁, W are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(CT₁,T₁W) = ∠(T₁W,CW) [0]\n001. | CV₁ = CV [C7], C, V, V₁ are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(CV,VV₁) = ∠(VV₁,CV₁) [1]\n002. | A, B, N are collinear [C0], A, C, M are collinear [C1], ∠(BC,CT₁) = ∠(CT₁,CT₂) [C2], ∠(BC,CV) = ∠(CM,BM) [C3], ∠(CT₁,CT₂) = ∠(CT₂,CU) [C4], ∠(CT₁,T₁W) = ∠(T₁W,CW) [0], ∠(CT₂,CV) = ∠(CV,CU) [C6], ∠(CV,VV₁) = ∠(VV₁,CV₁) [1], BN ∥ CW [C8], CV₁ ∥ BM [C9], BC ⟂ VV₁ [C10], CU ⟂ T₁W [C11] =(AR Deduction)> ∠(AB,BC) = ∠(BC,AC) [2]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove ∠(AB,BC) = ∠(BC,AC):\n| Premise A, B, N are collinear gives a linear equation with coefficients {}\n| Premise A, C, M are collinear gives a linear equation with coefficients {}\n| Premise ∠(BC,CT₁) = ∠(CT₁,CT₂) gives a linear equation with coefficients {}\n| Premise ∠(BC,CV) = ∠(CM,BM) gives a linear equation with coefficients {}\n| Premise ∠(CT₁,CT₂) = ∠(CT₂,CU) gives a linear equation with coefficients {}\n| Premise ∠(CT₁,T₁W) = ∠(T₁W,CW) gives a linear equation with coefficients {}\n| Premise ∠(CT₂,CV) = ∠(CV,CU) gives a linear equation with coefficients {}\n| Premise ∠(CV,VV₁) = ∠(VV₁,CV₁) gives a linear equation with coefficients {}\n| Premise BN ∥ CW gives a linear equation with coefficients {}\n| Premise CV₁ ∥ BM gives a linear equation with coefficients {}\n| Premise BC ⟂ VV₁ gives a linear equation with coefficients {}\n| Premise CU ⟂ T₁W gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BC) = ∠(BC,AC)\n\nEnd of proof.",
+      "algebra": [
+        {
+          "fact": "∠(AB,BC) = ∠(BC,AC)",
+          "order": 567,
+          "premises": [
+            {
+              "fact": "A, B, N are collinear",
+              "order": 0
+            },
+            {
+              "fact": "A, C, M are collinear",
+              "order": 1
+            },
+            {
+              "fact": "∠(BC,CT₁) = ∠(CT₁,CT₂)",
+              "order": 19
+            },
+            {
+              "fact": "∠(BC,CV) = ∠(CM,BM)",
+              "order": 20
+            },
+            {
+              "fact": "BC ⟂ VV₁",
+              "order": 31
+            },
+            {
+              "fact": "∠(CT₁,CT₂) = ∠(CT₂,CU)",
+              "order": 21
+            },
+            {
+              "fact": "∠(CT₂,CV) = ∠(CV,CU)",
+              "order": 22
+            },
+            {
+              "fact": "BN ∥ CW",
+              "order": 29
+            },
+            {
+              "fact": "CV₁ ∥ BM",
+              "order": 30
+            },
+            {
+              "fact": "CU ⟂ T₁W",
+              "order": 32
+            },
+            {
+              "fact": "∠(CT₁,T₁W) = ∠(T₁W,CW)",
+              "order": 562
+            },
+            {
+              "fact": "∠(CV,VV₁) = ∠(VV₁,CV₁)",
+              "order": 563
+            }
+          ]
+        }
+      ],
+      "numerical_checks": 2,
+      "steps": 3
+    },
+    {
+      "id": "latvia/school/1993-94_44/grade11/p1",
+      "input": "a b c = triangle a b c; u = on_circle u b a; d = on_line d b u, on_aline d c a u b a ? eqangle c b c a d b d a",
+      "graph_size": 63,
+      "success": true,
+      "goals": [
+        "∠(AC,BC) = ∠(AD,BD)"
+      ],
+      "proof": "# Problem setup:\n\n## Points\n\n- A(0.4127, 0.5303)\n- B(0.9202, 0.6639)\n- C(0.5468, 1.2823)\n- D(0.9660, 1.0178)\n- U(0.8527, 0.1435)\n\n## Assumptions:\n\n[C0] : B, D, U are collinear\n[C1] : ∠(AB,BU) = ∠(AC,CD)\n\n## Numerical checks\n\n[N0] : A, B, C, D are not collinear\n\n\n# Goals\n\n∠(AC,BC) = ∠(AD,BD) : Proved [2]\n\n\n# Proof:\n\n000. | B, D, U are collinear [C0], ∠(AB,BU) = ∠(AC,CD) [C1] =(AR Deduction)> ∠(AB,BD) = ∠(AC,CD) [0]\n001. | ∠(AB,BD) = ∠(AC,CD) [0], A, B, C, D are not collinear [N0] =(r04 Congruent angles are in a cyclic)> ABCD are cyclic [1]\n002. | ABCD are cyclic [1] =(r03 Arc determines internal angles)> ∠(AC,BC) = ∠(AD,BD) [2]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(AB,BD) = ∠(AC,CD):\n| Premise B, D, U are collinear gives a linear equation with coefficients {}\n| Premise ∠(AB,BU) = ∠(AC,CD) gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BD) = ∠(AC,CD)\n\nEnd of proof.",
+      "algebra": [
+        {
+          "fact": "∠(AB,BD) = ∠(AC,CD)",
+          "order": 10,
+          "premises": [
+            {
+              "fact": "B, D, U are collinear",
+              "order": 0
+            },
+            {
+              "fact": "∠(AB,BU) = ∠(AC,CD)",
+              "order": 4
+            }
+          ]
+        }
+      ],
+      "numerical_checks": 1,
+      "steps": 3
+    },
+    {
+      "id": "latvia/school/2015-16_66/grade07/p2",
+      "input": "o a = segment o a; c = mirror c a o; b = on_circle b o a; x = angle_bisector x a o b, on_line x a b; y = angle_bisector y b o c, on_line y b c ? perp o x o y",
+      "graph_size": 45,
+      "success": false,
+      "goals": [
+        "OX ⟂ OY"
+      ],
+      "failures": [
+        {
+          "at": 44,
+          "fact": "OX ⟂ OY",
+          "reason": "no earlier witness recovered (prefix 44), full prefix: needs_context"
+        }
+      ]
+    }
+  ]
+}

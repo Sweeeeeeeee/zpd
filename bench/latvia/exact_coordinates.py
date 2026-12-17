@@ -12,15 +12,16 @@ from pathlib import Path
 
 import sympy as sp
 
+from bench.latvia.construction import second_intersection
 from bench.latvia.translation_status import GT, ROOT, problem_line
 
 OUTCOMES = ROOT / "results/latvia-domains/failure-audit/problem-outcomes.jsonl"
 INITIAL = {"segment", "triangle", "acute_triangle", "r_triangle", "iso_triangle",
            "ieq_triangle", "iso_trapezoid", "quadrangle"}
-LINES = {"on_line", "on_pline", "on_tline", "on_bline", "s_angle"}
+LINES = {"on_line", "on_pline", "on_tline", "on_bline", "on_aline", "s_angle", "lc_tangent"}
 DIRECT = {"free", "midpoint", "trisegment", "mirror", "reflect", "foot", "circle",
           "orthocenter", "parallelogram", "eq_triangle", "psquare", "intersection_lc",
-          "on_circle", "between_bound"}
+          "on_circle", "on_circum", "between_bound"}
 GOALS = {"coll", "para", "perp", "midp", "cong", "cyclic", "eqratio", "eqangle"}
 
 
@@ -89,6 +90,7 @@ class Diagram:
         self.signs = iter(signs)
         self.parameters = []
         self.construction = ""
+        self.intersection_witness = None
 
     def parameter(self):
         t = sp.Symbol(f"t{len(self.parameters) + 1}", real=True)
@@ -121,6 +123,15 @@ class Diagram:
         if op == "on_line":
             a, b = pts
             return a, b - a
+        if op == "lc_tangent":
+            a, center = pts
+            return a, normal(a - center)
+        if op == "on_aline":
+            a, b, c, d, e = pts
+            reference = b - a
+            first, second = c - d, e - d
+            # angle(ax, ab) = angle(dc, de), so rotate ab by the opposite angle.
+            return a, first.dot(second) * reference - det(first, second) * normal(reference)
         if op == "s_angle":
             a, b = pts
             theta = sp.Rational(angle.removesuffix("o")) * sp.pi / 180
@@ -137,6 +148,10 @@ class Diagram:
             if len(self.points) == 1:
                 return [point(1, 0)]
             return [point(self.parameter(), self.parameter())]
+        if op == "on_circum":
+            a, b, c = pts
+            center = meet(bisector(a, b), bisector(a, c))
+            return self.construct("on_circle", [center, a])
         if op in {"midpoint", "trisegment", "psquare", "eq_triangle", "on_circle", "between_bound"}:
             a, b = pts
             v = b - a
@@ -175,10 +190,38 @@ class Diagram:
         if len(set(names)) != len(names) or set(names) & self.points.keys():
             raise ValueError(f"Repeated point name in {names}")
         self.construction = ", ".join(" ".join(call) for call in calls)
+        self.intersection_witness = None
         if len(calls) == 1 and calls[0][0] in INITIAL:
             if self.points or calls[0][1:] != names:
                 raise Unsupported(f"noninitial figure {calls[0][0]}")
             values = self.initial(calls[0][0])
+        elif pair := second_intersection(calls):
+            first, second = pair
+            if second[0] == "on_circle":
+                a, b = self.points[first[2]], self.points[second[2]]
+                self.intersection_witness = first[3]
+                vertex = self.points[self.intersection_witness]
+                values = [2 * projection(vertex, a, b - a) - vertex]
+            else:
+                a, direction = self.line(second[0], [self.points[name] for name in second[2:]])
+                if first[0] == "on_circum":
+                    parents = [self.points[name] for name in first[2:]]
+                    center, = self.construct("circle", parents)
+                else:
+                    center = self.points[first[2]]
+                radius = self.points[first[2] if first[0] == "on_circum" else first[3]] - center
+                candidates = second[2:4] if second[0] == "on_line" else second[2:3]
+                anchors = []
+                for name in candidates:
+                    offset = self.points[name] - center
+                    if reduced(offset.dot(offset) - radius.dot(radius)) == 0:
+                        anchors.append(name)
+                if not anchors:
+                    raise Unsupported("The secant has no named, established point on the circle.")
+                if len(anchors) != 1:
+                    raise Degenerate("The two intersections are already named points.")
+                self.intersection_witness, = anchors
+                values = [2 * projection(center, a, direction) - self.points[self.intersection_witness]]
         else:
             lines = []
             values = None

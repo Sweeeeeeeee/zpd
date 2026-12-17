@@ -52,6 +52,8 @@ class ProofState:
     ddar_time: float = 0.0
     problem_setup: object = None  # newclid ProblemSetup (numeric points)
     builder: object = None  # JGEXProblemBuilder (clause -> predicates)
+    goal_reached: bool = False  # deduction succeeded, before proof extraction
+    traceback_recovered: bool = False
 
     @classmethod
     def from_text(cls, text: str) -> ProofState:
@@ -123,7 +125,9 @@ class DDARTool(Tool):
 
     name = "ddar"
 
-    def __init__(self, config: str | dict = "ddar/configs/yuclid.json", seed: int = 0) -> None:
+    def __init__(self, config: str | dict = "ddar/configs/yuclid.json", seed: int = 0,
+                 source_review: dict | None = None, initial_slice_s: float | None = None,
+                 candidate_slice_s: float | None = None, traceback_recovery_s: float | None = None) -> None:
         super().__init__(config=config, seed=seed)
         from ddar.rule_config import DDARConfig
 
@@ -133,33 +137,68 @@ class DDARTool(Tool):
             path = Path(config)
             self.ddar_config = DDARConfig.from_json(path if path.is_absolute() else ROOT / path)
         self.seed = seed
+        self.source_review = source_review
+        self.initial_slice_s = initial_slice_s
+        self.candidate_slice_s = candidate_slice_s
+        self.traceback_recovery_s = traceback_recovery_s
+        self._source_setup = None
+        self.on_deduction_start = None
         self.on_goal_reached = None
         self.on_original_figure = None
 
+    def _build_with_source_review(self, state, builder):
+        from bench.scanner_source_drawing import add_auxiliary_to_source_drawing, select_source_drawing
+        from newclid.problem import nc_problem_is_valid
+
+        if not state.aux:
+            row = {"placement_review": self.source_review}
+            selected = select_source_drawing(state.text(), row, builder, limit=32)
+            if selected.setup is None:
+                raise ValueError("No source-conforming drawing was found in 32 attempts.")
+            if self.on_original_figure:
+                self.on_original_figure(selected.setup)
+            self._source_setup = selected.setup
+            setup = selected.setup
+        else:
+            setup = add_auxiliary_to_source_drawing(self._source_setup, state.aux_clauses, builder)
+        if not nc_problem_is_valid(setup):
+            raise ValueError("The goal or a required condition failed on the selected source drawing.")
+        return setup
+
     def run(self, state: ProofState) -> None:
+        from ddar.engine import CircularProofDependency, goal_proof_data
         from ddar.runner import build_solver, complete_ar_traceback, justification_label
         from newclid.jgex.problem_builder import JGEXProblemBuilder
-        from newclid.problem import predicate_to_construction
-        from newclid.proof_data import proof_data_from_state
+        from newclid.proof_writing import write_proof
 
         self.calls += 1
         logging.disable(logging.WARNING)
         t0 = time.monotonic()
+        if self.on_deduction_start:
+            self.on_deduction_start()
         state.checked = True
+        reached = False
         stage = "problem could not be built"
         try:
             builder = JGEXProblemBuilder(rng=self.seed).with_problem_from_txt(state.text())
-            setup = builder.build()
-            if self.on_original_figure and not state.aux:
-                self.on_original_figure(setup)
+            if self.source_review is not None:
+                setup = self._build_with_source_review(state, builder)
+            else:
+                setup = builder.build()
+                if self.on_original_figure and not state.aux:
+                    self.on_original_figure(setup)
             stage = "deduction engine failed"
-            solver = build_solver(setup, self.ddar_config, self.seed)
-            state.solved = solver.run()
-            if state.solved and self.on_goal_reached:
+            slice_s = self.candidate_slice_s if state.aux else self.initial_slice_s
+            if slice_s is None:
+                solver = build_solver(setup, self.ddar_config, self.seed)
+            else:
+                solver = build_solver(setup, self.ddar_config, self.seed, deadline=t0 + slice_s)
+            reached = solver.run()
+            if reached and self.on_goal_reached:
                 self.on_goal_reached(state)
             complete_ar_traceback(solver)
         except Exception as e:  # unbuildable figure, engine error, ...
-            if state.solved and self.on_goal_reached:
+            if reached and self.on_goal_reached:
                 raise  # the watchdog has a checkpoint for this extraction
             message = str(e)
             executable = shutil.which("yuclid")
@@ -169,17 +208,33 @@ class DDARTool(Tool):
             state.error = f"{stage}: {type(e).__name__}: {message[:200]}"
             state.ddar_time = time.monotonic() - t0
             return None
+        state.goal_reached = reached
         state.builder, state.problem_setup = builder, setup
         proof = solver.proof_state
         state.rules_fired = Counter(
             lbl for j in proof.graph.hyper_graph.values() if (lbl := justification_label(j))
         )
-        if state.solved:
-            goals = [predicate_to_construction(g) for g in proof.goals]
-            for step in proof_data_from_state(goals, proof).proof_steps:
-                if lbl := justification_label(step.justification):
-                    state.rules_in_proof[lbl] += 1
-            state.proof = solver.proof()
+        if state.goal_reached:
+            try:
+                data = goal_proof_data(proof)
+            except CircularProofDependency:
+                data = None
+                if self.traceback_recovery_s is not None:
+                    from bench.latvia.circular_traceback import recover_data
+
+                    try:
+                        data, _ = recover_data(proof, seconds=self.traceback_recovery_s, explain_failures=False)
+                    except (ArithmeticError, KeyError, RecursionError, ValueError):
+                        pass  # The goal can still be reported when recovery cannot finish.
+                    state.traceback_recovered = data is not None
+                if data is None:
+                    state.error = "goal reached before extraction stopped: circular proof dependencies"
+            if data is not None:
+                for step in data.proof_steps:
+                    if lbl := justification_label(step.justification):
+                        state.rules_in_proof[lbl] += 1
+                state.proof = write_proof(data)
+                state.solved = True
         state.ddar_time = time.monotonic() - t0
         return None
 
@@ -187,25 +242,31 @@ class DDARTool(Tool):
 class HeuristicsTool(Tool):
     """Human-style constructions: midpoints, circumcenters, feet of altitudes.
 
-    Deterministic. Candidates touching more goal points come first, then
-    alphabetical order. Points that would coincide with an existing point are
-    skipped.
+    Deterministic. Candidates are sorted by overlap with the goal and clause
+    text. The diverse order interleaves the construction families after sorting.
+    Points that would coincide with an existing point are skipped.
 
     options:
         kinds:          subset of ["midpoint", "circumcenter", "foot"]
         max_candidates: how many proposals to return (default 8)
+        candidate_order: "goal" or "diverse"
     """
 
     name = "heuristics"
     KINDS = ("midpoint", "circumcenter", "foot")
+    CANDIDATE_ORDERS = ("goal", "diverse")
 
-    def __init__(self, kinds: list[str] | None = None, max_candidates: int = 8) -> None:
-        super().__init__(kinds=kinds, max_candidates=max_candidates)
+    def __init__(self, kinds: list[str] | None = None, max_candidates: int = 8,
+                 candidate_order: str = "goal") -> None:
+        super().__init__(kinds=kinds, max_candidates=max_candidates, candidate_order=candidate_order)
         self.kinds = list(kinds or self.KINDS)
         unknown = set(self.kinds) - set(self.KINDS)
         if unknown:
             raise ValueError(f"unknown heuristic kinds {sorted(unknown)}; use {self.KINDS}")
+        if candidate_order not in self.CANDIDATE_ORDERS:
+            raise ValueError(f"unknown heuristic candidate order {candidate_order!r}")
         self.max_candidates = max_candidates
+        self.candidate_order = candidate_order
 
     def run(self, state: ProofState) -> list[AuxConstruction] | None:
         self.calls += 1
@@ -236,7 +297,15 @@ class HeuristicsTool(Tool):
         kept: list[tuple[tuple, str]] = []
         locations: list[tuple[float, float]] = list(pts.values())
         found.sort(key=lambda f: (-len(goal & set(f[0])), f[1]))
-        for args, clause, xy in found:
+        candidates = iter(found)
+        if self.candidate_order == "diverse":
+            families = {}
+            for candidate in found:
+                operation = candidate[1].split()[2]
+                families.setdefault(operation, []).append(candidate)
+            candidates = (candidate for turn in itertools.zip_longest(*families.values())
+                          for candidate in turn if candidate is not None)
+        for args, clause, xy in candidates:
             if any(math.dist(xy, q) < eps for q in locations):
                 continue  # coincides with an existing or already-proposed point
             locations.append(xy)

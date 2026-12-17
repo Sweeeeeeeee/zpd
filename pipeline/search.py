@@ -69,6 +69,7 @@ class SearchResult:
     wall_time: float
     failure_reason: str | None = None
     rejected: dict[str, int] = field(default_factory=dict)  # proposals that broke the figure
+    traceback_recovered: bool = False
 
 
 def load_tool(name: str, spec: dict) -> Tool:
@@ -112,34 +113,42 @@ def search(problem: str, ddar: Tool | None, proposers: list[Tool], limits: Searc
     tools = ([ddar] if ddar else []) + proposers
 
     def finish(state: ProofState, reason: str | None) -> SearchResult:
-        if state.solved:  # tools on the solving path
+        reached = state.solved or state.goal_reached
+        if reached:  # tools on the path that reached the goal
             used = sorted({a.source for a in state.aux} | {ddar.name})
         else:  # report the search as a whole, not an arbitrary unsolved branch
             state = ProofState(setup=root.setup, goal=root.goal, rules_fired=root.rules_fired)
             used = [t.name for t in tools if t.calls]
         return SearchResult(
             solved=state.solved, proof=state.proof,
-            depth=state.depth if state.solved else explored,
+            depth=state.depth if reached else explored,
             aux=[{"clauses": list(a.clauses), "source": a.source, "note": a.note} for a in state.aux],
             rules_fired=dict(state.rules_fired), rules_in_proof=dict(state.rules_in_proof),
             tool_calls={t.name: t.calls for t in tools},
             tools_used=used, ddar_calls=ddar.calls if ddar else 0,
             wall_time=round(time.monotonic() - t0, 3), failure_reason=None if state.solved else reason,
             rejected=dict(rejected),
+            traceback_recovered=state.traceback_recovered,
         )
 
     root = ProofState.from_text(problem)
     if ddar is None:
         return finish(root, "DDAR tool disabled: nothing can be proven")
     ddar.run(root)
-    if root.error:
+    if root.error and not root.goal_reached:
         return finish(root, root.error)
     if root.solved:
         return finish(root, None)
     if not proposers:
-        return finish(root, "DDAR saturated and no proposer tools are enabled")
+        return finish(root, root.error or "DDAR saturated and no proposer tools are enabled")
 
     frontier = [root]
+    without_proof = root if root.goal_reached else None
+
+    def finish_unproved(reason: str) -> SearchResult:
+        if without_proof is not None:
+            return finish(without_proof, without_proof.error)
+        return finish(root, reason)
 
     def out_of_budget() -> str | None:
         if limits.max_ddar_calls and ddar.calls >= limits.max_ddar_calls:
@@ -160,19 +169,23 @@ def search(problem: str, ddar: Tool | None, proposers: list[Tool], limits: Searc
                         proposals.append(p)
             for proposal in proposals[: limits.branching]:
                 if reason := out_of_budget():
-                    return finish(root, reason)
+                    return finish_unproved(reason)
                 child = state.child(proposal)
                 ddar.run(child)
                 if child.error:
-                    rejected[proposal.source] += 1
+                    if child.goal_reached:
+                        if without_proof is None:
+                            without_proof = child
+                    else:
+                        rejected[proposal.source] += 1
                     continue
                 if child.solved:
                     return finish(child, None)
                 children.append(child)
         if not children:
-            return finish(root, "no usable proposals")
+            return finish_unproved("no usable proposals")
         frontier = children[: limits.max_frontier]
-    return finish(root, f"not solved within depth {limits.max_depth}")
+    return finish_unproved(f"not solved within depth {limits.max_depth}")
 
 
 def load_config(path: str | Path) -> dict:

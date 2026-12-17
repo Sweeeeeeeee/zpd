@@ -16,21 +16,30 @@ modifying or monkeypatching Newclid:
 4. AR facts are stored without their premises; writing the proof then fails
    with "Could not find premises for AR deduction" when the cached fact is
    looked up. `complete_ar_traceback` makes the lookup fill them in.
+5. A recorded proof dependency can be circular. `goal_proof_data` orders
+   the goal's dependencies and reports cycles before writing a transcript.
+6. The AR traceback matrix stores an eliminated row under the latest
+   premise's label. `_TracebackARTable` records the original row so the
+   traceback can cite all contributing premises.
 """
 
 from __future__ import annotations
 
 import itertools
+import time
 
 import sympy as sp
 from newclid.agent.ddarn import DDARN
 from newclid.api import GeometricSolver, GeometricSolverBuilder
 from newclid.deductors.sympy_ar import ar_predicates
 from newclid.deductors.sympy_ar.algebraic_manipulator import SympyARDeductor
+from newclid.deductors.sympy_ar.ar_table import ARTable
+from newclid.justifications.justification import justify_dependency
 from newclid.numerical import close_enough
 from newclid.predicate_types import PredicateArgument
 from newclid.predicates._index import PredicateType
 from newclid.problem import PredicateConstruction
+from newclid.proof_data import proof_justifications_to_proof_data
 from newclid.rule import Rule
 from newclid.rule_matching.mapping_matcher import FilterMapper, MappingMatcher
 
@@ -61,6 +70,8 @@ _CONSTANT_PREDICATES = {
     PredicateType.SQUARED_CONSTANT_RATIO,
 }
 _NATIVE_EQUATIONS = {PredicateType.ANGLE_EQUATION, PredicateType.LENGTH_EQUATION}
+_R79_PREMISES = ("cong A B C D", "diff X Y", "diff A B", "diff C D")
+_R79_CONCLUSIONS = ("eqratio A B X Y C D X Y",)
 
 
 class SkipDegenerateMapper(FilterMapper):
@@ -85,7 +96,10 @@ class SkipDegenerateMapper(FilterMapper):
                 if part.name not in _CONSTANT_PREDICATES or index != len(part.variables) - 1:
                     return
                 literals[arg] = PredicateArgument(arg)
-        if any(part.name in _TRIANGLE_FACTS for part in premises):
+        if (rule.id == "r79" and rule.allow_point_repetition and rule.premises_txt == _R79_PREMISES
+                and rule.conclusions_txt == _R79_CONCLUSIONS):
+            candidates = self._congruence_ratio_mappings(points, proof)
+        elif any(part.name in _TRIANGLE_FACTS for part in premises):
             candidates = self._triangle_mappings(rule, proof)
         else:
             candidates = super().mappings(rule, points, proof)
@@ -102,6 +116,18 @@ class SkipDegenerateMapper(FilterMapper):
             except (ValueError, KeyError):
                 continue
             yield mapping
+
+    @staticmethod
+    def _congruence_ratio_mappings(points, proof):
+        """Use each congruence and each unordered denominator segment once."""
+        for fact in proof.graph.hyper_graph:
+            if fact.predicate_type != PredicateType.CONGRUENT:
+                continue
+            a, b, c, d = fact.to_tokens()
+            for x, y in itertools.combinations(points, 2):
+                # The ratio canonicalizer can retain both sides in either order.
+                yield {"A": a, "B": b, "C": c, "D": d, "X": x, "Y": y}
+                yield {"A": c, "B": d, "C": a, "D": b, "X": x, "Y": y}
 
     @staticmethod
     def _triangle_mappings(rule, proof):
@@ -140,6 +166,23 @@ def enumerate_lconsts(table):
         )
 
 
+class _TracebackARTable(ARTable):
+    """Use original equations for citations and eliminated equations for deduction."""
+
+    def add_expr(self, expression, predicate):
+        self._source_expression = expression
+        try:
+            return super().add_expr(expression, predicate)
+        finally:
+            self._source_expression = None
+
+    def _register(self, expression, predicate):
+        # Newclid calls this after reducing by earlier premises. The resulting
+        # equation is not attributable to the predicate being registered alone.
+        assert self._source_expression is not None
+        super()._register(self._source_expression, predicate)
+
+
 class ARDeductor(SympyARDeductor):
     """Keep the selected angle/ratio tables for both lookups and enumeration."""
 
@@ -148,6 +191,8 @@ class ARDeductor(SympyARDeductor):
         if mode not in ("all", "angles", "ratios"):
             raise ValueError(f"No AR deductor for mode {mode!r}")
         self.mode = mode
+        self.atable.inner_table = _TracebackARTable()
+        self.rtable.inner_table = _TracebackARTable()
         if mode == "ratios":
             self.angle_enumerators = []
         self.ratio_enumerators = [] if mode == "angles" else [
@@ -199,9 +244,55 @@ def complete_ar_traceback(solver) -> None:
         graph.hyper_graph = _ARTracebackGraph(graph.hyper_graph, deductor, state.symbols)
 
 
-def build_solver(problem_setup, config: DDARConfig, seed: int = 0):
+class CircularProofDependency(Exception):
+    """The recorded justification leads back to an unfinished deduction."""
+
+
+def goal_proof_data(state):
+    """Visit goal ancestors once, with each premise preceding its conclusion."""
+    finished = {}
+    active = set()
+    for goal in state.goals:
+        stack = [(goal, None)]
+        while stack:
+            predicate, justification = stack.pop()
+            if justification is not None:
+                active.remove(predicate)
+                finished[predicate] = justification
+            elif predicate in active:
+                # Newclid's traversal retries unresolved dependencies indefinitely
+                # when, for example, an AR step cites its own conclusion.
+                raise CircularProofDependency(str(predicate))
+            elif predicate not in finished:
+                justification = state.justify(predicate)
+                premises = justify_dependency(justification, state)
+                active.add(predicate)
+                stack.append((predicate, justification))
+                stack.extend((premise, None) for premise in reversed(premises))
+
+    return proof_justifications_to_proof_data(
+        proof_justifications=finished.values(),
+        proof_state=state,
+        goal_is_proven=dict.fromkeys(state.goals, True),
+    )
+
+
+class SlicedDDARN(DDARN):
+    """Stop between Newclid deduction steps once the allotted time has passed."""
+
+    def __init__(self, deadline):
+        super().__init__()
+        self.deadline = deadline
+
+    def step(self, proof, rules):
+        return time.monotonic() < self.deadline and super().step(proof, rules)
+
+
+def build_solver(problem_setup, config: DDARConfig, seed: int = 0, *, deadline=None):
     """GeometricSolver for `problem_setup`, using only the enabled rules."""
     if config.engine == "yuclid":
+        if deadline is not None:
+            raise ValueError("Deduction slices require the Python DD-AR engine.")
         from py_yuclid.api_default import HEDefault
 
         builder = GeometricSolverBuilder(rng=seed, api_default=HEDefault())
@@ -212,4 +303,5 @@ def build_solver(problem_setup, config: DDARConfig, seed: int = 0):
         deductors=[ARDeductor("all" if config.ar is True else config.ar)] if config.ar else [],
         rng=seed,
     )
-    return GeometricSolver(proof, [prepare_rule(r) for r in config.rules()], DDARN())
+    agent = DDARN() if deadline is None else SlicedDDARN(deadline)
+    return GeometricSolver(proof, [prepare_rule(r) for r in config.rules()], agent)

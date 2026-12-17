@@ -7,10 +7,12 @@ import re
 from dataclasses import asdict
 
 from bench.latvia.scanner_records import trace_level, trace_footprint
+from bench.scanner_auxiliary import certify_construction
 from bench.scanner_certificate import goal_certificate
-from bench.scanner_replay import replay
+from bench.scanner_replay import noncollinear_requests, replay
 from ddar.domains import DOMAIN_IDS, algebra_mode, domain_config
 from pipeline.solve import ROOT, Budget, SolveResult, solve
+from pipeline.tools import HeuristicsTool
 
 
 _POINT = re.compile(r"[a-z][a-z0-9_]{0,11}")
@@ -127,37 +129,66 @@ def _outcome(result: SolveResult) -> tuple[str, str]:
 
 
 def scan_problem(construction: str, policy: str = "deduction", domain: str = "full", ar: bool | str = True,
-                 *, budget: Budget | None = None, reuse_imports: bool = False) -> dict:
+                 *, budget: Budget | None = None, reuse_imports: bool = False, candidate_order: str = "goal",
+                 source_review: dict | None = None, initial_deduction_slice_s: float | None = None,
+                 candidate_deduction_slice_s: float | None = None, traceback_recovery_s: float | None = None) -> dict:
     """Return one bounded live pipeline result. Invalid requests raise ValueError."""
     if policy not in _POLICIES:
         raise ValueError("Izvēlies meklēšanu ar dotajiem punktiem (deduction) vai ar iespēju pievienot vienu punktu (one_point).")
-    rules = domain_config(domain, ar)
+    if candidate_order not in HeuristicsTool.CANDIDATE_ORDERS:
+        raise ValueError("Neatpazīta palīgpunktu kandidātu secība.")
+    ar_mode = algebra_mode(ar)
+    rules = domain_config(domain, ar_mode)
     problem = validate_problem(construction)
     # All interactive domains share proposer order, breadth and resource limits.
     # The complete allowed theorem list and AR mode travel with the worker.
     config = json.loads((ROOT / "pipeline/configs/domains/full.json").read_text())
     config["tools"]["ddar"]["options"]["config"] = rules
+    if source_review is not None:
+        config["tools"]["ddar"]["options"]["source_review"] = source_review
+    if traceback_recovery_s is not None:
+        if not 0 < traceback_recovery_s < (budget.time_s if budget else 15):
+            raise ValueError("Proof recovery must have a positive allowance below the search budget.")
+        config["tools"]["ddar"]["options"]["traceback_recovery_s"] = traceback_recovery_s
     one_point = policy == "one_point"
+    for option, slice_s in (("initial_slice_s", initial_deduction_slice_s),
+                            ("candidate_slice_s", candidate_deduction_slice_s)):
+        if slice_s is not None:
+            if not one_point or not 0 < slice_s < (budget.time_s if budget else 15):
+                raise ValueError("A deduction slice must be shorter than the one-point search budget.")
+            config["tools"]["ddar"]["options"][option] = slice_s
     depth, candidates = (1, 4) if one_point else (0, 0)
     config["tools"]["heuristics"]["enabled"] = one_point
-    config["tools"]["heuristics"]["options"]["max_candidates"] = candidates
+    config["tools"]["heuristics"]["options"].update(max_candidates=candidates, candidate_order=candidate_order)
     config["search"].update(max_depth=depth, branching=candidates, max_ddar_calls=1 + candidates)
     if budget is None:
         budget = Budget(time_s=15, load_s=15, cpu_s=25, memory_mb=1024)
     observed = {}
     result = solve(problem, config, budget, observations=observed, reuse_imports=reuse_imports)
     status, reason = _outcome(result)
-    certificate = goal_certificate(problem, reuse_imports=reuse_imports)
+    queries = noncollinear_requests(problem, result.proof) if status == "transcript" else ()
+    certificate = goal_certificate(problem, reuse_imports=reuse_imports, noncollinear=queries)
     step_check = {"status": "unchecked", "reason": "No transcript was returned."}
+    auxiliary = None
     if status == "transcript":
-        if result.aux:
-            step_check["reason"] = "Automatic auxiliary constructions need a separate existence and step check."
-        elif certificate["status"] != "verified":
-            step_check["reason"] = "A coordinate certificate for the original figure is required for this replay."
+        replay_options = {"ratio_algebra": ar_mode in ("all", "ratios"),
+                          "angle_algebra": ar_mode in ("all", "angles"),
+                          "noncollinear": certificate.get("noncollinear", ())}
+        if certificate["status"] == "verified":
+            step_check = replay(problem, result.proof, rules["enabled_rules"], **replay_options)
         else:
-            step_check = replay(problem, result.proof, rules["enabled_rules"],
-                                ratio_algebra=algebra_mode(ar) in ("all", "ratios"))
+            step_check["reason"] = "A coordinate certificate for the original figure is required for this replay."
+        # A branch may reach the goal with a point that never appears in the proof.
+        if result.aux and step_check["status"] != "verified":
+            if one_point and result.depth == 1:
+                auxiliary = certify_construction(problem, result.aux)
+            if auxiliary is None:
+                step_check["reason"] = "The auxiliary construction's existence was not established for the original figure."
+            elif certificate["status"] == "verified":
+                step_check = replay(problem, result.proof, rules["enabled_rules"], auxiliary=auxiliary, **replay_options)
     verified = step_check["status"] == "verified"
+    proof_uses_auxiliary = auxiliary is not None if verified else None
+    proof_constructions = [] if proof_uses_auxiliary is False else result.aux
     if verified:
         reason = "The numbered deductions, their cited premises and the submitted goal passed independent replay."
     # Use observed path length and resources even when the solver returns just after
@@ -174,32 +205,42 @@ def scan_problem(construction: str, policy: str = "deduction", domain: str = "fu
     return {
         "input": problem, "goal": problem.split(" ? ")[1], "policy": policy,
         "status": status, "reason": reason, "proof": result.proof,
-        "trace_level": trace_level(result.proof, result.aux),
-        "footprint": trace_footprint({"name": "live", "proof": result.proof, "aux": result.aux,
+        "trace_level": trace_level(result.proof, proof_constructions),
+        "footprint": trace_footprint({"name": "live", "proof": result.proof, "aux": proof_constructions,
                                       "rules_in_proof": result.rules_in_proof}),
         "original_figure": observed.get("original_figure"),
+        "deduction_starts_s": observed.get("deduction_starts_s", []),
+        "initial_deduction_slice_s": initial_deduction_slice_s,
+        "candidate_deduction_slice_s": candidate_deduction_slice_s,
+        "traceback_recovered": result.traceback_recovered,
         "independently_verified": verified, "within_easy_limits": easy, "aux": result.aux,
+        "proof_uses_auxiliary": proof_uses_auxiliary,
         "goal_certificate": certificate, "transcript_check": step_check,
+        "auxiliary_certificate": auxiliary.certificate() if auxiliary is not None else None,
+        "source_reviewed": source_review is not None,
         "rules_in_proof": result.rules_in_proof if result.proof else None,
         "rules_fired": result.rules_fired if has_record and status != "goal_without_transcript" else None,
         "depth": result.depth if has_record else None, "ddar_calls": result.ddar_calls if has_record else None,
         "wall_time": result.wall_time, "load_time": result.load_time, "cpu_time": result.cpu_time,
         "peak_memory_mb": result.peak_memory_mb, "rule_set": domain, "ar": bool(rules["ar"]),
-        "ar_mode": algebra_mode(ar),
+        "ar_mode": ar_mode,
         "seed": config["tools"]["ddar"]["options"]["seed"],
         "limits": {**asdict(budget), "max_depth": depth, "branching": candidates, "max_ddar_calls": 1 + candidates},
     }
 
 
-def scan_collection(dataset, output, domains, modes, policies, *, plan_only=False):
+def scan_collection(dataset, output, domains, modes, policies, *, plan_only=False, reviewed_plan=None,
+                    budget=None):
     """Compare the same named JGEX inputs under each requested model-free policy."""
     import hashlib
+    import os
     import platform
     from collections import Counter
     from time import perf_counter
     from functools import partial
     from importlib.metadata import version
     from itertools import product
+    from pathlib import Path
 
     from bench.dataset import read_problems, without_reference_auxiliaries
     from bench.latvia.scan import write_json
@@ -223,6 +264,11 @@ def scan_collection(dataset, output, domains, modes, policies, *, plan_only=Fals
             problem = {"id": name, "input": None, "input_error": str(exc)}
         inputs.append({**problem, "source_input": source,
                        "omitted_reference_points": "|" in source.partition("?")[0]})
+    placements = {}
+    if reviewed_plan is not None:
+        from bench.scanner_reviewed import reviewed_placements
+
+        placements = reviewed_placements(dataset, reviewed_plan, inputs)
     n_valid = sum(row["input"] is not None for row in inputs)
     print("Uzdevumi | Pieņemta ievade | Režīmi | Paredzētie meklējumi")
     print(len(inputs), n_valid, len(grid), n_valid * len(grid), sep=" | ", flush=True)
@@ -236,22 +282,46 @@ def scan_collection(dataset, output, domains, modes, policies, *, plan_only=Fals
     require_single_thread()
     relevant = [ROOT / part for part in (
         "pipeline/configs/domains/full.json", "bench/scanner_solver.py", "bench/scanner_certificate.py",
-        "bench/scanner_replay.py", "bench/latvia/exact_coordinates.py", "bench/latvia/scanner_records.py",
+        "bench/scanner_replay.py", "bench/scanner_auxiliary.py", "bench/latvia/exact_coordinates.py",
+        "bench/latvia/scanner_records.py", "bench/latvia/construction.py",
         "bench/latvia/proof_catalog.py", "bench/latvia/ar_audit.py", "bench/dataset.py",
     )]
+    if reviewed_plan is not None:
+        relevant.extend(ROOT / part for part in ("bench/scanner_reviewed.py", "bench/scanner_placements.py",
+                                                "bench/scanner_source_drawing.py"))
     for folder in ("ddar", "pipeline"):
         relevant.extend(sorted((ROOT / folder).glob("*.py")))
+    cpu_info = Path("/proc/cpuinfo")
+    processor = platform.processor()
+    if not processor and cpu_info.is_file():
+        match = re.search(r"^model name\s*:\s*(.+)$", cpu_info.read_text(), re.MULTILINE)
+        if match:
+            processor = match.group(1)
     settings = {
         "dataset": dataset.name, "dataset_sha256": sha256(dataset),
         "inputs_sha256": hashlib.sha256(json.dumps(inputs, ensure_ascii=False).encode()).hexdigest(),
         "configs": configs, "conditions": [list(item) for item in grid], "seed": 0,
         "software": {"python": platform.python_version(), "newclid": version("newclid"),
-                     "sympy": version("sympy"), "platform": platform.platform()},
+                     "sympy": version("sympy"), "platform": platform.platform(),
+                     "packages": {name: version(name) for name in ("numpy", "scipy", "symengine", "pydantic")}},
+        "hardware": {"architecture": platform.machine(), "processor": processor or None,
+                     "logical_cpus": os.cpu_count(), "affinity": sorted(os.sched_getaffinity(0))
+                     if hasattr(os, "sched_getaffinity") else None},
         "source_sha256": {str(path.relative_to(ROOT)): sha256(path) for path in relevant},
     }
-    def measure_problem(problem, policy, domain, mode):
+    if reviewed_plan is not None:
+        settings["reviewed_plan_sha256"] = sha256(reviewed_plan)
+    if budget is not None:
+        settings["budget"] = asdict(budget)
+
+    def measure_problem(problem, policy, domain, mode, placement):
         started = perf_counter()
-        result = scan_problem(problem, policy, domain, mode)
+        options = {}
+        if budget is not None:
+            options["budget"] = budget
+        if placement is not None:
+            options["source_review"] = placement
+        result = scan_problem(problem, policy, domain, mode, **options)
         result["local_elapsed_s"] = perf_counter() - started
         return result
 
@@ -267,7 +337,7 @@ def scan_collection(dataset, output, domains, modes, policies, *, plan_only=Fals
                 if row["input"] is None:
                     result = {"status": "invalid_input", "trace_level": None, "reason": row["input_error"]}
                 else:
-                    measure = partial(measure_problem, row["input"], policy, domain, mode)
+                    measure = partial(measure_problem, row["input"], policy, domain, mode, placements.get(row["id"]))
                     result = get(row["id"], condition, measure)
                 records.append({"id": row["id"], **condition, "result": result})
                 counts[key][result["trace_level"]] += 1
@@ -294,8 +364,17 @@ if __name__ == "__main__":
     parser.add_argument("--policy", nargs="+", choices=_POLICIES, default=["deduction"])
     parser.add_argument("--output", type=Path, help="Jauna JSON datne ar visu mēģinājumu iznākumiem")
     parser.add_argument("--plan", action="store_true", help="Pārbaudīt ievades un parādīt apjomu pirms meklēšanas")
+    parser.add_argument("--reviewed-plan", type=Path, help="Fiksēts avotu pārbaudes plāns ar ievadu kontrolsummām")
+    parser.add_argument("--search-seconds", type=int, default=15, help="Meklēšanas laika robeža sekundēs")
+    parser.add_argument("--cpu-seconds", type=int, default=25, help="Procesu CPU laika robeža sekundēs")
     args = parser.parse_args()
+    if min(args.search_seconds, args.cpu_seconds) < 1:
+        parser.error("Laika robežām jābūt pozitīvām.")
+    budget = None
+    if (args.search_seconds, args.cpu_seconds) != (15, 25):
+        budget = Budget(time_s=args.search_seconds, load_s=15, cpu_s=args.cpu_seconds, memory_mb=1024)
     try:
-        scan_collection(args.dataset, args.output, args.domain, args.ar, args.policy, plan_only=args.plan)
-    except (ValueError, FileExistsError, FileNotFoundError, BlockingIOError) as error:
+        scan_collection(args.dataset, args.output, args.domain, args.ar, args.policy, plan_only=args.plan,
+                        reviewed_plan=args.reviewed_plan, budget=budget)
+    except (OSError, KeyError, TypeError, ValueError) as error:
         parser.exit(1, f"{error}\n")

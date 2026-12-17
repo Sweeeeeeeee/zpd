@@ -28,8 +28,10 @@ def test_degenerate_and_unsupported_constructions_have_no_certificates():
     assert check(degenerate)["outcome"] == "degenerate"
     assert check("a b c = triangle a b c; i = incenter i a b c ? coll a b i") == {
         "outcome": "outside language", "unsupported": ["incenter"]}
-    ambiguous = "a b c = triangle a b c; p = on_line p a b, on_circle p c a ? coll p a b"
+    ambiguous = "a b c = triangle a b c; p = on_line p a b, on_circle p a c ? coll p a b"
     assert check(ambiguous)["outcome"] == "unsupported intersection"
+    second_intersection = "a b c = triangle a b c; p = on_line p a b, on_circle p c a ? coll p a b"
+    assert check(second_intersection)["outcome"] == "identity"
 
 
 def test_zero_times_algebraic_number_serializes_as_zero():

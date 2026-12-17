@@ -6,28 +6,30 @@ import os
 import subprocess
 import sys
 from collections import defaultdict, deque
+from itertools import combinations
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+from bench.latvia.construction import second_intersection
 
 
 ROOT = Path(__file__).resolve().parents[1]
 TIME_LIMIT = 6
 HOSTED_WALL_LIMIT = 12  # The shared server may suspend the process between CPU slices.
-INITIAL = {"segment", "triangle", "acute_triangle", "quadrangle"}
-DERIVED = {"free", "midpoint", "circle", "foot", "orthocenter"}
-GOALS = {"coll", "midp", "para", "perp", "cong"}
+INITIAL = {"segment", "triangle", "acute_triangle", "r_triangle", "ieq_triangle", "quadrangle"}
+DERIVED = {"free", "midpoint", "circle", "foot", "orthocenter", "on_circle", "on_circum", "reflect", "between_bound"}
+LINE_OPERATIONS = {"on_line", "on_pline", "on_tline", "on_bline", "on_aline", "lc_tangent"}
+GOALS = {"coll", "midp", "para", "perp", "cong", "cyclic", "eqangle", "eqratio"}
 
 
-def perpendicular_bisector(setup, goal):
-    """Prove a perpendicular-bisector goal from explicitly given radii and a midpoint."""
-    op, *names = goal.split()
-    if op != "perp" or len(set(names)) != 4:
-        return None
+def side(a, b):
+    return tuple(sorted((a, b)))
+
+
+def given_lengths(setup):
+    """Keep the original construction that justifies each equality."""
     sides = defaultdict(list)
     midpoints = {}
-
-    def side(a, b):
-        return tuple(sorted((a, b)))
 
     def equal(left, right, source):
         sides[left].append((right, source))
@@ -46,27 +48,44 @@ def perpendicular_bisector(setup, goal):
                 o, a, b, c = args
                 equal(side(o, a), side(o, b), expression)
                 equal(side(o, a), side(o, c), expression)
+            elif cmd == "mirror":
+                x, a, o = args
+                equal(side(o, x), side(o, a), expression)
+    return sides, midpoints
+
+
+def equal_length_steps(sides, start, end):
+    queue, previous = deque([start]), {start: None}
+    while queue and end not in previous:
+        node = queue.popleft()
+        for other, source in sides[node]:
+            if other not in previous:
+                previous[other] = node, source
+                queue.append(other)
+    if end not in previous:
+        return None
+    chain, node = [], end
+    while node != start:
+        parent, reason = previous[node]
+        chain.append(f"|{' '.join(parent)}| = |{' '.join(node)}| by {reason}")
+        node = parent
+    return list(reversed(chain))
+
+
+def perpendicular_bisector(setup, goal):
+    """Prove a perpendicular-bisector goal from explicitly given radii and a midpoint."""
+    op, *names = goal.split()
+    if op != "perp" or len(set(names)) != 4:
+        return None
+    sides, midpoints = given_lengths(setup)
     for direction, base in ((names[:2], names[2:]), (names[2:], names[:2])):
         a, b = base
         for m, x in (direction, direction[::-1]):
             if midpoints.get(m) != side(a, b):
                 continue
-            start, end = side(x, a), side(x, b)
-            queue, previous = deque([start]), {start: None}
-            while queue and end not in previous:
-                node = queue.popleft()
-                for other, source in sides[node]:
-                    if other not in previous:
-                        previous[other] = (node, source)
-                        queue.append(other)
-            if end not in previous:
+            steps = equal_length_steps(sides, side(x, a), side(x, b))
+            if steps is None:
                 continue
-            chain, node = [], end
-            while node != start:
-                parent, reason = previous[node]
-                chain.append(f"|{' '.join(parent)}| = |{' '.join(node)}| by {reason}")
-                node = parent
-            steps = list(reversed(chain))
             steps.extend([f"{m} = ({a} + {b})/2 by the input midpoint definition.",
                           f"2({x} − {m})·({b} − {a}) = |{x} − {a}|² − |{x} − {b}|² by expansion."])
             return {"status": "verified", "method": "Perpendicular-bisector identity", "goal": goal, "steps": steps,
@@ -75,13 +94,29 @@ def perpendicular_bisector(setup, goal):
     return None
 
 
-def _bounded_calculation(problem):
+def construction_length_chain(setup, goal):
+    op, *names = goal.split()
+    if op != "cong":
+        return None
+    sides, _ = given_lengths(setup)
+    steps = equal_length_steps(sides, side(*names[:2]), side(*names[2:]))
+    if steps is None:
+        return None
+    return {"status": "verified", "method": "Construction-length chain", "goal": goal, "steps": steps,
+            "assumptions": ["The input construction holds and the goal segments have distinct endpoints."],
+            "criterion": "Difference of the two squared distances", "residuals": ["0"]}
+
+
+def _bounded_calculation(request):
     import resource
 
     memory = 512 * 1024 * 1024
     resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
     resource.setrlimit(resource.RLIMIT_CPU, (TIME_LIMIT, TIME_LIMIT))
-    return calculate(problem)
+    if request.startswith("{"):
+        payload = json.loads(request)
+        return calculate(payload["problem"], payload["noncollinear"])
+    return calculate(request)
 
 
 def _save_certificate(problem, path):
@@ -109,22 +144,29 @@ def _hosted_certificate(problem):
             worker.close()
 
 
-def goal_certificate(problem, *, reuse_imports=False):
+def goal_certificate(problem, *, reuse_imports=False, noncollinear=()):
     """Check validated, normalized scanner input with a separate bounded process."""
     setup, goal = problem.split(" ? ")
-    clauses = setup.split("; ")
-    operations = [clause.split(" = ")[1].split()[0] for clause in clauses]
-    if (goal.split()[0] not in GOALS or len(clauses) > 10 or "," in setup or
-            operations[0] not in INITIAL or not set(operations[1:]) <= DERIVED):
-        metric = perpendicular_bisector(setup, goal)
+    clauses = [[call.split() for call in clause.split(" = ")[1].split(", ")] for clause in setup.split("; ")]
+    operations = [tuple(call[0] for call in clause) for clause in clauses]
+    # Diagram uses the same unit-segment gauge for two independent free points.
+    free_segment = operations[:2] == [("free",), ("free",)]
+    if (goal.split()[0] not in GOALS or len(clauses) > 10 or len(operations[0]) != 1
+            or (operations[0][0] not in INITIAL and not free_segment) or not all(
+                len(ops) == 1 and ops[0] in DERIVED | LINE_OPERATIONS
+                or len(ops) == 2 and (set(ops) <= LINE_OPERATIONS or second_intersection(calls))
+                for ops, calls in zip(operations[1:], clauses[1:])
+            )):
+        metric = perpendicular_bisector(setup, goal) or construction_length_chain(setup, goal)
         if metric is not None:
             return metric
         return {"status": "outside_scope", "reason": "This construction or goal is outside the coordinate checker."}
+    request = json.dumps({"problem": problem, "noncollinear": noncollinear}) if noncollinear else problem
     try:
         if reuse_imports and len(os.listdir("/proc/self/task")) == 1:
-            return _hosted_certificate(problem)
+            return _hosted_certificate(request)
         run = subprocess.run(
-            [sys.executable, "-m", "bench.scanner_certificate"], input=problem, cwd=ROOT,
+            [sys.executable, "-m", "bench.scanner_certificate"], input=request, cwd=ROOT,
             capture_output=True, text=True, timeout=TIME_LIMIT, check=True,
         )
         return json.loads(run.stdout)
@@ -134,26 +176,130 @@ def goal_certificate(problem, *, reuse_imports=False):
         return {"status": "unavailable", "reason": "The independent checker could not finish this calculation."}
 
 
-def calculate(problem):
+def noncollinear_certificates(diagram, triples, required_nonzero, circle_parameters):
+    """Prove nonzero determinants from exact factors and construction conditions."""
+    from sympy import factor_list, fraction
+
+    from bench.latvia.exact_coordinates import det, reduced
+
+    def numerator_factors(expression):
+        numerator, _ = fraction(reduced(expression))
+        coefficient, factors = factor_list(numerator)
+        if coefficient == 0:
+            return None
+        return [factor for factor, _ in factors if factor.is_nonzero is not True]
+
+    involved = set().union(*(set(triple) for triple in triples))
+    for a, b in combinations(sorted(involved & diagram.points.keys()), 2):
+        difference = diagram.points[a] - diagram.points[b]
+        required_nonzero.append((difference.dot(difference), f"{a} and {b} are distinct"))
+    # Nonzero identities need both charts. Continuity alone only extends a
+    # zero identity to the point omitted by the first parametrization.
+    charts = ({},)
+    if len(circle_parameters) == 1:
+        parameter, = circle_parameters
+        charts = ({}, {parameter: 1 / parameter})
+    elif len(circle_parameters) > 1:
+        charts = ()
+    known_by_chart = []
+    for chart in charts:
+        known = {}
+        for expression, reason in required_nonzero:
+            for factor in numerator_factors(expression.subs(chart)) or ():
+                known.setdefault(factor, reason)
+        known_by_chart.append(known)
+
+    def equal_radii(triple):
+        points = [diagram.points[name] for name in triple]
+        for name, center in diagram.points.items():
+            if name in triple:
+                continue
+            shifts = [point - center for point in points]
+            radii = [shift.dot(shift) for shift in shifts]
+            if all(reduced(radius - radii[0]) == 0 for radius in radii[1:]):
+                return f"{', '.join(triple)} are distinct points of the same circle centered at {name}."
+        return None
+
+    def certify_triple(triple):
+        a, b, c = (diagram.points[name] for name in triple)
+        determinant = reduced(det(b - a, c - a))
+        if determinant == 0:
+            return None
+        used = set()
+        for chart, known in zip(charts, known_by_chart, strict=True):
+            factors = numerator_factors(determinant.subs(chart))
+            if factors is None or any(factor not in known for factor in factors):
+                break
+            used.update(known[factor] for factor in factors)
+        else:
+            if charts:
+                return {"determinant": str(determinant), "conditions": sorted(used)}
+        if reason := equal_radii(triple):
+            return {"determinant": str(determinant), "conditions": [reason]}
+        return None
+
+    certificates = []
+    for group in triples:
+        if len(group) not in (3, 4) or len(set(group)) != len(group) or not set(group) <= diagram.points.keys():
+            continue
+        for triple in combinations(group, 3):
+            proof = certify_triple(triple)
+            if proof is not None:
+                if len(group) > 3:
+                    proof["witness"] = list(triple)
+                certificates.append({"points": list(group), **proof})
+                break
+    return certificates
+
+
+def calculate(problem, noncollinear=()):
     from bench.latvia.exact_coordinates import Diagram, Degenerate, Unsupported, det, parse, reduced
 
     clauses, (goal,) = parse(problem)
-    diagram = Diagram(())
+    initial = clauses[0][1][0][0]
+    diagram = Diagram((1,) if initial == "ieq_triangle" else ())
+    cyclic = tuple(sorted(goal[1:])) if goal[0] == "cyclic" else None
+    triples = tuple(tuple(group) for group in noncollinear)
+    if cyclic and cyclic not in triples:
+        triples = (*triples, cyclic)
     conditions = ["The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0)."]
-    if clauses[0][1][0][0] == "acute_triangle":
+    if initial == "acute_triangle":
         conditions.append("The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.")
+    if initial == "ieq_triangle":
+        conditions.append("Reflection places the equilateral triangle above its first side. The supported constructions and goals are invariant under reflection of the whole figure.")
+    if any(len(calls) == 1 and calls[0][0] in ("on_circle", "on_circum") for _, calls in clauses):
+        conditions.append("The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.")
+    if any(call[0] == "between_bound" for _, calls in clauses for call in calls):
+        conditions.append("A point between the endpoints lies on the full line used for the calculation.")
     steps = []
+    required_nonzero = []
+    circle_parameters = []
     try:
         for names, calls in clauses:
-            (op, *args), = calls
-            parents = args[len(names):]
-            pts = [diagram.points[n] for n in parents]
-            if op in ("circle", "foot", "orthocenter"):
-                a, b, c = pts
-                if reduced(det(b - a, c - a)) == 0:
-                    raise Degenerate("the three input points are identically collinear")
-                conditions.append(" ".join(parents) + " must be noncollinear for " + op + ".")
+            for op, *args in calls:
+                parents = args[len(names):]
+                if op in ("circle", "on_circum", "foot", "orthocenter", "on_aline"):
+                    if op == "on_aline":
+                        parents = parents[2:]
+                    a, b, c = (diagram.points[n] for n in parents)
+                    determinant = reduced(det(b - a, c - a))
+                    if determinant == 0:
+                        raise Degenerate("the three input points are identically collinear")
+                    conditions.append(" ".join(parents) + " must be noncollinear for " + op + ".")
+                    if triples:
+                        required_nonzero.append((determinant, conditions[-1]))
+            if len(calls) == 2 and all(call[0] in LINE_OPERATIONS for call in calls):
+                conditions.append(f"The two lines defining {names[0]} must meet at a unique point.")
+                if triples:
+                    _, first = diagram.line(calls[0][0], [diagram.points[n] for n in calls[0][2:]])
+                    _, second = diagram.line(calls[1][0], [diagram.points[n] for n in calls[1][2:]])
+                    required_nonzero.append((det(first, second), conditions[-1]))
             diagram.clause(names, calls)
+            if diagram.intersection_witness:
+                conditions.append(f"{names[0]} is the second intersection, distinct from {diagram.intersection_witness}.")
+            if len(calls) == 1 and calls[0][0] in ("on_circle", "on_circum"):
+                circle_parameters.append(diagram.parameters[-1])
+            construction = ", ".join(" ".join([op, *args[len(names):]]) for op, *args in calls)
             for name in names:
                 coordinates = diagram.points[name]
                 for other, p in diagram.points.items():
@@ -162,9 +308,11 @@ def calculate(problem):
                 x, y = map(str, coordinates)
                 if len(x) + len(y) > 1200:
                     return {"status": "limit", "reason": "The coordinate expressions exceed the display limit."}
-                steps.append(f"{name} = ({x}, {y})   [{op} {' '.join(parents)}]".replace(" ]", "]"))
+                steps.append(f"{name} = ({x}, {y})   [{construction}]")
         if goal[0] in ("coll", "midp") and len(set(goal[1:])) != 3:
             raise Degenerate("the goal needs three distinct points")
+        if cyclic and len(set(cyclic)) != 4:
+            raise Degenerate("a cyclic goal needs four distinct points")
         residuals = [reduced(value) for value in diagram.residuals(goal)]
     except (Degenerate, Unsupported) as exc:
         return {"status": "inapplicable", "reason": str(exc)}
@@ -176,13 +324,25 @@ def calculate(problem):
         "midp": "Twice the proposed midpoint minus the sum of the endpoints, coordinate by coordinate",
         "perp": "Dot product of the two direction vectors",
         "para": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+        "eqangle": "Determinant of the two pairs of dot and cross products, comparing angles modulo π",
+        "eqratio": "Difference of the cross-products of squared segment lengths",
         "coll": "Determinant of the two vectors from the first point",
+        "cyclic": "Circle determinant for four distinct points with a proved noncollinear triple",
     }
-    return {
+    result = {
         "status": "verified", "method": "Exact coordinates", "goal": " ".join(goal), "steps": steps, "assumptions": conditions,
         "criterion": criterion[goal[0]], "residuals": [str(v) for v in residuals],
         "parameters": [str(t) for t in diagram.parameters],
     }
+    if triples:
+        if initial in ("triangle", "acute_triangle", "r_triangle", "ieq_triangle"):
+            a, b, c = (diagram.points[name] for name in clauses[0][0])
+            required_nonzero.append((det(b - a, c - a), "The original triangle is nondegenerate."))
+        proofs = noncollinear_certificates(diagram, triples, required_nonzero, circle_parameters)
+        if cyclic and not any(set(proof["points"]) == set(cyclic) for proof in proofs):
+            return {"status": "unverified", "reason": "The calculation could not prove a noncollinear triple on the circle."}
+        result["noncollinear"] = proofs
+    return result
 
 
 if __name__ == "__main__":

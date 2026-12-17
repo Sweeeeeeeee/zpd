@@ -108,3 +108,24 @@ def test_reflected_triangles_imply_equality_of_corresponding_sides():
     assert solver.run()
     goal, = solver.proof_state.goals
     assert solver.proof_state.graph.hyper_graph[goal].rule.id == "r78"
+
+
+def test_congruence_ratio_mapper_preserves_newclid_predicates_and_premises():
+    from newclid.jgex.problem_builder import JGEXProblemBuilder
+
+    from ddar.engine import build_solver, prepare_rule
+
+    figure = ("a b c = triangle a b c; o = circle o a b c; p = on_circle p o a; "
+              "q = on_circle q o b ? cong o p o a")
+    config = DDARConfig(engine="python", enabled_rules=["r79"], ar=False)
+    rule, = map(prepare_rule, config.rules())
+    legacy = rule.model_copy(update={"id": "legacy-r79"})
+
+    def applications(version):
+        setup = JGEXProblemBuilder(rng=0).with_problem_from_txt(figure).build()
+        state = build_solver(setup, config).proof_state
+        return {(dep.predicate, dep.premises) for dep in state.match_theorem(version)}
+
+    expected = applications(legacy)
+    assert expected
+    assert applications(rule) == expected

@@ -20,7 +20,15 @@ def proof_checked(result):
             or not isinstance(goal_check, dict) or goal_check.get("status") != "verified"
             or not isinstance(step_check, dict) or step_check.get("status") != "verified"):
         raise ValueError("Rezultātā atzīmēts pārbaudīts pierādījums, bet trūkst soļu vai mērķa pārbaudes.")
-    return True
+    if result.get("aux") and result.get("proof_uses_auxiliary") is False:
+        if result.get("trace_level") != 1:
+            raise ValueError("Izdrukai ar sākotnēji dotajiem punktiem jāatbilst I līmenim.")
+    elif result.get("aux"):
+        auxiliary = result.get("auxiliary_certificate")
+        if (not isinstance(auxiliary, dict) or auxiliary.get("status") != "verified"
+                or [entry.get("clauses") for entry in result["aux"]] != [[auxiliary.get("clause")]]):
+            raise ValueError("Rezultātā atzīmēts pārbaudīts pierādījums, bet trūkst palīgpunkta pamatojuma.")
+    return result.get("within_easy_limits") is not False
 
 
 def check_group_figures(goals, records, inputs, reviews):
@@ -70,7 +78,7 @@ def compare(report, domain, algebra, groups=None, *, check_figures=False):
     outcomes = {p: {} for p in POLICIES}
     records = {p: {} for p in POLICIES}
     inputs = {row["id"]: row.get("input") for row in report["inputs"]}
-    reviews = placement_reviews() if check_figures else {}
+    reviews = placement_reviews("latvian", "usamo") if check_figures else {}
     times = {p: [] for p in POLICIES}
     calls = dict.fromkeys(POLICIES, 0)
     errors = dict.fromkeys(POLICIES, 0)
@@ -137,7 +145,7 @@ def main():
     parser.add_argument("--domain", default="full")
     parser.add_argument("--ar", default="all")
     parser.add_argument("--groups", type=Path, help="JSON: uzdevums un visi tā mērķi. Tukšu grupu saglabā saucējā.")
-    parser.add_argument("--check-figures", action="store_true", help="Pārbaudīt vienādu sākuma figūru un reģistrētos USAMO novietojumus.")
+    parser.add_argument("--check-figures", action="store_true", help="Pārbaudīt vienādu sākuma figūru un reģistrētos avotu novietojumus.")
     parser.add_argument("--json", action="store_true", help="Izvadīt arī katra uzdevuma rezultātu mašīnlasāmi")
     args = parser.parse_args()
     try:

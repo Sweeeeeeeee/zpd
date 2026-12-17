@@ -1,0 +1,1892 @@
+{
+  "dataset": "usamo-inputs.txt",
+  "dataset_sha256": "6a4a5db3c7961e6fede2e70083f7ec6787950da2b13b5fc48330ab10d967d0c5",
+  "inputs_sha256": "aaac0a8025cb56a1fdbad6239e0f2127bd6ed835ab4028db611764a4a084273c",
+  "configs": {
+    "full": {
+      "all": {
+        "name": "full",
+        "engine": "python",
+        "enabled_rules": [
+          "r03",
+          "r04",
+          "r06",
+          "r07",
+          "r11",
+          "r12",
+          "r13",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18",
+          "r19",
+          "r20",
+          "r21",
+          "r24",
+          "r25",
+          "r26",
+          "r27",
+          "r28",
+          "r34",
+          "r35",
+          "r36",
+          "r37",
+          "r41",
+          "r42",
+          "r43",
+          "r44",
+          "r46",
+          "r49",
+          "r50",
+          "r51",
+          "r52",
+          "r53",
+          "r54",
+          "r55",
+          "r56",
+          "r58",
+          "r59",
+          "r60",
+          "r61",
+          "r62",
+          "r63",
+          "r64",
+          "r65",
+          "r66",
+          "r67",
+          "r68",
+          "r69",
+          "r70",
+          "r71",
+          "r72",
+          "r73",
+          "r74",
+          "r77",
+          "r78",
+          "r79",
+          "r80",
+          "r81",
+          "r82",
+          "r83",
+          "r84",
+          "r85",
+          "r86",
+          "r87",
+          "r88",
+          "r89",
+          "r90",
+          "r91",
+          "r92"
+        ],
+        "ar": true
+      }
+    }
+  },
+  "conditions": [
+    [
+      "full",
+      "all",
+      "deduction"
+    ],
+    [
+      "full",
+      "all",
+      "one_point"
+    ]
+  ],
+  "seed": 0,
+  "software": {
+    "python": "3.12.1",
+    "newclid": "3.0.1",
+    "sympy": "1.14.0",
+    "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "symengine": "0.15.0",
+      "pydantic": "2.14.3"
+    }
+  },
+  "hardware": {
+    "architecture": "x86_64",
+    "processor": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "logical_cpus": 12,
+    "affinity": [
+      2
+    ]
+  },
+  "source_sha256": {
+    "pipeline/configs/domains/full.json": "048ee7d33f91e85d0836ffb26257663e78941f722ade9d10ee22f2ae97e2dcbf",
+    "bench/scanner_solver.py": "ea93a806a07ddff7837361d29d52210a8b5da9c28c9fadab3b5a1339176e2465",
+    "bench/scanner_certificate.py": "ed9305a07bb6fc5c7b554960ead0462884d26b960b376f563cf235f100edd97d",
+    "bench/scanner_replay.py": "145bf9276e2f8b3a367816e2f5d19d4963559e01ed2eb8c31f55bf39b910f217",
+    "bench/scanner_auxiliary.py": "6477063ce0c2d04d205484f744ff17be3846f912398b4f6cd1c404e8ceb8617b",
+    "bench/latvia/exact_coordinates.py": "3d32fc885c27049d6cf787f0bc65b7545192afe4e7f4a3e663d25eeefd96a795",
+    "bench/latvia/scanner_records.py": "8fdba299a74c57a68f0a31f220a9dba19aa163fb6e81b7d9d6179524155e7b41",
+    "bench/latvia/proof_catalog.py": "0b987c001737c18b52ac4c3814249f84fa045afb6ce0a757b14672935615dfed",
+    "bench/latvia/ar_audit.py": "29f3ccd75dbda01623ad2d5cc6c9c686174130a82304af3d0ad89acadae9e117",
+    "bench/dataset.py": "eed2869992afcb4c26d8ac67b3f039bc682215ba8fed2b03e08faed8a759dfbb",
+    "bench/scanner_reviewed.py": "38c38afc144b3efb0582e1a2e7f1e11e592bfda1a6b67c7a527eaf2421495eb4",
+    "bench/scanner_placements.py": "75e5d6c0319cd4f69d1e596a805ba511f6d7a5d3c7f156ca71f1452d0945ddc7",
+    "bench/scanner_source_drawing.py": "f0fd5aca7635f8e235741232d043a049b900d51914c4317add5d02515c85c4e1",
+    "ddar/__init__.py": "54a273116089d1dd4e474f94217262e16c8c99a6d649ecc723b85a82228f7910",
+    "ddar/compare_rules.py": "07f3e4f428101056e2062ef7ad9c60a1570e7b6d96e2ab144319d76c69e485b7",
+    "ddar/domains.py": "87b0b2ca0ce1f40916fed6d31ee5daf60494fde8c6338c24d9e04c94262ee101",
+    "ddar/engine.py": "85da713478ac77d0787344964b2c550057d0d17b3adececa4211f9dfdee28ede",
+    "ddar/incidence.py": "f93f6f8a39b824a0c4e54e590dc0a9284c20a8d056cd37e353fd324213c5fdfa",
+    "ddar/list_rules.py": "32f46c486c8b7a550a1c758ba0b0743b2f65204a51774649d8afee82a898a524",
+    "ddar/rule_config.py": "d91587c07b3265a37e51ef4f4037ff7886b2a4a72aec217d05e201a6b204a092",
+    "ddar/run_examples.py": "3312931931e78c8decc6e1980952d0346598ebd5b4f131b0fe28be5cb5b98456",
+    "ddar/runner.py": "b026fd12ff5e8915c3d84ca6cb1080e8222210a6cad92007b81d33f491f0fabf",
+    "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/ag1_server.py": "bcd2a126e1399d1f07b33cd7b7f4a6a5109d50b8682ccfabd0dcf70b1d59ef1d",
+    "pipeline/ag1_slim_ckpt.py": "7e367a7552c9d63952b233ba09e195afcbd48791c839655077809e9454912a99",
+    "pipeline/ag1_tool.py": "8ef2238575a6327842d6fc1f54fee07b831a25c5b6ae35f32adb3119201036bf",
+    "pipeline/check_figure.py": "4420581652295f8651e84fc6b0d01ff62b1be6e80458c55c65a690d1d2ee622b",
+    "pipeline/dof.py": "093308cdbe8a3c5801f0ce09ab00296db2a26010eda8a745cefe53a4ccf21464",
+    "pipeline/hf_tool.py": "07f2e637659e40ad3b587b39ab43a714ce7212e8a107717f7363f3b5dc47f63b",
+    "pipeline/run_folder.py": "28ba5c9c070a0a404f28294c3c826291e58d5fad1f1b3dbedbe071404f9fb78e",
+    "pipeline/search.py": "a96ef9a51179207313e7e112dbe968fdefa1be3a23ec7145baa61d9df498d96f",
+    "pipeline/solve.py": "b959ed35ba2e1ecb104fcfb66d590ad0c8f61416ef5a870a73067dece1382ce5",
+    "pipeline/tools.py": "5048588411044ea4d4fad72a75f05927eb1d484cf7e68e270702e328fe631b53",
+    "pipeline/transformer_tool.py": "d9bdde886bde5987a5117a07158afa3d056143c15e10268d1bf269c434b15dd6",
+    "pipeline/translate.py": "97fa472142e28ebde24c0a5324f866da20f3f3f88cc9664cab2764e44a1b987e"
+  },
+  "reviewed_plan_sha256": "cad9a285c4aebffe98c8031c120d7623330f9f0bbc0a86a723285f7aba81c24a",
+  "inputs": [
+    {
+      "id": "1988_p4",
+      "input": "a b c = triangle a b c; i = incenter i a b c; a1 = circle a1 i b c; b1 = circle b1 i c a; c1 = circle c1 i a b; o = circle o a b c ? circle o a1 b1 c1",
+      "source_input": "a b c = triangle a b c; i = incenter i a b c; a1 = circle a1 i b c; b1 = circle b1 i c a; c1 = circle c1 i a b; o = circle o a b c ? circle o a1 b1 c1",
+      "omitted_reference_points": false
+    },
+    {
+      "id": "1990_p5",
+      "input": "a b c = acute_triangle a b c; c1 = foot c1 c a b; m = on_dia m a b, on_line m c c1; n = on_dia n a b, on_line n c c1; b1 = foot b1 b a c; p = on_dia p a c, on_line p b b1; q = on_dia q a c, on_line q b b1 ? cyclic m n p q",
+      "source_input": "a b c = acute_triangle a b c; c1 = foot c1 c a b; m = on_dia m a b, on_line m c c1; n = on_dia n a b, on_line n c c1; b1 = foot b1 b a c; p = on_dia p a c, on_line p b b1; q = on_dia q a c, on_line q b b1 ? cyclic m n p q",
+      "omitted_reference_points": false
+    },
+    {
+      "id": "1997_p2",
+      "input": "a b c = triangle a b c; d = on_bline d b c; e = on_bline e c a; f = on_bline f a b; z = on_tline z a e f, on_tline z b f d ? perp z c d e",
+      "source_input": "a b c = triangle a b c; d = on_bline d b c; e = on_bline e c a; f = on_bline f a b; z = on_tline z a e f, on_tline z b f d ? perp z c d e",
+      "omitted_reference_points": false
+    },
+    {
+      "id": "2001_p2",
+      "input": "a b c = triangle a b c; o = incenter o a b c; d1 = foot d1 o b c; e1 = foot e1 o a c; d2 = on_line d2 b c, eqdistance d2 c b d1; e2 = on_line e2 a c, eqdistance e2 c a e1; p = on_line p a d2, on_line p b e2; q = on_circle q o d1, on_line q a d2 ? cong a q d2 p",
+      "source_input": "a b c = triangle a b c; o = incenter o a b c; d1 = foot d1 o b c; e1 = foot e1 o a c; d2 = on_line d2 b c, eqdistance d2 c b d1; e2 = on_line e2 a c, eqdistance e2 c a e1; p = on_line p a d2, on_line p b e2; q = on_circle q o d1, on_line q a d2 ? cong a q d2 p",
+      "omitted_reference_points": false
+    },
+    {
+      "id": "2005_p3",
+      "input": "a b c = acute_triangle a b c; p = between_bound p b c; q = between_bound q b c; c1 = on_circum c1 a p b, on_pline c1 q c a; b1 = on_circum b1 a p c, on_pline b1 q b a ? cyclic b1 c1 p q",
+      "source_input": "a b c = acute_triangle a b c; p = between_bound p b c; q = between_bound q b c; c1 = on_circum c1 a p b, on_pline c1 q c a; b1 = on_circum b1 a p c, on_pline b1 q b a ? cyclic b1 c1 p q",
+      "omitted_reference_points": false
+    },
+    {
+      "id": "2008_p2",
+      "input": "a b c = acute_triangle a b c; m = midpoint m b c; n = midpoint n c a; p = midpoint p a b; d = on_bline d a b, on_line d a m; e = on_bline e a c, on_line e a m; f = on_line f c e, on_line f b d ? cyclic a n f p",
+      "source_input": "a b c = acute_triangle a b c; m = midpoint m b c; n = midpoint n c a; p = midpoint p a b; d = on_bline d a b, on_line d a m; e = on_bline e a c, on_line e a m; f = on_line f c e, on_line f b d ? cyclic a n f p",
+      "omitted_reference_points": false
+    },
+    {
+      "id": "2013_p1",
+      "input": "a b c = triangle a b c; p = between_bound p b c; q = between_bound q c a; r = between_bound r a b; x = on_line x a p, on_circum x a q r; y = on_line y a p, on_circum y b r p; z = on_line z a p, on_circum z c p q ? eqratio y x x z b p p c",
+      "source_input": "a b c = triangle a b c; p = between_bound p b c; q = between_bound q c a; r = between_bound r a b; x = on_line x a p, on_circum x a q r; y = on_line y a p, on_circum y b r p; z = on_line z a p, on_circum z c p q ? eqratio y x x z b p p c",
+      "omitted_reference_points": false
+    },
+    {
+      "id": "2023_p1",
+      "input": "a b c = acute_triangle a b c; m = midpoint m b c; p = foot p c a m; q = on_line q b c, on_circum q a b p; n = midpoint n a q ? cong n b n c",
+      "source_input": "a b c = acute_triangle a b c; m = midpoint m b c; p = foot p c a m; q = on_line q b c, on_circum q a b p; n = midpoint n a q ? cong n b n c",
+      "omitted_reference_points": false
+    }
+  ],
+  "results": [
+    {
+      "id": "1988_p4",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "deduction",
+      "result": {
+        "input": "a b c = triangle a b c; i = incenter i a b c; a1 = circle a1 i b c; b1 = circle b1 i c a; c1 = circle c1 i a b; o = circle o a b c ? circle o a1 b1 c1",
+        "goal": "circle o a1 b1 c1",
+        "policy": "deduction",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "i",
+            0.6404330074951342,
+            0.7773128557218625
+          ],
+          [
+            "o",
+            0.5902098693008602,
+            0.8865900764988245
+          ],
+          [
+            "a1",
+            0.9309517745052379,
+            1.0923540438572428
+          ],
+          [
+            "b1",
+            0.19834363129898033,
+            0.9564807607109501
+          ],
+          [
+            "c1",
+            0.6915573402926367,
+            0.5016582041513177
+          ]
+        ],
+        "deduction_starts_s": [
+          0.006779
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 15.988,
+        "load_time": 0.921,
+        "cpu_time": 15.84,
+        "peak_memory_mb": 187.0,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        },
+        "local_elapsed_s": 15.989018980002584
+      }
+    },
+    {
+      "id": "1988_p4",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "one_point",
+      "result": {
+        "input": "a b c = triangle a b c; i = incenter i a b c; a1 = circle a1 i b c; b1 = circle b1 i c a; c1 = circle c1 i a b; o = circle o a b c ? circle o a1 b1 c1",
+        "goal": "circle o a1 b1 c1",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "i",
+            0.6404330074951342,
+            0.7773128557218625
+          ],
+          [
+            "o",
+            0.5902098693008602,
+            0.8865900764988245
+          ],
+          [
+            "a1",
+            0.9309517745052379,
+            1.0923540438572428
+          ],
+          [
+            "b1",
+            0.19834363129898033,
+            0.9564807607109501
+          ],
+          [
+            "c1",
+            0.6915573402926367,
+            0.5016582041513177
+          ]
+        ],
+        "deduction_starts_s": [
+          0.006113
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 15.922,
+        "load_time": 0.848,
+        "cpu_time": 15.8,
+        "peak_memory_mb": 186.9,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        },
+        "local_elapsed_s": 15.9225178960005
+      }
+    },
+    {
+      "id": "1990_p5",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "one_point",
+      "result": {
+        "input": "a b c = acute_triangle a b c; c1 = foot c1 c a b; m = on_dia m a b, on_line m c c1; n = on_dia n a b, on_line n c c1; b1 = foot b1 b a c; p = on_dia p a c, on_line p b b1; q = on_dia q a c, on_line q b b1 ? cyclic m n p q",
+        "goal": "cyclic m n p q",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            1.2510497140200447,
+            -1.1853494127452027
+          ],
+          [
+            "b",
+            2.239070455628612,
+            0.6276706964466059
+          ],
+          [
+            "c",
+            -3.22837022085612,
+            3.168113259025205
+          ],
+          [
+            "m",
+            1.3480537211768937,
+            0.6741520755840256
+          ],
+          [
+            "n",
+            2.761101436588858,
+            -0.09590030531977478
+          ],
+          [
+            "p",
+            2.091750932107711,
+            0.47608882697633836
+          ],
+          [
+            "q",
+            -0.3857409682395995,
+            -2.0730835086157566
+          ],
+          [
+            "b1",
+            0.8530049819340558,
+            -0.7984973408197088
+          ],
+          [
+            "c1",
+            2.054577578882876,
+            0.28912588513212534
+          ]
+        ],
+        "deduction_starts_s": [
+          0.006196
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 16.029,
+        "load_time": 0.963,
+        "cpu_time": 15.89,
+        "peak_memory_mb": 190.4,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        },
+        "local_elapsed_s": 16.029498349002097
+      }
+    },
+    {
+      "id": "1990_p5",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "deduction",
+      "result": {
+        "input": "a b c = acute_triangle a b c; c1 = foot c1 c a b; m = on_dia m a b, on_line m c c1; n = on_dia n a b, on_line n c c1; b1 = foot b1 b a c; p = on_dia p a c, on_line p b b1; q = on_dia q a c, on_line q b b1 ? cyclic m n p q",
+        "goal": "cyclic m n p q",
+        "policy": "deduction",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            1.2510497140200447,
+            -1.1853494127452027
+          ],
+          [
+            "b",
+            2.239070455628612,
+            0.6276706964466059
+          ],
+          [
+            "c",
+            -3.22837022085612,
+            3.168113259025205
+          ],
+          [
+            "m",
+            1.3480537211768937,
+            0.6741520755840256
+          ],
+          [
+            "n",
+            2.761101436588858,
+            -0.09590030531977478
+          ],
+          [
+            "p",
+            2.091750932107711,
+            0.47608882697633836
+          ],
+          [
+            "q",
+            -0.3857409682395995,
+            -2.0730835086157566
+          ],
+          [
+            "b1",
+            0.8530049819340558,
+            -0.7984973408197088
+          ],
+          [
+            "c1",
+            2.054577578882876,
+            0.28912588513212534
+          ]
+        ],
+        "deduction_starts_s": [
+          0.006107
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 16.025,
+        "load_time": 0.949,
+        "cpu_time": 15.89,
+        "peak_memory_mb": 190.3,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        },
+        "local_elapsed_s": 16.02607788200112
+      }
+    },
+    {
+      "id": "1997_p2",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "deduction",
+      "result": {
+        "input": "a b c = triangle a b c; d = on_bline d b c; e = on_bline e c a; f = on_bline f a b; z = on_tline z a e f, on_tline z b f d ? perp z c d e",
+        "goal": "perp z c d e",
+        "policy": "deduction",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            -0.4688411391777492,
+            0.4822126377520032
+          ],
+          [
+            "b",
+            -0.2636232417553084,
+            1.9022412714548402
+          ],
+          [
+            "c",
+            -1.7634435575726335,
+            -0.38858902328645684
+          ],
+          [
+            "d",
+            -1.7305523717819662,
+            1.2262627400036046
+          ],
+          [
+            "e",
+            -0.7550713013585953,
+            -0.48998488436128756
+          ],
+          [
+            "f",
+            0.3564314017281996,
+            1.087789973958012
+          ],
+          [
+            "z",
+            -0.36279971724855425,
+            0.407509123184011
+          ]
+        ],
+        "deduction_starts_s": [
+          0.006548
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "perp z c d e",
+          "steps": [
+            "a = (0, 0)   [triangle]",
+            "b = (1, 0)   [triangle]",
+            "c = (t1, t2)   [triangle]",
+            "d = ((t1 - 2*t2*t3 + 1)/2, (2*t1*t3 + t2 - 2*t3)/2)   [on_bline b c]",
+            "e = ((t1 + 2*t2*t4)/2, -(2*t1*t4 - t2)/2)   [on_bline c a]",
+            "f = (1/2, t5)   [on_bline a b]",
+            "z = ((t1 - 2*t2*t3)*(2*t1*t4 - t2 + 2*t5)/(2*t1**2*t3 + 2*t1**2*t4 - 4*t1*t3 + 2*t2**2*t3 + 2*t2**2*t4 - 4*t2*t3*t4 - 4*t2*t3*t5 - 4*t2*t4*t5 - t2 + 2*t3 + 2*t5), (t1 - 2*t2*t3)*(t1 + 2*t2*t4 - 1)/(2*t1**2*t3 + 2*t1**2*t4 - 4*t1*t3 + 2*t2**2*t3 + 2*t2**2*t4 - 4*t2*t3*t4 - 4*t2*t3*t5 - 4*t2*t4*t5 - t2 + 2*t3 + 2*t5))   [on_tline a e f, on_tline b f d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The two lines defining z must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Dot product of the two direction vectors",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 15.921,
+        "load_time": 0.85,
+        "cpu_time": 15.79,
+        "peak_memory_mb": 192.9,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        },
+        "local_elapsed_s": 16.39590492299976
+      }
+    },
+    {
+      "id": "1997_p2",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "one_point",
+      "result": {
+        "input": "a b c = triangle a b c; d = on_bline d b c; e = on_bline e c a; f = on_bline f a b; z = on_tline z a e f, on_tline z b f d ? perp z c d e",
+        "goal": "perp z c d e",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            -0.4688411391777492,
+            0.4822126377520032
+          ],
+          [
+            "b",
+            -0.2636232417553084,
+            1.9022412714548402
+          ],
+          [
+            "c",
+            -1.7634435575726335,
+            -0.38858902328645684
+          ],
+          [
+            "d",
+            -1.7305523717819662,
+            1.2262627400036046
+          ],
+          [
+            "e",
+            -0.7550713013585953,
+            -0.48998488436128756
+          ],
+          [
+            "f",
+            0.3564314017281996,
+            1.087789973958012
+          ],
+          [
+            "z",
+            -0.36279971724855425,
+            0.407509123184011
+          ]
+        ],
+        "deduction_starts_s": [
+          0.00654
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "verified",
+          "method": "Exact coordinates",
+          "goal": "perp z c d e",
+          "steps": [
+            "a = (0, 0)   [triangle]",
+            "b = (1, 0)   [triangle]",
+            "c = (t1, t2)   [triangle]",
+            "d = ((t1 - 2*t2*t3 + 1)/2, (2*t1*t3 + t2 - 2*t3)/2)   [on_bline b c]",
+            "e = ((t1 + 2*t2*t4)/2, -(2*t1*t4 - t2)/2)   [on_bline c a]",
+            "f = (1/2, t5)   [on_bline a b]",
+            "z = ((t1 - 2*t2*t3)*(2*t1*t4 - t2 + 2*t5)/(2*t1**2*t3 + 2*t1**2*t4 - 4*t1*t3 + 2*t2**2*t3 + 2*t2**2*t4 - 4*t2*t3*t4 - 4*t2*t3*t5 - 4*t2*t4*t5 - t2 + 2*t3 + 2*t5), (t1 - 2*t2*t3)*(t1 + 2*t2*t4 - 1)/(2*t1**2*t3 + 2*t1**2*t4 - 4*t1*t3 + 2*t2**2*t3 + 2*t2**2*t4 - 4*t2*t3*t4 - 4*t2*t3*t5 - 4*t2*t4*t5 - t2 + 2*t3 + 2*t5))   [on_tline a e f, on_tline b f d]"
+          ],
+          "assumptions": [
+            "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+            "The two lines defining z must meet at a unique point.",
+            "Use nondegenerate figures with distinct named points and defined lines."
+          ],
+          "criterion": "Dot product of the two direction vectors",
+          "residuals": [
+            "0"
+          ],
+          "parameters": [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 15.927,
+        "load_time": 0.866,
+        "cpu_time": 15.8,
+        "peak_memory_mb": 193.2,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        },
+        "local_elapsed_s": 16.401173818001553
+      }
+    },
+    {
+      "id": "2001_p2",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "one_point",
+      "result": {
+        "input": "a b c = triangle a b c; o = incenter o a b c; d1 = foot d1 o b c; e1 = foot e1 o a c; d2 = on_line d2 b c, eqdistance d2 c b d1; e2 = on_line e2 a c, eqdistance e2 c a e1; p = on_line p a d2, on_line p b e2; q = on_circle q o d1, on_line q a d2 ? cong a q d2 p",
+        "goal": "cong a q d2 p",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "o",
+            0.6404330074951342,
+            0.7773128557218625
+          ],
+          [
+            "p",
+            0.5987554202113665,
+            0.9219077522226049
+          ],
+          [
+            "q",
+            0.4856147191051244,
+            0.6838226663667826
+          ],
+          [
+            "d1",
+            0.795251295885144,
+            0.8708030450769431
+          ],
+          [
+            "e1",
+            0.4623860478501368,
+            0.80906814011413
+          ],
+          [
+            "d2",
+            0.6716986754163364,
+            1.0754042482516564
+          ],
+          [
+            "e2",
+            0.49706757259288936,
+            1.0035220760330124
+          ]
+        ],
+        "deduction_starts_s": [
+          0.006491
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 15.928,
+        "load_time": 0.865,
+        "cpu_time": 15.8,
+        "peak_memory_mb": 187.1,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        },
+        "local_elapsed_s": 15.928477145000215
+      }
+    },
+    {
+      "id": "2001_p2",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "deduction",
+      "result": {
+        "input": "a b c = triangle a b c; o = incenter o a b c; d1 = foot d1 o b c; e1 = foot e1 o a c; d2 = on_line d2 b c, eqdistance d2 c b d1; e2 = on_line e2 a c, eqdistance e2 c a e1; p = on_line p a d2, on_line p b e2; q = on_circle q o d1, on_line q a d2 ? cong a q d2 p",
+        "goal": "cong a q d2 p",
+        "policy": "deduction",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "c",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "o",
+            0.6404330074951342,
+            0.7773128557218625
+          ],
+          [
+            "p",
+            0.5987554202113665,
+            0.9219077522226049
+          ],
+          [
+            "q",
+            0.4856147191051244,
+            0.6838226663667826
+          ],
+          [
+            "d1",
+            0.795251295885144,
+            0.8708030450769431
+          ],
+          [
+            "e1",
+            0.4623860478501368,
+            0.80906814011413
+          ],
+          [
+            "d2",
+            0.6716986754163364,
+            1.0754042482516564
+          ],
+          [
+            "e2",
+            0.49706757259288936,
+            1.0035220760330124
+          ]
+        ],
+        "deduction_starts_s": [
+          0.007957
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 16.046,
+        "load_time": 0.946,
+        "cpu_time": 15.89,
+        "peak_memory_mb": 186.9,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        },
+        "local_elapsed_s": 16.046572852999816
+      }
+    },
+    {
+      "id": "2005_p3",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "deduction",
+      "result": {
+        "input": "a b c = acute_triangle a b c; p = between_bound p b c; q = between_bound q b c; c1 = on_circum c1 a p b, on_pline c1 q c a; b1 = on_circum b1 a p c, on_pline b1 q b a ? cyclic b1 c1 p q",
+        "goal": "cyclic b1 c1 p q",
+        "policy": "deduction",
+        "status": "saturated",
+        "reason": "Deduction saturated on the original construction.",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            1.2510497140200447,
+            -1.1853494127452027
+          ],
+          [
+            "b",
+            2.239070455628612,
+            0.6276706964466059
+          ],
+          [
+            "c",
+            -3.22837022085612,
+            3.168113259025205
+          ],
+          [
+            "p",
+            -2.4487365623782305,
+            2.8058570140265804
+          ],
+          [
+            "q",
+            2.055443315060375,
+            0.7129929214412962
+          ],
+          [
+            "b1",
+            -5.233485085288288,
+            -12.662205804424012
+          ],
+          [
+            "c1",
+            2.2285659935279014,
+            0.544738297114336
+          ]
+        ],
+        "deduction_starts_s": [
+          0.008697
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": {
+          "AR:angle": 401,
+          "r03": 12,
+          "r82": 12
+        },
+        "depth": 0,
+        "ddar_calls": 1,
+        "wall_time": 4.499,
+        "load_time": 1.187,
+        "cpu_time": 4.44,
+        "peak_memory_mb": 199.7,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        },
+        "local_elapsed_s": 4.500481421000586
+      }
+    },
+    {
+      "id": "2005_p3",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "one_point",
+      "result": {
+        "input": "a b c = acute_triangle a b c; p = between_bound p b c; q = between_bound q b c; c1 = on_circum c1 a p b, on_pline c1 q c a; b1 = on_circum b1 a p c, on_pline b1 q b a ? cyclic b1 c1 p q",
+        "goal": "cyclic b1 c1 p q",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            1.2510497140200447,
+            -1.1853494127452027
+          ],
+          [
+            "b",
+            2.239070455628612,
+            0.6276706964466059
+          ],
+          [
+            "c",
+            -3.22837022085612,
+            3.168113259025205
+          ],
+          [
+            "p",
+            -2.4487365623782305,
+            2.8058570140265804
+          ],
+          [
+            "q",
+            2.055443315060375,
+            0.7129929214412962
+          ],
+          [
+            "b1",
+            -5.233485085288288,
+            -12.662205804424012
+          ],
+          [
+            "c1",
+            2.2285659935279014,
+            0.544738297114336
+          ]
+        ],
+        "deduction_starts_s": [
+          0.009324,
+          3.041868
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 16.302,
+        "load_time": 1.211,
+        "cpu_time": 16.14,
+        "peak_memory_mb": 199.7,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        },
+        "local_elapsed_s": 16.302517320000334
+      }
+    },
+    {
+      "id": "2008_p2",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "one_point",
+      "result": {
+        "input": "a b c = acute_triangle a b c; m = midpoint m b c; n = midpoint n c a; p = midpoint p a b; d = on_bline d a b, on_line d a m; e = on_bline e a c, on_line e a m; f = on_line f c e, on_line f b d ? cyclic a n f p",
+        "goal": "cyclic a n f p",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            1.2510497140200447,
+            -1.1853494127452027
+          ],
+          [
+            "b",
+            2.239070455628612,
+            0.6276706964466059
+          ],
+          [
+            "c",
+            -3.22837022085612,
+            3.168113259025205
+          ],
+          [
+            "d",
+            0.2883142326260942,
+            0.5150266943710456
+          ],
+          [
+            "e",
+            -0.3521851851344577,
+            1.6462719093131712
+          ],
+          [
+            "f",
+            1.6384539817383583,
+            0.5929888420284374
+          ],
+          [
+            "m",
+            -0.494649882613754,
+            1.8978919777359053
+          ],
+          [
+            "n",
+            -0.9886602534180376,
+            0.9913819231400011
+          ],
+          [
+            "p",
+            1.7450600848243285,
+            -0.2788393581492984
+          ]
+        ],
+        "deduction_starts_s": [
+          0.008826
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 16.152,
+        "load_time": 1.101,
+        "cpu_time": 15.98,
+        "peak_memory_mb": 200.4,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        },
+        "local_elapsed_s": 16.153089442002965
+      }
+    },
+    {
+      "id": "2008_p2",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "deduction",
+      "result": {
+        "input": "a b c = acute_triangle a b c; m = midpoint m b c; n = midpoint n c a; p = midpoint p a b; d = on_bline d a b, on_line d a m; e = on_bline e a c, on_line e a m; f = on_line f c e, on_line f b d ? cyclic a n f p",
+        "goal": "cyclic a n f p",
+        "policy": "deduction",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            1.2510497140200447,
+            -1.1853494127452027
+          ],
+          [
+            "b",
+            2.239070455628612,
+            0.6276706964466059
+          ],
+          [
+            "c",
+            -3.22837022085612,
+            3.168113259025205
+          ],
+          [
+            "d",
+            0.2883142326260942,
+            0.5150266943710456
+          ],
+          [
+            "e",
+            -0.3521851851344577,
+            1.6462719093131712
+          ],
+          [
+            "f",
+            1.6384539817383583,
+            0.5929888420284374
+          ],
+          [
+            "m",
+            -0.494649882613754,
+            1.8978919777359053
+          ],
+          [
+            "n",
+            -0.9886602534180376,
+            0.9913819231400011
+          ],
+          [
+            "p",
+            1.7450600848243285,
+            -0.2788393581492984
+          ]
+        ],
+        "deduction_starts_s": [
+          0.006605
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 16.642,
+        "load_time": 1.587,
+        "cpu_time": 16.0,
+        "peak_memory_mb": 200.1,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        },
+        "local_elapsed_s": 16.6429397360007
+      }
+    },
+    {
+      "id": "2013_p1",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "deduction",
+      "result": {
+        "input": "a b c = triangle a b c; p = between_bound p b c; q = between_bound q c a; r = between_bound r a b; x = on_line x a p, on_circum x a q r; y = on_line y a p, on_circum y b r p; z = on_line z a p, on_circum z c p q ? eqratio y x x z b p p c",
+        "goal": "eqratio y x x z b p p c",
+        "policy": "deduction",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            1.38001505450825,
+            0.10730697704484538
+          ],
+          [
+            "b",
+            0.5235659941145835,
+            -0.8868471391011991
+          ],
+          [
+            "c",
+            -0.7018523918471422,
+            0.3156634892423042
+          ],
+          [
+            "p",
+            0.37126698202445296,
+            -0.7373951781851191
+          ],
+          [
+            "q",
+            0.6942987458346654,
+            0.17593452520227712
+          ],
+          [
+            "r",
+            0.8257302054238476,
+            -0.5360991398132434
+          ],
+          [
+            "x",
+            0.7069322220777897,
+            -0.456316919457253
+          ],
+          [
+            "y",
+            0.7306512241125526,
+            -0.4364551792614719
+          ],
+          [
+            "z",
+            0.5398049356752964,
+            -0.5962654188623799
+          ]
+        ],
+        "deduction_starts_s": [
+          0.006826
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 15.976,
+        "load_time": 0.903,
+        "cpu_time": 15.85,
+        "peak_memory_mb": 190.4,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        },
+        "local_elapsed_s": 15.976434675001656
+      }
+    },
+    {
+      "id": "2013_p1",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "one_point",
+      "result": {
+        "input": "a b c = triangle a b c; p = between_bound p b c; q = between_bound q c a; r = between_bound r a b; x = on_line x a p, on_circum x a q r; y = on_line y a p, on_circum y b r p; z = on_line z a p, on_circum z c p q ? eqratio y x x z b p p c",
+        "goal": "eqratio y x x z b p p c",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            1.38001505450825,
+            0.10730697704484538
+          ],
+          [
+            "b",
+            0.5235659941145835,
+            -0.8868471391011991
+          ],
+          [
+            "c",
+            -0.7018523918471422,
+            0.3156634892423042
+          ],
+          [
+            "p",
+            0.37126698202445296,
+            -0.7373951781851191
+          ],
+          [
+            "q",
+            0.6942987458346654,
+            0.17593452520227712
+          ],
+          [
+            "r",
+            0.8257302054238476,
+            -0.5360991398132434
+          ],
+          [
+            "x",
+            0.7069322220777897,
+            -0.456316919457253
+          ],
+          [
+            "y",
+            0.7306512241125526,
+            -0.4364551792614719
+          ],
+          [
+            "z",
+            0.5398049356752964,
+            -0.5962654188623799
+          ]
+        ],
+        "deduction_starts_s": [
+          0.006645
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 15.931,
+        "load_time": 0.873,
+        "cpu_time": 15.8,
+        "peak_memory_mb": 190.4,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        },
+        "local_elapsed_s": 15.931740790998447
+      }
+    },
+    {
+      "id": "2023_p1",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "one_point",
+      "result": {
+        "input": "a b c = acute_triangle a b c; m = midpoint m b c; p = foot p c a m; q = on_line q b c, on_circum q a b p; n = midpoint n a q ? cong n b n c",
+        "goal": "cong n b n c",
+        "policy": "one_point",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            1.2510497140200447,
+            -1.1853494127452027
+          ],
+          [
+            "b",
+            2.239070455628612,
+            0.6276706964466059
+          ],
+          [
+            "c",
+            -3.22837022085612,
+            3.168113259025205
+          ],
+          [
+            "m",
+            -0.494649882613754,
+            1.8978919777359053
+          ],
+          [
+            "n",
+            -0.9287859577837622,
+            0.9635613727153874
+          ],
+          [
+            "p",
+            -1.7028676945743086,
+            4.031837115683231
+          ],
+          [
+            "q",
+            -3.108621629587569,
+            3.1124721581759776
+          ]
+        ],
+        "deduction_starts_s": [
+          0.005975
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 15.94,
+        "load_time": 0.878,
+        "cpu_time": 15.8,
+        "peak_memory_mb": 196.8,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 1,
+          "branching": 4,
+          "max_ddar_calls": 5
+        },
+        "local_elapsed_s": 15.941059919998224
+      }
+    },
+    {
+      "id": "2023_p1",
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "deduction",
+      "result": {
+        "input": "a b c = acute_triangle a b c; m = midpoint m b c; p = foot p c a m; q = on_line q b c, on_circum q a b p; n = midpoint n a q ? cong n b n c",
+        "goal": "cong n b n c",
+        "policy": "deduction",
+        "status": "resource_limit",
+        "reason": "time limit (15s)",
+        "proof": null,
+        "trace_level": null,
+        "footprint": null,
+        "original_figure": [
+          [
+            "a",
+            1.2510497140200447,
+            -1.1853494127452027
+          ],
+          [
+            "b",
+            2.239070455628612,
+            0.6276706964466059
+          ],
+          [
+            "c",
+            -3.22837022085612,
+            3.168113259025205
+          ],
+          [
+            "m",
+            -0.494649882613754,
+            1.8978919777359053
+          ],
+          [
+            "n",
+            -0.9287859577837622,
+            0.9635613727153874
+          ],
+          [
+            "p",
+            -1.7028676945743086,
+            4.031837115683231
+          ],
+          [
+            "q",
+            -3.108621629587569,
+            3.1124721581759776
+          ]
+        ],
+        "deduction_starts_s": [
+          0.006785
+        ],
+        "initial_deduction_slice_s": null,
+        "candidate_deduction_slice_s": null,
+        "independently_verified": false,
+        "within_easy_limits": false,
+        "aux": [],
+        "proof_uses_auxiliary": null,
+        "goal_certificate": {
+          "status": "outside_scope",
+          "reason": "This construction or goal is outside the coordinate checker."
+        },
+        "transcript_check": {
+          "status": "unchecked",
+          "reason": "No transcript was returned."
+        },
+        "auxiliary_certificate": null,
+        "source_reviewed": true,
+        "rules_in_proof": null,
+        "rules_fired": null,
+        "depth": null,
+        "ddar_calls": null,
+        "wall_time": 15.923,
+        "load_time": 0.866,
+        "cpu_time": 15.8,
+        "peak_memory_mb": 206.7,
+        "rule_set": "full",
+        "ar": true,
+        "ar_mode": "all",
+        "seed": 0,
+        "limits": {
+          "time_s": 15,
+          "memory_mb": 1024,
+          "cpu_s": 25,
+          "load_s": 15,
+          "max_depth": 0,
+          "branching": 0,
+          "max_ddar_calls": 1
+        },
+        "local_elapsed_s": 15.923931151999568
+      }
+    }
+  ],
+  "summary": [
+    {
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "deduction",
+      "entries": 8,
+      "level_I": 0,
+      "level_II": 0,
+      "unrated": 8,
+      "verified_traces": 0
+    },
+    {
+      "domain": "full",
+      "ar_mode": "all",
+      "policy": "one_point",
+      "entries": 8,
+      "level_I": 0,
+      "level_II": 0,
+      "unrated": 8,
+      "verified_traces": 0
+    }
+  ]
+}

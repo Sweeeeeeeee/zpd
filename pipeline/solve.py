@@ -58,6 +58,7 @@ class SolveResult:
     ddar_calls: int = 0
     failure_reason: str | None = None
     load_time: float = 0.0  # part of wall_time spent loading tools; solve time = wall_time - load_time
+    traceback_recovered: bool = False
 
 
 def config_budget(config: str | Path | dict, time_s: float | None = None, memory_mb: float | None = None,
@@ -112,6 +113,8 @@ def solve(problem: str, config: str | Path | dict, budget: Budget | None = None,
         if observations is not None:
             figure_path = Path(str(out_path) + ".figure")
             observations["original_figure"] = json.loads(figure_path.read_text()) if figure_path.exists() else None
+            starts_path = Path(str(out_path) + ".deductions")
+            observations["deduction_starts_s"] = json.loads(starts_path.read_text()) if starts_path.exists() else []
 
         if killed is None and out_path.exists():
             data = json.loads(out_path.read_text())
@@ -121,7 +124,7 @@ def solve(problem: str, config: str | Path | dict, budget: Budget | None = None,
                 rules_fired=data["rules_fired"], rules_in_proof=data["rules_in_proof"],
                 tools_used=data["tools_used"], tool_calls=data["tool_calls"], aux=data["aux"],
                 ddar_calls=data["ddar_calls"], failure_reason=data["failure_reason"],
-                load_time=round(load_time, 3),
+                load_time=round(load_time, 3), traceback_recovered=data.get("traceback_recovered", False),
             )
         if killed is None:
             lines = err_path.read_text().strip().splitlines() or ["no output"]
@@ -263,10 +266,20 @@ def _child(out_path: str, request=None) -> None:
                 path.write_text(json.dumps(coords))
                 path.replace(out_path + ".figure")
 
+        deduction_starts = []
+
+        def save_deduction_start():
+            deduction_starts.append(round(time.monotonic() - started, 6))
+            path = Path(out_path + ".deductions.tmp")
+            path.write_text(json.dumps(deduction_starts))
+            path.replace(out_path + ".deductions")
+
         ddar.on_goal_reached = save_goal
         ddar.on_original_figure = save_figure
+        ddar.on_deduction_start = save_deduction_start
     tmp = Path(out_path + ".loaded.tmp")
-    tmp.write_text(repr(time.monotonic()))
+    started = time.monotonic()
+    tmp.write_text(repr(started))
     tmp.rename(out_path + ".loaded")  # atomic: the watchdog never reads half a number
     result = search(request["problem"], ddar, proposers, SearchLimits(**config.get("search", {})))
     Path(out_path).write_text(json.dumps(asdict(result)))

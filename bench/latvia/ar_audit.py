@@ -62,26 +62,28 @@ def equation(kind, text):
 
 def implication(kind, premises, goal):
     equations = [equation(kind, s) for s in [*premises, goal]]
+    if kind == "Angle":
+        return angle_implication(equations)
     names = sorted(set().union(*(coeff for coeff, _ in equations)))
     rows = [[coeff[name] for name in names] for coeff, _ in equations]
-    if kind == "Ratio":
-        given = Matrix(rows[:-1]) if premises else zeros(0, len(names))
-        return "follows" if given.rank() == Matrix(rows).rank() else "needs_context"
+    given = Matrix(rows[:-1]) if premises else zeros(0, len(names))
+    return "follows" if given.rank() == Matrix(rows).rank() else "needs_context"
 
-    # The final column is a constant modulo denominator. Include one full
-    # turn so, for example, two right angles imply parallel directions.
+
+def angle_implication(equations):
+    """Check whether the final direction equation follows modulo one half-turn."""
+    names = sorted(set().union(*(coeff for coeff, _ in equations)))
     denominator = lcm(*(rhs.denominator for _, rhs in equations))
-    for row, (_, rhs) in zip(rows, equations):
-        row.append(int(-rhs * denominator))
-    unit = [0] * len(names)
-    basis = hermite_normal_form(Matrix([unit + [denominator], *rows[:-1]]).T)
-
-    def contains(row):
-        return hermite_normal_form(basis.row_join(Matrix(row))) == basis
-
-    if any(contains(unit + [k]) for k in range(1, denominator)):
+    rows = [[int(-rhs * denominator), *(coeff.get(name, 0) for name in names)]
+            for coeff, rhs in equations]
+    turn = [denominator, *([0] * len(names))]
+    basis = hermite_normal_form(Matrix([turn, *rows[:-1]]).T)
+    # With the constant first, the first HNF column generates all constant-only
+    # combinations. Any nonzero fraction of a turn in that column is a contradiction.
+    if basis[0, 0] != denominator:
         return "inconsistent_premises"
-    return "follows" if contains(rows[-1]) else "needs_context"
+    expanded = hermite_normal_form(basis.row_join(Matrix(rows[-1])))
+    return "follows" if expanded == basis else "needs_context"
 
 
 def parse_appendix(text, name):

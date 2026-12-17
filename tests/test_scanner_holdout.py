@@ -1,8 +1,13 @@
 """Source-domain checks do not run the solver or evaluate the target."""
+from hashlib import sha256
+
 import pytest
 
 from bench.scanner_holdout import check_segment_divisions
-from bench.scanner_placements import check_drawing, convex, internal_bisector, opposite, segment
+from bench.scanner_placement_preflight import draw_case
+from bench.scanner_placements import (
+    check_drawing, convex, inside_triangle, internal_bisector, opposite, ray, scalene, segment,
+)
 
 
 def test_endpoint_distances_distinguish_the_two_sides_of_a_line_segment():
@@ -38,9 +43,20 @@ def test_source_branch_checks_detect_wrong_intersections():
     assert not segment(3+0j, a, b, closed=True)
 
 
-def test_saved_figure_check_binds_to_reviewed_input_and_ignores_outcome():
-    from hashlib import sha256
+def test_ray_and_triangle_interior_enforce_source_side_of_boundary():
+    a, b, c = 0j, 2+0j, 2j
+    assert ray(3+0j, a, b)
+    assert not ray(-1+0j, a, b)
+    assert not ray(1+1j, a, b)
+    assert inside_triangle(0.5+0.5j, a, b, c)
+    assert inside_triangle(0.5+0.5j, a, c, b)
+    assert not inside_triangle(1+1j, a, b, c)
+    assert not inside_triangle(1.5+1.5j, a, b, c)
+    assert not scalene(a, b, c)
+    assert scalene(a, b, 3j)
 
+
+def test_saved_figure_check_binds_to_reviewed_input_and_ignores_outcome():
     text = "synthetic input for placement check"
     row = {"placement_review": {"draft_sha256": sha256(text.encode()).hexdigest(),
                                 "checks": [["different q b", "Q and B must differ."]]}}
@@ -51,3 +67,142 @@ def test_saved_figure_check_binds_to_reviewed_input_and_ignores_outcome():
     assert check_drawing(row, data) == []
     with pytest.raises(ValueError, match="ievade atšķiras"):
         check_drawing(row, {**data, "input": "a different input"})
+
+
+def test_placement_preflight_keeps_same_drawing_when_goal_is_false():
+    def run(goal):
+        text = f"a b c = triangle a b c; p = midpoint p a b ? {goal}"
+        row = {"revised_draft": text, "placement_review": {
+            "draft_sha256": sha256(text.encode()).hexdigest(),
+            "checks": [["open_segment p a b", "P lies inside AB."]],
+        }}
+        return draw_case("preview", row, [0], attempt_limit=3)["drawings"][0]
+
+    valid = run("cong a p p b")
+    invalid = run("cong a p a b")
+    assert valid["status"] == "drawing_and_goal_passed"
+    assert invalid["status"] == "numeric_goal_failed"
+    assert valid["selected_attempt"] == invalid["selected_attempt"] == 1
+    assert valid["figure_sha256"] == invalid["figure_sha256"]
+
+
+def test_reviewed_export_uses_exact_input_and_preserves_every_original_group(tmp_path):
+    import json
+
+    from bench.scanner_holdout import decision_template, draft_targets, export_reviewed
+
+    review = {"cohort_sha256": "frozen", "latvian": [
+        {"id": "a", "construction_draft": "a b = segment a b", "goal_drafts": ["cong a b a b"]},
+        {"id": "b"},
+    ], "usamo": [{"id": "c"}]}
+    decisions = decision_template(draft_targets(review))
+    decisions["latvian"]["a"].update(decision="include", reason="Source conditions checked.")
+    decisions["latvian"]["b"].update(decision="exclude", reason="Area condition unavailable.")
+    decisions["usamo"]["c"].update(decision="exclude", reason="Center not acceptable.")
+    output = tmp_path / "accepted"
+    export_reviewed(review, decisions, output)
+    assert (output / "latvian-inputs.txt").read_text() == "a\na b = segment a b ? cong a b a b\n"
+    assert json.loads((output / "latvian-groups.json").read_text()) == {"a": ["a"], "b": []}
+    assert json.loads((output / "usamo-groups.json").read_text()) == {"c": []}
+    plan = json.loads((output / "reviewed-inputs.json").read_text())
+    assert plan["decisions"]["usamo"]["c"]["reason"] == "Center not acceptable."
+    assert len(plan["files_sha256"]) == 4
+
+    review["latvian"][0]["goal_drafts"][0] = "cong b a b a"
+    stale = tmp_path / "stale"
+    with pytest.raises(ValueError, match="hash does not match"):
+        export_reviewed(review, decisions, stale)
+    assert not stale.exists()
+
+
+def test_reviewed_scanner_rejects_goals_reassigned_to_a_different_group(tmp_path):
+    import json
+
+    from bench.scanner_holdout import MANIFEST, check_prepared_inputs, decision_template, draft_targets, export_reviewed
+    from bench.scanner_reviewed import reviewed_placements
+
+    review = check_prepared_inputs(json.loads(MANIFEST.read_text()))
+    drafts = draft_targets(review)
+    decisions = decision_template(drafts)
+    included = {"1990_p5", "2008_p2"}
+    for cohort, groups in decisions.items():
+        for ident, decision in groups.items():
+            decision.update(decision="include" if cohort == "usamo" and ident in included else "exclude",
+                            reason="Synthetic review for the plan test.")
+    directory = tmp_path / "plan"
+    export_reviewed(review, decisions, directory)
+    dataset = directory / "usamo-inputs.txt"
+    groups_path = directory / "usamo-groups.json"
+    plan_path = directory / "reviewed-inputs.json"
+    names_and_inputs = dataset.read_text().splitlines()
+    inputs = [{"id": name, "input": problem} for name, problem in
+              zip(names_and_inputs[::2], names_and_inputs[1::2], strict=True)]
+    assert set(reviewed_placements(dataset, plan_path, inputs)) == included
+
+    groups = json.loads(groups_path.read_text())
+    groups["1990_p5"], groups["2008_p2"] = groups["2008_p2"], groups["1990_p5"]
+    groups_path.write_text(json.dumps(groups))
+    plan = json.loads(plan_path.read_text())
+    plan["files_sha256"][groups_path.name] = sha256(groups_path.read_bytes()).hexdigest()
+    plan_path.write_text(json.dumps(plan))
+    with pytest.raises(ValueError, match="included goals differ"):
+        reviewed_placements(dataset, plan_path, inputs)
+
+
+def test_latvian_circle_positions_and_source_checks_are_orientation_invariant():
+    from bench.scanner_placements import PREDICATES, placement_reviews
+
+    inside = PREDICATES["inside_circumcircle"]
+    outside = PREDICATES["outside_circumcircle"]
+    a, b, c = 0j, 2+0j, 2j
+    assert inside(1+1j, a, b, c)
+    assert inside(1+1j, a, c, b)
+    assert outside(3+3j, a, b, c)
+    assert not inside(a, a, b, c) and not outside(a, a, b, c)
+    with pytest.raises(ValueError, match="nenosaka"):
+        inside(1+1j, a, b, 4+0j)
+    reviews = placement_reviews("latvian")
+    assert len(reviews) == 21
+    nonparallel = PREDICATES["nonparallel"]
+    assert nonparallel(a, b, b, c) and nonparallel(b, a, c, b)
+    assert not nonparallel(a, b, c, c + b)
+    group = "latvia/regional/2024-25_75/grade10/p3"
+    assert reviews[group+"-goal1"]["placement_review"]["checks"] == reviews[group+"-goal2"]["placement_review"]["checks"]
+    assert reviews[group+"-goal1"]["placement_review"]["draft_sha256"] != reviews[group+"-goal2"]["placement_review"]["draft_sha256"]
+
+
+def test_circle_placement_requires_the_nearer_of_two_segment_intersections():
+    from bench.scanner_placements import nearer_circle_hit
+
+    assert nearer_circle_hit(1 + 0j, 0j, 4 + 0j, 2 + 1j)
+    assert nearer_circle_hit(1 + 0j, 0j, 3 + 0j, 2 + 1j)
+    assert not nearer_circle_hit(3 + 0j, 0j, 4 + 0j, 2 + 1j)
+    assert not nearer_circle_hit(1 + 0j, 0j, 2 + 0j, 2 + 1j)
+    assert not nearer_circle_hit(2 + 0j, 0j, 4 + 0j, 2 + 1j)
+
+
+def test_selected_source_figure_is_reused_when_adding_an_auxiliary():
+    from hashlib import sha256
+
+    from bench.scanner_source_drawing import add_auxiliary_to_source_drawing, select_source_drawing
+    from newclid.jgex.problem_builder import JGEXProblemBuilder
+    from newclid.problem import nc_problem_is_valid
+
+    setup = "a b c = triangle a b c; m = midpoint m b c"
+    true_problem = setup + " ? cong b m m c"
+    false_problem = setup + " ? cong a b a c"
+
+    def review(problem):
+        return {"placement_review": {"draft_sha256": sha256(problem.encode()).hexdigest(),
+                                      "checks": [["acute a b c", "ABC is acute."]]}}
+
+    picked = select_source_drawing(true_problem, review(true_problem), JGEXProblemBuilder(rng=0), 32)
+    wrong = select_source_drawing(false_problem, review(false_problem), JGEXProblemBuilder(rng=0), 32)
+    assert picked.setup is not None and wrong.setup is not None
+    assert picked.coordinates == wrong.coordinates and picked.attempt == wrong.attempt
+    assert nc_problem_is_valid(picked.setup) and not nc_problem_is_valid(wrong.setup)
+
+    child = add_auxiliary_to_source_drawing(picked.setup, ["n = midpoint n a b"], JGEXProblemBuilder(rng=0))
+    assert child.points[:-1] == picked.setup.points
+    assert child.goals == picked.setup.goals
+    assert str(child.points[-1].name) == "n" and nc_problem_is_valid(child)

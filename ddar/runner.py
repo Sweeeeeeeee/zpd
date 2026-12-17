@@ -16,6 +16,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from ddar.engine import build_solver, complete_ar_traceback  # noqa: F401  (re-exported)
+from ddar.engine import CircularProofDependency, goal_proof_data
 from ddar.rule_config import DDARConfig
 
 
@@ -42,8 +43,6 @@ def solve_jgex(
     """
     logging.disable(logging.WARNING)
     from newclid.jgex.problem_builder import JGEXProblemBuilder
-    from newclid.problem import predicate_to_construction
-    from newclid.proof_data import proof_data_from_state
 
     t0 = time.time()
     builder = JGEXProblemBuilder(rng=seed)
@@ -65,8 +64,12 @@ def solve_jgex(
     )
     in_proof: Counter[str] = Counter()
     if success:
-        goals = [predicate_to_construction(g) for g in state.goals]
-        for step in proof_data_from_state(goals, state).proof_steps:
+        try:
+            proof = goal_proof_data(state)
+        except CircularProofDependency:
+            return {"config": config.name, "success": False, "goal_reached": True,
+                    "error": "circular proof dependencies"}
+        for step in proof.proof_steps:
             if label := justification_label(step.justification):
                 in_proof[label] += 1
 

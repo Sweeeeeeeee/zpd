@@ -1,0 +1,220 @@
+{
+  "recovered_transcripts_sha256": "7c1745d8152bc546e57b08853d82a54ec1614f74c3518f9bab10f73155712db8",
+  "cases": [
+    {
+      "id": "latvia/regional/2021-22_72/grade10/p3-goal1",
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "para a b c d",
+        "steps": [
+          "x = (0, 0)   [triangle]",
+          "y = (1, 0)   [triangle]",
+          "a = (t1, t2)   [triangle]",
+          "b = (t1*t3, t2*t3)   [on_line x a]",
+          "d = ((t1**3 - t1**2 + t1*t2**2 + t2**2)/(t1**2 + t2**2), t2*(t1**2 - 2*t1 + t2**2)/(t1**2 + t2**2))   [on_circum x y a, on_pline y x a]",
+          "c = ((t1**3*t3 - t1**2 + t1*t2**2*t3 + t2**2)/(t1**2 + t2**2), t2*(t1**2*t3 - 2*t1 + t2**2*t3)/(t1**2 + t2**2))   [on_circum x y b, on_pline y x a]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "x y a must be noncollinear for on_circum.",
+          "d is the second intersection, distinct from y.",
+          "x y b must be noncollinear for on_circum.",
+          "c is the second intersection, distinct from y.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2",
+          "t3"
+        ]
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "AR:angle",
+            "premises": [
+              "C1",
+              "C2"
+            ],
+            "conclusion": "CY ∥ DY"
+          },
+          {
+            "step": 1,
+            "rule": "r28",
+            "premise": "0",
+            "conclusion": "C, D, Y are collinear"
+          },
+          {
+            "step": 2,
+            "rule": "AR:angle",
+            "premises": [
+              "C0",
+              "1",
+              "C1"
+            ],
+            "conclusion": "AB ∥ CD"
+          }
+        ],
+        "goal_reference": "[2]"
+      }
+    },
+    {
+      "id": "latvia/regional/2021-22_72/grade10/p3-goal2",
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "para b c a d",
+        "steps": [
+          "x = (0, 0)   [triangle]",
+          "y = (1, 0)   [triangle]",
+          "a = (t1, t2)   [triangle]",
+          "b = (t1*t3, t2*t3)   [on_line x a]",
+          "d = ((t1**3 - t1**2 + t1*t2**2 + t2**2)/(t1**2 + t2**2), t2*(t1**2 - 2*t1 + t2**2)/(t1**2 + t2**2))   [on_circum x y a, on_pline y x a]",
+          "c = ((t1**3*t3 - t1**2 + t1*t2**2*t3 + t2**2)/(t1**2 + t2**2), t2*(t1**2*t3 - 2*t1 + t2**2*t3)/(t1**2 + t2**2))   [on_circum x y b, on_pline y x a]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "x y a must be noncollinear for on_circum.",
+          "d is the second intersection, distinct from y.",
+          "x y b must be noncollinear for on_circum.",
+          "c is the second intersection, distinct from y.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Determinant of the two direction vectors (parallel directions include coincident lines)",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2",
+          "t3"
+        ]
+      },
+      "transcript_check": {
+        "status": "verified",
+        "steps": [
+          {
+            "step": 0,
+            "rule": "r03",
+            "premise": "C1",
+            "conclusion": "∠(AD,AX) = ∠(DY,XY)"
+          },
+          {
+            "step": 1,
+            "rule": "r03",
+            "premise": "C2",
+            "conclusion": "∠(BC,CY) = ∠(BX,XY)"
+          },
+          {
+            "step": 2,
+            "rule": "AR:angle",
+            "premises": [
+              "C0",
+              "0",
+              "1",
+              "C3",
+              "C4"
+            ],
+            "conclusion": "AD ∥ BC"
+          }
+        ],
+        "goal_reference": "[2]"
+      }
+    },
+    {
+      "id": "latvia/school/2015-16_66/grade11/p2",
+      "goal_certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "cong a c b d",
+        "steps": [
+          "a = (0, 0)   [segment]",
+          "d = (1, 0)   [segment]",
+          "x = (t1, 0)   [between_bound a d]",
+          "b = (2*t1*t2**2/(t2**2 + 1), -2*t1*t2/(t2**2 + 1))   [on_circle x a]",
+          "c = ((2*t1*t2**2 - t2**2 + 1)/(t2**2 + 1), 2*t2*(t1 - 1)/(t2**2 + 1))   [on_circle x d, on_aline d a d a b]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+          "A point between the endpoints lies on the full line used for the calculation.",
+          "d a b must be noncollinear for on_aline.",
+          "c is the second intersection, distinct from d.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Squared length of the first segment minus squared length of the second",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2"
+        ],
+        "noncollinear": [
+          {
+            "points": [
+              "a",
+              "b",
+              "x"
+            ],
+            "determinant": "2*t1**2*t2/(t2**2 + 1)",
+            "conditions": [
+              "d a b must be noncollinear for on_aline."
+            ]
+          },
+          {
+            "points": [
+              "b",
+              "d",
+              "x"
+            ],
+            "determinant": "-2*t1*t2*(t1 - 1)/(t2**2 + 1)",
+            "conditions": [
+              "c and d are distinct",
+              "d a b must be noncollinear for on_aline."
+            ]
+          },
+          {
+            "points": [
+              "c",
+              "d",
+              "x"
+            ],
+            "determinant": "2*t2*(t1 - 1)**2/(t2**2 + 1)",
+            "conditions": [
+              "c and d are distinct",
+              "d a b must be noncollinear for on_aline."
+            ]
+          }
+        ]
+      },
+      "transcript_check": {
+        "status": "unchecked",
+        "reason": "The printed facts are outside the current step-replay language."
+      }
+    }
+  ],
+  "retained_angle_gap": {
+    "id": "latvia/regional/2000-01_51/grade12/p2",
+    "step": 8,
+    "cited_angle_equations": [
+      "∠(AB,AO) = ∠(BO,AB)",
+      "∠(AB,BD) = ∠(AC,CD)",
+      "∠(AM,AO) = ∠(MO,AM)",
+      "∠(BM,BO) = ∠(MO,BM)",
+      "AC ∥ CM",
+      "AM ∥ CM",
+      "BM ∥ BD"
+    ],
+    "target": "CD ⟂ MO",
+    "target_implication": "needs_context",
+    "double_angle_implication": "follows"
+  }
+}

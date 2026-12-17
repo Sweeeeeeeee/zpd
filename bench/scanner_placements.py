@@ -54,6 +54,48 @@ def acute(a, b, c):
     )
 
 
+def scalene(a, b, c):
+    lengths = sorted((abs(a - b), abs(b - c), abs(c - a)))
+    return lengths[1] - lengths[0] > TOL and lengths[2] - lengths[1] > TOL
+
+
+def ray(p, a, b):
+    axis = direction(b - a)
+    return abs(cross(axis, p - a)) <= TOL and dot(axis, p - a) > TOL
+
+
+def inside_triangle(p, a, b, c):
+    distances = (side(a, b, p), side(b, c, p), side(c, a, p))
+    return min(distances) > TOL or max(distances) < -TOL
+
+
+def inside_quadrilateral(p, a, b, c, d):
+    vertices = a, b, c, d
+    distances = [side(vertices[i - 1], vertex, p) for i, vertex in enumerate(vertices)]
+    return convex(*vertices) and (min(distances) > TOL or max(distances) < -TOL)
+
+
+def interior_angle(a, b, c, degrees):
+    cosine = dot(direction(a - b), direction(c - b))
+    return abs(cosine - math.cos(math.radians(degrees))) <= TOL
+
+
+def equal_interior_angles(a, b, c, d, e, f):
+    first = dot(direction(a - b), direction(c - b))
+    second = dot(direction(d - e), direction(f - e))
+    return abs(first - second) <= TOL
+
+
+def circumcircle_offset(p, a, b, c):
+    u, v = b - a, c - a
+    determinant = 2 * cross(u, v)
+    if abs(determinant) <= TOL:
+        raise ValueError("Trīs punkti nenosaka vienu riņķa līniju.")
+    center = a + 1j * (u * abs(v) ** 2 - v * abs(u) ** 2) / determinant
+    radius = abs(center - a)
+    return (abs(p - center) - radius) / max(1.0, radius)
+
+
 def internal_bisector(p, a, b, c):
     # From vertex A, the sum of the two unit side vectors points into the angle.
     if abs(side(a, b, c)) <= TOL:
@@ -63,10 +105,32 @@ def internal_bisector(p, a, b, c):
     return abs(cross(axis, ray)) <= TOL and dot(axis, ray) > 0
 
 
+def nearer_circle_hit(q, a, b, center):
+    # Q is already on the circle. Reflect it across the foot of the center
+    # on AB to locate the other intersection along the segment.
+    axis = direction(b - a)
+    if not segment(q, a, b, closed=True):
+        return False
+    along = dot(q - a, axis)
+    other = 2 * dot(center - a, axis) - along
+    return along + TOL < other <= abs(b - a) + TOL
+
+
 PREDICATES = {
     "acute": acute, "different": lambda a, b: abs(a - b) > TOL,
     "open_segment": segment, "segment": lambda p, a, b: segment(p, a, b, closed=True),
     "convex": convex, "opposite": opposite, "internal_bisector": internal_bisector,
+    "scalene": scalene, "ray": ray, "inside_triangle": inside_triangle,
+    "inside_quadrilateral": inside_quadrilateral,
+    "angle_60": lambda a, b, c: interior_angle(a, b, c, 60),
+    "angle_15": lambda a, b, c: interior_angle(a, b, c, 15),
+    "equal_interior_angles": equal_interior_angles,
+    "nearer_circle_hit": nearer_circle_hit,
+    "noncollinear": lambda a, b, c: abs(side(a, b, c)) > TOL,
+    "nonparallel": lambda a, b, c, d: abs(cross(direction(b - a), direction(d - c))) > TOL,
+    "inside_circumcircle": lambda p, a, b, c: circumcircle_offset(p, a, b, c) < -TOL,
+    "outside_circumcircle": lambda p, a, b, c: circumcircle_offset(p, a, b, c) > TOL,
+    "off_circumcircle": lambda p, a, b, c: abs(circumcircle_offset(p, a, b, c)) > TOL,
 }
 
 
@@ -95,9 +159,24 @@ def normalized_points(figure):
     return {k: (v - a) / scale for k, v in points.items()}
 
 
-def placement_reviews():
-    rows = json.loads(REGISTER.read_text())["usamo"]
-    return {r["id"]: r for r in rows if "placement_review" in r}
+def placement_reviews(*cohorts):
+    register = json.loads(REGISTER.read_text(encoding="utf-8"))
+    cohorts = cohorts or ("usamo",)
+    reviews = {}
+    if "usamo" in cohorts:
+        reviews.update((r["id"], r) for r in register["usamo"] if "placement_review" in r)
+    if "latvian" in cohorts:
+        from bench.scanner_holdout import draft_targets
+
+        targets = draft_targets(register)["latvian"]
+        for row in register["latvian"]:
+            checks = row.get("source_domain_review", {}).get("checks")
+            if not checks:
+                continue
+            for ident, draft in targets[row["id"]].items():
+                reviews[ident] = {"id": ident, "revised_draft": draft, "placement_review": {
+                    "draft_sha256": hashlib.sha256(draft.encode()).hexdigest(), "checks": checks}}
+    return reviews
 
 
 def check_drawing(row, result):
@@ -119,12 +198,12 @@ def check_drawing(row, result):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Pārbaudīt USAMO avota novietojumus skenera saglabātajā sākuma figūrā.")
+    parser = argparse.ArgumentParser(description="Pārbaudīt avota novietojumus skenera saglabātajā sākuma figūrā.")
     parser.add_argument("report", type=Path, help="Viena skenera atbilde vai krājuma mērījuma JSON.")
     parser.add_argument("id", help="Uzdevuma identifikators ievadu pārbaudes reģistrā.")
     args = parser.parse_args()
     try:
-        row = placement_reviews().get(args.id)
+        row = placement_reviews("latvian", "usamo").get(args.id)
         if row is None:
             raise ValueError("Šim identifikatoram nav sagatavota novietojumu pārbaude.")
         report = json.loads(args.report.read_text())
