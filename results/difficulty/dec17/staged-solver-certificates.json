@@ -1,0 +1,217 @@
+{
+  "study_sha256": "a0614df04ac41c2c69b5402adf357951d7fe6ce00dcc0faafb2b3a06cffea041",
+  "source_sha256": {
+    "bench/difficulty_staged_certificates.py": "053325d5224cd2d87228db8652e2753cc52942893d7bf83c24554d2008cfdc1f",
+    "bench/scanner_certificate.py": "fb307dc0e7457cda6ea522f5c9f19c9a332a357530070e712c474039d88786f6",
+    "bench/latvia/exact_coordinates.py": "3d32fc885c27049d6cf787f0bc65b7545192afe4e7f4a3e663d25eeefd96a795"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "input": "a b = segment a b; c = free c; d = on_pline d c a b, eqdistance d a b c; e = on_line e a c, on_bline e a c; f = on_line f b c, on_bline f b c; g = on_line g c d, on_bline g c d ? simtrir c e f g f e",
+      "certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    },
+    {
+      "row": 3,
+      "input": "a b = segment a b; c = on_tline c a a b, on_circle c a b; d = on_pline d c a b, on_pline d a b c; e = on_line e a b, on_bline e a b ? eqangle a c b d c e a e",
+      "certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    },
+    {
+      "row": 4,
+      "input": "a b = segment a b; c = free c; d = free d; e = on_line e b d, on_bline e b d; f = on_line f a b, on_bline f a b; g = on_line g a d, on_bline g a d; h = on_line h f g, on_bline h f g; i = on_line i d g, on_bline i d g; j = on_line j a c, on_bline j a c ? eqratio a g c e d i h j",
+      "certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "eqratio a g c e d i h j",
+        "steps": [
+          "a = (0, 0)   [segment]",
+          "b = (1, 0)   [segment]",
+          "c = (t1, t2)   [free]",
+          "d = (t3, t4)   [free]",
+          "e = ((t3 + 1)/2, t4/2)   [on_line b d, on_bline b d]",
+          "f = (1/2, 0)   [on_line a b, on_bline a b]",
+          "g = (t3/2, t4/2)   [on_line a d, on_bline a d]",
+          "h = ((t3 + 1)/4, t4/4)   [on_line f g, on_bline f g]",
+          "i = (3*t3/4, 3*t4/4)   [on_line d g, on_bline d g]",
+          "j = (t1/2, t2/2)   [on_line a c, on_bline a c]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The two lines defining e must meet at a unique point.",
+          "The two lines defining f must meet at a unique point.",
+          "The two lines defining g must meet at a unique point.",
+          "The two lines defining h must meet at a unique point.",
+          "The two lines defining i must meet at a unique point.",
+          "The two lines defining j must meet at a unique point.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Difference of the cross-products of squared segment lengths",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "input": "a b = segment a b; c = on_circle c b a, on_bline c a b; d = on_pline d c a b, on_circle d b c ? simtri a b c c b d",
+      "certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    },
+    {
+      "row": 14,
+      "input": "a b = segment a b; c = on_tline c b a b, on_circle c b a; d = on_pline d c a b, on_pline d a b c; e = free e; f = on_bline f c d ? contrir a c f b d f",
+      "certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    },
+    {
+      "row": 15,
+      "input": "a b = segment a b; c = free c; d = on_line d a c, on_bline d a c; e = on_line e a b, on_bline e a b; f = on_line f b d, on_bline f b d ? eqratio a b a e c d e f",
+      "certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "eqratio a b a e c d e f",
+        "steps": [
+          "a = (0, 0)   [segment]",
+          "b = (1, 0)   [segment]",
+          "c = (t1, t2)   [free]",
+          "d = (t1/2, t2/2)   [on_line a c, on_bline a c]",
+          "e = (1/2, 0)   [on_line a b, on_bline a b]",
+          "f = ((t1 + 2)/4, t2/4)   [on_line b d, on_bline b d]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The two lines defining d must meet at a unique point.",
+          "The two lines defining e must meet at a unique point.",
+          "The two lines defining f must meet at a unique point.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Difference of the cross-products of squared segment lengths",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "input": "a b = segment a b; c = free c; d = free d; e = on_bline e a d, on_line e a d; f = on_line f b d, on_bline f b d; g = on_circle g b a ? eqratio a d b g d e e f",
+      "certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "eqratio a d b g d e e f",
+        "steps": [
+          "a = (0, 0)   [segment]",
+          "b = (1, 0)   [segment]",
+          "c = (t1, t2)   [free]",
+          "d = (t3, t4)   [free]",
+          "e = (t3/2, t4/2)   [on_bline a d, on_line a d]",
+          "f = ((t3 + 1)/2, t4/2)   [on_line b d, on_bline b d]",
+          "g = (2*t5**2/(t5**2 + 1), -2*t5/(t5**2 + 1))   [on_circle b a]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.",
+          "The two lines defining e must meet at a unique point.",
+          "The two lines defining f must meet at a unique point.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Difference of the cross-products of squared segment lengths",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "input": "a b = segment a b; c = on_tline c a a b, on_circle c a b; d = on_bline d b c, on_bline d a c; e = on_circle e a d, on_tline e a a d; f = on_tline f e b e, on_circle f c a ? perp c f d e",
+      "certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    },
+    {
+      "row": 27,
+      "input": "a b = segment a b; c = on_circle c b a, on_bline c a b; d = on_tline d a b c, on_line d b c; e = free e; f = on_line f b e, on_bline f b e ? eqratio b e c e e f d f",
+      "certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    },
+    {
+      "row": 28,
+      "input": "a b = segment a b; c = free c; d = on_pline d c a b, on_pline d a b c; e = on_line e b d, on_bline e b d; f = on_line f a d, on_bline f a d; g = on_line g a e, on_line g b f; h = on_line h e f, on_bline h e f ? simtri c d g e h g",
+      "certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    },
+    {
+      "row": 29,
+      "input": "a b = segment a b; c = free c; d = on_line d a c, on_bline d a c; e = on_line e a b, on_bline e a b; f = on_line f b c, on_bline f b c; g = on_line g b e, on_bline g b e ? eqratio b g d f f g c e",
+      "certificate": {
+        "status": "verified",
+        "method": "Exact coordinates",
+        "goal": "eqratio b g d f f g c e",
+        "steps": [
+          "a = (0, 0)   [segment]",
+          "b = (1, 0)   [segment]",
+          "c = (t1, t2)   [free]",
+          "d = (t1/2, t2/2)   [on_line a c, on_bline a c]",
+          "e = (1/2, 0)   [on_line a b, on_bline a b]",
+          "f = ((t1 + 1)/2, t2/2)   [on_line b c, on_bline b c]",
+          "g = (3/4, 0)   [on_line b e, on_bline b e]"
+        ],
+        "assumptions": [
+          "The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).",
+          "The two lines defining d must meet at a unique point.",
+          "The two lines defining e must meet at a unique point.",
+          "The two lines defining f must meet at a unique point.",
+          "The two lines defining g must meet at a unique point.",
+          "Use nondegenerate figures with distinct named points and defined lines."
+        ],
+        "criterion": "Difference of the cross-products of squared segment lengths",
+        "residuals": [
+          "0"
+        ],
+        "parameters": [
+          "t1",
+          "t2"
+        ]
+      }
+    },
+    {
+      "row": 33,
+      "input": "a b = segment a b; c = on_dia c a b; d = on_line d a b, on_bline d a b; e = on_bline e a d, on_bline e c d ? simtri b c d d c e",
+      "certificate": {
+        "status": "outside_scope",
+        "reason": "This construction or goal is outside the coordinate checker."
+      }
+    }
+  ]
+}

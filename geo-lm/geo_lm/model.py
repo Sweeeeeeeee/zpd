@@ -48,12 +48,17 @@ class CausalSelfAttention(nn.Module):
             mask = torch.tril(torch.ones(n, n, dtype=torch.bool)).view(1, 1, n, n)
             self.register_buffer("mask", mask, persistent=False)
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+    def _project(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         B, T, C = x.shape
         q, k, v = self.qkv(x).split(C, dim=2)
         q = q.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
         k = k.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
         v = v.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
+        return q, k, v
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        B, T, C = x.shape
+        q, k, v = self._project(x)
         p = self.attn_dropout if self.training else 0.0
         if self.use_sdpa:
             y = F.scaled_dot_product_attention(q, k, v, dropout_p=p, is_causal=True)
@@ -64,6 +69,16 @@ class CausalSelfAttention(nn.Module):
             y = att @ v
         y = y.transpose(1, 2).contiguous().view(B, T, C)
         return self.resid_drop(self.proj(y))
+
+    def forward_cached(self, x, cache):
+        """Build a causal prefix on the first step, then query one new position."""
+        q, k, v = self._project(x)
+        if cache is not None:
+            k = torch.cat((cache[0], k), dim=-2)
+            v = torch.cat((cache[1], v), dim=-2)
+        attended = F.scaled_dot_product_attention(q, k, v, is_causal=cache is None)
+        y = attended.transpose(1, 2).reshape(x.shape)
+        return self.proj(y), (k, v)
 
 
 class MLP(nn.Module):
@@ -98,6 +113,11 @@ class Block(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         x = x + self.attn(self.ln1(x))
         return x + self.mlp(self.ln2(x))
+
+    def forward_cached(self, x, cache):
+        update, kv = self.attn.forward_cached(self.ln1(x), cache)
+        x = x + update
+        return x + self.mlp(self.ln2(x)), kv
 
 
 @dataclass
@@ -178,6 +198,16 @@ class GeoTransformer(nn.Module):
         n = self.cfg.context_length
         return idx if idx.size(1) <= n else idx[:, -n:]
 
+    def _cached_logits(self, tokens, cache):
+        start = 0 if cache is None else cache[0][0].size(-2)
+        positions = torch.arange(start, start + tokens.size(1), device=tokens.device)
+        x = self.tok_emb(tokens) + self.pos_emb(positions)
+        updated = []
+        for i, block in enumerate(self.blocks):
+            x, kv = block.forward_cached(x, None if cache is None else cache[i])
+            updated.append(kv)
+        return self.lm_head(self.ln_f(x[:, -1:, :])), updated
+
     @torch.no_grad()
     def generate(
         self,
@@ -230,6 +260,7 @@ class GeoTransformer(nn.Module):
         max_new_tokens: int,
         eos_id: int,
         length_penalty: float = 1.0,
+        use_cache: bool = False,
     ) -> list[Hypothesis]:
         """Deterministic beam search for one prompt. Returns up to beam_size hypotheses,
         best first, ranked by logprob / length**length_penalty. Use this to get
@@ -243,16 +274,24 @@ class GeoTransformer(nn.Module):
         try:
             dev = self.device
             P = len(prompt)
+            # Sliding a window resets learned absolute positions. Keep the
+            # original path if the requested search can cross that boundary.
+            cached = (use_cache and P + max_new_tokens - 1 <= self.cfg.context_length
+                      and hasattr(F, "scaled_dot_product_attention"))
+            cache = None
             seqs = torch.tensor([prompt], dtype=torch.long, device=dev)  # (k, T)
             scores = torch.zeros(1, device=dev)
             done: list[tuple[list[int], float]] = []
             for _ in range(max_new_tokens):
-                logits, _ = self(self._crop(seqs), last_only=True)
+                if cached:
+                    logits, cache = self._cached_logits(seqs if cache is None else seqs[:, -1:], cache)
+                else:
+                    logits, _ = self(self._crop(seqs), last_only=True)
                 logp = F.log_softmax(logits[:, -1, :].float(), dim=-1)
                 V = logp.size(-1)
                 total = (scores[:, None] + logp).view(-1)
                 top_s, top_i = total.topk(min(2 * beam_size, total.numel()))
-                new_seqs, new_scores = [], []
+                new_seqs, new_scores, parents = [], [], []
                 for s, flat in zip(top_s.tolist(), top_i.tolist()):
                     b, tok = divmod(flat, V)
                     if tok == eos_id:
@@ -260,6 +299,7 @@ class GeoTransformer(nn.Module):
                     else:
                         new_seqs.append(torch.cat([seqs[b], seqs.new_tensor([tok])]))
                         new_scores.append(s)
+                        parents.append(b)
                         if len(new_seqs) == beam_size:
                             break
                 if len(done) >= beam_size or not new_seqs:
@@ -267,6 +307,9 @@ class GeoTransformer(nn.Module):
                     break
                 seqs = torch.stack(new_seqs)
                 scores = torch.tensor(new_scores, device=dev)
+                if cache is not None:
+                    parent_ids = torch.tensor(parents, device=dev)
+                    cache = [(k.index_select(0, parent_ids), v.index_select(0, parent_ids)) for k, v in cache]
 
             def norm(lp: float, n: int) -> float:
                 return lp / (max(n, 1) ** length_penalty)

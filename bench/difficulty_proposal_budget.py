@@ -3,6 +3,7 @@
 import argparse
 import gzip
 from hashlib import sha256
+from itertools import zip_longest
 import json
 from pathlib import Path
 
@@ -40,6 +41,22 @@ def agree_at_one(left, right):
 def outcomes(left_rank, right_rank):
     return (bool(left_rank), bool(right_rank), 0 < left_rank <= 2 or 0 < right_rank <= 2,
             bool(left_rank or right_rank))
+
+
+def backfill(first, second, limit=4):
+    """Interleave the saved ranks and retain up to four distinct finished strings."""
+    if limit <= 0:
+        return []
+    seen = set()
+    result = []
+    for pair in zip_longest(first, second):
+        for item in pair:
+            if item is not None and item["finished"] is True and item["text"] not in seen:
+                seen.add(item["text"])
+                result.append(item)
+                if len(result) == limit:
+                    return result
+    return result
 
 
 def usable_one_point(candidates):

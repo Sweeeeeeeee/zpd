@@ -178,6 +178,16 @@ def test_beam_search(model, tok):
     assert one.tokens == g          # beam size 1 == greedy
 
 
+def test_cached_beam_preserves_ranked_candidates_and_context_fallback(model, tok):
+    prompt = tok.encode_prompt(PROBLEMS[0])
+    for limit in (8, model.cfg.context_length):
+        opts = dict(beam_size=4, max_new_tokens=limit, eos_id=tok.eos_id)
+        reference = model.beam_search(prompt, **opts)
+        cached = model.beam_search(prompt, **opts, use_cache=True)
+        assert [(h.tokens, h.finished) for h in cached] == [(h.tokens, h.finished) for h in reference]
+        assert [h.logprob for h in cached] == pytest.approx([h.logprob for h in reference], abs=1e-4)
+
+
 def test_save_load(model, tok, tmp_path):
     opt = torch.optim.AdamW(model.parameters())
     save_checkpoint(tmp_path / "c.pt", model, tok, opt, step=7, extra={"note": "x"})

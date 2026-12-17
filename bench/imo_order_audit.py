@@ -80,7 +80,8 @@ def parse(html, scope):
 
 def fetch(year, scope):
     url = f"{HOST}/results/{scope}/year/{year}/"
-    raw = subprocess.check_output(["curl", "--fail", "--silent", "--show-error", "--max-time", "25", url])
+    raw = subprocess.check_output(["curl", "--fail", "--silent", "--show-error", "--compressed",
+                                   "--retry", "2", "--retry-max-time", "180", "--max-time", "60", url])
     return url, hashlib.sha256(raw).hexdigest(), parse(raw.decode(), scope)
 
 

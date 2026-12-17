@@ -67,6 +67,26 @@ def construction_chart(holdout, output):
     plt.close(fig)
 
 
+def persistent_miss_chart(windows, output):
+    coverage = windows["coverage_across_checkpoints"]
+    counts = [coverage[key]["always_missed"] for key in POINT_BINS]
+    sizes = [coverage[key]["rows"] for key in POINT_BINS]
+    rates = np.asarray(counts) / sizes
+    fig, axis = plt.subplots(figsize=(6.55, 2.45), layout="constrained")
+    labels = ("1 point", "2 points", "3+ points")
+    bars = axis.barh(labels, rates, color=NAVY, height=0.56)
+    axis.bar_label(bars, labels=[f"{rate:.1%}  ({count:,}/{size:,})"
+                                for rate, count, size in zip(rates, counts, sizes, strict=True)], padding=6)
+    axis.set_xlim(0, 0.63)
+    axis.set_xticks(np.arange(0, 0.61, 0.1))
+    axis.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    axis.set_xlabel(f"References missed by all {windows['completed_evaluations']} checkpoints")
+    axis.invert_yaxis()
+    axis.grid(axis="x", color="#E3E8EE")
+    fig.savefig(output, metadata={"Title": "Persistent misses by reference point count"})
+    plt.close(fig)
+
+
 def scores_chart(cohorts, output):
     imo = [group for group in cohorts if group["cohort"] == "IMO"]
     nnv = [group for group in cohorts if group["cohort"] == "NNV"]
@@ -181,6 +201,12 @@ def build(analysis, output, proposal_budget=PROPOSAL_BUDGET):
     construction_chart(holdout, output / "construction-difficulty.pdf")
     scores_chart(data["scores"]["cohorts"], output / "human-difficulty.pdf")
     midpoint_chart(output / "midpoint-example.pdf")
+    batch = analysis.parent.parent / "dec17" / "windows-batch.json"
+    if batch.is_file():
+        windows_batch = json.loads(batch.read_text(encoding="utf-8"))
+        if windows_batch["split"]["sha256"]["test"] != data["split"]["sha256"]["test"]:
+            raise ValueError("Windows batch and paper analysis use different test splits")
+        persistent_miss_chart(windows_batch, output / "windows-persistent-misses.pdf")
 
     def rates(model, keys):
         counts = []

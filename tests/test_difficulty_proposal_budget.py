@@ -1,6 +1,6 @@
 import unittest
 
-from bench.difficulty_proposal_budget import agree_at_one, counts, first_hit, outcomes, scanner_candidates
+from bench.difficulty_proposal_budget import agree_at_one, backfill, counts, first_hit, outcomes, scanner_candidates
 
 
 def candidate(text, finished=True):
@@ -18,6 +18,12 @@ class ProposalBudgetTest(unittest.TestCase):
         self.assertEqual(outcomes(3, 0), (True, False, False, True))
         self.assertEqual(outcomes(0, 2), (False, True, True, True))
         self.assertEqual(outcomes(0, 0), (False, False, False, False))
+
+    def test_backfill_walks_both_beams_and_skips_duplicate_or_unfinished_items(self):
+        left = [candidate("a"), candidate("c", False), candidate("d")]
+        right = [candidate("a"), candidate("b"), candidate("e"), candidate("f")]
+        self.assertEqual([item["text"] for item in backfill(left, right)], ["a", "b", "d", "e"])
+        self.assertEqual(backfill(left, right, limit=0), [])
 
     def test_agreement_requires_two_finished_first_candidates(self):
         first = {"candidates": [candidate("same")]}

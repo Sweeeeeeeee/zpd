@@ -114,6 +114,20 @@ def aux_to_clauses(aux_text: str, to_problem: dict[str, str]) -> tuple[str, ...]
     return tuple(clauses)
 
 
+def first_translatable_opening(candidates, to_problem: dict[str, str]) -> str | None:
+    """Choose the first completed candidate's usable one-point opening in rank order."""
+    for candidate in candidates:
+        if not candidate["finished"]:
+            continue
+        prefix = candidate["text"].partition(";")[0].strip()
+        try:
+            aux_to_clauses(prefix, to_problem)
+        except UntranslatableAux:
+            continue
+        return prefix
+    return None
+
+
 def _locus(name: str, args: list[str], x: str) -> str:
     """One predicate on the new point x -> a JGEX construction placing x on a locus."""
     if x not in args:

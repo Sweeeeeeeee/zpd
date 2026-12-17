@@ -1,0 +1,62 @@
+{
+  "input": "a b = segment a b; m = midpoint m a b ? cong a m m b",
+  "budget": {
+    "time_s": 18,
+    "memory_mb": 1024,
+    "cpu_s": 24,
+    "load_s": 15
+  },
+  "result": {
+    "transcript": true,
+    "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- M(-0.3221, -0.7137)\n\n## Assumptions:\n\n[C0] : M is the midpoint of AB\n\n\n# Goals\n\nAM = BM : Proved [2]\n\n\n# Proof:\n\n000. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:AM = 2/1 [0]\n001. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:BM = 2/1 [1]\n002. | AB:AM = 2/1 [0], AB:BM = 2/1 [1] =(AR Deduction)> AM = BM [2]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Ratio Chasing to prove AM = BM:\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AM = BM\n\nEnd of proof.",
+    "aux": [],
+    "verification": {
+      "status": "verified",
+      "steps": [
+        {
+          "step": 0,
+          "rule": "r51",
+          "premise": "C0",
+          "conclusion": "AB:AM = 2/1"
+        },
+        {
+          "step": 1,
+          "rule": "r51",
+          "premise": "C0",
+          "conclusion": "AB:BM = 2/1"
+        },
+        {
+          "step": 2,
+          "rule": "AR:ratio",
+          "premises": [
+            "0",
+            "1"
+          ],
+          "conclusion": "AM = BM"
+        }
+      ],
+      "goal_reference": "[2]"
+    },
+    "reason": null,
+    "deduction_starts": 1,
+    "original_figure": [
+      [
+        "a",
+        0.2739233746429086,
+        -0.4604265724722594
+      ],
+      [
+        "b",
+        -0.9180529521276106,
+        -0.9669447289429418
+      ],
+      [
+        "m",
+        -0.322064788742351,
+        -0.7136856507076006
+      ]
+    ],
+    "wall_time_s": 2.13,
+    "peak_memory_mb": 187.4
+  }
+}

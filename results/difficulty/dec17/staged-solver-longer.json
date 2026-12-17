@@ -1,0 +1,2997 @@
+{
+  "inputs_sha256": "c4558961c2c33e5c703a5203d61c29aa0569568d5ae53d3fdc3086ee776cf9b3",
+  "prediction_sha256": {
+    "gelu-beam4": "21310f53a3afdb7ca5f98adf0d97b38ca4a6499aeb706906609c9a2cbca18815",
+    "gelu-staged": "0b346608479533880bfd86e7117418a8567cfb4e2f30ad7cfd46d457916a8404",
+    "swiglu-beam4": "01e596e3f7604506ff8c468901a513f4a66bd4e8e2fc13c2572f6262d41b4744",
+    "swiglu-staged": "31eeab6afed3a4d695d01f3b22b41de3f8bb4d2b323e8d9ff46319cc30e7a98a"
+  },
+  "budget": {
+    "time_s": 42,
+    "memory_mb": 1024,
+    "cpu_s": 48,
+    "load_s": 15
+  },
+  "config": {
+    "_comment": "Domain 'full' in the easy setting: DDAR, then at most one auxiliary point from the heuristics, 60 s and 2 GB.",
+    "tools": {
+      "ddar": {
+        "enabled": true,
+        "options": {
+          "config": {
+            "name": "full",
+            "engine": "python",
+            "enabled_rules": [
+              "r03",
+              "r04",
+              "r06",
+              "r07",
+              "r11",
+              "r12",
+              "r13",
+              "r14",
+              "r15",
+              "r16",
+              "r17",
+              "r18",
+              "r19",
+              "r20",
+              "r21",
+              "r24",
+              "r25",
+              "r26",
+              "r27",
+              "r28",
+              "r34",
+              "r35",
+              "r36",
+              "r37",
+              "r41",
+              "r42",
+              "r43",
+              "r44",
+              "r46",
+              "r49",
+              "r50",
+              "r51",
+              "r52",
+              "r53",
+              "r54",
+              "r55",
+              "r56",
+              "r58",
+              "r59",
+              "r60",
+              "r61",
+              "r62",
+              "r63",
+              "r64",
+              "r65",
+              "r66",
+              "r67",
+              "r68",
+              "r69",
+              "r70",
+              "r71",
+              "r72",
+              "r73",
+              "r74",
+              "r77",
+              "r78",
+              "r79",
+              "r80",
+              "r81",
+              "r82",
+              "r83",
+              "r84",
+              "r85",
+              "r86",
+              "r87",
+              "r88",
+              "r89",
+              "r90",
+              "r91",
+              "r92"
+            ],
+            "ar": true
+          },
+          "seed": 0,
+          "initial_slice_s": 16,
+          "candidate_slice_s": 6
+        }
+      }
+    },
+    "proposer_order": [],
+    "search": {
+      "max_depth": 1,
+      "branching": 4,
+      "max_frontier": 8,
+      "max_ddar_calls": 5,
+      "time_limit": 0
+    },
+    "budget": {
+      "time_s": 60,
+      "memory_mb": 2048,
+      "cpu_s": 0
+    },
+    "strict_tools": true
+  },
+  "original_validation_exclusions": [
+    {
+      "row": 0,
+      "reason": "Unsupported starting declaration"
+    },
+    {
+      "row": 2,
+      "reason": "no construction for 'eqangle a c c d c d b c'"
+    },
+    {
+      "row": 5,
+      "reason": "Unsupported starting declaration"
+    },
+    {
+      "row": 6,
+      "reason": "no construction for 'eqangle a b b c b c a c'"
+    },
+    {
+      "row": 7,
+      "reason": "no construction for 'eqangle a b b e b e b d'"
+    },
+    {
+      "row": 8,
+      "reason": "no construction for 'eqangle a b b c b c a c'"
+    },
+    {
+      "row": 9,
+      "reason": "no construction for 'eqangle a b b f b f b e'"
+    },
+    {
+      "row": 10,
+      "reason": "Unsupported starting declaration"
+    },
+    {
+      "row": 11,
+      "reason": "no construction for 'eqangle a e e f e g a e'"
+    },
+    {
+      "row": 13,
+      "reason": "no construction for 'eqangle a c c d c d b c'"
+    },
+    {
+      "row": 16,
+      "reason": "no construction for 'eqangle a b a e a e a d'"
+    },
+    {
+      "row": 17,
+      "reason": "Unsupported starting declaration"
+    },
+    {
+      "row": 18,
+      "reason": "Unsupported starting declaration"
+    },
+    {
+      "row": 19,
+      "reason": "no construction for 'eqangle a c c d c d b c'"
+    },
+    {
+      "row": 20,
+      "reason": "unknown point 1/2 in 'rconst a b a c 1/2'"
+    },
+    {
+      "row": 21,
+      "reason": "Unsupported starting declaration"
+    },
+    {
+      "row": 23,
+      "reason": "no construction for 'eqangle a c c d c d b c'"
+    },
+    {
+      "row": 25,
+      "reason": "no construction for 'eqangle b c b e b e b d'"
+    },
+    {
+      "row": 26,
+      "reason": "no construction for 'eqangle a c b c c d a c'"
+    },
+    {
+      "row": 30,
+      "reason": "no construction for 'eqangle a b a d a d a c'"
+    },
+    {
+      "row": 31,
+      "reason": "no construction for 'eqangle a c a f a f a d'"
+    },
+    {
+      "row": 32,
+      "reason": "no construction for 'eqangle a b a d a d a c'"
+    },
+    {
+      "row": 34,
+      "reason": "no construction for 'eqangle a c a d c d a c'"
+    },
+    {
+      "row": 35,
+      "reason": "Unsupported starting declaration"
+    }
+  ],
+  "source_sha256": {
+    "bench/difficulty_staged_solver.py": "e285bb308d1945fcb5431acfaeda0727afdc7564e6ced8042ae4d33cea572769",
+    "bench/difficulty_scanner_mix.py": "0541666898824421c5cb65ee67f9a1fa2262b4df08d535bb844e026999dd6221",
+    "bench/scanner_replay.py": "21fc3d798f3e73e370a671d57eae2e6f6a632497d111d62f525f660ebd54b2d5",
+    "bench/scanner_certificate.py": "fb307dc0e7457cda6ea522f5c9f19c9a332a357530070e712c474039d88786f6",
+    "pipeline/translate.py": "97fa472142e28ebde24c0a5324f866da20f3f3f88cc9664cab2764e44a1b987e",
+    "pipeline/solve.py": "b959ed35ba2e1ecb104fcfb66d590ad0c8f61416ef5a870a73067dece1382ce5",
+    "pipeline/search.py": "a96ef9a51179207313e7e112dbe968fdefa1be3a23ec7145baa61d9df498d96f"
+  },
+  "rows": [
+    {
+      "row": "positive_control",
+      "problem": "b c = segment b c; m = midpoint m b c; l = on_circle l b c; c1 = reflect c1 c b l; a = on_line a b c1, on_tline a m b l ? cong a b b m",
+      "outcomes": {
+        "gelu-beam4": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.8721, -0.2123)\n- B(0.2739, -0.4604)\n- C(-0.9181, -0.9669)\n- L(0.7753, -1.6546)\n- M(-0.3221, -0.7137)\n- C₁(1.4702, 0.0359)\n\n## Assumptions:\n\n[C0] : BC₁ = BC\n[C1] : A, B, C₁ are collinear\n[C2] : M is the midpoint of BC\n[C3] : AM ⟂ BL\n[C4] : BL ⟂ CC₁\n\n## Numerical checks\n\n[N0] : B, C, C₁ are not collinear\n[N1] : A, B, M are not collinear\n\n\n# Goals\n\nBM = AB : Proved [4]\n\n\n# Proof:\n\n000. | M is the midpoint of BC [C2] =(r56 Properties of midpoint (coll))> B, C, M are collinear [0]\n001. | AM ⟂ BL [C3], BL ⟂ CC₁ [C4] =(AR Deduction)> AM ∥ CC₁ [1]\n002. | A, B, C₁ are collinear [C1], B, C, M are collinear [0], B, C, C₁ are not collinear [N0], AM ∥ CC₁ [1] =(r07 Thales Theorem I)> AB:AC₁ = BM:CM [2]\n003. | A, B, C₁ are collinear [C1], B, C, M are collinear [0], A, B, M are not collinear [N1], AM ∥ CC₁ [1] =(r07 Thales Theorem I)> AC₁:BC₁ = CM:BC [3]\n004. | BC₁ = BC [C0], AB:AC₁ = BM:CM [2], AC₁:BC₁ = CM:BC [3] =(AR Deduction)> BM = AB [4]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Angle Chasing to prove AM ∥ CC₁:\n| Premise AM ⟂ BL gives a linear equation with coefficients {}\n| Premise BL ⟂ CC₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AM ∥ CC₁\n\n\n\n004. | Ratio Chasing to prove BM = AB:\n| Premise BC₁ = BC gives a linear equation with coefficients {}\n| Premise AB:AC₁ = BM:CM gives a linear equation with coefficients {}\n| Premise AC₁:BC₁ = CM:BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BM = AB\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "verified",
+            "steps": [
+              {
+                "step": 0,
+                "rule": "r56",
+                "premise": "C2",
+                "conclusion": "B, C, M are collinear"
+              },
+              {
+                "step": 1,
+                "rule": "AR:angle",
+                "premises": [
+                  "C3",
+                  "C4"
+                ],
+                "conclusion": "AM ∥ CC₁"
+              },
+              {
+                "step": 2,
+                "rule": "r07",
+                "premises": [
+                  "C1",
+                  "0",
+                  "N0",
+                  "1"
+                ],
+                "conclusion": "AB:AC₁ = BM:CM"
+              },
+              {
+                "step": 3,
+                "rule": "r07",
+                "premises": [
+                  "C1",
+                  "0",
+                  "N1",
+                  "1"
+                ],
+                "conclusion": "AC₁:BC₁ = CM:BC"
+              },
+              {
+                "step": 4,
+                "rule": "AR:ratio",
+                "premises": [
+                  "C0",
+                  "2",
+                  "3"
+                ],
+                "conclusion": "BM = AB"
+              }
+            ],
+            "goal_reference": "[4]"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.8720580710868655,
+              -0.21227956661922345
+            ],
+            [
+              "b",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "c",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "l",
+              0.7753340533933878,
+              -1.6545603747116826
+            ],
+            [
+              "m",
+              -0.322064788742351,
+              -0.7136856507076006
+            ],
+            [
+              "c1",
+              1.4701927675308506,
+              0.03586743923381919
+            ]
+          ],
+          "wall_time_s": 9.84,
+          "peak_memory_mb": 193.1
+        },
+        "gelu-staged": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.8721, -0.2123)\n- B(0.2739, -0.4604)\n- C(-0.9181, -0.9669)\n- L(0.7753, -1.6546)\n- M(-0.3221, -0.7137)\n- C₁(1.4702, 0.0359)\n\n## Assumptions:\n\n[C0] : BC₁ = BC\n[C1] : A, B, C₁ are collinear\n[C2] : M is the midpoint of BC\n[C3] : AM ⟂ BL\n[C4] : BL ⟂ CC₁\n\n## Numerical checks\n\n[N0] : B, C, C₁ are not collinear\n[N1] : A, B, M are not collinear\n\n\n# Goals\n\nBM = AB : Proved [4]\n\n\n# Proof:\n\n000. | M is the midpoint of BC [C2] =(r56 Properties of midpoint (coll))> B, C, M are collinear [0]\n001. | AM ⟂ BL [C3], BL ⟂ CC₁ [C4] =(AR Deduction)> AM ∥ CC₁ [1]\n002. | A, B, C₁ are collinear [C1], B, C, M are collinear [0], B, C, C₁ are not collinear [N0], AM ∥ CC₁ [1] =(r07 Thales Theorem I)> AB:AC₁ = BM:CM [2]\n003. | A, B, C₁ are collinear [C1], B, C, M are collinear [0], A, B, M are not collinear [N1], AM ∥ CC₁ [1] =(r07 Thales Theorem I)> AC₁:BC₁ = CM:BC [3]\n004. | BC₁ = BC [C0], AB:AC₁ = BM:CM [2], AC₁:BC₁ = CM:BC [3] =(AR Deduction)> BM = AB [4]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Angle Chasing to prove AM ∥ CC₁:\n| Premise AM ⟂ BL gives a linear equation with coefficients {}\n| Premise BL ⟂ CC₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AM ∥ CC₁\n\n\n\n004. | Ratio Chasing to prove BM = AB:\n| Premise BC₁ = BC gives a linear equation with coefficients {}\n| Premise AB:AC₁ = BM:CM gives a linear equation with coefficients {}\n| Premise AC₁:BC₁ = CM:BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BM = AB\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "verified",
+            "steps": [
+              {
+                "step": 0,
+                "rule": "r56",
+                "premise": "C2",
+                "conclusion": "B, C, M are collinear"
+              },
+              {
+                "step": 1,
+                "rule": "AR:angle",
+                "premises": [
+                  "C3",
+                  "C4"
+                ],
+                "conclusion": "AM ∥ CC₁"
+              },
+              {
+                "step": 2,
+                "rule": "r07",
+                "premises": [
+                  "C1",
+                  "0",
+                  "N0",
+                  "1"
+                ],
+                "conclusion": "AB:AC₁ = BM:CM"
+              },
+              {
+                "step": 3,
+                "rule": "r07",
+                "premises": [
+                  "C1",
+                  "0",
+                  "N1",
+                  "1"
+                ],
+                "conclusion": "AC₁:BC₁ = CM:BC"
+              },
+              {
+                "step": 4,
+                "rule": "AR:ratio",
+                "premises": [
+                  "C0",
+                  "2",
+                  "3"
+                ],
+                "conclusion": "BM = AB"
+              }
+            ],
+            "goal_reference": "[4]"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.8720580710868655,
+              -0.21227956661922345
+            ],
+            [
+              "b",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "c",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "l",
+              0.7753340533933878,
+              -1.6545603747116826
+            ],
+            [
+              "m",
+              -0.322064788742351,
+              -0.7136856507076006
+            ],
+            [
+              "c1",
+              1.4701927675308506,
+              0.03586743923381919
+            ]
+          ],
+          "wall_time_s": 10.342,
+          "peak_memory_mb": 193.3
+        },
+        "swiglu-beam4": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.8721, -0.2123)\n- B(0.2739, -0.4604)\n- C(-0.9181, -0.9669)\n- L(0.7753, -1.6546)\n- M(-0.3221, -0.7137)\n- C₁(1.4702, 0.0359)\n\n## Assumptions:\n\n[C0] : BC₁ = BC\n[C1] : A, B, C₁ are collinear\n[C2] : M is the midpoint of BC\n[C3] : AM ⟂ BL\n[C4] : BL ⟂ CC₁\n\n## Numerical checks\n\n[N0] : B, C, C₁ are not collinear\n[N1] : A, B, M are not collinear\n\n\n# Goals\n\nBM = AB : Proved [4]\n\n\n# Proof:\n\n000. | M is the midpoint of BC [C2] =(r56 Properties of midpoint (coll))> B, C, M are collinear [0]\n001. | AM ⟂ BL [C3], BL ⟂ CC₁ [C4] =(AR Deduction)> AM ∥ CC₁ [1]\n002. | A, B, C₁ are collinear [C1], B, C, M are collinear [0], B, C, C₁ are not collinear [N0], AM ∥ CC₁ [1] =(r07 Thales Theorem I)> AB:AC₁ = BM:CM [2]\n003. | A, B, C₁ are collinear [C1], B, C, M are collinear [0], A, B, M are not collinear [N1], AM ∥ CC₁ [1] =(r07 Thales Theorem I)> AC₁:BC₁ = CM:BC [3]\n004. | BC₁ = BC [C0], AB:AC₁ = BM:CM [2], AC₁:BC₁ = CM:BC [3] =(AR Deduction)> BM = AB [4]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Angle Chasing to prove AM ∥ CC₁:\n| Premise AM ⟂ BL gives a linear equation with coefficients {}\n| Premise BL ⟂ CC₁ gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AM ∥ CC₁\n\n\n\n004. | Ratio Chasing to prove BM = AB:\n| Premise BC₁ = BC gives a linear equation with coefficients {}\n| Premise AB:AC₁ = BM:CM gives a linear equation with coefficients {}\n| Premise AC₁:BC₁ = CM:BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives BM = AB\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "verified",
+            "steps": [
+              {
+                "step": 0,
+                "rule": "r56",
+                "premise": "C2",
+                "conclusion": "B, C, M are collinear"
+              },
+              {
+                "step": 1,
+                "rule": "AR:angle",
+                "premises": [
+                  "C3",
+                  "C4"
+                ],
+                "conclusion": "AM ∥ CC₁"
+              },
+              {
+                "step": 2,
+                "rule": "r07",
+                "premises": [
+                  "C1",
+                  "0",
+                  "N0",
+                  "1"
+                ],
+                "conclusion": "AB:AC₁ = BM:CM"
+              },
+              {
+                "step": 3,
+                "rule": "r07",
+                "premises": [
+                  "C1",
+                  "0",
+                  "N1",
+                  "1"
+                ],
+                "conclusion": "AC₁:BC₁ = CM:BC"
+              },
+              {
+                "step": 4,
+                "rule": "AR:ratio",
+                "premises": [
+                  "C0",
+                  "2",
+                  "3"
+                ],
+                "conclusion": "BM = AB"
+              }
+            ],
+            "goal_reference": "[4]"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.8720580710868655,
+              -0.21227956661922345
+            ],
+            [
+              "b",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "c",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "l",
+              0.7753340533933878,
+              -1.6545603747116826
+            ],
+            [
+              "m",
+              -0.322064788742351,
+              -0.7136856507076006
+            ],
+            [
+              "c1",
+              1.4701927675308506,
+              0.03586743923381919
+            ]
+          ],
+          "wall_time_s": 10.244,
+          "peak_memory_mb": 193.2
+        },
+        "swiglu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "no usable proposals",
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.8720580710868655,
+              -0.21227956661922345
+            ],
+            [
+              "b",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "c",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "l",
+              0.7753340533933878,
+              -1.6545603747116826
+            ],
+            [
+              "m",
+              -0.322064788742351,
+              -0.7136856507076006
+            ],
+            [
+              "c1",
+              1.4701927675308506,
+              0.03586743923381919
+            ]
+          ],
+          "wall_time_s": 21.721,
+          "peak_memory_mb": 189.6
+        }
+      },
+      "matching_observed_figures": true,
+      "available_figures": 4,
+      "available_proposals": {
+        "gelu-beam4": 0,
+        "gelu-staged": 0,
+        "swiglu-beam4": 0,
+        "swiglu-staged": 0
+      }
+    },
+    {
+      "row": 1,
+      "problem": "a = free a; b = free b; c = free c; d = on_pline d c a b, eqdistance d a b c; e = on_line e a c, on_bline e a c; f = on_line f b c, on_bline f b c; g = on_line g c d, on_bline g c d ? simtrir c e f g f e",
+      "outcomes": {
+        "gelu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "not solved within depth 1",
+          "deduction_starts": 4,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              -2.088531117906504,
+              -0.32823076863639256
+            ],
+            [
+              "e",
+              0.4502319265217268,
+              0.18254229104159203
+            ],
+            [
+              "f",
+              -0.1457562368635329,
+              -0.07071678719374916
+            ],
+            [
+              "g",
+              -0.7309953197529795,
+              0.2486401929595254
+            ]
+          ],
+          "wall_time_s": 34.347,
+          "peak_memory_mb": 192.2
+        },
+        "swiglu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "no usable proposals",
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              -2.088531117906504,
+              -0.32823076863639256
+            ],
+            [
+              "e",
+              0.4502319265217268,
+              0.18254229104159203
+            ],
+            [
+              "f",
+              -0.1457562368635329,
+              -0.07071678719374916
+            ],
+            [
+              "g",
+              -0.7309953197529795,
+              0.2486401929595254
+            ]
+          ],
+          "wall_time_s": 22.519,
+          "peak_memory_mb": 192.2
+        },
+        "swiglu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "no usable proposals",
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              -2.088531117906504,
+              -0.32823076863639256
+            ],
+            [
+              "e",
+              0.4502319265217268,
+              0.18254229104159203
+            ],
+            [
+              "f",
+              -0.1457562368635329,
+              -0.07071678719374916
+            ],
+            [
+              "g",
+              -0.7309953197529795,
+              0.2486401929595254
+            ]
+          ],
+          "wall_time_s": 20.854,
+          "peak_memory_mb": 192.1
+        },
+        "gelu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 2,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              -2.088531117906504,
+              -0.32823076863639256
+            ],
+            [
+              "e",
+              0.4502319265217268,
+              0.18254229104159203
+            ],
+            [
+              "f",
+              -0.1457562368635329,
+              -0.07071678719374916
+            ],
+            [
+              "g",
+              -0.7309953197529795,
+              0.2486401929595254
+            ]
+          ],
+          "wall_time_s": 43.107,
+          "peak_memory_mb": 203.0
+        }
+      },
+      "matching_observed_figures": true,
+      "available_figures": 4,
+      "available_proposals": {
+        "gelu-beam4": 3,
+        "gelu-staged": 3,
+        "swiglu-beam4": 0,
+        "swiglu-staged": 0
+      }
+    },
+    {
+      "row": 3,
+      "problem": "a = free a; b = free b; c = on_tline c a a b, on_circle c a b; d = on_pline d c a b, on_pline d a b c; e = on_line e a b, on_bline e a b ? eqangle a c b d c e a e",
+      "outcomes": {
+        "swiglu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 4,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.7804415311135909,
+              -1.6524028992427784
+            ],
+            [
+              "d",
+              1.97241785788411,
+              -1.145884742772096
+            ],
+            [
+              "e",
+              -0.322064788742351,
+              -0.7136856507076007
+            ]
+          ],
+          "wall_time_s": 43.01,
+          "peak_memory_mb": 202.8
+        },
+        "swiglu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 3,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.7804415311135909,
+              -1.6524028992427784
+            ],
+            [
+              "d",
+              1.97241785788411,
+              -1.145884742772096
+            ],
+            [
+              "e",
+              -0.322064788742351,
+              -0.7136856507076007
+            ]
+          ],
+          "wall_time_s": 43.072,
+          "peak_memory_mb": 203.8
+        },
+        "gelu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 4,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.7804415311135909,
+              -1.6524028992427784
+            ],
+            [
+              "d",
+              1.97241785788411,
+              -1.145884742772096
+            ],
+            [
+              "e",
+              -0.322064788742351,
+              -0.7136856507076007
+            ]
+          ],
+          "wall_time_s": 43.161,
+          "peak_memory_mb": 202.8
+        },
+        "gelu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 3,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.7804415311135909,
+              -1.6524028992427784
+            ],
+            [
+              "d",
+              1.97241785788411,
+              -1.145884742772096
+            ],
+            [
+              "e",
+              -0.322064788742351,
+              -0.7136856507076007
+            ]
+          ],
+          "wall_time_s": 43.113,
+          "peak_memory_mb": 204.0
+        }
+      },
+      "matching_observed_figures": true,
+      "available_figures": 4,
+      "available_proposals": {
+        "gelu-beam4": 3,
+        "gelu-staged": 4,
+        "swiglu-beam4": 4,
+        "swiglu-staged": 3
+      }
+    },
+    {
+      "row": 4,
+      "problem": "a = free a; b = free b; c = free c; d = free d; e = on_line e b d, on_bline e b d; f = on_line f a b, on_bline f a b; g = on_line g a d, on_bline g a d; h = on_line h f g, on_bline h f g; i = on_line i d g, on_bline i d g; j = on_line j a c, on_bline j a c ? eqratio a g c e d i h j",
+      "outcomes": {
+        "swiglu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.21327155153435973,
+              0.4589931219679968
+            ],
+            [
+              "e",
+              -0.3523907002966254,
+              -0.2539758034874725
+            ],
+            [
+              "f",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "g",
+              0.24359746308863414,
+              -0.0007167252521312895
+            ],
+            [
+              "h",
+              -0.03923366282685839,
+              -0.357201187979866
+            ],
+            [
+              "i",
+              0.22843450731149692,
+              0.22913819835793278
+            ],
+            [
+              "j",
+              0.4502319265217268,
+              0.18254229104159203
+            ]
+          ],
+          "wall_time_s": 43.215,
+          "peak_memory_mb": 191.3
+        },
+        "gelu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.21327155153435973,
+              0.4589931219679968
+            ],
+            [
+              "e",
+              -0.3523907002966254,
+              -0.2539758034874725
+            ],
+            [
+              "f",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "g",
+              0.24359746308863414,
+              -0.0007167252521312895
+            ],
+            [
+              "h",
+              -0.03923366282685839,
+              -0.357201187979866
+            ],
+            [
+              "i",
+              0.22843450731149692,
+              0.22913819835793278
+            ],
+            [
+              "j",
+              0.4502319265217268,
+              0.18254229104159203
+            ]
+          ],
+          "wall_time_s": 43.116,
+          "peak_memory_mb": 191.5
+        },
+        "gelu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.21327155153435973,
+              0.4589931219679968
+            ],
+            [
+              "e",
+              -0.3523907002966254,
+              -0.2539758034874725
+            ],
+            [
+              "f",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "g",
+              0.24359746308863414,
+              -0.0007167252521312895
+            ],
+            [
+              "h",
+              -0.03923366282685839,
+              -0.357201187979866
+            ],
+            [
+              "i",
+              0.22843450731149692,
+              0.22913819835793278
+            ],
+            [
+              "j",
+              0.4502319265217268,
+              0.18254229104159203
+            ]
+          ],
+          "wall_time_s": 43.26,
+          "peak_memory_mb": 191.3
+        },
+        "swiglu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.21327155153435973,
+              0.4589931219679968
+            ],
+            [
+              "e",
+              -0.3523907002966254,
+              -0.2539758034874725
+            ],
+            [
+              "f",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "g",
+              0.24359746308863414,
+              -0.0007167252521312895
+            ],
+            [
+              "h",
+              -0.03923366282685839,
+              -0.357201187979866
+            ],
+            [
+              "i",
+              0.22843450731149692,
+              0.22913819835793278
+            ],
+            [
+              "j",
+              0.4502319265217268,
+              0.18254229104159203
+            ]
+          ],
+          "wall_time_s": 43.056,
+          "peak_memory_mb": 191.4
+        }
+      },
+      "matching_observed_figures": true,
+      "available_figures": 4,
+      "available_proposals": {
+        "gelu-beam4": 4,
+        "gelu-staged": 4,
+        "swiglu-beam4": 4,
+        "swiglu-staged": 4
+      }
+    },
+    {
+      "row": 12,
+      "problem": "a = free a; b = free b; c = on_circle c b a, on_bline c a b; d = on_pline d c a b, on_circle d b c ? simtri a b c c b d",
+      "outcomes": {
+        "gelu-beam4": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.1166, -1.7460)\n- D(-1.0754, -2.2525)\n\n## Assumptions:\n\n[C0] : AB = BC\n[C1] : ∠(AB,AC) = ∠(BC,AB)\n[C2] : BC = BD\n[C3] : AB ∥ CD\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ C\n[N2] : B ≠ C\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : A, B, C are not collinear\n[N6] : B, C, D are not collinear\n[N7] : ▲ABC has the same orientation as ▲BDC\n\n\n# Goals\n\n▲ABC ≅ ▲CBD : Proved [4]\n\n\n# Proof:\n\n000. | AB = BC [C0], A, B, C are not collinear [N5] =(r13 Isosceles triangle equal angles)> ∠(AB,AC) = ∠(AC,BC) [0]\n001. | BC = BD [C2], B, C, D are not collinear [N6] =(r13 Isosceles triangle equal angles)> ∠(BC,CD) = ∠(CD,BD) [1]\n002. | ∠(AB,AC) = ∠(AC,BC) [0], ∠(AB,AC) = ∠(BC,AB) [C1], ∠(BC,CD) = ∠(CD,BD) [1], AB ∥ CD [C3] =(AR Deduction)> ∠(AB,BC) = ∠(BC,BD) [2]\n003. | ∠(AB,AC) = ∠(AC,BC) [0], ∠(AB,AC) = ∠(BC,AB) [C1], ∠(BC,CD) = ∠(CD,BD) [1], AB ∥ CD [C3] =(AR Deduction)> ∠(AC,BC) = ∠(CD,BD) [3]\n004. | A ≠ B [N0], A ≠ C [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], ∠(AB,BC) = ∠(BC,BD) [2], ∠(AC,BC) = ∠(CD,BD) [3], B, C, D are not collinear [N6], ▲ABC has the same orientation as ▲BDC [N7] =(r34 AA Similarity of triangles (Direct))> ▲ABC ≅ ▲CBD [4]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove ∠(AB,BC) = ∠(BC,BD):\n| Premise ∠(AB,AC) = ∠(AC,BC) gives a linear equation with coefficients {}\n| Premise ∠(AB,AC) = ∠(BC,AB) gives a linear equation with coefficients {}\n| Premise ∠(BC,CD) = ∠(CD,BD) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BC) = ∠(BC,BD)\n\n\n\n003. | Angle Chasing to prove ∠(AC,BC) = ∠(CD,BD):\n| Premise ∠(AB,AC) = ∠(AC,BC) gives a linear equation with coefficients {}\n| Premise ∠(AB,AC) = ∠(BC,AB) gives a linear equation with coefficients {}\n| Premise ∠(BC,CD) = ∠(CD,BD) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,BC) = ∠(CD,BD)\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.11659280223932111,
+              -1.7459674304005315
+            ],
+            [
+              "d",
+              -1.0753835245312033,
+              -2.252485586871216
+            ]
+          ],
+          "wall_time_s": 3.436,
+          "peak_memory_mb": 191.9
+        },
+        "gelu-staged": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.1166, -1.7460)\n- D(-1.0754, -2.2525)\n\n## Assumptions:\n\n[C0] : AB = BC\n[C1] : ∠(AB,AC) = ∠(BC,AB)\n[C2] : BC = BD\n[C3] : AB ∥ CD\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ C\n[N2] : B ≠ C\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : A, B, C are not collinear\n[N6] : B, C, D are not collinear\n[N7] : ▲ABC has the same orientation as ▲BDC\n\n\n# Goals\n\n▲ABC ≅ ▲CBD : Proved [4]\n\n\n# Proof:\n\n000. | AB = BC [C0], A, B, C are not collinear [N5] =(r13 Isosceles triangle equal angles)> ∠(AB,AC) = ∠(AC,BC) [0]\n001. | BC = BD [C2], B, C, D are not collinear [N6] =(r13 Isosceles triangle equal angles)> ∠(BC,CD) = ∠(CD,BD) [1]\n002. | ∠(AB,AC) = ∠(AC,BC) [0], ∠(AB,AC) = ∠(BC,AB) [C1], ∠(BC,CD) = ∠(CD,BD) [1], AB ∥ CD [C3] =(AR Deduction)> ∠(AB,BC) = ∠(BC,BD) [2]\n003. | ∠(AB,AC) = ∠(AC,BC) [0], ∠(AB,AC) = ∠(BC,AB) [C1], ∠(BC,CD) = ∠(CD,BD) [1], AB ∥ CD [C3] =(AR Deduction)> ∠(AC,BC) = ∠(CD,BD) [3]\n004. | A ≠ B [N0], A ≠ C [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], ∠(AB,BC) = ∠(BC,BD) [2], ∠(AC,BC) = ∠(CD,BD) [3], B, C, D are not collinear [N6], ▲ABC has the same orientation as ▲BDC [N7] =(r34 AA Similarity of triangles (Direct))> ▲ABC ≅ ▲CBD [4]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove ∠(AB,BC) = ∠(BC,BD):\n| Premise ∠(AB,AC) = ∠(AC,BC) gives a linear equation with coefficients {}\n| Premise ∠(AB,AC) = ∠(BC,AB) gives a linear equation with coefficients {}\n| Premise ∠(BC,CD) = ∠(CD,BD) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BC) = ∠(BC,BD)\n\n\n\n003. | Angle Chasing to prove ∠(AC,BC) = ∠(CD,BD):\n| Premise ∠(AB,AC) = ∠(AC,BC) gives a linear equation with coefficients {}\n| Premise ∠(AB,AC) = ∠(BC,AB) gives a linear equation with coefficients {}\n| Premise ∠(BC,CD) = ∠(CD,BD) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,BC) = ∠(CD,BD)\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.11659280223932111,
+              -1.7459674304005315
+            ],
+            [
+              "d",
+              -1.0753835245312033,
+              -2.252485586871216
+            ]
+          ],
+          "wall_time_s": 3.334,
+          "peak_memory_mb": 192.2
+        },
+        "swiglu-beam4": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.1166, -1.7460)\n- D(-1.0754, -2.2525)\n\n## Assumptions:\n\n[C0] : AB = BC\n[C1] : ∠(AB,AC) = ∠(BC,AB)\n[C2] : BC = BD\n[C3] : AB ∥ CD\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ C\n[N2] : B ≠ C\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : A, B, C are not collinear\n[N6] : B, C, D are not collinear\n[N7] : ▲ABC has the same orientation as ▲BDC\n\n\n# Goals\n\n▲ABC ≅ ▲CBD : Proved [4]\n\n\n# Proof:\n\n000. | AB = BC [C0], A, B, C are not collinear [N5] =(r13 Isosceles triangle equal angles)> ∠(AB,AC) = ∠(AC,BC) [0]\n001. | BC = BD [C2], B, C, D are not collinear [N6] =(r13 Isosceles triangle equal angles)> ∠(BC,CD) = ∠(CD,BD) [1]\n002. | ∠(AB,AC) = ∠(AC,BC) [0], ∠(AB,AC) = ∠(BC,AB) [C1], ∠(BC,CD) = ∠(CD,BD) [1], AB ∥ CD [C3] =(AR Deduction)> ∠(AB,BC) = ∠(BC,BD) [2]\n003. | ∠(AB,AC) = ∠(AC,BC) [0], ∠(AB,AC) = ∠(BC,AB) [C1], ∠(BC,CD) = ∠(CD,BD) [1], AB ∥ CD [C3] =(AR Deduction)> ∠(AC,BC) = ∠(CD,BD) [3]\n004. | A ≠ B [N0], A ≠ C [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], ∠(AB,BC) = ∠(BC,BD) [2], ∠(AC,BC) = ∠(CD,BD) [3], B, C, D are not collinear [N6], ▲ABC has the same orientation as ▲BDC [N7] =(r34 AA Similarity of triangles (Direct))> ▲ABC ≅ ▲CBD [4]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove ∠(AB,BC) = ∠(BC,BD):\n| Premise ∠(AB,AC) = ∠(AC,BC) gives a linear equation with coefficients {}\n| Premise ∠(AB,AC) = ∠(BC,AB) gives a linear equation with coefficients {}\n| Premise ∠(BC,CD) = ∠(CD,BD) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BC) = ∠(BC,BD)\n\n\n\n003. | Angle Chasing to prove ∠(AC,BC) = ∠(CD,BD):\n| Premise ∠(AB,AC) = ∠(AC,BC) gives a linear equation with coefficients {}\n| Premise ∠(AB,AC) = ∠(BC,AB) gives a linear equation with coefficients {}\n| Premise ∠(BC,CD) = ∠(CD,BD) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,BC) = ∠(CD,BD)\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.11659280223932111,
+              -1.7459674304005315
+            ],
+            [
+              "d",
+              -1.0753835245312033,
+              -2.252485586871216
+            ]
+          ],
+          "wall_time_s": 3.486,
+          "peak_memory_mb": 192.0
+        },
+        "swiglu-staged": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.1166, -1.7460)\n- D(-1.0754, -2.2525)\n\n## Assumptions:\n\n[C0] : AB = BC\n[C1] : ∠(AB,AC) = ∠(BC,AB)\n[C2] : BC = BD\n[C3] : AB ∥ CD\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ C\n[N2] : B ≠ C\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : A, B, C are not collinear\n[N6] : B, C, D are not collinear\n[N7] : ▲ABC has the same orientation as ▲BDC\n\n\n# Goals\n\n▲ABC ≅ ▲CBD : Proved [4]\n\n\n# Proof:\n\n000. | AB = BC [C0], A, B, C are not collinear [N5] =(r13 Isosceles triangle equal angles)> ∠(AB,AC) = ∠(AC,BC) [0]\n001. | BC = BD [C2], B, C, D are not collinear [N6] =(r13 Isosceles triangle equal angles)> ∠(BC,CD) = ∠(CD,BD) [1]\n002. | ∠(AB,AC) = ∠(AC,BC) [0], ∠(AB,AC) = ∠(BC,AB) [C1], ∠(BC,CD) = ∠(CD,BD) [1], AB ∥ CD [C3] =(AR Deduction)> ∠(AB,BC) = ∠(BC,BD) [2]\n003. | ∠(AB,AC) = ∠(AC,BC) [0], ∠(AB,AC) = ∠(BC,AB) [C1], ∠(BC,CD) = ∠(CD,BD) [1], AB ∥ CD [C3] =(AR Deduction)> ∠(AC,BC) = ∠(CD,BD) [3]\n004. | A ≠ B [N0], A ≠ C [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], ∠(AB,BC) = ∠(BC,BD) [2], ∠(AC,BC) = ∠(CD,BD) [3], B, C, D are not collinear [N6], ▲ABC has the same orientation as ▲BDC [N7] =(r34 AA Similarity of triangles (Direct))> ▲ABC ≅ ▲CBD [4]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Angle Chasing to prove ∠(AB,BC) = ∠(BC,BD):\n| Premise ∠(AB,AC) = ∠(AC,BC) gives a linear equation with coefficients {}\n| Premise ∠(AB,AC) = ∠(BC,AB) gives a linear equation with coefficients {}\n| Premise ∠(BC,CD) = ∠(CD,BD) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,BC) = ∠(BC,BD)\n\n\n\n003. | Angle Chasing to prove ∠(AC,BC) = ∠(CD,BD):\n| Premise ∠(AB,AC) = ∠(AC,BC) gives a linear equation with coefficients {}\n| Premise ∠(AB,AC) = ∠(BC,AB) gives a linear equation with coefficients {}\n| Premise ∠(BC,CD) = ∠(CD,BD) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,BC) = ∠(CD,BD)\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.11659280223932111,
+              -1.7459674304005315
+            ],
+            [
+              "d",
+              -1.0753835245312033,
+              -2.252485586871216
+            ]
+          ],
+          "wall_time_s": 3.435,
+          "peak_memory_mb": 192.2
+        }
+      },
+      "matching_observed_figures": true,
+      "available_figures": 4,
+      "available_proposals": {
+        "gelu-beam4": 0,
+        "gelu-staged": 0,
+        "swiglu-beam4": 0,
+        "swiglu-staged": 0
+      }
+    },
+    {
+      "row": 14,
+      "problem": "a = free a; b = free b; c = on_tline c b a b, on_circle c b a; d = on_pline d c a b, on_pline d a b c; e = free e; f = on_bline f c d ? contrir a c f b d f",
+      "outcomes": {
+        "gelu-staged": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-0.4115, -2.1589)\n- D(0.7804, -1.6524)\n- E(0.8255, 0.2133)\n- F(-0.6319, 0.0154)\n\n## Assumptions:\n\n[C0] : AB ∥ CD\n[C1] : AD ∥ BC\n[C2] : AB ⟂ BC\n[C3] : DF = CF\n[C4] : ∠(CD,CF) = ∠(DF,CD)\n\n## Numerical checks\n\n[N0] : A ≠ C\n[N1] : A ≠ D\n[N2] : B ≠ C\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : A, B, C, D are not collinear\n[N6] : B, C, D are not collinear\n[N7] : ▲ACD has the same orientation as ▲BCD\n[N8] : A ≠ F\n[N9] : B ≠ F\n[N10] : C ≠ F\n[N11] : D ≠ F\n[N12] : A, C, F are not collinear\n[N13] : ▲ACF has the same orientation as ▲BFD\n\n\n# Goals\n\n▲ACF ≡ ▲BDF : Proved [9]\n\n\n# Proof:\n\n000. | AB ∥ CD [C0], AD ∥ BC [C1], AB ⟂ BC [C2] =(AR Deduction)> ∠(AB,AD) = ∠(BC,CD) [0]\n001. | ∠(AB,AD) = ∠(BC,CD) [0], A, B, C, D are not collinear [N5] =(r04 Congruent angles are in a cyclic)> ABCD are cyclic [1]\n002. | ABCD are cyclic [1], AB ∥ CD [C0] =(r21 Cyclic trapezoid)> ∠(AC,CD) = ∠(CD,BD) [2]\n003. | AB ∥ CD [C0], AD ∥ BC [C1], AB ⟂ BC [C2] =(AR Deduction)> ∠(AD,CD) = ∠(CD,BC) [3]\n004. | A ≠ C [N0], A ≠ D [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], ∠(AC,CD) = ∠(CD,BD) [2], ∠(AD,CD) = ∠(CD,BC) [3], B, C, D are not collinear [N6], ▲ACD has the same orientation as ▲BCD [N7] =(r35 AA Similarity of triangles (Reverse))> ▲ACD ≅ ▲BDC [4]\n005. | A ≠ C [N0], A ≠ D [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], ▲ACD ≅ ▲BDC [4] =(r53 Properties of similar triangles (Reverse))> AC:BD = CD:CD [5]\n006. | AC:BD = CD:CD [5] =(AR Deduction)> AC = BD [6]\n007. | ABCD are cyclic [1], AD ∥ BC [C1] =(r21 Cyclic trapezoid)> ∠(AC,AD) = ∠(AD,BD) [7]\n008. | ∠(AC,AD) = ∠(AD,BD) [7], ∠(CD,CF) = ∠(DF,CD) [C4], AB ∥ CD [C0], AD ∥ BC [C1], AB ⟂ BC [C2] =(AR Deduction)> ∠(AC,CF) = ∠(DF,BD) [8]\n009. | AC = BD [6], DF = CF [C3], A ≠ C [N0], A ≠ F [N8], B ≠ D [N3], B ≠ F [N9], C ≠ F [N10], D ≠ F [N11], ∠(AC,CF) = ∠(DF,BD) [8], A, C, F are not collinear [N12], ▲ACF has the same orientation as ▲BFD [N13] =(r67 SAS Congruence of triangles (Reverse))> ▲ACF ≡ ▲BDF [9]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(AB,AD) = ∠(BC,CD):\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AD) = ∠(BC,CD)\n\n\n\n003. | Angle Chasing to prove ∠(AD,CD) = ∠(CD,BC):\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AD,CD) = ∠(CD,BC)\n\n\n\n006. | Ratio Chasing to prove AC = BD:\n| Premise AC:BD = CD:CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AC = BD\n\n\n\n008. | Angle Chasing to prove ∠(AC,CF) = ∠(DF,BD):\n| Premise ∠(AC,AD) = ∠(AD,BD) gives a linear equation with coefficients {}\n| Premise ∠(CD,CF) = ∠(DF,CD) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,CF) = ∠(DF,BD)\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              -0.4115347956569282,
+              -2.1589210557134613
+            ],
+            [
+              "d",
+              0.7804415311135912,
+              -1.6524028992427788
+            ],
+            [
+              "e",
+              0.8255111545554434,
+              0.21327155153435973
+            ],
+            [
+              "f",
+              -0.6319015419750245,
+              0.01544531981894659
+            ]
+          ],
+          "wall_time_s": 6.057,
+          "peak_memory_mb": 195.6
+        },
+        "swiglu-beam4": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-0.4115, -2.1589)\n- D(0.7804, -1.6524)\n- E(0.8255, 0.2133)\n- F(-0.6319, 0.0154)\n\n## Assumptions:\n\n[C0] : AB ∥ CD\n[C1] : AD ∥ BC\n[C2] : AB ⟂ BC\n[C3] : DF = CF\n[C4] : ∠(CD,CF) = ∠(DF,CD)\n\n## Numerical checks\n\n[N0] : A ≠ C\n[N1] : A ≠ D\n[N2] : B ≠ C\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : A, B, C, D are not collinear\n[N6] : B, C, D are not collinear\n[N7] : ▲ACD has the same orientation as ▲BCD\n[N8] : A ≠ F\n[N9] : B ≠ F\n[N10] : C ≠ F\n[N11] : D ≠ F\n[N12] : A, C, F are not collinear\n[N13] : ▲ACF has the same orientation as ▲BFD\n\n\n# Goals\n\n▲ACF ≡ ▲BDF : Proved [9]\n\n\n# Proof:\n\n000. | AB ∥ CD [C0], AD ∥ BC [C1], AB ⟂ BC [C2] =(AR Deduction)> ∠(AB,AD) = ∠(BC,CD) [0]\n001. | ∠(AB,AD) = ∠(BC,CD) [0], A, B, C, D are not collinear [N5] =(r04 Congruent angles are in a cyclic)> ABCD are cyclic [1]\n002. | ABCD are cyclic [1], AB ∥ CD [C0] =(r21 Cyclic trapezoid)> ∠(AC,CD) = ∠(CD,BD) [2]\n003. | AB ∥ CD [C0], AD ∥ BC [C1], AB ⟂ BC [C2] =(AR Deduction)> ∠(AD,CD) = ∠(CD,BC) [3]\n004. | A ≠ C [N0], A ≠ D [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], ∠(AC,CD) = ∠(CD,BD) [2], ∠(AD,CD) = ∠(CD,BC) [3], B, C, D are not collinear [N6], ▲ACD has the same orientation as ▲BCD [N7] =(r35 AA Similarity of triangles (Reverse))> ▲ACD ≅ ▲BDC [4]\n005. | A ≠ C [N0], A ≠ D [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], ▲ACD ≅ ▲BDC [4] =(r53 Properties of similar triangles (Reverse))> AC:BD = CD:CD [5]\n006. | AC:BD = CD:CD [5] =(AR Deduction)> AC = BD [6]\n007. | ABCD are cyclic [1], AD ∥ BC [C1] =(r21 Cyclic trapezoid)> ∠(AC,AD) = ∠(AD,BD) [7]\n008. | ∠(AC,AD) = ∠(AD,BD) [7], ∠(CD,CF) = ∠(DF,CD) [C4], AB ∥ CD [C0], AD ∥ BC [C1], AB ⟂ BC [C2] =(AR Deduction)> ∠(AC,CF) = ∠(DF,BD) [8]\n009. | AC = BD [6], DF = CF [C3], A ≠ C [N0], A ≠ F [N8], B ≠ D [N3], B ≠ F [N9], C ≠ F [N10], D ≠ F [N11], ∠(AC,CF) = ∠(DF,BD) [8], A, C, F are not collinear [N12], ▲ACF has the same orientation as ▲BFD [N13] =(r67 SAS Congruence of triangles (Reverse))> ▲ACF ≡ ▲BDF [9]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(AB,AD) = ∠(BC,CD):\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AD) = ∠(BC,CD)\n\n\n\n003. | Angle Chasing to prove ∠(AD,CD) = ∠(CD,BC):\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AD,CD) = ∠(CD,BC)\n\n\n\n006. | Ratio Chasing to prove AC = BD:\n| Premise AC:BD = CD:CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AC = BD\n\n\n\n008. | Angle Chasing to prove ∠(AC,CF) = ∠(DF,BD):\n| Premise ∠(AC,AD) = ∠(AD,BD) gives a linear equation with coefficients {}\n| Premise ∠(CD,CF) = ∠(DF,CD) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,CF) = ∠(DF,BD)\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              -0.4115347956569282,
+              -2.1589210557134613
+            ],
+            [
+              "d",
+              0.7804415311135912,
+              -1.6524028992427788
+            ],
+            [
+              "e",
+              0.8255111545554434,
+              0.21327155153435973
+            ],
+            [
+              "f",
+              -0.6319015419750245,
+              0.01544531981894659
+            ]
+          ],
+          "wall_time_s": 6.415,
+          "peak_memory_mb": 195.8
+        },
+        "swiglu-staged": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-0.4115, -2.1589)\n- D(0.7804, -1.6524)\n- E(0.8255, 0.2133)\n- F(-0.6319, 0.0154)\n\n## Assumptions:\n\n[C0] : AB ∥ CD\n[C1] : AD ∥ BC\n[C2] : AB ⟂ BC\n[C3] : DF = CF\n[C4] : ∠(CD,CF) = ∠(DF,CD)\n\n## Numerical checks\n\n[N0] : A ≠ C\n[N1] : A ≠ D\n[N2] : B ≠ C\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : A, B, C, D are not collinear\n[N6] : B, C, D are not collinear\n[N7] : ▲ACD has the same orientation as ▲BCD\n[N8] : A ≠ F\n[N9] : B ≠ F\n[N10] : C ≠ F\n[N11] : D ≠ F\n[N12] : A, C, F are not collinear\n[N13] : ▲ACF has the same orientation as ▲BFD\n\n\n# Goals\n\n▲ACF ≡ ▲BDF : Proved [9]\n\n\n# Proof:\n\n000. | AB ∥ CD [C0], AD ∥ BC [C1], AB ⟂ BC [C2] =(AR Deduction)> ∠(AB,AD) = ∠(BC,CD) [0]\n001. | ∠(AB,AD) = ∠(BC,CD) [0], A, B, C, D are not collinear [N5] =(r04 Congruent angles are in a cyclic)> ABCD are cyclic [1]\n002. | ABCD are cyclic [1], AB ∥ CD [C0] =(r21 Cyclic trapezoid)> ∠(AC,CD) = ∠(CD,BD) [2]\n003. | AB ∥ CD [C0], AD ∥ BC [C1], AB ⟂ BC [C2] =(AR Deduction)> ∠(AD,CD) = ∠(CD,BC) [3]\n004. | A ≠ C [N0], A ≠ D [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], ∠(AC,CD) = ∠(CD,BD) [2], ∠(AD,CD) = ∠(CD,BC) [3], B, C, D are not collinear [N6], ▲ACD has the same orientation as ▲BCD [N7] =(r35 AA Similarity of triangles (Reverse))> ▲ACD ≅ ▲BDC [4]\n005. | A ≠ C [N0], A ≠ D [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], ▲ACD ≅ ▲BDC [4] =(r53 Properties of similar triangles (Reverse))> AC:BD = CD:CD [5]\n006. | AC:BD = CD:CD [5] =(AR Deduction)> AC = BD [6]\n007. | ABCD are cyclic [1], AD ∥ BC [C1] =(r21 Cyclic trapezoid)> ∠(AC,AD) = ∠(AD,BD) [7]\n008. | ∠(AC,AD) = ∠(AD,BD) [7], ∠(CD,CF) = ∠(DF,CD) [C4], AB ∥ CD [C0], AD ∥ BC [C1], AB ⟂ BC [C2] =(AR Deduction)> ∠(AC,CF) = ∠(DF,BD) [8]\n009. | AC = BD [6], DF = CF [C3], A ≠ C [N0], A ≠ F [N8], B ≠ D [N3], B ≠ F [N9], C ≠ F [N10], D ≠ F [N11], ∠(AC,CF) = ∠(DF,BD) [8], A, C, F are not collinear [N12], ▲ACF has the same orientation as ▲BFD [N13] =(r67 SAS Congruence of triangles (Reverse))> ▲ACF ≡ ▲BDF [9]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(AB,AD) = ∠(BC,CD):\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AD) = ∠(BC,CD)\n\n\n\n003. | Angle Chasing to prove ∠(AD,CD) = ∠(CD,BC):\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AD,CD) = ∠(CD,BC)\n\n\n\n006. | Ratio Chasing to prove AC = BD:\n| Premise AC:BD = CD:CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AC = BD\n\n\n\n008. | Angle Chasing to prove ∠(AC,CF) = ∠(DF,BD):\n| Premise ∠(AC,AD) = ∠(AD,BD) gives a linear equation with coefficients {}\n| Premise ∠(CD,CF) = ∠(DF,CD) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,CF) = ∠(DF,BD)\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              -0.4115347956569282,
+              -2.1589210557134613
+            ],
+            [
+              "d",
+              0.7804415311135912,
+              -1.6524028992427788
+            ],
+            [
+              "e",
+              0.8255111545554434,
+              0.21327155153435973
+            ],
+            [
+              "f",
+              -0.6319015419750245,
+              0.01544531981894659
+            ]
+          ],
+          "wall_time_s": 6.31,
+          "peak_memory_mb": 195.9
+        },
+        "gelu-beam4": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(-0.4115, -2.1589)\n- D(0.7804, -1.6524)\n- E(0.8255, 0.2133)\n- F(-0.6319, 0.0154)\n\n## Assumptions:\n\n[C0] : AB ∥ CD\n[C1] : AD ∥ BC\n[C2] : AB ⟂ BC\n[C3] : DF = CF\n[C4] : ∠(CD,CF) = ∠(DF,CD)\n\n## Numerical checks\n\n[N0] : A ≠ C\n[N1] : A ≠ D\n[N2] : B ≠ C\n[N3] : B ≠ D\n[N4] : C ≠ D\n[N5] : A, B, C, D are not collinear\n[N6] : B, C, D are not collinear\n[N7] : ▲ACD has the same orientation as ▲BCD\n[N8] : A ≠ F\n[N9] : B ≠ F\n[N10] : C ≠ F\n[N11] : D ≠ F\n[N12] : A, C, F are not collinear\n[N13] : ▲ACF has the same orientation as ▲BFD\n\n\n# Goals\n\n▲ACF ≡ ▲BDF : Proved [9]\n\n\n# Proof:\n\n000. | AB ∥ CD [C0], AD ∥ BC [C1], AB ⟂ BC [C2] =(AR Deduction)> ∠(AB,AD) = ∠(BC,CD) [0]\n001. | ∠(AB,AD) = ∠(BC,CD) [0], A, B, C, D are not collinear [N5] =(r04 Congruent angles are in a cyclic)> ABCD are cyclic [1]\n002. | ABCD are cyclic [1], AB ∥ CD [C0] =(r21 Cyclic trapezoid)> ∠(AC,CD) = ∠(CD,BD) [2]\n003. | AB ∥ CD [C0], AD ∥ BC [C1], AB ⟂ BC [C2] =(AR Deduction)> ∠(AD,CD) = ∠(CD,BC) [3]\n004. | A ≠ C [N0], A ≠ D [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], ∠(AC,CD) = ∠(CD,BD) [2], ∠(AD,CD) = ∠(CD,BC) [3], B, C, D are not collinear [N6], ▲ACD has the same orientation as ▲BCD [N7] =(r35 AA Similarity of triangles (Reverse))> ▲ACD ≅ ▲BDC [4]\n005. | A ≠ C [N0], A ≠ D [N1], B ≠ C [N2], B ≠ D [N3], C ≠ D [N4], ▲ACD ≅ ▲BDC [4] =(r53 Properties of similar triangles (Reverse))> AC:BD = CD:CD [5]\n006. | AC:BD = CD:CD [5] =(AR Deduction)> AC = BD [6]\n007. | ABCD are cyclic [1], AD ∥ BC [C1] =(r21 Cyclic trapezoid)> ∠(AC,AD) = ∠(AD,BD) [7]\n008. | ∠(AC,AD) = ∠(AD,BD) [7], ∠(CD,CF) = ∠(DF,CD) [C4], AB ∥ CD [C0], AD ∥ BC [C1], AB ⟂ BC [C2] =(AR Deduction)> ∠(AC,CF) = ∠(DF,BD) [8]\n009. | AC = BD [6], DF = CF [C3], A ≠ C [N0], A ≠ F [N8], B ≠ D [N3], B ≠ F [N9], C ≠ F [N10], D ≠ F [N11], ∠(AC,CF) = ∠(DF,BD) [8], A, C, F are not collinear [N12], ▲ACF has the same orientation as ▲BFD [N13] =(r67 SAS Congruence of triangles (Reverse))> ▲ACF ≡ ▲BDF [9]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Angle Chasing to prove ∠(AB,AD) = ∠(BC,CD):\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AB,AD) = ∠(BC,CD)\n\n\n\n003. | Angle Chasing to prove ∠(AD,CD) = ∠(CD,BC):\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AD,CD) = ∠(CD,BC)\n\n\n\n006. | Ratio Chasing to prove AC = BD:\n| Premise AC:BD = CD:CD gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AC = BD\n\n\n\n008. | Angle Chasing to prove ∠(AC,CF) = ∠(DF,BD):\n| Premise ∠(AC,AD) = ∠(AD,BD) gives a linear equation with coefficients {}\n| Premise ∠(CD,CF) = ∠(DF,CD) gives a linear equation with coefficients {}\n| Premise AB ∥ CD gives a linear equation with coefficients {}\n| Premise AD ∥ BC gives a linear equation with coefficients {}\n| Premise AB ⟂ BC gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AC,CF) = ∠(DF,BD)\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              -0.4115347956569282,
+              -2.1589210557134613
+            ],
+            [
+              "d",
+              0.7804415311135912,
+              -1.6524028992427788
+            ],
+            [
+              "e",
+              0.8255111545554434,
+              0.21327155153435973
+            ],
+            [
+              "f",
+              -0.6319015419750245,
+              0.01544531981894659
+            ]
+          ],
+          "wall_time_s": 6.108,
+          "peak_memory_mb": 195.7
+        }
+      },
+      "matching_observed_figures": true,
+      "available_figures": 4,
+      "available_proposals": {
+        "gelu-beam4": 0,
+        "gelu-staged": 0,
+        "swiglu-beam4": 0,
+        "swiglu-staged": 0
+      }
+    },
+    {
+      "row": 15,
+      "problem": "a = free a; b = free b; c = free c; d = on_line d a c, on_bline d a c; e = on_line e a b, on_bline e a b; f = on_line f b d, on_bline f b d ? eqratio a b a e c d e f",
+      "outcomes": {
+        "swiglu-beam4": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.6265, 0.8255)\n- D(0.4502, 0.1825)\n- E(-0.3221, -0.7137)\n- F(-0.2339, -0.3922)\n\n## Assumptions:\n\n[C0] : AD = CD\n[C1] : AE = BE\n[C2] : A, B, E are collinear\n[C3] : B, D, F are collinear\n[C4] : BF = DF\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ D\n[N2] : B ≠ D\n[N3] : B ≠ E\n[N4] : B ≠ F\n[N5] : E ≠ F\n[N6] : A, B, D are not collinear\n[N7] : D, E, F are not collinear\n[N8] : E is to the same side of A->B as F is to B->D\n\n\n# Goals\n\nAB:AE = CD:EF : Proved [4]\n\n\n# Proof:\n\n000. | AE = BE [C1], BF = DF [C4] =(AR Deduction)> AE:BE = DF:BF [0]\n001. | A, B, E are collinear [C2], B, D, F are collinear [C3], AE:BE = DF:BF [0], D, E, F are not collinear [N7], E is to the same side of A->B as F is to B->D [N8] =(r27 Thales theorem II)> AD ∥ EF [1]\n002. | A, B, E are collinear [C2], B, D, F are collinear [C3], A, B, D are not collinear [N6], AD ∥ EF [1] =(r07 Thales Theorem I)> ▲ABD ≅ ▲EBF [2]\n003. | A ≠ B [N0], A ≠ D [N1], B ≠ D [N2], B ≠ E [N3], B ≠ F [N4], E ≠ F [N5], ▲ABD ≅ ▲EBF [2] =(r52 Properties of similar triangles (Direct))> AB:AD = BE:EF [3]\n004. | AD = CD [C0], AE = BE [C1], AB:AD = BE:EF [3] =(AR Deduction)> AB:AE = CD:EF [4]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove AE:BE = DF:BF:\n| Premise AE = BE gives a linear equation with coefficients {}\n| Premise BF = DF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AE:BE = DF:BF\n\n\n\n004. | Ratio Chasing to prove AB:AE = CD:EF:\n| Premise AD = CD gives a linear equation with coefficients {}\n| Premise AE = BE gives a linear equation with coefficients {}\n| Premise AB:AD = BE:EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:AE = CD:EF\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.4502319265217268,
+              0.18254229104159203
+            ],
+            [
+              "e",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "f",
+              -0.23391051280294195,
+              -0.39220121895067483
+            ]
+          ],
+          "wall_time_s": 6.308,
+          "peak_memory_mb": 193.7
+        },
+        "swiglu-staged": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.6265, 0.8255)\n- D(0.4502, 0.1825)\n- E(-0.3221, -0.7137)\n- F(-0.2339, -0.3922)\n\n## Assumptions:\n\n[C0] : AD = CD\n[C1] : AE = BE\n[C2] : A, B, E are collinear\n[C3] : B, D, F are collinear\n[C4] : BF = DF\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ D\n[N2] : B ≠ D\n[N3] : B ≠ E\n[N4] : B ≠ F\n[N5] : E ≠ F\n[N6] : A, B, D are not collinear\n[N7] : D, E, F are not collinear\n[N8] : E is to the same side of A->B as F is to B->D\n\n\n# Goals\n\nAB:AE = CD:EF : Proved [4]\n\n\n# Proof:\n\n000. | AE = BE [C1], BF = DF [C4] =(AR Deduction)> AE:BE = DF:BF [0]\n001. | A, B, E are collinear [C2], B, D, F are collinear [C3], AE:BE = DF:BF [0], D, E, F are not collinear [N7], E is to the same side of A->B as F is to B->D [N8] =(r27 Thales theorem II)> AD ∥ EF [1]\n002. | A, B, E are collinear [C2], B, D, F are collinear [C3], A, B, D are not collinear [N6], AD ∥ EF [1] =(r07 Thales Theorem I)> ▲ABD ≅ ▲EBF [2]\n003. | A ≠ B [N0], A ≠ D [N1], B ≠ D [N2], B ≠ E [N3], B ≠ F [N4], E ≠ F [N5], ▲ABD ≅ ▲EBF [2] =(r52 Properties of similar triangles (Direct))> AB:AD = BE:EF [3]\n004. | AD = CD [C0], AE = BE [C1], AB:AD = BE:EF [3] =(AR Deduction)> AB:AE = CD:EF [4]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove AE:BE = DF:BF:\n| Premise AE = BE gives a linear equation with coefficients {}\n| Premise BF = DF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AE:BE = DF:BF\n\n\n\n004. | Ratio Chasing to prove AB:AE = CD:EF:\n| Premise AD = CD gives a linear equation with coefficients {}\n| Premise AE = BE gives a linear equation with coefficients {}\n| Premise AB:AD = BE:EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:AE = CD:EF\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.4502319265217268,
+              0.18254229104159203
+            ],
+            [
+              "e",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "f",
+              -0.23391051280294195,
+              -0.39220121895067483
+            ]
+          ],
+          "wall_time_s": 6.309,
+          "peak_memory_mb": 193.2
+        },
+        "gelu-beam4": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.6265, 0.8255)\n- D(0.4502, 0.1825)\n- E(-0.3221, -0.7137)\n- F(-0.2339, -0.3922)\n\n## Assumptions:\n\n[C0] : AD = CD\n[C1] : AE = BE\n[C2] : A, B, E are collinear\n[C3] : B, D, F are collinear\n[C4] : BF = DF\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ D\n[N2] : B ≠ D\n[N3] : B ≠ E\n[N4] : B ≠ F\n[N5] : E ≠ F\n[N6] : A, B, D are not collinear\n[N7] : D, E, F are not collinear\n[N8] : E is to the same side of A->B as F is to B->D\n\n\n# Goals\n\nAB:AE = CD:EF : Proved [4]\n\n\n# Proof:\n\n000. | AE = BE [C1], BF = DF [C4] =(AR Deduction)> AE:BE = DF:BF [0]\n001. | A, B, E are collinear [C2], B, D, F are collinear [C3], AE:BE = DF:BF [0], D, E, F are not collinear [N7], E is to the same side of A->B as F is to B->D [N8] =(r27 Thales theorem II)> AD ∥ EF [1]\n002. | A, B, E are collinear [C2], B, D, F are collinear [C3], A, B, D are not collinear [N6], AD ∥ EF [1] =(r07 Thales Theorem I)> ▲ABD ≅ ▲EBF [2]\n003. | A ≠ B [N0], A ≠ D [N1], B ≠ D [N2], B ≠ E [N3], B ≠ F [N4], E ≠ F [N5], ▲ABD ≅ ▲EBF [2] =(r52 Properties of similar triangles (Direct))> AB:AD = BE:EF [3]\n004. | AD = CD [C0], AE = BE [C1], AB:AD = BE:EF [3] =(AR Deduction)> AB:AE = CD:EF [4]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove AE:BE = DF:BF:\n| Premise AE = BE gives a linear equation with coefficients {}\n| Premise BF = DF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AE:BE = DF:BF\n\n\n\n004. | Ratio Chasing to prove AB:AE = CD:EF:\n| Premise AD = CD gives a linear equation with coefficients {}\n| Premise AE = BE gives a linear equation with coefficients {}\n| Premise AB:AD = BE:EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:AE = CD:EF\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.4502319265217268,
+              0.18254229104159203
+            ],
+            [
+              "e",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "f",
+              -0.23391051280294195,
+              -0.39220121895067483
+            ]
+          ],
+          "wall_time_s": 6.26,
+          "peak_memory_mb": 192.8
+        },
+        "gelu-staged": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.6265, 0.8255)\n- D(0.4502, 0.1825)\n- E(-0.3221, -0.7137)\n- F(-0.2339, -0.3922)\n\n## Assumptions:\n\n[C0] : AD = CD\n[C1] : AE = BE\n[C2] : A, B, E are collinear\n[C3] : B, D, F are collinear\n[C4] : BF = DF\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ D\n[N2] : B ≠ D\n[N3] : B ≠ E\n[N4] : B ≠ F\n[N5] : E ≠ F\n[N6] : A, B, D are not collinear\n[N7] : D, E, F are not collinear\n[N8] : E is to the same side of A->B as F is to B->D\n\n\n# Goals\n\nAB:AE = CD:EF : Proved [4]\n\n\n# Proof:\n\n000. | AE = BE [C1], BF = DF [C4] =(AR Deduction)> AE:BE = DF:BF [0]\n001. | A, B, E are collinear [C2], B, D, F are collinear [C3], AE:BE = DF:BF [0], D, E, F are not collinear [N7], E is to the same side of A->B as F is to B->D [N8] =(r27 Thales theorem II)> AD ∥ EF [1]\n002. | A, B, E are collinear [C2], B, D, F are collinear [C3], A, B, D are not collinear [N6], AD ∥ EF [1] =(r07 Thales Theorem I)> ▲ABD ≅ ▲EBF [2]\n003. | A ≠ B [N0], A ≠ D [N1], B ≠ D [N2], B ≠ E [N3], B ≠ F [N4], E ≠ F [N5], ▲ABD ≅ ▲EBF [2] =(r52 Properties of similar triangles (Direct))> AB:AD = BE:EF [3]\n004. | AD = CD [C0], AE = BE [C1], AB:AD = BE:EF [3] =(AR Deduction)> AB:AE = CD:EF [4]\n\n\n# Appendix: AR deductions:\n\n\n\n000. | Ratio Chasing to prove AE:BE = DF:BF:\n| Premise AE = BE gives a linear equation with coefficients {}\n| Premise BF = DF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AE:BE = DF:BF\n\n\n\n004. | Ratio Chasing to prove AB:AE = CD:EF:\n| Premise AD = CD gives a linear equation with coefficients {}\n| Premise AE = BE gives a linear equation with coefficients {}\n| Premise AB:AD = BE:EF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AB:AE = CD:EF\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.4502319265217268,
+              0.18254229104159203
+            ],
+            [
+              "e",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "f",
+              -0.23391051280294195,
+              -0.39220121895067483
+            ]
+          ],
+          "wall_time_s": 6.36,
+          "peak_memory_mb": 193.7
+        }
+      },
+      "matching_observed_figures": true,
+      "available_figures": 4,
+      "available_proposals": {
+        "gelu-beam4": 4,
+        "gelu-staged": 4,
+        "swiglu-beam4": 4,
+        "swiglu-staged": 3
+      }
+    },
+    {
+      "row": 22,
+      "problem": "a = free a; b = free b; c = free c; d = free d; e = on_bline e a d, on_line e a d; f = on_line f b d, on_bline f b d; g = on_circle g b a ? eqratio a d b g d e e f",
+      "outcomes": {
+        "swiglu-staged": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.6265, 0.8255)\n- D(0.2133, 0.4590)\n- E(0.2436, -0.0007)\n- F(-0.3524, -0.2540)\n- G(-2.1648, -1.3175)\n\n## Assumptions:\n\n[C0] : BF = DF\n[C1] : BG = AB\n[C2] : DE = AE\n[C3] : A, D, E are collinear\n[C4] : B, D, F are collinear\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ D\n[N2] : B ≠ D\n[N3] : D ≠ E\n[N4] : D ≠ F\n[N5] : E ≠ F\n[N6] : A, B, D are not collinear\n[N7] : D, E, F are not collinear\n\n\n# Goals\n\nAD:BG = DE:EF : Proved [6]\n\n\n# Proof:\n\n000. | A, D, E are collinear [C3], DE = AE [C2] =(r54 Definition of midpoint)> E is the midpoint of AD [0]\n001. | B, D, F are collinear [C4], BF = DF [C0] =(r54 Definition of midpoint)> F is the midpoint of BD [1]\n002. | E is the midpoint of AD [0], F is the midpoint of BD [1] =(r06 Base of half triangle)> AB ∥ EF [2]\n003. | A, D, E are collinear [C3], B, D, F are collinear [C4], A, B, D are not collinear [N6], AB ∥ EF [2] =(r07 Thales Theorem I)> ▲ABD ≅ ▲EFD [3]\n004. | A ≠ B [N0], A ≠ D [N1], B ≠ D [N2], D ≠ E [N3], D ≠ F [N4], E ≠ F [N5], ▲ABD ≅ ▲EFD [3] =(r52 Properties of similar triangles (Direct))> AB:BD = EF:DF [4]\n005. | A, D, E are collinear [C3], B, D, F are collinear [C4], D, E, F are not collinear [N7], AB ∥ EF [2] =(r07 Thales Theorem I)> AD:AE = BD:BF [5]\n006. | BF = DF [C0], BG = AB [C1], DE = AE [C2], AB:BD = EF:DF [4], AD:AE = BD:BF [5] =(AR Deduction)> AD:BG = DE:EF [6]\n\n\n# Appendix: AR deductions:\n\n\n\n006. | Ratio Chasing to prove AD:BG = DE:EF:\n| Premise BF = DF gives a linear equation with coefficients {}\n| Premise BG = AB gives a linear equation with coefficients {}\n| Premise DE = AE gives a linear equation with coefficients {}\n| Premise AB:BD = EF:DF gives a linear equation with coefficients {}\n| Premise AD:AE = BD:BF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AD:BG = DE:EF\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.21327155153435973,
+              0.4589931219679968
+            ],
+            [
+              "e",
+              0.24359746308863414,
+              -0.0007167252521312895
+            ],
+            [
+              "f",
+              -0.3523907002966254,
+              -0.2539758034874725
+            ],
+            [
+              "g",
+              -2.164835755904918,
+              -1.3175168992887853
+            ]
+          ],
+          "wall_time_s": 10.039,
+          "peak_memory_mb": 193.1
+        },
+        "gelu-beam4": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.6265, 0.8255)\n- D(0.2133, 0.4590)\n- E(0.2436, -0.0007)\n- F(-0.3524, -0.2540)\n- G(-2.1648, -1.3175)\n\n## Assumptions:\n\n[C0] : BF = DF\n[C1] : BG = AB\n[C2] : DE = AE\n[C3] : A, D, E are collinear\n[C4] : B, D, F are collinear\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ D\n[N2] : B ≠ D\n[N3] : D ≠ E\n[N4] : D ≠ F\n[N5] : E ≠ F\n[N6] : A, B, D are not collinear\n[N7] : D, E, F are not collinear\n\n\n# Goals\n\nAD:BG = DE:EF : Proved [6]\n\n\n# Proof:\n\n000. | A, D, E are collinear [C3], DE = AE [C2] =(r54 Definition of midpoint)> E is the midpoint of AD [0]\n001. | B, D, F are collinear [C4], BF = DF [C0] =(r54 Definition of midpoint)> F is the midpoint of BD [1]\n002. | E is the midpoint of AD [0], F is the midpoint of BD [1] =(r06 Base of half triangle)> AB ∥ EF [2]\n003. | A, D, E are collinear [C3], B, D, F are collinear [C4], A, B, D are not collinear [N6], AB ∥ EF [2] =(r07 Thales Theorem I)> ▲ABD ≅ ▲EFD [3]\n004. | A ≠ B [N0], A ≠ D [N1], B ≠ D [N2], D ≠ E [N3], D ≠ F [N4], E ≠ F [N5], ▲ABD ≅ ▲EFD [3] =(r52 Properties of similar triangles (Direct))> AB:BD = EF:DF [4]\n005. | A, D, E are collinear [C3], B, D, F are collinear [C4], D, E, F are not collinear [N7], AB ∥ EF [2] =(r07 Thales Theorem I)> AD:AE = BD:BF [5]\n006. | BF = DF [C0], BG = AB [C1], DE = AE [C2], AB:BD = EF:DF [4], AD:AE = BD:BF [5] =(AR Deduction)> AD:BG = DE:EF [6]\n\n\n# Appendix: AR deductions:\n\n\n\n006. | Ratio Chasing to prove AD:BG = DE:EF:\n| Premise BF = DF gives a linear equation with coefficients {}\n| Premise BG = AB gives a linear equation with coefficients {}\n| Premise DE = AE gives a linear equation with coefficients {}\n| Premise AB:BD = EF:DF gives a linear equation with coefficients {}\n| Premise AD:AE = BD:BF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AD:BG = DE:EF\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.21327155153435973,
+              0.4589931219679968
+            ],
+            [
+              "e",
+              0.24359746308863414,
+              -0.0007167252521312895
+            ],
+            [
+              "f",
+              -0.3523907002966254,
+              -0.2539758034874725
+            ],
+            [
+              "g",
+              -2.164835755904918,
+              -1.3175168992887853
+            ]
+          ],
+          "wall_time_s": 10.444,
+          "peak_memory_mb": 192.0
+        },
+        "gelu-staged": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.6265, 0.8255)\n- D(0.2133, 0.4590)\n- E(0.2436, -0.0007)\n- F(-0.3524, -0.2540)\n- G(-2.1648, -1.3175)\n\n## Assumptions:\n\n[C0] : BF = DF\n[C1] : BG = AB\n[C2] : DE = AE\n[C3] : A, D, E are collinear\n[C4] : B, D, F are collinear\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ D\n[N2] : B ≠ D\n[N3] : D ≠ E\n[N4] : D ≠ F\n[N5] : E ≠ F\n[N6] : A, B, D are not collinear\n[N7] : D, E, F are not collinear\n\n\n# Goals\n\nAD:BG = DE:EF : Proved [6]\n\n\n# Proof:\n\n000. | A, D, E are collinear [C3], DE = AE [C2] =(r54 Definition of midpoint)> E is the midpoint of AD [0]\n001. | B, D, F are collinear [C4], BF = DF [C0] =(r54 Definition of midpoint)> F is the midpoint of BD [1]\n002. | E is the midpoint of AD [0], F is the midpoint of BD [1] =(r06 Base of half triangle)> AB ∥ EF [2]\n003. | A, D, E are collinear [C3], B, D, F are collinear [C4], A, B, D are not collinear [N6], AB ∥ EF [2] =(r07 Thales Theorem I)> ▲ABD ≅ ▲EFD [3]\n004. | A ≠ B [N0], A ≠ D [N1], B ≠ D [N2], D ≠ E [N3], D ≠ F [N4], E ≠ F [N5], ▲ABD ≅ ▲EFD [3] =(r52 Properties of similar triangles (Direct))> AB:BD = EF:DF [4]\n005. | A, D, E are collinear [C3], B, D, F are collinear [C4], D, E, F are not collinear [N7], AB ∥ EF [2] =(r07 Thales Theorem I)> AD:AE = BD:BF [5]\n006. | BF = DF [C0], BG = AB [C1], DE = AE [C2], AB:BD = EF:DF [4], AD:AE = BD:BF [5] =(AR Deduction)> AD:BG = DE:EF [6]\n\n\n# Appendix: AR deductions:\n\n\n\n006. | Ratio Chasing to prove AD:BG = DE:EF:\n| Premise BF = DF gives a linear equation with coefficients {}\n| Premise BG = AB gives a linear equation with coefficients {}\n| Premise DE = AE gives a linear equation with coefficients {}\n| Premise AB:BD = EF:DF gives a linear equation with coefficients {}\n| Premise AD:AE = BD:BF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AD:BG = DE:EF\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.21327155153435973,
+              0.4589931219679968
+            ],
+            [
+              "e",
+              0.24359746308863414,
+              -0.0007167252521312895
+            ],
+            [
+              "f",
+              -0.3523907002966254,
+              -0.2539758034874725
+            ],
+            [
+              "g",
+              -2.164835755904918,
+              -1.3175168992887853
+            ]
+          ],
+          "wall_time_s": 10.344,
+          "peak_memory_mb": 192.6
+        },
+        "swiglu-beam4": {
+          "transcript": true,
+          "proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.6265, 0.8255)\n- D(0.2133, 0.4590)\n- E(0.2436, -0.0007)\n- F(-0.3524, -0.2540)\n- G(-2.1648, -1.3175)\n\n## Assumptions:\n\n[C0] : BF = DF\n[C1] : BG = AB\n[C2] : DE = AE\n[C3] : A, D, E are collinear\n[C4] : B, D, F are collinear\n\n## Numerical checks\n\n[N0] : A ≠ B\n[N1] : A ≠ D\n[N2] : B ≠ D\n[N3] : D ≠ E\n[N4] : D ≠ F\n[N5] : E ≠ F\n[N6] : A, B, D are not collinear\n[N7] : D, E, F are not collinear\n\n\n# Goals\n\nAD:BG = DE:EF : Proved [6]\n\n\n# Proof:\n\n000. | A, D, E are collinear [C3], DE = AE [C2] =(r54 Definition of midpoint)> E is the midpoint of AD [0]\n001. | B, D, F are collinear [C4], BF = DF [C0] =(r54 Definition of midpoint)> F is the midpoint of BD [1]\n002. | E is the midpoint of AD [0], F is the midpoint of BD [1] =(r06 Base of half triangle)> AB ∥ EF [2]\n003. | A, D, E are collinear [C3], B, D, F are collinear [C4], A, B, D are not collinear [N6], AB ∥ EF [2] =(r07 Thales Theorem I)> ▲ABD ≅ ▲EFD [3]\n004. | A ≠ B [N0], A ≠ D [N1], B ≠ D [N2], D ≠ E [N3], D ≠ F [N4], E ≠ F [N5], ▲ABD ≅ ▲EFD [3] =(r52 Properties of similar triangles (Direct))> AB:BD = EF:DF [4]\n005. | A, D, E are collinear [C3], B, D, F are collinear [C4], D, E, F are not collinear [N7], AB ∥ EF [2] =(r07 Thales Theorem I)> AD:AE = BD:BF [5]\n006. | BF = DF [C0], BG = AB [C1], DE = AE [C2], AB:BD = EF:DF [4], AD:AE = BD:BF [5] =(AR Deduction)> AD:BG = DE:EF [6]\n\n\n# Appendix: AR deductions:\n\n\n\n006. | Ratio Chasing to prove AD:BG = DE:EF:\n| Premise BF = DF gives a linear equation with coefficients {}\n| Premise BG = AB gives a linear equation with coefficients {}\n| Premise DE = AE gives a linear equation with coefficients {}\n| Premise AB:BD = EF:DF gives a linear equation with coefficients {}\n| Premise AD:AE = BD:BF gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AD:BG = DE:EF\n\nEnd of proof.",
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "Original construction was not certified"
+          },
+          "reason": null,
+          "deduction_starts": 1,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.21327155153435973,
+              0.4589931219679968
+            ],
+            [
+              "e",
+              0.24359746308863414,
+              -0.0007167252521312895
+            ],
+            [
+              "f",
+              -0.3523907002966254,
+              -0.2539758034874725
+            ],
+            [
+              "g",
+              -2.164835755904918,
+              -1.3175168992887853
+            ]
+          ],
+          "wall_time_s": 10.089,
+          "peak_memory_mb": 192.2
+        }
+      },
+      "matching_observed_figures": true,
+      "available_figures": 4,
+      "available_proposals": {
+        "gelu-beam4": 4,
+        "gelu-staged": 4,
+        "swiglu-beam4": 4,
+        "swiglu-staged": 4
+      }
+    },
+    {
+      "row": 24,
+      "problem": "a = free a; b = free b; c = on_tline c a a b, on_circle c a b; d = on_bline d b c, on_bline d a c; e = on_circle e a d, on_tline e a a d; f = on_tline f e b e, on_circle f c a ? perp c f d e",
+      "outcomes": {
+        "gelu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 2,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.7804415311135909,
+              -1.6524028992427784
+            ],
+            [
+              "d",
+              -0.06880571050700988,
+              -1.30967381409286
+            ],
+            [
+              "e",
+              -0.5753238669776922,
+              -0.11769748732234081
+            ],
+            [
+              "f",
+              1.9724178578841096,
+              -1.1458847427720957
+            ]
+          ],
+          "wall_time_s": 43.058,
+          "peak_memory_mb": 191.6
+        },
+        "gelu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 3,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.7804415311135909,
+              -1.6524028992427784
+            ],
+            [
+              "d",
+              -0.06880571050700988,
+              -1.30967381409286
+            ],
+            [
+              "e",
+              -0.5753238669776922,
+              -0.11769748732234081
+            ],
+            [
+              "f",
+              1.9724178578841096,
+              -1.1458847427720957
+            ]
+          ],
+          "wall_time_s": 43.095,
+          "peak_memory_mb": 192.8
+        },
+        "swiglu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 2,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.7804415311135909,
+              -1.6524028992427784
+            ],
+            [
+              "d",
+              -0.06880571050700988,
+              -1.30967381409286
+            ],
+            [
+              "e",
+              -0.5753238669776922,
+              -0.11769748732234081
+            ],
+            [
+              "f",
+              1.9724178578841096,
+              -1.1458847427720957
+            ]
+          ],
+          "wall_time_s": 48.327,
+          "peak_memory_mb": 192.3
+        },
+        "swiglu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 2,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.7804415311135909,
+              -1.6524028992427784
+            ],
+            [
+              "d",
+              -0.06880571050700988,
+              -1.30967381409286
+            ],
+            [
+              "e",
+              -0.5753238669776922,
+              -0.11769748732234081
+            ],
+            [
+              "f",
+              1.9724178578841096,
+              -1.1458847427720957
+            ]
+          ],
+          "wall_time_s": 44.369,
+          "peak_memory_mb": 193.5
+        }
+      },
+      "matching_observed_figures": true,
+      "available_figures": 4,
+      "available_proposals": {
+        "gelu-beam4": 4,
+        "gelu-staged": 4,
+        "swiglu-beam4": 4,
+        "swiglu-staged": 4
+      }
+    },
+    {
+      "row": 27,
+      "problem": "a = free a; b = free b; c = on_circle c b a, on_bline c a b; d = on_tline d a b c, on_line d b c; e = free e; f = on_line f b e, on_bline f b e ? eqratio b e c e e f d f",
+      "outcomes": {
+        "gelu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "not solved within depth 1",
+          "deduction_starts": 4,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.11659280223932111,
+              -1.7459674304005315
+            ],
+            [
+              "d",
+              -0.4007300749441447,
+              -1.3564560796717364
+            ],
+            [
+              "e",
+              0.8255111545554434,
+              0.21327155153435973
+            ],
+            [
+              "f",
+              -0.04627089878608362,
+              -0.37683658870429104
+            ]
+          ],
+          "wall_time_s": 37.975,
+          "peak_memory_mb": 192.3
+        },
+        "swiglu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 4,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.11659280223932111,
+              -1.7459674304005315
+            ],
+            [
+              "d",
+              -0.4007300749441447,
+              -1.3564560796717364
+            ],
+            [
+              "e",
+              0.8255111545554434,
+              0.21327155153435973
+            ],
+            [
+              "f",
+              -0.04627089878608362,
+              -0.37683658870429104
+            ]
+          ],
+          "wall_time_s": 43.169,
+          "peak_memory_mb": 200.8
+        },
+        "swiglu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 3,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.11659280223932111,
+              -1.7459674304005315
+            ],
+            [
+              "d",
+              -0.4007300749441447,
+              -1.3564560796717364
+            ],
+            [
+              "e",
+              0.8255111545554434,
+              0.21327155153435973
+            ],
+            [
+              "f",
+              -0.04627089878608362,
+              -0.37683658870429104
+            ]
+          ],
+          "wall_time_s": 43.062,
+          "peak_memory_mb": 200.4
+        },
+        "gelu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 3,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.11659280223932111,
+              -1.7459674304005315
+            ],
+            [
+              "d",
+              -0.4007300749441447,
+              -1.3564560796717364
+            ],
+            [
+              "e",
+              0.8255111545554434,
+              0.21327155153435973
+            ],
+            [
+              "f",
+              -0.04627089878608362,
+              -0.37683658870429104
+            ]
+          ],
+          "wall_time_s": 43.014,
+          "peak_memory_mb": 200.3
+        }
+      },
+      "matching_observed_figures": true,
+      "available_figures": 4,
+      "available_proposals": {
+        "gelu-beam4": 2,
+        "gelu-staged": 3,
+        "swiglu-beam4": 4,
+        "swiglu-staged": 4
+      }
+    },
+    {
+      "row": 28,
+      "problem": "a = free a; b = free b; c = free c; d = on_pline d c a b, on_pline d a b c; e = on_line e b d, on_bline e b d; f = on_line f a d, on_bline f a d; g = on_line g a e, on_line g b f; h = on_line h e f, on_bline h e f ? simtri c d g e h g",
+      "outcomes": {
+        "swiglu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 2,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              1.818516805171064,
+              1.3320293110261257
+            ],
+            [
+              "e",
+              0.4502319265217267,
+              0.1825422910415919
+            ],
+            [
+              "f",
+              1.0462200899069862,
+              0.43580136927693297
+            ],
+            [
+              "g",
+              0.39146240922878717,
+              -0.03178066346302535
+            ],
+            [
+              "h",
+              0.7482260082143565,
+              0.3091718301592624
+            ]
+          ],
+          "wall_time_s": 43.212,
+          "peak_memory_mb": 201.3
+        },
+        "swiglu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 3,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              1.818516805171064,
+              1.3320293110261257
+            ],
+            [
+              "e",
+              0.4502319265217267,
+              0.1825422910415919
+            ],
+            [
+              "f",
+              1.0462200899069862,
+              0.43580136927693297
+            ],
+            [
+              "g",
+              0.39146240922878717,
+              -0.03178066346302535
+            ],
+            [
+              "h",
+              0.7482260082143565,
+              0.3091718301592624
+            ]
+          ],
+          "wall_time_s": 43.288,
+          "peak_memory_mb": 193.3
+        },
+        "gelu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 2,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              1.818516805171064,
+              1.3320293110261257
+            ],
+            [
+              "e",
+              0.4502319265217267,
+              0.1825422910415919
+            ],
+            [
+              "f",
+              1.0462200899069862,
+              0.43580136927693297
+            ],
+            [
+              "g",
+              0.39146240922878717,
+              -0.03178066346302535
+            ],
+            [
+              "h",
+              0.7482260082143565,
+              0.3091718301592624
+            ]
+          ],
+          "wall_time_s": 43.061,
+          "peak_memory_mb": 201.1
+        },
+        "gelu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 3,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              1.818516805171064,
+              1.3320293110261257
+            ],
+            [
+              "e",
+              0.4502319265217267,
+              0.1825422910415919
+            ],
+            [
+              "f",
+              1.0462200899069862,
+              0.43580136927693297
+            ],
+            [
+              "g",
+              0.39146240922878717,
+              -0.03178066346302535
+            ],
+            [
+              "h",
+              0.7482260082143565,
+              0.3091718301592624
+            ]
+          ],
+          "wall_time_s": 43.021,
+          "peak_memory_mb": 193.3
+        }
+      },
+      "matching_observed_figures": true,
+      "available_figures": 4,
+      "available_proposals": {
+        "gelu-beam4": 4,
+        "gelu-staged": 4,
+        "swiglu-beam4": 4,
+        "swiglu-staged": 4
+      }
+    },
+    {
+      "row": 29,
+      "problem": "a = free a; b = free b; c = free c; d = on_line d a c, on_bline d a c; e = on_line e a b, on_bline e a b; f = on_line f b c, on_bline f b c; g = on_line g b e, on_bline g b e ? eqratio b g d f f g c e",
+      "outcomes": {
+        "swiglu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 2,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.4502319265217268,
+              0.18254229104159203
+            ],
+            [
+              "e",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "f",
+              -0.1457562368635329,
+              -0.07071678719374916
+            ],
+            [
+              "g",
+              -0.6200588704349809,
+              -0.8403151898252712
+            ]
+          ],
+          "wall_time_s": 43.306,
+          "peak_memory_mb": 191.4
+        },
+        "gelu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 3,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.4502319265217268,
+              0.18254229104159203
+            ],
+            [
+              "e",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "f",
+              -0.1457562368635329,
+              -0.07071678719374916
+            ],
+            [
+              "g",
+              -0.6200588704349809,
+              -0.8403151898252712
+            ]
+          ],
+          "wall_time_s": 43.214,
+          "peak_memory_mb": 189.6
+        },
+        "gelu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 2,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.4502319265217268,
+              0.18254229104159203
+            ],
+            [
+              "e",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "f",
+              -0.1457562368635329,
+              -0.07071678719374916
+            ],
+            [
+              "g",
+              -0.6200588704349809,
+              -0.8403151898252712
+            ]
+          ],
+          "wall_time_s": 43.326,
+          "peak_memory_mb": 191.4
+        },
+        "swiglu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "time limit (42s)",
+          "deduction_starts": 2,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              0.6265404784005448,
+              0.8255111545554434
+            ],
+            [
+              "d",
+              0.4502319265217268,
+              0.18254229104159203
+            ],
+            [
+              "e",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "f",
+              -0.1457562368635329,
+              -0.07071678719374916
+            ],
+            [
+              "g",
+              -0.6200588704349809,
+              -0.8403151898252712
+            ]
+          ],
+          "wall_time_s": 43.909,
+          "peak_memory_mb": 191.4
+        }
+      },
+      "matching_observed_figures": true,
+      "available_figures": 4,
+      "available_proposals": {
+        "gelu-beam4": 3,
+        "gelu-staged": 4,
+        "swiglu-beam4": 2,
+        "swiglu-staged": 4
+      }
+    },
+    {
+      "row": 33,
+      "problem": "a = free a; b = free b; c = on_dia c a b; d = on_line d a b, on_bline d a b; e = on_bline e a d, on_bline e c d ? simtri b c d d c e",
+      "outcomes": {
+        "gelu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "goal reached before extraction stopped: time limit (42s)",
+          "deduction_starts": 4,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              -0.07135944936711142,
+              -1.3107525518273122
+            ],
+            [
+              "d",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "e",
+              0.10310209693950494,
+              -0.88632864472164
+            ]
+          ],
+          "wall_time_s": 43.155,
+          "peak_memory_mb": 198.1
+        },
+        "gelu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "goal reached before extraction stopped: time limit (42s)",
+          "deduction_starts": 3,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              -0.07135944936711142,
+              -1.3107525518273122
+            ],
+            [
+              "d",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "e",
+              0.10310209693950494,
+              -0.88632864472164
+            ]
+          ],
+          "wall_time_s": 43.06,
+          "peak_memory_mb": 197.6
+        },
+        "swiglu-beam4": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "goal reached before extraction stopped: circular proof dependencies",
+          "deduction_starts": 5,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              -0.07135944936711142,
+              -1.3107525518273122
+            ],
+            [
+              "d",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "e",
+              0.10310209693950494,
+              -0.88632864472164
+            ]
+          ],
+          "wall_time_s": 42.046,
+          "peak_memory_mb": 195.5
+        },
+        "swiglu-staged": {
+          "transcript": false,
+          "proof": null,
+          "aux": [],
+          "verification": {
+            "status": "unchecked",
+            "reason": "No transcript returned"
+          },
+          "reason": "goal reached before extraction stopped: time limit (42s)",
+          "deduction_starts": 5,
+          "original_figure": [
+            [
+              "a",
+              0.2739233746429086,
+              -0.4604265724722594
+            ],
+            [
+              "b",
+              -0.9180529521276106,
+              -0.9669447289429418
+            ],
+            [
+              "c",
+              -0.07135944936711142,
+              -1.3107525518273122
+            ],
+            [
+              "d",
+              -0.322064788742351,
+              -0.7136856507076007
+            ],
+            [
+              "e",
+              0.10310209693950494,
+              -0.88632864472164
+            ]
+          ],
+          "wall_time_s": 43.103,
+          "peak_memory_mb": 207.9
+        }
+      },
+      "matching_observed_figures": true,
+      "available_figures": 4,
+      "available_proposals": {
+        "gelu-beam4": 4,
+        "gelu-staged": 4,
+        "swiglu-beam4": 4,
+        "swiglu-staged": 4
+      }
+    }
+  ]
+}
