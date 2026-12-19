@@ -1,82 +1,157 @@
-"""Compare a three-wide search with truncating a four-wide search."""
+"""Compare generated width-two beams with truncated width-four beams."""
 
 import argparse
-from collections import Counter
 from pathlib import Path
 
-from bench.difficulty_analysis import SPLIT, load, prediction_evidence, reference_format, sha256, split_evidence, strata
+import numpy as np
+
+from bench.difficulty_analysis import (
+    SPLIT, clustered_samples, interval, load, prediction_evidence, sha256, split_evidence, strata,
+)
 from bench.difficulty_cache_parity import prediction_rows, ranked
-from bench.difficulty_equivalent_proposals import notation_keys
-from bench.difficulty_training_neighbors import matches, neighbors, retrieved_auxiliary
-from bench.latvia.scan import write_json
-from datagen.audit_genesisgeo_split import example_keys
+from bench.difficulty_proposal_budget import backfill, first_hit
+from bench.latvia.scan import ROOT, write_json
 
 
-def compare(replay, split_path):
-    test, split = split_evidence(split_path)
-    design = load(replay / "beam3-design.json")
-    indices = [row["row"] for row in design["rows"]]
-    sample = [test[i] for i in indices]
-    sample_hash = sha256("".join(f"{line}\n" for line in sample).encode())
-    targets = [example_keys(line) for line in sample]
-    _, _, bands = strata(sample)
-    groups = ("one", "two", "three_plus")
-    assigned = [band for i in range(len(sample)) for band in groups if bands[band][i]]
-    if not (design["test_sha256"] == split["sha256"]["test"] and sample_hash == design["selected_sha256"]
-            and len({row[1] for row in targets}) == len(sample)
-            and Counter(assigned) == {band: 48 for band in groups}
-            and assigned == [row["band"] for row in design["rows"]]):
-        raise ValueError("The stratified sample differs from the frozen design.")
-    wide, narrow = (load(replay / f"{name}.json") for name in ("gelu", "beam3-gelu"))
-    settings = ("checkpoint_sha256", "step", "device", "threads", "kv_cache")
-    if any(wide[key] != narrow[key] for key in settings):
-        raise ValueError("Both widths must run the same checkpoint and decoding setup.")
-    raw_wide, raw_narrow = ((replay / f"{name}.jsonl.gz").read_bytes() for name in ("gelu", "beam3-gelu"))
-    prediction_evidence(test, wide, raw_wide, split["sha256"]["test"])
-    prediction_evidence(sample, narrow, raw_narrow, sample_hash, beam_width=3)
-    four = prediction_rows(raw_wide)
-    three = prediction_rows(raw_narrow)
+MODELS = ("gelu", "swiglu")
+BANDS = ("one", "multiple")
+SELECTION = "zpd-dec19-actual-beam-width-v1"
 
-    train_bytes = (split_path / "train.txt").read_bytes()
-    if sha256(train_bytes) != split["sha256"]["train"]:
-        raise ValueError("The training references differ from the frozen split.")
-    train = [example_keys(line) for line in train_bytes.decode().splitlines()]
-    nearest, _ = neighbors(train, targets)
-    rows = []
-    for i, line, short, neighbor, band in zip(indices, sample, three, nearest, assigned, strict=True):
-        prompt, ref = line.split("<aux>", 1)
-        text, target = reference_format(ref), notation_keys(prompt, ref)
-        long = four[i]
 
-        def hits(candidates):
-            return any(row["finished"] and matches(prompt, row["text"], text, target) for row in candidates)
+def select(test, test_hash, per_band):
+    groups, _, masks = strata(test)
+    selected, used = {}, set()
+    order = sorted(range(len(test)), key=lambda row: sha256(f"{SELECTION}:{test_hash}:{row}".encode()))
+    # Give the smaller pool first choice of figures that occur in both bands.
+    for band in reversed(BANDS):
+        rows = []
+        for row in order:
+            if masks[band][row] and groups[row] not in used:
+                rows.append(row)
+                used.add(groups[row])
+                if len(rows) == per_band:
+                    break
+        if len(rows) != per_band:
+            raise ValueError(f"Only {len(rows)} distinct figures are available in {band}.")
+        selected[band] = rows
+    rows = sorted(row for band in selected.values() for row in band)
+    sample = "".join(test[row] + "\n" for row in rows).encode()
+    return {"selection": SELECTION, "test_sha256": test_hash, "data_sha256": sha256(sample),
+            "rows": rows, "bands": selected}, sample
 
-        index = neighbor["training_row"]
-        candidate = retrieved_auxiliary(prompt, train[index][3][1]) if index is not None else ""
-        truncated, actual = hits(long["candidates"][:3]), hits(short["candidates"])
-        retrieved = matches(prompt, candidate, text, target)
-        rows.append({"row": i, "band": band, "same_first_three": ranked(long)[:3] == ranked(short),
-                     "same_reordered_training_figure": neighbor["same_figure_with_reordered_clauses"],
-                     "beam_four": hits(long["candidates"]), "truncate_four_to_three": truncated, "beam_three": actual,
-                     "truncate_plus_reference": truncated or retrieved, "beam_three_plus_reference": actual or retrieved})
-    measures = ("same_first_three", "same_reordered_training_figure", "beam_four", "truncate_four_to_three",
-                "beam_three", "truncate_plus_reference", "beam_three_plus_reference")
-    blocks = {"all": rows, "multiple": [row for row in rows if row["band"] != "one"]}
-    blocks.update((band, [row for row in rows if row["band"] == band]) for band in groups)
-    return {"scope": "Fixed balanced sample with 48 unique figures per reference size band",
-            "test_sha256": design["test_sha256"], "sample_sha256": sample_hash,
-            "checkpoint_sha256": wide["checkpoint_sha256"], "prediction_sha256": {4: sha256(raw_wide), 3: sha256(raw_narrow)},
-            "bands": {band: {"rows": len(block), **{key: sum(row[key] for row in block) for key in measures}}
-                      for band, block in blocks.items()}, "rows": rows}
+
+def read_beam(folder, model, width, sample, manifest, expected_checkpoint, *, mode=None, opening_hash=None):
+    suffix = mode or f"b{width}"
+    name = f"{model}-{suffix}"
+    receipt = load(folder / f"{name}.json")
+    raw = (folder / f"{name}.jsonl.gz").read_bytes()
+    if (receipt["checkpoint_sha256"] != expected_checkpoint or receipt["device"] != "cpu"
+            or receipt["threads"] != 1 or receipt["kv_cache"] is not True
+            or bool(receipt.get("given_first_clause")) != (mode == "oracle")
+            or receipt.get("opening_source_sha256") != opening_hash):
+        raise ValueError(f"{model} width {width}: checkpoint or runtime differs from the protocol.")
+    prediction_evidence(sample, receipt, raw, manifest["data_sha256"], beam_width=width)
+    fields = ("checkpoint_sha256", "step", "predictions_sha256", "seconds", "prompt_too_long", "hypotheses")
+    return prediction_rows(raw), {field: receipt[field] for field in fields}
+
+
+def compare(test, manifest, design, folder, *, continuations=False):
+    rows = manifest["rows"]
+    sample = [test[row] for row in rows]
+    decoded, receipts = {}, {}
+    for model, checkpoint in zip(MODELS, design["checkpoints"], strict=True):
+        for width in (2, 4):
+            decoded[model, width], receipts[f"{model}_beam{width}"] = read_beam(
+                folder, model, width, sample, manifest, checkpoint)
+    hits = {key: np.asarray([bool(first_hit(row)) for row in beam], dtype=np.int64)
+            for key, beam in decoded.items()}
+    mixed, rank_changes = {}, {}
+    for model in MODELS:
+        narrow, wide = decoded[model, 2], decoded[model, 4]
+        rank_changes[model] = np.asarray([ranked(a) != ranked(b)[:2] for a, b in zip(narrow, wide, strict=True)])
+    for label, width, truncate in (("generated_two_each", 2, 2), ("saved_first_two_each", 4, 2),
+                                   ("saved_four_each_backfill", 4, 4)):
+        rows_and_slots = [(a["target"], backfill(a["candidates"][:truncate], b["candidates"][:truncate]))
+                          for a, b in zip(decoded["gelu", width], decoded["swiglu", width], strict=True)]
+        mixed[label] = (np.asarray([bool(first_hit({"target": target, "candidates": beam}))
+                                   for target, beam in rows_and_slots], dtype=np.int64),
+                        np.asarray([len(beam) for _, beam in rows_and_slots]))
+    groups = np.arange(len(rows))  # Frozen sample contains one reference per normalized figure.
+    bands = {}
+    for band, indices in manifest["bands"].items():
+        included = np.isin(rows, indices)
+        baseline = hits["gelu", 4]
+        bands[band] = {"figures": len(indices),
+                       "single_matches": {f"{m}_beam{w}": int(values[included].sum())
+                                          for (m, w), values in hits.items()},
+                       "width_two_rank_changes_vs_truncated_four": {m: int(values[included].sum())
+                                                                    for m, values in rank_changes.items()},
+                       "mixed": {label: {"matches": int(values[included].sum()),
+                                         "mean_distinct_proposals": float(slots[included].mean()),
+                                         "gain_vs_gelu_beam4": float((values - baseline)[included].mean()),
+                                         "gain_95": interval(clustered_samples(values - baseline, included, groups))}
+                                 for label, (values, slots) in mixed.items()}}
+    sources = ("bench/difficulty_beam_width.py", "geo-lm/scripts/eval_aux.py", "geo-lm/geo_lm/model.py", "pipeline/translate.py")
+    result = {"sample": manifest, "training_seed": design["seed"], "receipts": receipts, "bands": bands,
+              "source_sha256": {name: sha256((ROOT / name).read_bytes()) for name in sources},
+              "serial_decode_seconds": {"single_gelu_beam4": receipts["gelu_beam4"]["seconds"],
+                                        "two_generated_width2": sum(receipts[f"{model}_beam2"]["seconds"] for model in MODELS),
+                                        "two_saved_width4": sum(receipts[f"{model}_beam4"]["seconds"] for model in MODELS)}}
+    if continuations:
+        result["continuation"] = {}
+        for model, checkpoint in zip(MODELS, design["checkpoints"], strict=True):
+            baseline = decoded[model, 4]
+            root_hash = receipts[f"{model}_beam4"]["predictions_sha256"]
+            proposed, proposed_receipt = read_beam(folder, model, 4, sample, manifest, checkpoint,
+                                                   mode="proposed", opening_hash=root_hash)
+            oracle, oracle_receipt = read_beam(folder, model, 4, sample, manifest, checkpoint, mode="oracle")
+            eligible = set(manifest["bands"]["multiple"])
+            rows_by_policy = [(start, more, control) for number, start, more, control in
+                              zip(rows, baseline, proposed, oracle, strict=True)
+                              if number in eligible and control.get("reason") != "one_clause_target"]
+            fixed_slots = [[bool(first_hit(start)), bool(first_hit(more)), bool(first_hit(control)),
+                            bool(first_hit({"target": start["target"],
+                                            "candidates": backfill(start["candidates"], more["candidates"])}))]
+                           for start, more, control in rows_by_policy]
+            values = np.asarray(fixed_slots, dtype=np.int64)
+            groups = np.arange(len(values))
+            difference = values[:, 3] - values[:, 0]
+            result["continuation"][model] = {
+                "figures_with_multiple_reference_clauses": len(values),
+                "baseline_matches": int(values[:, 0].sum()), "proposed_opening_matches": int(values[:, 1].sum()),
+                "oracle_opening_matches": int(values[:, 2].sum()), "interleaved_four_matches": int(values[:, 3].sum()),
+                "interleaved_gains_and_losses": [int((difference == sign).sum()) for sign in (1, -1)],
+                "interleaved_gain_95": interval(clustered_samples(difference, groups >= 0, groups)),
+                "rows_with_a_proposed_opening": sum(bool(more.get("opening")) for _, more, _ in rows_by_policy),
+                "rows_with_correct_proposed_opening": sum(more.get("opening") == start["target"].partition(";")[0].strip()
+                                                         for start, more, _ in rows_by_policy),
+                "proposed": proposed_receipt, "oracle": oracle_receipt,
+            }
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("replay", type=Path)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("folder", type=Path)
     parser.add_argument("--split", type=Path, default=SPLIT)
+    parser.add_argument("--per-band", type=int, default=256)
+    parser.add_argument("--design", type=Path)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--continuations", action="store_true", help="include separate oracle and predicted opening runs")
     args = parser.parse_args()
-    write_json(args.output, compare(args.replay, args.split))
+    if args.per_band < 1 or bool(args.design) != bool(args.out) or args.continuations and not args.out:
+        parser.error("Require a positive sample size. Supply design and output together to compare beams.")
+    test, split = split_evidence(args.split)
+    manifest, sample = select(test, split["sha256"]["test"], args.per_band)
+    if args.out:
+        design = load(args.design)
+        if design["test_sha256"] != manifest["test_sha256"]:
+            raise ValueError("The checkpoint study and beam evaluation use different test splits.")
+        write_json(args.out, compare(test, manifest, design, args.folder, continuations=args.continuations))
+    else:
+        args.folder.mkdir(parents=True, exist_ok=True)
+        (args.folder / "sample.txt").write_bytes(sample)
+        write_json(args.folder / "sample.json", manifest)
 
 
 if __name__ == "__main__":

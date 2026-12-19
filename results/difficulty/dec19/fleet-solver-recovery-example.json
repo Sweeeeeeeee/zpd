@@ -1,0 +1,143 @@
+{
+  "baseline_sha256": "1563dcadb701addc14a92c7975b15f3293a9cd1e9e402fa3f0f45fe1fa4f4af6",
+  "design_sha256": "09b97308817fc813aaa4cc42ee09ba1c55fc659201a646b523b2290992186bd8",
+  "budget": {
+    "time_s": 24,
+    "memory_mb": 1024,
+    "cpu_s": 34,
+    "load_s": 15
+  },
+  "slices_and_recovery_seconds": {
+    "given_6s": [
+      6,
+      null
+    ],
+    "given_12s": [
+      12,
+      null
+    ],
+    "given_20s_recovery": [
+      20,
+      3
+    ]
+  },
+  "selected_rows": [
+    180
+  ],
+  "source_sha256": {
+    "bench/difficulty_fleet_budget.py": "0f62a3bac34f4f26cdeb958d306f96ac7d94f748f664deecbc93983557b4fb51",
+    "bench/difficulty_fleet_solver.py": "608b775c4f76370b5cc0b077c92f5769bdc0fcb6a57580d6cae75a5c2abc592e",
+    "bench/difficulty_scanner_mix.py": "1be605c70aee4198e8b840822d0fa0c337d3eb9c07d3c81b665ebc62405129d8",
+    "bench/scanner_certificate.py": "03642b6e1f48ff22dca8626871dc5e732041ce720b97c135045068d88f0fda54",
+    "bench/scanner_replay.py": "694a3ce9d74b14bfc4ef8e67579d32c718e984912d5b417b917d95128fe7490a",
+    "pipeline/tools.py": "1db534c5b250eda1db40a028ad1d106d3d5db816ae5f6a776847d4191bd20011",
+    "pipeline/solve.py": "a82f8a1d25db0ee642c85a73a4c12d310cc8ea9279363b919e2c1d9a2e33c49c",
+    "pipeline/search.py": "2c4192f4df4aae8c5aa3620f95b07c3c8761e50a3e79a500649b14208cf7325c",
+    "ddar/engine.py": "853e4b1c5c9896d4b40a8e6ba67925f8ae015291b3b88c2852e5903befd92e82"
+  },
+  "positive_control": {
+    "row": "control",
+    "band": "control",
+    "input": "a b = segment a b; m = midpoint m a b ? cong a m b m",
+    "original_outcome": "verified",
+    "original_transcript": true,
+    "policies": {
+      "given_6s": {
+        "outcome": "verified",
+        "transcript": true,
+        "verified": true,
+        "traceback_recovered": false,
+        "wall_time_s": 2.337,
+        "reason": null,
+        "replay_limit": null,
+        "verified_proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- M(-0.3221, -0.7137)\n\n## Assumptions:\n\n[C0] : M is the midpoint of AB\n\n\n# Goals\n\nAM = BM : Proved [2]\n\n\n# Proof:\n\n000. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:AM = 2/1 [0]\n001. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:BM = 2/1 [1]\n002. | AB:AM = 2/1 [0], AB:BM = 2/1 [1] =(AR Deduction)> AM = BM [2]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Ratio Chasing to prove AM = BM:\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AM = BM\n\nEnd of proof."
+      },
+      "given_12s": {
+        "outcome": "verified",
+        "transcript": true,
+        "verified": true,
+        "traceback_recovered": false,
+        "wall_time_s": 2.29,
+        "reason": null,
+        "replay_limit": null,
+        "verified_proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- M(-0.3221, -0.7137)\n\n## Assumptions:\n\n[C0] : M is the midpoint of AB\n\n\n# Goals\n\nAM = BM : Proved [2]\n\n\n# Proof:\n\n000. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:AM = 2/1 [0]\n001. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:BM = 2/1 [1]\n002. | AB:AM = 2/1 [0], AB:BM = 2/1 [1] =(AR Deduction)> AM = BM [2]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Ratio Chasing to prove AM = BM:\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AM = BM\n\nEnd of proof."
+      },
+      "given_20s_recovery": {
+        "outcome": "verified",
+        "transcript": true,
+        "verified": true,
+        "traceback_recovered": false,
+        "wall_time_s": 2.084,
+        "reason": null,
+        "replay_limit": null,
+        "verified_proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- M(-0.3221, -0.7137)\n\n## Assumptions:\n\n[C0] : M is the midpoint of AB\n\n\n# Goals\n\nAM = BM : Proved [2]\n\n\n# Proof:\n\n000. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:AM = 2/1 [0]\n001. | M is the midpoint of AB [C0] =(r51 Midpoint splits in two)> AB:BM = 2/1 [1]\n002. | AB:AM = 2/1 [0], AB:BM = 2/1 [1] =(AR Deduction)> AM = BM [2]\n\n\n# Appendix: AR deductions:\n\n\n\n002. | Ratio Chasing to prove AM = BM:\n| Premise AB:AM = 2/1 gives a linear equation with coefficients {}\n| Premise AB:BM = 2/1 gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives AM = BM\n\nEnd of proof."
+      }
+    }
+  },
+  "figures": 1,
+  "summary": {
+    "given_6s": {
+      "outcomes": {
+        "goal reached before extraction stopped: circular proof dependencies": 1
+      },
+      "gained_transcripts": 0,
+      "lost_transcripts": 0,
+      "recovered_tracebacks": 0
+    },
+    "given_12s": {
+      "outcomes": {
+        "goal reached before extraction stopped: circular proof dependencies": 1
+      },
+      "gained_transcripts": 0,
+      "lost_transcripts": 0,
+      "recovered_tracebacks": 0
+    },
+    "given_20s_recovery": {
+      "outcomes": {
+        "verified": 1
+      },
+      "gained_transcripts": 1,
+      "lost_transcripts": 0,
+      "recovered_tracebacks": 1
+    }
+  },
+  "records": [
+    {
+      "row": 180,
+      "band": "one_point",
+      "input": "a = free a; b = free b; c = free c; d = on_line d b c; e = on_tline e c c d; f = on_line f a b, on_bline f a b; g = on_line g a d, on_bline g a d ? perp c e f g",
+      "original_outcome": "goal reached before extraction stopped: circular proof dependencies",
+      "original_transcript": false,
+      "policies": {
+        "given_20s_recovery": {
+          "outcome": "verified",
+          "transcript": true,
+          "verified": true,
+          "traceback_recovered": true,
+          "wall_time_s": 4.761,
+          "reason": null,
+          "replay_limit": null,
+          "verified_proof": "# Problem setup:\n\n## Points\n\n- A(0.2739, -0.4604)\n- B(-0.9181, -0.9669)\n- C(0.6265, 0.8255)\n- D(0.2108, 0.3430)\n- E(1.7310, -0.1262)\n- F(-0.3221, -0.7137)\n- G(0.2423, -0.0587)\n\n## Assumptions:\n\n[C0] : B, C, D are collinear\n[C1] : A, B, F are collinear\n[C2] : BF = AF\n[C3] : A, D, G are collinear\n[C4] : DG = AG\n[C5] : CD ⟂ CE\n\n\n# Goals\n\nCE ⟂ FG : Proved [3]\n\n\n# Proof:\n\n000. | A, B, F are collinear [C1], BF = AF [C2] =(r54 Definition of midpoint)> F is the midpoint of AB [0]\n001. | A, D, G are collinear [C3], DG = AG [C4] =(r54 Definition of midpoint)> G is the midpoint of AD [1]\n002. | F is the midpoint of AB [0], G is the midpoint of AD [1] =(r06 Base of half triangle)> FG ∥ BD [2]\n003. | B, C, D are collinear [C0], FG ∥ BD [2], CD ⟂ CE [C5] =(AR Deduction)> CE ⟂ FG [3]\n\n\n# Appendix: AR deductions:\n\n\n\n003. | Angle Chasing to prove CE ⟂ FG:\n| Premise B, C, D are collinear gives a linear equation with coefficients {}\n| Premise FG ∥ BD gives a linear equation with coefficients {}\n| Premise CD ⟂ CE gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CE ⟂ FG\n\nEnd of proof."
+        },
+        "given_6s": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 4.763,
+          "reason": "goal reached before extraction stopped: circular proof dependencies",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 4.761,
+          "reason": "goal reached before extraction stopped: circular proof dependencies",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    }
+  ]
+}

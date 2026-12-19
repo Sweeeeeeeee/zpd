@@ -15,7 +15,8 @@ from bench.latvia.scan import write_json
 
 
 BASE_PLAN = "dec17-gpu-48h-plan.json"
-TOPUPS = ("dec18-72h-topup.json", "dec19-72h-topup.json")
+TOPUPS = {"dec18-72h-topup.json": "dec18", "dec19-72h-topup.json": "dec19",
+          "dec19-horizon-bridge.json": "dec19-horizon-bridge", "dec19-small-8k-holdout.json": "dec19-small-8k-holdout"}
 BANDS = ("all", "one", "two", "three_plus", "multiple")
 
 
@@ -23,7 +24,7 @@ def plan_groups(evidence):
     base = load(evidence / BASE_PLAN)
     for slot, assignment in sorted(base.items()):
         yield "dec17", slot, assignment["jobs"]
-    for filename in TOPUPS:
+    for filename, phase in TOPUPS.items():
         path = evidence / filename
         if not path.is_file():
             continue
@@ -32,7 +33,7 @@ def plan_groups(evidence):
             for slot, jobs in batch["jobs"].items():
                 by_slot[slot].extend(jobs)
         for slot, jobs in sorted(by_slot.items()):
-            yield filename.split("-")[0], slot, jobs
+            yield phase, slot, jobs
 
 
 def planned_pairs(jobs):
@@ -62,8 +63,10 @@ def planned_pairs(jobs):
     return grouped, unpaired
 
 
-def collect_studies(evidence, test, split):
+def collect_studies(evidence, test, split, phases=()):
     for phase, slot, jobs in plan_groups(evidence):
+        if phases and phase not in phases:
+            continue
         groups, unpaired = planned_pairs(jobs)
         for labels, planned in groups.items():
             pairs, coverage = {}, Counter()
@@ -153,10 +156,10 @@ def summarize_study(study, groups, masks):
     return result
 
 
-def audit(evidence, split_path):
+def audit(evidence, split_path, phases=()):
     test, split = split_evidence(split_path)
     groups, _, masks = strata(test)
-    comparisons = [summarize_study(study, groups, masks) for study in collect_studies(evidence, test, split)]
+    comparisons = [summarize_study(study, groups, masks) for study in collect_studies(evidence, test, split, phases)]
     plans = {name:sha256((evidence/name).read_bytes()).hexdigest()
              for name in (BASE_PLAN, *TOPUPS) if (evidence/name).is_file()}
     return {"plans_sha256": plans, "test_sha256": split["sha256"]["test"], "bootstrap_draws": BOOTSTRAP_DRAWS,
@@ -170,5 +173,6 @@ if __name__ == "__main__":
     parser.add_argument("evidence", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--split", type=Path, default=SPLIT)
+    parser.add_argument("--phase", action="append", default=[], choices=("dec17", *TOPUPS.values()))
     args = parser.parse_args()
-    write_json(args.output, audit(args.evidence, args.split))
+    write_json(args.output, audit(args.evidence, args.split, args.phase))

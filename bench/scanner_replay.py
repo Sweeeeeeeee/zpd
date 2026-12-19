@@ -27,8 +27,8 @@ def printed(name):
 
 
 def noncollinear_requests(problem, proof):
-    """Extract recognized noncollinearity checks from the printed proof."""
-    setup = problem.split(" ? ", 1)[0]
+    """Request checked triples from the proof and any shared-endpoint right angle goal."""
+    setup, goal = problem.split(" ? ", 1)
     names = {printed(name): name for clause in setup.split("; ")
              for name in clause.partition(" = ")[0].split()}
     groups = set()
@@ -36,7 +36,12 @@ def noncollinear_requests(problem, proof):
         points = text.split(", ")
         if len(points) in (3, 4) and len(set(points)) == len(points) and all(point in names for point in points):
             groups.add(tuple(sorted(names[point] for point in points)))
-    return sorted(groups)[:8]
+    requests = sorted(groups)[:8]
+    predicate, *endpoints = goal.split()
+    triple = tuple(sorted(set(endpoints)))
+    if predicate == "perp" and len(triple) == 3 and triple not in requests:
+        requests.append(triple)
+    return requests
 
 
 def orientation_requests(problem, proof):
@@ -51,6 +56,16 @@ def orientation_requests(problem, proof):
                    for group, token in zip(triangles, match.groups(), strict=True)):
                 pairs.add(tuple(tuple(names[name] for name in group) for group in triangles))
     return sorted(pairs)[:4]
+
+
+def distinct_requests(problem, proof):
+    setup = problem.split(" ? ", 1)[0]
+    names = {printed(name): name for clause in setup.split("; ")
+             for name in clause.partition(" = ")[0].split()}
+    pairs = {segment(names[left], names[right]) for left, right in
+             re.findall(r"^\[N\d+\] : (\S+) ≠ (\S+)$", proof, re.MULTILINE)
+             if left in names and right in names and left != right}
+    return sorted(pairs)[:24]
 
 
 def segment(a, b):
@@ -126,12 +141,12 @@ def triangle_rule_follows(rule, premises, conclusion, orientations):
                        for angle, _, adjacent in angle_data)
         two_angles = sum(angle in premises or angle == tautological_angle for angle, _, _ in angle_data) >= 2
         return two_angles and (kind == "similar" or bool(lengths.intersection(premises)))
-    if orientation not in orientations:
-        return False
     if kind == "congruent" and conclusion in lengths | {triangle_fact("similar", left, right)}:
         return True
     ratios = {ratio_fact(a, b, c, d) for (a, c), (b, d) in combinations(sides, 2)}
-    return conclusion in ratios or any(conclusion == angle for angle, _, _ in angle_data)
+    # Reflections preserve lengths and ratios. Directed angles still need the
+    # orientation that distinguishes direct from reversed similarity.
+    return conclusion in ratios or (orientation in orientations and any(conclusion == angle for angle, _, _ in angle_data))
 
 
 def same_arc_angle(names, relation):
@@ -215,11 +230,14 @@ def thales_follows(premises, conclusion):
         return conclusion == triangle_fact("similar", (apex, a, c), (apex, b, d))
     left_segments = (segment(apex, a), segment(apex, b), segment(a, b))
     right_segments = (segment(apex, c), segment(apex, d), segment(c, d))
-    return any(conclusion == ratio_fact(left_segments[i], left_segments[j], right_segments[i], right_segments[j])
+    first_triangle = (segment(apex, a), segment(apex, c), segment(a, c))
+    second_triangle = (segment(apex, b), segment(apex, d), segment(b, d))
+    return any(conclusion == ratio_fact(first[i], first[j], second[i], second[j])
+               for first, second in ((left_segments, right_segments), (first_triangle, second_triangle))
                for i, j in combinations(range(3), 2))
 
 
-def angle_follows(premises, goal):
+def angle_follows(premises, goal, geometric_checks=()):
     if goal[0] != "angle":
         return False
     equations = []
@@ -231,7 +249,17 @@ def angle_follows(premises, goal):
             equations.extend(({ab: -1, line: 1}, Fraction(0)) for line in (ac, bc))
         else:
             return False
-    return angle_implication([*equations, (dict(goal[1]), goal[2])]) == "follows"
+    terms, turn = goal[1:]
+    result = angle_implication([*equations, (dict(terms), turn)])
+    if result != "needs_context" or turn != Fraction(1, 2):
+        return result == "follows"
+    endpoints = tuple(sorted({point for line, _ in terms for point in line}))
+    if (len(terms) != 2 or tuple(value for _, value in terms) != (1, -1) or len(endpoints) != 3
+            or ("ncoll", endpoints) not in geometric_checks):
+        return False
+    # Doubling the angle leaves parallel and perpendicular as the two roots.
+    # The independent noncollinearity certificate rules out parallel lines.
+    return angle_implication([*equations, ({line: 2 * value for line, value in terms}, 2 * turn)]) == "follows"
 
 
 def construction_facts(call):
@@ -351,11 +379,11 @@ def ratio_follows(premises, goal):
 
 
 def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=False,
-           auxiliary=None, noncollinear=(), orientations=()):
+           auxiliary=None, noncollinear=(), orientations=(), distinct=()):
     """Return checked numbered steps or the first limit of this replay language."""
 
-    def pending(reason):
-        return {"status": "unchecked", "reason": reason}
+    def pending(reason, **detail):
+        return {"status": "unchecked", "reason": reason, **detail}
 
     givens, point_names = set(), {}
     try:
@@ -367,6 +395,8 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
             point_names.update((printed(n), n) for n in names.split())
             for expression in rhs.split(", "):
                 givens.update(construction_facts(expression.split()))
+        if auxiliary is not None:
+            givens.update(construction_facts([auxiliary.construction, auxiliary.point, *auxiliary.parents]))
     except (ValueError, ZeroDivisionError):
         return pending("The input is outside the current construction-replay language.")
 
@@ -573,6 +603,7 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
         checked_orientations = {orientation_fact(left, right, row["sign"])
                                 for row in orientations for left, right in (row["triangles"],)}
         geometric_checks = {("ncoll", tuple(row["points"])) for row in noncollinear}
+        geometric_checks.update(("different", segment(*row["points"])) for row in distinct)
         for row in noncollinear:
             geometric_checks.update(("different", segment(*pair))
                                     for pair in combinations(row.get("witness", row["points"]), 2))
@@ -586,7 +617,8 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
                     return pending("A printed assumption needs separate verification.")
                 item = fact(statement)
                 if item not in established:
-                    return pending("A printed assumption could not be matched to the input.")
+                    return pending("A printed assumption could not be matched to the input.", assumption=ref[1:-1],
+                                   predicate=item[0])
                 earlier[statement] = ref[1:-1]
                 known[ref[1:-1]] = item
         for line in body.strip().splitlines():
@@ -623,14 +655,15 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
                     if not ratio_algebra or not ratio_follows(premises, parsed):
                         return pending("The cited length relations do not establish this ratio step in the selected mode.")
                 else:
-                    if not angle_algebra or not angle_follows(premises, parsed):
+                    if not angle_algebra or not angle_follows(premises, parsed, geometric_checks):
                         return pending("The cited directions do not establish this angle step in the selected mode.")
                 step = {"rule": "AR:" + entry["kind"].lower(), "premises": ids}
             else:
                 rule = label.partition(" ")[0]
                 if ((rule not in TRIANGLE_RULES and rule != "r07" and (rule in ("r51", "r29")) != (":" in statement))
                         or not follows(rule, [known[key] for key in ids], parsed)):
-                    return pending("A proof step did not follow from its cited premise under the selected rules.")
+                    return pending("A proof step did not follow from its cited premise under the selected rules.",
+                                   step=int(number), rule=rule)
                 step = {"rule": rule, **({"premise": ids[0]} if len(ids) == 1 else {"premises": ids})}
             steps.append({"step": int(number), **step, "conclusion": statement})
             known[target_id] = parsed

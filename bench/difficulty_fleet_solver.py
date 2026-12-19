@@ -12,12 +12,12 @@ from bench.difficulty_analysis import SPLIT, split_evidence, strata
 from bench.difficulty_fleet_ensemble import load_rows
 from bench.difficulty_fleet_replication import collect_studies
 from bench.difficulty_proposal_budget import backfill, first_hit
-from bench.difficulty_scanner_mix import attempt, settings
+from bench.difficulty_scanner_mix import attempt, check_proof, settings
 from bench.difficulty_staged_solver import original_jgex
 from bench.latvia.scan import ROOT, write_json
 from bench.measurement_cache import measurements, require_single_thread
 from datagen.audit_genesisgeo_split import example_keys
-from pipeline.solve import Budget
+from pipeline.solve import Budget, SolveResult
 from pipeline.translate import UntranslatableAux, aux_to_clauses
 
 
@@ -120,7 +120,8 @@ def solve_study(design_path, output):
     design = json.loads(raw)
     config, rules = settings({}, (0, 0))
     source_paths = ("bench/difficulty_fleet_solver.py", "bench/difficulty_scanner_mix.py", "bench/difficulty_staged_solver.py",
-                    "bench/scanner_certificate.py", "bench/scanner_replay.py", "pipeline/tools.py", "pipeline/solve.py")
+                    "bench/scanner_auxiliary.py", "bench/scanner_certificate.py", "bench/scanner_replay.py",
+                    "pipeline/tools.py", "pipeline/solve.py")
     meta = {"design_sha256": sha256(raw).hexdigest(), "budget": vars(BUDGET), "seed": design["seed"],
             "checkpoints": design["checkpoints"], "prediction_sha256": design["predictions"],
             "source_sha256": {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in source_paths}}
@@ -157,6 +158,49 @@ def outcome(result):
     return (result["reason"] or "no transcript").split(" (")[0]
 
 
+def recheck(raw_path):
+    raw = raw_path.read_bytes()
+    study = json.loads(raw)
+    _, allowed = settings({}, (0, 0))
+    records = []
+    for row in study["records"]:
+        arms = {}
+        for arm, result in row["results"].items():
+            transcript = result["transcript"]
+            saved = SolveResult(solved=transcript, proof=result["proof"], aux=result["aux"],
+                                wall_time=result["wall_time_s"], peak_memory_mb=result["peak_memory_mb"],
+                                cpu_time=0, depth=len(result["aux"]))
+            check = check_proof(row["problem"], saved, allowed, decoded=True)
+            arms[arm] = {"outcome": outcome(result), "transcript": transcript,
+                         "deduction_starts": result["deduction_starts"], "wall_time_s": result["wall_time_s"],
+                         "auxiliary_branch": bool(result["aux"]) if transcript else None,
+                         "recheck": check["status"], "reason": check.get("reason"),
+                         "blocked_at": {field: check[field] for field in ("assumption", "predicate", "step", "rule")
+                                        if field in check},
+                         "checked_steps": len(check.get("steps", ())) if check["status"] == "verified" else None}
+        records.append({"row": row["row"], "band": row["band"], "same_original_figure": row["same_original_figure"],
+                        "distinct_attempts": row["distinct_attempts"], "arms": arms})
+    control, *cases = records
+    if control["band"] != "control" or any(arm["recheck"] != "verified" for arm in control["arms"].values()):
+        raise ValueError("The saved positive control did not pass the revised checker.")
+    summary = {}
+    for arm in ARMS:
+        values = [row["arms"][arm] for row in cases]
+        summary[arm] = {"outcomes": dict(Counter(item["outcome"] for item in values)),
+                        "verified_after_recheck": sum(item["recheck"] == "verified" for item in values),
+                        "transcripts_from_auxiliary_branches": sum(item["auxiliary_branch"] is True for item in values),
+                        "cases_reaching_candidate_deduction": sum(item["deduction_starts"] > 1 for item in values)}
+    return {"input_sha256": sha256(raw).hexdigest(), "design_sha256": study["design_sha256"],
+            "checkpoints": study["checkpoints"], "seed": study["seed"], "budget": study["budget"],
+            "source_sha256": study["source_sha256"],
+            "recheck_sha256": {name: sha256((ROOT / name).read_bytes()).hexdigest()
+                               for name in ("bench/difficulty_fleet_solver.py", "bench/difficulty_scanner_mix.py",
+                                            "bench/scanner_certificate.py", "bench/scanner_auxiliary.py",
+                                            "bench/scanner_replay.py")},
+            "same_figure_cases": sum(row["same_original_figure"] for row in cases),
+            "summary": summary, "records": records}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     subcommands = parser.add_subparsers(dest="action", required=True)
@@ -168,10 +212,15 @@ if __name__ == "__main__":
     run = subcommands.add_parser("run")
     run.add_argument("design", type=Path)
     run.add_argument("output", type=Path)
+    replay_saved = subcommands.add_parser("recheck")
+    replay_saved.add_argument("results", type=Path)
+    replay_saved.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.action == "freeze":
         if args.per_band < 1:
             parser.error("--per-band must be positive")
         write_json(args.output, freeze(args.evidence, args.split, args.per_band))
-    else:
+    elif args.action == "run":
         solve_study(args.design, args.output)
+    else:
+        write_json(args.output, recheck(args.results))

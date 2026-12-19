@@ -1,5 +1,6 @@
 """One-point results need independent existence and complete deduction checks."""
 from bench import scanner_solver
+from bench.difficulty_scanner_mix import check_proof
 from bench.scanner_auxiliary import certify_construction
 from bench.scanner_comparison import proof_checked
 from pipeline.solve import SolveResult
@@ -58,6 +59,37 @@ def test_auxiliary_existence_rejects_collinear_circle_and_existing_midpoint():
     assert foot is not None
     assert foot.segment_is_defined("a", "x")
     assert not foot.segment_is_defined("b", "x")
+
+
+def test_decoded_midpoint_can_complete_a_checked_transcript():
+    rules = scanner_solver.domain_config("full", "all")["enabled_rules"]
+    proposals = [{"source": "cached", "clauses": ["x = on_bline x b a, on_line x a b"]}]
+    solved = SolveResult(solved=True, proof=PROOF, aux=proposals, depth=1,
+                         wall_time=4, peak_memory_mb=120, cpu_time=3)
+    assert check_proof(PROBLEM, solved, rules)["status"] == "unchecked"
+    assert check_proof(PROBLEM, solved, rules, decoded=True)["status"] == "verified"
+    solved.proof = PROOF.replace("AX:AB = 1/2 [0]", "CX:AB = 1/2 [0]", 1)
+    assert check_proof(PROBLEM, solved, rules, decoded=True)["status"] == "unchecked"
+
+
+def test_decoded_intersections_require_the_right_loci_and_defined_parents():
+    def certify(clause):
+        return certify_construction(PROBLEM, [{"source": "cached", "clauses": [clause]}], decoded=True)
+
+    circle = certify("x = on_bline x b c, on_bline x b a")
+    assert (circle.construction, circle.parents) == ("circle", ("a", "b", "c"))
+    foot = certify("x = on_tline x a b c, on_line x c b")
+    assert foot.construction == "foot"
+    assert not foot.segment_is_defined("b", "x")
+    for unsupported in (
+        "x = on_line x a b, on_bline x a c",
+        "x = on_line x a c, on_bline x c a",  # p already is this midpoint
+        "x = on_bline x a p, on_bline x p c",  # collinear parents
+        "x = on_bline x a b, on_bline x b a",  # the same bisector twice
+        "x = on_line x c b, on_tline y a b c",
+        "x = on_line x c b, on_tline x p b c, on_bline x a b",
+    ):
+        assert certify(unsupported) is None
 
 
 def test_real_circumcenter_exists_but_can_coincide_with_a_given_midpoint():

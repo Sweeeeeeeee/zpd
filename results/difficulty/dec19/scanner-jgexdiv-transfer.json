@@ -1,0 +1,126 @@
+{
+  "source_sha256": {
+    "zpd-d19-jgexdiv-full-paired.json": "5ab0aba09eb9420d2fc6760d878bafa91114b19fe7964ba410326c255fae05d0",
+    "latvian-final-deduction.json": "ccf8830f2bd2f447e6fdd18c942cd385136bcfda4dfcac1d1b0aa767ff2a2665",
+    "usamo-final-deduction.json": "85adf038c0beb7703edb14be969f2cf4906f17492b4298440f0f15ee7ce5f381",
+    "latvian-runs.json": "8ac636543bd30f9251842c8394c4f859375e4e8d3949a1968b5bed2f5a686955",
+    "usamo-runs.json": "44485c97fcab489363377effdba0ad817b12d74a18bc2244bc9f440c0dfed33c"
+  },
+  "exact_normalized_figures_excluded_from_transfer": 0,
+  "features": [
+    "input_words",
+    "points",
+    "clauses",
+    "operations",
+    "operation_types",
+    "maximum_depth",
+    "goal_depth",
+    "compound_clauses",
+    "circle_operations",
+    "angle",
+    "ratio",
+    "similarity",
+    "congruence",
+    "perp",
+    "para",
+    "circle",
+    "coll"
+  ],
+  "folds": 5,
+  "regularization": 0.02,
+  "search_budget": {
+    "time_s": 15,
+    "load_s": 15,
+    "cpu_s": 25,
+    "memory_mb": 1024
+  },
+  "external_rows": 83,
+  "external_groups": 78,
+  "reviewed_rows": 26,
+  "outcomes": {
+    "resource_limit": {
+      "external_positives": 37,
+      "reviewed_positives": 6,
+      "models": {
+        "prevalence": {
+          "external_group_validation": {
+            "auc_within_fold_pooled": 0.5,
+            "brier": 0.252568,
+            "log_loss": 0.698466
+          },
+          "reviewed_transfer": {
+            "auc_within_fold_pooled": 0.5,
+            "brier": 0.223746,
+            "log_loss": 0.640443
+          }
+        },
+        "input_length": {
+          "external_group_validation": {
+            "auc_within_fold_pooled": 0.966859,
+            "brier": 0.061951,
+            "log_loss": 0.260295
+          },
+          "reviewed_transfer": {
+            "auc_within_fold_pooled": 0.783333,
+            "brier": 0.16537,
+            "log_loss": 0.513134
+          }
+        },
+        "structure": {
+          "external_group_validation": {
+            "auc_within_fold_pooled": 0.946686,
+            "brier": 0.058238,
+            "log_loss": 0.277036
+          },
+          "reviewed_transfer": {
+            "auc_within_fold_pooled": 0.675,
+            "brier": 0.215074,
+            "log_loss": 0.597429
+          }
+        }
+      }
+    },
+    "verified": {
+      "external_positives": 27,
+      "reviewed_positives": 3,
+      "models": {
+        "prevalence": {
+          "external_group_validation": {
+            "auc_within_fold_pooled": 0.5,
+            "brier": 0.232007,
+            "log_loss": 0.659437
+          },
+          "reviewed_transfer": {
+            "auc_within_fold_pooled": 0.5,
+            "brier": 0.146136,
+            "log_loss": 0.477664
+          }
+        },
+        "input_length": {
+          "external_group_validation": {
+            "auc_within_fold_pooled": 0.955782,
+            "brier": 0.113165,
+            "log_loss": 0.345955
+          },
+          "reviewed_transfer": {
+            "auc_within_fold_pooled": 0.594203,
+            "brier": 0.119615,
+            "log_loss": 0.397134
+          }
+        },
+        "structure": {
+          "external_group_validation": {
+            "auc_within_fold_pooled": 0.969388,
+            "brier": 0.071585,
+            "log_loss": 0.251443
+          },
+          "reviewed_transfer": {
+            "auc_within_fold_pooled": 0.565217,
+            "brier": 0.136708,
+            "log_loss": 0.419247
+          }
+        }
+      }
+    }
+  }
+}

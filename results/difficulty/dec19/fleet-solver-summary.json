@@ -1,0 +1,1903 @@
+{
+  "input_sha256": "1563dcadb701addc14a92c7975b15f3293a9cd1e9e402fa3f0f45fe1fa4f4af6",
+  "design_sha256": "09b97308817fc813aaa4cc42ee09ba1c55fc659201a646b523b2290992186bd8",
+  "checkpoints": [
+    "326a8b9f567da069909b4bd447e942003465646985e7fa4ccbc1ec4bd46f7a93",
+    "ffe3dec27c78a2c58a351cf426b269b33121d35fc0b4f6001a5972211c12fb78"
+  ],
+  "seed": 43036,
+  "budget": {
+    "time_s": 24,
+    "memory_mb": 1024,
+    "cpu_s": 34,
+    "load_s": 15
+  },
+  "source_sha256": {
+    "bench/difficulty_fleet_solver.py": "a5b5da3ff2dcbbc6e98a8d00f723aef56f2275156a30c2470127c958127a80df",
+    "bench/difficulty_scanner_mix.py": "c5914c89e629f019785c44061fc011015bdba7c3f800a803ed0439e9da70447a",
+    "bench/difficulty_staged_solver.py": "e285bb308d1945fcb5431acfaeda0727afdc7564e6ced8042ae4d33cea572769",
+    "bench/scanner_certificate.py": "8d8f85032588df603b39514573e70eb0ecb9521b97533dfd3497e7e76e48f68b",
+    "bench/scanner_replay.py": "716f62ff4173a80a38211be51185c2af1f23bde2276c68a884bd5c31c6c1a2aa",
+    "pipeline/tools.py": "1db534c5b250eda1db40a028ad1d106d3d5db816ae5f6a776847d4191bd20011",
+    "pipeline/solve.py": "a82f8a1d25db0ee642c85a73a4c12d310cc8ea9279363b919e2c1d9a2e33c49c"
+  },
+  "recheck_sha256": {
+    "bench/difficulty_fleet_solver.py": "608b775c4f76370b5cc0b077c92f5769bdc0fcb6a57580d6cae75a5c2abc592e",
+    "bench/difficulty_scanner_mix.py": "1be605c70aee4198e8b840822d0fa0c337d3eb9c07d3c81b665ebc62405129d8",
+    "bench/scanner_certificate.py": "03642b6e1f48ff22dca8626871dc5e732041ce720b97c135045068d88f0fda54",
+    "bench/scanner_auxiliary.py": "17d49474d9ee4139027a6d6ad826d5d0f769828b830f79546356c7bb6fe7c357",
+    "bench/scanner_replay.py": "694a3ce9d74b14bfc4ef8e67579d32c718e984912d5b417b917d95128fe7490a"
+  },
+  "same_figure_cases": 33,
+  "summary": {
+    "given": {
+      "outcomes": {
+        "unchecked_transcript": 16,
+        "DDAR saturated and no proposer tools are enabled": 6,
+        "time limit": 5,
+        "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.": 3,
+        "goal reached before extraction stopped: circular proof dependencies": 3
+      },
+      "verified_after_recheck": 1,
+      "transcripts_from_auxiliary_branches": 0,
+      "cases_reaching_candidate_deduction": 0
+    },
+    "gelu": {
+      "outcomes": {
+        "time limit": 15,
+        "unchecked_transcript": 7,
+        "not solved within depth 1": 5,
+        "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.": 3,
+        "goal reached before extraction stopped: time limit": 2,
+        "goal reached before extraction stopped: circular proof dependencies": 1
+      },
+      "verified_after_recheck": 1,
+      "transcripts_from_auxiliary_branches": 0,
+      "cases_reaching_candidate_deduction": 22
+    },
+    "swiglu": {
+      "outcomes": {
+        "time limit": 18,
+        "unchecked_transcript": 7,
+        "not solved within depth 1": 2,
+        "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.": 3,
+        "goal reached before extraction stopped: circular proof dependencies": 1,
+        "goal reached before extraction stopped: time limit": 2
+      },
+      "verified_after_recheck": 1,
+      "transcripts_from_auxiliary_branches": 0,
+      "cases_reaching_candidate_deduction": 22
+    },
+    "mixed": {
+      "outcomes": {
+        "time limit": 17,
+        "unchecked_transcript": 7,
+        "not solved within depth 1": 3,
+        "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.": 3,
+        "goal reached before extraction stopped: circular proof dependencies": 1,
+        "goal reached before extraction stopped: time limit": 2
+      },
+      "verified_after_recheck": 1,
+      "transcripts_from_auxiliary_branches": 0,
+      "cases_reaching_candidate_deduction": 22
+    }
+  },
+  "records": [
+    {
+      "row": "control",
+      "band": "control",
+      "same_original_figure": true,
+      "distinct_attempts": 1,
+      "arms": {
+        "given": {
+          "outcome": "verified",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 1.98,
+          "auxiliary_branch": false,
+          "recheck": "verified",
+          "reason": null,
+          "blocked_at": {},
+          "checked_steps": 3
+        },
+        "gelu": {
+          "outcome": "verified",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 1.98,
+          "auxiliary_branch": false,
+          "recheck": "verified",
+          "reason": null,
+          "blocked_at": {},
+          "checked_steps": 3
+        },
+        "swiglu": {
+          "outcome": "verified",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 1.98,
+          "auxiliary_branch": false,
+          "recheck": "verified",
+          "reason": null,
+          "blocked_at": {},
+          "checked_steps": 3
+        },
+        "mixed": {
+          "outcome": "verified",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 1.98,
+          "auxiliary_branch": false,
+          "recheck": "verified",
+          "reason": null,
+          "blocked_at": {},
+          "checked_steps": 3
+        }
+      }
+    },
+    {
+      "row": 1376,
+      "band": "multi_point_mixed_hit_gelu_miss",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.501,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.449,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 4,
+          "wall_time_s": 25.536,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 12.43,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 824,
+      "band": "multi_point_mixed_hit_gelu_miss",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.603,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 2,
+          "wall_time_s": 25.611,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 22.277,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 2,
+          "wall_time_s": 25.713,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1266,
+      "band": "multi_point_mixed_hit_gelu_miss",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "mixed": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 5.014,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "ncoll"
+          },
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 5.013,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "ncoll"
+          },
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 5.114,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "ncoll"
+          },
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 5.213,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "ncoll"
+          },
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 426,
+      "band": "multi_point_mixed_hit_gelu_miss",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 9.609,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "ncoll"
+          },
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "not solved within depth 1",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 24.601,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.919,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 4,
+          "wall_time_s": 25.972,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 53,
+      "band": "multi_point_mixed_hit_gelu_miss",
+      "same_original_figure": true,
+      "distinct_attempts": 3,
+      "arms": {
+        "gelu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 2.741,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 2.741,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 2.689,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 2.741,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 224,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.767,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.761,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 25.705,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.816,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 571,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.974,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 7.485,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.714,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.717,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 264,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "given": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 22.272,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.705,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 4,
+          "wall_time_s": 25.71,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.868,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1075,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.918,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.966,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.971,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 22.674,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1466,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "swiglu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 7.189,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 7.333,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 7.385,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 7.286,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1661,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "mixed": {
+          "outcome": "not solved within depth 1",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 24.857,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 25.213,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "not solved within depth 1",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.326,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "not solved within depth 1",
+          "transcript": false,
+          "deduction_starts": 4,
+          "wall_time_s": 19.806,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1259,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "given": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 1.983,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 2.033,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 2.032,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 1.979,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 212,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 25.769,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 25.816,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 25.613,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 25.615,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1665,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "swiglu": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 1.931,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 1.878,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 2.031,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 2.031,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 325,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 4,
+          "wall_time_s": 25.719,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 8.394,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "ncoll"
+          },
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 4,
+          "wall_time_s": 25.765,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 4,
+          "wall_time_s": 25.71,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 551,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 18.389,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "not solved within depth 1",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 20.459,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.564,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "not solved within depth 1",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 13.145,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1158,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 2,
+          "wall_time_s": 25.519,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 2,
+          "wall_time_s": 25.571,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 2,
+          "wall_time_s": 25.56,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 25.509,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 314,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.571,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "not solved within depth 1",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 18.497,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 13.851,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "not solved within depth 1",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 18.395,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 749,
+      "band": "other_multi_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "mixed": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 1.78,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 1.83,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 1.832,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 1.831,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 543,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 8.092,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N1",
+            "predicate": "ncoll"
+          },
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 2,
+          "wall_time_s": 25.619,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 2,
+          "wall_time_s": 25.608,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 2,
+          "wall_time_s": 25.552,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1109,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.556,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.555,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.611,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 25.567,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 715,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "swiglu": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 24.712,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 24.614,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 6.879,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "goal reached before extraction stopped: time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.627,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1136,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "mixed": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 7.436,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 7.535,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 7.486,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 7.383,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1937,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 2.237,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "ncoll"
+          },
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 2.289,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "ncoll"
+          },
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 2.184,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "ncoll"
+          },
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 2.187,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "ncoll"
+          },
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1356,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "gelu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 5.064,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "different"
+          },
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 5.164,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "different"
+          },
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 5.368,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "different"
+          },
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 5.518,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "different"
+          },
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 9,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "swiglu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 6.379,
+          "auxiliary_branch": false,
+          "recheck": "verified",
+          "reason": null,
+          "blocked_at": {},
+          "checked_steps": 9
+        },
+        "mixed": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 6.428,
+          "auxiliary_branch": false,
+          "recheck": "verified",
+          "reason": null,
+          "blocked_at": {},
+          "checked_steps": 9
+        },
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 6.227,
+          "auxiliary_branch": false,
+          "recheck": "verified",
+          "reason": null,
+          "blocked_at": {},
+          "checked_steps": 9
+        },
+        "gelu": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 6.072,
+          "auxiliary_branch": false,
+          "recheck": "verified",
+          "reason": null,
+          "blocked_at": {},
+          "checked_steps": 9
+        }
+      }
+    },
+    {
+      "row": 1134,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.772,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 14.207,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "A printed assumption could not be matched to the input.",
+          "blocked_at": {
+            "assumption": "N0",
+            "predicate": "ncoll"
+          },
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 2,
+          "wall_time_s": 25.516,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 2,
+          "wall_time_s": 25.521,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 630,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 21.277,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "Original construction was not certified",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "not solved within depth 1",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 23.398,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "not solved within depth 1",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 23.552,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.516,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 397,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.517,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 4,
+          "wall_time_s": 25.52,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 4,
+          "wall_time_s": 25.519,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 25.46,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1799,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "swiglu": {
+          "outcome": "goal reached before extraction stopped: time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.542,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "goal reached before extraction stopped: time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.602,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 5.836,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.817,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1698,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 26.145,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 8.963,
+          "auxiliary_branch": false,
+          "recheck": "unchecked",
+          "reason": "The printed facts are outside the current step-replay language.",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.887,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 4,
+          "wall_time_s": 26.035,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 180,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "given": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 5.875,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "gelu": {
+          "outcome": "goal reached before extraction stopped: time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.796,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "goal reached before extraction stopped: time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.792,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "goal reached before extraction stopped: time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.893,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1609,
+      "band": "one_point",
+      "same_original_figure": true,
+      "distinct_attempts": 4,
+      "arms": {
+        "gelu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.771,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "swiglu": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.775,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "mixed": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 25.82,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 21.886,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    }
+  ]
+}

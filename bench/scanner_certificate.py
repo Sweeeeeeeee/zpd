@@ -210,7 +210,8 @@ def _bounded_calculation(request):
     resource.setrlimit(resource.RLIMIT_CPU, (TIME_LIMIT, TIME_LIMIT))
     if request.startswith("{"):
         payload = json.loads(request)
-        return calculate(payload["problem"], payload["noncollinear"], payload.get("orientations", ()))
+        return calculate(payload["problem"], payload["noncollinear"], payload.get("orientations", ()),
+                         payload.get("distinct", ()))
     return calculate(request)
 
 
@@ -239,11 +240,11 @@ def _hosted_certificate(problem):
             worker.close()
 
 
-def goal_certificate(problem, *, reuse_imports=False, noncollinear=(), orientations=()):
+def goal_certificate(problem, *, reuse_imports=False, noncollinear=(), orientations=(), distinct=()):
     """Check validated, normalized scanner input with a separate bounded process."""
     setup, goal = problem.split(" ? ")
     secant_certificate = secant_product_certificate(setup, goal)
-    if secant_certificate and not noncollinear and not orientations:
+    if secant_certificate and not noncollinear and not orientations and not distinct:
         return secant_certificate
     clauses = [[call for text in clause.split(" = ")[1].split(", ") for call in expand_intersection(text.split())]
                for clause in setup.split("; ")]
@@ -262,8 +263,9 @@ def goal_certificate(problem, *, reuse_imports=False, noncollinear=(), orientati
             return metric or secant_certificate
         return {"status": "outside_scope", "reason": "This construction or goal is outside the coordinate checker."}
     request = problem
-    if noncollinear or orientations:
-        request = json.dumps({"problem": problem, "noncollinear": noncollinear, "orientations": orientations})
+    if noncollinear or orientations or distinct:
+        request = json.dumps({"problem": problem, "noncollinear": noncollinear, "orientations": orientations,
+                              "distinct": distinct})
     try:
         if reuse_imports and len(os.listdir("/proc/self/task")) == 1:
             result = _hosted_certificate(request)
@@ -386,7 +388,33 @@ def orientation_certificates(diagram, orientations, noncollinear):
     return checked
 
 
-def calculate(problem, noncollinear=(), orientations=()):
+def distinct_certificates(diagram, noncollinear, requested):
+    """Use an independently noncollinear affine basis to prove distinct endpoints."""
+    from bench.latvia.exact_coordinates import det, reduced
+
+    bases = {tuple(proof.get("witness", proof["points"])) for proof in noncollinear}
+    bases = sorted(basis for basis in bases if len(basis) == 3)
+    known = {side(*pair) for basis in bases for pair in combinations(basis, 2)}
+    result = []
+    for pair in requested:
+        if len(pair) != 2 or pair[0] == pair[1] or not set(pair) <= diagram.points.keys():
+            continue
+        pair = side(*pair)
+        if pair in known:
+            continue
+        delta = diagram.points[pair[1]] - diagram.points[pair[0]]
+        for basis in bases:
+            a, b, c = (diagram.points[name] for name in basis)
+            u, v = b - a, c - a
+            area = det(u, v)
+            x, y = reduced(det(delta, v) / area), reduced(det(u, delta) / area)
+            if x.is_Rational and y.is_Rational and (x != 0 or y != 0):
+                result.append({"points": list(pair), "basis": list(basis), "coefficients": [str(x), str(y)]})
+                break
+    return result
+
+
+def calculate(problem, noncollinear=(), orientations=(), distinct=()):
     from bench.latvia.exact_coordinates import Diagram, Degenerate, Unsupported, det, parse, reduced
 
     clauses, (goal,) = parse(problem)
@@ -496,6 +524,8 @@ def calculate(problem, noncollinear=(), orientations=()):
         if cyclic and not any(set(proof["points"]) == set(cyclic) for proof in proofs):
             return {"status": "unverified", "reason": "The calculation could not prove a noncollinear triple on the circle."}
         result["noncollinear"] = proofs
+        if distinct and not circle_parameters:
+            result["distinct"] = distinct_certificates(diagram, proofs, distinct)
         if orientations:
             result["orientations"] = orientation_certificates(diagram, orientations, proofs)
         if triangle_pair is not None:

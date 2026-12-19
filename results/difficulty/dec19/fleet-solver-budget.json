@@ -1,0 +1,1161 @@
+{
+  "baseline_sha256": "1563dcadb701addc14a92c7975b15f3293a9cd1e9e402fa3f0f45fe1fa4f4af6",
+  "design_sha256": "09b97308817fc813aaa4cc42ee09ba1c55fc659201a646b523b2290992186bd8",
+  "budget": {
+    "time_s": 24,
+    "memory_mb": 1024,
+    "cpu_s": 34,
+    "load_s": 15
+  },
+  "slices_and_recovery_seconds": {
+    "given_6s": [
+      6,
+      null
+    ],
+    "given_12s": [
+      12,
+      null
+    ],
+    "given_20s_recovery": [
+      20,
+      3
+    ]
+  },
+  "source_sha256": {
+    "bench/difficulty_fleet_budget.py": "6e3d539dc96d371287b68f6893740ea7809b8b6695f96d94838cfafdb607a90b",
+    "bench/difficulty_fleet_solver.py": "608b775c4f76370b5cc0b077c92f5769bdc0fcb6a57580d6cae75a5c2abc592e",
+    "bench/difficulty_scanner_mix.py": "1be605c70aee4198e8b840822d0fa0c337d3eb9c07d3c81b665ebc62405129d8",
+    "bench/scanner_certificate.py": "03642b6e1f48ff22dca8626871dc5e732041ce720b97c135045068d88f0fda54",
+    "bench/scanner_replay.py": "694a3ce9d74b14bfc4ef8e67579d32c718e984912d5b417b917d95128fe7490a",
+    "pipeline/tools.py": "1db534c5b250eda1db40a028ad1d106d3d5db816ae5f6a776847d4191bd20011",
+    "pipeline/solve.py": "a82f8a1d25db0ee642c85a73a4c12d310cc8ea9279363b919e2c1d9a2e33c49c",
+    "pipeline/search.py": "2c4192f4df4aae8c5aa3620f95b07c3c8761e50a3e79a500649b14208cf7325c",
+    "ddar/engine.py": "853e4b1c5c9896d4b40a8e6ba67925f8ae015291b3b88c2852e5903befd92e82"
+  },
+  "positive_control": {
+    "row": "control",
+    "band": "control",
+    "original_outcome": "verified",
+    "original_transcript": true,
+    "policies": {
+      "given_6s": {
+        "outcome": "verified",
+        "transcript": true,
+        "verified": true,
+        "traceback_recovered": false,
+        "wall_time_s": 2.85,
+        "reason": null,
+        "replay_limit": null
+      },
+      "given_12s": {
+        "outcome": "verified",
+        "transcript": true,
+        "verified": true,
+        "traceback_recovered": false,
+        "wall_time_s": 2.806,
+        "reason": null,
+        "replay_limit": null
+      },
+      "given_20s_recovery": {
+        "outcome": "verified",
+        "transcript": true,
+        "verified": true,
+        "traceback_recovered": false,
+        "wall_time_s": 2.748,
+        "reason": null,
+        "replay_limit": null
+      }
+    }
+  },
+  "figures": 30,
+  "summary": {
+    "given_6s": {
+      "outcomes": {
+        "DDAR saturated and no proposer tools are enabled": 20,
+        "unchecked_transcript": 6,
+        "time limit": 1,
+        "verified": 1,
+        "goal reached before extraction stopped: circular proof dependencies": 2
+      },
+      "gained_transcripts": 0,
+      "lost_transcripts": 9,
+      "recovered_tracebacks": 0
+    },
+    "given_12s": {
+      "outcomes": {
+        "DDAR saturated and no proposer tools are enabled": 13,
+        "unchecked_transcript": 10,
+        "time limit": 3,
+        "goal reached before extraction stopped: circular proof dependencies": 3,
+        "verified": 1
+      },
+      "gained_transcripts": 0,
+      "lost_transcripts": 5,
+      "recovered_tracebacks": 0
+    },
+    "given_20s_recovery": {
+      "outcomes": {
+        "unchecked_transcript": 13,
+        "DDAR saturated and no proposer tools are enabled": 9,
+        "time limit": 4,
+        "goal reached before extraction stopped: circular proof dependencies": 2,
+        "verified": 2
+      },
+      "gained_transcripts": 1,
+      "lost_transcripts": 2,
+      "recovered_tracebacks": 1
+    }
+  },
+  "records": [
+    {
+      "row": 1376,
+      "band": "multi_point_mixed_hit_gelu_miss",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_12s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 14.826,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_20s_recovery": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 16.896,
+          "reason": null,
+          "replay_limit": "Original construction was not certified"
+        },
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 14.468,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 824,
+      "band": "multi_point_mixed_hit_gelu_miss",
+      "original_outcome": "DDAR saturated and no proposer tools are enabled",
+      "original_transcript": false,
+      "policies": {
+        "given_20s_recovery": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 23.003,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 17.745,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 17.696,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 1266,
+      "band": "multi_point_mixed_hit_gelu_miss",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_6s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 5.68,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        },
+        "given_12s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 5.677,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        },
+        "given_20s_recovery": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 5.986,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        }
+      }
+    },
+    {
+      "row": 426,
+      "band": "multi_point_mixed_hit_gelu_miss",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_12s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 10.833,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        },
+        "given_20s_recovery": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 10.828,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        },
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.961,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 53,
+      "band": "multi_point_mixed_hit_gelu_miss",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_20s_recovery": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 3.103,
+          "reason": null,
+          "replay_limit": "Original construction was not certified"
+        },
+        "given_6s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 3.097,
+          "reason": null,
+          "replay_limit": "Original construction was not certified"
+        },
+        "given_12s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 3.102,
+          "reason": null,
+          "replay_limit": "Original construction was not certified"
+        }
+      }
+    },
+    {
+      "row": 224,
+      "band": "other_multi_point",
+      "original_outcome": "time limit",
+      "original_transcript": false,
+      "policies": {
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 9.916,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "time limit",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 25.874,
+          "reason": "time limit (24s)",
+          "replay_limit": "No transcript returned"
+        },
+        "given_20s_recovery": {
+          "outcome": "time limit",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 25.57,
+          "reason": "time limit (24s)",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 571,
+      "band": "other_multi_point",
+      "original_outcome": "DDAR saturated and no proposer tools are enabled",
+      "original_transcript": false,
+      "policies": {
+        "given_12s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 7.951,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_20s_recovery": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.056,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 7.849,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 264,
+      "band": "other_multi_point",
+      "original_outcome": "DDAR saturated and no proposer tools are enabled",
+      "original_transcript": false,
+      "policies": {
+        "given_20s_recovery": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 22.453,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.753,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 17.036,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 1075,
+      "band": "other_multi_point",
+      "original_outcome": "DDAR saturated and no proposer tools are enabled",
+      "original_transcript": false,
+      "policies": {
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.607,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 15.176,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_20s_recovery": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 22.495,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 1466,
+      "band": "other_multi_point",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_12s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.253,
+          "reason": null,
+          "replay_limit": "Original construction was not certified"
+        },
+        "given_20s_recovery": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.413,
+          "reason": null,
+          "replay_limit": "Original construction was not certified"
+        },
+        "given_6s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.204,
+          "reason": null,
+          "replay_limit": "Original construction was not certified"
+        }
+      }
+    },
+    {
+      "row": 1661,
+      "band": "other_multi_point",
+      "original_outcome": "DDAR saturated and no proposer tools are enabled",
+      "original_transcript": false,
+      "policies": {
+        "given_20s_recovery": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 22.489,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.196,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 14.003,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 212,
+      "band": "other_multi_point",
+      "original_outcome": "time limit",
+      "original_transcript": false,
+      "policies": {
+        "given_12s": {
+          "outcome": "time limit",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 25.873,
+          "reason": "time limit (24s)",
+          "replay_limit": "No transcript returned"
+        },
+        "given_20s_recovery": {
+          "outcome": "time limit",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 26.032,
+          "reason": "time limit (24s)",
+          "replay_limit": "No transcript returned"
+        },
+        "given_6s": {
+          "outcome": "time limit",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 26.082,
+          "reason": "time limit (24s)",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 325,
+      "band": "other_multi_point",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.401,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 9.362,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        },
+        "given_20s_recovery": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 9.362,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        }
+      }
+    },
+    {
+      "row": 551,
+      "band": "other_multi_point",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_12s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 14.714,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_20s_recovery": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 22.449,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.857,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 1158,
+      "band": "other_multi_point",
+      "original_outcome": "time limit",
+      "original_transcript": false,
+      "policies": {
+        "given_20s_recovery": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 23.002,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 24.314,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 23.66,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 314,
+      "band": "other_multi_point",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.907,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 14.716,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_20s_recovery": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 16.691,
+          "reason": null,
+          "replay_limit": "Original construction was not certified"
+        }
+      }
+    },
+    {
+      "row": 543,
+      "band": "one_point",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_20s_recovery": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 9.87,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        },
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.606,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.906,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        }
+      }
+    },
+    {
+      "row": 1109,
+      "band": "one_point",
+      "original_outcome": "time limit",
+      "original_transcript": false,
+      "policies": {
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 10.216,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "time limit",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 26.129,
+          "reason": "time limit (24s)",
+          "replay_limit": "No transcript returned"
+        },
+        "given_20s_recovery": {
+          "outcome": "time limit",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 26.18,
+          "reason": "time limit (24s)",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 715,
+      "band": "one_point",
+      "original_outcome": "goal reached before extraction stopped: circular proof dependencies",
+      "original_transcript": false,
+      "policies": {
+        "given_12s": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.656,
+          "reason": "goal reached before extraction stopped: circular proof dependencies",
+          "replay_limit": "No transcript returned"
+        },
+        "given_20s_recovery": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.708,
+          "reason": "goal reached before extraction stopped: circular proof dependencies",
+          "replay_limit": "No transcript returned"
+        },
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.346,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 1136,
+      "band": "one_point",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_20s_recovery": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 9.362,
+          "reason": null,
+          "replay_limit": "Original construction was not certified"
+        },
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.609,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 9.92,
+          "reason": null,
+          "replay_limit": "Original construction was not certified"
+        }
+      }
+    },
+    {
+      "row": 1937,
+      "band": "one_point",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_6s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 2.95,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        },
+        "given_12s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 3.009,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        },
+        "given_20s_recovery": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 3.004,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        }
+      }
+    },
+    {
+      "row": 1356,
+      "band": "one_point",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_12s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 6.486,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        },
+        "given_20s_recovery": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 6.433,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        },
+        "given_6s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 6.389,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        }
+      }
+    },
+    {
+      "row": 9,
+      "band": "one_point",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_20s_recovery": {
+          "outcome": "verified",
+          "transcript": true,
+          "verified": true,
+          "traceback_recovered": false,
+          "wall_time_s": 7.7,
+          "reason": null,
+          "replay_limit": null
+        },
+        "given_6s": {
+          "outcome": "verified",
+          "transcript": true,
+          "verified": true,
+          "traceback_recovered": false,
+          "wall_time_s": 6.939,
+          "reason": null,
+          "replay_limit": null
+        },
+        "given_12s": {
+          "outcome": "verified",
+          "transcript": true,
+          "verified": true,
+          "traceback_recovered": false,
+          "wall_time_s": 6.734,
+          "reason": null,
+          "replay_limit": null
+        }
+      }
+    },
+    {
+      "row": 1134,
+      "band": "one_point",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 8.145,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 14.508,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_20s_recovery": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 15.162,
+          "reason": null,
+          "replay_limit": "A printed assumption could not be matched to the input."
+        }
+      }
+    },
+    {
+      "row": 630,
+      "band": "one_point",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_12s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 14.102,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_20s_recovery": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 22.233,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 7.994,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 397,
+      "band": "one_point",
+      "original_outcome": "time limit",
+      "original_transcript": false,
+      "policies": {
+        "given_20s_recovery": {
+          "outcome": "time limit",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 25.619,
+          "reason": "time limit (24s)",
+          "replay_limit": "No transcript returned"
+        },
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 7.893,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 15.216,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 1799,
+      "band": "one_point",
+      "original_outcome": "goal reached before extraction stopped: circular proof dependencies",
+      "original_transcript": false,
+      "policies": {
+        "given_6s": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 4.357,
+          "reason": "goal reached before extraction stopped: circular proof dependencies",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 4.258,
+          "reason": "goal reached before extraction stopped: circular proof dependencies",
+          "replay_limit": "No transcript returned"
+        },
+        "given_20s_recovery": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 4.815,
+          "reason": "goal reached before extraction stopped: circular proof dependencies",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 1698,
+      "band": "one_point",
+      "original_outcome": "unchecked_transcript",
+      "original_transcript": true,
+      "policies": {
+        "given_12s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 7.286,
+          "reason": null,
+          "replay_limit": "The printed facts are outside the current step-replay language."
+        },
+        "given_20s_recovery": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 7.287,
+          "reason": null,
+          "replay_limit": "The printed facts are outside the current step-replay language."
+        },
+        "given_6s": {
+          "outcome": "unchecked_transcript",
+          "transcript": true,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 7.488,
+          "reason": null,
+          "replay_limit": "The printed facts are outside the current step-replay language."
+        }
+      }
+    },
+    {
+      "row": 180,
+      "band": "one_point",
+      "original_outcome": "goal reached before extraction stopped: circular proof dependencies",
+      "original_transcript": false,
+      "policies": {
+        "given_20s_recovery": {
+          "outcome": "verified",
+          "transcript": true,
+          "verified": true,
+          "traceback_recovered": true,
+          "wall_time_s": 5.523,
+          "reason": null,
+          "replay_limit": null
+        },
+        "given_6s": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 5.167,
+          "reason": "goal reached before extraction stopped: circular proof dependencies",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "goal reached before extraction stopped: circular proof dependencies",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 5.219,
+          "reason": "goal reached before extraction stopped: circular proof dependencies",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    },
+    {
+      "row": 1609,
+      "band": "one_point",
+      "original_outcome": "DDAR saturated and no proposer tools are enabled",
+      "original_transcript": false,
+      "policies": {
+        "given_6s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 11.228,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_12s": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 14.613,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        },
+        "given_20s_recovery": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "verified": false,
+          "traceback_recovered": false,
+          "wall_time_s": 22.596,
+          "reason": "DDAR saturated and no proposer tools are enabled",
+          "replay_limit": "No transcript returned"
+        }
+      }
+    }
+  ]
+}

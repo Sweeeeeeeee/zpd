@@ -9,7 +9,7 @@ from pathlib import Path
 
 from bench.latvia.scan import write_json
 from bench.measurement_cache import measurements, require_single_thread
-from bench.scanner_replay import orientation_requests, replay
+from bench.scanner_replay import distinct_requests, orientation_requests, replay
 from bench.scanner_solver import certify_construction, domain_config, goal_certificate, noncollinear_requests
 from pipeline.solve import Budget, solve
 
@@ -49,18 +49,19 @@ def settings(weights, slots):
     return config, rules["enabled_rules"]
 
 
-def check_proof(problem, result, allowed):
+def check_proof(problem, result, allowed, *, decoded=False):
     if not result.solved or not result.proof:
         return {"status": "unchecked", "reason": "No transcript returned"}
     figure = goal_certificate(problem, noncollinear=noncollinear_requests(problem, result.proof),
-                              orientations=orientation_requests(problem, result.proof))
+                              orientations=orientation_requests(problem, result.proof),
+                              distinct=distinct_requests(problem, result.proof))
     if figure["status"] != "verified":
         return {"status": "unchecked", "reason": "Original construction was not certified"}
     options = {"ratio_algebra": True, "angle_algebra": True, "noncollinear": figure.get("noncollinear", ()),
-               "orientations": figure.get("orientations", ())}
+               "orientations": figure.get("orientations", ()), "distinct": figure.get("distinct", ())}
     checked = replay(problem, result.proof, allowed, **options)
     if checked["status"] != "verified" and result.aux:
-        auxiliary = certify_construction(problem, result.aux)
+        auxiliary = certify_construction(problem, result.aux, decoded=decoded)
         if auxiliary is not None:
             checked = replay(problem, result.proof, allowed, auxiliary=auxiliary, **options)
     return checked
@@ -71,9 +72,9 @@ def attempt(problem, config, rules, budget):
     result = solve(problem, config, budget, observations=observed)
     return {"transcript": result.solved and bool(result.proof),
             "proof": result.proof, "aux": result.aux,
-            "verification": check_proof(problem, result, rules),
+            "verification": check_proof(problem, result, rules, decoded=True),
             "reason": result.failure_reason, "deduction_starts": len(observed.get("deduction_starts_s", ())),
-            "original_figure": observed.get("original_figure"),
+            "original_figure": observed.get("original_figure"), "traceback_recovered": result.traceback_recovered,
             "wall_time_s": result.wall_time, "peak_memory_mb": result.peak_memory_mb}
 
 
@@ -95,7 +96,8 @@ def run(weights, output):
         "input_sha256": {path.name: digest(path) for path in (archive_path, control_path)},
         "checkpoints": {model: digest(path) for model, path in weights.items()},
         "code_sha256": {path: digest(ROOT / path) for path in ("bench/difficulty_scanner_mix.py",
-                        "bench/scanner_replay.py", "pipeline/search.py", "pipeline/solve.py", "pipeline/transformer_tool.py")},
+                        "bench/scanner_auxiliary.py", "bench/scanner_replay.py", "pipeline/search.py",
+                        "pipeline/solve.py", "pipeline/transformer_tool.py")},
         "proposer_slots": {arm: list(slots) for arm, slots in ARMS.items()}, "budget": vars(budget),
     }
     expected = load(BASE / "analysis.json")["holdout"]["models"]

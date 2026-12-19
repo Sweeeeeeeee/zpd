@@ -79,19 +79,43 @@ def circumcenter_justification(setup, points, parents):
     return None
 
 
-def certify_construction(problem, proposals):
+def equivalent_construction(name, body):
+    calls = body.split(", ")
+    if len(calls) == 1:
+        return calls[0].split()
+    if len(calls) != 2:
+        return []
+    left, right = sorted(call.split() for call in calls)
+    if not all(len(call) >= 4 and call[1] == name for call in (left, right)):
+        return []
+    if left[0] == right[0] == "on_bline" and len(left) == len(right) == 4:
+        vertices = set(left[2:]) | set(right[2:])
+        if len(set(left[2:])) == len(set(right[2:])) == 2 and len(vertices) == 3:
+            return ["circle", name, *sorted(vertices)]
+    if left[0] == "on_bline" and right[0] == "on_line" and len(left) == len(right) == 4:
+        if sorted(left[2:]) == sorted(right[2:]):
+            return ["midpoint", name, *left[2:]]
+    if left[0] == "on_line" and right[0] == "on_tline" and len(left) == 4 and len(right) == 5:
+        if sorted(left[2:]) == sorted(right[3:]):
+            return ["foot", name, *right[2:]]
+    return []
+
+
+def certify_construction(problem, proposals, *, decoded=False):
     """Admit only constructions that exist throughout the original figure's domain."""
     if len(proposals) != 1 or not isinstance(proposals[0], dict):
         return None
     proposal = proposals[0]
     clauses = proposal.get("clauses")
-    if proposal.get("source") != "heuristics" or not isinstance(clauses, list) or len(clauses) != 1:
+    if not decoded and proposal.get("source") != "heuristics":
+        return None
+    if not isinstance(clauses, list) or len(clauses) != 1:
         return None
     clause, = clauses
     if not isinstance(clause, str) or clause.count(" = ") != 1:
         return None
     name, body = clause.split(" = ")
-    tokens = body.split()
+    tokens = equivalent_construction(name, body) if decoded else body.split()
     if len(tokens) < 2:
         return None
     operation, output, *parents = tokens
