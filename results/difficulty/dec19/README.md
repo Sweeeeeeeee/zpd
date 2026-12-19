@@ -4,6 +4,8 @@
 
 The initial snapshot contained 738 held-out test receipts and 360 complete matched pairs. Both arms of a pair shared the worker, random seed, figure split, four-rank decoder and BF16 training. The audit verifies the completed training logs, validation-selected checkpoint steps and exact prediction digests. An additional 18 test receipts do not enter the complete pairs. The comparison uses the same held-out figures as the earlier study and new model checkpoints trained on additional seeds. [Paired records](fleet-replication-initial.json)
 
+The latest snapshot contains 809 test receipts and 413 complete matched pairs across 28 contrasts. Several follow-up comparisons use an already completed checkpoint as a control. [Full audit](fleet-replication-latest.json) · [Follow-up pairs](fleet-prioritized-runs.json)
+
 | Change | Complete pairs | Multi-point exact matching change | 95% interval | Median paired training time |
 |---|---:|---:|---:|---:|
 | Large, 6,000 to 10,000 updates | 17 | +4.77 pp | +2.02 to +7.58 pp | 1.66× |
@@ -20,6 +22,10 @@ Normalizing auxiliary names and supported predicate symmetries preserved the mai
 On three Small microbatch-eight seeds run on the same worker, the 6,000-, 8,000- and 10,000-update regimens matched 16.53%, 19.78% and 24.67% of multi-point references. Median training times were 346, 456 and 573 seconds. Moving from 8,000 to 10,000 updates gained 4.89 percentage points at 1.25 times the training time. The crossed interval was −2.85 to +12.84 points. The 8,000-update arm reused the same three 10,000-update controls used for the shorter regimen. [Prioritized training records](fleet-prioritized-runs.json)
 
 On six separate Small microbatch-eight seeds, moving from 8,000 to 10,000 updates increased multi-point matching from 22.12% to 24.97% at 1.24 times the training time. The longer schedule won on four seeds and the shorter won on two. The crossed interval was −0.88 to +6.87 percentage points. [Held-out training schedules](fleet-prioritized-runs.json)
+
+At microbatch four, separate 8,000-to-10,000-update comparisons gained 1.79 percentage points for Medium GELU and 0.20 for Medium SwiGLU across three paired seeds each. Together with the roughly 1.25 training-time ratios, the intervals of −2.22 to +5.71 and −5.19 to +5.37 points quantify the uncertainty over the final 2,000 updates. [Medium training schedules](fleet-prioritized-runs.json)
+
+In a four-seed 10,000-update confirmation for Medium SwiGLU, microbatch eight used 59.3% of the training time of microbatch four on the same worker. Multi-point matching was 27.68% and 26.88%, respectively. The crossed interval for the difference was −2.67 to +4.39 points. A separate four-seed comparison at microbatch eight matched 25.60% with Medium at 7,000 updates and 23.51% with Small at 10,000 updates. Medium took 1.08 times as long, and the crossed interval for its gain was −1.74 to +5.91 points. [Batch size and model capacity](fleet-prioritized-runs.json)
 
 ## Which references stay difficult
 
@@ -50,6 +56,8 @@ One single-checkpoint recipe was selected from the first half of each matched Me
 
 In a separate comparison, consecutive seeds formed disjoint blocks. Two 6,000-update checkpoints supplied four proposals together. The benchmark was one 10,000-update checkpoint, averaged across both seed choices in the block. The two shorter trainings took roughly 1.20 times as long in total. The observed gains from interleaving were 1.77 percentage points for Large and 1.17 points for Medium SwiGLU, with both crossed intervals spanning zero. These policies replay existing beams. Their training cost and retained proposal budget are measured separately from the cost of generating the beams. [Training budget and proposal outcomes](fleet-ensembles-initial.json)
 
+A follow-up on Small used eight paired training seeds in four fixed blocks. The combined training time for two 5,000-update models was 1.024 times the mean time for one 10,000-update model. Interleaving four retained proposals from the two short runs matched 17.73% of multi-point references, compared with 25.00% for one long run. The crossed interval for the difference was −11.09 to −3.27 percentage points. The report uses saved beams and measures training time independently of decoding. [Small models at matched training cost](fleet-small-5k-ensemble.json)
+
 Repeating the four-slot comparison on the two archived Kaggle seeds also improved multi-point matching. The single Medium recipe and the mixed policy matched 29.56% and 36.31% at seed 2, and 33.33% and 39.98% at seed 11. The two pairs provide a separate implementation and training environment on the same benchmark. [Kaggle replay records](fleet-ensembles-initial.json)
 
 A separate decode generated width-two and width-four beams from the same retrieved checkpoints on a frozen sample of 512 distinct figures. The row selection used a digest order and retained one reference per normalized figure, with 256 references in each band. At seed 32203, the two newly generated width-two beams jointly matched 98 multi-point references. Truncating the two generated width-four lists to their first two ranks matched 89, and one GELU width-four beam matched 85. The generated pair took 537.0 seconds of serial CPU decoding versus 308.4 seconds for that single beam. Its 5.08-percentage-point gain had a figure interval of −1.17 to +11.33 points. Filling four distinct slots from both width-four beams also matched 98 references. [Actual beam-width comparison](fleet-beam-width-s32203.json)
@@ -65,6 +73,8 @@ On the same 249 figures, the archived Kaggle seed-2 GELU model went from 76 ordi
 A routing pilot learned from the other model and held out each figure fold. It allocated continuation to 207 of the 512 figures per model. The mean multi-point matching rate reached 43.55%, compared with 38.67% under the same allocation by a fixed digest and 31.64% with no continuation. The figure-bootstrap interval for the gain over the digest baseline was +1.95 to +8.20 percentage points. The two measured checkpoints share a training seed. [Continuation routing](fleet-routing-s32203.json)
 
 The follow-up held out each training seed and figure fold across six checkpoints trained with two Windows seeds and one Kaggle seed. It used the same 207 actual continuation calls per checkpoint in every routing policy. The mean multi-point rate was 30.08% for the ordinary beam, 37.50% for assigning calls by digest, 38.02% for prioritizing input length, and 41.67% for learned routing. The learned gain over digest allocation had a crossed seed-and-figure interval of +1.50 to +6.84 percentage points. On the 73 multi-point figures missed by all 72 other checkpoints, ordinary matching was 1.14%, selective continuation was 8.22%, and continuation on all eligible figures was 10.27%. On the one-point figures, learned routing reduced matching from 82.23% to 80.60%. Filling three slots with ordinary candidates first reduced that loss, reaching 81.38% on one-point and 40.56% on multi-point figures at the same call budget. [Three-seed routing and difficulty tiers](fleet-routing-cross-seed.json)
+
+A source-selection check used a training-neighbor lookup on every prompt, with equivalent figures excluded from supplying an opening. It allocated one continuation per eligible row for each of the six checkpoints. Multi-point matching was 42.77% when favoring the model's opening, 41.28% when favoring retrieval, 42.06% by digest, and 43.16% for learned source selection. The learned gain over model-first was 0.39 percentage points, with an interval of −1.37 to +2.02 across training seeds and figures. Every available pair of identical openings returned the same ranked continuation. [Source choice at the same call budget](fleet-opening-choice.json)
 
 A bounded solver diagnostic used 33 distinct figures from the frozen synthetic split. Selection required different translated proposals between GELU and the mix and included five multi-point references recovered by the mix alone. The given-only policy allowed 20 seconds for initial deduction. Each proposal policy reserved an initial six-second deduction slice and could use up to four proposals within the same 24-second outer search allowance. The saved starting drawings matched across arms, and three failed numerical preflight in every arm. Deduction alone returned 16 transcripts. Each proposal policy returned seven, all from the given points. Each reached candidate deduction on 22 figures. The same nine-step given-point proof passed the revised checker in all four arms. The midpoint positive control passed. [Frozen diagnostic design](fleet-solver-design.json) · [Solver and independent recheck](fleet-solver-summary.json)
 
@@ -100,14 +110,19 @@ Another diagnostic treated a shared-pivot bisector equality as two possible line
 
 Use the frozen GenesisGeo figure split and the private copy of the complete Windows receipts. The evidence folder contains the queue manifests and per-job files under `pc*/artifacts/`. Both recipe comparisons and proposal replays validate the prediction digests against the saved test receipts. [Earlier archive layout](../dec17-evening/README.md#reproduce-the-comparisons)
 
+The routing reference snapshot is `dec19-routing-reference-receipts.tar.gz` in the private SS1 archive. Extract it into `ZPD_ROUTE_REFERENCE_RECEIPTS`. The raw decoding outputs are in `dec19-three-seed-decode-replays.tar.gz` and `dec19-opening-source-choice.tar.gz`.
+
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
 python -m bench.difficulty_fleet_replication "$ZPD_FLEET_RECEIPTS" /tmp/zpd-fleet.json
 python -m bench.difficulty_fleet_persistence "$ZPD_FLEET_RECEIPTS" /tmp/zpd-persistence.json
 python -m bench.difficulty_fleet_ensemble "$ZPD_FLEET_RECEIPTS" /tmp/zpd-ensemble.json
+python -m bench.difficulty_fleet_ensemble "$ZPD_FLEET_RECEIPTS" /tmp/zpd-small-5k-ensemble.json --phase dec19-small-5k-ensemble
 python -m bench.difficulty_fleet_transfer "$ZPD_FLEET_RECEIPTS" /tmp/zpd-transfer.json
 python -m bench.difficulty_fleet_horizon "$ZPD_FLEET_RECEIPTS" /tmp/zpd-horizon.json --retrieval --kaggle-archive results/difficulty/dec14/kaggle-seed11.zip
 python -m bench.render_fleet_replication /tmp/zpd-fleet.json /tmp/zpd-persistence.json /tmp/zpd-fleet.pdf
 python -m bench.difficulty_staged_routing /tmp/zpd-routing.json "$ZPD_DECODE_S32203" "$ZPD_DECODE_KAGGLE_S2" "$ZPD_DECODE_S43036" --fleet-evidence "$ZPD_ROUTE_REFERENCE_RECEIPTS"
 python -m bench.difficulty_bisector_branches /tmp/zpd-bisectors.json --limit 87 --seeds 16 --attempts 32
+python -m bench.difficulty_retrieved_continuation "$ZPD_ALL_PROMPT_LOOKUP" --all-figures
+python -m bench.difficulty_opening_choice "$ZPD_ALL_PROMPT_LOOKUP" /tmp/zpd-opening-choice.json "$ZPD_DECODE_S32203" "$ZPD_DECODE_KAGGLE_S2" "$ZPD_DECODE_S43036"
 ```

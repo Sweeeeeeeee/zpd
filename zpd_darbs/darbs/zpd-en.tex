@@ -24,7 +24,7 @@
 \author{Aleksandrs Adrians Bičkovs\\
 RTU Engineering High School, Riga\\[0.3em]
 \small Supervised by Artūrs Ķempelis}
-\date{19 December 2026 \quad\textbar\quad English research draft for author review}
+\date{20 December 2026 \quad\textbar\quad English research draft for author review}
 
 \begin{document}
 \maketitle
@@ -249,6 +249,10 @@ A later snapshot contained 738 held-out test receipts and 360 complete matched p
 
 A follow-up on six separate Small-model seeds compared 8,000 and 10,000 updates at microbatch eight. Multi-point matching rose from 22.12\% to 24.97\% and the median paired training-time ratio was 1.24. The interval for the gain was $[-0.88,6.87]$ percentage points, leaving the value of the last 2,000 updates uncertain at this budget.
 
+At microbatch four, a separate 8,000-to-10,000-update comparison gained 1.79 points for Medium GELU and 0.20 for Medium SwiGLU. Each variant used three matched seeds. The seed-and-figure intervals were $[-2.22,5.71]$ and $[-5.19,5.37]$ points, respectively, and the longer runs took about 1.25 times as long.
+
+In four matched Medium SwiGLU runs at 10,000 updates, microbatch eight used 0.593 times the training time of microbatch four on the same worker. Multi-point matching was 27.68\% and 26.88\%, respectively, with an interval of $[-2.67,4.39]$ percentage points for the difference. A separate four-seed comparison at microbatch eight matched 25.60\% with Medium trained for 7,000 updates and 23.51\% with Small trained for 10,000. Medium took 1.08 times as long. Its matching gain had an interval of $[-1.74,5.91]$ percentage points.
+
 Three matched Small seeds at microbatch eight yielded multi-point matching rates of 16.53\%, 19.78\% and 24.67\% at 6,000, 8,000 and 10,000 updates. The median training times were 346, 456 and 573 seconds on the same worker. From 8,000 to 10,000 updates the gain was 4.89 percentage points, with a seed-and-figure interval of $[-2.85,12.84]$ points.
 
 Across all 63 checkpoints, the number of examples with no exact match rose from 49 of 1,479 with one reference point to 78 of 389 with two and 54 of 115 with three or more (Figure~\ref{fig:windows-misses}). The corresponding rates were 3.3\%, 20.1\%, and 47.0\%. The multi-point miss rate also exceeded the one-point rate in each prompt-length band. The two archived Kaggle T4 pairs collectively matched just one of these 181 persistent misses, a two-point reference. These counts describe recurrent exact-reference misses across the evaluated checkpoints. A different construction could still support a proof.
@@ -305,6 +309,8 @@ The mixed policy supplied fewer distinct finished one-point proposals accepted b
 
 In the larger follow-up, we selected the individual baseline recipe on the earlier half of the training seeds and evaluated it on the later half. Keeping four distinct finished proposals from the two saved beams increased multi-point exact matching from 29.49\% to 36.08\% at microbatch four and from 30.19\% to 36.51\% at microbatch eight. The seed-and-figure intervals for the gains were $[5.32,7.98]$ and $[4.73,8.02]$ percentage points. The use of four retained slots places no limit on how many candidate ranks the decoders generate.
 
+A separate comparison tested two Small models trained for 5,000 updates each against one trained for 10,000, using four disjoint blocks of paired seeds. The shorter runs took 1.024 times as long in total as a single longer run. At four retained proposal slots, interleaving the two shorter runs gave 17.73\% multi-point matching and the longer run gave 25.00\%. The seed-block-and-figure interval for the difference was $[-11.09,-3.27]$ percentage points. Both training designs used microbatch eight on the same worker. The comparison replays already generated beams.
+
 A decode from the archived seed-32203 checkpoints generated separate beams of widths two and four on 512 distinct held-out figures. Among the 256 multi-point references, one GELU width-four beam matched 85, the first two ranks truncated from each width-four beam jointly matched 89, and two newly generated width-two beams jointly matched 98. The last policy took 537 seconds of serial CPU decoding, while the single width-four beam took 308 seconds. The paired figure interval for the 13-match gain was $[-1.17,11.33]$ percentage points. The sample and interval describe one checkpoint pair.
 
 A second Windows checkpoint pair, seed 43036, gave 73, 82 and 100 matches under the same three policies. Two genuine width-two decodes took 610 seconds in sum, while the GELU width-four decode took 317 seconds. The figure-level interval for the gain of 27 hits was $[4.68,16.80]$ percentage points. On both second-pair checkpoints, the CPU width-four replay reproduced the candidate texts, completion flags and exact-match decisions of the archived CUDA run. One translation flag per checkpoint changed because of the newer angle translator.
@@ -334,6 +340,8 @@ On the 73 multi-point figures with zero prior matches, the change from 1.14\% to
 On 249 multi-point figures with a distinct retrieved starting figure, continuation from a training reference's opening increased GELU from 82 to 113 and SwiGLU from 73 to 108 matches under four retained slots. On this same subset, using each model's own opening gave 114 and 115 matches. The retrieval and generation stages used the prompt and the training-set neighbor.
 
 Replaying the independently trained Kaggle seed-2 models on the same 249 figures confirmed the retrieval effect. The retrieved opening increased GELU from 76 to 101 matches and SwiGLU from 72 to 103. The models' own openings gave 108 and 109. Cached CPU decoding reproduced all archived width-four candidate ranks on the full 512-figure sample for these checkpoints.
+
+A source-selection experiment retrieved a training neighbor for every test prompt in the 512-figure sample and excluded equivalent figures from supplying openings. Across the six checkpoints, each policy could use one continuation per eligible figure. Model-first and digest-based source selection reached multi-point rates of 42.77\% and 42.06\%. Learned source selection reached 43.16\% on held-out training seeds and figure folds. Its gain over the model-first rule was 0.39 points with a seed-and-figure interval of $[-1.37,2.02]$ percentage points.
 
 We separately ran the symbolic solver on the synthetic figures for which GELU's continuation added an exact four-slot match and changed the translated proposal list. Seven figures from seed 32203 and six from seed 2 met the input requirements, with two figures shared. The given-only, ordinary and continuation policies each had 24 seconds of search. Three run--figure pairs failed numerical preflight in every arm. None of the three policies returned a transcript on the selected cases. Both midpoint controls returned independently verified proofs. The reference recovery experiment measures a different endpoint from proof search under this budget.
 
@@ -510,9 +518,8 @@ Human difficulty requires cohort-level score evidence. Starting-figure depth was
 \section*{Reproducibility and author review}
 The \repo{} includes the Latvian paper, the scanner, public-source citations, the split audit, and the experimental records. Published aggregates and source hashes are in \path{results/difficulty/dec14/}, \path{results/difficulty/dec15/}, \path{results/difficulty/dec17/}, and \path{results/difficulty/dec19/}. The Windows comparisons verify the exported prediction files against their test receipts. The private CPU-only Kaggle replay reused the hosted seed-11 archive and reproduced its local proposal-budget counts and archive digest. The original T4 pair and the seed-11 replication used the same \href{https://github.com/Sweeeeeeeee/zpd/tree/6f82b23fae1a281974e446d8d562371438b252c9}{pinned training revision}. The original predictions and full checkpoint evidence remain in the private experiment archives. The public human score tables are linked from the evidence records.
 
-Claude Code and OpenAI Codex assisted with parts of the original project and its analysis. \href{https://openai.com/codex/}{OpenAI Codex} (GPT-6, 17--19 December 2026) generated and edited passages in this English draft, wrote analysis code, ran the follow-up measurements, and prepared figures. The draft's interpretations and conclusions are for the author's review before submission.
+Claude Code and OpenAI Codex assisted with parts of the original project and its analysis. \href{https://openai.com/codex/}{OpenAI Codex} (GPT-6, 17--20 December 2026) generated and edited passages in this English draft, wrote analysis code, ran the follow-up measurements, and prepared figures. The draft's interpretations and conclusions are for the author's review before submission.
 
-\clearpage
 \begin{thebibliography}{99}
 \footnotesize
 \setlength{\itemsep}{1pt}

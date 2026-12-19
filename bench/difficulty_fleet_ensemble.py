@@ -56,9 +56,11 @@ def outcomes(baselines, proposals, groups, masks, bands=BANDS):
 
 def budget_comparison(evidence, study, groups, masks):
     pairs = study["pairs"]
-    seeds = sorted(pairs)
+    seeds = sorted(study["planned"] if study["phase"] == "dec19-small-5k-ensemble" else pairs)
     blocks, ratios, reference, alternatives = [], [], [], []
     for a, b in zip(seeds[::2], seeds[1::2]):
+        if a not in pairs or b not in pairs:
+            continue
         short_a, long_a = pairs[a]
         short_b, long_b = pairs[b]
         alternatives.append(mixed_rows(load_rows(evidence, study, short_a), load_rows(evidence, study, short_b)))

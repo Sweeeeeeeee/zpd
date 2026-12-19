@@ -1,0 +1,218 @@
+{
+  "test_sha256": "2d420de1cb7796222ef8a4338eb54a3bba90118fb902d56b4092f2ecd6b3b40d",
+  "proposal_slots": 4,
+  "scope": "Replay of already decoded beams. Decoding cost is not held constant.",
+  "comparisons": [
+    {
+      "phase": "dec19-small-5k-ensemble",
+      "arms": [
+        "small-m8-k5",
+        "small-m8-k10"
+      ],
+      "baseline": "one long checkpoint averaged across the two seeds in each block",
+      "alternatives": "two short checkpoints trained independently with the same two seeds",
+      "seed_blocks": [
+        [
+          48006,
+          48007
+        ],
+        [
+          48008,
+          48009
+        ],
+        [
+          48010,
+          48011
+        ],
+        [
+          48012,
+          48013
+        ]
+      ],
+      "timed_blocks": 4,
+      "training_cost_ratio": 1.023788,
+      "bands": {
+        "all": {
+          "rows": 1983,
+          "baseline_rate": 0.674168,
+          "two_ranks_each": {
+            "rate": 0.607413,
+            "delta": -0.066755,
+            "fixed_seed_figure_bootstrap_95": [
+              -0.081599,
+              -0.051816
+            ],
+            "fixed_figure_seed_bootstrap_95": [
+              -0.069655,
+              -0.063666
+            ],
+            "crossed_seed_figure_bootstrap_95": [
+              -0.083652,
+              -0.049778
+            ]
+          },
+          "alternate_with_distinct_backfill": {
+            "rate": 0.631619,
+            "delta": -0.042549,
+            "fixed_seed_figure_bootstrap_95": [
+              -0.055979,
+              -0.029032
+            ],
+            "fixed_figure_seed_bootstrap_95": [
+              -0.044125,
+              -0.040469
+            ],
+            "crossed_seed_figure_bootstrap_95": [
+              -0.057983,
+              -0.026855
+            ]
+          }
+        },
+        "one": {
+          "rows": 1479,
+          "baseline_rate": 0.818712,
+          "two_ranks_each": {
+            "rate": 0.757945,
+            "delta": -0.060767,
+            "fixed_seed_figure_bootstrap_95": [
+              -0.077193,
+              -0.043503
+            ],
+            "fixed_figure_seed_bootstrap_95": [
+              -0.068881,
+              -0.055105
+            ],
+            "crossed_seed_figure_bootstrap_95": [
+              -0.080027,
+              -0.041517
+            ]
+          },
+          "alternate_with_distinct_backfill": {
+            "rate": 0.786427,
+            "delta": -0.032285,
+            "fixed_seed_figure_bootstrap_95": [
+              -0.04698,
+              -0.017344
+            ],
+            "fixed_figure_seed_bootstrap_95": [
+              -0.039554,
+              -0.027214
+            ],
+            "crossed_seed_figure_bootstrap_95": [
+              -0.049548,
+              -0.014237
+            ]
+          }
+        },
+        "two": {
+          "rows": 389,
+          "baseline_rate": 0.296915,
+          "two_ranks_each": {
+            "rate": 0.195373,
+            "delta": -0.101542,
+            "fixed_seed_figure_bootstrap_95": [
+              -0.13655,
+              -0.066705
+            ],
+            "fixed_figure_seed_bootstrap_95": [
+              -0.120823,
+              -0.082262
+            ],
+            "crossed_seed_figure_bootstrap_95": [
+              -0.144424,
+              -0.054398
+            ]
+          },
+          "alternate_with_distinct_backfill": {
+            "rate": 0.210476,
+            "delta": -0.08644,
+            "fixed_seed_figure_bootstrap_95": [
+              -0.121115,
+              -0.053519
+            ],
+            "fixed_figure_seed_bootstrap_95": [
+              -0.11054,
+              -0.062339
+            ],
+            "crossed_seed_figure_bootstrap_95": [
+              -0.13245,
+              -0.037499
+            ]
+          }
+        },
+        "three_plus": {
+          "rows": 115,
+          "baseline_rate": 0.091304,
+          "two_ranks_each": {
+            "rate": 0.065217,
+            "delta": -0.026087,
+            "fixed_seed_figure_bootstrap_95": [
+              -0.055425,
+              0.002084
+            ],
+            "fixed_figure_seed_bootstrap_95": [
+              -0.040217,
+              -0.015217
+            ],
+            "crossed_seed_figure_bootstrap_95": [
+              -0.061947,
+              0.01551
+            ]
+          },
+          "alternate_with_distinct_backfill": {
+            "rate": 0.065217,
+            "delta": -0.026087,
+            "fixed_seed_figure_bootstrap_95": [
+              -0.055425,
+              0.002084
+            ],
+            "fixed_figure_seed_bootstrap_95": [
+              -0.040217,
+              -0.015217
+            ],
+            "crossed_seed_figure_bootstrap_95": [
+              -0.061947,
+              0.01551
+            ]
+          }
+        },
+        "multiple": {
+          "rows": 504,
+          "baseline_rate": 0.25,
+          "two_ranks_each": {
+            "rate": 0.165675,
+            "delta": -0.084325,
+            "fixed_seed_figure_bootstrap_95": [
+              -0.113459,
+              -0.056663
+            ],
+            "fixed_figure_seed_bootstrap_95": [
+              -0.101687,
+              -0.066964
+            ],
+            "crossed_seed_figure_bootstrap_95": [
+              -0.12143,
+              -0.046592
+            ]
+          },
+          "alternate_with_distinct_backfill": {
+            "rate": 0.177331,
+            "delta": -0.072669,
+            "fixed_seed_figure_bootstrap_95": [
+              -0.101599,
+              -0.045163
+            ],
+            "fixed_figure_seed_bootstrap_95": [
+              -0.09375,
+              -0.051587
+            ],
+            "crossed_seed_figure_bootstrap_95": [
+              -0.110861,
+              -0.032651
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

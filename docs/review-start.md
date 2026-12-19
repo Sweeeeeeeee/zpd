@@ -2,7 +2,7 @@
 
 The [English paper](../zpd_darbs/darbs/zpd-en.pdf) explains the main experiments and their limitations. The [Latvian reading copy](../zpd_darbs/darbs/zpd-review.pdf) has 16 main pages and one appendix page, with embedded Times New Roman on the title and abstract pages. The submission build uses a local title configuration and checks the embedded fonts. [Build instructions](../zpd_darbs/README.md#build) · [VIAA guidance](../zpd_darbs/vadlinijas/vadlinijas_zpd_2026_2027.pdf)
 
-The December 19 follow-up adds more matched Windows evaluations, a difficulty-transfer study and separate scanner verification results. Its figures use the same reference split as the paper. [Follow-up report](../results/difficulty/dec19/) · [Difficulty figure](../results/difficulty/dec19/fleet-difficulty.pdf)
+The December 19–20 follow-up includes matched Windows training runs, three-seed decoding experiments, and separate scanner verification results. The continuation experiment improved exact matching from 1.14% to 8.22% on 73 figures missed by every reference checkpoint. The paired solver tests recorded zero new verified proofs. [Follow-up report](../results/difficulty/dec19/) · [Difficulty analysis](../results/difficulty/dec19/fleet-routing-cross-seed.json)
 
 ## What is ready for review
 
@@ -21,7 +21,7 @@ In problem 9.3 of the 2022 Latvian Open, a convex hexagon has opposite sides par
 
 The scanner used the parallel directions and equal diagonals `AE` and `BD` to relate triangles `AEF` and `DBC`. It verified both goals from the same convex drawing, using only the six given points. This is a development example. [Checked proof records](../results/difficulty/dec17-evening/convex-hexagon-demo.json)
 
-The preliminary deck has ten main slides and eleven backup slides. Slide 9 can carry the stronger one-point versus multi-point figure. Slide 10 can state that the score comparison was carried out and the scanner abstained on all 18 pairs. Slides 8 and 19 can remain backup for questions about training and compute. [Preliminary deck](../zpd_darbs/prezentacija/prezentacija.pptx) · [Score comparison](../zpd_darbs/darbs/zpd-en.tex#L292)
+The preliminary deck has ten main slides and eleven backup slides. Slide 9 can carry the stronger one-point versus multi-point figure. Slide 10 can state that the score comparison was carried out and the scanner abstained on all 18 pairs. Slides 8 and 19 can remain backup for questions about training and compute. [Preliminary deck](../zpd_darbs/prezentacija/prezentacija.pptx) · [Score comparison in the English source](../zpd_darbs/darbs/zpd-en.tex)
 
 Prepare to answer three questions in your own words.
 

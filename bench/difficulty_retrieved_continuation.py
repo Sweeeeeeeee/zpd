@@ -17,13 +17,13 @@ from bench.latvia.scan import write_json
 from datagen.audit_genesisgeo_split import example_keys
 
 
-def freeze(sample, selection, split_folder, train_hash, folder):
+def freeze(sample, selection, split_folder, train_hash, folder, *, all_figures=False):
     train_bytes = (split_folder / "train.txt").read_bytes()
     if sha256(train_bytes) != train_hash:
         raise ValueError("Training data differs from the frozen split.")
     train = [example_keys(line) for line in train_bytes.decode().splitlines()]
     included = set(selection["bands"]["multiple"])
-    positions = [position for position, row in enumerate(selection["rows"]) if row in included]
+    positions = [position for position, row in enumerate(selection["rows"]) if all_figures or row in included]
     matched, _ = neighbors(train, [example_keys(sample[i]) for i in positions], symmetric_figure_audit=True)
     by_position = dict(zip(positions, matched, strict=True))
     records, input_rows = [], []
@@ -39,13 +39,16 @@ def freeze(sample, selection, split_folder, train_hash, folder):
                 equivalent = chosen["same_figure_with_symmetric_arguments"]
                 records.append({"i": i, "training_row": train_index, "same_figure": equivalent,
                                 "normalized_reference_match": matches(prompt, candidate, target, notation_keys(prompt, reference))})
-                record["candidates"] = [{"text": candidate, "finished": True}]
+                if not all_figures or not equivalent:
+                    record["candidates"] = [{"text": candidate, "finished": True}]
         input_rows.append(record)
     raw = gzip.compress("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in input_rows).encode(), mtime=0)
     (folder / "retrieved-prefix.jsonl.gz").write_bytes(raw)
-    write_json(folder / "retrieved-prefix.json", {"test_sha256": selection["test_sha256"],
-                                                 "data_sha256": selection["data_sha256"], "train_sha256": sha256(train_bytes),
-                                                 "prefix_sha256": sha256(raw), "neighbors": records})
+    manifest = {"test_sha256": selection["test_sha256"], "data_sha256": selection["data_sha256"],
+                "train_sha256": sha256(train_bytes), "prefix_sha256": sha256(raw), "neighbors": records}
+    if all_figures:
+        manifest["lookup_scope"] = "all prompts with equivalent figures excluded from proposals"
+    write_json(folder / "retrieved-prefix.json", manifest)
 
 
 def compare(sample, selection, train_hash, prefixes, folder, model):
@@ -90,6 +93,7 @@ if __name__ == "__main__":
     parser.add_argument("--folder", type=Path)
     parser.add_argument("--model", choices=MODELS, default="gelu")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--all-figures", action="store_true", help="retrieve for every prompt without using reference-size strata")
     args = parser.parse_args()
     if bool(args.folder) != bool(args.out):
         parser.error("Supply both the evaluated checkpoint folder and output path to compare.")
@@ -100,4 +104,4 @@ if __name__ == "__main__":
         write_json(args.out, compare(sample, selection, split["sha256"]["train"], args.prefixes, args.folder, args.model))
     else:
         args.prefixes.mkdir(parents=True, exist_ok=True)
-        freeze(sample, selection, args.split, split["sha256"]["train"], args.prefixes)
+        freeze(sample, selection, args.split, split["sha256"]["train"], args.prefixes, all_figures=args.all_figures)
