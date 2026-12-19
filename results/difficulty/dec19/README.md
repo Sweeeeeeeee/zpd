@@ -4,7 +4,7 @@
 
 The initial snapshot contained 738 held-out test receipts and 360 complete matched pairs. Both arms of a pair shared the worker, random seed, figure split, four-rank decoder and BF16 training. The audit verifies the completed training logs, validation-selected checkpoint steps and exact prediction digests. An additional 18 test receipts do not enter the complete pairs. The comparison uses the same held-out figures as the earlier study and new model checkpoints trained on additional seeds. [Paired records](fleet-replication-initial.json)
 
-The latest snapshot contains 809 test receipts and 413 complete matched pairs across 28 contrasts. Several follow-up comparisons use an already completed checkpoint as a control. [Full audit](fleet-replication-latest.json) · [Follow-up pairs](fleet-prioritized-runs.json)
+The latest snapshot contains 811 test receipts and 413 complete matched pairs across 28 contrasts. Several follow-up comparisons use an already completed checkpoint as a control. [Full audit](fleet-replication-latest.json) · [Follow-up pairs](fleet-prioritized-runs.json)
 
 | Change | Complete pairs | Multi-point exact matching change | 95% interval | Median paired training time |
 |---|---:|---:|---:|---:|
