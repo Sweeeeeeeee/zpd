@@ -9,7 +9,9 @@ import os
 from pathlib import Path
 
 from bench.difficulty_analysis import SPLIT, split_evidence, strata
+from bench.difficulty_beam_width import MODELS, read_beam, select
 from bench.difficulty_fleet_ensemble import load_rows
+from bench.difficulty_fleet_horizon import REFERENCE
 from bench.difficulty_fleet_replication import collect_studies
 from bench.difficulty_proposal_budget import backfill, first_hit
 from bench.difficulty_scanner_mix import attempt, check_proof, settings
@@ -23,8 +25,10 @@ from pipeline.translate import UntranslatableAux, aux_to_clauses
 
 CONTRAST = ("medium-m4-k10", "medium-gated-m4-k10")
 ARMS = ("given", "gelu", "swiglu", "mixed")
+CONTINUATION_ARMS = ("given", "ordinary", "continuation")
 BUDGET = Budget(time_s=24, load_s=15, cpu_s=34, memory_mb=1024)
 SELECTION = "zpd-dec19-saved-mixed-proof-v1"
+CONTINUATION_SELECTION = "zpd-dec19-saved-continuation-proof-v1"
 
 
 def translate(messages, names):
@@ -98,6 +102,58 @@ def freeze(evidence, split_path, limit):
             "selected": dict(counts), "cases": selected}
 
 
+def freeze_continuation(evidence, folder, model, split_path, limit):
+    test, split = split_evidence(split_path)
+    manifest, _ = select(test, split["sha256"]["test"], 256)
+    sample = [test[row] for row in manifest["rows"]]
+    design = json.loads((folder / "design.json").read_bytes())
+    checkpoint = design["checkpoints"][MODELS.index(model)]
+    baseline, before = read_beam(folder, model, 4, sample, manifest, checkpoint)
+    continued, after = read_beam(folder, model, 4, sample, manifest, checkpoint, mode="proposed",
+                                 opening_hash=before["predictions_sha256"])
+    reference, = (study for study in collect_studies(evidence, test, split, phases=("dec17",))
+                  if study["arms"] == REFERENCE and study["pairs"])
+    independent = [left for left, _ in reference["pairs"].values() if left[1]["checkpoint_sha256"] != checkpoint]
+    if not independent:
+        raise ValueError("No independent reference checkpoints remain.")
+    ranks, excluded = [], Counter()
+    multi = set(manifest["bands"]["multiple"])
+    for row, original, ordinary, staged in zip(manifest["rows"], sample, baseline, continued, strict=True):
+        if row not in multi:
+            continue
+        mixed = backfill(ordinary["candidates"], staged["candidates"])
+        if first_hit(ordinary) or not first_hit({"target": ordinary["target"], "candidates": mixed}):
+            excluded["continuation_did_not_add_a_reference_hit"] += 1
+            continue
+        try:
+            problem, names = original_jgex(original)
+        except ValueError:
+            excluded["original_translation"] += 1
+            continue
+        before_proposals, after_proposals = (translate(candidates, names) for candidates in (ordinary["candidates"], mixed))
+        if not after_proposals or before_proposals == after_proposals:
+            excluded["no_difference_between_translated_beams"] += 1
+            continue
+        seen = any(outcomes[row, 1] for _, _, outcomes in independent)
+        band = "some_reference_matches" if seen else "zero_reference_matches"
+        figure = sha256(repr(example_keys(original)[1]).encode()).hexdigest()
+        order = sha256(f"{CONTINUATION_SELECTION}:{manifest['test_sha256']}:{figure}".encode()).hexdigest()
+        ranks.append((order, {"row": row, "figure_sha256": figure, "band": band, "problem": problem,
+                              "proposals": {"given": [], "ordinary": before_proposals, "continuation": after_proposals}}))
+    selected, counts = [], Counter()
+    for _, case in sorted(ranks):
+        band = case["band"]
+        if counts[band] < limit:
+            selected.append(case)
+            counts[band] += 1
+    return {"selection": CONTINUATION_SELECTION, "test_sha256": manifest["test_sha256"], "seed": design["seed"],
+            "checkpoints": [checkpoint], "model": model, "arms": list(CONTINUATION_ARMS), "sample_sha256": manifest["data_sha256"],
+            "predictions": [receipt["predictions_sha256"] for receipt in (before, after)],
+            "reference_predictions_sha256": [receipt["predictions_sha256"] for _, receipt, _ in independent],
+            "eligible": dict(Counter(case["band"] for _, case in ranks)), "excluded": dict(excluded),
+            "selected": dict(counts), "cases": selected}
+
+
 def config_for(config, problem, proposals):
     options = deepcopy(config)
     engine = options["tools"]["ddar"]["options"]
@@ -118,6 +174,9 @@ def solve_study(design_path, output):
         raise ValueError("Pin this study to one logical CPU.")
     raw = design_path.read_bytes()
     design = json.loads(raw)
+    arms = tuple(design.get("arms", ARMS))
+    if arms not in (ARMS, CONTINUATION_ARMS):
+        raise ValueError("Unknown symbolic comparison arms.")
     config, rules = settings({}, (0, 0))
     source_paths = ("bench/difficulty_fleet_solver.py", "bench/difficulty_scanner_mix.py", "bench/difficulty_staged_solver.py",
                     "bench/scanner_auxiliary.py", "bench/scanner_certificate.py", "bench/scanner_replay.py",
@@ -125,14 +184,16 @@ def solve_study(design_path, output):
     meta = {"design_sha256": sha256(raw).hexdigest(), "budget": vars(BUDGET), "seed": design["seed"],
             "checkpoints": design["checkpoints"], "prediction_sha256": design["predictions"],
             "source_sha256": {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in source_paths}}
+    if "arms" in design:
+        meta["arms"] = list(arms)
     control = {"row": "control", "problem": "a b = segment a b; m = midpoint m a b ? cong a m b m",
-               "band": "control", "proposals": {arm: [] for arm in ARMS}}
+               "band": "control", "proposals": {arm: [] for arm in arms}}
     records = []
     with measurements(output, meta) as get:
         for i, case in enumerate([control, *design["cases"]]):
-            start = i % len(ARMS)
+            start = i % len(arms)
             measured, unique = {}, {}
-            for arm in (*ARMS[start:], *ARMS[:start]):
+            for arm in (*arms[start:], *arms[:start]):
                 proposals = case["proposals"][arm]
                 key = tuple(map(tuple, proposals))
                 if key not in unique:
@@ -145,8 +206,8 @@ def solve_study(design_path, output):
             records.append({**case, "same_original_figure": len(figures) == 1 and all(r["original_figure"] for r in measured.values()),
                             "distinct_attempts": len(unique), "results": measured})
             print(case["row"], case["band"], [(arm, measured[arm]["transcript"], measured[arm]["verification"]["status"])
-                                             for arm in ARMS], flush=True)
-        counts = {arm: dict(Counter(outcome(row["results"][arm]) for row in records[1:])) for arm in ARMS}
+                                             for arm in arms], flush=True)
+        counts = {arm: dict(Counter(outcome(row["results"][arm]) for row in records[1:])) for arm in arms}
         write_json(output, {**meta, "counts": counts, "records": records})
 
 
@@ -184,7 +245,7 @@ def recheck(raw_path):
     if control["band"] != "control" or any(arm["recheck"] != "verified" for arm in control["arms"].values()):
         raise ValueError("The saved positive control did not pass the revised checker.")
     summary = {}
-    for arm in ARMS:
+    for arm in study.get("arms", ARMS):
         values = [row["arms"][arm] for row in cases]
         summary[arm] = {"outcomes": dict(Counter(item["outcome"] for item in values)),
                         "verified_after_recheck": sum(item["recheck"] == "verified" for item in values),
@@ -209,6 +270,13 @@ if __name__ == "__main__":
     lanes.add_argument("output", type=Path)
     lanes.add_argument("--split", type=Path, default=SPLIT)
     lanes.add_argument("--per-band", type=int, default=14)
+    continuation = subcommands.add_parser("freeze-continuation")
+    continuation.add_argument("evidence", type=Path)
+    continuation.add_argument("folder", type=Path)
+    continuation.add_argument("model", choices=MODELS)
+    continuation.add_argument("output", type=Path)
+    continuation.add_argument("--split", type=Path, default=SPLIT)
+    continuation.add_argument("--per-band", type=int, default=10)
     run = subcommands.add_parser("run")
     run.add_argument("design", type=Path)
     run.add_argument("output", type=Path)
@@ -216,10 +284,12 @@ if __name__ == "__main__":
     replay_saved.add_argument("results", type=Path)
     replay_saved.add_argument("output", type=Path)
     args = parser.parse_args()
-    if args.action == "freeze":
+    if args.action in ("freeze", "freeze-continuation"):
         if args.per_band < 1:
             parser.error("--per-band must be positive")
-        write_json(args.output, freeze(args.evidence, args.split, args.per_band))
+        design = (freeze(args.evidence, args.split, args.per_band) if args.action == "freeze" else
+                  freeze_continuation(args.evidence, args.folder, args.model, args.split, args.per_band))
+        write_json(args.output, design)
     elif args.action == "run":
         solve_study(args.design, args.output)
     else:

@@ -19,10 +19,10 @@ CONTRASTS = (
 )
 
 
-def retrieval_by_band(test, split_path, masks):
+def retrieval_by_band(test, split_path, masks, cases_path=None):
     from bench.difficulty_analysis import reference_format, sha256
     from bench.difficulty_equivalent_proposals import notation_keys
-    from bench.difficulty_training_neighbors import matches, neighbors, retrieved_auxiliary
+    from bench.difficulty_training_neighbors import matches, neighbors, retrieved_auxiliary, solver_examples
     from datagen.audit_genesisgeo_split import example_keys
 
     train_bytes = (split_path / "train.txt").read_bytes()
@@ -31,6 +31,7 @@ def retrieval_by_band(test, split_path, masks):
     neighbors_for_rows, _ = neighbors(train, [example_keys(test[i]) for i in selected], symmetric_figure_audit=True)
     hits = np.zeros(len(test), dtype=bool)
     equivalent = np.zeros(len(test), dtype=bool)
+    hard_cases = []
     for row, neighbor in zip(selected, neighbors_for_rows, strict=True):
         equivalent[row] = neighbor["same_figure_with_symmetric_arguments"]
         index = neighbor["training_row"]
@@ -39,6 +40,14 @@ def retrieval_by_band(test, split_path, masks):
         prompt, reference = test[row].split("<aux>", 1)
         proposal = retrieved_auxiliary(prompt, train[index][3][1])
         hits[row] = matches(prompt, proposal, reference_format(reference), notation_keys(prompt, reference))
+        if cases_path and masks["multiple/zero"][row] and hits[row] and not equivalent[row]:
+            case, = solver_examples([test[row]], train, [neighbor], [True], [True])
+            hard_cases.append({**case, "test_row": int(row)})
+    if cases_path:
+        write_json(cases_path, {"training_sha256": sha256(train_bytes),
+                                "selection": "Zero matching among the reference checkpoints and a matched distinct training neighbor",
+                                "measured": [case for case in hard_cases if "input" in case],
+                                "excluded": [case for case in hard_cases if "input" not in case]})
     return {"training_sha256": sha256(train_bytes), "training_rows": len(train),
             "multi_point_bands": {band: {"rows": int(mask.sum()), "retrieved_matches": int((mask & hits).sum()),
                                        "retrieved_matches_on_distinct_figures": int((mask & hits & ~equivalent).sum()),
@@ -46,7 +55,13 @@ def retrieval_by_band(test, split_path, masks):
                                   for band, mask in masks.items() if band.startswith("multiple/")}}
 
 
-def audit(evidence, split_path, *, retrieval=False):
+def frequency_tiers(frequency):
+    return {"zero": frequency == 0, "up_to_third": (frequency > 0) & (frequency <= 1 / 3),
+            "up_to_two_thirds": (frequency > 1 / 3) & (frequency <= 2 / 3),
+            "over_two_thirds": frequency > 2 / 3}
+
+
+def audit(evidence, split_path, *, retrieval=False, kaggle_archive=None, cases_path=None):
     test, split = split_evidence(split_path)
     groups, _, strata_masks = strata(test)
     studies = [study for study in collect_studies(evidence, test, split)
@@ -54,8 +69,7 @@ def audit(evidence, split_path, *, retrieval=False):
     reference, = [study for study in studies if study["arms"] == REFERENCE]
     standard = [left for left, _ in reference["pairs"].values()]
     frequency = np.mean([values[:, 1] for _, _, values in standard], axis=0)
-    tiers = {"zero": frequency == 0, "up_to_third": (frequency > 0) & (frequency <= 1 / 3),
-             "up_to_two_thirds": (frequency > 1 / 3) & (frequency <= 2 / 3), "over_two_thirds": frequency > 2 / 3}
+    tiers = frequency_tiers(frequency)
     masks = {f"{band}/{tier}": strata_masks[band] & included
              for band in ("one", "multiple") for tier, included in tiers.items()}
     comparisons = []
@@ -83,11 +97,17 @@ def audit(evidence, split_path, *, retrieval=False):
               "reference_predictions_sha256": [receipt["predictions_sha256"] for _, receipt, _ in standard],
               "reference_recipe": REFERENCE[0], "difficulty": "Empirical matching frequency on the same held-out figures, on a separate worker",
               "comparisons": comparisons}
-    if retrieval:
-        retrieval_result = retrieval_by_band(test, split_path, masks)
+    if retrieval or cases_path:
+        retrieval_result = retrieval_by_band(test, split_path, masks, cases_path)
         if retrieval_result["training_sha256"] != split["sha256"]["train"]:
             raise ValueError("Training input changed during the retrieval study.")
         result["training_neighbor_replay"] = retrieval_result
+    if kaggle_archive is not None:
+        from bench.difficulty_fleet_ensemble import archived_kaggle
+
+        bands = tuple(name for name, mask in masks.items() if name.startswith("multiple/") and mask.any())
+        all_masks = {**strata_masks, **masks}
+        result["archived_kaggle"] = archived_kaggle(kaggle_archive, test, split["sha256"]["test"], groups, all_masks, bands)
     return result
 
 
@@ -97,5 +117,8 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--split", type=Path, default=SPLIT)
     parser.add_argument("--retrieval", action="store_true", help="compare one training-set neighbor on multi-point difficulty bands")
+    parser.add_argument("--retrieved-cases", type=Path, help="freeze distinct retrieved matches on the zero-match multi-point tier")
+    parser.add_argument("--kaggle-archive", type=Path, help="evaluate the same difficulty bands on two archived Kaggle seeds")
     args = parser.parse_args()
-    write_json(args.output, audit(args.evidence, args.split, retrieval=args.retrieval))
+    write_json(args.output, audit(args.evidence, args.split, retrieval=args.retrieval, kaggle_archive=args.kaggle_archive,
+                                 cases_path=args.retrieved_cases))

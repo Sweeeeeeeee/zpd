@@ -1,0 +1,393 @@
+{
+  "input_sha256": "dc5353609107e52e693a661d025c28b79e8732b00ab265511c7534cbda881ad2",
+  "design_sha256": "8375602b62fa27d6e4ecdfd781afd141406080cad02a04837d71ebed3ab496ab",
+  "checkpoints": [
+    "bca6d655dac7b3613d97239968b3812de8279444f4fa7e6ec4335b8654c646f7"
+  ],
+  "seed": 32203,
+  "budget": {
+    "time_s": 24,
+    "memory_mb": 1024,
+    "cpu_s": 34,
+    "load_s": 15
+  },
+  "source_sha256": {
+    "bench/difficulty_fleet_solver.py": "6d9c4599ff3e4a0db1a536d003a035583f374f7a35339de4312f83f94a12bbec",
+    "bench/difficulty_scanner_mix.py": "1be605c70aee4198e8b840822d0fa0c337d3eb9c07d3c81b665ebc62405129d8",
+    "bench/difficulty_staged_solver.py": "e285bb308d1945fcb5431acfaeda0727afdc7564e6ced8042ae4d33cea572769",
+    "bench/scanner_auxiliary.py": "17d49474d9ee4139027a6d6ad826d5d0f769828b830f79546356c7bb6fe7c357",
+    "bench/scanner_certificate.py": "03642b6e1f48ff22dca8626871dc5e732041ce720b97c135045068d88f0fda54",
+    "bench/scanner_replay.py": "694a3ce9d74b14bfc4ef8e67579d32c718e984912d5b417b917d95128fe7490a",
+    "pipeline/tools.py": "1db534c5b250eda1db40a028ad1d106d3d5db816ae5f6a776847d4191bd20011",
+    "pipeline/solve.py": "a82f8a1d25db0ee642c85a73a4c12d310cc8ea9279363b919e2c1d9a2e33c49c"
+  },
+  "recheck_sha256": {
+    "bench/difficulty_fleet_solver.py": "6d9c4599ff3e4a0db1a536d003a035583f374f7a35339de4312f83f94a12bbec",
+    "bench/difficulty_scanner_mix.py": "1be605c70aee4198e8b840822d0fa0c337d3eb9c07d3c81b665ebc62405129d8",
+    "bench/scanner_certificate.py": "03642b6e1f48ff22dca8626871dc5e732041ce720b97c135045068d88f0fda54",
+    "bench/scanner_auxiliary.py": "17d49474d9ee4139027a6d6ad826d5d0f769828b830f79546356c7bb6fe7c357",
+    "bench/scanner_replay.py": "694a3ce9d74b14bfc4ef8e67579d32c718e984912d5b417b917d95128fe7490a"
+  },
+  "same_figure_cases": 7,
+  "summary": {
+    "given": {
+      "outcomes": {
+        "DDAR saturated and no proposer tools are enabled": 3,
+        "time limit": 2,
+        "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.": 2
+      },
+      "verified_after_recheck": 0,
+      "transcripts_from_auxiliary_branches": 0,
+      "cases_reaching_candidate_deduction": 0
+    },
+    "ordinary": {
+      "outcomes": {
+        "time limit": 4,
+        "not solved within depth 1": 1,
+        "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.": 2
+      },
+      "verified_after_recheck": 0,
+      "transcripts_from_auxiliary_branches": 0,
+      "cases_reaching_candidate_deduction": 4
+    },
+    "continuation": {
+      "outcomes": {
+        "time limit": 5,
+        "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.": 2
+      },
+      "verified_after_recheck": 0,
+      "transcripts_from_auxiliary_branches": 0,
+      "cases_reaching_candidate_deduction": 4
+    }
+  },
+  "records": [
+    {
+      "row": "control",
+      "band": "control",
+      "same_original_figure": true,
+      "distinct_attempts": 1,
+      "arms": {
+        "given": {
+          "outcome": "verified",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 2.389,
+          "auxiliary_branch": false,
+          "recheck": "verified",
+          "reason": null,
+          "blocked_at": {},
+          "checked_steps": 3
+        },
+        "ordinary": {
+          "outcome": "verified",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 2.389,
+          "auxiliary_branch": false,
+          "recheck": "verified",
+          "reason": null,
+          "blocked_at": {},
+          "checked_steps": 3
+        },
+        "continuation": {
+          "outcome": "verified",
+          "transcript": true,
+          "deduction_starts": 1,
+          "wall_time_s": 2.389,
+          "auxiliary_branch": false,
+          "recheck": "verified",
+          "reason": null,
+          "blocked_at": {},
+          "checked_steps": 3
+        }
+      }
+    },
+    {
+      "row": 1531,
+      "band": "zero_reference_matches",
+      "same_original_figure": true,
+      "distinct_attempts": 3,
+      "arms": {
+        "ordinary": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.981,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "continuation": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 26.096,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 7.309,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 96,
+      "band": "some_reference_matches",
+      "same_original_figure": true,
+      "distinct_attempts": 3,
+      "arms": {
+        "continuation": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 26.314,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 25.878,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "ordinary": {
+          "outcome": "not solved within depth 1",
+          "transcript": false,
+          "deduction_starts": 5,
+          "wall_time_s": 25.911,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1701,
+      "band": "some_reference_matches",
+      "same_original_figure": true,
+      "distinct_attempts": 3,
+      "arms": {
+        "given": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 26.242,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "ordinary": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 4,
+          "wall_time_s": 26.259,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "continuation": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 26.303,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 964,
+      "band": "zero_reference_matches",
+      "same_original_figure": true,
+      "distinct_attempts": 3,
+      "arms": {
+        "ordinary": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 26.244,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "continuation": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 26.254,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 26.294,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 194,
+      "band": "some_reference_matches",
+      "same_original_figure": true,
+      "distinct_attempts": 3,
+      "arms": {
+        "continuation": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 2.647,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 2.594,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "ordinary": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 2.696,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1121,
+      "band": "some_reference_matches",
+      "same_original_figure": true,
+      "distinct_attempts": 3,
+      "arms": {
+        "given": {
+          "outcome": "DDAR saturated and no proposer tools are enabled",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 23.987,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "ordinary": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 3,
+          "wall_time_s": 26.252,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "continuation": {
+          "outcome": "time limit",
+          "transcript": false,
+          "deduction_starts": 4,
+          "wall_time_s": 26.672,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    },
+    {
+      "row": 1516,
+      "band": "zero_reference_matches",
+      "same_original_figure": true,
+      "distinct_attempts": 3,
+      "arms": {
+        "ordinary": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 2.649,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "continuation": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 2.491,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        },
+        "given": {
+          "outcome": "problem could not be built: ValueError: The goal or a required condition failed on the selected source drawing.",
+          "transcript": false,
+          "deduction_starts": 1,
+          "wall_time_s": 2.694,
+          "auxiliary_branch": null,
+          "recheck": "unchecked",
+          "reason": "No transcript returned",
+          "blocked_at": {},
+          "checked_steps": null
+        }
+      }
+    }
+  ]
+}

@@ -52,7 +52,10 @@ def read_beam(folder, model, width, sample, manifest, expected_checkpoint, *, mo
         raise ValueError(f"{model} width {width}: checkpoint or runtime differs from the protocol.")
     prediction_evidence(sample, receipt, raw, manifest["data_sha256"], beam_width=width)
     fields = ("checkpoint_sha256", "step", "predictions_sha256", "seconds", "prompt_too_long", "hypotheses")
-    return prediction_rows(raw), {field: receipt[field] for field in fields}
+    verified = {field: receipt[field] for field in fields}
+    if "decode_shards" in receipt:
+        verified["decode_shards"] = receipt["decode_shards"]
+    return prediction_rows(raw), verified
 
 
 def compare(test, manifest, design, folder, *, continuations=False):
@@ -116,6 +119,10 @@ def compare(test, manifest, design, folder, *, continuations=False):
             values = np.asarray(fixed_slots, dtype=np.int64)
             groups = np.arange(len(values))
             difference = values[:, 3] - values[:, 0]
+            correct_opening = np.asarray([more.get("opening") == start["target"].partition(";")[0].strip()
+                                          for start, more, _ in rows_by_policy])
+            same_opening = [(more, oracle) for (_, more, oracle), correct in zip(rows_by_policy, correct_opening, strict=True)
+                            if correct]
             result["continuation"][model] = {
                 "figures_with_multiple_reference_clauses": len(values),
                 "baseline_matches": int(values[:, 0].sum()), "proposed_opening_matches": int(values[:, 1].sum()),
@@ -123,8 +130,11 @@ def compare(test, manifest, design, folder, *, continuations=False):
                 "interleaved_gains_and_losses": [int((difference == sign).sum()) for sign in (1, -1)],
                 "interleaved_gain_95": interval(clustered_samples(difference, groups >= 0, groups)),
                 "rows_with_a_proposed_opening": sum(bool(more.get("opening")) for _, more, _ in rows_by_policy),
-                "rows_with_correct_proposed_opening": sum(more.get("opening") == start["target"].partition(";")[0].strip()
-                                                         for start, more, _ in rows_by_policy),
+                "rows_with_correct_proposed_opening": int(correct_opening.sum()),
+                "oracle_matches_on_incorrect_or_missing_model_openings": int(values[~correct_opening, 2].sum()),
+                "rank_differences_with_same_opening": sum(ranked(more) != ranked(oracle) for more, oracle in same_opening),
+                "ordinary_misses_with_unfinished_rank": sum(not hit and any(not item["finished"] for item in start["candidates"])
+                                                           for (start, _, _), hit in zip(rows_by_policy, values[:, 0], strict=True)),
                 "proposed": proposed_receipt, "oracle": oracle_receipt,
             }
     return result

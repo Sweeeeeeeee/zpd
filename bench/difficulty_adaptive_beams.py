@@ -54,12 +54,12 @@ def selected(probabilities, folds, percent):
     return result
 
 
-def summarize(plans, groups, masks):
+def summarize(plans, groups, masks, bands=("all", "one", "multiple", "three_plus")):
     outcomes = np.stack([hits for hits, _ in plans.values()])
     routed = np.stack([row for _, row in plans.values()])
     change = (outcomes[:, :, 1] - outcomes[:, :, 0]) * routed
     result = {"second_beam_calls_per_seed": {seed: int(row.sum()) for seed, (_, row) in plans.items()}, "strata": {}}
-    for band in ("all", "one", "multiple", "three_plus"):
+    for band in bands:
         include = masks[band]
         baseline = outcomes[:, include, 0]
         delta = change[:, include]

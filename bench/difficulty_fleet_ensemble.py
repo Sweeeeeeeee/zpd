@@ -39,9 +39,9 @@ def mixed_rows(left, right):
     return np.asarray(mix)
 
 
-def outcomes(baselines, proposals, groups, masks):
+def outcomes(baselines, proposals, groups, masks, bands=BANDS):
     output = {}
-    for band in BANDS:
+    for band in bands:
         mask = masks[band]
         baseline = baselines[:, mask]
         arms = proposals[:, mask, :]
@@ -85,7 +85,7 @@ def activation_comparison(evidence, study, groups, masks):
             "bands": outcomes(reference[middle:, chosen, :], np.asarray(proposals), groups, masks)}
 
 
-def archived_kaggle(path, test, test_hash, groups, masks):
+def archived_kaggle(path, test, test_hash, groups, masks, bands=BANDS):
     prior = {row["model"]: row for row in load(DIFFICULTY / "dec09-model-test/top-four-current.json")["models"]}
     original, replica = {}, {}
     for model, profile in (("Medium", "medium"), ("Medium SwiGLU", "medium-gated")):
@@ -107,17 +107,17 @@ def archived_kaggle(path, test, test_hash, groups, masks):
     proposals = np.asarray([mixed_rows(records["medium"][2], records["medium-gated"][2]) for records in variants])
     return {"scope": "Independent archived Kaggle training and predictions. Two matched seed pairs.",
             "archive_sha256": sha256(path.read_bytes()).hexdigest(), "seeds": [2, seed],
-            "baseline": "one Medium GELU checkpoint per seed", "bands": outcomes(reference, proposals, groups, masks),
+            "baseline": "one Medium GELU checkpoint per seed", "bands": outcomes(reference, proposals, groups, masks, bands),
             "multi_point_baseline_by_seed": list(map(rounded, reference[:, masks["multiple"]].mean(axis=1))),
             "multi_point_mixed_by_seed": list(map(rounded, proposals[:, masks["multiple"], 1].mean(axis=1))),
             "checkpoint_sha256": [[row[0]["checkpoint_sha256"] for row in records.values()] for records in variants]}
 
 
-def audit(evidence, split_path, kaggle_archive=None):
+def audit(evidence, split_path, kaggle_archive=None, phases=()):
     test, split = split_evidence(split_path)
     groups, _, masks = strata(test)
     comparisons = []
-    for study in collect_studies(evidence, test, split):
+    for study in collect_studies(evidence, test, split, phases=phases):
         n = len(study["pairs"])
         if n < 6:
             continue
@@ -143,5 +143,6 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--split", type=Path, default=SPLIT)
     parser.add_argument("--kaggle-archive", type=Path)
+    parser.add_argument("--phase", action="append", default=[])
     args = parser.parse_args()
-    write_json(args.output, audit(args.evidence, args.split, args.kaggle_archive))
+    write_json(args.output, audit(args.evidence, args.split, args.kaggle_archive, args.phase))

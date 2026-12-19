@@ -16,7 +16,9 @@ from bench.latvia.scan import write_json
 
 BASE_PLAN = "dec17-gpu-48h-plan.json"
 TOPUPS = {"dec18-72h-topup.json": "dec18", "dec19-72h-topup.json": "dec19",
-          "dec19-horizon-bridge.json": "dec19-horizon-bridge", "dec19-small-8k-holdout.json": "dec19-small-8k-holdout"}
+          "dec19-horizon-bridge.json": "dec19-horizon-bridge", "dec19-small-8k-holdout.json": "dec19-small-8k-holdout",
+          "dec19-medium-microbatch.json": "dec19-medium-microbatch", "dec19-medium-8k-holdout.json": "dec19-medium-8k-holdout",
+          "dec19-small-5k-ensemble.json": "dec19-small-5k-ensemble"}
 BANDS = ("all", "one", "two", "three_plus", "multiple")
 
 
