@@ -16,7 +16,9 @@ REFERENCE = re.compile(r"(.+?) \[([A-Z]*[0-9]+)\]")
 STEP = re.compile(r"(\d+)\.\s*\|\s*(.*?) =\((r\d+ (?:[^()\r\n]|\([^()\r\n]*\))+|AR Deduction|Direct consequence)\)> (.+)")
 ORIENTATION = re.compile(r"▲(\S+) has the same orientation as ▲(\S+)")
 TRIANGLE_RELATION = re.compile(r"▲(\S+) ([≡≅]) ▲(\S+)")
-TRIANGLE_RULES = {"r34", "r35", "r36", "r37", "r52", "r53", "r62", "r63", "r77", "r78"}
+TRIANGLE_TARGETS = {"simtri": ("similar", 1), "simtrir": ("similar", -1),
+                    "contri": ("congruent", 1), "contrir": ("congruent", -1)}
+TRIANGLE_RULES = {"r34", "r35", "r36", "r37", "r52", "r53", "r62", "r63", "r64", "r65", "r66", "r67", "r77", "r78"}
 
 
 def printed(name):
@@ -90,36 +92,46 @@ def triangle_fact(kind, left, right):
 
 
 def triangle_rule_follows(rule, premises, conclusion, orientations):
-    introductory = rule in ("r34", "r35", "r36", "r37", "r62", "r63")
-    kind = "congruent" if rule in ("r36", "r37", "r77", "r78") else "similar"
+    introductory = rule in ("r34", "r35", "r36", "r37", "r62", "r63", "r64", "r65", "r66", "r67")
+    kind = "congruent" if rule in ("r36", "r37", "r64", "r65", "r66", "r67", "r77", "r78") else "similar"
     relation = conclusion if introductory else next((item for item in premises if item[0] == kind), ())
     if not relation or relation[0] != kind:
         return False
     left, right = zip(*relation[1], strict=True)
-    sign = -1 if rule in ("r35", "r37", "r53", "r63", "r78") else 1
+    sign = -1 if rule in ("r35", "r37", "r53", "r63", "r65", "r67", "r78") else 1
     orientation = orientation_fact(left, right, sign)
     sides = [(segment(left[i], left[j]), segment(right[i], right[j])) for i, j in combinations(range(3), 2)]
     lengths = {("length", *sorted((a, b)), Fraction(1)) for a, b in sides}
-    angles_and_ratios = []
+    angle_data = []
+    tautological_angle = ("angle", (), Fraction(0))
     for i in range(3):
         j, k = (slot for slot in range(3) if slot != i)
         a, b = segment(left[i], left[j]), segment(left[i], left[k])
         c, d = segment(right[i], right[j]), segment(right[i], right[k])
-        angles_and_ratios.append((angle_fact(a, b, c, d) if sign == 1 else angle_fact(a, b, d, c),
-                                  ratio_fact(a, b, c, d)))
+        angle = angle_fact(a, b, c, d) if sign == 1 else angle_fact(a, b, d, c)
+        angle_data.append((angle, ratio_fact(a, b, c, d),
+                           {("length", *sorted((a, c)), Fraction(1)), ("length", *sorted((b, d)), Fraction(1))}))
     if introductory:
         if orientation not in premises:
             return False
+        if rule in ("r64", "r65"):
+            return all(left_side == right_side or ("length", *sorted((left_side, right_side)), Fraction(1)) in premises
+                       for left_side, right_side in sides)
         if rule in ("r62", "r63"):
-            return any(angle in premises and ratio in premises for angle, ratio in angles_and_ratios)
-        two_angles = sum(angle in premises for angle, _ in angles_and_ratios) >= 2
+            return any((angle in premises or angle == tautological_angle) and (ratio in premises or not ratio[1])
+                       for angle, ratio, _ in angle_data)
+        if rule in ("r66", "r67"):
+            return any((angle in premises or angle == tautological_angle)
+                       and all(fact[1] == fact[2] or fact in premises for fact in adjacent)
+                       for angle, _, adjacent in angle_data)
+        two_angles = sum(angle in premises or angle == tautological_angle for angle, _, _ in angle_data) >= 2
         return two_angles and (kind == "similar" or bool(lengths.intersection(premises)))
     if orientation not in orientations:
         return False
     if kind == "congruent" and conclusion in lengths | {triangle_fact("similar", left, right)}:
         return True
     ratios = {ratio_fact(a, b, c, d) for (a, c), (b, d) in combinations(sides, 2)}
-    return conclusion in ratios or any(conclusion == angle for angle, _ in angles_and_ratios)
+    return conclusion in ratios or any(conclusion == angle for angle, _, _ in angle_data)
 
 
 def same_arc_angle(names, relation):
@@ -174,9 +186,9 @@ def parallel_lines(item):
     return ()
 
 
-def thales_ratio_follows(premises, conclusion):
+def thales_follows(premises, conclusion):
     """Check proportional segments on two intersecting lines cut by parallel lines."""
-    if len(premises) != 4 or conclusion[0] != "ratio":
+    if len(premises) != 4 or conclusion[0] not in ("ratio", "similar"):
         return False
     arms = [set(item[1]) for item in premises if item[0] == "coll"]
     witnesses = [set(item[1]) for item in premises if item[0] == "ncoll"]
@@ -199,6 +211,8 @@ def thales_ratio_follows(premises, conclusion):
         return False
     # One homothety about the common endpoint maps each cut to the other.
     # Its absolute scale preserves the ratios even on opposite rays.
+    if conclusion[0] == "similar":
+        return conclusion == triangle_fact("similar", (apex, a, c), (apex, b, d))
     left_segments = (segment(apex, a), segment(apex, b), segment(a, b))
     right_segments = (segment(apex, c), segment(apex, d), segment(c, d))
     return any(conclusion == ratio_fact(left_segments[i], left_segments[j], right_segments[i], right_segments[j])
@@ -242,12 +256,22 @@ def construction_facts(call):
             for left, right in ((segment(a, b), segment(c, x)), (segment(a, x), segment(b, c))):
                 yield "length", *sorted((left, right)), Fraction(1)
                 yield angle_fact(left, right)
+        case ("simtri" | "simtrir"), [r, a, b, c, p, q]:
+            yield triangle_fact("similar", (a, b, c), (p, q, r))
+        case ("contri" | "contrir"), [q, r, a, b, c, p]:
+            yield triangle_fact("congruent", (a, b, c), (p, q, r))
         case ("on_line" | "between_bound" | "between"), [x, a, b]:
             yield "coll", tuple(sorted((x, a, b)))
         case "lc_tangent", [x, a, center]:
             yield angle_fact(segment(a, x), segment(a, center), turn=Fraction(1, 2))
+        case "tangent", [x, y, a, center, vertex]:
+            for hit in (x, y):
+                yield "length", *sorted((segment(center, hit), segment(center, vertex))), Fraction(1)
+                yield angle_fact(segment(a, hit), segment(center, hit), turn=Fraction(1, 2))
         case "on_aline", [x, a, b, c, d, e]:
             yield angle_fact(segment(a, x), segment(a, b), segment(d, c), segment(d, e))
+        case "on_aline0", [x, a, b, c, d, e, f, g]:
+            yield angle_fact(segment(a, b), segment(c, d), segment(e, f), segment(g, x))
         case "on_circle", [x, o, a]:
             yield "length", *sorted((segment(o, a), segment(o, x))), Fraction(1)
         case "on_circum", [x, a, b, c]:
@@ -445,7 +469,7 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
             outer = set(first) ^ set(second)
             return len(outer) == 2 and conclusion == angle_fact(segment(m, n), segment(*outer))
         if rule == "r07":
-            return thales_ratio_follows(premises, conclusion)
+            return thales_follows(premises, conclusion)
         if rule == "r29" and len(premises) == 2 and all(item[0] == "midp" for item in premises):
             (_, m, first), (_, n, second) = premises
             return any(conclusion == ratio_fact(segment(m, a), first, segment(n, b), second)
@@ -526,6 +550,14 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
         elif op == "eqratio":
             a, b, c, d, e, f, g, h = args
             target = ratio_fact(segment(a, b), segment(c, d), segment(e, f), segment(g, h))
+        elif op in TRIANGLE_TARGETS:
+            kind, sign = TRIANGLE_TARGETS[op]
+            checked_names(args[:3])
+            checked_names(args[3:])
+            target = triangle_fact(kind, args[:3], args[3:])
+            if not any(orientation_fact(*item["triangles"], item["sign"]) == orientation_fact(args[:3], args[3:], sign)
+                       for item in orientations):
+                return pending("The required orientation of the submitted triangle correspondence has not been established.")
         else:
             return pending("The submitted goal is outside the current step-replay language.")
         known, earlier, steps = {}, {}, []
@@ -596,7 +628,7 @@ def replay(problem, proof, allowed_rules, *, ratio_algebra=False, angle_algebra=
                 step = {"rule": "AR:" + entry["kind"].lower(), "premises": ids}
             else:
                 rule = label.partition(" ")[0]
-                if ((rule not in TRIANGLE_RULES and (rule in ("r51", "r29", "r07")) != (":" in statement))
+                if ((rule not in TRIANGLE_RULES and rule != "r07" and (rule in ("r51", "r29")) != (":" in statement))
                         or not follows(rule, [known[key] for key in ids], parsed)):
                     return pending("A proof step did not follow from its cited premise under the selected rules.")
                 step = {"rule": rule, **({"premise": ids[0]} if len(ids) == 1 else {"premises": ids})}

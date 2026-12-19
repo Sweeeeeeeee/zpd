@@ -1,0 +1,489 @@
+{
+  "scope": "Transfer across worker and training recipe cohorts on the same held-out figures.",
+  "test_sha256": "2d420de1cb7796222ef8a4338eb54a3bba90118fb902d56b4092f2ecd6b3b40d",
+  "calibration_folds": 5,
+  "calibration_fold_counts": [
+    368,
+    396,
+    390,
+    383,
+    446
+  ],
+  "ridge": 1.0,
+  "comparisons": [
+    {
+      "arms": [
+        "large-m8-k6",
+        "large-m8-k10"
+      ],
+      "test_checkpoints": 34,
+      "other_worker_checkpoints": 686,
+      "item_fit_iterations": 52,
+      "methods": {
+        "checkpoint_calibration_only": {
+          "all": {
+            "brier": 0.216317,
+            "log_loss": 0.624234,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "one": {
+            "brier": 0.163778,
+            "log_loss": 0.513823,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "multiple": {
+            "brier": 0.370494,
+            "log_loss": 0.948237,
+            "mean_within_checkpoint_auc": 0.5
+          }
+        },
+        "reference_size": {
+          "all": {
+            "brier": 0.154971,
+            "log_loss": 0.486869,
+            "mean_within_checkpoint_auc": 0.749366
+          },
+          "one": {
+            "brier": 0.143318,
+            "log_loss": 0.461265,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "multiple": {
+            "brier": 0.189167,
+            "log_loss": 0.562003,
+            "mean_within_checkpoint_auc": 0.57801
+          }
+        },
+        "empirical_reference_frequency": {
+          "all": {
+            "brier": 0.073655,
+            "log_loss": 0.237597,
+            "mean_within_checkpoint_auc": 0.958813
+          },
+          "one": {
+            "brier": 0.06183,
+            "log_loss": 0.203907,
+            "mean_within_checkpoint_auc": 0.948306
+          },
+          "multiple": {
+            "brier": 0.108355,
+            "log_loss": 0.336462,
+            "mean_within_checkpoint_auc": 0.904573
+          }
+        },
+        "item_response": {
+          "all": {
+            "brier": 0.073659,
+            "log_loss": 0.238935,
+            "mean_within_checkpoint_auc": 0.958812
+          },
+          "one": {
+            "brier": 0.061827,
+            "log_loss": 0.20534,
+            "mean_within_checkpoint_auc": 0.9483
+          },
+          "multiple": {
+            "brier": 0.10838,
+            "log_loss": 0.337522,
+            "mean_within_checkpoint_auc": 0.904608
+          }
+        }
+      }
+    },
+    {
+      "arms": [
+        "medium-gated-m4-k6",
+        "medium-gated-m4-k10"
+      ],
+      "test_checkpoints": 136,
+      "other_worker_checkpoints": 584,
+      "item_fit_iterations": 47,
+      "methods": {
+        "checkpoint_calibration_only": {
+          "all": {
+            "brier": 0.216482,
+            "log_loss": 0.624587,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "one": {
+            "brier": 0.163934,
+            "log_loss": 0.514187,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "multiple": {
+            "brier": 0.370687,
+            "log_loss": 0.948556,
+            "mean_within_checkpoint_auc": 0.5
+          }
+        },
+        "reference_size": {
+          "all": {
+            "brier": 0.154898,
+            "log_loss": 0.486731,
+            "mean_within_checkpoint_auc": 0.750214
+          },
+          "one": {
+            "brier": 0.143385,
+            "log_loss": 0.461473,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "multiple": {
+            "brier": 0.188685,
+            "log_loss": 0.560851,
+            "mean_within_checkpoint_auc": 0.580394
+          }
+        },
+        "empirical_reference_frequency": {
+          "all": {
+            "brier": 0.07131,
+            "log_loss": 0.230837,
+            "mean_within_checkpoint_auc": 0.960923
+          },
+          "one": {
+            "brier": 0.060413,
+            "log_loss": 0.200578,
+            "mean_within_checkpoint_auc": 0.950244
+          },
+          "multiple": {
+            "brier": 0.103287,
+            "log_loss": 0.319634,
+            "mean_within_checkpoint_auc": 0.914125
+          }
+        },
+        "item_response": {
+          "all": {
+            "brier": 0.071327,
+            "log_loss": 0.232475,
+            "mean_within_checkpoint_auc": 0.960923
+          },
+          "one": {
+            "brier": 0.060413,
+            "log_loss": 0.202048,
+            "mean_within_checkpoint_auc": 0.950241
+          },
+          "multiple": {
+            "brier": 0.103353,
+            "log_loss": 0.321763,
+            "mean_within_checkpoint_auc": 0.914109
+          }
+        }
+      }
+    },
+    {
+      "arms": [
+        "medium-m4-k10",
+        "medium-gated-m4-k10"
+      ],
+      "test_checkpoints": 144,
+      "other_worker_checkpoints": 576,
+      "item_fit_iterations": 49,
+      "methods": {
+        "checkpoint_calibration_only": {
+          "all": {
+            "brier": 0.212372,
+            "log_loss": 0.615985,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "one": {
+            "brier": 0.158828,
+            "log_loss": 0.502773,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "multiple": {
+            "brier": 0.369498,
+            "log_loss": 0.948209,
+            "mean_within_checkpoint_auc": 0.5
+          }
+        },
+        "reference_size": {
+          "all": {
+            "brier": 0.155168,
+            "log_loss": 0.486632,
+            "mean_within_checkpoint_auc": 0.745445
+          },
+          "one": {
+            "brier": 0.139975,
+            "log_loss": 0.453341,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "multiple": {
+            "brier": 0.199753,
+            "log_loss": 0.584326,
+            "mean_within_checkpoint_auc": 0.59088
+          }
+        },
+        "empirical_reference_frequency": {
+          "all": {
+            "brier": 0.074567,
+            "log_loss": 0.241664,
+            "mean_within_checkpoint_auc": 0.955987
+          },
+          "one": {
+            "brier": 0.063822,
+            "log_loss": 0.21139,
+            "mean_within_checkpoint_auc": 0.942613
+          },
+          "multiple": {
+            "brier": 0.106099,
+            "log_loss": 0.330507,
+            "mean_within_checkpoint_auc": 0.915909
+          }
+        },
+        "item_response": {
+          "all": {
+            "brier": 0.074546,
+            "log_loss": 0.242459,
+            "mean_within_checkpoint_auc": 0.955982
+          },
+          "one": {
+            "brier": 0.063802,
+            "log_loss": 0.211843,
+            "mean_within_checkpoint_auc": 0.942605
+          },
+          "multiple": {
+            "brier": 0.106076,
+            "log_loss": 0.3323,
+            "mean_within_checkpoint_auc": 0.915906
+          }
+        }
+      }
+    },
+    {
+      "arms": [
+        "medium-m8-k10",
+        "medium-gated-m8-k10"
+      ],
+      "test_checkpoints": 72,
+      "other_worker_checkpoints": 648,
+      "item_fit_iterations": 48,
+      "methods": {
+        "checkpoint_calibration_only": {
+          "all": {
+            "brier": 0.212425,
+            "log_loss": 0.616077,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "one": {
+            "brier": 0.159236,
+            "log_loss": 0.503642,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "multiple": {
+            "brier": 0.368509,
+            "log_loss": 0.94602,
+            "mean_within_checkpoint_auc": 0.5
+          }
+        },
+        "reference_size": {
+          "all": {
+            "brier": 0.155766,
+            "log_loss": 0.488132,
+            "mean_within_checkpoint_auc": 0.744078
+          },
+          "one": {
+            "brier": 0.140527,
+            "log_loss": 0.454668,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "multiple": {
+            "brier": 0.200484,
+            "log_loss": 0.586334,
+            "mean_within_checkpoint_auc": 0.587106
+          }
+        },
+        "empirical_reference_frequency": {
+          "all": {
+            "brier": 0.073716,
+            "log_loss": 0.238873,
+            "mean_within_checkpoint_auc": 0.956678
+          },
+          "one": {
+            "brier": 0.063187,
+            "log_loss": 0.209054,
+            "mean_within_checkpoint_auc": 0.943694
+          },
+          "multiple": {
+            "brier": 0.104613,
+            "log_loss": 0.326376,
+            "mean_within_checkpoint_auc": 0.918574
+          }
+        },
+        "item_response": {
+          "all": {
+            "brier": 0.073703,
+            "log_loss": 0.23977,
+            "mean_within_checkpoint_auc": 0.956677
+          },
+          "one": {
+            "brier": 0.063175,
+            "log_loss": 0.209793,
+            "mean_within_checkpoint_auc": 0.943696
+          },
+          "multiple": {
+            "brier": 0.104599,
+            "log_loss": 0.327741,
+            "mean_within_checkpoint_auc": 0.918558
+          }
+        }
+      }
+    },
+    {
+      "arms": [
+        "small-m4-k10",
+        "medium-gated-m4-k10"
+      ],
+      "test_checkpoints": 130,
+      "other_worker_checkpoints": 590,
+      "item_fit_iterations": 47,
+      "methods": {
+        "checkpoint_calibration_only": {
+          "all": {
+            "brier": 0.215699,
+            "log_loss": 0.622943,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "one": {
+            "brier": 0.162937,
+            "log_loss": 0.511953,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "multiple": {
+            "brier": 0.37053,
+            "log_loss": 0.948647,
+            "mean_within_checkpoint_auc": 0.5
+          }
+        },
+        "reference_size": {
+          "all": {
+            "brier": 0.154867,
+            "log_loss": 0.486419,
+            "mean_within_checkpoint_auc": 0.749692
+          },
+          "one": {
+            "brier": 0.142692,
+            "log_loss": 0.459751,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "multiple": {
+            "brier": 0.190592,
+            "log_loss": 0.564676,
+            "mean_within_checkpoint_auc": 0.583945
+          }
+        },
+        "empirical_reference_frequency": {
+          "all": {
+            "brier": 0.071024,
+            "log_loss": 0.229939,
+            "mean_within_checkpoint_auc": 0.961025
+          },
+          "one": {
+            "brier": 0.060227,
+            "log_loss": 0.199692,
+            "mean_within_checkpoint_auc": 0.950141
+          },
+          "multiple": {
+            "brier": 0.102709,
+            "log_loss": 0.318702,
+            "mean_within_checkpoint_auc": 0.916651
+          }
+        },
+        "item_response": {
+          "all": {
+            "brier": 0.071038,
+            "log_loss": 0.231474,
+            "mean_within_checkpoint_auc": 0.961025
+          },
+          "one": {
+            "brier": 0.060233,
+            "log_loss": 0.201028,
+            "mean_within_checkpoint_auc": 0.950141
+          },
+          "multiple": {
+            "brier": 0.102745,
+            "log_loss": 0.320821,
+            "mean_within_checkpoint_auc": 0.916648
+          }
+        }
+      }
+    },
+    {
+      "arms": [
+        "small-m4-k10",
+        "small-m8-k10"
+      ],
+      "test_checkpoints": 204,
+      "other_worker_checkpoints": 516,
+      "item_fit_iterations": 44,
+      "methods": {
+        "checkpoint_calibration_only": {
+          "all": {
+            "brier": 0.219873,
+            "log_loss": 0.63168,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "one": {
+            "brier": 0.168931,
+            "log_loss": 0.525247,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "multiple": {
+            "brier": 0.369364,
+            "log_loss": 0.944011,
+            "mean_within_checkpoint_auc": 0.5
+          }
+        },
+        "reference_size": {
+          "all": {
+            "brier": 0.155807,
+            "log_loss": 0.489097,
+            "mean_within_checkpoint_auc": 0.751531
+          },
+          "one": {
+            "brier": 0.147556,
+            "log_loss": 0.471432,
+            "mean_within_checkpoint_auc": 0.5
+          },
+          "multiple": {
+            "brier": 0.180022,
+            "log_loss": 0.540936,
+            "mean_within_checkpoint_auc": 0.58347
+          }
+        },
+        "empirical_reference_frequency": {
+          "all": {
+            "brier": 0.072603,
+            "log_loss": 0.233921,
+            "mean_within_checkpoint_auc": 0.960862
+          },
+          "one": {
+            "brier": 0.061083,
+            "log_loss": 0.202656,
+            "mean_within_checkpoint_auc": 0.950665
+          },
+          "multiple": {
+            "brier": 0.106411,
+            "log_loss": 0.325669,
+            "mean_within_checkpoint_auc": 0.906206
+          }
+        },
+        "item_response": {
+          "all": {
+            "brier": 0.072649,
+            "log_loss": 0.235896,
+            "mean_within_checkpoint_auc": 0.96087
+          },
+          "one": {
+            "brier": 0.061097,
+            "log_loss": 0.204492,
+            "mean_within_checkpoint_auc": 0.950668
+          },
+          "multiple": {
+            "brier": 0.106546,
+            "log_loss": 0.32805,
+            "mean_within_checkpoint_auc": 0.906251
+          }
+        }
+      }
+    }
+  ]
+}

@@ -19,10 +19,11 @@ HOSTED_WALL_LIMIT = 12  # The shared server may suspend the process between CPU 
 INITIAL = {"segment", "between", "triangle", "acute_triangle", "r_triangle", "ieq_triangle", "iso_triangle0",
            "quadrangle", "trapezoid", "eq_quadrangle", "eqdia_quadrangle"}
 DERIVED = {"free", "segment", "midpoint", "circle", "circumcenter", "foot", "orthocenter", "on_circle", "on_circum",
-           "parallelogram", "reflect", "mirror", "between_bound", "shift", "eqdistance"}
-LINE_OPERATIONS = {"on_line", "on_pline", "on_pline0", "on_tline", "on_bline", "on_aline", "lc_tangent",
+           "parallelogram", "reflect", "mirror", "between_bound", "shift", "eqdistance", "simtri", "simtrir", "contri", "contrir"}
+LINE_OPERATIONS = {"on_line", "on_pline", "on_pline0", "on_tline", "on_bline", "on_aline", "on_aline0", "lc_tangent",
                    "iso_triangle_vertex", "iso_triangle_vertex_angle"}
-GOALS = {"coll", "midp", "para", "perp", "cong", "cyclic", "circle", "eqangle", "eqratio"}
+TRIANGLE_GOALS = {"simtri", "simtrir", "contri", "contrir"}
+GOALS = {"coll", "midp", "para", "perp", "cong", "cyclic", "circle", "eqangle", "eqratio"} | TRIANGLE_GOALS
 
 
 def side(a, b):
@@ -44,6 +45,7 @@ def given_lengths(setup):
             if cmd == "midpoint":
                 m, a, b = args
                 midpoints[m] = side(a, b)
+                equal(side(m, a), side(m, b), expression)
             elif cmd == "on_circle":
                 x, o, a = args
                 equal(side(o, x), side(o, a), expression)
@@ -113,6 +115,93 @@ def construction_length_chain(setup, goal):
             "criterion": "Difference of the two squared distances", "residuals": ["0"]}
 
 
+def construction_ratio_chain(setup, goal):
+    op, *names = goal.split()
+    if op != "eqratio":
+        return None
+    u, v, w, z = (side(a, b) for a, b in zip(names[::2], names[1::2], strict=True))
+    sides, _ = given_lengths(setup)
+    for matches in (((u, w), (v, z)), ((u, v), (w, z))):
+        chains = [equal_length_steps(sides, a, b) for a, b in matches]
+        if all(chain is not None for chain in chains):
+            steps = [step for chain in chains for step in chain]
+            steps.append("Substitution in the two ratios gives equal values.")
+            return {"status": "verified", "method": "Construction-length ratios", "goal": goal, "steps": steps,
+                    "assumptions": ["The input construction holds and the denominator segments have distinct endpoints."],
+                    "criterion": "Equality of the two ratios after substituting exact length identities", "residuals": ["0"]}
+    return None
+
+
+def tangent_length_certificate(setup, goal, noncollinear):
+    op, *names = goal.split()
+    if op != "cong":
+        return None
+    goal_sides = {side(*names[:2]), side(*names[2:])}
+    for clause in setup.split("; "):
+        _, _, contents = clause.partition(" = ")
+        tokens = contents.split()
+        if len(tokens) != 6 or tokens[0] != "tangent":
+            continue
+        _, x, y, a, o, b = tokens
+        if len(set((x, y, a, o, b))) != 5 or goal_sides != {side(a, x), side(a, y)}:
+            continue
+        support = {
+            frozenset((o,x,y)): "Distinct tangent points of equal radius cannot be antipodal because both tangents pass through one finite external point.",
+            frozenset((a,x,y)): "A tangent at one point of a positive-radius circle cannot contain its second distinct point.",
+        }
+        checks = [{"points": list(triple), "conditions": [support[frozenset(triple)]]}
+                  for triple in noncollinear if frozenset(triple) in support]
+        return {"status": "verified", "method": "Equal tangent lengths", "goal": goal,
+                "assumptions": [f"{x} and {y} are distinct points of the circle with center {o} through {b}, and both tangent lines pass through {a}."],
+                "steps": [f"Both tangent radii have length |{o}{b}|.",
+                          f"The squared tangent lengths are both |{a}{o}|² − |{o}{b}|² by the right triangles."],
+                "criterion": "Difference of the two squared tangent lengths", "residuals": ["0"],
+                "noncollinear": checks}
+    return None
+
+
+def secant_product_certificate(setup, goal):
+    op, *names = goal.split()
+    if op != "eqratio":
+        return None
+    u, v, w, z = (side(a, b) for a, b in zip(names[::2], names[1::2], strict=True))
+    products = {frozenset((u, z)), frozenset((v, w))}
+    circles = defaultdict(set)
+    secants = []
+    for clause in setup.split("; "):
+        _, _, contents = clause.partition(" = ")
+        calls = [call.split() for call in contents.split(", ")]
+        if len(calls) == 1:
+            operation, *args = calls[0]
+            if operation == "on_circle":
+                vertex, center, radius = args
+                circles[(center, radius)].update((vertex, radius))
+            elif operation == "intersection_ll":
+                secants.append(tuple(args))
+        elif len(calls) == 2 and all(call[0] == "on_line" for call in calls):
+            (_, p, a, b), (_, q, c, d) = calls
+            if p == q:
+                secants.append((p, a, b, c, d))
+    for p, a, b, c, d in secants:
+        if len({p, a, b, c, d}) != 5:
+            continue
+        chord_products = {frozenset((side(p, a), side(p, b))), frozenset((side(p, c), side(p, d)))}
+        if products != chord_products:
+            continue
+        for (center, radius), vertices in circles.items():
+            if not {a, b, c, d} <= vertices:
+                continue
+            return {"status": "verified", "method": "Circle secant product", "goal": goal,
+                    "assumptions": [f"The two secants meet at {p}. Their endpoints lie on the circle with center {center} through {radius}.",
+                                    "The named points are distinct and both denominator lengths are nonzero."],
+                    "steps": ["Use signed distance u along either secant with a unit direction vector v.",
+                              f"The circle equation has constant term |{p} − {center}|² − |{radius} − {center}|².",
+                              "Vieta's formula gives the same product of the two signed distances on each secant.",
+                              "Taking absolute values and dividing by the two denominator lengths gives the stated ratio."],
+                    "criterion": "Equality of the two absolute secant products", "residuals": ["0"]}
+    return None
+
+
 def _bounded_calculation(request):
     import resource
 
@@ -153,6 +242,9 @@ def _hosted_certificate(problem):
 def goal_certificate(problem, *, reuse_imports=False, noncollinear=(), orientations=()):
     """Check validated, normalized scanner input with a separate bounded process."""
     setup, goal = problem.split(" ? ")
+    secant_certificate = secant_product_certificate(setup, goal)
+    if secant_certificate and not noncollinear and not orientations:
+        return secant_certificate
     clauses = [[call for text in clause.split(" = ")[1].split(", ") for call in expand_intersection(text.split())]
                for clause in setup.split("; ")]
     operations = [tuple(call[0] for call in clause) for clause in clauses]
@@ -164,25 +256,28 @@ def goal_certificate(problem, *, reuse_imports=False, noncollinear=(), orientati
                 or len(ops) == 2 and (set(ops) <= LINE_OPERATIONS or second_intersection(calls))
                 for ops, calls in zip(operations[1:], clauses[1:])
             )):
-        metric = perpendicular_bisector(setup, goal) or construction_length_chain(setup, goal)
-        if metric is not None:
-            return metric
+        metric = (perpendicular_bisector(setup, goal) or construction_length_chain(setup, goal)
+                  or construction_ratio_chain(setup, goal) or tangent_length_certificate(setup, goal, noncollinear))
+        if metric or secant_certificate:
+            return metric or secant_certificate
         return {"status": "outside_scope", "reason": "This construction or goal is outside the coordinate checker."}
     request = problem
     if noncollinear or orientations:
         request = json.dumps({"problem": problem, "noncollinear": noncollinear, "orientations": orientations})
     try:
         if reuse_imports and len(os.listdir("/proc/self/task")) == 1:
-            return _hosted_certificate(request)
-        run = subprocess.run(
-            [sys.executable, "-m", "bench.scanner_certificate"], input=request, cwd=ROOT,
-            capture_output=True, text=True, timeout=TIME_LIMIT, check=True,
-        )
-        return json.loads(run.stdout)
+            result = _hosted_certificate(request)
+        else:
+            run = subprocess.run(
+                [sys.executable, "-m", "bench.scanner_certificate"], input=request, cwd=ROOT,
+                capture_output=True, text=True, timeout=TIME_LIMIT, check=True,
+            )
+            result = json.loads(run.stdout)
+        return result if result["status"] == "verified" else secant_certificate or result
     except subprocess.TimeoutExpired as exc:
-        return {"status": "limit", "reason": f"The independent calculation reached its {exc.timeout}-second wall limit."}
+        return secant_certificate or {"status": "limit", "reason": f"The independent calculation reached its {exc.timeout}-second wall limit."}
     except (subprocess.CalledProcessError, ValueError):
-        return {"status": "unavailable", "reason": "The independent checker could not finish this calculation."}
+        return secant_certificate or {"status": "unavailable", "reason": "The independent checker could not finish this calculation."}
 
 
 def noncollinear_certificates(diagram, triples, required_nonzero, circle_parameters):
@@ -274,9 +369,20 @@ def orientation_certificates(diagram, orientations, noncollinear):
         if tuple(sorted(left)) not in triangles or tuple(sorted(right)) not in triangles:
             continue
         ratio = reduced(area(left) / area(right))
-        if ratio.is_positive or ratio.is_negative:
-            checked.append({"triangles": [left, right], "sign": 1 if ratio.is_positive else -1,
-                            "determinant_ratio": str(ratio)})
+        # Both signed areas were independently shown to be nonzero.
+        if ratio.is_nonnegative:
+            sign = 1
+        elif ratio.is_nonpositive:
+            sign = -1
+        else:
+            # A similarity can have a symbolic scale whose expanded square is
+            # hard to classify. A ratio of squared side lengths is positive.
+            u = diagram.points[left[0]] - diagram.points[left[1]]
+            v = diagram.points[right[0]] - diagram.points[right[1]]
+            length_ratio = u.dot(u) / v.dot(v)
+            sign = next((candidate for candidate in (1, -1) if reduced(ratio - candidate * length_ratio) == 0), None)
+        if sign is not None:
+            checked.append({"triangles": [left, right], "sign": sign, "determinant_ratio": str(ratio)})
     return checked
 
 
@@ -287,6 +393,10 @@ def calculate(problem, noncollinear=(), orientations=()):
     initial = clauses[0][1][0][0]
     diagram = Diagram((1,) if initial == "ieq_triangle" else ())
     cyclic = tuple(sorted(goal[1:])) if goal[0] == "cyclic" else None
+    triangle_pair = (tuple(goal[1:4]), tuple(goal[4:])) if goal[0] in TRIANGLE_GOALS else None
+    orientations = tuple(tuple(tuple(group) for group in pair) for pair in orientations)
+    if triangle_pair is not None and triangle_pair not in orientations:
+        orientations = (*orientations, triangle_pair)
     orientation_triangles = (tuple(sorted(group)) for pair in orientations for group in pair)
     triples = tuple(dict.fromkeys([*(tuple(group) for group in noncollinear), *orientation_triangles]))
     if cyclic and cyclic not in triples:
@@ -298,7 +408,7 @@ def calculate(problem, noncollinear=(), orientations=()):
         conditions.append("The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.")
     if initial == "ieq_triangle":
         conditions.append("Reflection places the equilateral triangle above its first side. The supported constructions and goals are invariant under reflection of the whole figure.")
-    chart_ops = ("on_circle", "on_circum", "eqdistance", "eq_quadrangle", "eqdia_quadrangle")
+    chart_ops = ("on_circle", "on_circum", "eqdistance", "eq_quadrangle", "eqdia_quadrangle", "contri", "contrir")
     if any(len(calls) == 1 and calls[0][0] in chart_ops for _, calls in clauses):
         conditions.append("The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.")
     if any(call[0] == "between_bound" for _, calls in clauses for call in calls):
@@ -310,9 +420,11 @@ def calculate(problem, noncollinear=(), orientations=()):
         for names, calls in clauses:
             for op, *args in calls:
                 parents = args[len(names):]
-                if op in ("circle", "circumcenter", "on_circum", "foot", "orthocenter", "on_aline", "parallelogram"):
+                if op in ("circle", "circumcenter", "on_circum", "foot", "orthocenter", "on_aline", "parallelogram") or op in TRIANGLE_GOALS:
                     if op == "on_aline":
                         parents = parents[2:]
+                    elif op in TRIANGLE_GOALS:
+                        parents = parents[:3]
                     a, b, c = (diagram.points[n] for n in parents)
                     determinant = reduced(det(b - a, c - a))
                     if determinant == 0:
@@ -349,7 +461,11 @@ def calculate(problem, noncollinear=(), orientations=()):
             for a, b in zip(goal[1::2], goal[2::2], strict=True):
                 direction = diagram.points[a] - diagram.points[b]
                 required_nonzero.append((direction.dot(direction), f"The goal line {a}{b} has distinct endpoints."))
-        residuals = [reduced(value) for value in diagram.residuals(goal)]
+        if triangle_pair is not None:
+            residuals = triangle_length_residuals(diagram, triangle_pair, congruent=goal[0].startswith("contri"))
+        else:
+            residuals = diagram.residuals(goal)
+        residuals = [reduced(value) for value in residuals]
     except (Degenerate, Unsupported) as exc:
         return {"status": "inapplicable", "reason": str(exc)}
     if any(value != 0 for value in residuals):
@@ -368,7 +484,8 @@ def calculate(problem, noncollinear=(), orientations=()):
     }
     result = {
         "status": "verified", "method": "Exact coordinates", "goal": " ".join(goal), "steps": steps, "assumptions": conditions,
-        "criterion": criterion[goal[0]], "residuals": [str(v) for v in residuals],
+        "criterion": criterion.get(goal[0], "Corresponding side lengths and the exact orientation of both triangles"),
+        "residuals": [str(v) for v in residuals],
         "parameters": [str(t) for t in diagram.parameters],
     }
     if triples:
@@ -381,7 +498,23 @@ def calculate(problem, noncollinear=(), orientations=()):
         result["noncollinear"] = proofs
         if orientations:
             result["orientations"] = orientation_certificates(diagram, orientations, proofs)
+        if triangle_pair is not None:
+            sign = -1 if goal[0].endswith("r") else 1
+            if not any(tuple(map(tuple, proof["triangles"])) == triangle_pair and proof["sign"] == sign
+                       for proof in result["orientations"]):
+                return {"status": "unverified", "reason": "The calculation could not prove the required triangle orientation."}
     return result
+
+
+def triangle_length_residuals(diagram, triangles, *, congruent):
+    def squared_sides(names):
+        vertices = [diagram.points[name] for name in names]
+        return [(b - a).dot(b - a) for a, b in combinations(vertices, 2)]
+
+    left, right = map(squared_sides, triangles)
+    if congruent:
+        return [a - b for a, b in zip(left, right, strict=True)]
+    return [left[i] * right[0] - right[i] * left[0] for i in (1, 2)]
 
 
 if __name__ == "__main__":

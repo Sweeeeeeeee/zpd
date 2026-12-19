@@ -526,3 +526,63 @@ def test_native_circle_intersections_use_the_other_intersection():
     assert goal_certificate(both_circles.replace("cong a x a c", "cong a x b c"))["status"] == "unverified"
     named_pair = "a b = segment a b; m = midpoint m a b; x = intersection_lc x a m b ? coll a b x"
     assert goal_certificate(named_pair)["status"] == "inapplicable"
+
+
+@pytest.mark.parametrize("relation,other", [("simtri", "simtrir"), ("simtrir", "simtri")])
+def test_triangle_goals_prove_orientation_at_symbolic_scale(relation, other):
+    setup = f"a b c = triangle a b c; p q = segment p q; r = {relation} r a b c p q"
+    assert goal_certificate(f"{setup} ? {relation} a b c p q r")["status"] == "verified"
+    assert goal_certificate(f"{setup} ? {other} a b c p q r")["status"] == "unverified"
+    assert goal_certificate(f"{setup} ? {relation} a b c p r q")["status"] == "unverified"
+
+
+def test_thales_transcript_checks_a_triangle_goal_at_nonconstant_scale():
+    problem = ("a b c = triangle a b c; d = on_line d a b; "
+               "e = on_line e a c, on_pline e d b c ? simtri a d e a b c")
+    result = scanner_solver.scan_problem(problem, budget=Budget(time_s=5))
+    assert result["independently_verified"]
+    assert result["transcript_check"]["steps"][0]["rule"] == "r07"
+    proof = result["proof"]
+    wrong = problem.replace("simtri a d e", "simtrir a d e")
+    certificate = result["goal_certificate"]
+    assert replay(wrong, proof, ["r07"], noncollinear=certificate["noncollinear"],
+                  orientations=certificate["orientations"])["status"] == "unchecked"
+
+
+def test_tangent_transcript_checks_the_nondegenerate_triangles():
+    setup = "o b = segment o b; a = free a; x y = tangent x y a o b"
+    result = scanner_solver.scan_problem(f"{setup} ? cong a x a y", budget=Budget(time_s=5))
+    assert result["independently_verified"]
+    certificate = result["goal_certificate"]
+    assert {frozenset(row["points"]) for row in certificate["noncollinear"]} == {
+        frozenset(("o", "x", "y")), frozenset(("a", "x", "y")),
+    }
+    assert goal_certificate(f"{setup} ? cong a x o y")["status"] == "outside_scope"
+
+
+def test_length_ratio_replay_can_use_both_halves_of_the_same_midpoint():
+    setup = ("p q k = triangle p q k; r = midpoint r p q; k1 = foot k1 k p q; "
+             "l1 = on_line l1 p q; l = on_tline l l1 p q, eqdistance l l1 k k1")
+    result = scanner_solver.scan_problem(f"{setup} ? eqratio k k1 l l1 r q r p", budget=Budget(time_s=5))
+    assert result["independently_verified"]
+    assert result["goal_certificate"]["method"] == "Construction-length ratios"
+    assert goal_certificate(f"{setup} ? eqratio k k1 l l1 p q r p")["status"] == "outside_scope"
+
+
+def test_general_angle_line_is_certified_and_replayed_with_its_angle_direction():
+    setup = "a b c = triangle a b c; d = on_aline0 d a b a c a b b"
+    problem = f"{setup} ? eqangle a b a c a b b d"
+    assert scanner_solver.scan_problem(problem, budget=Budget(time_s=5))["independently_verified"]
+    assert goal_certificate(f"{setup} ? eqangle a c a b a b b d")["status"] == "unverified"
+
+
+def test_circle_secant_certificate_requires_the_right_corresponding_products():
+    setup = ("o a = segment o a; b = on_circle b o a; c = on_circle c o a; "
+             "d = on_circle d o a; p = intersection_ll p a b c d")
+    certificate = goal_certificate(f"{setup} ? eqratio p a p c p d p b")
+    assert certificate["status"] == "verified"
+    assert certificate["method"] == "Circle secant product"
+    from bench.scanner_certificate import secant_product_certificate
+
+    assert secant_product_certificate(setup, "eqratio p a p c p b p d") is None
+    assert secant_product_certificate(setup.replace("on_circle d o a", "on_circle d o b"), "eqratio p a p c p d p b") is None

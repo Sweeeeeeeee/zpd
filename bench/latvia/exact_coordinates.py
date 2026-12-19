@@ -18,7 +18,7 @@ from bench.latvia.translation_status import GT, ROOT, problem_line
 OUTCOMES = ROOT / "results/latvia-domains/failure-audit/problem-outcomes.jsonl"
 INITIAL = {"segment", "between", "triangle", "acute_triangle", "r_triangle", "iso_triangle", "iso_triangle0",
            "ieq_triangle", "iso_trapezoid", "trapezoid", "quadrangle", "eqdia_quadrangle", "eq_quadrangle"}
-LINES = {"on_line", "on_pline", "on_pline0", "on_tline", "on_bline", "on_aline", "s_angle", "lc_tangent",
+LINES = {"on_line", "on_pline", "on_pline0", "on_tline", "on_bline", "on_aline", "on_aline0", "s_angle", "lc_tangent",
          "iso_triangle_vertex", "iso_triangle_vertex_angle"}
 DIRECT = {"free", "midpoint", "trisegment", "mirror", "reflect", "foot", "circle",
           "orthocenter", "parallelogram", "eq_triangle", "psquare", "intersection_lc",
@@ -146,6 +146,10 @@ class Diagram:
             first, second = c - d, e - d
             # angle(ax, ab) = angle(dc, de), so rotate ab by the opposite angle.
             return a, first.dot(second) * reference - det(first, second) * normal(reference)
+        if op == "on_aline0":
+            a, b, c, d, e, f, g = pts
+            first, second, reference = b - a, d - c, f - e
+            return g, first.dot(second) * reference + det(first, second) * normal(reference)
         if op == "s_angle":
             a, b = pts
             theta = sp.Rational(angle.removesuffix("o")) * sp.pi / 180
@@ -184,6 +188,18 @@ class Diagram:
         if op == "mirror":
             a, center = pts
             return [2 * center - a]
+        if op in ("simtri", "simtrir", "contri", "contrir"):
+            a, b, c, p, *other = pts
+            ab, ac = b - a, c - a
+            if other:
+                q, = other
+            else:
+                q = self.circle_point(p, ab)
+            uv = q - p
+            scale = ab.dot(ab)
+            orientation = -1 if op.endswith("r") else 1
+            r = p + divide(ab.dot(ac), scale) * uv + orientation * divide(det(ab, ac), scale) * normal(uv)
+            return [r] if other else [q, r]
         a, b, c = pts
         if op in ("reflect", "foot"):
             h = projection(a, b, c - b)

@@ -1,0 +1,177 @@
+"""Compare saved fleet proposals in a bounded symbolic search."""
+
+import argparse
+from collections import Counter
+from copy import deepcopy
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+
+from bench.difficulty_analysis import SPLIT, split_evidence, strata
+from bench.difficulty_fleet_ensemble import load_rows
+from bench.difficulty_fleet_replication import collect_studies
+from bench.difficulty_proposal_budget import backfill, first_hit
+from bench.difficulty_scanner_mix import attempt, settings
+from bench.difficulty_staged_solver import original_jgex
+from bench.latvia.scan import ROOT, write_json
+from bench.measurement_cache import measurements, require_single_thread
+from datagen.audit_genesisgeo_split import example_keys
+from pipeline.solve import Budget
+from pipeline.translate import UntranslatableAux, aux_to_clauses
+
+
+CONTRAST = ("medium-m4-k10", "medium-gated-m4-k10")
+ARMS = ("given", "gelu", "swiglu", "mixed")
+BUDGET = Budget(time_s=24, load_s=15, cpu_s=34, memory_mb=1024)
+SELECTION = "zpd-dec19-saved-mixed-proof-v1"
+
+
+def translate(messages, names):
+    output = []
+    for candidate in messages:
+        if not (candidate["finished"] and candidate["translatable"]):
+            continue
+        text = candidate["text"]
+        if any(len(part.partition(":")[2].split(",")) > 2 for part in text.split(";")):
+            continue
+        try:
+            clauses = aux_to_clauses(text, names)
+        except UntranslatableAux:
+            continue
+        if clauses not in output:
+            output.append(clauses)
+    return output
+
+
+def freeze(evidence, split_path, limit):
+    test, split = split_evidence(split_path)
+    _, _, masks = strata(test)
+    studies = [study for study in collect_studies(evidence, test, split)
+               if study["phase"] == "dec17" and study["arms"] == CONTRAST and study["pairs"]]
+    study, = studies
+    seeds = sorted(study["pairs"])
+    seed = seeds[len(seeds) // 2]
+    pair = study["pairs"][seed]
+    left, right = (load_rows(evidence, study, arm) for arm in pair)
+    eligible, exclusions = [], Counter()
+    for i, (line, a, b) in enumerate(zip(test, left, right, strict=True)):
+        mix = backfill(a["candidates"], b["candidates"])
+        if not mix:
+            exclusions["no_mixed_beam"] += 1
+            continue
+        try:
+            problem, names = original_jgex(line)
+        except ValueError:
+            exclusions["original_translation"] += 1
+            continue
+        gelu, swiglu, mixed = (translate(candidates, names) for candidates in (a["candidates"], b["candidates"], mix))
+        if not gelu or not mixed or gelu == mixed:
+            exclusions["no_difference_between_usable_gelu_and_mixed"] += 1
+            continue
+        figure = sha256(repr(example_keys(line)[1]).encode()).hexdigest()
+        rank = sha256(f"{SELECTION}:{split['sha256']['test']}:{figure}:{i}".encode()).hexdigest()
+        mixed_hit = bool(first_hit({"candidates": mix, "target": a["target"]}))
+        if masks["one"][i]:
+            band = "one_point"
+        elif mixed_hit and not first_hit(a):
+            band = "multi_point_mixed_hit_gelu_miss"
+        else:
+            band = "other_multi_point"
+        eligible.append((rank, {"row": i, "figure_sha256": figure, "band": band, "problem": problem,
+                                 "proposals": {"given": [], "gelu": gelu, "swiglu": swiglu, "mixed": mixed}}))
+    selected, used, counts = [], set(), Counter()
+    for band in ("multi_point_mixed_hit_gelu_miss", "other_multi_point", "one_point"):
+        for _, case in sorted(eligible):
+            figure = case["figure_sha256"]
+            if case["band"] != band or figure in used:
+                continue
+            used.add(figure)
+            selected.append(case)
+            counts[band] += 1
+            if counts[band] == limit:
+                break
+    return {"selection": SELECTION, "test_sha256": split["sha256"]["test"], "seed": seed,
+            "checkpoints": [arm[1]["checkpoint_sha256"] for arm in pair],
+            "predictions": [arm[1]["predictions_sha256"] for arm in pair],
+            "eligible": dict(Counter(case["band"] for _, case in eligible)), "excluded": dict(exclusions),
+            "selected": dict(counts), "cases": selected}
+
+
+def config_for(config, problem, proposals):
+    options = deepcopy(config)
+    engine = options["tools"]["ddar"]["options"]
+    engine.update(initial_slice_s=6 if proposals else 20, candidate_slice_s=5,
+                  source_review={"draft_sha256": sha256(problem.encode()).hexdigest(), "checks": []})
+    if proposals:
+        options["tools"]["cached"] = {"class": "bench.difficulty_staged_solver:CachedProposals",
+                                     "options": {"proposals": proposals}}
+        options["proposer_order"] = ["cached"]
+    else:
+        options["search"].update(max_depth=0, branching=0, max_ddar_calls=1)
+    return options
+
+
+def solve_study(design_path, output):
+    require_single_thread()
+    if len(os.sched_getaffinity(0)) != 1:
+        raise ValueError("Pin this study to one logical CPU.")
+    raw = design_path.read_bytes()
+    design = json.loads(raw)
+    config, rules = settings({}, (0, 0))
+    source_paths = ("bench/difficulty_fleet_solver.py", "bench/difficulty_scanner_mix.py", "bench/difficulty_staged_solver.py",
+                    "bench/scanner_certificate.py", "bench/scanner_replay.py", "pipeline/tools.py", "pipeline/solve.py")
+    meta = {"design_sha256": sha256(raw).hexdigest(), "budget": vars(BUDGET), "seed": design["seed"],
+            "checkpoints": design["checkpoints"], "prediction_sha256": design["predictions"],
+            "source_sha256": {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in source_paths}}
+    control = {"row": "control", "problem": "a b = segment a b; m = midpoint m a b ? cong a m b m",
+               "band": "control", "proposals": {arm: [] for arm in ARMS}}
+    records = []
+    with measurements(output, meta) as get:
+        for i, case in enumerate([control, *design["cases"]]):
+            start = i % len(ARMS)
+            measured, unique = {}, {}
+            for arm in (*ARMS[start:], *ARMS[:start]):
+                proposals = case["proposals"][arm]
+                key = tuple(map(tuple, proposals))
+                if key not in unique:
+                    options = config_for(config, case["problem"], proposals)
+                    unique[key] = get(case["row"], arm, lambda: attempt(case["problem"], options, rules, BUDGET))
+                measured[arm] = unique[key]
+            figures = {json.dumps(result["original_figure"], sort_keys=True) for result in measured.values() if result["original_figure"]}
+            if len(figures) > 1:
+                raise ValueError(f"The policies used different original drawings for row {case['row']}.")
+            records.append({**case, "same_original_figure": len(figures) == 1 and all(r["original_figure"] for r in measured.values()),
+                            "distinct_attempts": len(unique), "results": measured})
+            print(case["row"], case["band"], [(arm, measured[arm]["transcript"], measured[arm]["verification"]["status"])
+                                             for arm in ARMS], flush=True)
+        counts = {arm: dict(Counter(outcome(row["results"][arm]) for row in records[1:])) for arm in ARMS}
+        write_json(output, {**meta, "counts": counts, "records": records})
+
+
+def outcome(result):
+    if result["verification"]["status"] == "verified":
+        return "verified"
+    if result["transcript"]:
+        return "unchecked_transcript"
+    return (result["reason"] or "no transcript").split(" (")[0]
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    subcommands = parser.add_subparsers(dest="action", required=True)
+    lanes = subcommands.add_parser("freeze")
+    lanes.add_argument("evidence", type=Path)
+    lanes.add_argument("output", type=Path)
+    lanes.add_argument("--split", type=Path, default=SPLIT)
+    lanes.add_argument("--per-band", type=int, default=14)
+    run = subcommands.add_parser("run")
+    run.add_argument("design", type=Path)
+    run.add_argument("output", type=Path)
+    args = parser.parse_args()
+    if args.action == "freeze":
+        if args.per_band < 1:
+            parser.error("--per-band must be positive")
+        write_json(args.output, freeze(args.evidence, args.split, args.per_band))
+    else:
+        solve_study(args.design, args.output)

@@ -1,6 +1,8 @@
 # ZPD review guide
 
-The [English paper](../zpd_darbs/darbs/zpd-en.pdf) contains the latest experiments. The [Latvian reading copy](../zpd_darbs/darbs/zpd-review.pdf) has 16 main pages and one appendix page, with embedded Times New Roman on the title and abstract pages. The submission build uses a local title configuration and checks the embedded fonts. [Build instructions](../zpd_darbs/README.md#build) · [VIAA guidance](../zpd_darbs/vadlinijas/vadlinijas_zpd_2026_2027.pdf)
+The [English paper](../zpd_darbs/darbs/zpd-en.pdf) explains the main experiments and their limitations. The [Latvian reading copy](../zpd_darbs/darbs/zpd-review.pdf) has 16 main pages and one appendix page, with embedded Times New Roman on the title and abstract pages. The submission build uses a local title configuration and checks the embedded fonts. [Build instructions](../zpd_darbs/README.md#build) · [VIAA guidance](../zpd_darbs/vadlinijas/vadlinijas_zpd_2026_2027.pdf)
+
+The December 19 follow-up adds more matched Windows evaluations, a difficulty-transfer study and separate scanner verification results. Its figures use the same reference split as the paper. [Follow-up report](../results/difficulty/dec19/) · [Difficulty figure](../results/difficulty/dec19/fleet-difficulty.pdf)
 
 ## What is ready for review
 

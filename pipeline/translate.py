@@ -14,8 +14,8 @@ and writes auxiliary points the same way:
 `aux_to_clauses` turns the model's output back into JGEX clauses that Newclid
 can draw, by mapping each predicate on the new point to a one-locus
 construction (coll -> on_line, perp -> on_tline / on_dia, para -> on_pline,
-cong -> on_circle / on_bline / eqdistance, cyclic -> on_circum). Points with a
-predicate that has no such mapping (eqangle, aconst, ...) are rejected.
+cong -> on_circle / on_bline / eqdistance, cyclic -> on_circum, and angles
+with one occurrence of the new point -> on_aline0).
 """
 
 from __future__ import annotations
@@ -158,7 +158,23 @@ def _locus(name: str, args: list[str], x: str) -> str:
         return f"eqdistance {x} {center} {other[0]} {other[1]}"
     if name == "cyclic" and len(args) == 4 and len(others) == 3:
         return f"on_circum {x} {' '.join(others)}"
+    if name == "eqangle" and len(args) == 8 and args.count(x) == 1:
+        return _angle_line(args, x)
     raise UntranslatableAux(f"no construction for '{name} {' '.join(args)}'")
+
+
+def _angle_line(args: list[str], x: str) -> str:
+    lines = [args[i:i + 2] for i in range(0, 8, 2)]
+    if any(a == b for a, b in lines):
+        raise UntranslatableAux("degenerate line in angle equality")
+    if x in args[:4]:
+        lines = lines[2:] + lines[:2]
+    if x in lines[2]:
+        lines = [lines[1], lines[0], lines[3], lines[2]]
+    # Directed line angles are modulo π. Swap equality sides or reverse both
+    # angles to put the unknown direction in the final segment.
+    known = [point for line in lines[:3] for point in line]
+    return " ".join(("on_aline0", x, *known, _other(lines[-1], x)))
 
 
 def _other(pair: list[str], x: str) -> str:
