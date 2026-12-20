@@ -5,7 +5,7 @@
 | Materiāls | Apskatīšanai vai drukai | Rediģēšanai |
 |---|---|---|
 | Rakstiskais darbs | [Aktuālais lasīšanas PDF](darbs/zpd-review.pdf) · [Iepriekšējais PDF](darbs/zpd.pdf) | [Aktuālais LaTeX avots](darbs/zpd.tex) |
-| Raksts angļu valodā | [PDF](darbs/zpd-en.pdf) | [LaTeX avots](darbs/zpd-en.tex) · [Grūtības analīze](../results/difficulty/dec15/) |
+| Pētījuma raksts | [PDF angliski](darbs/zpd-en.pdf) · [PDF latviski](darbs/zpd-lv.pdf) | [Angļu LaTeX](darbs/zpd-en.tex) · [Latviešu LaTeX](darbs/zpd-lv.tex) · [Grūtības analīze](../results/difficulty/dec19/) |
 | Prezentācija | [Skenera demonstrācija](../docs/results/index.html#atlase) | [PowerPoint](prezentacija/prezentacija.pptx) |
 | Plakāts | [A0 drukas PDF](plakats/plakats.pdf) | [SVG](plakats/plakats.svg) |
 | Nākamās pārbaudes redakcija | [Iepriekšējais darba melnraksta PDF](melnraksti/darbs.pdf) | [Aktuālais LaTeX](melnraksti/darbs.tex) · [Plakāta melnraksts](melnraksti/plakats.svg) |
@@ -27,6 +27,7 @@ No repozitorija saknes ar aktivizētu projekta Python vidi var izpildīt atsevi�
 ```sh
 make -C zpd_darbs PY="$(command -v python)" paper-review
 make -C zpd_darbs PY="$(command -v python)" paper-english
+make -C zpd_darbs PY="$(command -v python)" paper-latvian
 make -C zpd_darbs presentation
 make -C zpd_darbs poster
 ```

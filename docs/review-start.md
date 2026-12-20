@@ -1,6 +1,8 @@
 # ZPD review guide
 
-The [English paper](../zpd_darbs/darbs/zpd-en.pdf) explains the main experiments and their limitations. The [Latvian reading copy](../zpd_darbs/darbs/zpd-review.pdf) has 16 main pages and one appendix page, with embedded Times New Roman on the title and abstract pages. The submission build uses a local title configuration and checks the embedded fonts. [Build instructions](../zpd_darbs/README.md#build) · [VIAA guidance](../zpd_darbs/vadlinijas/vadlinijas_zpd_2026_2027.pdf)
+The updated research article covers the main experiments and their limitations. [English article](../zpd_darbs/darbs/zpd-en.pdf) · [Latvian article](../zpd_darbs/darbs/zpd-lv.pdf)
+
+The [Latvian school manuscript](../zpd_darbs/darbs/zpd-review.pdf) has 16 main pages and one appendix page, with embedded Times New Roman on the title and abstract pages. The submission build uses a local title configuration and checks the embedded fonts. [Build instructions](../zpd_darbs/README.md#build) · [VIAA guidance](../zpd_darbs/vadlinijas/vadlinijas_zpd_2026_2027.pdf)
 
 The December 19–20 follow-up includes matched Windows training runs, three-seed decoding experiments, and separate scanner verification results. The continuation experiment improved exact matching from 1.14% to 8.22% on 73 figures missed by every reference checkpoint. The paired solver tests recorded zero new verified proofs. [Follow-up report](../results/difficulty/dec19/) · [Difficulty analysis](../results/difficulty/dec19/fleet-routing-cross-seed.json)
 

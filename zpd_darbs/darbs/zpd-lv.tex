@@ -1,0 +1,545 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage[latvian]{babel}
+\usepackage{amsmath,booktabs,graphicx,microtype,needspace,tabularx,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!55!black]{hyperref}
+\input{latvian-figures/numbers.tex}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.72}
+\setcounter{totalnumber}{4}
+\hypersetup{pdftitle={Olimpiāžu ģeometrijas uzdevumu grūtības mērīšana},
+  pdfauthor={Aleksandrs Adrians Bičkovs},pdflang={lv}}
+\newcommand{\repo}{\href{https://github.com/Sweeeeeeeee/zpd}{ZPD projekta repozitorijā}}
+\makeatletter
+\newcommand{\generatedrows}[1]{\@@input #1 }
+\makeatother
+
+\title{Olimpiāžu ģeometrijas uzdevumu grūtības mērīšana\\[0.4em]
+\large Risinājumu skeneris ar resursu ierobežojumiem un palīgkonstrukciju pētījums}
+\author{Aleksandrs Adrians Bičkovs\\
+RTU Inženierzinātņu vidusskola, Rīga\\[0.3em]
+\small Darba vadītājs Artūrs Ķempelis}
+\date{2026. gada 20. decembris \quad\textbar\quad Raksta latviešu versija autora pārskatīšanai}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Olimpiāžu ģeometrijā dažādus grūtības aspektus raksturo spēja atrast pierādījumu ierobežotā laikā, atveidot palīgkonstrukciju vai iegūt punktus sacensībās. Pētījumā šos rādītājus mērījām ģeometrijas uzdevumu arhīvos un GenesisGeo testa kopā, kas nodalīta pēc sākuma figūrām. Katrā no 63 sākotnējiem kontrolpunktiem pirmajos četros kandidātos neatrada 49 no 1479 viena punkta etalonkonstrukcijām (3,3\%) un 132 no 504 vairāku punktu etalonkonstrukcijām (26,2\%). Ilgāka apmācība palielināja vairāku punktu sakritību īpatsvaru par 4,77 procentpunktiem Large modelim un par 5,33 procentpunktiem Medium SwiGLU modelim. Abas izmaiņas nepārsniedza procentpunkta desmitdaļu 142 etalonkonstrukcijās, kuras neatveidoja atsevišķa kontrolpunktu kopa. Citā eksperimentā ar trim apmācības sākumsēklām atlasīta turpināšana palielināja sakritību īpatsvaru no 1,14\% līdz 8,22\% 73 figūrās, kurās iepriekš sakritību nebija. Paplašinātā pārbaude apstiprināja 29 no tiem pašiem 37 JGEXDiv dedukcijas pierakstiem. Pēc avotu pārskatīšanas abas meklēšanas metodes apstiprināja tās pašas trīs Latvijas uzdevumu grupas un nevienu ASV matemātikas olimpiādes (USAMO) grupu. Pierādījumu pārklājums bija nepietiekams vērtēto 18 ģeometrijas uzdevumu pāru sakārtošanai. Uzdevuma secība atbilda oficiālo punktu secībai visos 18 pāros un vēl sešos 2026. gada starptautiskās matemātikas olimpiādes (IMO) salīdzinājumos.
+\end{abstract}
+
+\noindent\textbf{Atslēgvārdi.} Automatizēta teorēmu pierādīšana, olimpiāžu ģeometrija, palīgkonstrukcijas, uzdevumu grūtība, ierobežota meklēšana
+
+\section{Ievads}
+Uzdevumam, kas indeksēts pie riņķa līniju uzdevumiem, var būt noderīgs pierādījums ar vienādsānu trijstūriem vai palīgpunktu. ZPD skeneris sāk meklēšanu no formāla figūras pieraksta, izmantojot noteiktu likumu kopu un resursu ierobežojumus. Skolotāji un skolēni var salīdzināt atrastos risinājuma ceļus, tajos izmantotās metodes un pierādījuma soļu atkarības.
+
+Līdzīgi kā AlphaGeometry, simboliskais dzinis izdara secinājumus, un atsevišķs modulis piedāvā konstrukcijas. Izmantojam Newclid un uzskaitām pierakstus, kuri iztur neatkarīgu soļu pārbaudi. AlphaGeometry pētīja pierādījuma garumu līdztekus dalībnieku punktiem. TongGeometry salīdzināja pieraksta garumu ar ekspertu vērtējumiem. Risinājuma ceļa izmaksas mērām ar pašu noteiktu meklēšanas protokolu. Uzdevuma grūtību cilvēkam raksturojam ar oficiālajiem punktiem katrā dalībnieku grupā. \cite{trinh2024,chervonyi2025,tonggeometry,newclid}
+
+Pētījumā uzdodam trīs jautājumus par grūtību.
+
+\begin{enumerate}
+\item Kuras etalona palīgkonstrukcijas dažādi apmācītie kontrolpunkti atveido reti, un kā to pārklājumu maina ilgāka apmācība un dažādas dekodēšanas metodes?
+\item Kādus pierādījuma ceļus skeneris atrod ar fiksētu meklēšanas budžetu, un cik bieži tos var pārbaudīt?
+\item Cik lielā mērā formālie aizstājējrādītāji atbilst novērotajai punktu secībai vienā dalībnieku grupā?
+\end{enumerate}
+
+Pētījumā skaitām iznākumus katram pierādīšanas mēģinājumam, modeļa sakritības katram testa piemēram un piešķirtos punktus katram grupas dalībniekam.
+
+\section{Dati un metodes}
+\subsection{Skeneris un pierādījuma ceļa izmaksas}
+Ievadi veido JGEX stila punktu konstrukciju virkne un pierādāmā sakarība. DD--AR apvieno ģeometrisku faktu deduktīvo datubāzi ar leņķu un attiecību algebru. Meklēšanu var ierobežot ar dotajiem punktiem vai izmēģināt nelielu skaitu viena punkta palīgkonstrukciju. Pilnās likumu kopas vietā izmantojot šaurāku riņķa līniju kopu vai kopu bez līdzības, samazinās gan pieejamo teorēmu skaits, gan meklēšanas telpa. \cite{chou2000,newclid}
+
+Skeneris izšķir gadījumu bez pieraksta, izdrukātu pierakstu un neatkarīgi pārbaudītu pierādījumu. Atbalstītajiem soļiem pārbauda citētās premisas un sākotnējo mērķi. Ja pierādījums izmanto pievienotu punktu, jāpamato arī tā eksistence pie ievades nosacījumiem. Atsevišķi uzskaita neatbalstītus soļus, neveiksmīgas sākotnējās skaitliskās pārbaudes un pārtrauktu pieraksta iegūšanu. Nepārbaudīts pieraksts var dot cilvēkam noderīgu risinājuma ideju.
+
+No pieraksta iegūtu risinājuma ceļu raksturo mazākais kataloga tēmu skaits, kas aptver izmantotos ģeometrijas likumus, lietotie algebras veidi, palīgpunktu skaits un garākās atkarību ķēdes garums. Ja $R$ ir izmantoto ģeometrijas likumu kopa un $T_j$ ir $j$-tās tēmas likumu kopa, tēmu skaits ir mazākais $|J|$, kuram $R \subseteq \bigcup_{j\in J} T_j$. Saglabājam alternatīvas, ja viena rādītāja uzlabojums pasliktina citu. Tā ir Pareto salīdzināšana starp atrastajiem ceļiem izvēlētajā katalogā. Īss ceļš šajā katalogā nenosaka visu iespējamo pierādījumu izmaksu apakšējo robežu. \cite{setcover,pareto}
+
+Arhivētajā viena kodola pētījumā iekļāva \NArchive{} Latvijas sacensību uzdevumu ierakstus un \NGoals{} mērķus. Trīs likumu kopas pārbaudīja ar dedukciju un viena palīgpunkta meklēšanu, iegūstot 492 mēģinājumus mērķu līmenī. Pēc ielādes katrā mēģinājumā meklēja 15 sekundes un procesa kokam atļāva 1024 MiB atmiņas. Pamatsalīdzinājumā izmantoja dedukciju iepriekš fiksētajos \NCircle{} riņķa līniju uzdevumu ierakstos. Ierakstam ar vairākiem mērķiem vajadzēja iegūt visu mērķu soļus, kam kopā bija jāiekļaujas vienā kataloga tēmā. Protokolā atsevišķi uzskaita ieraksta līmeņa iznākumu un risinātāja palaišanas reižu skaitu. \cite{latvianarchive}
+
+\subsection{Palīgkonstrukciju grūtība}
+Geo-LM modeļi ģenerē palīgkonstrukcijas pierakstu. Fiksētajā GenesisGeo apakškopā ir \NTrain{} apmācības, \NValidation{} validācijas un \NTest{} neatkarīgas testa rindas. Visas rindas ar vienādu repozitorijā definēto normalizētās sākuma figūras atslēgu pieder vienai daļai. Auditā pārrēķināja datņu kontrolsummas un starp daļām neatrada kopīgu figūras atslēgu. Testa kopā ir \NTestFigures{} atšķirīgas normalizētas sākuma figūras. Normalizācijā izmanto punktu deklarēšanas secību un sakārto predikātus katrā deklarācijā. Starp daļām joprojām iespējama plašāka ģeometriskā ekvivalence. \cite{genesisgeo}
+
+Galvenais modeļa rādītājs ir precīza teksta sakritība kādā no pirmajām četrām kandidātu pozīcijām ar 64 marķieru ģenerēšanas budžetu. Ieskaita pabeigtus kandidātus. Papildu rādītāji rāda sakritību pirmajā pozīcijā un to, vai vismaz vienu kandidātu var pārtulkot atbalstītās Newclid klauzulās. Tulkotājs nolasa virkni ar vienu jaunu punktu katrā klauzulā. Vērtēto uzdevumu grupu skeneris izmēģina heiristiski piedāvātus atsevišķus palīgpunktus. Atsevišķajā Geo-LM atkārtojumā ir viens palīgkonstrukciju meklēšanas slānis, un pārtulkotais modeļa piedāvājums var saturēt vairākas klauzulas. Tulkošana pārbauda, vai konstrukciju var izteikt apstrādājamajā vārdnīcā. Pierādījuma pārbaude ir atsevišķs solis.
+
+Etalonkonstrukcijas grūtību raksturo piedāvātajā atbildē deklarēto punktu skaits. Atsevišķi ziņojam par vienu, diviem un vismaz trim punktiem. Ievades dalām arī pēc teksta pieraksta garuma, par robežu izmantojot testa kopas mediānu ar \PromptCutoff{} laukiem. Pirms ar atstarpēm atdalītu lauku skaitīšanas komatus un semikolus atdala no pārējā teksta. Īso un garo ievadu grupās ir attiecīgi \ConstructionShortCount{} un \ConstructionLongCount{} piemēri. Garumu izmantojam kā pārskatāmu pieraksta pazīmi. Katrā garuma grupā salīdzinām etalonkonstrukciju punktu skaita grupas.
+
+Galvenajā saskaņotajā salīdzinājumā izmanto standarta Medium un Medium SwiGLU, vienādas testa rindas un vienādu inicializācijas sēklu katrā pārī. AdamW veic 10\,000 atjauninājumu, katrā izmantojot 64 piemērus. Abos modeļos ir 32\,745\,024 parametri. Standarta bloks izmanto GELU aktivāciju un slēptā slāņa platumu 2304. Bloks ar vārtiem izmanto SwiGLU un platumu 1536, lai izlīdzinātu parametru skaitu. Kaggle palaišanās fiksēta tā pati publiskā koda versija, figūru dalījums un dekodētājs. Arhivētajā pārī ar sēklu 2 abi modeļi trenēti FP32 režīmā uz Tesla T4 GPU. Katram variantam atlasīja labāko validācijas kontrolpunktu un testa rindas izmantoja novērtēšanai. Arhīva Small un Large rindas raksturo to atsevišķos kontrolpunktus. To apmācības vēsture un sēklas atšķiras no saskaņotajiem pāriem. \cite{adamw,shazeer,kaggle}
+
+Aprēķinām 95\% procentiļu intervālus, katrā rezultātu grupā atkārtoti izlasot normalizētas sākuma figūras un saglabājot visas izvēlētās figūras rindas. Katram novērtējumam ir 3000 atkārtojumu. Arhitektūru salīdzinājumos katrā atlasītajā rindā saglabā abu modeļu iznākumu. Intervāli raksturo izmaiņas starp atkārtoti atlasītajām figūrām pie novērtētajiem kontrolpunktiem. Atšķirības starp apmācības sēklām paliek nenoteiktas.
+
+Kandidātu budžeta pētījumā salīdzinām četras pozīcijas no viena kontrolpunkta ar divām pozīcijām no katra no diviem kontrolpunktiem. Visu astoņu pozīciju apvienojums rāda saglabāto kandidātu pārklājuma augšējo robežu. Izpētes metode apstājas, ja abās pirmajās pozīcijās ir viens un tas pats pabeigts piedāvājums. Pārējos gadījumos tā apskata divus kandidātus no katra modeļa. Atsevišķi skaitām dažādus pabeigtus viena punkta piedāvājumus, kurus pieņem tulkotājs.
+
+Turpināšanas pētījumā dekodētājs ģenerē jaunu četru kandidātu sarakstu no pirmā pabeigtā kandidāta pārtulkojamās sākuma klauzulas. Sākotnējos un jaunos kandidātus pārmaiņus ievieto kopējā sarakstā, saglabājot ne vairāk kā četrus dažādus pabeigtus tekstus. Kontrolē ar etalona sākumu izmanto dotās atbildes pirmo klauzulu, lai mērītu, cik stipri sākuma klauzula ierobežo pabeigšanu. Citā salīdzinājumā izmanto ievades pazīmes un sākotnējo kandidātu sarakstu, lai paredzētu, kur turpinājums mainīs precīzo sakritību. Metodēm izlīdzina faktisko turpināšanas izsaukumu skaitu. Novērtējot atlases modeli, no tā apmācības izslēdz novērtējamo sēklu un figūru dalījuma daļu. Izlasē apzināti ir vienāds viena un vairāku punktu etalonu skaits, tādēļ ziņojam par tiem atsevišķi. Empīriskās grūtības kategorijas nosaka bez to kontrolpunktu svariem, kuru dekodēšanu attiecīgajā salīdzinājumā vērtē.
+
+\subsection{Grūtība cilvēkam un salīdzinājums ar atturēšanos}
+Izmantojam oficiāli piešķirtos punktus. Uzdevumam ar maksimālo punktu skaitu $M=7$, vidējo punktu skaitu $\bar{s}$ un $n$ dalībniekiem aprakstošā grūtība ir
+\[
+   D = 100\left(1-\frac{\bar{s}}{M}\right),
+   \qquad \bar{s}=\frac{\sum_{i=1}^{n}s_i}{n}.
+\]
+Aprēķinā iekļauj arī nulles punktus. Norādām dalībnieku īpatsvaru ar maksimālo punktu skaitu. Salīdzinām uzdevumus ar vieniem un tiem pašiem dalībniekiem un vienu vērtēšanas skalu. IMO izlasē ir katrs gads, no kura fiksētajā vietējā ģeometrijas salīdzinājumā ir vismaz divi atšķirīgi oficiālie uzdevumi. Sešos pāros ir 12 oficiāli uzdevumi un 13 formalizācijas, jo vienam uzdevumam ir divi pieraksti. Latvijas Neklātienes nodarbību vidusskolēniem (NNV) izlasē ir divi četru mājasdarba uzdevumu komplekti ar tiem pašiem 15 dalībniekiem. Salīdzinājumus izdara katra komplekta ietvaros. \cite{imo,nnv,itemanalysis}
+
+Viegli aprēķināms strukturāls rādītājs ir mērķī minēto punktu lielākais konstrukcijas dziļums. Brīva punkta dziļums ir nulle. Konstruēta punkta dziļums ir par vienu lielāks nekā tā deklarācijā izmantoto punktu lielākais dziļums. Izmantojam arhivēto formalizāciju bez etalona palīgkonstrukcijas. Ja formalizāciju secinājumi par uzdevumu secību atšķiras, rādītājs no vērtējuma atturas. Otrs bāzes rādītājs izmanto uzdevuma vietu sacensību dienā vai mājasdarba lapā.
+
+Skenera pāru pārbaudē saglabā arhivētās vērtētās ievades, grupai piemērojamo likumu kopu, nulles sēklu, viena piedāvātā punkta ierobežojumu un 1024 MiB atmiņu. Abos režīmos lieto attiecīgi 15 un 60 sekundes meklēšanai un 15 sekundes ielādei. Procesora laika limiti ir attiecīgi 25 un 70 sekundes. Abos režīmos iekļauj visas 21 formalizācijas. Pārmaiņus mainām režīmu izpildes secību un izmantojam vienu loģisko procesoru. Iznākumos atsevišķi uzskaitām meklēšanas pabeigšanu, pieraksta iegūšanu un neatkarīgu pārbaudi. Cits kārtošanas paņēmiens balstās uz pārbaudītu pierādījumu pieejamību un dod vērtējumu tikai tad, ja formalizācijas saskan un pārbaudīts pierādījums ir tieši vienam uzdevumam. Šo pieejamības kārtojumu izmantojam kā izpētes bāzes metodi.
+
+Plānošanas pārbaudē izmanto tās pašas formalizācijas un kopējo 60 sekunžu budžetu. Parastā metode atkārto sākotnējos 60 sekunžu iestatījumus. Dalītajā metodē sākotnējā dedukcijā pārbauda astoņu sekunžu mērķi un katra kandidāta dedukcijā desmit sekunžu mērķi. Python dzinis laiku pārbauda starp meklēšanas soļiem, tādēļ atsevišķs solis un saistītā apstrāde var pārsniegt mērķlaiku. Uzskaitām kandidātus, kas nonāca līdz simboliskajai dedukcijai, iegūtos pierakstus un neatkarīgi apstiprinātos pierādījumus.
+
+\section{Rezultāti}
+\subsection{Palīgkonstrukciju piedāvājumi testa kopā}
+\begin{table}[htbp]
+\centering\small
+\caption{Precīza sakritība ar etalonu kādā no pirmajiem četriem piedāvājumiem. Šūnās norādīts sakritību un piemēru skaits, kā arī procenti. Katra rinda raksturo vienu apmācītu kontrolpunktu.}
+\label{tab:construction}
+\begin{tabular}{@{}lrllll@{}}
+\toprule
+Kontrolpunkts & Sēkla & Visi & 1 punkts & 2 punkti & 3+ punkti \\
+\midrule
+\generatedrows{latvian-figures/construction-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Četros arhivētajos kontrolpunktos sakritība ir apmēram 83--84\% 1479 viena punkta etalonkonstrukcijām. 504 vairāku punktu etalonkonstrukcijām tā ir no 23,0\% Small modelim līdz 34,9\% Large modelim. Trīs un vairāk punktu grupā ir 115 novērojumi. Visos arhivētajos kontrolpunktos šai grupai ir mazākais sakritību īpatsvars. Standarta Medium modelim ar sēklu 2 atkārtotas figūru izlases intervāli ir 80,5--85,5\% viena punkta un 24,5--35,1\% vairāku punktu etalonkonstrukcijām. Garākā tekstā ir vairāk iespēju atšķirties, un sintētisko datu ģenerators piegādā vienu etalonu no vairākām iespējamām alternatīvām.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{latvian-figures/construction-difficulty.pdf}
+\caption{Sakritība ar etalonu atkarībā no deklarēto palīgpunktu skaita. Nogriezņi rāda 95\% procentiļu intervālus no atkārtotas normalizēto sākuma figūru atlases. Rezultāti raksturo vērtētos kontrolpunktus un fiksēto datu dalījumu.}
+\label{fig:construction}
+\end{figure}
+
+Tāda pati sakarība redzama abās ievades garuma grupās (\ref{tab:prompt}. tabula). Standarta Medium ar sēklu 2 īsajās ievadēs atveidoja 643 no 790 viena punkta un 69 no 245 vairāku punktu konstrukcijām. Garajās ievadēs tas atveidoja 586 no 689 viena punkta un 80 no 259 vairāku punktu konstrukcijām. Salīdzinājumā paliek nenoteikta konstrukcijas veida, mērķa veida un alternatīvo ģeometrisko vietu ekvivalences ietekme.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Sakritība ar etalonu vienā ievades garuma grupā. Šūnās norādīts sakritību un piemēru skaits, kā arī procenti. Īsajā pierakstā ir ne vairāk kā \PromptCutoff{} lauku.}
+\label{tab:prompt}
+\begin{tabular}{@{}lrllll@{}}
+\toprule
+Kontrolpunkts & Sēkla & Īss, 1 p. & Garš, 1 p. & Īss, 2+ p. & Garš, 2+ p. \\
+\midrule
+\generatedrows{latvian-figures/prompt-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Saskaņotie Medium modeļu pāri. Starpība ir SwiGLU rezultāts mīnus standarta Medium rezultāts tajās pašās rindās, procentpunktos. Katram kontrolpunktu pārim aprēķināts 95\% atkārtotas figūru izlases intervāls.}
+\label{tab:paired}
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+Sēkla & Punkti & Abi & Tikai stand. & Tikai SwiGLU & Neviens & Starp. & 95\% intervāls \\
+\midrule
+\generatedrows{latvian-figures/matched-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kaggle pārī ar sēklu 2 abas versijas atveidoja 1244 etalonkonstrukcijas. Tikai standarta modelis atveidoja 134, un tikai SwiGLU atveidoja 131, tādēļ SwiGLU starpība ir $-0{,}15$ procentpunkti ar aptuvenu intervālu $[-2{,}13;\,1{,}82]$ procentpunkti. Pie šīs sēklas apmācītajiem kontrolpunktiem ir līdzīgs kopējais sakritību īpatsvars, taču prognozes atšķiras 265 piemēros. \ref{tab:paired}. tabulā pāri parādīti atsevišķi, jo tiem ir kopīgas testa figūras.
+
+\ifsecondseed
+Abi Kaggle palaistie modeļi ar sēklu 11 pabeidza 10\,000 atjauninājumu uz Tesla T4 GPU FP32 režīmā. Abiem atlasīja gala kontrolpunktu. Standarta Medium atveidoja 1389 no \NTest{} etaloniem, bet SwiGLU atveidoja 1357. Pāra starpība bija $-1{,}61$ procentpunkts ar atkārtotas figūru izlases intervālu $[-3{,}85;\,0{,}56]$. Standarta Medium atveidoja 82,6\% viena punkta un 33,3\% vairāku punktu etalonu. SwiGLU atveidoja attiecīgi 81,3\% un 30,8\%. Intervāli mēra testa kopas variāciju katrā pārī. Divas apmācības sēklas atstāj nenoteiktību par variantu atšķirībām atkārtotā apmācībā.
+
+No 474 etaloniem, kurus neatveidoja neviens modelis ar sēklu 2, 362 neatveidoja arī neviens modelis ar sēklu 11. Visi četri kontrolpunkti izlaida 242 no 504 vairāku punktu etaloniem (48,0\%) un 120 no 1479 viena punkta etaloniem (8,1\%). Šī pārklāšanās raksturo atkārtotu precīzās sakritības grūtību tajos pašos testa piemēros.
+
+Vietējā pārnesamības pārbaudē izmantoja pirmās 96 fiksētās testa rindas un lejupielādētos kontrolpunktus ar sēklu 11. Abu modeļu izpilde uz CPU katrā rindā atveidoja kandidātu secību, tekstu un pabeigtības statusu. Katrs modelis šajās rindās atveidoja 68 no 96 etaloniem.
+\fi
+
+Noderīgam piedāvājumam var pietikt ar citu konstrukciju nekā etalonā. Atkārtoti risinot JGEX L058-9, dedukcijas kontrole iztērēja meklēšanas budžetu. Geo-LM mini piedāvāja nogriežņa $AB$ viduspunktu. Pēc tā pievienošanas Newclid ieguva soļus līdz $CD=CE$. Arhivētajā Latvijas uzdevumu 15 sekunžu atkārtojumā katram kontrolpunktam ar sēklu 2 abās metodēs divi no astoņiem gadījumiem deva pierakstus no sākuma figūras, bet seši sasniedza laika robežu. Ar pašreizējo risinātāju un 60 sekundēm katrs kontrolpunkts un tam atbilstošā heiristiskā kontrole deva vienu kopīgu sākuma figūras pierakstu, sešus kopīgus laika robežas gadījumus un vienu kopīgu pieraksta iegūšanas kļūmi. Iegūtais mērķis bija ārpus pārbaudes valodas. Plašākā CPU piedāvājumu salīdzinājumā 978 mēģinājumos pēc piedāvāta punkta neieguva nevienu veiksmīgu pierādījumu. Iznākumi ir atkarīgi no piedāvājumu saskarnes un meklēšanas budžeta.
+
+Viens no astoņiem Latvijas gadījumiem parāda pieraksta iegūšanas nozīmi. 1982.--83. gada valsts olimpiādes uzdevuma arhivētajā mēģinājumā izdrukāja leņķu pierādījumu. Ar jaunāku risinātāju, to pašu ievadi un sākuma koordinātām sasniedza mērķi, taču apstājās cikliskas atkarības dēļ. Neatkarīgā pārbaudē vecajā pierakstā atrada arī pieņēmumu, kuru nevarēja sasaistīt ar ievadi. Mēģinājumos lietoja dažādas koda versijas, tādēļ pieraksta izmaiņas neļauj noteikt papildu meklēšanas laika ietekmi.
+
+Vienas koda versijas pārbaudē fiksēja standarta Medium kontrolpunktu ar sēklu 2 un abām piedāvājumu metodēm pievienoja dedukcijas laika sadalījumu. Kopējā 60 sekunžu limitā heiristikas režīmā ar dalīto laiku sāka 17 kandidātu dedukcijas, parastajā režīmā -- 10. Modeļa režīmā attiecīgie skaitļi bija 15 un 10. Katrā dalītā laika režīmā kandidātu dedukciju sāka četros no astoņiem gadījumiem, parastajā režīmā -- trijos no astoņiem. Katrā pārī saglabājās iepriekšējais pieraksta iznākums. Šajā nelielajā izpētes pārbaudē laika sadalījums palielināja izskatīto kandidātu skaitu, un pierakstu skaits palika nemainīgs.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[c]{0.41\linewidth}
+\includegraphics[width=\linewidth]{english-figures/midpoint-example.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\linewidth}\small
+Izvēlamies $A=(0,0)$ un $B=(2,0)$. Perpendikuli punktos $A$ un $B$ dod $E=(0,e)$ un $D=(2,d)$.
+Nogriežņa $AB$ vidusperpendikuls ir taisne $x=1$, uz kuras atrodas $C$. Uz taisnes $ED$ koordināta $x$ ir afīna funkcija no parametra virzienā no $E$ uz $D$. Tāpēc $x(C)=1$ ir šā nogriežņa vidū un $CD=CE$.
+\end{minipage}
+\caption{JGEX L058-9 koordinātu pierādījums. Pievienotais punkts $F$ atklāti norāda vidusperpendikulu. Dators sasniedza to pašu mērķi deviņos numurētos soļos. Pierādījuma garums ir atkarīgs no sprieduma pieraksta.}
+\label{fig:midpoint}
+\end{figure}
+
+Atbalstītās Newclid ģeometrisko vietu izteiksmes normalizējām pēc jauno punktu nosaukumiem, predikātu secības un noteiktajām galapunktu simetrijām. Pārtulkot varēja 1471 no 1479 viena punkta etaloniem. Pēc normalizēšanas Medium ieguva 1230 un Medium SwiGLU -- 1225 sakritības, katrs par vienu vairāk nekā teksta precīzajā salīdzinājumā. No 115 etaloniem ar vismaz trim punktiem pārtulkot varēja 64. Kādai pieejamai normalizētajai izteiksmei atbilda attiecīgi četri un divi piemēri. Salīdzinājums attiecas uz tulkotājā pārstāvētajām konstrukcijām un noteiktajiem normalizācijas likumiem.
+
+Saglabātās kandidātu pozīcijas rāda papildu kandidātu devumu. Standarta Medium ar sēklu 2 četru kandidātu dekodēšanas pirmajā pozīcijā atveidoja 1062 viena punkta un 91 vairāku punktu etalonu. Ieskaitot visas četras pozīcijas, ieguva vēl attiecīgi 167 un 58 sakritības. Absolūtais pieaugums ir 11,3 un 11,5 procentpunkti. Vairāk ieskaitītu pozīciju abām grupām deva līdzīgu ieguvumu un saglabāja lielu starpību starp tām. Abos gadījumos izmantoja tās pašas četru kandidātu dekodēšanas rezultātus.
+
+Etalonam vajadzēja ne vairāk kā 55 ģenerētus marķierus, ieskaitot beigu marķieri. Katra ievade kopā ar etalonu ietilpa Medium 512 marķieru kontekstā. No 2016 piedāvājumiem 504 vairāku punktu rindām ar sēklu 2 nepabeigti bija desmit standarta Medium un neviens Medium SwiGLU piedāvājums. Standarta Medium bez pabeigta kandidāta palika viena rinda. Etaloni ietilpa ģenerēšanas garuma limitā, un gandrīz visās rindās bija pabeigts kandidāts. Cits limits joprojām varētu mainīt meklēšanā atrastos tekstus.
+
+Pārbaudījām arī, vai vēlāka etalona klauzula izmanto kādu iepriekš ieviestu punktu. Abi modeļi ar sēklu 2 biežāk atveidoja divu punktu etalonus ar šādu atkarību nekā etalonus ar neatkarīgām klauzulām. Standarta Medium atveidoja 31 no 74 atkarīgajiem un 101 no 306 neatkarīgajiem etaloniem. Ar sēklu 11 standarta Medium tendence nedaudz mainījās pretējā virzienā, sasniedzot 27 no 74 un 116 no 306. SwiGLU saglabājās iepriekšējais virziens. Atsevišķu grupu veido deviņi etaloni, kuri vienā klauzulā ievieš divus punktus. Šajā aprakstošajā salīdzinājumā punktu skaits ir fiksēts, bet klauzulu grupām var atšķirties konstrukciju veids.
+
+No 495 vairāku punktu etaloniem, kas sākās ar viena punkta klauzulu, pilna sakritība bija retāka nekā pirmās klauzulas sakritība. Ar sēklu 2 standarta Medium atveidoja pirmo klauzulu 384 rindās un SwiGLU -- 397. Katrs no tiem šajā apakškopā pilnībā atveidoja 149 etalonus. Precīza pirmā klauzula kā pabeigts, pārtulkojams piedāvājums bija attiecīgi 228 un 255 gadījumos. Ar sēklu 11 atbilstošie atsevišķo piedāvājumu skaitļi bija 249 un 254. Viena punkta saskarne varētu izmantot vairākpunktu atbilžu daļas. Auditā mērām sakritību ar zināmo pirmo klauzulu. Tās lietderība dedukcijā jāpārbauda pierādīšanas eksperimentā.
+
+\ifwindowsresults
+\subsection{Windows datoru eksperimentu devums}
+Iepriekšējā Windows pētījumā pabeidza septiņus saskaņotus testa pārus. Analīzē pārbauda datu dalījumu un saspiesto prognožu datņu kontrolsummas. Palaidējs katru kontrolpunktu atlasīja no norādītās apmācības mapes. Tāpēc saglabātā apmācības konfigurācija nosaka profilu un sēklu arī tad, ja testa komanda izmantoja noklusējuma apzīmējumus. Šajos pāros izmantoja BF16 apmācību Windows vidē.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Pabeigtie Windows testa pāri. Katrs variants izmanto visas 1983 testa rindas. $\Delta$ ir otrā un pirmā varianta rezultātu starpība procentpunktos ar atkārtotas figūru izlases intervālu. Pēdējā ailē ir abu variantu sakritību skaits 504 vairāku punktu rindās.}
+\label{tab:windows}
+\begin{tabular}{@{}lrrrrrll@{}}
+\toprule
+Salīdzinājums & Sēkla & Soļi & 1. & 2. & $\Delta$ & 95\% intervāls & 2+ punkti \\
+\midrule
+\generatedrows{latvian-figures/windows-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+SwiGLU uzlaboja kopējo precīzo sakritību abos 3000 soļu salīdzinājumos, iegūstot par 64 sakritībām vairāk pie sēklas 101 un par 26 vairāk pie sēklas 307. Pie 10\,000 soļu starpības bija mazākas -- 11 un 15 sakritības. Abiem apmācības budžetiem bija atšķirīgas sēklu kopas, tāpēc arhitektūras ieguvumu nevar nošķirt no apmācības ilguma ietekmes. No četriem Medium salīdzinājumiem tikai sēklas 101 kopējais intervāls neietver nulli.
+
+Large atveidoja vairāk etalonu nekā Small ar abām sēklām pie 10\,000 soļu. Ieguvums vairāku punktu rindās bija 39 sakritības pie sēklas 29 un nulle pie sēklas 43. Līdzīgu kopējo priekšrocību var veidot dažādas punktu skaita grupas. Salīdzinājumā ar 1000 soļiem abi mikrogrupas varianti izmantoja 64 piemērus katrā atjauninājumā. Izmērs 16 deva par 38 sakritībām vairāk nekā izmērs 4, un reģistrētā apmācība ilga 78 sekundes iepretī 164 sekundēm. Salīdzinājumu vēl vajadzētu atkārtot ar neatkarīgu sēklu.
+
+Citā 10\,000 atjauninājumu salīdzinājumā uz viena Windows GPU efektīvo grupas lielumu saglabāja 64, bet Medium SwiGLU mikrogrupas lielumu mainīja no diviem uz astoņiem. Ar sēklām 840 un 841 apmācība ar divu piemēru mikrogrupu ilga apmēram 35,5 minūtes un ar astoņu piemēru mikrogrupu -- 13,8 minūtes. Ar lielumu astoņi atveidoja attiecīgi par 47 un 24 testa etaloniem vairāk, vairāku punktu grupā -- par sešiem un trim vairāk. Trešās sēklas izpildes laiki bija attiecīgi 35,5 un 13,8 minūtes. Šajā sēklā astoņu piemēru mikrogrupa kopā atveidoja par sešiem etaloniem mazāk. Apmācība ar vidējo lielumu četri ilga 20,1 minūti un deva 1391 sakritību, par vienu mazāk nekā divu piemēru mikrogrupa un par piecām vairāk nekā astoņu piemēru mikrogrupa. Mērījumi veikti vienā ierīcē ar reģistrētajiem jauktas precizitātes iestatījumiem.
+\fi
+
+\iftrainingbudget
+Papildu pārbaudē ar vienādām sēklām abas arhitektūras novērtēja pēc 3000 un 10\,000 atjauninājumiem uz viena Windows GPU. Īsajā un garajā režīmā katram modelim atlasīja savu validācijas kontrolpunktu. \ref{tab:same-seed-budget}. tabulā salīdzināti pabeigti apmācības režīmi. Tajās pašās testa rindās aprēķināta arhitektūru rezultātu starpība pie īsā un garā budžeta un tās nenoteiktība starp normalizētām figūrām.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Medium arhitektūru salīdzinājums ar vienādām sēklām un dažādiem apmācības budžetiem. M apzīmē standarta Medium. Četrās modeļu ailēs ir precīzo sakritību skaits. $\Delta\Delta$ ir SwiGLU efekts pie 3000 atjauninājumiem mīnus tā efekts pie 10\,000 atjauninājumiem, procentpunktos.}
+\label{tab:same-seed-budget}
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+Sēkla & Grupa & M 3k & SwiGLU 3k & M 10k & SwiGLU 10k & $\Delta\Delta$ & 95\% intervāls \\
+\midrule
+\generatedrows{latvian-figures/training-budget-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pēc 3000 atjauninājumiem SwiGLU ieguva attiecīgi par 51 un 19 sakritībām vairāk pie sēklām 640 un 641. Pēc 10\,000 atjauninājumiem standarta Medium ieguva par 12 un astoņām vairāk. Arhitektūru starpība mainījās par 3,18 un 1,36 procentpunktiem. Atkārtotas figūru izlases intervāls neietvēra nulli pie sēklas 640 un ietvēra nulli pie sēklas 641. Lielāko izmaiņu daļu abās sēklās deva vairāku punktu etaloni. Ilgākā režīmā uzlabojās abas arhitektūras, tāpēc ar īsajā režīmā novēroto priekšrocību nepietiek, lai izvēlētos arhitektūru 10\,000 atjauninājumu apmācībai.
+\fi
+
+\subsection{Kuras modeļa izmaiņas palīdz vairāku punktu uzdevumos?}
+Papildu pārbaudē tajā pašā datu dalījumā pabeidza 63 no 65 ieplānotajiem Windows novērtējumiem. Apmācībā izmantoja BF16 un 10\,000 atjauninājumu ar 64 piemēriem katrā. Kontrolpunktus atlasīja pēc validācijas zuduma. Saglabātās prognožu datnes pārbaudīja pret testa kopu. Dekodēšanā izmantoja četras kandidātu pozīcijas un līdz 64 marķieriem bez atslēgu un vērtību kešatmiņas. Katrā salīdzinājumā abiem variantiem bija viena ierīce un viena apmācības sēkla. Divi trūkstoši novērtējumi veido nepabeigtu Large mikrogrupas pāri, kuru pāru starpībās neiekļāva.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Windows papildu pārbaude. Vidējā precīzo sakritību izmaiņa no pirmās uz otro konfigurāciju, procentpunktos. Vairāku punktu intervālam atkārtoti atlasa figūras, saglabājot novērotās apmācības sēklas. Laiks ir otrā un pirmā apmācības laika attiecību mediāna.}
+\label{tab:windows-scale}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Salīdzinājums & Sēklas & Visi & 2+ punkti & Laiks & 2+ punktu 95\% intervāls \\
+\midrule
+Medium GELU pret SwiGLU & 10 & $+0{,}45$ & $-0{,}50$ & $1{,}06$ & $[-2{,}29;\,1{,}34]$ \\
+Small pret Medium & 7 & $+1{,}47$ & $+4{,}14$ & $1{,}36$ & $[1{,}87;\,6{,}45]$ \\
+Medium pret Large & 7 & $+0{,}89$ & $+1{,}42$ & $1{,}74$ & $[-0{,}34;\,3{,}32]$ \\
+Large mikrogrupa no 4 uz 8 & 7 & $0{,}00$ & $-1{,}13$ & $0{,}78$ & $[-2{,}90;\,0{,}76]$ \\
+SwiGLU mikrogrupa no 4 uz 8 & 4 & $-0{,}74$ & $+0{,}45$ & $0{,}68$ & $[-2{,}03;\,2{,}99]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pārejot no Small uz Medium, ieguvums vairāku punktu etaloniem bija lielāks nekā visā testa kopā. Pārejot no Medium uz Large, vairāku punktu ieguvums vairāk svārstījās attiecībā pret tā lielumu, lai gan Large parasti uzlaboja kopējo pārklājumu. Palielinot mikrogrupas lielumu līdz astoņiem, apmācība pārbaudītajās ierīcēs saīsinājās. Kvalitātes starpības dažādiem profiliem un piemēru grupām atšķīrās. Standarta Medium un Medium SwiGLU kopējais atkārtotas figūru izlases intervāls pie 10\,000 atjauninājumiem bija $[-0{,}30;\,1{,}20]$ procentpunkti. Tabula raksturo šo apmācības sēklu kopu. Visi salīdzinājumi izmanto tās pašas testa figūras, un intervāli neaptver variāciju starp jaunām apmācības sēklām.
+
+Vēlākā momentuzņēmumā bija 738 testa protokoli un 360 pilni saskaņoti pāri. Atkārtoti atlasīja gan sēklu pārus, gan normalizētās figūras. No 6000 līdz 10\,000 atjauninājumiem vairāku punktu sakritību īpatsvars palielinājās par 4,77 procentpunktiem Large modelim 17 pāros un par 5,33 procentpunktiem Medium SwiGLU modelim 68 pāros. Intervāli bija attiecīgi $[2{,}02;\,7{,}58]$ un $[3{,}63;\,7{,}18]$ procentpunkti. Abi garākie režīmi ilga aptuveni 1,66 reizes ilgāk. Izmaiņās ietilpst mācīšanās soļa grafika ietekme. Small ar mikrogrupas lielumu astoņi 102 saskaņotos pāros izmantoja 0,52 no apmācības laika ar četru piemēru mikrogrupu. Vairāku punktu starpība bija $-0{,}10$ procentpunkti ar intervālu $[-1{,}13;\,0{,}91]$. Lielākās mikrogrupas mērījums attiecas uz konkrētajiem Windows datoriem un apmācības konfigurāciju. [\href{https://github.com/Sweeeeeeeee/zpd/tree/zpd/difficulty-dec17/results/difficulty/dec19}{Papildu dati un attēls}]
+
+Sešās citās Small apmācības sēklās salīdzināja 8000 un 10\,000 atjauninājumu ar mikrogrupas lielumu astoņi. Vairāku punktu sakritības pieauga no 22,12\% līdz 24,97\%, un pāru apmācības laika attiecību mediāna bija 1,24. Ieguvuma intervāls bija $[-0{,}88;\,6{,}87]$ procentpunkti, tādēļ pēdējo 2000 atjauninājumu pienesums šajā budžetā paliek nenoteikts.
+
+Mikrogrupas lielumam četri atsevišķā pārejā no 8000 uz 10\,000 atjauninājumu Medium GELU ieguva 1,79 procentpunktus un Medium SwiGLU -- 0,20 procentpunktus. Katram variantam izmantoja trīs saskaņotas sēklas. Sēklu un figūru atkārtotas izlases intervāli bija attiecīgi $[-2{,}22;\,5{,}71]$ un $[-5{,}19;\,5{,}37]$ procentpunkti, un ilgākā apmācība aizņēma apmēram 1,25 reizes vairāk laika.
+
+Četros saskaņotos Medium SwiGLU mēģinājumos ar 10\,000 atjauninājumiem mikrogrupas astoņu piemēru mikrogrupa vienā un tajā pašā datorā prasīja 0,593 no apmācības laika ar četru piemēru mikrogrupu. Vairāku punktu sakritība bija attiecīgi 27,68\% un 26,88\%. Starpības intervāls bija $[-2{,}67;\,4{,}39]$ procentpunkti. Citā četru sēklu salīdzinājumā ar mikrogrupas lielumu astoņi Medium pie 7000 atjauninājumiem sasniedza 25,60\%, un Small pie 10\,000 atjauninājumiem sasniedza 23,51\%. Medium apmācība ilga 1,08 reizes ilgāk. Ieguvuma intervāls bija $[-1{,}74;\,5{,}91]$ procentpunkti.
+
+Trīs saskaņotās Small sēklās pie mikrogrupas lieluma astoņi vairāku punktu sakritības bija 16,53\%, 19,78\% un 24,67\% pie attiecīgi 6000, 8000 un 10\,000 atjauninājumiem. Mediānais apmācības laiks tajā pašā datorā bija attiecīgi 346, 456 un 573 sekundes. No 8000 līdz 10\,000 atjauninājumiem ieguvums bija 4,89 procentpunkti, ar sēklu un figūru intervālu $[-2{,}85;\,12{,}84]$ procentpunkti.
+
+Nevienā no 63 kontrolpunktiem nebija precīzas sakritības 49 no 1479 viena punkta piemēriem, 78 no 389 divu punktu piemēriem un 54 no 115 piemēriem ar trim vai vairāk punktiem (\ref{fig:windows-misses}. attēls). Attiecīgie īpatsvari bija 3,3\%, 20,1\% un 47,0\%. Vairāku punktu etalonu nesakritību īpatsvars pārsniedza viena punkta etalonu rādītāju katrā ievades garuma grupā. Abi arhivētie Kaggle T4 pāri kopā atveidoja vienu no 181 atkārtoti izlaistā etalona -- divu punktu konstrukciju. Skaitļi rāda atkārtotas precīzā etalona nesakritības vērtētajos kontrolpunktos. Pierādījumā var noderēt cita konstrukcija.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{latvian-figures/windows-persistent-misses.pdf}
+\caption{Testa etaloni, kurus nevienā no pirmajām četrām pozīcijām neatveidoja neviens pabeigtais Windows kontrolpunkts.}
+\label{fig:windows-misses}
+\end{figure}
+
+No 132 atkārtoti izlaistajiem vairāku punktu etaloniem 130 sākās ar viena punkta klauzulu. Kādā kontrolpunktā etalona sākuma klauzula bija pabeigta piedāvājuma sākumā 118 no šiem 130 gadījumiem. 101 gadījumā kāds kontrolpunkts ģenerēja tieši šo klauzulu kā atsevišķu kandidātu, ko pieņēma tulkotājs. Šie skaitļi attiecas uz visiem 63 kontrolpunktiem kopā. Tie norāda piemērus, kuros iespējams pārbaudīt konstrukcijas veidošanu pa daļām, lai gan saglabātajos kandidātu sarakstos pilnais etalons neparādījās.
+
+Saskaņotajā atkārtojumā 72 Medium GELU kontrolpunkti ar mikrogrupas lielumu četri neatveidoja nevienu no 45 viena punkta un 142 vairāku punktu etaloniem. Kāds kontrolpunkts piedāvāja lietojamu etalona sākuma klauzulu 106 no šiem vairāku punktu etaloniem. Pirmie 36 kontrolpunkti neatveidoja 155 vairāku punktu etalonus, no kuriem nākamie 36 atveidoja 13. Abu daļu sakritību biežumu rangiem vairāku punktu etaloniem Spīrmena korelācija bija 0,961. Rezultāts raksturo atkārtotas nesakritības šajās figūrās un parāda gadījumus, kuros pirmā konstrukcija jau ir pieejama.
+
+Izmantojām šos empīriskos sakritību biežumus, lai sadalītu pa grupām apmācības salīdzinājumus citos datoros. Apmācība no 6000 līdz 10\,000 atjauninājumiem ieguva 13,11 procentpunktus Medium SwiGLU un 14,86 Large 97 vairāku punktu etalonos, kurus atsauces kontrolpunkti atveidoja vairāk nekā divās trešdaļās gadījumu. Šī grupa deva attiecīgi 47\% un 60\% no kopējā neto ieguvuma. 142 etalonos bez iepriekšējām sakritībām vidējās izmaiņas abos salīdzinājumos bija $-0{,}08$ procentpunkti. Sēklu un figūru intervāli šai grupai bija $[-0{,}68;\,0{,}40]$ Medium SwiGLU un $[-1{,}16;\,0{,}91]$ Large modelim. Grūtības grupas raksturo tās pašas testa figūras pēc cita datora kontrolpunktu rezultātiem.
+
+Viens tuvākais etalons no apmācības kopas atbilda 20 no 142 grūtākajām vairāku punktu konstrukcijām pēc pieraksta normalizācijas. Visas 20 saglabājās arī pēc tādu sākuma figūru izslēgšanas, kuras ir ekvivalentas, pārdēvējot punktus, mainot deklarāciju secību un ievērojot predikātu simetrijas. Tas novērtē arhivētā etalona atgūšanu ar vienu sameklētu piedāvājumu.
+
+Divu punktu grupā Windows vidējais sakritību īpatsvars bija 31,7\% 313 etaloniem bez atkarības no agrākas palīgklauzulas un 42,4\% 74 etaloniem, kuros klauzula izmantoja iepriekš ieviestu palīgpunktu. Pirmajā grupā atbilžu teksta pieraksts bija garāks, ar mediānām attiecīgi 26 un 17 marķieri. Tikai 20 atkarīgajiem etaloniem bija salīdzināms piemērs ar tādu pašu atbildes garumu un vienā ievades garuma grupā. Pēc šīs korekcijas atšķirības Windows un arhivētajos Kaggle rezultātos bija pretējos virzienos. Šajā datu dalījumā sakritību biežumu skaidri atšķīra punktu skaits. Atkarības dziļuma pienesums paliek neskaidrs.
+
+Mērķētā dekodēšanas pārbaudē vienu arhivētu saskaņotu pāri izmantoja 36 atšķirīgām figūrām. Tajās bija 24 figūras ar atkārtoti neatveidotu etalonu un 12 piemēri, ko atveidoja no viena līdz pieciem Windows kontrolpunktiem. CPU atkārtojumā arhivētos četru kandidātu precīzās sakritības lēmumus atveidoja visās 72 kontrolpunkta un figūras kombinācijās. Astoņu kandidātu dekodēšana abiem kontrolpunktiem aizņēma apmēram divreiz vairāk laika nekā četru kandidātu dekodēšana. Tā neatguva nevienu no 24 atkārtoti izlaistajiem etaloniem. 12 kontroles piemēros standarta Medium sakritību skaits samazinājās no trim līdz divām, bet SwiGLU pieauga no nulles līdz vienai. Izlase apzināti koncentrējās uz grūtiem gadījumiem arhivētajos testos, tāpēc skaitļi raksturo šo pārbaudi.
+
+\Needspace{3\baselineskip}
+Dodot etalona pirmo klauzulu, standarta Medium atguva septiņus no 23 pārbaudei derīgajiem atkārtoti izlaistajiem etaloniem, bet SwiGLU atguva desmit. Vismaz viens kontrolpunkts atguva 11 atšķirīgas figūras. No turpināšanas analīzes izslēdza vienu vienas klauzulas etalonu. Pēc tam no katra modeļa četriem kandidātiem atlasījām pirmo pārtulkojamo sākuma klauzulu un dekodējām turpinājumu, nedodot etalonu. GELU atguva četrus, SwiGLU -- trīs atkārtoti izlaistus etalonus. Saglabājot visus četrus sākotnējos kandidātus un pievienojot otro dekodēšanu, 35 derīgajās figūrās ieguva attiecīgi astoņas un septiņas papildu sakritības. Pārmaiņus ievietojot kandidātus līdz četrām atšķirīgām pabeigtām pozīcijām, GELU sakritību skaits pieauga no trim līdz deviņām, bet SwiGLU no nulles līdz sešām. Otrā dekodēšana 36 ievadēm ilga attiecīgi 144 un 192 sekundes.
+
+Risinātājs pieņēma 12 no 36 sākotnējo figūru tulkojumiem. Salīdzinājumā ar 18 sekundēm katrs modelis un dekodēšanas metode varēja dot līdz četriem kandidātiem. Visi četri režīmi atgrieza pierakstu tai pašai vienai figūrai. Pie 42 sekundēm visi režīmi atgrieza pierakstus tām pašām četrām figūrām. Visi pieraksti izmantoja sākuma figūru, un neviens neizturēja pilnu soļu pārbaudi. Viduspunkta kontrole apstiprinājās īsākajā budžetā. Garākajā budžetā trīs no četriem grūtāka kontroles piemēra mēģinājumiem deva pierakstu, kuru apstiprināja pēc Talesa teorēmas proporcionālo nogriežņu pārbaudes pievienošanas. Neatkarīgs koordinātu aprēķins, pirmos divus brīvos punktus fiksējot kā vienības nogriežņa galus, apstiprināja četrus vienādu attiecību mērķus. Diviem no šiem četriem garākajā budžetā ieguva pierakstu.
+
+24 figūru pārbaudē tikai dedukcija, zināma pirmā klauzula, pilna zināmā etalonkonstrukcija un līdz četriem saglabātiem modeļa kandidātiem deva tos pašus septiņus pierakstus no dotajiem punktiem. 15 figūrās, kurās pilnais etalons nonāca līdz kandidāta dedukcijai, sadalot budžetu astoņās sekundēs sākuma figūrai un 50 sekundēs etalona zaram, ieguva vienu nepārbaudītu pierakstu. Izmantojot visas 58 sekundes sākuma figūrai, ieguva sešus nepārbaudītus pierakstus, to skaitā etalona zarā iegūto izvedumu.
+
+Atsevišķā CPU izmēģinājumā ar divām sēklām vairāku punktu piemērus apmācībā izmantoja biežāk. Atkārtojot katru vairāku punktu rindu trīsreiz, tās daļa pieauga no 25,2\% līdz 50,3\%. Katrā pārī izmantoja vienādus Mini sākuma svarus, to pašu validācijas dalījumu un 1600 atjauninājumu. Abās sēklās vairāku punktu testa rindu skaits ar vismaz vienu pabeigtu vairāku punktu kandidātu pieauga no 27 līdz 268 no 1008 kontrolpunkta un rindas kombinācijām. Pilnas vairāku punktu sakritības samazinājās no trim līdz nullei. Viena punkta sakritības samazinājās no 712 līdz 429 no 2958 kombinācijām. Šī izmaiņa mainīja piedāvājumu sastāvu un samazināja precīzo sakritību pie pārbaudītā modeļa izmēra un apmācības budžeta.
+
+\subsection{Divu kontrolpunktu piedāvājumu apvienošana ar fiksētu kandidātu budžetu}
+Desmit jaunajos aktivācijas salīdzinājumu pāros vidējais vairāku punktu precīzās sakritības īpatsvars bija 29,29\% standarta Medium četrām pozīcijām un 28,79\% SwiGLU četrām pozīcijām. Atlasot katra kontrolpunkta pirmos divus kandidātus, sasniedza 34,17\%. Abu saglabāto sarakstu kandidātus ievietojot pārmaiņus pēc pozīcijas, vienādā rangā sākot ar GELU un paturot pirmos četrus atšķirīgos pabeigtos tekstus, sasniedza 36,27\%. Ieguvums pret GELU bija 6,98 procentpunkti ar figūru intervālu $[5{,}51;\,8{,}44]$. Etaloniem ar vismaz trim punktiem absolūtais īpatsvars sasniedza 15,48\%. Četru pozīciju aizpildei var pārskatīt līdz astoņiem saglabātiem kandidātiem. Jāģenerē abi saraksti, un rādītājs mēra etalona atveidi pirms pierādījuma meklēšanas.
+
+Piešķirot priekšroku dažādām pirmajām klauzulām starp tām pašām astoņām pozīcijām, vairāku punktu etalonu sākumu pārklājums pieauga no 81,59\% līdz 82,40\%. Pilnās sakritības samazinājās no 36,27\% līdz 30,75\%, ar pāru starpību $-5{,}52$ procentpunkti un figūru intervālu $[-6{,}76;\,-4{,}40]$. Pilno sakritību skaits kritās visos desmit Windows pāros. Abos arhivētajos Kaggle pāros tas arī kritās, no 38,19\% līdz 33,83\%. Izmantojot vairāk pozīciju dažādiem sākumiem, paliek mazāk iespēju daudzsološu sākumu pabeigt vairākos veidos.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Precīzas sakritības četru kandidātu metodēs un astoņu pozīciju apvienojumā. Pēdējā ailē ir jauktās metodes sakritību skaits 504 vairāku punktu rindās. Katrs pilnais pāris izmanto tos pašus \NTest{} piemērus.}
+\label{tab:proposal-budget}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Salīdzinājums & Sēkla & 1., 4 & 2., 4 & Jaukti 4 & Kopā 8 & Jaukti 4, 2+ p. \\
+\midrule
+\generatedrows{latvian-figures/proposal-budget-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Jauktajā metodē ieguva vairāk precīzo sakritību nekā katrā atsevišķajā četru kandidātu sarakstā \NWindowsBudgetWins{} no \NWindowsBudgetPairs{} Windows pāriem. Ieguvums pret labāko novēroto atsevišķo sarakstu bija no \WindowsBudgetGainMin{} līdz \WindowsBudgetGainMax{} sakritībām. Kaggle pārī ar sēklu 11 tā atveidoja 1431 etalonu, salīdzinot ar 1389 un 1357 atsevišķajos sarakstos. Astoņu kandidātu apvienojums katrā Windows pārī joprojām neatveidoja no \WindowsBudgetJointMissMin{} līdz \WindowsBudgetJointMissMax{} no 504 vairāku punktu etaloniem. Katrs salīdzinājums izmanto tās pašas fiksētās figūras. Rezultāti attiecas uz pārbaudītajiem kontrolpunktiem, sēklām un kandidātu atlasi.
+
+Jauktā metode deva mazāk atšķirīgu pabeigtu, tulkotāja pieņemtu viena punkta kandidātu nekā labākais atsevišķais saraksts \NWindowsScannerCandidateLosses{} Windows pāros. Izpētes metode, kas apstājās pie pirmo pozīciju sakritības, zaudēja no \AgreementLossMin{} līdz \AgreementLossMax{} precīzām sakritībām vienā Windows pārī salīdzinājumā ar abu pirmo divu kandidātu sarakstu pilnu apskati. Atsevišķi jāizlemj, kuras pozīcijas saglabāt visa etalona atveidei, kurus pārtulkotos kandidātus izmēģināt viena punkta skenerī un kad sakritība ir pietiekama meklēšanas pārtraukšanai.
+
+Plašākajā atkārtojumā atsevišķā modeļa bāzes konfigurāciju izvēlējāmies no pirmās apmācības sēklu puses un novērtējām otrajā pusē. Saglabājot četrus atšķirīgus pabeigtus kandidātus no abiem arhivētajiem sarakstiem, vairāku punktu precīzā sakritība pieauga no 29,49\% līdz 36,08\% ar mikrogrupas lielumu četri un no 30,19\% līdz 36,51\% ar astoņu piemēru mikrogrupu. Sēklu un figūru intervāli ieguvumiem bija attiecīgi $[5{,}32;\,7{,}98]$ un $[4{,}73;\,8{,}02]$ procentpunkti. Četru saglabāto pozīciju ierobežojums attiecas uz atlasi pēc kandidātu ģenerēšanas.
+
+Citā salīdzinājumā divus Small modeļus, katru ar 5000 atjauninājumiem, salīdzināja ar vienu modeli ar 10\,000 atjauninājumiem četros savstarpēji nepārklājošos saskaņotu sēklu blokos. Abi īsie mēģinājumi kopā ilga 1,024 reizes tik ilgi kā viens garais. Četrās saglabātās pozīcijās abu īso modeļu kandidātu sajaukšana deva 17,73\% vairāku punktu sakritību un garais mēģinājums deva 25,00\%. Sēklu bloku un figūru intervāls starpībai bija $[-11{,}09;\,-3{,}27]$ procentpunkti. Abās apmācības shēmās izmantoja mikrogrupas lielumu astoņi uz tā paša datora. Salīdzinājumā izmanto jau ģenerētus kandidātu sarakstus.
+
+Ar arhivētajiem kontrolpunktiem pie sēklas 32203 divu un četru kandidātu dekodēšanu atsevišķi veica 512 atšķirīgām testa figūrām. No 256 vairāku punktu etaloniem viens GELU četru kandidātu saraksts atveidoja 85, ņemot pa diviem kandidātiem no abiem četru kandidātu sarakstiem, kopā atveidoja 89, bet divi no jauna ģenerēti divu kandidātu saraksti kopā atveidoja 98. Pēdējā metode prasīja 537 sekundes secīgas CPU dekodēšanas, un viens četru kandidātu saraksts prasīja 308 sekundes. Pāru figūru intervāls 13 sakritību ieguvumam bija $[-1{,}17;\,11{,}33]$ procentpunkti. Izlase un intervāls raksturo vienu kontrolpunktu pāri.
+
+Otrs Windows kontrolpunktu pāris ar sēklu 43036 tajās pašās trīs metodēs deva 73, 82 un 100 sakritības. Abām atsevišķajām divu kandidātu dekodēšanām kopā vajadzēja 610 sekundes, bet GELU četru kandidātu dekodēšanai -- 317 sekundes. Figūru līmeņa intervāls 27 sakritību ieguvumam bija $[4{,}68;\,16{,}80]$ procentpunkti. Abiem otrā pāra kontrolpunktiem CPU atkārtojumā atveidoja arhivētā CUDA mēģinājuma kandidātu tekstu, pabeigtības statusu un precīzās sakritības lēmumus. Jaunākais leņķu tulkotājs katram kontrolpunktam mainīja vienu pārtulkojamības atzīmi.
+
+251 figūrā ar vairākām etalona klauzulām atsevišķa turpināšana no pirmās pārtulkojamās modeļa klauzulas četrās pozīcijās palielināja sakritības no 83 līdz 115 GELU un no 77 līdz 118 SwiGLU modelim ar sēklu 32203. Dodot etalona sākumu, ieguva attiecīgi 187 un 183 sakritības. Ar sēklu 43036 parastajā un pārmaiņus apvienotajā dekodēšanā GELU ieguva 72 un 102, bet SwiGLU -- 75 un 109 sakritības. Dodot etalona sākumu, ieguva 176 un 185 sakritības. Ja modeļa un etalona sākuma klauzula sakrita, abos pāros sakrita arī turpināšanas kandidātu secība.
+
+Atlasītu turpināšanu novērtēja sešos kontrolpunktos no divām Windows sēklām un arhivētās Kaggle sēklas. Ar 207 turpināšanas izsaukumiem katram kontrolpunktam apmācītā atlases metode palielināja vairāku punktu sakritību no 30,08\% līdz 41,67\%. Tikpat izsaukumu deterministiska atlase pēc kontrolsummas sasniedza 37,50\%, bet garāko ievadu prioritāte -- 38,02\%. Ieguvums pret kontrolsummas atlasi bija 4,17 procentpunkti ar $[1{,}50;\,6{,}84]$ intervālu no atkārtotas apmācības sēklu un figūru atlases. Viena punkta sakritības samazinājās no 82,23\% līdz 80,60\%. Saglabājot trīs sākotnējos kandidātus un ceturto pozīciju atvēlot turpinājumam, attiecīgie viena un vairāku punktu īpatsvari bija 81,38\% un 40,56\%.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Vairāku punktu precīza atveide četrās saglabātās pozīcijās. Grūtības pakāpes nosaka 72 citu kontrolpunktu iznākumi. Visos iespējamajos izsaukumos turpinājumu veido no paša modeļa sākuma klauzulas.}
+\label{tab:continuation-tiers}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Iepriekšējās sakritības & Figūras & Parasti & 207 izsaukumi & Visi iespējamie \\
+\midrule
+Nulle & 73 & 1,14\% & 8,22\% & 10,27\% \\
+Vairāk par nulli līdz trešdaļai & 93 & 15,59\% & 35,13\% & 39,61\% \\
+Virs trešdaļas līdz divām trešdaļām & 43 & 53,49\% & 63,57\% & 65,89\% \\
+Virs divām trešdaļām & 47 & 82,27\% & 86,52\% & 82,62\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+73 vairāku punktu figūrās bez iepriekšējām sakritībām pieaugumam no 1,14\% līdz 8,22\% sēklu un figūru intervāls bija $[2{,}51;\,13{,}01]$ procentpunkti. Pirms grūtības grupu veidošanas izslēdza novērtējamo kontrolpunktu, kurš ietilpa sākotnējā atsauces kopā. Šie īpatsvari attiecas uz testa figūrām, izmantotajiem kontrolpunktiem un turpināšanas budžetiem.
+
+249 vairāku punktu figūrās ar atšķirīgu sākuma figūru apmācības kopā turpinājums no tur sameklētās etalona sākuma klauzulas četrās saglabātās pozīcijās palielināja GELU sakritības no 82 līdz 113 un SwiGLU sakritības no 73 līdz 108. Tajā pašā apakškopā, izmantojot paša modeļa sākuma klauzulu, ieguva attiecīgi 114 un 115 sakritības. Meklēšanā un ģenerēšanā izmantoja ievadi un apmācības kopas tuvāko piemēru.
+
+Neatkarīgi apmācīto Kaggle modeļu ar sēklu 2 atkārtojumā tajās pašās 249 figūrās apstiprinājās sameklētās klauzulas pienesums. Ar to GELU pieauga no 76 līdz 101 sakritībai un SwiGLU no 72 līdz 103. Ar pašu modeļu sākuma klauzulām ieguva 108 un 109 sakritības. CPU dekodēšana ar kešatmiņu atveidoja abus arhivētos četru kandidātu sarakstus visās 512 figūrās.
+
+Sākuma klauzulas avota izvēles eksperimentā sameklēja tuvāko apmācības piemēru katrai ievadei 512 figūru izlasē. Ekvivalentas figūras izslēdza no sākuma klauzulu piedāvāšanas. Katram no sešiem kontrolpunktiem katra metode varēja vienreiz turpināt piemērotu figūru. Priekšroku dodot modeļa klauzulai, sasniedza 42,77\% vairāku punktu sakritību, pēc kontrolsummas izvēloties -- 42,06\%. Apmācītā avotu izvēle sasniedza 43,16\% pārbaudē ar neizmantotām apmācības sēklām un figūru dalījuma daļām. Ieguvums pret modeļa sākuma prioritāti bija 0,39 procentpunkti ar sēklu un figūru intervālu $[-1{,}37;\,2{,}02]$.
+
+Simbolisko risinātāju atsevišķi palaidām sintētiskajās figūrās, kurās GELU turpināšana pievienoja precīzu sakritību četrās pozīcijās un mainīja pārtulkoto kandidātu sarakstu. Ievades prasības izpildīja septiņas figūras no sēklas 32203 un sešas no sēklas 2, no kurām divas bija kopīgas. Izmantojot tikai dotos punktus, parasto dekodēšanu vai turpināšanu, katrā režīmā meklēja 24 sekundes. Trīs mēģinājuma un figūras pāri sākotnējo skaitlisko pārbaudi neizturēja nevienā režīmā. Atlasītajos gadījumos neviens no trim režīmiem nedeva pierakstu. Abos viduspunkta kontroles gadījumos ieguva neatkarīgi apstiprinātus pierādījumus. Etalona atveide un pierādījuma iegūšana šajā meklēšanas budžetā ir dažādi iznākumi.
+
+Risinātāja pārbaudē izmantoja 33 atšķirīgas figūras, kurām GELU un jauktā metode deva atšķirīgus pārtulkotos piedāvājumus. Trīs visos režīmos neizturēja to pašu skaitlisko pārbaudi. Ar 24 sekunžu kopējo meklēšanas budžetu tikai dedukcija deva 16 pierakstus, bet katra no trim piedāvājumu metodēm -- septiņus. Visi pieraksti izmantoja dotos punktus. Viens deviņu soļu pierādījums visos četros režīmos izturēja neatkarīgu pārbaudi, izmantojot precīzu afīno pamatojumu galapunktu atšķirībai. Piedāvājumu režīmos līdz kandidāta dedukcijai nonāca 22 figūrās katrā. Skaitļi attiecas uz atlasītajiem gadījumiem, kuros ietilpa pieci vairāku punktu etaloni, ko atveidoja tikai jauktā metode.
+\subsection{Vai ievades pazīmes ļauj prognozēt grūtību modelim?}
+Prognozēšanas izpētes uzdevumā par kopīgu nesakritību uzskatījām piemēru, kurā neviens no abiem Medium kontrolpunktiem ar sēklu 2 precīzi neatveidoja etalonu starp četriem piedāvājumiem. No 1983 piemēriem bija 474 kopīgas nesakritības. Loģistiskajā modelī ar fiksētu regularizācijas sodu izmantoja piecu daļu šķērsvalidāciju. Visus piemērus ar vienu normalizētu figūru paturēja vienā daļā. Tikai ievades pazīmju modelī izmantoja teksta garumu, sākuma punktus, konstrukciju klauzulas, predikātu daudzveidību un mērķa pazīmes. Atsevišķā diagnostikā iekļāvām etalona punktu skaitu, kas pirms jauna uzdevuma atrisināšanas nav zināms.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Kopīgo nesakritību prognoze neizmantotajās figūru dalījuma daļās pie sēklas 2. Labāks rezultāts ir lielāks AUC un mazāks Braiera rādītājs. AUC apkopo rangu saskaņu katras dalījuma daļas ietvaros.}
+\label{tab:predictability}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Pazīmes & AUC & Braiera rādītājs \\
+\midrule
+Nesakritību īpatsvars apmācības daļās & 0,500 & 0,182 \\
+Ievades teksta garums & 0,556 & 0,182 \\
+Pieejamās ievades pazīmes & 0,559 & 0,181 \\
+Etalona punktu skaits & 0,759 & 0,137 \\
+Pieejamās pazīmes un etalona punktu skaits & 0,807 & 0,136 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pieejamās ievades pazīmes ļauj tikai nedaudz labāk atšķirt gadījumus nekā apmācības grupas nesakritību īpatsvars. Etalona punktu skaits dod daudz labāku rezultātu, taču izmanto informāciju par atbildi. Tas raksturo etalona kļūdu struktūru. Jauna uzdevuma kārtošanai šī pazīme būtu pieejama pēc konstrukcijas noskaidrošanas. Eksperiments prognozē modeļa iznākumus sintētiskām figūrām. Dalībnieku rezultāti ir cits prognozēšanas mērķis.
+
+Otrs prognozētājs izmantoja pazīmes, ko var nolasīt pēc abu modeļu piedāvājumu iegūšanas. Tās ietvēra pirmo kandidātu sakritību, pabeigto virkņu kopīgo daļu, pabeigto un pārtulkojamo kandidātu skaitu un piedāvājumu lielumu. Ar tām pašām dalījuma daļām un fiksēto regularizāciju ieguva AUC 0,696 un Braiera rādītāju 0,167, salīdzinot ar 0,559 un 0,181 tikai ar ievades pazīmēm. Atlasot katras daļas augstāk novērtēto piektdaļu, 399 atlasītajās rindās atrada 173 no 474 kopīgajām nesakritībām, salīdzinot ar 123 no modeļa, kurš izmanto tikai ievadi. Tas mēra, cik labi piedāvājumi identificē etalona nesakritības fiksētajā etalonuzdevumā. Atlase izmanto divas ģenerētu kandidātu kopas, un tās lietderība ģeometriskās pierādīšanas resursu sadalē vēl jāpārbauda.
+
+Pārnesot ar sēklu 2 iegūtos modeļus uz sēklu 11, ieguva AUC 0,558 ar pieejamajām ievades pazīmēm, 0,741 ar etalona punktu skaita diagnostiku un 0,705 ar piedāvājumu pazīmēm. Kopīgās nesakritības samazinājās no 474 līdz 452. Pārrēķinot piedāvājumu pazīmes no sēklas 11, augstāk novērtētajā piektdaļā atrada 163 no 452 nesakritībām. Pārneses pārbaudē izmanto jaunus kontrolpunktus uz tām pašām figūrām.
+
+Papildu pārbaudē no neatkarīgiem arhivētiem Kaggle piedāvājumiem prognozēja etalonus, kurus neatveidoja neviens no 63 Windows kontrolpunktiem. Pieejamo ievades pazīmju modelis sasniedza AUC 0,629. Izmantojot divus kandidātu sarakstus, AUC pieauga līdz 0,694, un augstāk novērtētajā piektdaļā atrada 78 no 181 atkārtotajām nesakritībām. Pārnesot uz otru Kaggle sēklu, atrada 85. Normalizējot palīgpunktu nosaukumus, predikātu secību un simetrisku argumentu secību, ar visiem 63 Windows kontrolpunktiem kopā atguva vienu papildu rindu. Ar šo normalizāciju 131 no 504 vairāku punktu rindām palika bez sakritības.
+
+Izmantojot ievadi un pirmo kandidātu sarakstu, lai apmēram 20\% rindu piešķirtu otru sarakstu, Windows precīzā sakritība pieauga no 69,09\% līdz 70,51\%. Atlase pēc kontrolsummas ar tādu pašu budžetu sasniedza 69,85\%. Vairāku punktu īpatsvari bija attiecīgi 30,56\% un 30,60\%. Atlases modeļa apmācībā neiekļāva novērtējamās figūras un Windows sēklu.
+
+Meklēšana pēc kosinusa līdzības 94,091 apmācības rindas figūrās un mērķos atgrieza etalonu figūrai ar tādu pašu doto punktu skaitu. Aizstājot ceturto saglabāto kandidātu, normalizētā Windows sakritība kopā pieauga no 69,74\% līdz 76,82\% un vairāku punktu rindās -- no 30,02\% līdz 44,75\%. Izslēdzot 11 vairāku punktu rindas, kuru sameklētās figūras sakrita līdz pat klauzulu secībai, punktu nosaukumiem un predikātu simetrijām, palika pieaugums no 29,78\% līdz 44,87\%. Četri arhivētie Kaggle kontrolpunkti visās vairāku punktu rindās uzlabojās no 31,75\% līdz 44,94\%. Citā Medium izmēģinājumā ar 96 vairāku punktu rindām četri dekodētie kandidāti atveidoja 32 etalonus, bet trīs atsevišķi dekodētie kandidāti ar sameklēto piedāvājumu atveidoja 44. Pārbaudot 14 šādi atgūtas un pārtulkojamas konstrukcijas, neviena no abām meklēšanas metodēm nedeva pārbaudītu pierādījumu. [\href{https://github.com/Sweeeeeeeee/zpd/tree/zpd/difficulty-dec17/results/difficulty/dec17-evening}{Eksperimenta pieraksti}]
+
+Kad bija zināmi agrāki kontrolpunktu rezultāti uz tām pašām figūrām, piecu datoru empīriskie sakritību biežumi ļāva prognozēt vairāku punktu etalonu sakritības sestajā datorā. Katrā kontrolpunktā AUC bija no 0,905 līdz 0,919 atkarībā no atstātā datora. Etalona punktu skaita bāzes rādītājs tajā pašā vairāku punktu grupā sasniedza no 0,578 līdz 0,591. Novērtējumā pārmaiņus izslēdza pa vienam datoram un kalibrēja modeli atsevišķās figūru dalījuma daļās. Figūru biežumi izmanto agrākus mēģinājumus tieši tajās figūrās, kuras vērtē. Tādējādi mērīta pārnese starp ierīcēm un konfigurācijām agrāk vērtētās figūrās.
+
+\subsection{Meklēšanas budžets un pierādījuma ceļa pieejamība}
+Sākotnējā arhīva salīdzinājumā pilnā likumu kopa ar algebru deva pierakstu 19 no 64 ierakstiem. Fiksētās riņķa līniju uzdevumu apakškopas pāru iznākumi ir \ref{tab:archive}. tabulā. Divu vienas tēmas pierakstu neto ieguvums ir 6,25 procentpunkti šajā apakškopā. Precīzais divpusējais pāru zīmju tests abiem atšķirīgajiem pāriem dod $p=0{,}50$. Rezultāts raksturo nelielu priekšrocību izstrādes izlasē. Par jauniem riņķa līniju uzdevumiem paliek liela nenoteiktība.
+
+\begin{table}[htbp]
+\centering
+\caption{Pilna pieraksta pieejamība ar ne vairāk kā vienu teorēmu tēmu. Novērojuma vienība ir viens riņķa līniju uzdevuma ieraksts.}
+\label{tab:archive}
+\begin{tabular}{lrrrr}
+\toprule
+Kopa ar vienas tēmas pierakstu & Abas & Tikai riņķi & Tikai pilnā & Neviena \\
+\midrule
+Ieraksti ($n=32$) & 5 & 2 & 0 & 25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Abi tikai ar riņķa līniju likumiem iegūtie pieraksti riņķa līniju uzdevumos izmantoja vienādsānu trijstūru īpašības. Abiem pierakstiem vēl bija vajadzīga neatkarīga pārbaude. Atsevišķos ģeometriskos izskaidrojumos izmantota attiecīgi atstarošana un inversija. ARM atkārtojums 12 fiksētajos ierakstos atveidoja iznākumus un pierakstu identifikatorus abās ierīcēs.
+
+Visās sešās likumu un meklēšanas metožu kombinācijās ar zemu resursu limitu vismaz vienu pilnu nolasāmu pierakstu ieguva 11 no 49 viena mērķa ierakstiem un trijos no 15 vairāku mērķu ierakstiem. Visas sešas konfigurācijas sasniedza resursu limitu 23 viena mērķa un deviņos vairāku mērķu ierakstos. Skaitļi attiecas uz ierakstiem. Ar novērotajiem īpatsvariem ir par maz, lai pēc mērķu skaita vien sakārtotu grūtību datoram vai prognozētu dalībnieku punktu secību.
+
+Vēsturiskajā profilu eksportā 20 ierakstos bija 25 atšķirīgi risinājuma ceļi. Viena kataloga tēma aptvēra 17 ceļus, bet divas tēmas -- astoņus. Divos ierakstos ceļam ar mazāku tēmu skaitu bija vajadzīga arī garāka soļu ķēde. Ceļa izvēle tādēļ ir atkarīga no stundas mērķa. Skolēnam, kas vingrinās vienas teorēmas lietošanā, var noderēt tās atkārtojumi. Citam skolēnam var būt svarīgāka īsāka soļu ķēde.
+
+Papildu pārbaudē tajā pašā simboliskajā meklēšanā izmēģināja pārtulkotus Medium, Medium SwiGLU un abu kopīgos piedāvājumus. Uz viena CPU katrā mēģinājumā atļāva līdz četriem zariem. Izmantoja vienu agrāk veiksmīgu formalizāciju un divus izstrādes piemērus, kuros iepriekš bija sākta kandidāta dedukcija. Visos deviņos mēģinājumos sāka kandidāta dedukciju un sasniedza 35 sekunžu meklēšanas limitu bez pieraksta. Atkārtojot veiksmīgo formalizāciju ar vēsturiskajiem riņķa līniju likumiem un heiristikas iestatījumiem, atguva to pašu neatkarīgi pārbaudīto sešu soļu pierādījumu. Jauktās metodes izmēģinājums parāda pārbaudīto iestatījumu robežu. Šis izmēģinājums neļauj novērtēt pārbaudītu pierādījumu ieguvumu jauktajai metodei.
+
+\subsection{Grūtība cilvēkam, bāzes kārtojums un trūkstošie profili}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{latvian-figures/human-difficulty.pdf}
+\caption{Oficiālo punktu vidējās vērtības katrā dalībnieku grupā. Pa kreisi divi atlasītie uzdevumi katrā IMO gadā. Pa labi četri uzdevumi katrā NNV mājasdarbā. Līnijas savieno vienas grupas uzdevumus. Grupām atšķiras dalībnieki un vērtēšanas nosacījumi.}
+\label{fig:human}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Oficiālie punkti un mērķa konstrukcijas dziļums katram uzdevumam. Vidējie punkti un dziļumi seko trešajā ailē norādītajai uzdevumu secībai.}
+\label{tab:human}
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+Grupa & Dalībnieki & Uzdevumi & Vidējie punkti no 7 & Mērķu dziļums \\
+\midrule
+\generatedrows{latvian-figures/human-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+2008. gada IMO parāda, kā ievades pārklājums kavē kārtošanu. Tie paši 535 dalībnieki pirmajā uzdevumā vidēji ieguva 4,98 un sestajā -- 0,26 punktus. Maksimumu ieguva attiecīgi 321 (60,0\%) un 12 (2,2\%) dalībnieku. Viena pirmā uzdevuma formalizācija sasniedza laika robežu, bet otra prasīja pierādīt sešu punktu piederību vienai riņķa līnijai, ārpus skenera četru punktu saskarnes. Skeneris noraidīja sestā uzdevuma formalizāciju ar tiešām koordinātu anotācijām. 2015. gada pārī abas formalizācijas sasniedza laika robežu abos budžetos. Attiecīgie vidējie punkti bija 0,65 trešajā un 4,79 ceturtajā uzdevumā. Ar vienādu resursu limitu šeit novēroja 4,14 punktu starpību septiņu punktu skalā.
+
+Pēc sākuma figūras mērķa dziļuma pareizi sakārtoja trīs no sešiem IMO pāriem, un pārējos trīs apvērsa. Agrākā bāzes metode ar viena dziņa dedukcijas pieejamību pareizi sakārtoja trīs pārus un atturējās trijos. Izšķirot vienādos gadījumus pēc pierādījuma garuma, pievienojās viens apvērsts pāris un atturēšanās gadījumu skaits samazinājās līdz diviem. Apvērstais gadījums bija 2004. gadā. Dzinis pirmajam uzdevumam izmantoja 38 likumu lietojumus un piektajam -- 21, bet dalībnieki ieguva vidēji attiecīgi 4,60 un 2,51 punktu. Doto punktu skaits trīsreiz deva pareizu un trīsreiz apvērstu secību. Uzdevuma vieta dienā atbilda punktu secībai sešos no sešiem pāriem, kas ir nozīmīgs retrospektīvs bāzes rādītājs šajā atlasītajā ģeometrijas kopā.
+
+Latvijas mājasdarbu dziļuma rādītājs desmit pāros atbilda punktu secībai un divos vienādos gadījumos atturējās. Agrākajiem uzdevumiem vidējais punktu skaits bija lielāks visos 12 salīdzinājumos. Katrs sešu pāru komplekts veidots no četriem uzdevumiem. Tāpēc aprakstošajos pāru skaitļos uzdevumi atkārtojas. Abās lapās ir vieni un tie paši 15 dalībnieki. Skolēni varēja izvēlēties iesniedzamos risinājumus, un par neiesniegtu uzdevumu varēja saņemt nulli. Punktu secība atspoguļo šos vērtēšanas nosacījumus.
+
+Uzdevumu vietas bāzes rādītāju atsevišķi pārbaudījām visos 36 IMO uzdevumos no 2020. līdz 2025. gadam visās matemātikas tēmās. Avotu tabulās bija 3681 dalībnieka ieraksts. Saskaitījām katra uzdevuma punktus individuālajā tabulā un salīdzinājām ar komandu kopsummām un atsevišķajiem ierakstiem, kuriem valsts lauks bija tukšs. No 2022. gada tādu katrā izlaidumā bija seši. Agrākajam uzdevumam bija augstāks vidējais punktu skaits un pilna vērtējuma īpatsvars visos 36 vienas dienas pāros. 35 pāros agrākajā uzdevumā lielāks īpatsvars sasniedza arī katru veselo punktu robežu no viens līdz septiņi. Izņēmums bija 2021. gada otrais un trešais uzdevums. Otrajā kādus punktus ieguva 97 dalībnieki un trešajā -- 131, taču vismaz divus punktus otrajā ieguva vairāk dalībnieku. Tā vidējais pārsvars bija tikai $2/619$ punktu. Uzdevuma vieta ir spēcīgs bāzes rādītājs. Punktu sadalījums rāda, kāda grupas daļa sasniedza katru robežu. Šie gadi ir ārpus sešiem vērtētajiem skenera ģeometrijas pāriem. \cite{imo}
+
+Dalībniekus grupējām arī pēc punktiem otrā sacensību dienā (0--7, 8--14 vai 15--21), neizmantojot salīdzināmos uzdevumus. No 2020. līdz 2026. gadam grupās ar vismaz 20 dalībniekiem agrākais uzdevums bija priekšā 122 no 123 salīdzinājumiem. Vienīgais apvērsums bija 2021. gada otrā un trešā uzdevuma salīdzinājumā. Starp 435 dalībniekiem, kuri otrajā dienā ieguva ne vairāk par septiņiem punktiem, trešais uzdevums kopā bija priekšā par 10 punktiem jeb vidēji 0,023 punktiem. Otrs uzdevums bija priekšā abās augstākajās grupās. Grupas raksturo novērotos sacensību rezultātus. Katras dienas salīdzinājumā katrs dalībnieks pieder vienai grupai. \cite{imo,imo2026individual}
+
+Tā paša uzdevumu vietas likuma piemērošana 2026. gada IMO dod jaunāka gada pārbaudi visās matemātikas tēmās. Sešos vienas dienas salīdzinājumos izmanto 666 dalībnieku rindas, kas saskaņotas ar 117 komandu kopsummām. Visos sešos agrākajam uzdevumam bija lielāks vidējais punktu skaits, pilna vērtējuma īpatsvars un dalībnieku īpatsvars pie katras punktu robežas no viens līdz septiņi. Vidējais pārsvars bija no 1,10 līdz 4,87 punktiem. Pārbaude atbalsta uzdevuma vietas izmantošanu kā bāzes rādītāju šajā sacensību formātā un aptver citu grupu nekā ģeometrijas izlase vai mājasdarbi. \cite{imo2026individual,imo2026team}
+
+Visiem 42 uzdevumiem no 2020. līdz 2026. gadam Pīrsona korelāciju mediāna ar dalībnieka otras dienas punktiem bija 0,550 pirmajam, 0,547 vidējam un 0,394 pēdējam uzdevumam. Atbilstošās Spīrmena korelācijas bija 0,560, 0,584 un 0,450. Pēdējam uzdevumam katrā dienā bija zemākie vidējie punkti, un tas nevienā dienā nebija pirmais pēc kāda no abiem korelācijas rādītājiem. \cite{imo,imo2026individual}
+
+\ifbudgetresults
+\begin{table}[htbp]
+\centering\small
+\caption{Tās pašas vērtētās formalizācijas pie diviem meklēšanas budžetiem. Apstiprinātie pieraksti ir visu pierakstu apakškopa. Ailē “Citi” ir pārējie dzinēja un meklēšanas iznākumi bez pieraksta un bez laika limita sasniegšanas.}
+\label{tab:budget}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Grupa & Laiks & Ievades & Pieraksti & Apstipr. & Limits & Nederīgas & Citi \\
+\midrule
+\generatedrows{latvian-figures/budget-table.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Palielinot meklēšanas budžetu no 15 līdz 60 sekundēm, divas NNV formalizācijas pabeidza konfigurētās telpas izpēti. Abas apstājās bez mērķa pierādījuma. Vienpadsmit IMO un sešas NNV formalizācijas joprojām sasniedza resursu robežu. Tās pašas divas IMO formalizācijas abos režīmos neizturēja ievades pārbaudi. Abos budžetos neatkarīgi apstiprinātu pierādījumu skaits bija nulle. Pēc pārbaudītu pierādījumu pieejamības tādēļ atturējās no vērtējuma visos 18 pāros. Dalībnieku novērotais punktu diapazons bija daudz plašāks par to, ko šāds meklēšanas mērījums ļāva nošķirt.
+
+Pozitīvā kontrole izmantoja agrāk pārbaudītu Latvijas 2010.--11. gada skolas olimpiādes uzdevumu. Pie abiem budžetiem skeneris atveidoja tās pašas sākuma koordinātas un to pašu pārbaudīto sešu soļu pierakstu. Pierādījumā ar vienādsānu trijstūru sakarībām un leņķu algebru iegūst $AB=BM$. Ievadi izvēlējās, balstoties uz zināmu pārbaudītu pierādījumu. Šī kontrole pārbauda pieraksta atkārtotu pārbaudi atsevišķi no vērtēto grupu pārklājuma.
+
+Pie kopējā 60 sekunžu limita kandidāta dedukciju sasniedza sešas formalizācijas parastajā režīmā un vienpadsmit dalītajā. Pieci papildu gadījumi nāca no trim IMO un divām NNV formalizācijām. Sākuma koordinātas sakrita visos 19 derīgo formalizāciju pāros. Neviens režīms nedeva pierakstu. Parastā 60 sekunžu atkārtošana reproducēja visu 21 agrāko formalizāciju iznākuma veidu. Dalītajā režīmā vēl divas NNV meklēšanas beidzās noteiktajā budžetā. Laika sadalījums šajā izlasē uzlaboja piekļuvi palīgkonstrukciju meklēšanai, un pārbaudīto pierādījumu kārtojums palika bez pārklājuma.
+\fi
+
+\subsection{Skenera pārklājums ārējā datu kopā}
+Skeneri vērtējām JGEXDiv v1 ar 140 formalizācijām 137 uzdevumiem. Palīgkonstrukcijas izņēmām, ja tās ierakstā bija nodalītas no sākuma figūras. Skenera viena mērķa pārbaudītājs pieņēma 83 formalizācijas 81 uzdevumam, ieskaitot 79 no 128 formalizācijām, kuras etalona autori atzīmējuši kā izpildāmas. Pārbaudītājam ir šaurāka ievades saskarne par Newclid projekta izpildāmības pārbaudi. \cite{jgexdiv}
+
+Katrai pieņemtajai ievadei atļāva 15 sekundes meklēšanai, 15 sekundes ielādei, 25 sekundes procesa CPU laika un 1024 MiB procesa koka atmiņai. Viena metode izmantoja dotos punktus. Otra sākotnējai dedukcijai piešķīra piecas sekundes un atļāva līdz četriem viena punkta kandidātiem ar trīs sekundēm katram. Dedukcija deva 35 pierakstus un viena punkta metode -- 33. Abas metodes apstiprināja tos pašus divus pierādījumus no dotajiem punktiem. Abos mēģinājumos bija vienādas sākuma koordinātas 60 formalizācijām. Pārējās 23 vismaz vienā režīmā nebija saglabātas sākuma figūras. Starpība starp iegūto un pārbaudīto pierakstu pārklājumu ierobežo grūtības salīdzinājumam izmantojamos ceļus.
+
+Pirmajā pārbaudītāja labojumā atveidoja visus 35 dedukcijas pierakstus un apstiprināja septiņus. Pievienoja pārbaudes algebriskām identitātēm bez premisām, pieskarei un punktiem starp galapunktiem. Nākamajā mēģinājumā ar ātrāku likumu piemeklēšanu dedukcija deva 37 pierakstus, bet viena punkta meklēšana -- 39, ar vienādām sākuma koordinātām visos 83 pāros. Ar šo pārbaudītāju katrā režīmā apstiprināja septiņus pierakstus no dotajiem punktiem.
+
+Vēlāk pārbaudītājs aptvēra arī tieši pierakstītus taisņu krustpunktus, paralēlās pārneses un apvilktās riņķa līnijas centrus. Atkārtoti pārbaudot visus 37 dedukcijas pierakstus ar to pašu tekstu un sākuma koordinātām, apstiprināto pierakstu skaits pieauga no septiņiem līdz 19. Pilnā atkārtojumā abi režīmi apstiprināja tās pašas 19 formalizācijas. Papildu pārbaudes galvenokārt aptvēra sākuma konstrukcijā ietvertas sakarības. Atsevišķā Latvijas izstrādes arhīvā precīzas orientācijas un trijstūru kongruences pārbaudes apstiprināja abus mērķus vēl vienā olimpiādes uzdevumā. Izmaiņas un pierādījumu kontrolsummas ir \path{results/difficulty/dec17-evening/}.
+
+Tieša koordinātu pārbaude apstiprināja 30 no 83 pieņemtajiem JGEXDiv mērķiem, to skaitā septiņus bez dedukcijas pieraksta. Veiksmīga koordinātu pamatojuma mediānais sienas pulksteņa laiks bija 0,60 sekundes uz viena loģiskā procesora. Koordinātu pamatojumi un pārbaudīti dedukcijas pieraksti sniedz atšķirīgus izskaidrojumus tiem pašiem formalizētajiem mērķiem.
+
+19. decembra pārbaudītājs no jauna pārbaudīja tos pašus 37 arhivētos dedukcijas pierakstus, saglabājot tekstu un sākuma figūras. Tas apstiprināja 27. Četriem no astoņiem jaunajiem gadījumiem pārbaudīja vismaz vienu dedukcijas soli, un pārējos četros mērķa sakarību pamatoja tieši no konstrukcijas. Pilnā atkārtojumā abi režīmi apstiprināja tās pašas 27 no 83 pieņemtajām formalizācijām. Katrā izmantoti dotie punkti. Neviens no 25 aplamo mērķu kontroles gadījumiem ar zināmu skaitlisku pretpiemēru netika apstiprināts. Nākamajā fiksēto pierakstu pārbaudē apstiprināja vēl divus taisna leņķa pierādījumus pēc paralēlu virzienu neatkarīgas izslēgšanas. No 29 apstiprinātajiem pierakstiem 11 satur pārbaudītus dedukcijas soļus un 18 pamato mērķi tieši no konstrukcijas.
+
+Citā 30 sintētisku figūru salīdzinājumā papildu trīs sekundes ciklisku atkarību novēršanai ļāva iegūt vienu neatkarīgi pārbaudītu četru soļu pierādījumu. Mērķētā atkārtojumā ieguva to pašu pierādījumu. Konstrukcijā izmanto divus viduspunktus, paralēlas taisnes un perpendikulāru virzienu. Arī īsam matemātiskam risinājumam pieraksta iegūšana var neizdoties.
+
+Sākuma figūras pārbaudē aplūkojām vienādus orientētus leņķus, kas nosaka bisektrisi, nenorādot iekšējo vai ārējo zaru. Abi virzieni apmierina taisņu leņķu vienādību pēc moduļa $\pi$. Uzskaitot līdz divām šādām izvēlēm, 135 iepriekš noraidītas GenesisGeo rindas varēja pierakstīt ar konkrētu konstrukcijas zaru. Tās aptvēra 87 atšķirīgas sākuma figūras. Katram zaram izmantojām 16 sēklas un pirms mērķa skaitliski pārbaudījām sākotnējos bisektrises predikātus. 36 figūrās divi zari deva atšķirīgu mērķa skaitliskās pārbaudes iznākumu pie vienādām brīvo punktu koordinātām. Piecām figūrām mērķis izpildījās tikai zarā ar ārējo bisektrisi. Šīs zīmējumu pārbaudes pamato vajadzību fiksēt izvietojuma pieņēmumus pirms pierādīšanas no pārtulkotas sākuma figūras.
+
+\subsection{Iepriekš plānots Latvijas un USAMO uzdevumu salīdzinājums}
+Pieņemšanas lēmumus fiksējām pirms dedukcijas. Pārskatot avotus, iekļāvām 16 no 20 Latvijas grupām un astoņas no desmit USAMO grupām, kopā 26 formālus mērķus. Sākotnējos saucējos atstājām arī sešas izslēgtās grupas. Katru mērķi divreiz mēģināja pierādīt no vienas un tās pašas avotam atbilstošas nulles sēklas figūras. Izmantoja pilno konfigurēto likumu kopu, abus algebras veidus un 15 sekundes meklēšanai. Otrajā režīmā atļāva pievienot ne vairāk kā vienu punktu. Četrās grupu un režīmu kombinācijās vietējā gaidīšanas laika 95. procentile bija no 16,24 līdz 16,64 sekundēm.
+
+Abas metodes atgrieza pierakstus tiem pašiem četriem Latvijas mērķiem, bet nevienam USAMO mērķim. Fiksētais pārbaudītājs abās grupās apstiprināja nulle pilnu pierādījumu. Katrā režīmā vēl sešus Latvijas mērķus sasniedza bez pieraksta. Latvijā tikai dedukcijas režīmā resursu robežu sasniedza četri mērķi un viena punkta režīmā -- astoņi. USAMO attiecīgie skaitļi bija septiņi un astoņi. Pārbaudīto pierādījumu pieaugums bija nulle. Iepriekš noteiktā robeža bija divas Latvijas grupas un viena USAMO grupa.
+
+Palielinot meklēšanas robežu līdz 60 sekundēm, abas metodes ieguva vēl vienu Latvijas pierakstu. Pārbaudīto pierādījumu pārklājums ar sākotnējo pārbaudītāju palika nulle. Pievienojot pārbaudes punktu piederībai vienai riņķa līnijai un otrajam krustpunktam, apstiprināja divus no četriem sākotnējiem Latvijas pierakstiem. Abos izmantoja dotos punktus. Vēlākā 15 sekunžu atkārtojumā ar pārskatīto pārbaudītāju abos režīmos apstiprināja tās pašas trīs Latvijas grupas un nevienu USAMO grupu. Atsevišķā pieraksta iegūšanas pārbaudē atguva divus apstiprinātus mērķus, kas kopā atrisina vienu novada uzdevumu. Rezultāti ir \path{results/scanner-evaluation/dec17-reviewed/}.
+
+Meklēšanas profilā konstatēja atkārtotu darbu, dalot vienādus garumus ar kopīgu nogriezni saucējā. Pēc katra saucēja uzskaitīšanas vienreiz atsevišķā tikai dedukcijas salīdzinājumā uz tiem pašiem 26 mērķiem resursu robežas sasniegšanas gadījumu skaits samazinājās no 15 līdz sešiem, un neatkarīgi pārbaudīto pierādījumu skaits pieauga no nulles līdz trim. Abi režīmi izmantoja vienu pārskatīto pārbaudītāju un to pašu loģisko procesoru. Procesa laika attiecību mediāna pāros bija 0,87. Eksperiments mērīja likumu piemeklēšanas izmaiņu ietekmi atlasītajā uzdevumu grupā.
+
+Atļaujot līdz trim sekundēm pieraksta atgūšanai meklēšanas limita ietvaros, atsevišķā saskaņotā salīdzinājumā ieguva četrus papildu pierakstus. Divi neatkarīgi apstiprināja abus mērķus vēl vienam Latvijas uzdevumam. Ar četrām papildu zīmējumu sēklām katrā sēklā neatkarīgi apstiprināja tās pašas četras Latvijas grupas. USAMO pētījumā katrā sēklā ieguva vienu pierakstu un nevienu pārbaudītu pierādījumu. Divos no 104 mēģinājumiem nevarēja atrast avotam atbilstošu zīmējumu. Atsevišķā skaitliskā sākumpārbaudē ar 96 sēklām zīmēšanas mēģinājumu robežu palielināja no 32 līdz 128. Derīgo zīmējumu skaits pieauga no 2467 no 2496 līdz visiem 2496. Tur, kur sākotnējais limits bija pietiekams, pirmās pieņemtās figūras sakrita.
+
+Grupētajā validācijā 83 JGEXDiv formalizācijās ievades garums prognozēja resursu limita sasniegšanu ar AUC 0,967. Pārnesot modeli uz 26 pārskatītajiem mērķiem ar to pašu dedukcijas budžetu, AUC bija 0,783. Figūras struktūras modelis prognozēja pārbaudīta pierādījuma pieejamību ar AUC 0,979 JGEXDiv kopā un 0,580 pārnesē. Pārskatītajā izlasē bija tikai trīs neatkarīgi pārbaudīti dedukcijas mērķi. Pārbaudes iznākuma prognozēšanas kvalitāte bija atkarīga no formalizāciju avota.
+
+\section{Diskusija}
+\subsection{Ko pamato grūtības apzīmējums}
+\textbf{Mācību uzdevumu atlasē} noder pierādījuma profils ar pieraksta statusu un resursu budžetu. Skolotājs var atrast uzdevumu, kura risinājuma ceļš izmanto konkrētu teorēmu, un novērtēt, cik sarežģīti šo ceļu izlasīt. Pēc tam ar neatkarīgu ģeometrisku spriedumu vai pilnu soļu pārbaudi nosaka, kuri piedāvātie risinājumi ir korekti. Neliels tēmu skaits var būt atkarīgs no izvēlētā likumu grupējuma vai veiksmīga formalizācijas varianta.
+
+\textbf{Modeļu novērtēšanā} dalījums pēc etalona punktu skaita parāda kļūdas, ko slēpj kopējais sakritības rādītājs. Kopā dominē viena punkta gadījumi, tāpēc augsts koprādītājs var pastāvēt līdzās vājai vairāku punktu konstrukciju atveidei. Ilgāka apmācība galvenokārt uzlaboja jau agrāk atveidotu etalonu sakritību. Turpināšana no zināmas sākuma klauzulas var palīdzēt etalonos bez iepriekšējām sakritībām, bet nākamais kandidāts mēdz izspiest pareizu viena punkta atbildi. Skenerim nākamais mērījums ir tas, vai pārtulkotā konstrukcija palīdz secināt sākotnējo mērķi un pārbaudīt iegūto pierādījumu.
+
+\textbf{Grūtības prognozēšanā cilvēkam} uzdevuma vieta ir spēcīgs bāzes rādītājs, jo sacensības un mājasdarbus bieži kārto apzināti. Formālais dziļums daļēji atveido šo secību arī bez risinātāja palaišanas, bet rādītāja kvalitāte dažādām grupām atšķiras. Pie risinātāja iznākuma jānorāda budžets un trūkstošo iznākumu veids. Drošā pētījumā kārtošanas likumu fiksē pirms iepazīšanās ar punktiem, iekļauj jaunas grupas ar pietiekamu pārklājumu un ziņo gan par sakārtoto pāru daļu, gan par secību sakritību šajā daļā.
+
+\subsection{Ierobežojumi un nākamā validācija}
+Latvijas 64 ierakstu arhīvs ir izstrādes izlase. Iepriekš plānotajām Latvijas un USAMO grupām bija fiksēti iekļaušanas lēmumi un atsevišķs pārbaudītu pierādījumu iznākums. Ārējā JGEXDiv pārbaudē ir vairāki sacensību uzdevumi, kas pārklājas ar agrākām ģeometrijas etalonkopām, un dalībnieku punktu tajā nav. Vēsturiskajā un vēlākajā risinātāja mērījumā lietotas atšķirīgas koda versijas. Katra pāra budžetu salīdzinājumā abi režīmi izmanto vienu realizāciju.
+
+Genevaux un Frieder norāda atšķirības starp ģeometrijas dziņiem izpildāmajiem JGEX predikātiem un konstrukcijām. Viņu saderības pētījums pamato mērķvalodas un uzstādītās risinātāja versijas atsevišķu reģistrēšanu. Šajā pētījumā viena mērķa ievades pieņemšana, veiksmīga figūras konstruēšana un neatkarīga pārbaude ir atsevišķi iznākumi. \cite{jgexdiv}
+
+Oficiālie punkti raksturo konkrētu dalībnieku grupu konkrētos vērtēšanas apstākļos. Izlases ir pārāk mazas vispārīgai cilvēka grūtības skalai, un pieejamie pierādījumu ceļi ir atkarīgi no formalizācijas. Iepriekš plānotai pārbaudei novērojuma vienību fiksē pēc oficiālā uzdevuma un dalībnieku grupas, dažādus pierakstus saglabā kā viena uzdevuma atkārtojumus un izmanto uzdevuma vietu kā bāzes rādītāju. Kārtojumu pēc Pareto dominances nosaka, ja abiem uzdevumiem ir neatkarīgi pārbaudīti ceļi un pamatotajās formalizācijās virziens ir vienāds. Ziņo par atturēšanos, apvērstiem pāriem un absolūtajām punktu starpībām.
+
+Sintētiskās figūras sagrupētas pēc konkrētas normalizācijas atslēgas. Matemātisks izomorfisms aptver plašāku gadījumu loku. Precīza teksta sakritība dod punktu par vienu izvēlētu etalonu. Atkārtotas figūru atlases intervāli aprēķināti pie konkrētajiem apmācītajiem kontrolpunktiem, kopā atlasot vienas sākuma figūras rindas. Secinājumam par arhitektūru nepieciešamas citas saskaņotas sēklas un pierādījumu līmeņa novērtējums jaunās ģeometrijas figūrās. Lielākā stabilā atšķirība modeļu iznākumos ir kritums no viena punkta līdz vairāku punktu etaloniem. Kontrolpunktu apvienošana var uzlabot precīzo etalonu atveidi četrās pozīcijās, vienlaikus samazinot dažādu lietojamu viena punkta piedāvājumu skaitu. Joprojām vajadzīgs novērtējums pierādījumu līmenī jaunā formalizētu uzdevumu kopā.
+
+\Needspace{6\baselineskip}
+\section{Secinājumi}
+Skeneris atrod alternatīvus pierādījuma ceļus un ļauj tos salīdzināt pēc teorēmu tēmām, algebras, palīgpunktiem un spriedumu dziļuma. Vēsturiskajā viena kodola pārbaudē riņķa līniju likumu kopas dedukcija deva divus papildu vienas tēmas pierakstus 32 atlasītajos arhīva ierakstos. Šo pierakstu interpretācijai vajadzīga neatkarīga pārbaude.
+
+Atkārtoto nesakritību īpatsvars pieauga līdz ar etalona punktu skaitu un abās ievades garuma grupās saglabājās lielāks vairāku punktu etaloniem. Septiņās saskaņotās sēklās pāreja no Small uz Medium uzlaboja vairāku punktu sakritību vairāk nekā tālākā pāreja uz Large. Kopējā SwiGLU salīdzinājuma figūru intervāli ietvēra nulli. Kontrolpunktu apvienošana, viena apmācības etalona sameklēšana un turpināšana no piedāvātas sākuma klauzulas katra palielināja precīzo sakritību četrās pozīcijās. Atlasīta turpināšana uzlaboja sakritību arī figūrās, kuras neatveidoja neviens atsauces kontrolpunkts. Pāru risinātāja pārbaudēs parastie un pa daļām veidotie kandidāti deva vienādu pārbaudīto pierādījumu pārklājumu.
+
+Grūtībai cilvēkam nepieciešami konkrētas grupas punktu dati. Sākuma figūras dziļums noderēja kā aprakstoša pazīme divos Latvijas mājasdarbos un sadalīja IMO pārus vienādi starp pareizu un apvērstu secību. Uzdevumu vietas likums atbilda arī visiem sešiem vienas dienas punktu salīdzinājumiem 2026. gada IMO. Risinātāja pārklājums joprojām ir nepietiekams vērtēto ģeometrijas pāru sakārtošanai. Pamatotā salīdzinājumā uzrāda pārbaudītu pierādījumu pieejamību, atturas neskaidros pāros un paskaidro, ko iespējams nošķirt pie dotā budžeta.
+
+\section*{Atkārtojamība un autora pārskatīšana}
+\repo{} ir Latvijas skolas darbs, skeneris, atsauces uz publiskajiem avotiem, datu dalījuma audits un eksperimentu pieraksti. Publicētie kopsavilkumi un avotu kontrolsummas ir mapēs \path{results/difficulty/dec14/}, \path{results/difficulty/dec15/}, \path{results/difficulty/dec17/} un \path{results/difficulty/dec19/}. Windows salīdzinājumos eksportētās prognožu datnes pārbauda pret testa protokoliem. Privātajā Kaggle atkārtojumā tikai uz CPU izmantoja mitināto sēklas 11 arhīvu un atveidoja vietējos kandidātu budžeta skaitļus un arhīva kontrolsummu. Sākotnējais T4 pāris un sēklas 11 atkārtojums izmantoja vienu \href{https://github.com/Sweeeeeeeee/zpd/tree/6f82b23fae1a281974e446d8d562371438b252c9}{fiksētu apmācības koda versiju}. Sākotnējās prognozes un pilnie kontrolpunktu dati ir privātajos eksperimentu arhīvos. Pierādījumu datu pierakstos ir saites uz dalībnieku publiskajām punktu tabulām.
+
+Claude Code un OpenAI Codex palīdzēja atsevišķās sākotnējā projekta un analīzes daļās. \href{https://openai.com/codex/}{OpenAI Codex} (GPT-6, 2026. gada 17.--20. decembrī) sagatavoja un rediģēja angļu manuskripta fragmentus, rakstīja analīzes kodu, veica papildu mērījumus un sagatavoja diagrammas. Codex sagatavoja arī šo manuskripta tulkojumu latviešu valodā. Interpretācijas un secinājumi jāpārskata autoram pirms iesniegšanas.
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{1pt}
+\bibitem{trinh2024} Trinh, T. H., Wu, Y., Le, Q. V., He, H., and Luong, T. (2024). Solving olympiad geometry without human demonstrations. \textit{Nature}, 625, 476--482. \url{https://doi.org/10.1038/s41586-023-06747-5}
+\bibitem{chervonyi2025} Chervonyi, Y., Trinh, T. H., Olšák, M., et al. (2025). Gold-medalist performance in solving olympiad geometry with AlphaGeometry2. \textit{Journal of Machine Learning Research}, 26(241), 1--39. \url{https://jmlr.org/papers/v26/25-1654.html}
+\bibitem{tonggeometry} Zhang, S., Song, H., Li, Z., et al. (2026). Proposing and solving olympiad geometry with guided tree search. \textit{Nature Machine Intelligence}, 8, 84--95. \url{https://doi.org/10.1038/s42256-025-01164-x}
+\bibitem{newclid} Sicca, V., Xia, T., Fédérico, M., Gorinski, P. J., Frieder, S., and Jui, S. (2024). Newclid: A user-friendly replacement for AlphaGeometry. \textit{arXiv:2411.11938}. \url{https://arxiv.org/abs/2411.11938}
+\bibitem{chou2000} Chou, S.-C., Gao, X.-S., and Zhang, J.-Z. (2000). A deductive database approach to automated geometry theorem proving and discovering. \textit{Journal of Automated Reasoning}, 25, 219--246. \url{https://doi.org/10.1023/A:1006171315513}
+\bibitem{genesisgeo} Zhu, M., Wang, Z., Ji, S., et al. (2025). GenesisGeo: Technical report, version 1. \textit{arXiv:2509.21896v1}. \url{https://arxiv.org/abs/2509.21896v1}
+\bibitem{jgexdiv} Genevaux, A., and Frieder, S. (2026). Position: Mathematical DSL benchmarks need executable interface contracts. \textit{Proceedings of Machine Learning Research}, 306, 170262--170282. \url{https://proceedings.mlr.press/v306/genevaux26a.html}
+\bibitem{setcover} Cornell University. \textit{Set covering problem}. Computational Optimization Open Textbook. \url{https://optimization.cbe.cornell.edu/index.php?title=Set_covering_problem}
+\bibitem{pareto} Rostami, S., Neri, F., and Gyaurski, D. (2020). On algorithmic descriptions and software implementations for multi-objective optimisation: A comparative study. \textit{SN Computer Science}, 1, 247. \url{https://doi.org/10.1007/s42979-020-00265-1}
+\bibitem{adamw} Loshchilov, I., and Hutter, F. (2019). Decoupled weight decay regularization. \textit{International Conference on Learning Representations}. \url{https://arxiv.org/abs/1711.05101}
+\bibitem{shazeer} Shazeer, N. (2020). GLU variants improve Transformer. \textit{arXiv:2002.05202}. \url{https://arxiv.org/abs/2002.05202}
+\bibitem{kaggle} Kaggle. \textit{Getting started on Kaggle}, notebook versions and hardware accelerators. \url{https://www.kaggle.com/docs/notebooks}
+\bibitem{imo} International Mathematical Olympiad. \href{https://www.imo-official.org/results/}{\textit{Official individual results}}.
+\bibitem{imo2026individual} International Mathematical Olympiad. \href{https://www.imo-official.org/results/individual/year/2026/}{\textit{67th IMO 2026, individual results}}.
+\bibitem{imo2026team} International Mathematical Olympiad. \href{https://www.imo-official.org/results/team/year/2026/}{\textit{67th IMO 2026, team results}}.
+\bibitem{latvianarchive} University of Latvia, A. Liepa Correspondence Mathematics School. \href{https://www.nms.lu.lv/arhivs-un-materjali/uzdevumu-arhivs/}{\textit{Latvian mathematics competition problem archive}}.
+\bibitem{nnv} University of Latvia, A. Liepa Correspondence Mathematics School (2025). \textit{Neklātienes nodarbības vidusskolēniem}, 2024/25, round 5. \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_rezultati.pdf}{Official results PDF}.
+\bibitem{itemanalysis} University of Washington. \href{https://www.washington.edu/assessment/scanning-scoring/scoring/reports/item-analysis/}{\textit{Understanding item analyses}}.
+\end{thebibliography}
+\end{document}

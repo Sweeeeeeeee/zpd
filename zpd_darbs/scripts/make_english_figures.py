@@ -1,9 +1,10 @@
-"""Build the English paper's charts and TeX tables from verified study output."""
+"""Build the research papers' charts and TeX tables from verified study output."""
 
 import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 
 import matplotlib
 
@@ -15,9 +16,11 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 ANALYSIS = ROOT / "results/difficulty/dec14/analysis.json"
 OUTPUT = ROOT / "zpd_darbs/darbs/english-figures"
+LATVIAN_OUTPUT = OUTPUT.with_name("latvian-figures")
 PROPOSAL_BUDGET = ROOT / "results/difficulty/dec15/proposal-budget.json"
 POINT_BINS = ("one", "two", "three_plus")
 MODEL_NAMES = {"small": "Small", "medium": "Medium", "medium-gated": "Medium SwiGLU", "large": "Large"}
+LV_POINT_LABELS = ("1 punkts", "2 punkti", "3+ punkti")
 NAVY, AMBER = "#20597C", "#A64F13"
 GREY = "#4B5664"
 
@@ -40,7 +43,7 @@ def save_table(folder, name, rows):
     (folder / f"{name}.tex").write_text("\n".join(rows) + "\n", encoding="utf-8")
 
 
-def construction_chart(holdout, output):
+def construction_chart(holdout, output, *, latvian=False):
     models = [(key, model) for key, model in holdout["models"].items() if model["profile"] in ("medium", "medium-gated")]
     x = np.arange(len(POINT_BINS))
     fig, axis = plt.subplots(figsize=(6.55, 3.2), layout="constrained")
@@ -55,36 +58,46 @@ def construction_chart(holdout, output):
                       linestyle="-" if model["seed"] == 2 else "--", lw=1.15,
                       color=NAVY if profile == "medium" else AMBER,
                       alpha=1 if model["seed"] == 2 else 0.7,
-                      label=f"{MODEL_NAMES[profile]}, seed {model['seed']}")
-    axis.set_xticks(x, [f"{label}\n(n={holdout['strata'][key]['rows']:,})"
-                        for label, key in zip(("1 point", "2 points", "3+ points"), POINT_BINS, strict=True)])
+                      label=f"{MODEL_NAMES[profile]}, {'sēkla' if latvian else 'seed'} {model['seed']}")
+    labels = LV_POINT_LABELS if latvian else ("1 point", "2 points", "3+ points")
+    sizes = [f"{holdout['strata'][key]['rows']:,}" for key in POINT_BINS]
+    if latvian:
+        sizes = [size.replace(",", " ") for size in sizes]
+    axis.set_xticks(x, [f"{label}\n(n={size})" for label, size in zip(labels, sizes, strict=True)])
     axis.set_ylim(0, 1)
     axis.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
-    axis.set_ylabel("Exact match among four proposals")
-    axis.set_xlabel("Points in the supplied reference construction")
+    axis.set_ylabel("Precīza sakritība četros kandidātos" if latvian else "Exact match among four proposals")
+    axis.set_xlabel("Punkti etalona konstrukcijā" if latvian else "Points in the supplied reference construction")
     axis.grid(axis="y", color="#E3E8EE")
     axis.legend(loc="upper right", fontsize=8, frameon=False, ncol=1)
-    fig.savefig(output, metadata={"Title": "Exact construction matching by reference point count"})
+    title = "Sakritība pēc etalona punktu skaita" if latvian else "Exact construction matching by reference point count"
+    fig.savefig(output, metadata={"Title": title})
     plt.close(fig)
 
 
-def persistent_miss_chart(windows, output):
+def persistent_miss_chart(windows, output, *, latvian=False):
     coverage = windows["coverage_across_checkpoints"]
     counts = [coverage[key]["always_missed"] for key in POINT_BINS]
     sizes = [coverage[key]["rows"] for key in POINT_BINS]
     rates = np.asarray(counts) / sizes
     fig, axis = plt.subplots(figsize=(6.55, 2.45), layout="constrained")
-    labels = ("1 point", "2 points", "3+ points")
+    labels = LV_POINT_LABELS if latvian else ("1 point", "2 points", "3+ points")
     bars = axis.barh(labels, rates, color=NAVY, height=0.56)
-    axis.bar_label(bars, labels=[f"{rate:.1%}  ({count:,}/{size:,})"
-                                for rate, count, size in zip(rates, counts, sizes, strict=True)], padding=6)
+    annotations = [f"{rate:.1%}  ({count:,}/{size:,})"
+                   for rate, count, size in zip(rates, counts, sizes, strict=True)]
+    if latvian:
+        annotations = [label.replace(",", " ").replace(".", ",") for label in annotations]
+    axis.bar_label(bars, labels=annotations, padding=6)
     axis.set_xlim(0, 0.63)
     axis.set_xticks(np.arange(0, 0.61, 0.1))
     axis.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
-    axis.set_xlabel(f"References missed by all {windows['completed_evaluations']} checkpoints")
+    count = windows["completed_evaluations"]
+    axis.set_xlabel(f"Nesakritība visos {count} kontrolpunktos" if latvian
+                    else f"References missed by all {count} checkpoints")
     axis.invert_yaxis()
     axis.grid(axis="x", color="#E3E8EE")
-    fig.savefig(output, metadata={"Title": "Persistent misses by reference point count"})
+    title = "Atkārtotas nesakritības pēc etalona punktu skaita" if latvian else "Persistent misses by reference point count"
+    fig.savefig(output, metadata={"Title": title})
     plt.close(fig)
 
 
@@ -197,7 +210,7 @@ def convex_hexagon_chart(report, output):
     plt.close(fig)
 
 
-def scores_chart(cohorts, output):
+def scores_chart(cohorts, output, *, latvian=False):
     imo = [group for group in cohorts if group["cohort"] == "IMO"]
     nnv = [group for group in cohorts if group["cohort"] == "NNV"]
     fig, axes = plt.subplots(1, 2, figsize=(6.55, 3.05), layout="constrained", sharex=True,
@@ -209,26 +222,32 @@ def scores_chart(cohorts, output):
         for value, item in zip(levels, items, strict=True):
             high = value == max(levels)
             axes[0].scatter(value, i, color=NAVY if high else AMBER, s=22, zorder=2)
-            axes[0].annotate(f"P{item}", (value, i), xytext=(5, 0), textcoords="offset points",
+            axes[0].annotate(f"{'U' if latvian else 'P'}{item}", (value, i), xytext=(5, 0), textcoords="offset points",
                              va="center", fontsize=7, color=GREY)
     axes[0].set_yticks(range(len(imo)), [group["label"].removeprefix("IMO ") for group in imo])
     axes[0].set_ylim(len(imo) - 0.4, -0.55)
-    axes[0].set_title("International Mathematical Olympiad", loc="left", fontsize=9, weight="bold")
+    axes[0].set_title("Starptautiskā matemātikas olimpiāde" if latvian else "International Mathematical Olympiad",
+                      loc="left", fontsize=9, weight="bold")
     for group in nnv:
         marker, color = ("o", NAVY) if group is nnv[0] else ("s", AMBER)
+        label = group["label"].removeprefix("NNV ").capitalize()
+        if latvian:
+            label = label.replace("Homework", "Mājasdarbs")
         axes[1].plot([item["mean"] for item in group["items"]],
                      [item["number"] for item in group["items"]],
-                     marker=marker, markersize=4, color=color, label=group["label"].removeprefix("NNV ").capitalize())
-    axes[1].set_yticks([1, 2, 3, 4], ["Problem 1", "Problem 2", "Problem 3", "Problem 4"])
+                     marker=marker, markersize=4, color=color, label=label)
+    axes[1].set_yticks([1, 2, 3, 4], [f"{i}. uzdevums" if latvian else f"Problem {i}" for i in range(1, 5)])
     axes[1].set_ylim(4.35, 0.65)
-    axes[1].set_title("Latvian NNV homework", loc="left", fontsize=9, weight="bold")
+    axes[1].set_title("Latvijas NNV mājasdarbi" if latvian else "Latvian NNV homework",
+                      loc="left", fontsize=9, weight="bold")
     axes[1].legend(loc="upper left", fontsize=7.6, frameon=False)
     for axis in axes:
         axis.set_xlim(0, 7)
         axis.set_xticks([0, 1, 2, 3, 4, 5, 6, 7])
-        axis.set_xlabel("Mean awarded score out of 7")
+        axis.set_xlabel("Vidējie punkti no 7" if latvian else "Mean awarded score out of 7")
         axis.grid(axis="x", color="#E3E8EE")
-    fig.savefig(output, metadata={"Title": "Within-cohort official geometry scores"})
+    title = "Oficiālie ģeometrijas uzdevumu punkti" if latvian else "Within-cohort official geometry scores"
+    fig.savefig(output, metadata={"Title": title})
     plt.close(fig)
 
 
@@ -399,17 +418,51 @@ def build(analysis, output, proposal_budget=PROPOSAL_BUDGET):
     save_table(output, "numbers", [*(f"\\newcommand{{\\{key}}}{{{value:,}}}" for key, value in macros.items()), *flags])
 
 
+def build_latvian(analysis, output):
+    data = json.loads(analysis.read_text(encoding="utf-8"))
+    batch = analysis.parent.parent / "dec17" / "windows-batch.json"
+    windows = json.loads(batch.read_text(encoding="utf-8"))
+    if windows["split"]["sha256"]["test"] != data["split"]["sha256"]["test"]:
+        raise ValueError("Windows batch and paper analysis use different test splits")
+
+    output.mkdir(parents=True, exist_ok=True)
+    construction_chart(data["holdout"], output / "construction-difficulty.pdf", latvian=True)
+    scores_chart(data["scores"]["cohorts"], output / "human-difficulty.pdf", latvian=True)
+    persistent_miss_chart(windows, output / "windows-persistent-misses.pdf", latvian=True)
+
+    labels = {
+        " & All & ": " & Visi & ",
+        " & 1 point & ": " & 1 punkts & ",
+        " & 2+ points & ": " & 2+ punkti & ",
+        "NNV homework": "NNV mājasdarbs",
+        "Microbatch": "Mikrogrupa",
+        " vs. ": " pret ",
+        "SwiGLU batch": "SwiGLU mikrogrupa",
+    }
+    tables = ("budget", "construction", "human", "matched", "prompt", "proposal-budget", "training-budget", "windows")
+    for name in ("numbers.tex", *(f"{table}-table.tex" for table in tables)):
+        text = (OUTPUT / name).read_text(encoding="utf-8")
+        for original, translation in labels.items():
+            text = text.replace(original, translation)
+        text = re.sub(r"(?<=\d),(?=\d{3}\b)", r"\\,", text)
+        text = re.sub(r"(?<=\d)\.(?=\d)", ",", text)
+        text = re.sub(r"\[(-?\d+,\d+), (-?\d+,\d+)\]", r"[\1; \2]", text)
+        (output / name).write_text(text, encoding="utf-8")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--analysis", type=Path, default=ANALYSIS)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--proposal-budget", type=Path, default=PROPOSAL_BUDGET)
     supplemental = parser.add_mutually_exclusive_group()
     supplemental.add_argument("--scanner-coverage-only", action="store_true", help="draw the external scanner coverage figure")
     supplemental.add_argument("--imo-correlation-only", action="store_true", help="draw the IMO correlation figure")
     supplemental.add_argument("--reference-retrieval-only", action="store_true", help="draw the reference retrieval comparison")
     supplemental.add_argument("--convex-hexagon-only", action="store_true", help="draw the verified convex hexagon example")
+    supplemental.add_argument("--latvian", action="store_true", help="build the Latvian paper's figures and tables")
     options = parser.parse_args()
+    options.output = options.output or (LATVIAN_OUTPUT if options.latvian else OUTPUT)
     if options.scanner_coverage_only:
         base = ROOT / "results/difficulty"
         scanner_coverage_chart(base / "dec17/jgexdiv.json", base / "dec17-evening/jgexdiv-current.json",
@@ -424,5 +477,7 @@ if __name__ == "__main__":
     elif options.convex_hexagon_only:
         source = ROOT / "results/difficulty/dec17-evening/convex-hexagon-demo.json"
         convex_hexagon_chart(json.loads(source.read_text()), options.output / "convex-hexagon-demo.pdf")
+    elif options.latvian:
+        build_latvian(options.analysis, options.output)
     else:
         build(options.analysis, options.output, options.proposal_budget)
