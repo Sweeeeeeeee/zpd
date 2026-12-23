@@ -6,17 +6,31 @@ Katram mērķim atvēlēja 15 sekundes ielādei, 15 sekundes meklēšanai, 25 se
 
 Par pilnu soļu virkni ierakstā skaitīja gadījumus, kuros izdevās nolasīt soļus visiem tā mērķiem. Tēmu skaitu noteica no visu šo virkņu lietotajiem likumiem, meklējot minimālo kataloga tēmu pārklājumu. Hipotēzes mērījumā abas likumu kopas salīdzināja 32 tā paša arhīva uzdevumos, kuru tekstā bija kāds no iepriekš noteiktajiem vārdu celmiem `riņķ`, `hord` vai `pieskar`. Piecos uzdevumos izvedumu līdz vienai tēmai deva abas kopas, divos tikai riņķa līniju kopa, 25 to nedeva neviena. Pārbaudes gaitā visus atbilstoša ieraksta soļus neatkarīgi apstiprināt neizdevās. Izlase ir lietota izstrādē, tāpēc pārējo uzdevumu iznākums vēl jāpārbauda.
 
-[Atlases un mērījuma apraksts](design.json) · [Kopsavilkums un katra ieraksta iznākumi](summary.json)
+[Atlases un mērījuma apraksts](design.json) · [Kopsavilkums un katra ieraksta iznākumi](summary.json) · [Astoņi sākotnējie mērījumu reģistri](lane-runs.tar.gz)
 
-## Atkārtošana
+## Atkārtoti saskaitīt saglabātos mēģinājumus
 
-No repozitorija saknes ar aktivizētu Newclid vidi var atkārtot kādu no mērījuma joslām. Izvēlas brīvu darba mapi jaunajiem rezultātiem. Atkārto arī citām trim ievaddatnēm un abām politikām `deduction` un `one_point`.
+Arhīvā ir četru joslu abu politiku pilnie reģistri ar kontrolsummām, kas sakrīt ar `summary.json`. Kopsavilkumu var atjaunot no repozitorija saknes un salīdzināt baitu līmenī.
+
+```sh
+ZPD_LANES=$(mktemp -d)
+cp results/difficulty/dec09-low-resource/design.json "$ZPD_LANES/"
+tar -xzf results/difficulty/dec09-low-resource/lane-runs.tar.gz -C "$ZPD_LANES"
+git show ce19555a:docs/results/index.html > "$ZPD_LANES/index.html"
+node results/difficulty/dec09-low-resource/summarize.cjs "$ZPD_LANES" "$ZPD_LANES/index.html" > "$ZPD_LANES/summary.json"
+cmp "$ZPD_LANES/summary.json" results/difficulty/dec09-low-resource/summary.json
+```
+
+Kopsavilkuma rīks pēc noklusējuma nolasa pašreizējo `docs/results/index.html`. Otrais arguments ļauj izvēlēties skenera lapu, kuras krājuma kontrolsumma sakrīt ar sākotnējo plānu.
+
+## Atkārtoti veikt meklēšanu
+
+No repozitorija saknes ar aktivizētu Newclid vidi var atkārtot kādu no mērījuma joslām. Izvēlas jaunu izvades mapi. Izmanto visas četras ievaddatnes ([0](lane0.txt), [1](lane1.txt), [2](lane2.txt), [3](lane3.txt)) un abas politikas `deduction` un `one_point`.
 
 ```sh
 export PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python -m bench.scanner_solver results/difficulty/dec09-low-resource/lane0.txt \
   --domain full circles no_similarity --ar all --policy deduction --output lane0-deduction.json
-node results/difficulty/dec09-low-resource/summarize.cjs
 ```
 
-Ar ceļu kā vienīgo argumentu kopsavilkuma rīks var pārbaudīt citu izvades mapi, kurā ir dizaina datne un astoņi mērījumu reģistri. Atkārtojuma iznākumus var ietekmēt datora noslodze un dažādu CPU kodolu ātrums.
+Atkārtotas meklēšanas iznākumus var ietekmēt datora noslodze, CPU kodolu ātrums un pārbaudītāja versija.
