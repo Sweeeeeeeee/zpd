@@ -1,0 +1,20 @@
+# Aizstāvēšanas jautājumi
+
+Izmanto jautājumus kā mēģinājumu. Atbildes veido saviem vārdiem un parādi dokumentu, piemēru vai skaitli, kuru esi pārbaudījis.
+
+| Jautājums | Ko pamato dati |
+| --- | --- |
+| Ko īsti nozīmē viegls risinājums? | Šeit tas ir jau atrasts ceļš ar maz teorēmu grupu, īsu pamatojuma ķēdi vai maz palīgpunktiem. Šie rādītāji var nonākt pretrunā. Skeneris var parādīt vairāk nekā vienu ceļu. |
+| Kas ir izdrukas pārbaude? | Katram pierādījuma solim jābūt pārejai no nosacījumiem vai jau pārbaudītiem soļiem ar konkrētu ģeometrijas likumu. Iegūtā soļu virkne ir pārbaudāms kandidāts. |
+| Kā programmas pierādījums atšķiras no vektoru pierādījuma? | Sešstūra vektoru ceļā kompensē pretējo malu vektorus un izmanto divus atšķirīgus virzienus. Programmas ceļā no paralelitātes iegūst leņķu sakarības, tad lieto trijstūru līdzību un malu attiecības. Tā kā zināms, ka viena atbilstošo malu attiecība ir 1, pārējais seko no līdzības. |
+| Kāpēc izslēdz daļu Latvijas un ASV uzdevumu? | Skaitītājam vajag pārbaudāmu sākuma figūru un mērķi. Ja pieraksts neder, tas paliek sākotnējā grupu saucējā, bet netiek salīdzināts kā korekts risinātāja mēģinājums. |
+| Kāpēc redzams gan 26, gan 24? | 16 Latvijas un astoņi ASV uzdevumu kopumi deva 24 grupas. Divās grupās aplūkoja divus formālus mērķus, tādēļ kopā ir 26. Uzdevumu kopumu apstiprina tikai tad, ja pārbaudīti visi tā mērķi. |
+| Kāpēc modeļa sakritība nepierāda uzdevumu? | Modeļa atbilde definē palīgkonstrukciju. Cita konstrukcija var būt derīga, un atrastā parauga konstrukcija var vēl prasīt ģeometrijas soļus, ko dzinējs šajā budžetā neatrod. |
+| Vai tā ir kļūda, ka palīgpunkti nepalīdzēja? | Šajā iepriekš definētajā pāru eksperimentā abu režīmu pārbaudīto pierādījumu skaits sakrita. Negatīvs iznākums precizē, kādu efektu ar šo izlasi un budžetu izdevās novērot. |
+| Kāpēc JGEXDiv tabulās ir 27/83 un 29/37? | Pirmais rezultāts salīdzina divus pilnus meklēšanas režīmus uz 83 pieņemtajiem pierakstiem. Otrais pārbauda 37 jau iepriekš saglabātas dedukcijas izdrukas ar jaunāku pārbaudītāju. |
+| Ko nozīmē divas atšķirīgas skaitļu grupas 3,3% un 26,2%? | Tas ir etalonu īpatsvars, kuru neatkārtoja neviens no 63 modeļiem, attiecīgi viena punkta un vairāku punktu grupā. Tie nav katra modeļa kļūdu biežumi. |
+| Ko nozīmē 18/18 punktu salīdzinājums? | Uzdevumu vieta atbilda punktu secībai sešos IMO pāros un divpadsmit mājasdarbu pāros. Vairāki pāri izmanto vienus un tos pašus uzdevumus. Secinājums raksturo atlasītās grupas. |
+| Ko varētu pārbaudīt nākamajā pētījumā? | Pirms eksperimenta izvēlēties skolēnu punktu izlasi, fiksēt meklēšanas budžetus un iznākumu mēru. Salīdzināt skenera pārklājumu un kļūdainās secības ar problēmas vietu tajā pašā datu kopā. |
+| Kur ir autora patstāvīgais darbs? | Atbildi ar saviem novērojumiem, atzīmēm un atkārtotu pārbaudi. Nosauc, kā izvēlējies pētījuma jautājumu, kā pārbaudīji pierādījuma piemēru vai pārrēķināji tabulu un kā pieņēmi secinājumu par rezultātu robežām. |
+
+[Pētījuma pierādījumu karte](petijuma-pieradijumu-karte.md) · [Sešstūra pārbaudītie soļi](../../results/difficulty/dec17-evening/convex-hexagon-demo.json) · [Plašāks punktu sliekšņu salīdzinājums](../../results/difficulty/dec23/imo-score-thresholds.md)
