@@ -12,8 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # This distributable contains scanner source only. Historical data, personal
 # title sheets, model weights and training code aren't needed by the hosted API.
 MODULES = {
-    "bench": ("__init__", "store", "scanner_server", "scanner_solver", "scanner_certificate", "scanner_replay"),
-    "bench/latvia": ("__init__", "ar_audit", "exact_coordinates", "finalize", "paired_ar", "proof_catalog",
+    "bench": ("__init__", "store", "scanner_server", "scanner_solver", "scanner_certificate",
+              "scanner_replay", "scanner_auxiliary"),
+    "bench/latvia": ("__init__", "ar_audit", "construction", "exact_coordinates", "finalize", "paired_ar", "proof_catalog",
                      "retry_merges", "scan", "scan_plan", "scanner_records", "translation_status"),
     "ddar": ("__init__", "engine", "runner", "incidence", "rule_config", "domains"),
     "pipeline": ("__init__", "search", "solve", "tools"),

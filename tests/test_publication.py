@@ -143,3 +143,22 @@ def test_site_exports_the_same_review_materials_as_local_scanner(tmp_path):
         assert (tmp_path / "site" / route.removeprefix("/")).read_bytes() == artifact.read_bytes()
     for route, local in re.findall(r'href="(/[^"]+\.pdf)" data-local="([^"]+)"', PAGE.read_text()):
         assert (PAGE.parent / local).resolve() == PDF_ROUTES[route]
+
+
+def test_packaged_scanner_imports_its_local_dependencies(tmp_path):
+    import os
+    import subprocess
+    import sys
+    import tarfile
+
+    from bench.export_site import pack_solver
+
+    packed = tmp_path / "source.tar.gz"
+    pack_solver(packed)
+    source = tmp_path / "source"
+    source.mkdir()
+    with tarfile.open(packed) as archive:
+        archive.extractall(source, filter="data")
+    command = "from bench.scanner_server import prepare_worker; assert prepare_worker()"
+    subprocess.run([sys.executable, "-c", command], check=True, cwd=source,
+                   env={**os.environ, "PYTHONPATH": ""}, timeout=30)
