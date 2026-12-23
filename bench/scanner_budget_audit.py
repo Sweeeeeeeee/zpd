@@ -8,6 +8,8 @@ from pathlib import Path
 
 from bench.scanner_comparison import POLICIES, compare, proof_checked
 from bench.scanner_placements import figure_points
+from bench.scanner_replay import replay
+from ddar.domains import domain_config
 
 
 def read_conditions(report, groups):
@@ -83,6 +85,31 @@ def compare_budgets(short, long, groups):
     }
 
 
+def check_recovered_transcript(result, rules):
+    certificate = result["goal_certificate"]
+    options = {name: certificate.get(name, ()) for name in ("noncollinear", "orientations", "distinct")}
+    problem, proof = result["input"], result["proof"]
+    checked = replay(problem, proof, rules, ratio_algebra=True, angle_algebra=True, **options)
+    if checked != result["transcript_check"]:
+        raise ValueError(f"{result['goal']}: the recovered proof could not be reproduced.")
+    used = {step["rule"] for step in checked["steps"]}
+    theorem = next((rule for rule in rules if rule in used), None)
+    reference = " : Proved " + checked["goal_reference"]
+    if proof.count(reference) != 1 or "[999999]" in proof:
+        raise ValueError("The goal reference cannot be modified unambiguously.")
+    controls = {"invalid_goal_reference": replay(problem, proof.replace(reference, " : Proved [999999]"), rules,
+                                                 ratio_algebra=True, angle_algebra=True, **options)}
+    if theorem is not None:
+        controls["missing_theorem"] = replay(problem, proof, [rule for rule in rules if rule != theorem],
+                                             ratio_algebra=True, angle_algebra=True, **options)
+    if "AR:angle" in used:
+        controls["angle_algebra_disabled"] = replay(problem, proof, rules, ratio_algebra=True, angle_algebra=False, **options)
+    if any(check["status"] != "unchecked" for check in controls.values()):
+        raise ValueError(f"{result['goal']}: a modified proof passed replay.")
+    return {"proof_sha256": sha256(proof.encode()).hexdigest(), "steps": len(checked["steps"]),
+            "withheld_theorem": theorem, "rejected_controls": list(controls)}
+
+
 def compare_recovery(raw, allowance_raw, primary, groups):
     recovery, allowance = json.loads(raw), json.loads(allowance_raw)
     if (recovery["source_sha256"] != allowance["source_sha256"]
@@ -100,6 +127,8 @@ def compare_recovery(raw, allowance_raw, primary, groups):
             raise ValueError(f"{row['id']}: the recovery allowance changed more than the recovery setting.")
 
     trials = {}
+    controls = {}
+    rules = domain_config("full", "all")["enabled_rules"]
     for cohort, baseline in primary.items():
         baseline = {row["id"]: row["result"] for row in json.loads(baseline)["results"] if row["policy"] == "deduction"}
         cases = {case["id"]: case for case in recovery["cases"] if case["cohort"] == cohort}
@@ -125,11 +154,14 @@ def compare_recovery(raw, allowance_raw, primary, groups):
             "lost_goals": sorted(stored - checked),
             "recovered_transcripts": sum(row["recovery"]["traceback_recovered"] for row in cases.values()),
         }
+        for ident in sorted(checked - stored):
+            controls[ident] = check_recovered_transcript(cases[ident]["recovery"], rules)
     return {
         "reports_sha256": {"allowance": sha256(allowance_raw).hexdigest(), "holdout": sha256(raw).hexdigest()},
         "search_seconds": 15,
         "recovery_seconds": 3,
         "deduction": trials,
+        "replay_controls": controls,
         "allowance_diagnostic": {
             "goals": len(allowance["cases"]),
             "verified_goals": {seconds: sorted(case["id"] for case in allowance["cases"]

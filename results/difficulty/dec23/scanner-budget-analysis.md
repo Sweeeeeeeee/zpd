@@ -15,6 +15,8 @@ Two Latvian one-point attempts moved from a resource limit to exhausting the con
 
 A separate deduction study used the existing opt-in recovery method, allowing up to three seconds for it within the original 15-second search budget. It kept the same 26 inputs and drawings. It verified all three Latvian groups from the standard run, plus both goals in one additional group and a single goal in another. The Latvian result rose from three to five groups and the USAMO result remained zero. Four Latvian goals yielded recovered transcripts and three passed independent replay. This checks targeted extraction on a previously reviewed cohort. [Earlier traceback comparison](../../scanner-evaluation/dec17-reviewed/exploratory-recovery-summary.json)
 
+The audit replayed all three newly verified transcripts. They contained three, three and six checked deductions. For each transcript, the verifier rejected a wrong goal reference, removal of a required theorem, and disabling the angle algebra used in its steps.
+
 In the four-goal diagnostic with recorded circular dependencies under all standard policies and budgets, three seconds and six seconds of recovery verified the same three goals. The full recovery study reused those four three-second measurements. Across the two diagnostics there were 30 distinct recovery attempts.
 
 ## What stays comparable
