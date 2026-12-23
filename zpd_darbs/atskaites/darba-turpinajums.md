@@ -1,0 +1,24 @@
+# Darba turpinājums
+
+## Darba mape
+
+Jaunā redakcija atrodas Git darba kokā `zpd-finalization` uz atzara `zpd/finalization`. Tā sākta no jau publicētās divvalodu pētījuma redakcijas `ee47f7a5`. Sākotnējā `zpd` darba kokā ir lietotāja un agrākas izstrādes lokālie labojumi, arī faili ārpus Git. Atšķirīgie koki ļauj salīdzināt un pārņemt katru būtisko izmaiņu bez dzēšanas.
+
+Atver [materiālu rādītāju](../README.md), lai vienuviet saņemtu vienu ZPD divās valodās, PPTX ar piezīmēm, PDF slaidus, A0 plakātus, lasāmvielu un pārskatus. Privāto iesnieguma PDF ar tituldatiem pārbauda no `preliminary/submission-build/submission.pdf`. Tas ir izslēgts no Git.
+
+## 23 stundu darba dalījums
+
+| Posms | Galvenais rezultāts |
+| --- | --- |
+| 1. sesija, 7 h | Apstiprināt kopīgo jautājumu un rezultātu avotus. Izveidot un pārbaudīt divvalodu pamatmateriālus, arhīva rādītāju un pārskatus. Pārbaudīt publicēšanas ceļus un izmērīt lietderīgus Windows turpinājumus. |
+| 2. sesija, 6 h | Pārbaudīt svaigos eksperimentus, saskaņot darba formulējumus ar rezultātiem, pabeigt svarīgāko skenera gadījumu pārbaudes un noformēt iepriekš mērītos ierobežojumus. |
+| 3. sesija, 6 h | Sakārtot glabātavas un atvērtos lokālos labojumus, pārnest pārbaudīto materiālu saites uz vienotu darba koku un sagatavot reproducējamu publisko pakotni. |
+| 4. sesija, 4 h | Salīdzināt ar vadlīnijām no titullapas līdz pielikumiem, pārliecināties par abu valodu sakritību, salikt gala artefaktus un pārbaudīt GitHub redakciju un publiskās saites. |
+
+Aizstāvēšanas failu pārbaudes veic ar `make check-school-papers check-defense` mapē `zpd_darbs`. Zinātniskos apgalvojumus sasaista ar [pierādījumu karti](petijuma-pieradijumu-karte.md). [Autora un recenzenta atlikušās pārbaudes](nodosanas-parbaude.md)
+
+## Rezultāti un darbu rinda
+
+Windows mērījumu jaunie pāri ir [23. decembra audita mapē](../../results/difficulty/dec23/). SS2 rindā o8 pārbauda 8 000 soļu starprecepti ap astoņām jau pabeigtām bāzēm. o3 pārbauda 6 000 un 10 000 soļus ap četrām pabeigtām 8 000 soļu bāzēm. Izpildītos darbus ieskaita tikai pēc sesiju, konfigurāciju, sadalījuma un prognožu kontrolsummu pārbaudes. Šim posmam Kaggle uzdevumi nav paredzēti.
+
+Pārvietojot darba sesiju artefaktus, vispirms noskaidro, kuri faili ir vienīgā svaru, sertifikātu vai pārbaudes izdruku kopija. Saglabā arhīvu un atjaunošanas ceļu. Pirms tīrīšanas pārbauda, kuri darba koki vajadzīgi vēsturisko mērījumu atkārtošanai. Privātus tituldatus un jebkādas piekļuves atslēgas ārpus darba kopijas nepievieno.
