@@ -69,7 +69,7 @@ $scanner_css
 $collection_css
 </style>
 </head><body id="top"><a class="skip" href="#main">Pāriet uz skeneri</a>
-<header class="topbar"><div class="bar-inner"><a class="wordmark" href="#main"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><path d="M3 11V4h7m12 0h7v7m0 11v7h-7m-12 0H3v-7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 23 8-15 8 15Zm0 0 12-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><strong>ZPD</strong><span>Olimpiāžu ģeometrija</span></a><nav aria-label="Galvenā izvēlne"><a href="#atlase">Krājuma skeneris</a><a href="#merijumi">Mērījumi</a><a href="prezentacija/index.html">Prezentācija</a><a href="https://zpd.aniwe.me/paper.pdf" data-local="../../zpd_darbs/darbs/zpd.pdf">ZPD (PDF)</a></nav></div></header>
+<header class="topbar"><div class="bar-inner"><a class="wordmark" href="#main"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><path d="M3 11V4h7m12 0h7v7m0 11v7h-7m-12 0H3v-7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 23 8-15 8 15Zm0 0 12-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><strong>ZPD</strong><span>Olimpiāžu ģeometrija</span></a><nav aria-label="Galvenā izvēlne"><a href="#atlase">Krājuma skeneris</a><a href="#merijumi">Mērījumi</a><a href="prezentacija/index.html">Prezentācija</a><a href="https://zpd.aniwe.me/paper.pdf" data-local="../../zpd_darbs/darbs/zpd-review.pdf">ZPD (PDF)</a></nav></div></header>
 <main id="main">$collection_html
 <details class="wrap workbench-shell" id="single-workbench"><summary>Atvērt viena uzdevuma darbnīcu</summary>
 <section class="instrument" id="scanner" lang="lv"><div class="tool-title"><div><h2>Viena uzdevuma darbnīca</h2><p>Pārbaudi savu konstrukciju vai secīgi apskati arhīva risinājuma soļus un zīmējumu.</p></div></div>
@@ -151,9 +151,10 @@ $policy_chart
 <details class="cases" id="alternate-proofs"><summary id="rule-removal">Kā mainījās pierādījumi, ierobežojot trijstūru līdzības likumus</summary>$alternate_cards</details>
 </section>
 <section id="sources" class="sources-wrap wrap"><h2>Pētījuma materiāli</h2><div class="sources">
-<a href="/paper.pdf" data-local="../../zpd_darbs/darbs/zpd.pdf">Rakstiskais darbs</a>
-<a href="/plakats.pdf" data-local="../../zpd_darbs/plakats/plakats.pdf">A0 plakāts</a>
-<a href="/slaidi.pdf" data-local="../../zpd_darbs/prezentacija/prezentacija.pdf">Prezentācija PDF</a>
+<a href="/paper.pdf" data-local="../../zpd_darbs/darbs/zpd-review.pdf">Rakstiskais darbs</a>
+<a href="/paper-en.pdf" data-local="../../zpd_darbs/darbs/zpd-school-en.pdf" lang="en">Research paper in English</a>
+<a href="/plakats.pdf" data-local="../../zpd_darbs/plakats/zpd-plakats-lv.pdf">A0 plakāts</a>
+<a href="/slaidi.pdf" data-local="../../zpd_darbs/prezentacija/zpd-aizstavesana-lv.pdf">Prezentācija PDF</a>
 <a href="/paper.pdf#page=9" data-local="../rezultati.md">Pētījuma rezultātu pārskats</a>
 <a id="circle-point-replays" href="https://github.com/Sweeeeeeeee/zpd/blob/main/results/latvia-domains/circle-replays.json" data-local="../../results/latvia-domains/circle-replays.json">Abu palīgpunktu atkārtotie mēģinājumi</a>
 <a id="complete-search-overlap" href="https://github.com/Sweeeeeeeee/zpd/tree/main/results/latvia-domains/completed" data-local="../../results/latvia-domains/completed/">Visi sākotnējie mērījumi</a></div></section>
@@ -170,7 +171,7 @@ $policy_chart
   if (location.protocol === 'file:' && location.pathname.endsWith('/docs/results/index.html')) {
     for (const link of document.querySelectorAll('a[data-local]')) link.href = link.dataset.local;
   } else if (['localhost', '127.0.0.1'].includes(location.hostname)) {
-    for (const link of document.querySelectorAll('a[data-local="../../zpd_darbs/darbs/zpd.pdf"]')) link.href = '/paper.pdf';
+    for (const link of document.querySelectorAll('a[data-local="../../zpd_darbs/darbs/zpd-review.pdf"]')) link.href = '/paper.pdf';
   }
   const experiment = document.getElementById('policy-chart');
   if (experiment) {

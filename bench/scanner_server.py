@@ -18,9 +18,12 @@ from ddar.domains import catalog
 PAGE = Path(__file__).resolve().parents[1] / "docs/results/index.html"
 ARTIFACTS = Path(__file__).resolve().parents[1] / "zpd_darbs"
 PDF_ROUTES = {
-    "/paper.pdf": ARTIFACTS / "darbs/zpd.pdf",
-    "/plakats.pdf": ARTIFACTS / "plakats/plakats.pdf",
-    "/slaidi.pdf": ARTIFACTS / "prezentacija/prezentacija.pdf",
+    "/paper.pdf": ARTIFACTS / "darbs/zpd-review.pdf",
+    "/paper-en.pdf": ARTIFACTS / "darbs/zpd-school-en.pdf",
+    "/plakats.pdf": ARTIFACTS / "plakats/zpd-plakats-lv.pdf",
+    "/plakats-en.pdf": ARTIFACTS / "plakats/zpd-plakats-en.pdf",
+    "/slaidi.pdf": ARTIFACTS / "prezentacija/zpd-aizstavesana-lv.pdf",
+    "/slaidi-en.pdf": ARTIFACTS / "prezentacija/zpd-aizstavesana-en.pdf",
 }
 POLICIES = ("deduction", "one_point")
 MAX_BODY = 32_768

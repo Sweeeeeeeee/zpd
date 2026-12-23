@@ -127,3 +127,19 @@ def test_imo_pairs_deduplicate_encodings_and_check_both_official_score_sources(t
     path.write_text(json.dumps(archive))
     with pytest.raises(ValueError, match="Individual and team"):
         compare(tmp_path)
+
+
+def test_site_exports_the_same_review_materials_as_local_scanner(tmp_path):
+    import re
+
+    from bench.export_site import export
+    from bench.scanner_server import PDF_ROUTES, PAGE
+
+    (tmp_path / "solver").mkdir()
+    (tmp_path / "solver/Dockerfile").touch()
+    (tmp_path / "compose.yml").touch()
+    export(tmp_path)
+    for route, artifact in PDF_ROUTES.items():
+        assert (tmp_path / "site" / route.removeprefix("/")).read_bytes() == artifact.read_bytes()
+    for route, local in re.findall(r'href="(/[^"]+\.pdf)" data-local="([^"]+)"', PAGE.read_text()):
+        assert (PAGE.parent / local).resolve() == PDF_ROUTES[route]
