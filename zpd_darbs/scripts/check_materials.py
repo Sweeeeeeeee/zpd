@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import subprocess
+import sys
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
@@ -39,7 +40,7 @@ def check_paper(paper):
     pages = page_count(paper, (210, 297))
     text = output("pdftotext", "-layout", str(paper), "-").split("\f")[:pages]
     appendix = next((i for i, page in enumerate(text)
-                     if re.match(r"^\s*1\.\s+pielikums\s*\n", page, re.I)), pages)
+                     if re.match(r"^\s*(?:1\.\s+pielikums|Appendix 1)\s*\n", page, re.I)), pages)
     if appendix > 16 or (pages - appendix) * 3 > pages:
         raise ValueError(f"{paper.name}: {appendix} pamata lpp., {pages - appendix} pielikumu lpp.")
     if pages < 2 or not all(word in text[1] for word in ("Anotācija", "Abstract")):
@@ -88,13 +89,8 @@ def check_stage(slide_count):
         raise ValueError("Demonstrācijas paņēmienu secība atšķiras no arhīvā saglabātajiem soļiem.")
 
 
-def check():
-    pages = check_paper(ROOT / "darbs/zpd.pdf")
-    deck = ROOT / "prezentacija/prezentacija.pptx"
-    slides = slide_count(deck)
-    if slides == 0 or page_count(deck.with_suffix(".pdf")) != slides:
-        raise ValueError("PowerPoint slaidu un PDF lappušu skaits atšķiras.")
-    check_stage(slides)
+
+def check_speaker_notes(deck, slides):
     with ZipFile(deck) as pptx:
         notes = [name for name in pptx.namelist()
                  if re.fullmatch(r"ppt/notesSlides/notesSlide\d+\.xml", name)]
@@ -106,6 +102,15 @@ def check():
                     for ph in shape.iter(PPT + "ph"))]
             if not any((t.text or "").strip() for shape in body for t in shape.iter(DRAWING + "t")):
                 raise ValueError(f"Tukšas runātāja piezīmes: {name}")
+
+def check():
+    pages = check_paper(ROOT / "darbs/zpd.pdf")
+    deck = ROOT / "prezentacija/prezentacija.pptx"
+    slides = slide_count(deck)
+    if slides == 0 or page_count(deck.with_suffix(".pdf")) != slides:
+        raise ValueError("PowerPoint slaidu un PDF lappušu skaits atšķiras.")
+    check_stage(slides)
+    check_speaker_notes(deck, slides)
 
     if page_count(ROOT / "plakats/plakats.pdf", (841, 1189)) != 1:
         raise ValueError("A0 plakātam jābūt vienā lappusē.")
@@ -119,5 +124,57 @@ def check():
     print(f"Darbs: {pages} lpp.; prezentācija: {slides} slaidi ar piezīmēm; plakāts: A0. Melnraksti nolasīti.")
 
 
+def check_school_papers():
+    for name in ("zpd-review.pdf", "zpd-school-en.pdf"):
+        paper = ROOT / "darbs" / name
+        pages = check_paper(paper)
+        text = output("pdftotext", "-layout", str(paper), "-")
+        first, abstract, *rest = text.split("\f")
+        markers = ("63", "132", "504", "3,3%", "26,2%", "47,0%")
+        normalized = text.replace(" ", "").replace(".", ",")
+        if not all(value in normalized for value in markers):
+            raise ValueError(f"{name}: PDF trūkst grūtības rādītāja")
+        if not all(value in abstract for value in ("49", "132", "504", "18")):
+            raise ValueError(f"{name}: anotācijās trūkst galveno skaitļu")
+        if any("�" in page for page in [first, abstract, *rest]):
+            raise ValueError(f"{name}: PDF nav nolasāma rakstzīme")
+        print(f"{name}: {pages} lpp., A4, abas anotācijas un galvenie rezultāti")
+
+
+def check_defense():
+    for language in ("lv", "en"):
+        deck = ROOT / f"prezentacija/zpd-aizstavesana-{language}.pptx"
+        poster = ROOT / f"plakats/zpd-plakats-{language}.svg"
+        slides = slide_count(deck)
+        if slides != 7 or page_count(deck.with_suffix(".pdf")) != slides:
+            raise ValueError(f"{deck.name}: vajag 7 slaidus gan PPTX, gan PDF")
+        check_speaker_notes(deck, slides)
+        with ZipFile(deck) as package:
+            charts = [name for name in package.namelist()
+                      if re.fullmatch(r"ppt/(?:slides/)?charts/chart\d+\.xml", name)]
+            if len(charts) != 1 or not any(name.endswith(".xlsx") for name in package.namelist()):
+                raise ValueError(f"{deck.name}: grūtības diagrammai trūkst rediģējamo datu")
+            table_slide = ET.fromstring(package.read("ppt/slides/slide4.xml"))
+            if table_slide.find(".//" + DRAWING + "tbl") is None:
+                raise ValueError(f"{deck.name}: trūkst rediģējamas rezultātu tabulas")
+
+        dimensions = ET.parse(poster).getroot().attrib
+        if (dimensions["width"], dimensions["height"]) != ("841mm", "1189mm"):
+            raise ValueError(f"{poster.name}: avotam jābūt A0 formātā")
+        poster_pdf = poster.with_suffix(".pdf")
+        if page_count(poster_pdf, (841, 1189)) != 1:
+            raise ValueError(f"{poster_pdf.name}: gaidāma viena lapa")
+        poster_text = output("pdftotext", "-layout", str(poster_pdf), "-")
+        markers = ("49/1479", "78/389", "54/115", "3/20", "0/10", "18")
+        if any(marker not in poster_text.replace(" ", "") for marker in markers):
+            raise ValueError(f"{poster_pdf.name}: nevar nolasīt galvenos rezultātus")
+        print(f"{language}: 7 slaidi ar piezīmēm, rediģējama tabula un diagramma, A0 plakāts")
+
+
 if __name__ == "__main__":
-    check()
+    if sys.argv[1:] == ["--school-papers"]:
+        check_school_papers()
+    elif sys.argv[1:] == ["--defense"]:
+        check_defense()
+    else:
+        check()

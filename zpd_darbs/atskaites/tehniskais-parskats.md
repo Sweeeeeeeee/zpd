@@ -1,0 +1,43 @@
+# Geometry scanner technical report
+
+## System
+
+The scanner runs a formal encoding through a symbolic geometry engine with a configured catalogue of rules, optional angle and ratio algebra, and an optional auxiliary construction policy. It records the attempt even when no proof is returned. The browser filters saved attempts by search configuration, by any selected method in the route, or by whether the entire route fits the permitted methods. Filtering a stored trace is a different operation from rerunning search with a smaller rule set. [Scanner entry points](../../docs/README.md) · [Rule catalogue](../../docs/domains.md)
+
+The route profile separates theorem-topic coverage, algebra modes, added points and the longest dependency chain. A Pareto comparison retains alternatives when one route has fewer topics and another has a shorter chain. If the engine returns no trace, there is no route to profile. Results depend on the encoding, allowed rules, seed drawing, budgets and proof verifier. [Formal input guide](../../docs/translation_guide.md) · [Implementation](../../bench/scanner_certificate.py)
+
+## Input and verification
+
+Treat these transitions as separate outcomes when reproducing a result.
+
+| Transition | Evidence needed |
+| --- | --- |
+| Source statement to encoding | Match the given and auxiliary points, conditions, orientation and goal to the archived statement. A dropped condition can change validity. |
+| Encoding to starting drawing | Check that the selected drawing satisfies the original geometric predicates. Keep the same seed and figure across paired policies. |
+| Starting drawing to transcript | Record exact solver, rule set and algebra modes, policy, budget, outcome and saved step text. |
+| Transcript to certificate | Replay referenced premises and implications. Report a verified construction fact separately when the initial construction already implies the goal. |
+
+For the source-reviewed contest comparison, admission excluded four Latvian groups and two USAMO groups before search. Two policies ran on 26 formal goals. A group counts as verified only when all required goals pass; verification covered the same three Latvian groups in both policies. An end-to-end rerun on JGEXDiv checked the same 27 of 83 admitted encodings in both arms. A different experiment rechecked 37 frozen deduction transcripts and obtained 29 checks, including 11 with checked deduction steps and 18 direct construction certificates. Use the end-to-end denominators for coverage and the frozen denominator for verifier reach. [Contest comparison](../../results/difficulty/dec19/latvian-policy-final-summary.json) · [End-to-end JGEXDiv](../../results/difficulty/dec19/scanner-jgexdiv-paired.json) · [Frozen replay](../../results/difficulty/dec19/scanner-trace-audit-expanded.json)
+
+## Model experiments
+
+Geo-LM is a decoder-only Transformer trained to continue a formal problem with an auxiliary construction. Training and validation are separate from the figure-separated held-out test. An exact match compares candidate constructions with an archived reference. The decoder has a finite rank and token budget. Retain the figure normalization, dataset and output digest when comparing checkpoints. [Training configuration](../../docs/training_setup.md) · [Test specification and batch results](../../results/difficulty/dec17/windows-batch.json)
+
+The cumulative miss rate is the proportion of rows in a fixed stratum that never matched in any of 63 completed evaluations. The test did not provide 63 independent samples of geometry problems, since the checkpoints share the same 1,983 figures. Cross-seed and figure resampling help distinguish instability across checkpoints from instability across input figures. Report the seed population, pairing, number of figures, search budget and interval method alongside the result. [Paired follow-up](../../results/difficulty/dec19/fleet-replication-latest.json)
+
+Reference retrieval raised normalized multi-point matching from 30.02% to 44.75% across the 63 checkpoints. Fourteen translated recovered rows gave zero verified proofs in the matching solver comparison. A continuation experiment later raised average exact matching from 1.14% to 8.22% on 73 figures with zero prior matches, at a fixed continuation-call budget. A separate paired solver check found no new verified proofs. These data identify where the proposer improves and justify reporting model and proof outcomes separately. [Retrieval](../../results/difficulty/dec17-evening/training-neighbor-difficulty.json) · [Continuation and solver controls](../../results/difficulty/dec19/README.md)
+
+A later bounded audit verified 255 completed pairs from the December 20–23 receipt window. For Small at microbatch eight, increasing from 6,000 to 10,000 updates gained 7.71 percentage points on multi-point references across 48 pairs. The median time ratio was 1.65. For Medium SwiGLU, the 8,000-to-10,000 comparison was less decisive. The next comparison fills missing intermediate training budgets around existing checkpoints, keeping seed, worker and held-out split fixed. [Receipt audit](../../results/difficulty/dec23/README.md) · [Targeted plan](../../results/difficulty/dec23/targeted-budget-plan.json)
+
+## Measuring difficulty for humans
+
+Use average marks divided by the maximum and the count receiving full marks. Compare scores within the same cohort and preserve ties and abstentions. In the scored geometry comparison, problem position tracked the ordering of marks in all 18 pairs. Twelve of these comparisons were formed from two sets of four tasks, with overlapping tasks and the same participants. Avoid probability calculations that treat those comparisons as independent. In the 2020–2026 IMO analysis, ability bands used the other day's marks, so the band score excluded both items being compared. Position is a baseline for this competition and observed groups. [Score audit](../../results/difficulty/dec15/) · [Official IMO archive](https://www.imo-official.org/results/)
+
+## Highest-value remaining evidence
+
+1. Confirm a fixed shortlist of harder inputs by jointly checking the original statements, formal encodings, drawings, verifier outcomes and archives. Keep failure examples public when their inputs can be shared.
+2. Identify why the proof rate failed to improve after successful construction suggestions. The existing controls separate translation failure, numerical preflight rejection, missing solver rules, time limits and incomplete transcripts.
+3. Audit the handling of score ties, numerical source rounding, selection criteria and duplicate tasks before making any claim about difficulty prediction. A prospective score cohort would be stronger than a wider retrospective collection.
+4. Use new training jobs to resolve a specified uncertainty, such as a matched budget or downstream efficacy comparison. Freeze the receipt set before reporting aggregate results.
+
+For the compact school manuscript and its two language editions, use the [submission check](nodosanas-parbaude.md). The [evidence map](petijuma-pieradijumu-karte.md) records the exact artefacts behind the shared claims.

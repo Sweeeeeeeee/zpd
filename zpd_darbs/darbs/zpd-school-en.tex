@@ -1,0 +1,231 @@
+\RequirePackage{fix-cm}
+\PassOptionsToPackage{english}{babel}
+\documentclass[nolabels,nologo]{../template/zpd}
+\captionsetup{font={normalsize,it}}
+\usepackage{indentfirst,xurl}
+\urlstyle{same}
+\brokenpenalty=10000
+\graphicspath{{../template/}{../figures/}}
+\input{../figures/merijumi.tex}
+\providecommand{\ZpdAuthor}{Aleksandrs Adrians Bičkovs}
+\newcommand{\darbaNosaukums}{A Scanner for Finding Simple Solutions to Geometry Problems}
+\renewcommand{\ZpdResearchLabel}{Student Research Paper}
+\renewcommand{\ZpdSourcesHeading}{References}
+\renewcommand{\ZpdAppendixHeading}[1]{Appendix #1}
+\hypersetup{pdftitle={\darbaNosaukums},pdfauthor={\ZpdAuthor},pdflang={en}}
+\nosaukums{\darbaNosaukums}
+\skola{RTU Engineering High School}
+\nozaru{Natural sciences: computer science and informatics}
+\autors[Author]{\ZpdAuthor}
+\vaditajs[Supervisor]{Artūrs Ķempelis}
+\pilseta{Riga}
+\gads{2026}
+\newcommand{\datuavots}[2]{\href{https://github.com/Sweeeeeeeee/zpd/tree/0d4016206d3fcc6fde067c1d5c86e1197211b3e8/#1}{#2}}
+
+\begin{document}
+\selectlanguage{english}
+\titullapa
+\anotacijulapa
+\phantomsection\addcontentsline{toc}{section}{Abstracts}
+\begin{otherlanguage}{latvian}
+\input{../darbs/skolas-anotacijas.tex}
+\end{otherlanguage}
+\saturs
+\pamatteksts
+\nenumuretanodala{Introduction}
+If only a complicated proof is known, the problem may also seem difficult. Simpler solutions are useful in olympiad training, for example when learning to use inscribed angles. The geometric objects mentioned in the problem statement do not reveal which theorems lead to a solution. Finding a suitable example for a lesson also requires searching the steps of the solutions.
+
+The scanner first asks a geometry engine to search under different sets of permitted rules and save the steps it finds. A teacher or student can then browse the tested collection, filter by method and inspect a recovered route. A trained model can suggest a missing point. This division of work comes from \textit{AlphaGeometry} \atsauce{Trinh et~al., 2024, pp.~476--478}. Subsequent work improved the search for auxiliary constructions \atsauce{Chervonyi et~al., 2025}. We use the approach to compare solution methods within a time and memory budget. The assessment of a problem depends on the question the scanner is asked.
+
+\textbf{Aim.} Build a scanner for simple solutions to Latvian olympiad geometry problems and determine what bounded-search measurements establish about difficulty.
+
+\textbf{Contribution.} The scanner filters a collection of Latvian olympiad problems using the theorems in the routes found by the program. It can compare several routes for the same problem along multiple dimensions.
+
+\textbf{Hypothesis.} With the same budget, specialized rules for circles find a transcript using at most one theorem group for more circle problems than the full rule set. The primary comparison uses deduction from identical given points. For a problem with several goals, the comparison counts the theorems used across all goals together.
+
+\textbf{Research questions.} How do restriction of the rules and auxiliary points affect the availability of verified solutions? How does the number of points in a reference construction relate to the model's ability to propose it? Can scanner measurements rank problems by contestant scores?
+
+\textbf{Tasks}
+\begin{enumerate}
+\item Define criteria for a simple solution and catalogue the theorems.
+\item Encode selected Latvian problems and build a collection scanner.
+\item Measure the effects of rule sets and auxiliary points under equal budgets.
+\item Train Geo-LM and evaluate its suggestions and those of external models.
+\item Assess whether scanner measurements can be compared with contestant scores.
+\end{enumerate}
+
+\textbf{Methods.} The same problem was attempted under three rule sets, varying the use of algebra and auxiliary points. Model suggestions were evaluated by matching a known construction and by counting solved problems. Difficulty for students was assessed separately from published scores.
+
+\textbf{Use of AI tools.} Claude Code assisted with code development, problem selection and comparison of formal encodings. OpenAI Codex assisted with calculations, checks, figures, editing and the English translation. The abstracts, body text and draft conclusions include text produced with these tools \atsauce{Anthropic, 2026; OpenAI, 2026}. This is a draft for the author's review. The author is responsible for formulating the final interpretation and conclusions.
+
+\section{From automated proving to problem selection}
+Automated proving derives statements from the problem conditions. For example, two line segments joining the centre of a circle to points on that circle have equal lengths. The result can be used in a later step. This form of reasoning is called deduction. A deductive database stores derived relations and applies further rules until no new conclusions are produced \atsauce{Chou et~al., 2000, pp.~219--220}. Deduction can miss an opportunity when the figure omits a point needed by a rule.
+
+\textit{AlphaGeometry} combines two programs. A language model proposes a construction. A symbolic prover uses geometry rules and algebra on the extended figure. AlphaGeometry solved 25 of 30 International Mathematical Olympiad geometry problems in the published experiment \atsauce{Trinh et~al., 2024, pp.~476--478}. This project adopts the division of labour between the model and the prover. The model was trained using part of the \textit{GenesisGeo} data. The 2025 release contains 21.8 million synthetic geometry problems, including more than three million with a known auxiliary construction \atsauce{Zhu et~al., 2025, p.~1}.
+
+The input determines how much construction remains for the solver. If an auxiliary point is named in the input, the program can already use it in the first step. The \textit{Newclid} authors also describe the effect of supplying additional constructions on proof outcomes \atsauce{Sicca et~al., 2024, p.~28}. The scanner records given and added points separately.
+
+The AlphaGeometry authors observed a weak relationship between step count and contestant marks for problems with an average above 3.5 out of 7 \atsauce{Trinh et~al., 2024, p.~481}. This study assesses recovered routes by several criteria using Pareto comparison. A route dominates another when it is no worse on any criterion and better on at least one \atsauce{Rostami et~al., 2020}. Routes may have different advantages. Student difficulty was assessed within a cohort. Following classical test theory, mean marks were divided by the maximum and the share earning full credit was also reported \atsauce{University of Washington, n.d.}.
+
+\section{Data and methods}
+\subsection{Scanning a collection}
+The unit of analysis is a contest entry. Each entry has a statement, source, and an encoding of the figure and goal in the prover's language. The scanner records attempts under different sets of rules, algebra settings and auxiliary-point policies. It keeps failures to estimate the share covered by the search.
+
+The browser filter answers three questions. It shows entries where the selected search configuration produced steps. It can also find any saved route that includes a rule from the selected topic, or impose the stricter condition that all rules and algebra in a saved route belong to the permitted set. The latter two filters can use a route recovered under any initial configuration. A separate search is needed to test whether the engine would find that route under newly imposed restrictions.
+
+The scanner offers 20 narrower theorem groups. For example, two-angle similarity and similarity by side ratios are separate. Circle problems can be filtered by radii, inscribed angles, equal chords, or tangents and chords. The midpoint definition is separate from the triangle midsegment theorem. For each group the user can choose angle algebra, ratio algebra, both, or neither. This lets the user restrict which equations may be used in a proof.
+
+\textbf{Criteria for a simple route.} Four dimensions describe each route. The scanner finds the smallest set of topics that covers all rules in the transcript. This is a minimum set cover problem \atsauce{Cornell University, n.d.}. Rules outside the catalogue are counted separately. When covers have equal size, the scanner prefers the cover with the smaller sum of topic rule counts. It also records algebra modes, added points and the longest dependency chain. If one route uses fewer topics while another has a shorter chain, the filter can retain both. An attempt without a transcript has no route profile.
+
+In the historical comparison, Level I and Level II counted added points. Level I used only the given figure, and Level II used one new point. The historical table retains these levels. The newer filter shows route profiles.
+
+\subsection{Latvian olympiad measurements}
+Of 6,333 problems in the University of Latvia's A. Liepa Correspondence Mathematics School archive (LU NMS), 1,498 were labelled geometry \atsauce{LU NMS, n.d.; Bičkovs, 2026}. An initial group of 80 problems from different grades and contests was selected for potential expressibility. For each, two AI agents prepared encodings and two back-translated the results and compared them to the statement. Checks of the drawings and conditions accepted 57 entries automatically and eight after reviewing disputed cases. Two of the 65 entries shared an encoding. Each contest occurrence counted separately. The purposive selection limits conclusions about the rest of the archive.
+
+The first experiment used version 3.0.1 of \textit{Newclid} with project changes \atsauce{Sicca et~al., 2024, pp.~1--3}. The scanner varies permitted rules, manages the search for auxiliary points and stores the result of each configuration \atsauce{Bičkovs, 2026}. Three sets were tested. They comprised all 70 rules, 59 rules with some similarity rules removed, and 29 circle and angle rules. Each set was paired with deduction from given points, programmed auxiliary suggestions such as a midpoint, and suggestions from model \textit{mid} followed by programmed suggestions.
+
+Each of the nine variants was run with and without algebra for angle and length-ratio equations. There were $65 \times 3 \times 3 \times 2 = 1{,}170$ attempts, with 60 seconds after loading and a 2,048 MiB limit per attempt. The search allowed up to eight branches and one new construction per branch. In successful branches this construction made one new point. The circle and angle measurements with algebra were repeated with a different order of the variants. A separate test of the user-facing local scanner allowed four programmed suggestions and 15 seconds for the whole search.
+
+\subsection{Training and evaluating the model}
+\textit{Geo-LM} proposes constructions of new points. A midpoint of $AB$, for example, is on $AB$ and equally distant from $A$ and $B$. The model is a Transformer decoder. It reads a formal figure and goal, then produces a suggestion one token at a time. At each step, self-attention weights earlier parts of the sequence, including point names \atsauce{Vaswani et~al., 2017, pp.~6000--6001}. The prover then assesses the usefulness of the proposal.
+
+We selected 100,000 examples with a reference construction from one \textit{GenesisGeo} file. The training set had \trainExamples{} examples and the validation set had 1,992. Identical initial figure encodings stayed in the same split. The vocabulary contained 76 tokens and the maximum sequence length was 512. The model learned to predict the next token from the reference prefix, with weight updates based on answer tokens and the end marker. For a new problem it continues the sequence it has generated. At each step, it retains up to four plausible continuations.
+
+Models of three sizes were trained from randomly initialized weights. The smallest architecture was trained for two durations. The largest of these early models is named \textit{small} in the project files. Learning rates also differ, which limits attribution to parameter count. Table~\ref{tab:apjoms} reports validation loss, the average cross-entropy on answer tokens. A smaller loss means the model assigned greater probability to the reference continuation on average. Appendix~\ref{piel:iestatijumi} contains the remaining settings.
+
+\begin{table}[H]
+\centering
+\caption{Architecture, update count and final validation loss of the four early runs. Width is the number of components in a token representation}\label{tab:apjoms}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Model & Layers & Width & Parameters, M & Updates & Final loss \\ \midrule
+\textit{mini} & 4 & 192 & 2.07 & 1600 & 0.5721 \\
+\textit{mini\_long} & 4 & 192 & 2.07 & 9000 & 0.2713 \\
+\textit{mid} & 6 & 256 & 5.12 & 9000 & 0.2350 \\
+\textit{small} & 6 & 384 & 11.21 & 20\,000 & 0.1524 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+The early training runs used CPUs. In a separate repetition, 1,600 updates of the smallest model took 32 minutes and 45 seconds with two Intel Core i7-1355U threads. Logs give about nine hours for the largest early run. Electricity consumption was not measured.
+
+Checkpoints were selected using the validation loss. The first evaluation counts examples with the first reference auxiliary point among four suggestions. A different valid construction counts as a miss, and the 80 rows without a comparable first point count as misses. The second evaluation combines two checkpoints with \textit{Yuclid}, a faster solver in the same family with a fixed set of rules. Both checkpoints had the same 60-second allowance and could add up to two points in succession. This model comparison allows more search than the Latvian one-point experiment. The outcome is whether the goal of a previously unsolved problem was derived.
+
+\subsection{Comparing scanner levels with contestant scores}
+Difficulty for contestants was assessed by mean marks including zeros. Two problems were compared only if the same cohort faced both and both had the same maximum score. Three problems in the main Latvian sample had published marks from different cohorts \atsauce{Avotiņa and Šuste, 2016, pp.~147--148; LU NMS, 2025a}. The local International Mathematical Olympiad (IMO) records contained six years with two different official problems and published marks \atsauce{IMO, n.d.}. One problem had two encodings. Seven encodings contained marked reference auxiliaries, which were removed. The short search enabled all rules and algebra and allowed one suggested point.
+
+The direct prediction is that a Level I problem earns higher mean marks than a Level II problem. The scanner abstains when the levels tie or either is undetermined. Baselines used \textit{Yuclid} deduction within 60 seconds, problem position on the contest day, the number of given points, and goal-construction depth. The last measure counts the longest chain from a free point to a point named in the goal. Depth was also tested on two LU NMS correspondence mathematics homework sheets about the power of a point. The same 15 participants faced four problems on each sheet \atsauce{LU NMS, 2025b, p.~1}. These additional features were selected after the archive results.
+
+\section{Results and evaluation}
+\subsection{Availability of solution steps}
+With the full rule set and algebra, the scanner produced steps for \textbf{19 of 64 entries, or 29.7\%}. Roughly three in ten entries therefore had a route for review. In the initial sample of 65, one formalization omitted a condition about the choice of angle. The omission changed the truth of the goal, so the entry was removed from every configuration \atsauce{LU NMS, 2002, p.~6; Bičkovs, 2026}. One problem appeared in two different competitions, leaving 63 distinct encodings.
+
+\begin{table}[H]\centering
+\caption{Effect of the permitted rules. Each row uses the same 64 contest entries, algebra enabled and the lowest level out of three search modes}\label{tab:jomas}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+Allowed rules & Level I & Level II & Undetermined \\ \midrule
+Full set & 19 & 0 & 45 \\
+Some similarity rules removed & 15 & 0 & 49 \\
+Circle and angle rules & 9 & 2 & 53 \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+With the circle and angle rules, 11 problems had a transcript and two used a new point (Table~\ref{tab:jomas}). A programmed rule suggested the circumcentre for one problem. The model suggested the midpoint of a chord for the other. The full rule set found a route through each initial figure. On a different problem, the narrower rule set gave steps when the full set timed out. The original search modes together produced steps for 20 of the 64 entries. Changing the settings can expose a route missed in an earlier run.
+
+\textbf{One-core comparison.} We examined 82 goals from the 64 development entries under three sets of rules, with and without programmed auxiliary suggestions. Each of the 492 attempts had 15 seconds after loading and a 1,024 MiB process-tree limit. Before measuring the hypothesis, we selected 32 entries mentioning a circle, chord or tangent. Both rule sets produced a complete transcript using at most one theorem topic for five entries. Only the circle rules did so for two entries and neither did so for 25. The verifier did not replay any complete transcript in that comparison. Separate geometric arguments by reflection and inversion were developed for the two circle-only cases (\nolinkurl{docs/best-parskats.md}). The transcript outcomes and step signatures matched for 12 selected entries on the SS2 ARM computer. \nolinkurl{results/difficulty/dec09-low-resource/} and \nolinkurl{results/difficulty/dec09-arm/}
+
+\textbf{Resource use.} The historical searches used an Intel Core i7-1355U. With all rules and without auxiliary suggestions, the median total time including setup for the 64 entries was 50.4 seconds. The median peak memory was 199 MiB. Both include unsuccessful attempts. The browser reads the saved results, so changing a topic filter does not rerun these searches.
+
+\textbf{External encodings.} Of 140 JGEXDiv v1 encodings, the scanner admitted 83 from 81 problems \atsauce{Genevaux and Frieder, 2026}. In the latest paired run from identical starting figures, both policies verified the same 27 of 83 admitted encodings. In a later check with a newer verifier, 29 of 37 separately saved deduction transcripts passed. Eleven of these 29 contain independently checked deduction steps, and the other 18 certify the goal directly from its starting construction. One denominator counts the full search cohort. The other counts saved transcripts. \nolinkurl{results/difficulty/dec19/}
+
+\subsection{What the filter reveals to the user}
+Six entries have a saved transcript within the circle angle method with only angle algebra. With length-ratio algebra allowed, 11 entries qualify. These counts come from filtering stored results. Under both algebra modes, four entries have a transcript restricted to four inscribed-angle rules, and one entry has a transcript restricted to four two-angle similarity rules. The \href{https://zpd.aniwe.me/?tema=circle_angle_method\&algebra=angles\&atlase=tikai\#atlase}{scanner filter} lets the reader inspect individual steps and change the permitted methods.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.61\linewidth]{olimpiades-figura.png}
+\caption{Redrawn starting figure for the 2010--11 school olympiad, Grade 9, problem 2. In the transcript, angle algebra makes the base angles of $ABM$ equal, and the isosceles triangle rule gives $AB=BM$}\label{fig:izvedums}
+\end{figure}
+
+A Grade 10 problem asks the reader to compare the radii of two circles \atsauce{LU NMS, 1999a, p.~4}. With circle rules the model proposed the midpoint of the common chord. With the full rules the scanner used similarity in the initial figure. The official solution uses reflection and was excluded from the count of scanner outcomes \atsauce{LU NMS, 1999b, p.~7}. The \href{https://github.com/Sweeeeeeeee/zpd/blob/0d4016206d3fcc6fde067c1d5c86e1197211b3e8/results/latvia-domains/circle-replays.json}{archived transcript} shows the proposed point and 16 steps.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{../../docs/results/prezentacija/panemieni.png}
+\caption{Methods used in the chord midpoint route. Isosceles triangle base angles and equal radii were each used four times. Labels show the scanner's Latvian interface}\label{fig:panemieni}
+\end{figure}
+
+\textbf{Checking a goal by another method.} In the school olympiad encoding (Figure~\ref{fig:izvedums}), $C_1$ is the reflection of $C$ in line $BL$. Reflection fixes $B$ and maps the midpoint $M$ of $BC$ to the midpoint of $BC_1$. The image of $M$ lies on the perpendicular to $BL$ through $M$. If the intersection is unique, it is the point $A$ in the encoding. Reflection preserves distance to $B$, giving $AB=BM$ and $BC=2AB$. This establishes the goal of the encoding. Replaying all the scanner's steps is a separate task.
+
+\textbf{Variety of methods.} The solution card (Figure~\ref{fig:panemieni}) counts distinct geometric rules and identifies algebra modes separately. Repeated applications and dependency links show the longest chain to the goal. The card reports the rarest method on this route and how many problems used it, counting each problem once across identical routes. All 20 entries with transcripts used angle algebra and ten used length-ratio algebra. Four included routes with a different combination of methods. The sample covers only the routes found.
+
+\textbf{Theorem groups.} The 20 entries had 25 distinct routes. Seventeen used one theorem group and eight used two. Two entries had a route with fewer theorem groups but a longer chain. In the chord example, the one-group route has a seven-step chain and one auxiliary point. The two-group route has a six-step chain and uses only given points.
+
+\textbf{Reliability of a recovered route.} Both one-auxiliary cases repeated twice from the original inputs under the historical configuration. A full-set control reached the time limit on one input. The shorter user-facing mode, with programmed suggestions, reproduced seven of the 11 circle-filter levels. An independent checker established all original goals for five of 64 problems, including the equality of radii. That check does not replay all 16 printed steps. A teacher using the findings can inspect the assumptions and assess unsupported transitions. \nolinkurl{results/scanner-live/}
+
+\textbf{A verified example.} In problem 9.3 of the 2022 Latvian Open, opposite sides of a convex hexagon are parallel and $AB=DE$. Traversing the boundary, opposite directed sides $AB$ and $DE$ cancel. The remaining four edge vectors sum to zero. The sum for $BC$ and $EF$ lies along line $BC$ and the sum for $CD$ and $FA$ lies along line $CD$. The lines are nonparallel, so both sums vanish and the opposite sides have equal lengths. On the given points, the scanner found a different route using parallel sides and triangle relations. The checker verified both goals. This is a development example \atsauce{LU NMS, 2022; Bičkovs, 2026}.
+
+\subsection{Difficulty of auxiliary constructions}
+After more training, the same model included the reference construction among four suggestions on 1,565 of 1,992 examples, up from 1,352. With the same prover, both checkpoints solved six of the 26 remaining JGEX examples. In the remaining IMO sample, the earlier checkpoint solved one of 14 and the later checkpoint solved none. More frequent reference matching did not produce more solved problems in this comparison.
+
+Of 65 scheduled Windows evaluations, 63 finished on the same 1,983 test examples. Figure~\ref{fig:nesakritibas} counts references missed by all 63 checkpoints. None matched 132 of 504 multi-point references, or 26.2\%. The unresolved proportion rises from 3.3\% for one-point references to 47.0\% for references with three or more points. This measures the recorded references within four proposal ranks. Other valid constructions count as mismatches.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.94\linewidth]{../darbs/english-figures/windows-persistent-misses.pdf}
+\caption{Reference constructions absent from the four suggestions in every one of 63 model evaluations, grouped by the reference point count}\label{fig:nesakritibas}
+\end{figure}
+
+In seven pairs matched by seed and device, \textit{Medium} reproduced multi-point references 4.14 percentage points more often than \textit{Small}. The median paired training-time ratio was 1.36. The interval for the additional gain from \textit{Large} included zero. These paired tests compare different training recipes on one fixed test split. \nolinkurl{results/difficulty/dec17/}
+
+In a separate experiment the fourth suggestion was replaced by a construction from a similar training figure with renamed points. Normalized multi-point matching increased from 30.0\% to 44.7\%. Fourteen recovered cases translated to the prover's language. Neither search policy verified a proof for these cases in the paired comparison. \nolinkurl{results/difficulty/dec17-evening/}
+
+\subsection{Scanner evaluation on source-reviewed contest problems}
+Before search we admitted 16 of 20 Latvian problem groups and eight of ten United States of America Mathematical Olympiad (USAMO) groups. Each of the 26 goals used the same starting drawing and 15-second budget in both arms. One arm used only the given points. The other could search for one auxiliary. Both arms initially produced transcripts for the same four Latvian goals. The original verifier checked no full proof. With the revised verifier, both policies later verified the same three Latvian problem groups and none of the US groups. All verified routes used the given points. The figures also show the effect of the formal input and verifier on measured difficulty. \nolinkurl{results/difficulty/dec19/}
+
+\subsection{Scanner measurements and contestant marks}
+The scanner could not order the six IMO pairs. Eleven of 13 inputs reached the 15-second limit and two were rejected by the interface. In 2008, two resource-limited problems had full marks for 321 and 12 of the same 535 participants \atsauce{IMO, n.d.}. \textit{Yuclid} separated three pairs and in each gave steps for the problem with the higher mean. Day position agreed on all six. Starting point count and goal depth each agreed on three.
+
+On the two Latvian homework sheets, goal depth agreed with score order in ten of 12 pairs and tied in two. Position agreed on all 12. Pairs share problems, and students could receive zero for non-submission. \href{https://github.com/Sweeeeeeeee/zpd/tree/zpd/difficulty-dec17/results/latvia-audit/official-scores/nnv-2025-round5}{Homework records}.
+
+IMO problems from 2020 to 2026 were also compared within groups defined by points earned on the other day (0--7, 8--14, 15--21). Among groups with at least 20 contestants, the earlier problem had the higher mean in 122 of 123 comparisons. The exception occurred in 2021 among those with 0--7 marks on the other day. Problem 3 led problem 2 by ten marks total. The order was reversed in the two higher groups \atsauce{IMO, n.d.}.
+
+For each of 42 problems, we correlated the mark with the contestant's total on the other day. Median Pearson correlations were 0.550, 0.547 and 0.394 in order of position. The first and second problems each led on seven of the 14 days \atsauce{IMO, n.d.}.
+
+When multiple verified solutions are available, users can compare theorem groups and chain length. A transcript alone can be inspected. When both searches time out or an input cannot be represented, a different measurement is needed for an ordering.
+
+\begingroup
+\renewcommand{\sectionbreak}{\par\addvspace{\baselineskip}}
+\phantomsection
+\section*{Conclusions}
+\addcontentsline{toc}{section}{Conclusions}
+\endgroup
+\noindent\textit{Draft prepared with AI assistance for the author's review.}
+\begin{secinajumi}
+\item Theorem groups, algebra, auxiliary points and dependency depth help compare solutions. Two archive problems had a longer chain on the route with fewer groups.
+\item The scanner processed 64 Latvian olympiad entries in the development sample, using one CPU core and a 1,024 MiB memory limit per attempt.
+\item The circle rules produced two additional transcripts with at most one theorem group. Neither transcript yielded a fully verified proof in that comparison.
+\item The models missed 26.2\% of the multi-point references and 3.3\% of the one-point references across all 63 evaluations. Looking up similar training figures improved matching. The number of verified proofs in the recovered cases did not change.
+\item With the revised verifier, both search policies proved the same three Latvian problem groups and no US groups. The verified routes used given points.
+\item Position agreed with score order in 18 pairs. Verified coverage was too low to determine whether the scanner can rank difficulty for contestants better than position.
+\end{secinajumi}
+
+\input{../darbs/skolas-avoti.tex}
+\pielikums{Training settings and model checks}\label{piel:iestatijumi}
+All four runs used a 76-token vocabulary, seed zero, context up to 512 tokens and AdamW. Input and output weights are tied, with 1,024 allocated embedding rows. Linear layers have no bias. Weight decay is 0.1 for matrices and zero for one-dimensional weights. The AdamW coefficients are $\beta_1=0.9$ and $\beta_2=0.95$. AdamW decouples weight decay from the gradient update \atsauce{Loshchilov and Hutter, 2019, pp.~2--3}. The remaining settings are in Appendix Table 1.
+
+\begin{center}
+{\itshape Appendix Table 1. Training and validation settings by model.}\par\smallskip
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Setting & \textit{mini} & \textit{mini\_long} & \textit{mid} & \textit{small} \\ \midrule
+Attention heads per layer & 4 & 4 & 4 & 6 \\
+Dropout & 0 & 0 & 0 & 0.1 \\
+Warmup updates & 50 & 100 & 100 & 200 \\
+Peak learning rate & 0.002 & 0.002 & 0.001 & 0.0003 \\
+Validation interval, updates & 400 & 1500 & 1500 & 500 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+The optimizer states of the three smallest models use $\varepsilon=10^{-8}$ and the recorded settings clip the gradient norm to 1. These are defaults of the code used for \textit{small}, and actual gradient norms were not logged. The learning rate warmed up linearly and then fell by a cosine schedule to a tenth of its peak. One pass over training data had 3,063 batches, usually of 32 examples (24 in the final batch). Part of \textit{mid} training accumulated gradients over two batches of 16. After interruptions, \textit{mini\_long} and \textit{mid} resumed from saved weights, optimizer state and step, with the examples shuffled again. The two \textit{small} checkpoints support prediction replay but omit the optimizer state required to resume the historical training exactly. \nolinkurl{results/transformer/}, \nolinkurl{results/local-cpu/} and \nolinkurl{geo-lm/configs/}
+
+The first three runs used two Codespaces CPU cores. The largest early run used two training threads of an Intel Core i7-1355U. Approximate logged durations for \textit{mini}, \textit{mini\_long}, \textit{mid} and \textit{small} were 14 minutes, 1 hour 19 minutes, 3 hours 22 minutes and 9 hours 21 minutes. These are logged durations for the experiments. A repetition of \textit{mini} with the same seed in a different environment ended at loss 0.5311, compared with 0.5721 in the original. One repetition cannot estimate variability.
+
+The suggestion test kept up to four continuations and generated at most 64 tokens. In the first 200 validation rows it matched 57 references for \textit{mini}, 125 for \textit{mini\_long}, 129 for \textit{mid}, and 137 and 143 for the earlier and final \textit{small} checkpoints. Section 3.3 gives the full validation results for the last two. \nolinkurl{results/proposers/local-cpu/validation-repeat/}, \nolinkurl{docs/apmaciba.md} and \nolinkurl{docs/training_setup.md}
+
+A separate bounded CPU evaluation gave six external models (two SmolLM2, Qwen3, Qwen2.5, GenesisGeo and AlphaGeometry) 163 unsolved problem-and-rule-set pairs. Across 978 attempts, no additional proofs were found. Some attempts exhausted their time before the model proposed a construction. \datuavots{results/compare-external/jgex-sixty}{External model experiment records}.
+\end{document}

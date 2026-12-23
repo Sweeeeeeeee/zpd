@@ -27,22 +27,7 @@
 \titullapa
 \anotacijulapa
 \phantomsection\addcontentsline{toc}{section}{Anotācijas}
-\begin{anotacija}{Anotācija}
-\noindent\ZpdAuthor. \textit{\darbaNosaukums.}\par
-
-Darba mērķis ir izstrādāt olimpiāžu ģeometrijas risinājumu skeneri un noskaidrot, ko tā rādītāji ļauj secināt par grūtību. Skeneris rāda lietotās teorēmas, palīgpunktus un pamatojuma ķēdi. Pāru pārbaudē ar fiksētu budžetu dedukcija ar dotajiem punktiem un režīms ar palīgpunktu meklēšanu apstiprināja tos pašus trīs no 20 Latvijas uzdevumu kopumiem un nevienu no desmit ASV kopumiem. No 63 kontrolpunktiem neviens neieteica parauga konstrukciju 49 no 1479 viena punkta piemēriem un 132 no 504 vairāku punktu piemēriem. Uzdevumu vieta atbilda dalībnieku punktu secībai 18 pāros. Skenerim pietrūka pārbaudītu pierādījumu šo pāru sakārtošanai. Atrastā ceļa sarežģītību, modeļa sakritību ar paraugu un dalībnieku punktus vērtē atsevišķi.
-
-\atslegvardi{automātiskā pierādīšana, palīgkonstrukcija, mašīnmācīšanās}
-\end{anotacija}
-\begin{otherlanguage}{english}
-\begin{anotacija}{Abstract}
-\noindent\ZpdAuthor. \textit{A Scanner for Finding Simple Solutions to Geometry Problems.}\par
-
-This study develops an olympiad geometry solution scanner and asks what its measurements establish about difficulty. The scanner shows the theorems used, auxiliary points and the chain of reasoning. In a paired comparison with a fixed budget, deduction from the given points and search allowing an auxiliary verified the same three of 20 Latvian problem groups and none of ten US groups. Across 63 checkpoints, none proposed the reference construction on 49 of 1,479 one-point examples and 132 of 504 multi-point examples. Problem position agreed with contestants' score order in 18 pairs. Verified proof coverage was too low for the scanner to rank those pairs. The complexity of a recovered route, reference matching by the model and contestant scores are evaluated separately.
-
-\atslegvardi[Keywords]{automated theorem proving, auxiliary construction, machine learning}
-\end{anotacija}
-\end{otherlanguage}
+\input{../darbs/skolas-anotacijas.tex}
 \saturs
 \pamatteksts
 \nenumuretanodala{Ievads}
@@ -69,7 +54,7 @@ Skeneris šo darbu sadala divās daļās. Vispirms ģeometrijas programma ar da�
 
 \textbf{Metodes.} Vienu un to pašu uzdevumu risināja ar trim teorēmu kopām, mainot algebras un palīgpunktu izmantošanu. Modeļa ieteikumus vērtēja pēc sakritības ar zināmu konstrukciju un pēc atrisinātajiem uzdevumiem. Grūtību skolēniem vērtēja atsevišķi pēc publicētajiem dalībnieku punktiem.
 
-\textbf{MI rīku izmantošana.} Ar mākslīgā intelekta (MI) rīku \textit{Claude Code} izstrādāts kods, atlasīti uzdevumi un salīdzināti to formālie pieraksti. Ar \textit{OpenAI Codex} palīdzību veikti aprēķini un pārbaudes, sagatavoti attēli un rediģēts darbs. Abas anotācijas, pamatteksts un secinājumu redakcija ietver ar šo rīku veidotu tekstu \atsauce{Anthropic, 2026; OpenAI, 2026}. Šis ir darba variants autora izvērtēšanai. Galīgais rezultātu skaidrojums un secinājumi jāformulē autoram.
+\textbf{MI rīku izmantošana.} Ar mākslīgā intelekta (MI) rīku \textit{Claude Code} izstrādāts kods, atlasīti uzdevumi un salīdzināti to formālie pieraksti. Ar \textit{OpenAI Codex} palīdzību veikti aprēķini un pārbaudes, sagatavoti attēli, rediģēts darbs un veidots angļu tulkojums. Abas anotācijas, pamatteksts un secinājumu redakcija ietver ar šo rīku veidotu tekstu \atsauce{Anthropic, 2026; OpenAI, 2026}. Šis ir darba variants autora izvērtēšanai. Galīgais rezultātu skaidrojums un secinājumi jāformulē autoram.
 
 \section{No automātiskas pierādīšanas līdz uzdevumu atlasei}
 Automātiskā pierādīšanā no uzdevuma nosacījumiem soli pa solim iegūst jaunus apgalvojumus. Piemēram, zinot, ka divi nogriežņi savieno riņķa līnijas centru ar punktiem uz tās, var secināt, ka nogriežņi ir vienādi. Iegūto vienādību var lietot nākamajā solī. Šādu spriešanu sauc par dedukciju. Deduktīvās datubāzes metode ļauj saglabāt jau iegūtās sakarības un lietot tām nākamos likumus, līdz jaunu secinājumu vairs nav \atsauce{Chou u.~c., 2000, 219.--220.~lpp.}. Tomēr dedukcijai ir būtisks ierobežojums. Ja figūrā nav nosaukts punkts, kas ļautu lietot vajadzīgo teorēmu, risinātājs šo iespēju var arī neatrast.
@@ -149,7 +134,7 @@ Izvēloties riņķa līniju un leņķu likumus, var atrast 11 uzdevumus ar redza
 
 \textbf{Resursu patēriņš.} Vēsturiskos meklējumus veica datorā ar Intel Core i7-1355U procesoru. Pilnās teorēmu kopas meklējumā bez palīgpunktu ieteikumiem visu 64 mēģinājumu mediānais kopējais ilgums ar ielādi bija 50,4~sekundes. Maksimāli novērotā atmiņas patēriņa mediāna bija 199~MiB. Ieskaitīti arī nesekmīgie mēģinājumi. Atverot to pašu izlasi pārlūkā, programma nolasa saglabātos mēģinājumus. Lai izvēlētos citu tēmu un apskatītu jau atrastās soļu virknes, šo meklēšanas laiku nevajag tērēt vēlreiz.
 
-\textbf{Neatkarīgs ievadu krājums.} No publicētā JGEXDiv v1 krājuma 140 pierakstiem skeneris pieņēma 83 pierakstus no 81 uzdevuma. Sākotnējā pārbaudē ar 15 sekunžu meklēšanas budžetu dedukcija deva 35 soļu izdrukas, bet režīms ar palīgpunktu ieteikumiem --- 33. Abos režīmos apstiprināja tos pašus divus pierādījumus no dotajiem punktiem. Pēc meklēšanas uzlabojuma dedukcija deva 37 izdrukas. Atkārtojot šo 37 izdruku pārbaudi ar paplašināto pārbaudītāju, sakrita sākuma figūras un izdrukātie soļi. Apstiprināto izdruku skaits pieauga no septiņām līdz 19. Papildu apstiprinājumi galvenokārt attiecas uz sākuma konstrukciju īpašībām. Pieraksti un mērījumi pieejami mapē \nolinkurl{results/difficulty/dec17-evening/} \atsauce{Genevaux un Frieder, 2026}.
+\textbf{Neatkarīgs ievadu krājums.} No publicētā JGEXDiv v1 krājuma 140 pierakstiem skeneris pieņēma 83 pierakstus no 81 uzdevuma \atsauce{Genevaux un Frieder, 2026}. Jaunākajā pāru pārbaudē ar vienādām sākuma figūrām abi režīmi apstiprināja tos pašus 27 no 83 pierakstiem. Vēlākā pārbaudē ar jaunāku pārbaudītāju apstiprināja 29 no 37 atsevišķi saglabātām dedukcijas izdrukām. Vienpadsmit no 29 pierādījumiem satur pārbaudītus dedukcijas soļus, 18 mērķus apstiprina tieši to sākuma konstrukcija. Abi saucēji atšķiras, jo pirmais raksturo pilnu meklēšanu, otrais --- saglabāto izdruku pārbaudi. \nolinkurl{results/difficulty/dec19/}
 
 \subsection{Ko lietotājs uzzina no atlases?}
 Izvēloties leņķu metodi riņķa līnijā un atļaujot tikai leņķu algebru, sešiem ierakstiem atrodas vismaz viena soļu virkne, kas iekļaujas šajā izvēlē. Atļaujot arī garumu attiecību algebru, atlase aptver 11 ierakstus. Šie skaitļi iegūti, pārskatot jau saglabātos risinājumus. Ar abiem algebras veidiem četru likumu kopā par ievilktajiem leņķiem iekļaujas četru ierakstu izdrukas, bet četru likumu kopā par līdzību pēc diviem leņķiem --- viena ieraksta izdruka. \href{https://zpd.aniwe.me/?tema=circle_angle_method\&algebra=angles\&atlase=tikai\#atlase}{Atverot šo atlasi skenerī}, var pārbaudīt katras izdrukas soļus un mainīt atļautos paņēmienus.
@@ -166,7 +151,7 @@ Izvēloties leņķu metodi riņķa līnijā un atļaujot tikai leņķu algebru, 
 \caption{Paņēmienu biežums risinājumā ar hordas viduspunktu. Vienādsānu trijstūra pamata leņķu un vienādu rādiusu īpašību izmantoja katru četras reizes}\label{fig:panemieni}
 \end{figure}
 
-\textbf{Viena mērķa pārbaude ar citu metodi.} Skolas olimpiādes uzdevuma formālajā pierakstā $C_1$ ir $C$ atspoguļojums pret taisni $BL$. Tā kā $B$ paliek uz vietas un $M$ ir $BC$ viduspunkts, punkta $M$ atspoguļojums ir $BC_1$ viduspunkts. Tas atrodas uz perpendikula pret $BL$, kas iet caur $M$. Ja krustpunkts ir viennozīmīgs, tas ir ievadē nosauktais $A$. Atspoguļojums saglabā attālumu līdz $B$, tāpēc $AB=BM$ un $BC=2AB$. Šī pārbaude attiecas uz formālā pieraksta mērķi. Visu skenera soļu atkārtošana ir cits pārbaudes uzdevums.
+\textbf{Viena mērķa pārbaude ar citu metodi.} Skolas olimpiādes uzdevuma formālajā pierakstā (\ref{fig:izvedums}~attēls) $C_1$ ir $C$ atspoguļojums pret taisni $BL$. Tā kā $B$ paliek uz vietas un $M$ ir $BC$ viduspunkts, punkta $M$ atspoguļojums ir $BC_1$ viduspunkts. Tas atrodas uz perpendikula pret $BL$, kas iet caur $M$. Ja krustpunkts ir viennozīmīgs, tas ir ievadē nosauktais $A$. Atspoguļojums saglabā attālumu līdz $B$, tāpēc $AB=BM$ un $BC=2AB$. Šī pārbaude attiecas uz formālā pieraksta mērķi. Visu skenera soļu atkārtošana ir cits pārbaudes uzdevums.
 
 \textbf{Cik dažādi ir paņēmieni?} Risinājuma kartītē (\ref{fig:panemieni}~attēls) skeneris saskaita atšķirīgos ģeometrijas likumus un atsevišķi atzīmē algebras veidu. Ja to pašu paņēmienu izmanto vairākos soļos, var redzēt, cik lietojumu atkārtojas pēc pirmā. Secinājumu savstarpējās atsauces ļauj sekot garākajai ķēdei līdz mērķim. Kartītē norāda retāko šā risinājuma paņēmienu un to, cik uzdevumos tas novērots. Katru uzdevumu skaita vienreiz arī tad, ja vairākos režīmos atrasts tāds pats ceļš. No 20 ierakstiem ar soļu izdrukām leņķu algebra parādījās visos, bet garumu attiecību algebra --- desmit. Četros ierakstos atrada ceļus ar atšķirīgu izmantoto paņēmienu kopumu. Vēl citus, neatrastus risinājumus šis salīdzinājums neaptver.
 
@@ -182,7 +167,7 @@ Viena un tā paša modeļa pārbaudē vairāk apmācības soļu uzlaboja četru 
 63 no 65 ieplānotajām Windows pārbaudēm pabeidza uz vienas un tās pašas 1983 piemēru testa kopas. \ref{fig:nesakritibas}~attēlā saskaitīti piemēri, kuros paraugu nesasniedza neviens no 63 kontrolpunktiem. Vairāku palīgpunktu piemēros šādu nesakritību bija 132 no 504 jeb 26,2\,\%. Tās pieauga no 3,3\,\% viena punkta piemēros līdz 47,0\,\% piemēros ar vismaz trim punktiem. Salīdzinājums attiecas uz šiem etaloniem un četru ieteikumu budžetu. Rādītājs ieskaita atšķirīgas derīgas konstrukcijas starp nesakritībām.
 
 \begin{figure}[H]\centering
-\includegraphics[width=.94\linewidth]{latvian-figures/windows-persistent-misses.pdf}
+\includegraphics[width=.94\linewidth]{../darbs/latvian-figures/windows-persistent-misses.pdf}
 \caption{Parauga konstrukcijas, kas neparādījās starp četriem ieteikumiem nevienā no 63 modeļu pārbaudēm. Sadalījums pēc palīgpunktu skaita paraugā}\label{fig:nesakritibas}
 \end{figure}
 
@@ -225,31 +210,7 @@ Melnrakstā plānotie mērījumi un aizpildāmā rezultātu tabula apkopoti \ref
 
 \end{secinajumi}
 \ifdefined\nakotnesSecinajumi\nakotnesSecinajumi\fi
-\begin{avoti}\interlinepenalty=10000
-\avots Anthropic. (2026. gada novembris). \href{https://claude.com/product/claude-code}{\textit{Claude Code}} [tiešsaiste]. Precīza versija un lietošanas diena nav reģistrēta. Pieejams: \url{https://claude.com/product/claude-code}.
-\avots Avotiņa, M., Šuste, A. (2016). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Gramatas/Uzd_krajumi/Mat_Sac_4-9_15-16_2016.pdf\#page=147}{\textit{Matemātikas sacensības 4.--9. klasēm 2015./2016. mācību gadā}}. Rīga, Latvijas Universitāte. 153~lpp. ISBN 978-9934-556-18-0. Pieejams: \url{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Gramatas/Uzd_krajumi/Mat_Sac_4-9_15-16_2016.pdf}.
-\avots Bičkovs, A.~A. (2026). \href{https://github.com/Sweeeeeeeee/zpd}{\textit{Vieglu ģeometrijas risinājumu skeneris. Kods un mērījumi}} [tiešsaiste]. Publicētais mērījumu arhīvs, versija \texttt{0d40162}. \href{https://zpd.aniwe.me/}{Skenera saskarne}: \url{https://zpd.aniwe.me/}. Kods [skatīts 2026. gada 5. decembrī]: \url{https://github.com/Sweeeeeeeee/zpd}.
-\avots Chervonyi, Y., Trinh, T. H., Olšák, M., u.~c. (2025). \href{https://www.jmlr.org/beta/papers/v26/25-1654.html}{\textit{Gold-medalist Performance in Solving Olympiad Geometry with AlphaGeometry2}}. \textit{JMLR}, 26(241), 1--39.
-\avots Chou, S.-C., Gao, X.-S., Zhang, J.-Z. (2000). \href{https://doi.org/10.1023/A:1006171315513}{A Deductive Database Approach to Automated Geometry Theorem Proving and Discovering}. \textit{Journal of Automated Reasoning}, 25, 219--246.
-\avots Cornell University. (b.g.). \href{https://optimization.cbe.cornell.edu/index.php?title=Set_covering_problem}{Set covering problem}. \textit{Computational Optimization Open Textbook} [tiešsaiste].
-\avots Genevaux, A., Frieder, S. (2026). \href{https://proceedings.mlr.press/v306/genevaux26a.html}{\textit{Position: Mathematical DSL Benchmarks Need Executable Interface Contracts}}. \textit{Proceedings of Machine Learning Research}, 306, 170262--170282.
-\avots IMO. (b.g.). \href{https://www.imo-official.org/results/}{\textit{International Mathematical Olympiad. Individual Results}} [tiešsaiste]. [skatīts 2026. gada 5. decembrī]. Pieejams: \url{https://www.imo-official.org/results/}.
-\avots Loshchilov, I., Hutter, F. (2019). \href{https://arxiv.org/pdf/1711.05101v3}{Decoupled Weight Decay Regularization}. \textit{International Conference on Learning Representations}. 19~p.
-\avots LU NMS. (b.g.). \href{https://www.nms.lu.lv/arhivs-un-materali/uzdevumu-arhivs/}{\textit{Olimpiāžu uzdevumu arhīvs}} [tiešsaiste]. Latvijas Universitātes A.~Liepas Neklātienes matemātikas skola [skatīts 2026. gada 3. decembrī]. Pieejams: \url{https://www.nms.lu.lv/arhivs-un-materali/uzdevumu-arhivs/}.
-\avots LU NMS. (1999a). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/SOL/1990-2000/so50_uzd.pdf}{\textit{50. sagatavošanās olimpiāde matemātikā. 1999./2000. m.g. Uzdevumi}} [tiešsaiste]. 5~lpp. 10.~klase, 00.29.~uzdevums [skatīts 2026. gada 5. decembrī]. Pieejams: \url{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/SOL/1990-2000/so50_uzd.pdf}.
-\avots LU NMS. (1999b). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/SOL/1990-2000/so50_atr.pdf\#page=7}{\textit{50. sagatavošanās olimpiāde matemātikā. 1999./2000. m.g. Atrisinājumi}} [tiešsaiste]. 11~lpp. 00.29.~uzdevuma risinājums, 7.~lpp. [skatīts 2026. gada 5. decembrī]. Pieejams: \url{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/SOL/1990-2000/so50_atr.pdf}.
-\avots LU NMS. (2002). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/AMO/2000-2010/29aol_uzd.doc}{\textit{Latvijas 29. atklātās matemātikas olimpiādes uzdevumi}} [tiešsaiste]. 8~lpp. 10.~klase, 4.~uzdevums [skatīts 2026. gada 5. decembrī]. Pieejams: \url{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/AMO/2000-2010/29aol_uzd.doc}.
-\avots LU NMS. (2022). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/AMO/2020-2030/_2022_AMO_uzdevumi.pdf\#page=5}{\textit{Latvijas atklātās matemātikas olimpiādes uzdevumi}}. 9.~klase, 3.~uzdevums.
-\avots LU NMS. (2025a). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Dazadi/VOL_2025_rezultati_publicet_atlase.xlsx}{\textit{Rezultāti ar aicinātajiem uz IMO atlases sacensībām}} [tiešsaiste]. 75.~valsts olimpiāde, 9.~klase [skatīts 2026. gada 3. decembrī]. Pieejams: \url{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Dazadi/VOL_2025_rezultati_publicet_atlase.xlsx}.
-\avots LU NMS. (2025b). \href{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_rezultati.pdf}{\textit{Neklātienes nodarbības vidusskolēniem. 2024./2025. mācību gada 5. kārtas rezultāti}} [tiešsaiste]. 1~lpp. [skatīts 2026. gada 5. decembrī]. Pieejams: \url{https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/NNV/NNV_2024-2025/NNV_5_rezultati.pdf}.
-\avots OpenAI. (2026. gada 3.--5. un 17. decembris). \href{https://openai.com/codex/}{\textit{Codex (3.--5. decembrī GPT-6.2 Astra, 17. decembrī GPT-6). Analīze un darba redakcijas}} [tiešsaiste]. Pieejams: \url{https://openai.com/codex/}.
-\avots Rostami, S., Neri, F., Gyaurski, D. (2020). \href{https://doi.org/10.1007/s42979-020-00265-1}{On Algorithmic Descriptions and Software Implementations for Multi-objective Optimisation: A Comparative Study}. \textit{SN Computer Science}, 1, 247.
-\avots Sicca, V., Xia, T., Fédérico, M., Gorinski, P. J., Frieder, S., Jui, S. (2024). \href{https://arxiv.org/html/2411.11938v1}{\textit{Newclid: A User-Friendly Replacement for AlphaGeometry}}. Pirmpublikācija, arXiv:2411.11938v1. 51~p.
-\avots Trinh, T. H., Wu, Y., Le, Q. V., He, H., Luong, T. (2024). \href{https://doi.org/10.1038/s41586-023-06747-5}{Solving olympiad geometry without human demonstrations}. \textit{Nature}, 625, 476--482. DOI: 10.1038/s41586-023-06747-5.
-\avots University of Washington. (b.g.). \href{https://www.washington.edu/assessment/scanning-scoring/scoring/reports/item-analysis/}{Understanding Item Analyses} [tiešsaiste].
-\avots Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., Polosukhin, I. (2017). \href{https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html}{Attention Is All You Need}. \textit{Advances in Neural Information Processing Systems}, 30, 5998--6008.
-\avots Zhu, M., Wang, Z., Ji, S., Du, Z., Ke, J., Deng, X., Yin, Z., Huang, X., Wang, H., Chen, W. (2025). \href{https://arxiv.org/html/2509.21896v1}{\textit{GenesisGeo: Technical Report}}. Pirmpublikācijas 1.~versija, arXiv:2509.21896v1. 7~p.
-\end{avoti}
+\input{../darbs/skolas-avoti.tex}
 \pielikums{Modeļu apmācības iestatījumi un pārbaudes}\label{piel:iestatijumi}
 Visās četrās apmācībās lietoja to pašu 76 tokenu vārdnīcu, sēklu 0, kontekstu līdz 512 tokeniem un AdamW optimizatoru. Ievades un izvades svari ir kopīgi, un vārdu iegultņu matricā rezervētas 1024 vietas. Lineārajiem slāņiem nav nobīdes parametra. Matricu svaru dilšanas koeficients ir 0,1, vienas dimensijas svariem dilšanu nepiemēro. Optimizatora koeficienti ir $\beta_1=0{,}9$, $\beta_2=0{,}95$. AdamW svaru dilšanu nošķir no zuduma gradienta atjauninājuma \atsauce{Loshchilov un Hutter, 2019, 2.--3.~lpp.}. Modeļu iestatījumi apkopoti 1.~pielikuma 1.~tabulā.
 

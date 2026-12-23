@@ -2,12 +2,18 @@
 PY ?= $(shell if test -x ../.venv-newclid/bin/python; then echo ../.venv-newclid/bin/python; else echo python3; fi)
 LATEXMK ?= latexmk
 
-.PHONY: all figures english-figures latvian-figures paper paper-english paper-latvian preliminary draft presentation poster template publication submission submission-preview check clean
+.PHONY: all figures english-figures latvian-figures paper paper-english paper-latvian paper-school-english preliminary draft presentation poster template publication submission submission-preview check check-school-papers check-defense clean
 all: paper presentation poster draft
 
 # Ātra gatavo failu pārbaude bez apmācības vai jaunas PDF salikšanas.
 check:
 	$(PY) scripts/check_materials.py
+
+check-school-papers:
+	$(PY) scripts/check_materials.py --school-papers
+
+check-defense:
+	$(PY) scripts/check_materials.py --defense
 
 figures:
 	$(PY) scripts/make_figures.py
@@ -35,6 +41,9 @@ paper-english: english-figures
 
 paper-latvian: latvian-figures
 	$(call compile_tex,darbs,zpd-lv,-lualatex)
+
+paper-school-english:
+	$(call compile_tex,darbs,zpd-school-en,-lualatex)
 
 draft: figures
 	$(call compile_tex,melnraksti,darbs,-lualatex)

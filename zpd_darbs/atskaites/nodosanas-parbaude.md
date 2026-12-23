@@ -18,7 +18,7 @@ Latviešu iesnieguma PDF un angļu tulkojums ir viena darba divi valodas izdevum
 | Atsauces un MI (§1.5, §2.1; 4.–5. pielikums) | Citētie avoti sakrīt ar sarakstu. Pārbaudīt datu izcelsmi, attēlu autorību un saites. Pārbaudīt rīku izstrādātāju, nosaukumu, versiju un datumus, ja tie reģistrēti. Skaidri izcelt būtisko MI veidoto saturu. |
 | Iesniedzamais PDF (§3) | Izveidot no apstiprinātā avota ar licencētiem fontiem un privātajiem tituldatiem. Pārbaudīt fontu iegulšanu, teksta atlasi, latviešu diakritiskās zīmes, iegūtos lapu attēlus un saites. |
 | Datorprezentācija (§4.2–4.3) | Pirmajā slaidā titullapas informācija. Lielākā daļa laika un slaidu atvēlēta rezultātiem. Pārbaudīt salasāmību auditorijā, aptuveni 40–44 pt virsrakstus un vismaz 28 pt pamattekstu, avotus, un izmēģināt līdz 7 minūšu runu, ja posma organizators nav noteicis citādi. |
-| Plakāts (§4.1–4.3) | Valsts posmā paredzēts stenda ziņojums; konkrēto izmēru un laiku pārbauda posma nolikumā. A0 vertikālais makets ir sagatave. Virsrakstā ir tituldati. Attēli rāda metodi un galvenos rezultātus; teksts salasāms no attāluma. Izmēģināt līdz 4 minūšu ziņojumu un atbildes uz jautājumiem. |
+| Plakāts (§4.1–4.3) | Valsts posmā paredzēts stenda ziņojums. Konkrēto izmēru un laiku pārbauda posma nolikumā. A0 vertikālais makets ir sagatave. Virsrakstā ir tituldati. Attēli rāda metodi un galvenos rezultātus; teksts salasāms no attāluma. Izmēģināt līdz 4 minūšu ziņojumu un atbildes uz jautājumiem. |
 
 Oficiālie avoti: [2026./2027. gada VIAA vadlīnijas](../vadlinijas/vadlinijas_zpd_2026_2027.pdf) un [51. konferences nolikums VIAA dokumentu lapā](https://www.viaa.gov.lv/lv/dokumenti). Vadlīnijas nosaka pamata noformējumu, konferences un skolas nolikumi precizē norisi.
 

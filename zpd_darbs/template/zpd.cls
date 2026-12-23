@@ -173,6 +173,7 @@
 \logotips{logo_rtu_izv.png}
 
 %% Izkārtojums kā RTU IZV paraugā (zpd_darbs/vadlinijas/example_rtu_izv.pdf) un vadlīniju 3. pielikumā.
+\providecommand{\ZpdResearchLabel}{Zinātniskās pētniecības darbs}
 \newcommand{\zpd@titleperson}[2]{%
   \textbf{#1:}%
   \ifzpd@logo\\\else\space\fi
@@ -188,7 +189,7 @@
     \zpdlabel{Darba nosaukums}\par
     {\fontsize{16}{19}\selectfont\bfseries\zpd@nosaukums\par}
     \vspace{1.0cm}
-    \zpdlabel{Zinātnes nozaru grupa / nozare}Zinātniskās pētniecības darbs%
+    \zpdlabel{Zinātnes nozaru grupa / nozare}\ZpdResearchLabel%
     \ifzpd@logo\space\else\par\fi
     \zpd@nozaru\par
     \ifzpd@logo\vspace{1.0cm}\else\vspace{\stretch{1.7}}\fi
@@ -225,8 +226,9 @@
 
 %% ---------------------------------------------------------------- avotu saraksts (5. pielikums)
 %% Alfabētiski, bez numuriem, ar karājošo atkāpi, nav abpusēji izlīdzināts.
+\providecommand{\ZpdSourcesHeading}{Izmantotās literatūras un informācijas avotu saraksts}
 \newenvironment{avoti}{%
-  \nenumuretanodala{Izmantotās literatūras un informācijas avotu saraksts}
+  \nenumuretanodala{\ZpdSourcesHeading}
   \begin{list}{}{\setlength{\leftmargin}{1.25cm}\setlength{\itemindent}{-1.25cm}
      \setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}}\raggedright}
   {\end{list}}
@@ -235,6 +237,7 @@
 \newcommand{\atsauce}[1]{(#1)}
 
 %% ---------------------------------------------------------------- pielikumi
+\providecommand{\ZpdAppendixHeading}[1]{#1.~pielikums}
 \newcounter{pielikums}
 \newcount\zpd@mainpages
 \newcommand{\pielikums}[1]{%
@@ -243,8 +246,8 @@
     \global\zpd@mainpages=\numexpr\value{page}-1\relax
   \fi
   \refstepcounter{pielikums}\phantomsection
-  \addcontentsline{toc}{section}{\thepielikums.~pielikums. #1}
-  \begin{flushright}\thepielikums.~pielikums\\\relax #1\end{flushright}\vspace{6pt}}
+  \addcontentsline{toc}{section}{\ZpdAppendixHeading{\thepielikums}. #1}
+  \begin{flushright}\ZpdAppendixHeading{\thepielikums}\\\relax #1\end{flushright}\vspace{6pt}}
 
 \ifzpd@submission
   \AtEndDocument{%
