@@ -32,7 +32,7 @@ def audit(evidence, split_path):
                     raise ValueError(f"{slot}/{seed}: paired receipt incomplete")
                 checked_pair(*arms, [train for train, _ in pair])
                 observed[seed] = arms
-            report = summarize_study({"phase": "dec20–23 receipt snapshot", "arms": labels,
+            report = summarize_study({"phase": manifest.get("phase", "dec20–23 receipt snapshot"), "arms": labels,
                                       "coverage": {"complete": len(observed)}, "unpaired_plan_seeds": unpaired,
                                       "pairs": observed}, figures, masks)
             report["slot"] = slot

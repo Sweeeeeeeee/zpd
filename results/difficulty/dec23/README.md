@@ -40,6 +40,19 @@ For Small, the 8,000 and 10,000-update runs took 1.31 and 1.65 times as long as 
 
 Rates use the same 504 multi-point references and the top four proposals. The checkpoints were selected by validation loss. Each budget followed its corresponding learning-rate schedule. The samples differ by seed and worker, so these rows cannot attribute the difference solely to architecture. Proof completion was outside this train/test protocol.
 
+## Replication on newly completed seeds
+
+The second snapshot contains 73 matched pairs from the existing queues. Both held-out tests in each pair finished after 08:42 Riga time on December 23. The 18:42 snapshot contained all 73 eligible pairs with complete receipts, below the cap of 32 per worker, phase and recipe. The worker and seed keys are disjoint from the initial 255-pair audit. Both use the same frozen test split and checkpoint-selection checks. [Replication output](fresh-fleet-complete-pairs.json)
+
+| Worker and matched change | Pairs | Multi-point exact matching, percentage-point change (95% interval) | Median training-time multiplier |
+| --- | ---: | ---: | ---: |
+| o8, Small, 6,000 to 10,000 updates at microbatch eight | 32 | +8.36 (+5.91 to +10.71) | 1.65× |
+| o5, Small to Medium SwiGLU, 8,000 updates | 14 | +5.81 (+2.55 to +9.26) | 1.41× |
+| o7, Medium SwiGLU, 8,000 to 10,000 updates | 11 | +0.92 (−2.66 to +4.43) | 1.24× |
+| o3, Medium GELU to SwiGLU, 8,000 updates | 16 | −0.38 (−2.95 to +2.16) | 1.06× |
+
+For Small at microbatch eight, the increase on the hardest 115 references, with three or more points, was 4.35 percentage points (+1.85 to +7.39). It was smaller than the gain across all 504 multi-point references. The o5 comparison changes architecture and activation together. The replication draws new training seeds and keeps the same evaluation figures, so it checks seed sensitivity on this data. It does not estimate transfer to a different dataset.
+
 ## Reproduction
 
 The audit accepts the SS2 receipt snapshot with its plan summary and the same frozen GenesisGeo split used elsewhere. The report stores the SHA-256 digest of the test split and the receipt plan and the subset counts by phase. Audit output is aggregate and does not include credentials, model weights, machine usernames or checkpoint paths.
