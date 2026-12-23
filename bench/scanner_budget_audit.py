@@ -83,20 +83,85 @@ def compare_budgets(short, long, groups):
     }
 
 
+def compare_recovery(raw, allowance_raw, primary, groups):
+    recovery, allowance = json.loads(raw), json.loads(allowance_raw)
+    if (recovery["source_sha256"] != allowance["source_sha256"]
+            or recovery["baseline_sha256"] != {cohort: sha256(value).hexdigest() for cohort, value in primary.items()}
+            or recovery["options"] != {"traceback_recovery_s": 3}):
+        raise ValueError("Recovery runs need the same measured source tree and frozen primary archives.")
+    if allowance["recovery_seconds"] != [3, 6]:
+        raise ValueError("Expected the frozen three- and six-second recovery allowances.")
+    recovered_by_goal = {row["id"]: row["recovery"] for row in recovery["cases"] if row["cohort"] == "latvian"}
+    for row in allowance["cases"]:
+        short, long = row["results"]["3"], row["results"]["6"]
+        if (short != recovered_by_goal.get(row["id"]) or short["input"] != long["input"]
+                or short["limits"] != long["limits"]
+                or figure_points(short["original_figure"]) != figure_points(long["original_figure"])):
+            raise ValueError(f"{row['id']}: the recovery allowance changed more than the recovery setting.")
+
+    trials = {}
+    for cohort, baseline in primary.items():
+        baseline = {row["id"]: row["result"] for row in json.loads(baseline)["results"] if row["policy"] == "deduction"}
+        cases = {case["id"]: case for case in recovery["cases"] if case["cohort"] == cohort}
+        if set(baseline) != set(cases):
+            raise ValueError("Recovery needs the complete source-reviewed deduction cohort.")
+        stored, checked = set(), set()
+        for ident, original in baseline.items():
+            row = cases[ident]
+            replayed = row["recovery"]
+            if (row["baseline"] != original or replayed["input"] != original["input"]
+                    or not replayed["source_reviewed"] or replayed["limits"] != original["limits"]
+                    or figure_points(replayed["original_figure"]) != figure_points(original["original_figure"])):
+                raise ValueError(f"{ident}: recovery changed the input, figure or search budget.")
+            if proof_checked(original):
+                stored.add(ident)
+            if proof_checked(replayed):
+                checked.add(ident)
+        trials[cohort] = {
+            "goals": len(baseline),
+            "baseline_groups": tally(groups[cohort], stored),
+            "recovery_groups": tally(groups[cohort], checked),
+            "gained_goals": sorted(checked - stored),
+            "lost_goals": sorted(stored - checked),
+            "recovered_transcripts": sum(row["recovery"]["traceback_recovered"] for row in cases.values()),
+        }
+    return {
+        "reports_sha256": {"allowance": sha256(allowance_raw).hexdigest(), "holdout": sha256(raw).hexdigest()},
+        "search_seconds": 15,
+        "recovery_seconds": 3,
+        "deduction": trials,
+        "allowance_diagnostic": {
+            "goals": len(allowance["cases"]),
+            "verified_goals": {seconds: sorted(case["id"] for case in allowance["cases"]
+                                                if proof_checked(case["results"][seconds]))
+                               for seconds in ("3", "6")},
+        },
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reports", type=Path, help="directory with the latvian/usamo 15/30-second JSON reports")
     parser.add_argument("plan", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--with-recovery", action="store_true", help="audit the optional recovery follow-up in the report directory")
     args = parser.parse_args()
     result = {}
+    groups, primary = {}, {}
     for cohort in ("latvian", "usamo"):
-        groups = json.loads((args.plan / f"{cohort}-groups.json").read_bytes())
+        groups[cohort] = json.loads((args.plan / f"{cohort}-groups.json").read_bytes())
         short, long = ((args.reports / f"{cohort}-{seconds}.json").read_bytes() for seconds in (15, 30))
+        primary[cohort] = short
         result[cohort] = {
             "reports_sha256": {"short": sha256(short).hexdigest(), "long": sha256(long).hexdigest()},
-            **compare_budgets(json.loads(short), json.loads(long), groups),
+            **compare_budgets(json.loads(short), json.loads(long), groups[cohort]),
         }
+    if args.with_recovery:
+        result["traceback_recovery"] = compare_recovery(
+            (args.reports / "recovery-holdout-raw.json").read_bytes(),
+            (args.reports / "recovery-allowance-raw.json").read_bytes(),
+            primary, groups,
+        )
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
 
 
