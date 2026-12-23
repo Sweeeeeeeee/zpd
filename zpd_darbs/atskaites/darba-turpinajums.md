@@ -23,6 +23,8 @@ Aizstāvēšanas failu pārbaudes veic ar `make check-school-papers check-defens
 
 Windows mērījumu jaunie pāri ir [23. decembra audita mapē](../../results/difficulty/dec23/). o8 un o3 pabeidza visus 32 papilddarbus. Pārbaudīti visi astoņi Small un četri Medium GELU trīs budžetu salīdzinājumi. Atsevišķajam mērījumam glabā to pašu testa sadalījumu, konfigurācijas un prognožu kontrolsummas. [Budžetu rezultāti](../../results/difficulty/dec23/targeted-budget-results.json) Šim posmam Kaggle uzdevumi nav paredzēti.
 
+Pirmā sesija noslēdzās 23. decembrī plkst. 08.42 pēc Rīgas laika. SS2 saņēma aktuālu stāvokli no o3, o5, o7 un o8. Katram bija aktīva atšķirīga apmācība un spēkā esošs pieprasījums datoram neiemigt dīkstāvē. Pārējiem sešiem aktuāla savienojuma nebija. Koordinatorā visām desmit vietām palika iesāktās darba rindas. SS2 bija brīvi 2,59 GiB. Vietējā diska atlikums bija 6,1 GiB.
+
 Pārvietojot darba sesiju artefaktus, vispirms noskaidro, kuri faili ir vienīgā svaru, sertifikātu vai pārbaudes izdruku kopija. Saglabā arhīvu un atjaunošanas ceļu. Pirms tīrīšanas pārbauda, kuri darba koki vajadzīgi vēsturisko mērījumu atkārtošanai. Privātus tituldatus un jebkādas piekļuves atslēgas ārpus darba kopijas nepievieno.
 
 ## Pārbaudes šajā darba kokā
@@ -31,7 +33,7 @@ Pārvietojot darba sesiju artefaktus, vispirms noskaidro, kuri faili ir vienīg�
 - Abās aizstāvēšanas valodās ir septiņi slaidi ar runātāja piezīmēm. Tabula un diagramma ir rediģējamas. PPTX atvērti un pārveidoti uz PDF ar LibreOffice Impress. Plakāti pārbaudīti kā vienas lapas A0 PDF.
 - Vietējais skenera HTTP serveris atdeva sešus aktuālos PDF un divus PPTX un atsevišķi pārbaudīja abus sešstūra mērķus. Vietnes eksporta tests salīdzināja visus astoņus failus baitu līmenī. Atsevišķi atvēra no eksporta izvilkto skeneri ar mitināšanas ierobežojumiem un pārbaudīja abus sešstūra mērķus. Publiskās vietnes izvietojums šajā posmā nav mainīts.
 - No sākotnējā darba koka pārnesa grūtības filtrus, Pareto ceļu salīdzinājumu un triju uzdevumu punktu kopsavilkumus. Mobilā pārlūka izmērā pārbaudīja 6 no 64 atlasi, ceļa profila skaitļus, ierobežojuma maiņu, CSV lejupielādi un tajā saglabātas saites atvēršanu ar precīzi atjaunotiem filtriem un dalībnieku punktu kartīti.
-- Projekta pārbaudēs, izlaižot abas Kaggle testu datnes, bija 367 sekmīgi testi un divi izlaisti. Abi izlaistie procesu laika robežu testi bija sekmīgi atsevišķā izpildē. Pārlūka atlases JavaScript pārbaude bija sekmīga. Pēc eksporta labojuma atkārtoti izpildīja visus desmit publicēšanas testus.
+- Pēc skenera saskarnes un eksporta labojumiem projekta pārbaudē bija 368 sekmīgi testi un divi izlaisti. Abas Kaggle testu datnes izslēdza no šīs izpildes. Abi izlaistie procesu laika robežu testi bija sekmīgi atsevišķā izpildē. Sekmīgi izpildīja arī JavaScript atlases pārbaudes.
 - Izolētajam Git darba kokam izmantots esošais Newclid pievienojums ar kontrolētu versiju un no repozitorija arhīva atspiesta validācijas datne. Pārbaudes ar šīm atkarībām neprasa Python pakotņu jauninstalēšanu.
 
 Pāru audita avota pakotne glabājas darba koka privātajā pierādījumu mapē `geo-lm/runs/evidence/2026-12-23/paired-receipts.tar.gz`. Mape ir izslēgta no Git. Avota pakotnes SHA-256 ir `a5fa41654d8fc468846b85f05baea81e0b281b08a0ce4b361b88f0aba5925d54`.
