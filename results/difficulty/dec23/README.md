@@ -53,6 +53,19 @@ The second snapshot contains 73 matched pairs from the existing queues. Both hel
 
 For Small at microbatch eight, the increase on the hardest 115 references, with three or more points, was 4.35 percentage points (+1.85 to +7.39). It was smaller than the gain across all 504 multi-point references. The o5 comparison changes architecture and activation together. The replication draws new training seeds and keeps the same evaluation figures, so it checks seed sensitivity on this data. It does not estimate transfer to a different dataset.
 
+### Small gains by reference difficulty
+
+The 16 fresh Medium GELU checkpoints on o3 defined difficulty bands by the frequency of exact top-four reference matching. The 32 fresh Small pairs on o8 then measured the 6,000-to-10,000 effect in those bands. Workers, seeds and model recipes for defining the bands were separate from the budget comparison. [Difficulty-band output](small-budget-difficulty.json) · [English figure](small-budget-difficulty-en.pdf) · [Latviešu attēls](small-budget-difficulty-lv.pdf)
+
+| Medium reference matching frequency | Multi-point references | Small match at 6,000 | Small match at 10,000 | Change, percentage points (95% interval) |
+| --- | ---: | ---: | ---: | ---: |
+| Zero | 186 | 0.82% | 0.71% | −0.12 (−0.86 to +0.52) |
+| Above zero, up to 1/3 | 153 | 10.19% | 15.18% | +4.98 (+1.41 to +8.38) |
+| Above 1/3, up to 2/3 | 76 | 26.89% | 47.66% | +20.76 (+14.00 to +27.77) |
+| Above 2/3 | 89 | 53.51% | 74.79% | +21.28 (+14.47 to +28.75) |
+
+The 165 references in the upper two bands contributed 82% of the net new matching events. In the zero-match band, only 40 seed–reference outcomes gained a match and 47 lost one. These counts describe the fixed figures and the available reference checkpoints. They identify where extra updates helped on this split. A zero-match band does not establish that the construction is out of reach for another model or search procedure.
+
 ## Reproduction
 
 The audit accepts the SS2 receipt snapshot with its plan summary and the same frozen GenesisGeo split used elsewhere. The report stores the SHA-256 digest of the test split and the receipt plan and the subset counts by phase. Audit output is aggregate and does not include credentials, model weights, machine usernames or checkpoint paths.
@@ -60,6 +73,7 @@ The audit accepts the SS2 receipt snapshot with its plan summary and the same fr
 ```sh
 python -m bench.difficulty_fleet_snapshot "$RECEIPTS" "$FIGURE_SPLIT" /tmp/fleet-complete-pairs.json
 python -m bench.difficulty_matched_budgets "$RECEIPTS" "$TARGETED" "$FIGURE_SPLIT" /tmp/targeted-budget-results.json
+python -m bench.difficulty_fleet_snapshot "$FRESH_RECEIPTS" "$FIGURE_SPLIT" /tmp/small-budget-difficulty.json --small-difficulty
 ```
 
 The targeted receipt folder contains the files from the same coordinator archives and a copy of the exact [targeted plan](targeted-budget-plan.json) under its published filename.

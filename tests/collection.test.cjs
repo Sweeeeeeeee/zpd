@@ -21,6 +21,11 @@ test('archived search and theorem compatibility remain distinct on the published
   assert.equal(scan('circles', 'all', 'merits').length, 11);
   assert.throws(() => scan('circle_angle_method', 'angles', 'merits'));
   assert.equal(scan('circle_angle_method', 'all', 'tikai').length, 11);
+  const allHistoricalPaths = index.entries.flatMap(({traces}) =>
+    [...new Map(traces.map(path => [path.run.footprint.signature, path])).values()]);
+  assert.equal(allHistoricalPaths.length, 25);
+  assert.equal(allHistoricalPaths.filter(path => path.difficulty.groupCount === 1).length, 17);
+  assert.equal(allHistoricalPaths.filter(path => path.difficulty.groupCount === 2).length, 8);
   const angleOnly = scan('circle_angle_method', 'angles', 'tikai');
   assert.equal(angleOnly.length, 6);
   assert.ok(angleOnly.every(row => new Set(row.paths.map(p => p.run.footprint.signature)).size === row.paths.length));

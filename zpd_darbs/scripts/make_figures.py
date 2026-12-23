@@ -84,6 +84,40 @@ def difficulty_figure() -> None:
     plt.close(fig)
 
 
+def budget_difficulty_figure() -> None:
+    """Draw the paired Small budget effect for each independent difficulty band."""
+    data = RES / "difficulty/dec23"
+    report = json.loads((data / "small-budget-difficulty.json").read_text())
+    tiers = ("zero", "up_to_third", "up_to_two_thirds", "over_two_thirds")
+    rows = [report["difficulty_bands"][f"multiple/{tier}"] for tier in tiers]
+    ticks = ("0", "(0, 1/3]", "(1/3, 2/3]", "(2/3, 1]")
+    for language, title, xlabel, band_label in (
+        ("lv", "Ilgākas Small apmācības ieguvums atšķīrās pēc parauga grūtības",
+         "Sakritības izmaiņa no 6000 līdz 10 000 atjauninājumiem (procentpunkti)\n95% intervāli",
+         "Sakritības biežums atsevišķos Medium modeļos"),
+        ("en", "Longer Small training helped most on references already matched",
+         "Matching change from 6,000 to 10,000 updates (percentage points)\n95% intervals",
+         "Match frequency in separate Medium models"),
+    ):
+        figure, axis = plt.subplots(figsize=(7.1, 2.85), layout="constrained")
+        for index, row in enumerate(rows):
+            low, high = row["crossed_seed_figure_bootstrap_95"]
+            change = 100 * row["delta"]
+            color = "#545968" if low <= 0 <= high else "#12564e"
+            axis.errorbar(change, index, xerr=[[change - 100 * low], [100 * high - change]],
+                          fmt="o", capsize=3, color=color, markersize=5)
+        axis.axvline(0, color="#545968", lw=1, linestyle="--")
+        axis.set(xlim=(-2, 31), ylim=(3.55, -0.55), xlabel=xlabel,
+                 yticks=range(len(rows)), yticklabels=[f"{label}  (n={row['rows']})"
+                                                      for label, row in zip(ticks, rows, strict=True)])
+        axis.set_title(band_label, loc="left")
+        figure.suptitle(title, fontweight="bold")
+        axis.grid(axis="y", visible=False)
+        axis.set_axisbelow(True)
+        figure.savefig(data / f"small-budget-difficulty-{language}.pdf", metadata={"CreationDate": None})
+        plt.close(figure)
+
+
 def training_figure() -> None:
     fig, (overview, detail) = plt.subplots(
         1, 2, figsize=(7.1, 3.05), layout="constrained",
@@ -184,4 +218,5 @@ if __name__ == "__main__":
     verify_learning_rates()
     measured_values()
     difficulty_figure()
+    budget_difficulty_figure()
     training_figure()
