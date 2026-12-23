@@ -8,7 +8,7 @@ from pathlib import Path
 
 from bench.latvia.scan import ROOT, write_json
 from bench.scanner_certificate import goal_certificate
-from bench.scanner_replay import noncollinear_requests, orientation_requests, replay
+from bench.scanner_replay import distinct_requests, noncollinear_requests, orientation_requests, replay
 from ddar.domains import domain_config
 
 
@@ -25,11 +25,13 @@ def audit(path):
             raise ValueError(f"Expected a fixed given-point proof for record {row['row']}.")
         domain, mode = original["rule_set"], original["ar_mode"]
         certificate = goal_certificate(problem, reuse_imports=True, noncollinear=noncollinear_requests(problem, proof),
-                                       orientations=orientation_requests(problem, proof))
+                                       orientations=orientation_requests(problem, proof),
+                                       distinct=distinct_requests(problem, proof))
         if certificate["status"] == "verified":
             checked = replay(problem, proof, domain_config(domain, mode)["enabled_rules"],
                              angle_algebra=mode in ("angles", "all"), ratio_algebra=mode in ("ratios", "all"),
-                             noncollinear=certificate.get("noncollinear", ()), orientations=certificate.get("orientations", ()))
+                             noncollinear=certificate.get("noncollinear", ()), orientations=certificate.get("orientations", ()),
+                             distinct=certificate.get("distinct", ()))
         else:
             checked = {"status": "unchecked", "reason": "A coordinate certificate for the original figure is required for this replay."}
         steps = checked.get("steps")

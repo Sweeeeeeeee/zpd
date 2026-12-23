@@ -248,6 +248,35 @@ def test_search_branch_point_is_not_required_by_a_proof_from_the_original_figure
     assert proof_checked(checked)
 
 
+def test_scanner_replays_only_independently_established_distinctness(monkeypatch):
+    problem = "a b c = triangle a b c; m = midpoint m a b; n = on_line n a b ? midp m a b"
+    proof = """## Assumptions:
+[C0] : M is the midpoint of AB
+## Numerical checks
+[N0] : A, B, C are not collinear
+[N1] : M ≠ A
+# Goals
+M is the midpoint of AB : Proved [C0]
+# Proof:
+# Appendix: AR deductions:
+End of proof."""
+    result = SolveResult(solved=True, proof=proof, wall_time=0, peak_memory_mb=0, cpu_time=0, depth=0)
+    monkeypatch.setattr(scanner_solver, "solve", lambda *args, **kwargs: result)
+
+    checked = scanner_solver.scan_problem(problem)
+    assert checked["independently_verified"]
+    assert checked["goal_certificate"]["distinct"] == [
+        {"points": ["a", "m"], "basis": ["a", "b", "c"], "coefficients": ["1/2", "0"]},
+    ]
+
+    result.proof = proof.replace("M ≠ A", "M ≠ N")
+    unchecked = scanner_solver.scan_problem(problem)
+    assert unchecked["goal_certificate"]["status"] == "verified"
+    assert unchecked["transcript_check"]["assumption"] == "N1"
+    assert unchecked["transcript_check"]["predicate"] == "different"
+    assert not unchecked["independently_verified"]
+
+
 def test_verified_proof_outside_search_budget_loses_easy_label(monkeypatch):
     row = verified_circle_run()
     result = SolveResult(solved=True, proof=row["proof"], depth=0, ddar_calls=1,

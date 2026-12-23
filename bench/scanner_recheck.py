@@ -8,7 +8,7 @@ from pathlib import Path
 from bench.latvia.scan import write_json
 from bench.scanner_auxiliary import certify_construction
 from bench.scanner_certificate import ROOT, goal_certificate
-from bench.scanner_replay import noncollinear_requests, orientation_requests, replay
+from bench.scanner_replay import distinct_requests, noncollinear_requests, orientation_requests, replay
 
 
 def recheck(path, *, source_conditions=False):
@@ -41,14 +41,16 @@ def recheck(path, *, source_conditions=False):
             placed = disc_noncollinearity(problem, source["placement_review"], requests)
         handled = {tuple(proof["points"]) for proof in placed}
         certificate = goal_certificate(problem, noncollinear=[group for group in requests if group not in handled],
-                                       orientations=orientation_requests(problem, proof))
+                                       orientations=orientation_requests(problem, proof),
+                                       distinct=distinct_requests(problem, proof))
         auxiliary = None
         checked = {"status": "unchecked", "reason": "The original goal needs a coordinate certificate."}
         if certificate["status"] == "verified":
             options = {"angle_algebra": mode in ("angles", "all"),
                        "ratio_algebra": mode in ("ratios", "all"),
                        "noncollinear": [*certificate.get("noncollinear", ()), *placed],
-                       "orientations": certificate.get("orientations", ())}
+                       "orientations": certificate.get("orientations", ()),
+                       "distinct": certificate.get("distinct", ())}
             checked = replay(problem, proof, config["enabled_rules"], **options)
             if checked["status"] != "verified" and original["aux"] and original["depth"] == 1:
                 auxiliary = certify_construction(problem, original["aux"])
