@@ -39,3 +39,15 @@ Pārvietojot darba sesiju artefaktus, vispirms noskaidro, kuri faili ir vienīg�
 Pāru audita avota pakotne glabājas darba koka privātajā pierādījumu mapē `geo-lm/runs/evidence/2026-12-23/paired-receipts.tar.gz`. Mape ir izslēgta no Git. Avota pakotnes SHA-256 ir `a5fa41654d8fc468846b85f05baea81e0b281b08a0ce4b361b88f0aba5925d54`.
 
 Budžetu pārbaudes privātais arhīvs ir `geo-lm/runs/evidence/2026-12-23/targeted-budget-receipts.tar.gz`. Tā SHA-256 ir `0e23632fea55db649491140d80acb145e8b0a0c530801929c30bbb936dbd7e79`.
+
+## Otrās sesijas rezultāti
+
+Pārbaudīti vēl 73 pabeigti pāri no esošajām Windows rindām. Izmantotas citas sēklas nekā pirmajā 255 pāru auditā. Katrā no 32 Small pāriem salīdzināja 6000 un 10 000 atjauninājumu režīmu. Vidējais ieguvums vairāku punktu paraugiem bija 8,36 procentpunkti. Tiem 186 paraugiem, ar kuriem nesakrita neviens no 16 atsevišķajiem Medium kontrolpunktiem, starpības 95% intervāls ietvēra nulli. [Atkārtojums un grūtības grupas](../../results/difficulty/dec23/README.md)
+
+Dalībnieku punktu analīzē katru no septiņiem IMO gadiem prognozēja pēc pārējo sešu gadu datiem. Nosacījums pēc vietas un otrās dienas punktu grupas samazināja grupu vidējo prognozes kļūdu no 1,21 līdz 0,51 punktam. Abi raksta valodas izdevumi atjaunoti un pārlikti saglabātajā 15 pamatlapu un vienas pielikuma lapas formātā. [Grupu punktu pārbaude](../../results/difficulty/dec23/imo-score-prediction.md)
+
+Otrajā sesijā iegūto mērījumu avota pakotne ir `geo-lm/runs/evidence/2026-12-23/fresh-paired-receipts.tar.gz`. Tās SHA-256 ir `445d1161a2a82527de98a21addac19298fadc921061e19e39c7f4e1ef4d2d1eb`. Pakotnē ir abu salīdzināto režīmu konfigurācijas, izpildes izdrukas, prognozes un to kontrolsummas. Pakotni neiekļauj publiskajā Git kokā.
+
+15 un 30 sekunžu skenera budžetus salīdzināja 104 mēģinājumos ar vienādām avotos pārskatītām sākuma figūrām. Abi režīmi abos budžetos pārbaudīja tos pašus trīs Latvijas uzdevumu kopumus. ASV izlasē abos budžetos pārbaudīto kopumu skaits bija nulle. Sākuma figūru vienādība un avotu nosacījumi pārbaudīti automātiski. Pilnās izdrukas ir nepublicētajā `geo-lm/runs/evidence/2026-12-23/scanner-budget-reports.tar.gz` ar SHA-256 `5439073f527f1b349caf8e49250b84573d9893227a713d006e5a9e997a73b55b`. [Rezultāti un atkārtošana](../../results/difficulty/dec23/scanner-budget-analysis.md)
+
+Skeneris tagad pārbauda izdrukā minēto punktu atšķirību arī tad, ja to pamato precīzs izvietojums attiecībā pret sākuma trijstūri. Regresijas pārbaude aptver viduspunkta atšķirību no nogriežņa gala un gadījumu, kurā uz taisnes novietots punkts var sakrist ar viduspunktu.

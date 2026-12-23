@@ -21,7 +21,9 @@ The Small 6,000 to 10,000 comparison also improved exact matching by 3.93 percen
 
 ## Use in the paper
 
-The [school manuscript](../../../zpd_darbs/README.md) includes the matched Small budget curve. Its cumulative miss chart uses the earlier frozen set of 63 checkpoints. The receipt snapshot and the four-seed Medium curve give additional evidence on compute and model selection.
+The [school manuscript](../../../zpd_darbs/README.md) includes the Small budget replication and its result on the zero-match band. Its cumulative miss chart uses the earlier frozen set of 63 checkpoints. The three-budget curves and the other receipt comparisons give additional evidence on compute and model selection.
+
+The separate [scanner-budget study](scanner-budget-analysis.md) varies proof-search time, while the [IMO score study](imo-score-prediction.md) checks predictions of human group means across editions.
 
 ## Targeted follow-up
 
