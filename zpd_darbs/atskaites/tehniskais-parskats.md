@@ -33,6 +33,8 @@ A later bounded audit verified 255 completed pairs from the December 20–23 rec
 
 Use average marks divided by the maximum and the count receiving full marks. Compare scores within the same cohort and preserve ties and abstentions. In the scored geometry comparison, problem position tracked the ordering of marks in all 18 pairs. Twelve of these comparisons were formed from two sets of four tasks, with overlapping tasks and the same participants. Avoid probability calculations that treat those comparisons as independent. In the 2020–2026 IMO analysis, ability bands used the other day's marks, so the band score excluded both items being compared. Position is a baseline for this competition and observed groups. [Score audit](../../results/difficulty/dec15/) · [Official IMO archive](https://www.imo-official.org/results/)
 
+An optional threshold audit shows the score distribution hidden by the order baseline. Across the 14 contest days, the median zero rate on the last problem was 95.3% in the lowest other-day band, compared with 36.6% in the highest band. The median full-credit rate on the first problem in the highest band was 94.0%. The lowest and highest marks therefore leave little room to distinguish within some groups. [Threshold audit](../../results/difficulty/dec23/imo-score-thresholds.md)
+
 ## Highest-value remaining evidence
 
 1. Confirm a fixed shortlist of harder inputs by jointly checking the original statements, formal encodings, drawings, verifier outcomes and archives. Keep failure examples public when their inputs can be shared.
