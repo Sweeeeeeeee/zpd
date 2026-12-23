@@ -134,15 +134,29 @@ def reference_counts():
 
 
 def check_school_papers():
-    for name in ("zpd-review.pdf", "zpd-school-en.pdf"):
+    studies = ROOT.parent / "results/difficulty/dec23"
+    tier = json.loads((studies / "small-budget-difficulty.json").read_text())["difficulty_bands"]["multiple/zero"]
+    score = json.loads((studies / "imo-score-prediction.json").read_text())["summary"]
+    difficulty_markers = (
+        "63", "132", "504", "3,3%", "26,2%", "47,0%", str(tier["rows"]),
+        f"{100 * tier['left_match']:.2f}%", f"{100 * tier['right_match']:.2f}%",
+        f"{score['position']['contestant_weighted_mae']:.2f}",
+        f"{score['position_and_band']['contestant_weighted_mae']:.2f}",
+    )
+    for name, recovery_phrase in (
+        ("zpd-review.pdf", "piecus Latvijas kopumus"),
+        ("zpd-school-en.pdf", "five Latvian groups"),
+    ):
         paper = ROOT / "darbs" / name
         pages = check_paper(paper)
         text = output("pdftotext", "-layout", str(paper), "-")
         first, abstract, *rest = text.split("\f")
-        markers = ("63", "132", "504", "3,3%", "26,2%", "47,0%")
-        normalized = text.replace(" ", "").replace(".", ",")
-        if not all(value in normalized for value in markers):
-            raise ValueError(f"{name}: PDF trūkst grūtības rādītāja")
+        normalized = re.sub(r"\s+", "", text).replace(".", ",")
+        if not all(value.replace(".", ",") in normalized for value in difficulty_markers):
+            raise ValueError(f"{name}: PDF trūkst aktuāla grūtības rādītāja")
+        without_line_hyphens = re.sub(r"(?<=\w)-[ \t]*\n[ \t]*(?=\w)", "", text)
+        if recovery_phrase not in " ".join(without_line_hyphens.split()):
+            raise ValueError(f"{name}: PDF trūkst soļu atgūšanas rezultāta")
         if not all(value in abstract for value in ("49", "132", "504", "18")):
             raise ValueError(f"{name}: anotācijās trūkst galveno skaitļu")
         if any("�" in page for page in [first, abstract, *rest]):
