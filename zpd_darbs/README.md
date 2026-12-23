@@ -34,8 +34,7 @@ Latvijas ZPD iesniegumam paredzētas latviešu redakcijas. Rakstā norādīts, k
 No repozitorija saknes ar aktivizētu projekta Python vidi var izpildīt atsevišķus mērķus. Darbam vajag Matplotlib, LuaLaTeX, latviešu valodas TeX pakotnes un `latexmk`. Plakāta PDF veido rīks `rsvg-convert`.
 
 ```sh
-make -C zpd_darbs PY="$(command -v python)" paper-review
-make -C zpd_darbs paper-school-english
+make -C zpd_darbs paper-review paper-school-english
 make -C zpd_darbs check-school-papers
 make -C zpd_darbs check-defense
 ```
@@ -53,14 +52,15 @@ Abos aktuālajos lasīšanas PDF ir 15 pamatlappuses un viena pielikuma lappuse.
 <details>
 <summary>Rakstiskā darba salikšana datorā ar Docker bez vietējā TeX</summary>
 
-No repozitorija saknes projekta Python vidē sagatavo diagrammas un tabulas. [Konteinera apraksts](Dockerfile) nodrošina LuaLaTeX, latviešu valodu un aizstājējfontus. Šajā variantā `make` darbojas uz datora, bet `latexmk` — konteinerā.
+Komandas izpilda no repozitorija saknes, izmantojot tajā glabātās diagrammas un tabulas. [Konteinera apraksts](Dockerfile) nodrošina LuaLaTeX, latviešu valodu un aizstājējfontus.
 
 ```sh
-make -C zpd_darbs figures
 docker build -t zpd-tex zpd_darbs
 docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
   -v "$PWD/zpd_darbs:/paper" -v "$PWD/docs/results:/docs/results:ro" -w /paper/darbs zpd-tex sh -ec \
-  'latexmk -lualatex -outdir=/tmp/buve -interaction=nonstopmode -halt-on-error zpd.tex && cp /tmp/buve/zpd.pdf zpd.pdf'
+  'latexmk -lualatex -outdir=/tmp/buve -interaction=nonstopmode -halt-on-error zpd.tex zpd-school-en.tex
+   cp /tmp/buve/zpd.pdf zpd-review.pdf
+   cp /tmp/buve/zpd-school-en.pdf zpd-school-en.pdf'
 ```
 
 Melnrakstam darba mape ir `/paper/melnraksti`, avots ir `darbs.tex`, rezultāts ir `darbs.pdf`. Aizsargāto iesnieguma eksemplāru veido ar iepriekš aprakstīto `submission` mērķi vidē, kur ir pieejami privātie tituldati un licencētie fonti.

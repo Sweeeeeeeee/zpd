@@ -21,7 +21,7 @@ The Small 6,000 to 10,000 comparison also improved exact matching by 3.93 percen
 
 ## Use in the paper
 
-The school manuscript can cite one of these comparisons as a concrete training-budget example if space remains after the main scanner comparison. The existing cumulative miss chart uses a different, earlier frozen set of 63 checkpoints. Preserve that denominator when using the chart. Retain the additional results here and in the technical report for questions about compute and model selection.
+The [school manuscript](../../../zpd_darbs/README.md) includes the matched Small budget curve. Its cumulative miss chart uses the earlier frozen set of 63 checkpoints. The receipt snapshot and the four-seed Medium curve give additional evidence on compute and model selection.
 
 ## Targeted follow-up
 
@@ -36,7 +36,7 @@ All 16 additional training jobs and 16 dependent tests completed. The results be
 | Small, microbatch 8 | 8 | 15.58% | 19.99% | 24.06% | +4.41 (+1.21 to +7.93) | +4.07 (−0.07 to +7.95) |
 | Medium GELU, microbatch 4 | 4 | 25.64% | 27.93% | 27.93% | +2.28 (−1.52 to +6.15) | 0.00 (−5.01 to +4.37) |
 
-For Small, the 8,000 and 10,000-update runs took 1.31 and 1.65 times as long as the 6,000-update runs. The 8,000-update run captured about 52% of the observed multi-point gain from 6,000 to 10,000, while adding about 48% of the extra time. This is a practical budget trade-off on the eight sampled seeds. The second interval touches zero. The two Medium GELU averages at 8,000 and 10,000 coincide, and the interval permits meaningful gains or losses on resampling. Treat the four-seed test as exploratory.
+For Small, the 8,000 and 10,000-update runs took 1.31 and 1.65 times as long as the 6,000-update runs. The 8,000-update run captured about 52% of the observed multi-point gain from 6,000 to 10,000, while adding about 48% of the extra time. The interval for the second increment includes zero. The two Medium GELU averages at 8,000 and 10,000 coincide, and the interval permits meaningful gains or losses on resampling. Treat the four-seed test as exploratory.
 
 Rates use the same 504 multi-point references and the top four proposals. The checkpoints were selected by validation loss. Each budget followed its corresponding learning-rate schedule. The samples differ by seed and worker, so these rows cannot attribute the difference solely to architecture. Proof completion was outside this train/test protocol.
 

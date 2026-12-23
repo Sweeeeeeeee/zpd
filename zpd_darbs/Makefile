@@ -2,7 +2,7 @@
 PY ?= $(shell if test -x ../.venv-newclid/bin/python; then echo ../.venv-newclid/bin/python; else echo python3; fi)
 LATEXMK ?= latexmk
 
-.PHONY: all figures english-figures latvian-figures paper paper-english paper-latvian paper-school-english preliminary draft presentation poster template publication submission submission-preview check check-school-papers check-defense clean
+.PHONY: all figures english-figures latvian-figures paper paper-review paper-english paper-latvian paper-school-english preliminary draft presentation poster template publication submission submission-preview check check-school-papers check-defense clean
 all: paper presentation poster draft
 
 # Ātra gatavo failu pārbaude bez apmācības vai jaunas PDF salikšanas.
@@ -28,13 +28,16 @@ latvian-figures:
 define compile_tex
 	@set -eu; work=$$(mktemp -d); trap 'rm -rf -- "$$work"' EXIT; \
 	cd $(1); $(LATEXMK) $(3) -outdir="$$work" -interaction=nonstopmode -halt-on-error $(2).tex; \
-	cp "$$work/$(2).pdf" $(2).pdf
+	cp "$$work/$(2).pdf" $(or $(4),$(2).pdf)
 endef
 
 preliminary: paper
 
 paper: figures
 	$(call compile_tex,darbs,zpd,-lualatex)
+
+paper-review:
+	$(call compile_tex,darbs,zpd,-lualatex,zpd-review.pdf)
 
 paper-english: english-figures
 	$(call compile_tex,darbs,zpd-en,-lualatex)

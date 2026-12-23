@@ -24,6 +24,6 @@ Oficiālie avoti: [2026./2027. gada VIAA vadlīnijas](../vadlinijas/vadlinijas_z
 
 ## Pārbaudāmais darba stāvoklis
 
-- Saglabātais lasīšanas PDF ir 16 pamatlapas un viena pielikuma lapa. Tā ir sākuma versija, ar kuru salīdzināt pārlikto darbu.
-- Esošais stenda makets ir A0. Pirms drukas jāpārbauda jaunais saturs un teksta izmēri.
+- Abos aktuālajos lasīšanas PDF ir 15 pamatlapas un viena pielikuma lapa. Privātajā iesnieguma PDF ir tikpat lappušu un iegulti Times New Roman fonti. Tituldatus un autora formulējumus pārskata pirms iesniegšanas.
+- Abi plakāti pārbaudīti kā vienas lapas A0 PDF vertikālā formātā. Pirms drukas pārbauda attiecīgā posma izmēra prasības un teksta salasāmību auditorijā.
 - Šajā sagataves posmā recenzijas slieksnis aprēķināms pēc 6. pielikuma. Rakstiskā darba maksimālais vērtējums ir 80 punkti, reģionālās aizstāvēšanas slieksnis ir 50, mutiskās prezentācijas maksimums ir 40. Punktu prognozi sagatavo pēc autora pārbaudītās redakcijas un faktiskas uzstāšanās.
