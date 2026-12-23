@@ -27,10 +27,26 @@ The school manuscript can cite one of these comparisons as a concrete training-b
 
 With the existing queues intact, eight Small microbatch-eight controls on o8 gain the missing 8,000-update arm between their audited 6,000- and 10,000-update runs. Four Medium GELU microbatch-four controls on o3 gain 6,000- and 10,000-update arms around their existing 8,000-update result. Each new train has a dependent held-out test. Seeds were chosen by ascending order among eligible audited controls with no duplicate recipe in that worker's history or queue. These are exploratory budget curves for recipe choice. [Queued settings and controls](targeted-budget-plan.json)
 
+### Completed 6,000, 8,000 and 10,000-update comparison
+
+All 16 additional training jobs and 16 dependent tests completed. The results below use the same three budgets for each seed. The audit verified every included checkpoint and output digest. [Targeted results](targeted-budget-results.json)
+
+| Recipe | Matched seeds | Multi-point exact matching at 6,000 | At 8,000 | At 10,000 | 6,000 to 8,000, percentage points (95% interval) | 8,000 to 10,000, percentage points (95% interval) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Small, microbatch 8 | 8 | 15.58% | 19.99% | 24.06% | +4.41 (+1.21 to +7.93) | +4.07 (−0.07 to +7.95) |
+| Medium GELU, microbatch 4 | 4 | 25.64% | 27.93% | 27.93% | +2.28 (−1.52 to +6.15) | 0.00 (−5.01 to +4.37) |
+
+For Small, the 8,000 and 10,000-update runs took 1.31 and 1.65 times as long as the 6,000-update runs. The 8,000-update run captured about 52% of the observed multi-point gain from 6,000 to 10,000, while adding about 48% of the extra time. This is a practical budget trade-off on the eight sampled seeds. The second interval touches zero. The two Medium GELU averages at 8,000 and 10,000 coincide, and the interval permits meaningful gains or losses on resampling. Treat the four-seed test as exploratory.
+
+Rates use the same 504 multi-point references and the top four proposals. The checkpoints were selected by validation loss. Each budget followed its corresponding learning-rate schedule. The samples differ by seed and worker, so these rows cannot attribute the difference solely to architecture. Proof completion was outside this train/test protocol.
+
 ## Reproduction
 
 The audit accepts the SS2 receipt snapshot with its plan summary and the same frozen GenesisGeo split used elsewhere. The report stores the SHA-256 digest of the test split and the receipt plan and the subset counts by phase. Audit output is aggregate and does not include credentials, model weights, machine usernames or checkpoint paths.
 
 ```sh
 python -m bench.difficulty_fleet_snapshot "$RECEIPTS" "$FIGURE_SPLIT" /tmp/fleet-complete-pairs.json
+python -m bench.difficulty_matched_budgets "$RECEIPTS" "$TARGETED" "$FIGURE_SPLIT" /tmp/targeted-budget-results.json
 ```
+
+The targeted receipt folder contains the files from the same coordinator archives and a copy of the exact [targeted plan](targeted-budget-plan.json) under its published filename.

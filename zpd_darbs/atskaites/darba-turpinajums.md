@@ -19,7 +19,7 @@ Aizstāvēšanas failu pārbaudes veic ar `make check-school-papers check-defens
 
 ## Rezultāti un darbu rinda
 
-Windows mērījumu jaunie pāri ir [23. decembra audita mapē](../../results/difficulty/dec23/). SS2 rindā o8 pārbauda 8 000 soļu starprecepti ap astoņām jau pabeigtām bāzēm. o3 pārbauda 6 000 un 10 000 soļus ap četrām pabeigtām 8 000 soļu bāzēm. Izpildītos darbus ieskaita tikai pēc sesiju, konfigurāciju, sadalījuma un prognožu kontrolsummu pārbaudes. Šim posmam Kaggle uzdevumi nav paredzēti.
+Windows mērījumu jaunie pāri ir [23. decembra audita mapē](../../results/difficulty/dec23/). o8 un o3 pabeidza visus 32 papilddarbus. Pārbaudīti visi astoņi Small un četri Medium GELU trīs budžetu salīdzinājumi. Atsevišķajam mērījumam glabā to pašu testa sadalījumu, konfigurācijas un prognožu kontrolsummas. [Budžetu rezultāti](../../results/difficulty/dec23/targeted-budget-results.json) Šim posmam Kaggle uzdevumi nav paredzēti.
 
 Pārvietojot darba sesiju artefaktus, vispirms noskaidro, kuri faili ir vienīgā svaru, sertifikātu vai pārbaudes izdruku kopija. Saglabā arhīvu un atjaunošanas ceļu. Pirms tīrīšanas pārbauda, kuri darba koki vajadzīgi vēsturisko mērījumu atkārtošanai. Privātus tituldatus un jebkādas piekļuves atslēgas ārpus darba kopijas nepievieno.
 
@@ -32,3 +32,5 @@ Pārvietojot darba sesiju artefaktus, vispirms noskaidro, kuri faili ir vienīg�
 - Izolētajam Git darba kokam izmantots esošais Newclid pievienojums ar kontrolētu versiju un no repozitorija arhīva atspiesta validācijas datne. Pārbaudes ar šīm atkarībām neprasa Python pakotņu jauninstalēšanu.
 
 Pāru audita avota pakotne glabājas darba koka privātajā pierādījumu mapē `geo-lm/runs/evidence/2026-12-23/paired-receipts.tar.gz`. Mape ir izslēgta no Git. Avota pakotnes SHA-256 ir `a5fa41654d8fc468846b85f05baea81e0b281b08a0ce4b361b88f0aba5925d54`.
+
+Budžetu pārbaudes privātais arhīvs ir `geo-lm/runs/evidence/2026-12-23/targeted-budget-receipts.tar.gz`. Tā SHA-256 ir `0e23632fea55db649491140d80acb145e8b0a0c530801929c30bbb936dbd7e79`.
