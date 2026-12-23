@@ -22,3 +22,11 @@ Aizstāvēšanas failu pārbaudes veic ar `make check-school-papers check-defens
 Windows mērījumu jaunie pāri ir [23. decembra audita mapē](../../results/difficulty/dec23/). SS2 rindā o8 pārbauda 8 000 soļu starprecepti ap astoņām jau pabeigtām bāzēm. o3 pārbauda 6 000 un 10 000 soļus ap četrām pabeigtām 8 000 soļu bāzēm. Izpildītos darbus ieskaita tikai pēc sesiju, konfigurāciju, sadalījuma un prognožu kontrolsummu pārbaudes. Šim posmam Kaggle uzdevumi nav paredzēti.
 
 Pārvietojot darba sesiju artefaktus, vispirms noskaidro, kuri faili ir vienīgā svaru, sertifikātu vai pārbaudes izdruku kopija. Saglabā arhīvu un atjaunošanas ceļu. Pirms tīrīšanas pārbauda, kuri darba koki vajadzīgi vēsturisko mērījumu atkārtošanai. Privātus tituldatus un jebkādas piekļuves atslēgas ārpus darba kopijas nepievieno.
+
+## Pārbaudes šajā darba kokā
+
+- Abi lasīšanas eksemplāri un privātais iesnieguma variants ir A4, 15 pamatlapas un viena pielikuma lapa. Salikšanā izmantots Times New Roman. Lasīšanas eksemplāriem pārbaudīti otrās lapas fonti, abas anotācijas un grūtības rādītāji.
+- Abās aizstāvēšanas valodās ir septiņi slaidi ar runātāja piezīmēm. Tabula un diagramma ir rediģējamas. PPTX atvērti un pārveidoti uz PDF ar LibreOffice Impress. Plakāti pārbaudīti kā vienas lapas A0 PDF.
+- Vietējais skenera HTTP serveris atdeva sešus aktuālos PDF un atsevišķi pārbaudīja abus sešstūra mērķus. Vietnes eksporta tests pārbauda tieši tādus pašus PDF failus. Publiskās vietnes izvietojums šajā posmā nav mainīts.
+- Projekta pārbaudēs, izlaižot abas Kaggle testu datnes, bija 367 sekmīgi testi un divi izlaisti. Pārlūka atlases JavaScript pārbaude bija sekmīga.
+- Izolētajam Git darba kokam izmantots esošais Newclid pievienojums ar kontrolētu versiju un no repozitorija arhīva atspiesta validācijas datne. Pārbaudes ar šīm atkarībām neprasa Python pakotņu jauninstalēšanu.
