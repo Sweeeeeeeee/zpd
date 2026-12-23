@@ -10,6 +10,7 @@ Darbs **Vieglu ģeometrijas risinājumu skeneris** ir pieejams latviešu un ang�
 
 - [VIAA nodošanas pārbaude](atskaites/nodosanas-parbaude.md) un [vērtējums pret rubriku](atskaites/pasvertejums.md)
 - [Pārskats autoram](atskaites/parskats-autoram.md) un [tehniskais pārskats](atskaites/tehniskais-parskats.md)
+- [Aizstāvēšanas jautājumi un pamatojumi](atskaites/aizstavesanas-jautajumi.md)
 - [Konferences un nosacījumi tā paša darba iesniegšanai](atskaites/konferences.md)
 - [Literatūra](literatura/) un [pierādījumu karte](atskaites/petijuma-pieradijumu-karte.md)
 
