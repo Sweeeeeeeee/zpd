@@ -14,6 +14,16 @@
         <option value="tikai">Risinājumus tikai ar šiem likumiem</option>
       </select></label>
       <button type="submit" class="run-collection">Skenēt krājumu <span aria-hidden="true">→</span></button>
+      <details id="collection-limits" class="complexity-limits">
+        <summary>Risinājuma sarežģītības robežas</summary>
+        <div>
+          <label>Teorēmu grupas līdz<input id="limit-groups" type="number" min="0" step="1" placeholder="Bez robežas"></label>
+          <label>Algebras veidu skaits līdz<select id="limit-algebra"><option value="">Bez robežas</option><option>0</option><option>1</option><option>2</option></select></label>
+          <label>Palīgpunkti līdz<select id="limit-points"><option value="">Bez robežas</option><option>0</option><option>1</option></select></label>
+          <label>Pamatojuma ķēde līdz<input id="limit-chain" type="number" min="0" step="1" placeholder="Bez robežas"></label>
+        </div>
+        <p>Visām robežām jāizpildās vienā ceļā. Piemēram, stundai vari atlasīt ceļus ar vienu teorēmu grupu un līdz četriem ķēdes soļiem.</p>
+      </details>
     </form>
     <div class="scan-outcome"><div><h2 id="collection-count" aria-live="polite">Latvijas olimpiāžu krājums</h2>
       <p id="collection-description"></p></div><div class="scan-coverage" aria-hidden="true"><i></i></div></div>
@@ -26,7 +36,9 @@
       <article class="method-card" id="collection-card" aria-label="Izvēlētā uzdevuma risinājuma raksturojums">
         <p id="collection-choice" class="case-source"></p><h3 id="collection-subject">Risinājuma raksturojums</h3>
         <p id="collection-statement"></p>
+        <div id="collection-student-scores"></div>
         <div id="collection-route"></div>
+        <div id="collection-difficulty"></div>
         <div id="collection-figure"></div>
         <div id="collection-methods"></div>
         <details id="collection-details"><summary>Soļu uzbūve un paņēmienu biežums</summary><div id="collection-metrics"></div></details>

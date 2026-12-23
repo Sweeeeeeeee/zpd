@@ -133,16 +133,16 @@ def test_site_exports_the_same_review_materials_as_local_scanner(tmp_path):
     import re
 
     from bench.export_site import export
-    from bench.scanner_server import PDF_ROUTES, PAGE
+    from bench.scanner_server import MATERIAL_ROUTES, PAGE
 
     (tmp_path / "solver").mkdir()
     (tmp_path / "solver/Dockerfile").touch()
     (tmp_path / "compose.yml").touch()
     export(tmp_path)
-    for route, artifact in PDF_ROUTES.items():
+    for route, artifact in MATERIAL_ROUTES.items():
         assert (tmp_path / "site" / route.removeprefix("/")).read_bytes() == artifact.read_bytes()
-    for route, local in re.findall(r'href="(/[^"]+\.pdf)" data-local="([^"]+)"', PAGE.read_text()):
-        assert (PAGE.parent / local).resolve() == PDF_ROUTES[route]
+    for route, local in re.findall(r'href="(/[^"]+\.(?:pdf|pptx))" data-local="([^"]+)"', PAGE.read_text()):
+        assert (PAGE.parent / local).resolve() == MATERIAL_ROUTES[route]
 
 
 def test_packaged_scanner_imports_its_local_dependencies(tmp_path):

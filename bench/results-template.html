@@ -79,8 +79,8 @@ $collection_css
 <div class="input-panel"><div class="panel-heading"><h2>Uzdevuma ievade</h2></div>
 <div class="panel-content">
 <div id="archive-filter" hidden>
-<label class="field-label" for="level-filter">Atlasīt pēc zemākā atrastā līmeņa</label>
-<select id="level-filter"><option value="all">Visi arhīva ieraksti</option><option value="1">I · ar dotajiem punktiem</option><option value="2">II · ar vienu palīgpunktu</option><option value="unknown">Līmenis nav noteikts</option></select>
+<label class="field-label" for="level-filter">Atlasīt pēc mazākā izmantoto palīgpunktu skaita</label>
+<select id="level-filter"><option value="all">Visi arhīva ieraksti</option><option value="1">Soļi dotajā figūrā</option><option value="2">Soļi ar vienu palīgpunktu</option><option value="unknown">Soļu nav</option></select>
 <p id="archive-count" role="status"></p></div>
 <label class="field-label" for="example">Uzdevums</label><select id="example"><option>Četrstūra malu viduspunkti</option></select>
 <div id="live-fields"><label class="field-label" for="construction-input">Figūras pieraksts <span>JGEX</span></label>
@@ -115,7 +115,7 @@ h = midpoint h d a
 
 <section class="wrap evidence" id="merijumi" aria-labelledby="merijumu-virsraksts">
 <h2 id="merijumu-virsraksts">Ko atrada Latvijas uzdevumu arhīva eksperimentā?</h2>
-<p><strong>$scale_results</strong> I līmenis nozīmē, ka skeneris ieguva izvedumu dotajā figūrā. II līmenī tas izdevās, pievienojot vienu punktu. Šis sadalījums iegūts ar riņķa līniju un leņķu likumiem un ieslēgtu algebru. Uzdevuma līmenis var mainīties, atļaujot citas teorēmas.</p>
+<p><strong>$scale_results</strong> Vēsturiskajā tabulā I apzīmē soļus dotajā figūrā, bet II apzīmē soļus ar vienu pievienotu punktu. Šis sadalījums iegūts ar riņķa līniju un leņķu likumiem un ieslēgtu algebru. Cita teorēmu kopa var dot ceļu ar atšķirīgu izmantoto punktu un paņēmienu skaitu.</p>
 <p><strong>$live_scale_results</strong> Vietējā režīmā meklēšanai ir 15 sekundes un programma izmēģina līdz četriem ieprogrammēto paņēmienu piedāvātiem palīgpunktiem. Arhīva eksperimentā bija vairāk laika un varēja izmantot arī modeļa ieteikumus. <a id="comparison-download" href="data:text/csv;charset=utf-8,$live_levels_csv" download="latvijas-limenu-salidzinajums.csv">Lejupielādēt abu meklējumu tabulu (CSV)</a></p>
 <p>Diagrammā var salīdzināt, kā vienu un to pašu 64 ierakstu rezultāti mainījās, atļaujot citas teorēmas vai palīgpunktus. Zem diagrammas saglabāta visu 65 sākotnējo mēģinājumu ierakstu tabula. <a href="#hordas-viduspunkts">Atvērt II līmeņa piemēru ar hordas viduspunktu</a>.</p>
 $policy_chart
@@ -129,7 +129,7 @@ $policy_chart
 
 <section class="wrap evidence" id="grutiba">
 <h2>Vai atrastais risinājums ir viegls arī skolēnam?</h2>
-<p>Sešos starptautiskās matemātikas olimpiādes gados bija pieejami divi vienas dalībnieku grupas risināti ģeometrijas uzdevumi. Etalonā par vieglāku uzskatījām to, kurā dalībnieki vidēji ieguva vairāk punktu no septiņiem. Arhīva risinātājs Yuclid ieguva izvedumu tikai vieglākajam uzdevumam $imo_correct pāros. Vēl $imo_unranked pāros šī pazīme abus uzdevumus neatšķīra. Pēc sākuma punktu skaita izdevās pareizi sakārtot $point_correct pārus, pēc uzdevuma vietas sacensību dienā — $day_correct. Pārlūkā lietojamais skeneris ar 15 sekunžu budžetu līmeni nepiešķīra nevienam no šo pāru 12 uzdevumiem.</p>
+<p>Sešos starptautiskās matemātikas olimpiādes gados bija pieejami divi vienas dalībnieku grupas risināti ģeometrijas uzdevumi. Par vieglāku uzskatījām to, kurā dalībnieki vidēji ieguva vairāk punktu no septiņiem. Arhīva risinātājs Yuclid ieguva izvedumu tikai vieglākajam uzdevumam $imo_correct pāros. Vēl $imo_unranked pāros šī pazīme abus uzdevumus neatšķīra. Pēc sākuma punktu skaita izdevās pareizi sakārtot $point_correct pārus, pēc uzdevuma vietas sacensību dienā — $day_correct. Ar 15 sekunžu budžetu skeneris nevienam no šo pāru 12 uzdevumiem neieguva soļus.</p>
 <details class="cases"><summary>Salīdzināt visu sešu olimpiāžu punktus</summary>
 <div class="scroll"><table><caption>Yuclid dedukcija dotajā figūrā. Vidējā vērtībā iekļauti visi attiecīgā gada dalībnieki.</caption>
 <thead><tr><th>Olimpiādes gads</th><th>Dalībnieki</th><th>Uzdevums, vidējie punkti un datora rezultāts</th></tr></thead><tbody>$imo_cohort_rows</tbody></table></div></details>
@@ -154,7 +154,11 @@ $policy_chart
 <a href="/paper.pdf" data-local="../../zpd_darbs/darbs/zpd-review.pdf">Rakstiskais darbs</a>
 <a href="/paper-en.pdf" data-local="../../zpd_darbs/darbs/zpd-school-en.pdf" lang="en">Research paper in English</a>
 <a href="/plakats.pdf" data-local="../../zpd_darbs/plakats/zpd-plakats-lv.pdf">A0 plakāts</a>
+<a href="/plakats-en.pdf" data-local="../../zpd_darbs/plakats/zpd-plakats-en.pdf" lang="en">A0 poster in English</a>
 <a href="/slaidi.pdf" data-local="../../zpd_darbs/prezentacija/zpd-aizstavesana-lv.pdf">Prezentācija PDF</a>
+<a href="/slaidi-en.pdf" data-local="../../zpd_darbs/prezentacija/zpd-aizstavesana-en.pdf" lang="en">English slides (PDF)</a>
+<a href="/slaidi.pptx" data-local="../../zpd_darbs/prezentacija/zpd-aizstavesana-lv.pptx">Prezentācija PowerPoint</a>
+<a href="/slaidi-en.pptx" data-local="../../zpd_darbs/prezentacija/zpd-aizstavesana-en.pptx" lang="en">English slides (PowerPoint)</a>
 <a href="/paper.pdf#page=9" data-local="../rezultati.md">Pētījuma rezultātu pārskats</a>
 <a id="circle-point-replays" href="https://github.com/Sweeeeeeeee/zpd/blob/main/results/latvia-domains/circle-replays.json" data-local="../../results/latvia-domains/circle-replays.json">Abu palīgpunktu atkārtotie mēģinājumi</a>
 <a id="complete-search-overlap" href="https://github.com/Sweeeeeeeee/zpd/tree/main/results/latvia-domains/completed" data-local="../../results/latvia-domains/completed/">Visi sākotnējie mērījumi</a></div></section>

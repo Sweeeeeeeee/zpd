@@ -282,6 +282,10 @@ def main():
         refuted, refuted_hash = refuted_angle_input()
         if refuted_hash != frozen[refuted]:
             raise ValueError("Leņķa pretpiemērs neatbilst publicētajai ievadei")
+        observed_scores = {
+            row["name"]: {key: row[key] for key in ("participants", "mean", "full_marks_percent", "source")}
+            for row in json.loads((RESULTS / "latvia-audit/official-scores/matched-runs.json").read_text())["rows"]
+        }
         for case in cases:
             source_path = labels[case["id"]][1]
             _, metadata, body = (ROOT / source_path).read_text().split("---", 2)
@@ -292,6 +296,9 @@ def main():
             case["source_url"] = source_url
             case["statement"] = statement
             case["source_path"] = source_path
+            if case["id"] in observed_scores:
+                # All three matched Latvian contest tasks used the 0–10 scale.
+                case["observed_scores"] = observed_scores[case["id"]] | {"max_points": 10}
             if case["id"] == refuted:
                 case["invalid_input"] = True
         levels = Counter(case["levels"]["circles"] for case in cases if not case.get("invalid_input"))

@@ -17,14 +17,17 @@ from ddar.domains import catalog
 
 PAGE = Path(__file__).resolve().parents[1] / "docs/results/index.html"
 ARTIFACTS = Path(__file__).resolve().parents[1] / "zpd_darbs"
-PDF_ROUTES = {
+MATERIAL_ROUTES = {
     "/paper.pdf": ARTIFACTS / "darbs/zpd-review.pdf",
     "/paper-en.pdf": ARTIFACTS / "darbs/zpd-school-en.pdf",
     "/plakats.pdf": ARTIFACTS / "plakats/zpd-plakats-lv.pdf",
     "/plakats-en.pdf": ARTIFACTS / "plakats/zpd-plakats-en.pdf",
     "/slaidi.pdf": ARTIFACTS / "prezentacija/zpd-aizstavesana-lv.pdf",
     "/slaidi-en.pdf": ARTIFACTS / "prezentacija/zpd-aizstavesana-en.pdf",
+    "/slaidi.pptx": ARTIFACTS / "prezentacija/zpd-aizstavesana-lv.pptx",
+    "/slaidi-en.pptx": ARTIFACTS / "prezentacija/zpd-aizstavesana-en.pptx",
 }
+PPTX_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
 POLICIES = ("deduction", "one_point")
 MAX_BODY = 32_768
 
@@ -111,8 +114,10 @@ class ScannerHandler(BaseHTTPRequestHandler):
             return
         if path in ("/", "/index.html", "/docs/results/index.html"):
             self.reply(HTTPStatus.OK, PAGE.read_bytes(), "text/html; charset=utf-8")
-        elif path in PDF_ROUTES and PDF_ROUTES[path].is_file():
-            self.reply(HTTPStatus.OK, PDF_ROUTES[path].read_bytes(), "application/pdf")
+        elif path in MATERIAL_ROUTES and MATERIAL_ROUTES[path].is_file():
+            artifact = MATERIAL_ROUTES[path]
+            self.reply(HTTPStatus.OK, artifact.read_bytes(),
+                       PPTX_CONTENT_TYPE if artifact.suffix == ".pptx" else "application/pdf")
         elif path in ("/prezentacija", "/prezentacija/") or path.startswith("/prezentacija/"):
             filename = path.removeprefix("/prezentacija").strip("/") or "index.html"
             asset = PAGE.parent / "prezentacija" / filename

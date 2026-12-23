@@ -6,7 +6,7 @@ import tarfile
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from bench.scanner_server import PDF_ROUTES
+from bench.scanner_server import MATERIAL_ROUTES
 
 ROOT = Path(__file__).resolve().parents[1]
 # This distributable contains scanner source only. Historical data, personal
@@ -50,7 +50,7 @@ def export(service):
     public.mkdir(exist_ok=True)
     pages = ROOT / "docs/results"
     sources = {"index.html": pages / "index.html",
-               **{route.lstrip("/"): artifact for route, artifact in PDF_ROUTES.items()}}
+               **{route.lstrip("/"): artifact for route, artifact in MATERIAL_ROUTES.items()}}
     for path in (pages / "prezentacija").iterdir():
         if path.is_file() and not path.is_symlink() and path.suffix in (".html", ".js", ".css", ".jpg", ".png", ".svg"):
             sources["prezentacija/" + path.name] = path

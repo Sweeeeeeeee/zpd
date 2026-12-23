@@ -3,10 +3,26 @@
   const el = id => document.getElementById(id);
   const api = globalThis.ZpdCollection, viewer = globalThis.ZpdArchive;
   const catalog = JSON.parse(el('domain-data').textContent);
-  const index = api.indexRecords(viewer.records);
+  const index = api.indexRecords(viewer.records,catalog.domains);
   const params = new URLSearchParams(location.search);
   const topic = el('collection-topic'), algebra = el('collection-algebra'), kind = el('collection-kind');
   const search = el('collection-search'), includeAll = el('collection-all');
+  const limitInputs = [
+    {key:'groupCount', param:'grupas', input:el('limit-groups')},
+    {key:'algebraCount', param:'ar-skaits', input:el('limit-algebra')},
+    {key:'auxiliaryPoints', param:'punkti', input:el('limit-points')},
+    {key:'chain', param:'kede', input:el('limit-chain')},
+  ];
+  for (const {param,input} of limitInputs) {
+    const value = params.get(param);
+    if (input.options ? [...input.options].some(option => option.value === value) :
+      value !== null && /^\d+$/.test(value) && Number.isSafeInteger(Number(value))) input.value=value;
+  }
+  function selectedLimit(input) {
+    const value = Number(input.value);
+    return input.value !== '' && input.validity.valid && Number.isSafeInteger(value) ? value : null;
+  }
+  el('collection-limits').open = limitInputs.some(({input})=>input.value !== '');
   let results = [], active, pathIndex = 0, selection;
   function element(tag,text,className) {
     const node = document.createElement(tag);
@@ -47,10 +63,13 @@
     if (id==='AR:ratios') return 'Garumu attiecību algebra';
     return viewer.ruleLabel(id);
   }
+  function groupCountText(n) {
+    return n + (n === 1 ? ' grupa' : ' grupas');
+  }
   function status(item) {
     if (item.paths.length) {
-      const lowest = item.paths[0].run.level;
-      return lowest===1 ? 'Dotie punkti' : lowest===2 ? 'Viens palīgpunkts' : 'Saglabāti soļi';
+      const d = item.paths[0].difficulty;
+      return groupCountText(d.groupCount)+', ķēde '+d.chain;
     }
     if (selection.kind==='merits') return 'Šajā režīmā soļu nav';
     return item.hasTrace ? 'Pieraksts neatbilst atlasei' : 'Arhīvā soļu nav';
@@ -60,6 +79,11 @@
     url.searchParams.set('tema',selection.domain.id);
     url.searchParams.set('algebra',selection.algebra);
     url.searchParams.set('atlase',selection.kind);
+    for (const {param,input} of limitInputs) {
+      const value = selectedLimit(input);
+      if (value !== null) url.searchParams.set(param,String(value));
+      else url.searchParams.delete(param);
+    }
     url.searchParams.set('ieraksts',item.row.id);
     if (path) url.searchParams.set('cels',path.run.footprint.signature);
     else url.searchParams.delete('cels');
@@ -108,14 +132,16 @@
   el('temas-likumi').ontoggle = () => {if (el('temas-likumi').open) showDomain();};
   function scan(id, signature) {
     const selected = domain();
+    const limits = Object.fromEntries(limitInputs.map(({key,input})=>[key,selectedLimit(input)])
+      .filter(([,value])=>value !== null));
     selection={domain:selected,algebra:algebra.value,kind:kind.value};
     if (el('temas-likumi').open) showDomain();
-    results=api.scanCollection(index,selected,algebra.value,kind.value);
+    results=api.scanCollection(index,selected,algebra.value,kind.value,limits);
     results.sort((a,b)=>Number(!!b.paths.length)-Number(!!a.paths.length) || a.row.label.localeCompare(b.row.label,'lv',{numeric:true}));
     const total=results.length, count=results.filter(r=>r.paths.length).length;
     el('collection-count').textContent=count+' no '+total+' ierakstiem'+(kind.value==='merits'?' ar atrastiem soļiem':' atbilst atlasei');
     el('collection-description').textContent=kind.value==='merits' ?
-      'Sākotnējais eksperiments. Redzams labākais atrastais ceļš trīs meklēšanas veidos.' :
+      'Sākotnējais eksperiments. Redzami saglabātie ceļi trīs meklēšanas veidos.' :
       kind.value==='tikai' ? 'Pārskatīti saglabātie soļi. Visas tajos nosauktās teorēmas un algebras paņēmieni ir atļauti atlasē.' :
         'Pārskatīti saglabātie soļi. Katrā atlasītajā ceļā lietota vismaz viena šīs tēmas teorēma un tikai atļautā algebra.';
     el('collection-form').removeAttribute('data-pending');
@@ -125,7 +151,7 @@
   }
   function detail() {
     const card=el('collection-card');
-    for (const id of ['collection-route','collection-methods','collection-metrics','collection-figure','collection-link-status']) el(id).replaceChildren();
+    for (const id of ['collection-route','collection-student-scores','collection-difficulty','collection-methods','collection-metrics','collection-figure','collection-link-status']) el(id).replaceChildren();
     for (const id of ['collection-inspect','collection-details']) el(id).hidden=true;
     el('collection-link').hidden=!active;
     card.removeAttribute('data-item');
@@ -141,6 +167,17 @@
     el('collection-statement').textContent=row.statement;
     const source=element('a','Oriģināls');source.href=row.source_url;source.className='official-source';
     el('collection-statement').append(document.createTextNode(' '),source);
+    if (row.observed_scores) {
+      const observed = row.observed_scores;
+      const scores = el('collection-student-scores');
+      const scoreSource = element('a','Punktu avots');
+      scoreSource.href = observed.source;
+      const format = new Intl.NumberFormat('lv',{maximumFractionDigits:2});
+      scores.append(element('h4','Dalībnieku rezultāti'),
+        element('p','Vidēji '+format.format(observed.mean)+' no '+observed.max_points+
+          ' punktiem. Pilns vērtējums '+format.format(observed.full_marks_percent)+' % no '+observed.participants+
+          ' dalībniekiem. '),scoreSource);
+    }
     if (!path) {
       el('collection-methods').append(element('p',active.hasTrace ?
         'Citā režīmā ir saglabāts risinājuma pieraksts. Maini atlasi, lai to apskatītu.' :
@@ -151,13 +188,31 @@
     const route=el('collection-route');
     if (active.paths.length>1) {
       const label=element('label','Izvēlētais pieraksts '), menu=element('select');
-      for (const [i,r] of active.paths.entries()) menu.add(new Option((i+1)+'. ceļš · '+r.run.footprint.steps+' soļi',String(i)));
+      for (const [i,r] of active.paths.entries()) {
+        const label = (i+1)+'. ceļš, '+groupCountText(r.difficulty.groupCount)+', ķēde '+r.difficulty.chain;
+        menu.add(new Option(label+(r.pareto?' (Pareto)':''),String(i)));
+      }
       menu.value=String(pathIndex);
       menu.onchange=()=>{pathIndex=Number(menu.value);detail();el('collection-route').querySelector('select')?.focus();};
       label.append(menu);route.append(label);
     } else route.append(element('span','Viens atbilstošs risinājuma pieraksts'));
-    const point=path.run.level===1?'izmantoti dotie punkti':path.run.level===2?'pievienots viens palīgpunkts':'ir papildu konstrukcijas';
-    route.append(element('span','• '+point));
+    if (path.pareto && active.paths.length > 1)
+      route.append(element('span','Pareto ceļš starp parādītajiem pierakstiem'));
+    const d = path.difficulty;
+    const difficulty = el('collection-difficulty');
+    difficulty.append(element('h4','Risinājuma sarežģītības profils'));
+    const measures = element('dl',undefined,'difficulty-measures');
+    for (const [label,value] of [
+      ['Teorēmu grupas',d.groupCount], ['Algebras veidi',d.algebraCount],
+      ['Palīgpunkti',d.auxiliaryPoints], ['Garākā ķēde',d.chain],
+    ]) {
+      const metric = element('div');
+      metric.append(element('dt',label),element('dd',value ?? '—'));
+      measures.append(metric);
+    }
+    difficulty.append(measures);
+    const groups = d.themes.map(t=>t.label).concat(d.outside.map(id=>ruleName(id)+' (ārpus kataloga)'));
+    if (groups.length) difficulty.append(element('p',groups.join(', '),'difficulty-groups'));
     const fig=viewer.figure(row,path);
     if (fig) el('collection-figure').append(fig);
     const chart=el('collection-methods');
@@ -177,6 +232,7 @@
     metrics.append(element('p','Garākā pamatojuma ķēde: '+footprint.chain+' soļi. No '+footprint.steps+' numurētajiem soļiem '+footprint.goal_steps+' ir saistīti ar mērķi caur pierakstā norādītajām atsaucēm.'));
     if (p.rarest) metrics.append(element('p','Retāk sastopamais paņēmiens šajā ceļā: '+ruleName(p.rarest.id)+'. Tas parādās '+p.rarest.cases+' no '+p.referenceSize+' arhīva ierakstiem ar nolasāmiem soļiem, vērtējot visus sākotnējos režīmus.'));
     metrics.append(element('p','Atšķirīgu pierakstu skaits atlasē: '+active.paths.length+'. Atšķirīgu paņēmienu kopu skaits: '+active.repertoireCount+'. Vienādu pierakstu, kurš atkārtojies vairākos režīmos, ieskaita vienreiz.'));
+    metrics.append(element('p','Teorēmu grupu skaits ir mazākais kataloga tēmu skaits, kas aptver visas pierakstā nosauktās teorēmas. Katru nekategorizētu likumu skaita atsevišķi. Pareto ceļam parādītajos pierakstos nav cita ceļa ar mazāku kādu rādītāju, kuram visi pārējie rādītāji būtu tikpat mazi vai mazāki.'));
     const all=element('ul');for (const m of p.uses) all.append(element('li',ruleName(m.id)+' × '+m.count));metrics.append(all);
     metrics.append(element('p','Skaitļi raksturo saglabātos soļus. Matemātiskā pamatojuma pārbaude un grūtības skolēnam ir atsevišķi vērtējumi.'));
     el('collection-inspect').hidden=false;el('collection-details').hidden=false;
@@ -184,13 +240,20 @@
   }
   function csv() {
     const header=['Ieraksta ID','Uzdevums','Olimpiādes ieraksts','Oriģinālavots','Tēma','Algebra','Atlase','Iznākums',
-      'Atbilstošie pieraksti','Paņēmienu kopas','Izvēlētā ceļa paņēmieni','Atkārtojumi','Garākā pamatojuma ķēde','Atvērt atlasē'];
+      'Atbilstošie pieraksti','Paņēmienu kopas','Izvēlētā ceļa paņēmieni','Atkārtojumi','Garākā pamatojuma ķēde','Atvērt atlasē',
+      'Teorēmu grupu skaits','Teorēmu grupas','Algebras veidu skaits','Palīgpunkti','Pareto ceļš',
+      'Dalībnieki','Vidējie punkti','Maksimālie punkti','Pilns vērtējums (%)','Punktu avots'];
     const rows=results.map(item=>{
       const path=item===active ? item.paths[pathIndex] : item.paths[0];
       const p=path ? api.profile(index,path) : null;
+      const d=path?.difficulty, observed=item.row.observed_scores;
       return [item.row.id,item.row.title,item.row.label,item.row.source_url,selection.domain.id,selection.algebra,selection.kind,
         status(item),item.paths.length,item.repertoireCount,p?.uses.map(m=>ruleName(m.id)+' × '+m.count).join(' | ') || '',
-        p?.repeats ?? '',path?.run.footprint.chain ?? '',linkFor(item,path).href];
+        p?.repeats ?? '',d?.chain ?? '',linkFor(item,path).href,
+        d?.groupCount ?? '',d?.themes.map(t=>t.label).concat(d.outside.map(ruleName)).join(' | ') ?? '',
+        d?.algebraCount ?? '',d?.auxiliaryPoints ?? '',path?.pareto == null ? '' : (path.pareto ? 'jā' : 'nē'),
+        observed?.participants ?? '',observed?.mean ?? '',observed?.max_points ?? '',observed?.full_marks_percent ?? '',
+        observed?.source ?? ''];
     });
     const quote=s=>'"'+String(s).replaceAll('"','""')+'"';
     const blob=new Blob(['\uFEFF'+[header,...rows].map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
@@ -201,6 +264,7 @@
     allowMode();scan(active?.row.id);
   }
   topic.onchange=onControl;algebra.onchange=onControl;kind.onchange=onControl;
+  for (const {input} of limitInputs) input.onchange=onControl;
   includeAll.onchange=()=>visible(active?.row.id);search.oninput=()=>visible(active?.row.id);
   el('collection-download').onclick=csv;
   el('collection-link').onclick=async()=>{

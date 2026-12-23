@@ -294,7 +294,7 @@
     el('transcript').hidden = !hasTrace;
   }
   function levelLabel(level) {
-    return {1: 'I · dotajā figūrā', 2: 'II · ar vienu palīgpunktu'}[level] || 'Nav noteikts';
+    return {1: 'Soļi dotajā figūrā', 2: 'Soļi ar vienu palīgpunktu'}[level] || 'Soļu nav';
   }
   function archiveSetting() {
     return el('rules').value + (el('use-ar').checked ? '' : '_no_ar');
@@ -375,7 +375,7 @@
     el('trace-title').textContent = proof ? 'Saglabātie risinājuma soļi' : 'Saglabātā ievade un rezultāts';
     el('trace').textContent = row.input + '\n\n' + (proof || r.reason || names[r.outcome]);
     const setting = archiveSetting();
-    readings([['Zemākais atrastais līmenis šajā jomā', row.invalid_input ? 'Izslēgts no vērtējuma' : levelLabel(row.levels[setting])],
+    readings([['Mazāk palīgpunktu šajā jomā', row.invalid_input ? 'Izslēgts no vērtējuma' : levelLabel(row.levels[setting])],
               ['Izvēlētajā mēģinājumā', row.invalid_input ? 'Izslēgts no vērtējuma' : levelLabel(r.level)],
               ['Šī mēģinājuma laiks', r.seconds + ' s']]);
     drawTranscript(row.input, proof, aux, undefined, row.id);
@@ -554,27 +554,41 @@
     const terms = {
       'Exact coordinates': 'Precīzs koordinātu aprēķins',
       'Perpendicular-bisector identity': 'Vidusperpendikula īpašība',
+      'Construction-length chain': 'Konstrukcijā dotu vienādu garumu ķēde',
       'The first two vertices are distinct. A Euclidean similarity places them at (0, 0) and (1, 0).':
           'Pirmās divas virsotnes ir atšķirīgas. Ar līdzības pārveidojumu tās novieto punktos (0, 0) un (1, 0).',
       'The source triangle is acute. The identity is tested on all nondegenerate triangles for which the constructions are defined.':
           'Uzdevumā dots šaurleņķu trijstūris. Sakarību pārbauda visiem nedeģenerētiem trijstūriem, kuriem iespējams izpildīt norādītās konstrukcijas.',
+      'Reflection places the equilateral triangle above its first side. The supported constructions and goals are invariant under reflection of the whole figure.':
+          'Vajadzības gadījumā atspoguļo visu figūru, lai vienādmalu trijstūris atrastos virs pirmās malas. Atbalstītās konstrukcijas un mērķi atspoguļojumā saglabājas.',
+      'The original triangle is nondegenerate.': 'Sākotnējais trijstūris ir nedeģenerēts.',
+      'The rational circle parametrization omits one point. The identity extends there by continuity whenever the subsequent constructions are defined.':
+          'Viena riņķa līnijas punkta vērtību iegūst ar nepārtrauktību, ja tajā ir definētas turpmākās konstrukcijas.',
       'Use nondegenerate figures with distinct named points and defined lines.':
           'Figūra nav deģenerēta, nosauktie punkti ir atšķirīgi un taisnes ir definētas.',
       'The input construction holds and both lines in the goal have distinct endpoints.':
           'Izpildās ievades nosacījumi. Katru mērķī minēto taisni nosaka divi atšķirīgi punkti.',
+      'The input construction holds and the goal segments have distinct endpoints.':
+          'Izpildās ievades nosacījumi. Katra mērķī minētā nogriežņa galapunkti ir atšķirīgi.',
       'Difference of the two squared distances': 'Abu attālumu kvadrātu starpība',
       'Squared length of the first segment minus squared length of the second': 'Nogriežņu garumu kvadrātu starpība',
       'Twice the proposed midpoint minus the sum of the endpoints, coordinate by coordinate':
           'Divkāršotas viduspunkta koordinātas mīnus galapunktu koordinātu summa',
       'Dot product of the two direction vectors': 'Virziena vektoru skalārais reizinājums',
+      'Determinant of the two pairs of dot and cross products, comparing angles modulo π':
+          'Determinants leņķu salīdzināšanai pēc pusapgrieziena moduļa',
+      'Difference of the cross-products of squared segment lengths': 'Nogriežņu garumu kvadrātu krustreizinājumu starpība',
       'Determinant of the two direction vectors (parallel directions include coincident lines)':
           'Virziena vektoru determinants (taisnes var arī sakrist)',
       'Determinant of the two vectors from the first point': 'No pirmā punkta vilkto vektoru determinants'
     };
     return terms[line] || line.replace(/ must be noncollinear for (.+)\.$/, ' nedrīkst atrasties uz vienas taisnes konstrukcijā $1.')
+        .replace(/^The two lines defining (\w+) must meet at a unique point\.$/, 'Taisnēm, kas nosaka punktu $1, ir tieši viens krustpunkts.')
+        .replace(/^(\w+) and (\w+) are distinct$/, 'Punkti $1 un $2 ir atšķirīgi')
         .replace(' by the input midpoint definition.', ' pēc viduspunkta definīcijas.')
         .replace(' by expansion.', ' pēc iekavu atvēršanas.').replace(' by ', ' pēc konstrukcijas ');
   }
+  let liveDifficulty;
   function showSearchResult(r) {
     if (!Object.hasOwn(searchLabels, r.status))
       throw Error('Risinātājs atgrieza neatpazītu rezultātu.');
@@ -589,7 +603,7 @@
         limits.memory_mb + ' MiB.',
       'Izvedumā izmantotie likumi\n' + ruleCounts(r.rules_in_proof),
       'Visi mēģinājumā lietotie likumi\n' + ruleCounts(r.rules_fired),
-      'Atrisinājumā pievienotās konstrukcijas\n' + (aux.join('; ') || 'Nav reģistrēts'),
+      'Meklēšanas zarā pievienotās konstrukcijas\n' + (aux.join('; ') || 'Nav reģistrēts'),
     ];
     if (Number.isFinite(r.ddar_calls)) parts.push('Dedukcijas mēģinājumu skaits\n' + r.ddar_calls);
     const certificate = r.goal_certificate;
@@ -598,7 +612,11 @@
       parts.push(['Ievades mērķa neatkarīgais pierādījums', certificateText(certificate.method),
           ...certificate.assumptions.map(certificateText),
           ...(certificate.parameters ? ['Brīvie reālie parametri: ' + (certificate.parameters.join(', ') || 'nav')] : []),
-          ...certificate.steps.map(certificateText), certificate.goal, certificateText(certificate.criterion) + ' = ' + certificate.residuals.join(', ')
+          ...certificate.steps.map(certificateText), certificate.goal, certificateText(certificate.criterion) + ' = ' + certificate.residuals.join(', '),
+          ...(certificate.noncollinear || []).map(check => check.points.join(', ') +
+              ' ir nekolineāri. ' + (check.witness ? 'Punktu ' + check.witness.join(', ') +
+                ' determinants ' : 'Determinants ') + check.determinant + ' ir atšķirīgs no nulles. ' +
+              check.conditions.map(certificateText).join(' '))
         ].join('\n'));
     } else if (certificate) {
       const outcomes = {outside_scope:'Koordinātu pārbaudītājs neatbalsta šo konstrukciju vai mērķi.',
@@ -607,11 +625,25 @@
         unverified:'Mērķa sakarībai aprēķinātā izteiksme nav identiski nulle.'};
       parts.push('Neatkarīgā mērķa pārbaude\n' + (outcomes[certificate.status] || 'Mērķis nav apstiprināts.'));
     }
+    const auxiliaryCheck = r.auxiliary_certificate;
+    if (auxiliaryCheck?.status === 'verified') {
+      const definitions = {
+        midpoint: 'Divu atšķirīgu galapunktu koordinātu vidējais nosaka vienu viduspunktu.',
+        circle: 'Trijstūra malu vidusperpendikuli krustojas vienā apvilktās riņķa līnijas centrā.',
+        foot: 'Punktam ārpus taisnes ir viena ortogonālā projekcija uz šo taisni.'
+      };
+      parts.push('Palīgpunkta pastāvēšanas pamatojums\n' + auxiliaryCheck.clause + '\n' +
+          (definitions[auxiliaryCheck.construction] || auxiliaryCheck.justification));
+    }
     if (r.transcript_check) {
       parts.push('Neatkarīgā soļu pārbaude\n' + (r.independently_verified ?
-          r.transcript_check.steps.map(s => 'Solis ' + s.step + ' · ' + s.rule + ' no [' + s.premise + '] ⇒ ' + s.conclusion)
+          r.transcript_check.steps.map(s => {
+            const references = (s.premises ?? [s.premise]).map(ref => '[' + ref + ']').join(', ');
+            return 'Solis ' + s.step + ' · ' + s.rule + ' no ' + references + ' ⇒ ' + s.conclusion;
+          })
             .concat(['Mērķis izriet no ' + r.transcript_check.goal_reference]).join('\n') :
-          !r.proof ? 'Nav soļu izdrukas.' : aux.length ? 'Palīgpunkta pastāvēšana un soļi jāpārbauda atsevišķi.' :
+          !r.proof ? 'Nav soļu izdrukas.' : aux.length && auxiliaryCheck?.status !== 'verified' ?
+              'Palīgpunkta pastāvēšana un soļi jāpārbauda atsevišķi.' :
           checked ? 'Pārbaudītājam neizdevās atkārtot visus izdrukātos soļus.' : 'Vispirms vajadzīgs neatkarīgs sākuma figūras mērķa pamatojums.'));
     }
     parts.push('Dzinēja sākotnējais ziņojums\n' + r.reason);
@@ -630,20 +662,25 @@
     el('trace-title').textContent = checked ? 'Neatkarīgais pierādījums un meklēšanas pieraksts' :
         r.proof ? 'Ievade, likumi un izvedums' : 'Ievade, likumi un meklēšanas apturēšanas iemesls';
     el('trace').textContent = parts.join('\n\n');
-    const measurements = [['Iegūtā izveduma līmenis', levelLabel(r.trace_level)]];
+    const measurements = [];
     if (Number.isFinite(r.wall_time)) measurements.push(['Izpildes laiks', r.wall_time.toFixed(2) + ' s']);
     if (Number.isFinite(r.peak_memory_mb)) measurements.push(['Lielākais atmiņas patēriņš', Math.round(r.peak_memory_mb) + ' MiB']);
     if (r.footprint?.status === 'parsed') {
+      liveDifficulty ??= ZpdCollection.makeDifficultyProfile(JSON.parse(el('domain-data').textContent).domains);
+      const profile = liveDifficulty(r.footprint,r.trace_level);
       const uses = globalThis.ZpdCollection.methods(r.footprint);
       const total = uses.reduce((sum,[,count]) => sum + count, 0);
-      measurements.unshift(['Atšķirīgi paņēmieni', uses.length], ['Atkārtotas lietošanas reizes', total - uses.length],
-        ['Garākā pamatojuma ķēde', r.footprint.chain + ' soļi']);
+      measurements.unshift(['Teorēmu grupas', profile.groupCount], ['Algebras veidi', profile.algebraCount],
+        ['Pievienotie punkti', profile.auxiliaryPoints ?? 'Nav zināms'], ['Garākā pamatojuma ķēde', profile.chain],
+        ['Atšķirīgi paņēmieni', uses.length], ['Atkārtotas lietošanas reizes', total - uses.length]);
+      const themes = profile.themes.map(theme => theme.label).concat(profile.outside.map(proofRuleLabel));
+      if (themes.length) el('result-text').append(document.createTextNode(' Teorēmu grupas: ' + themes.join(', ') + '.'));
       const names = uses.map(([id,n]) => {
         const label = id === 'AR:angles' ? 'Leņķu algebra' : id === 'AR:ratios' ? 'Garumu attiecību algebra' : proofRuleLabel(id);
         return label + ' × ' + n;
       });
       if (names.length) el('result-text').append(document.createTextNode(' Izmantotie paņēmieni: ' + names.join(', ') + '.'));
-    }
+    } else measurements.unshift(['Ceļa profils', 'Soļi nav pieejami']);
     readings(measurements);
     drawTranscript(r.input, r.proof || '', aux, r.original_figure);
   }

@@ -59,6 +59,7 @@
   const status = document.getElementById('report-status');
   const output = document.getElementById('report-results');
   const catalog = JSON.parse(document.getElementById('domain-data').textContent);
+  const difficulty = ZpdCollection.makeDifficultyProfile(catalog.domains);
   const domainLabels = new Map(catalog.domains.map(row => [row.id, row.label]));
   const algebraLabels = new Map(catalog.algebra.map(row => [row.id, row.label]));
   function node(tag, text) {
@@ -136,10 +137,14 @@
         const fp = footprint(row), li = node('li'), card = node('details');
         card.append(node('summary',row.id + ' · ' + (fp ? 'Ir risinājuma soļi' : 'Nav nolasāmu soļu')));
         if (fp) {
+          const profile = difficulty(fp,row.result.trace_level);
           const methods = ZpdCollection.methods(fp).sort((a,b) => b[1] - a[1]);
           const repeats = methods.reduce((sum,pair) => sum + pair[1] - 1,0);
-          card.append(node('p','Dažādi paņēmieni: ' + methods.length + '. Atkārtojumi: ' + repeats +
-            '. Garākā pamatojuma ķēde: ' + fp.chain + ' soļi.'));
+          card.append(node('p','Teorēmu grupas: ' + profile.groupCount + '. Algebras veidi: ' + profile.algebraCount +
+            '. Pievienotie punkti: ' + (profile.auxiliaryPoints ?? 'nav zināms') + '. Garākā pamatojuma ķēde: ' + profile.chain + '.'));
+          const themes = profile.themes.map(theme => theme.label).concat(profile.outside.map(methodLabel));
+          if (themes.length) card.append(node('p',themes.join(', ')));
+          card.append(node('p','Dažādi paņēmieni: ' + methods.length + '. Atkārtojumi: ' + repeats + '.'));
           const detail = node('ul');
           for (const [id,n] of methods) detail.append(node('li',methodLabel(id) + ' × ' + n +
             ' · izmantots ' + frequencies.get(id) + ' no ' + found.length + ' uzdevumiem ar soļiem šajā režīmā.'));
