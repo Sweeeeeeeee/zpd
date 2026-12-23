@@ -1,4 +1,13 @@
-# Nākamā skenera pārbaude
+# Skenera pārbaudes stāvoklis
+
+Avotos pārskatītajā izlasē abām meklēšanas politikām ir vienādi rezultāti. Pārbaudīti trīs no 20 Latvijas uzdevumu kopumiem un neviens no desmit ASV kopumiem. No sākotnēji atlasītajiem 30 kopumiem 24 atbilda ievades kritērijiem un kopā deva 26 formālos mērķus. [Nosacījumi, izslēgšanas iemesli un pāru mērījumi](../results/scanner-evaluation/dec17-reviewed/)
+
+- Pārbaudot izdrukas vēlreiz, saglabā tās pašas ievades un pierādījumu tekstu. Meklēšanas atkārtojums atbild uz citu jautājumu. [Pierādījumu pārbaudes rezultāti](../results/difficulty/dec19/#independent-proof-verification)
+- Dalībnieku punktu salīdzinājumā lieto kopīgu dalībnieku sastāvu, atsevišķi uzskaitot saites starp pāriem, vienādus vērtējumus un skenera atturēšanos. Visa uzdevuma grūtību neraksturo tikai viena atrastā ceļa paņēmienu vai palīgpunktu skaits. [Grūtības mērījumi](../zpd_darbs/atskaites/tehniskais-parskats.md#measuring-difficulty-for-humans)
+- Pirms iesniegšanas salīdzini secinājumus ar saglabāto metodiku, pārbaudi saites un sakārto izmantoto darba kopiju. [Materiālu rādītājs](../zpd_darbs/README.md) · [Nodošanas pārbaude](../zpd_darbs/atskaites/nodosanas-parbaude.md)
+
+<details>
+<summary>Sākotnējais plāns pirms 17. decembra mērījuma</summary>
 
 Skeneris jau ļauj atlasīt uzdevumus pēc atļautajām teorēmām un apskatīt atrastos izvedumus. Turpinājumā pārbaudīs, cik bieži tas jaunā uzdevumā ar īsu gaidīšanas laiku atrod risinājumu, kura soļus var arī neatkarīgi pārbaudīt. 2. decembrī šim nolūkam atlasīja 20 Latvijas un 10 ASV matemātikas olimpiādes (USAMO) uzdevumu grupas. Pāru mērījumu šajās izlasēs vēl nav. [Dalījums un iepriekš noteiktie vērtēšanas nosacījumi](../results/scanner-evaluation/)
 
@@ -28,3 +37,5 @@ Sagatavota arī pabeigtu pāru analīze. Tā saskaita jauniegūtos un zaudētos 
 Nākamajai pārbaudei vajadzīgi formāli pierakstīti uzdevumi, par kuriem vieni un tie paši dalībnieki saņēmuši punktus pēc vienas vērtēšanas skalas. Pirms punktu tabulas izmantošanas fiksē uzdevumu izlasi, atļautās teorēmas un skenera iestatījumus. Pēc tam katram uzdevumam nosaka zemāko atrasto līmeni un pārbauda sākuma nosacījumus. Vienas dalībnieku grupas ietvaros salīdzina I un II līmeņa uzdevumu pārus. Ja kādam līmenis palicis nenoteikts, pāri ieskaita neizšķirtajos. Atsevišķi uzrāda, cik pāru skeneris spēja sakārtot un cik no tiem secība sakrita ar vidējiem punktiem. Tiem pašiem pāriem salīdzina minējumu pēc uzdevuma vietas sacensību dienā. Ja izlasē vispār neparādās abi līmeņi, šo jautājumu ar to nevar pārbaudīt.
 
 Līdzšinējo atlasi, apmācību, pārbaudes un konstatētās kļūdas apkopo [paveiktā ziņojums](rezultati.md). Katra sākotnēji neveiksmīgā Latvijas uzdevuma turpmākajām pārbaudēm ir atsevišķs [rezultātu rādītājs](../results/latvia-domains/final-case-evidence/).
+
+</details>

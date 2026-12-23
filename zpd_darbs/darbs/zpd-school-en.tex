@@ -173,7 +173,7 @@ Of 65 scheduled Windows evaluations, 63 finished on the same 1,983 test examples
 
 In seven pairs matched by seed and device, \textit{Medium} reproduced multi-point references 4.14 percentage points more often than \textit{Small}. The median paired training-time ratio was 1.36. The interval for the additional gain from \textit{Large} included zero. These paired tests compare different training recipes on one fixed test split. \nolinkurl{results/difficulty/dec17/}
 
-Over eight matched \textit{Small} seeds, multi-point reference matching at 6,000, 8,000 and 10,000 updates was 15.6, 20.0 and 24.1\%, respectively. Relative to 6,000 updates, the longer runs took 1.31 and 1.65 times as long. The 95\% interval for the second increment included zero. Each budget used its own learning-rate schedule. \nolinkurl{results/difficulty/dec23/}
+Over eight matched \textit{Small} seeds, multi-point reference matching at 6,000, 8,000 and 10,000 updates was 15.6, 20.0 and 24.1\%, respectively. The 95\% interval for the second increment included zero. Across 32 further seed pairs on the same test split, 10,000 updates improved matching by 8.36 percentage points over 6,000. The median training-time ratio was 1.65. Each budget used its own learning-rate schedule. \nolinkurl{results/difficulty/dec23/}
 
 In a separate experiment the fourth suggestion was replaced by a construction from a similar training figure with renamed points. Normalized multi-point matching increased from 30.0\% to 44.7\%. Fourteen recovered cases translated to the prover's language. Neither search policy verified a proof for these cases in the paired comparison. \nolinkurl{results/difficulty/dec17-evening/}
 
@@ -188,6 +188,8 @@ On the two Latvian homework sheets, goal depth agreed with score order in ten of
 IMO problems from 2020 to 2026 were also compared within groups defined by points earned on the other day (0--7, 8--14, 15--21). Among groups with at least 20 contestants, the earlier problem had the higher mean in 122 of 123 comparisons. The exception occurred in 2021 among those with 0--7 marks on the other day. Problem 3 led problem 2 by ten marks total. The order was reversed in the two higher groups \atsauce{IMO, n.d.}.
 
 For each of 42 problems, we correlated the mark with the contestant's total on the other day. Median Pearson correlations were 0.550, 0.547 and 0.394 in order of position. The first and second problems each led on seven of the 14 days \atsauce{IMO, n.d.}.
+
+We held out each of the seven editions in turn and learned from the other six. For predicting a problem's mean in each other-day score band, mean absolute error was 1.21 points out of seven using position and 0.51 using position and band. Errors were weighted by band size. \nolinkurl{results/difficulty/dec23/}
 
 When multiple verified solutions are available, users can compare theorem groups and chain length. A transcript alone can be inspected. When both searches time out or an input cannot be represented, a different measurement is needed for an ordering.
 
