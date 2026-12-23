@@ -2,6 +2,7 @@
 
 import os
 import json
+from math import isclose
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -14,6 +15,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 PPT = "{http://schemas.openxmlformats.org/presentationml/2006/main}"
 DRAWING = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+CHART = "{http://schemas.openxmlformats.org/drawingml/2006/chart}"
 
 
 def output(*args):
@@ -124,6 +126,13 @@ def check():
     print(f"Darbs: {pages} lpp.; prezentācija: {slides} slaidi ar piezīmēm; plakāts: A0. Melnraksti nolasīti.")
 
 
+def reference_counts():
+    result = ROOT.parent / "results/difficulty/dec17/windows-batch.json"
+    measurements = json.loads(result.read_text())["coverage_across_checkpoints"]
+    return [(measurements[key]["always_missed"], measurements[key]["rows"])
+            for key in ("one", "two", "three_plus")]
+
+
 def check_school_papers():
     for name in ("zpd-review.pdf", "zpd-school-en.pdf"):
         paper = ROOT / "darbs" / name
@@ -142,6 +151,7 @@ def check_school_papers():
 
 
 def check_defense():
+    fractions = reference_counts()
     for language in ("lv", "en"):
         deck = ROOT / f"prezentacija/zpd-aizstavesana-{language}.pptx"
         poster = ROOT / f"plakats/zpd-plakats-{language}.svg"
@@ -154,6 +164,13 @@ def check_defense():
                       if re.fullmatch(r"ppt/(?:slides/)?charts/chart\d+\.xml", name)]
             if len(charts) != 1 or not any(name.endswith(".xlsx") for name in package.namelist()):
                 raise ValueError(f"{deck.name}: grūtības diagrammai trūkst rediģējamo datu")
+            chart = ET.fromstring(package.read(charts[0]))
+            values = chart.findall(f".//{CHART}ser/{CHART}val//{CHART}pt/{CHART}v")
+            if len(values) != len(fractions) or not all(
+                isclose(float(value.text), n / total)
+                for value, (n, total) in zip(values, fractions, strict=True)
+            ):
+                raise ValueError(f"{deck.name}: diagrammas dati atšķiras no mērījuma")
             table_slide = ET.fromstring(package.read("ppt/slides/slide4.xml"))
             if table_slide.find(".//" + DRAWING + "tbl") is None:
                 raise ValueError(f"{deck.name}: trūkst rediģējamas rezultātu tabulas")
@@ -165,7 +182,7 @@ def check_defense():
         if page_count(poster_pdf, (841, 1189)) != 1:
             raise ValueError(f"{poster_pdf.name}: gaidāma viena lapa")
         poster_text = output("pdftotext", "-layout", str(poster_pdf), "-")
-        markers = ("49/1479", "78/389", "54/115", "3/20", "0/10", "18")
+        markers = [f"{n}/{total}" for n, total in fractions] + ["3/20", "0/10", "18"]
         if any(marker not in poster_text.replace(" ", "") for marker in markers):
             raise ValueError(f"{poster_pdf.name}: nevar nolasīt galvenos rezultātus")
         print(f"{language}: 7 slaidi ar piezīmēm, rediģējama tabula un diagramma, A0 plakāts")
