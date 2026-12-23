@@ -6,6 +6,8 @@ Jaunā redakcija atrodas Git darba kokā `zpd-finalization` uz atzara `zpd/final
 
 Atver [materiālu rādītāju](../README.md), lai vienuviet saņemtu vienu ZPD divās valodās, PPTX ar piezīmēm, PDF slaidus, A0 plakātus, lasāmvielu un pārskatus. Privāto iesnieguma PDF ar tituldatiem pārbauda no `preliminary/submission-build/submission.pdf`. Tas ir izslēgts no Git.
 
+23. decembrī salīdzināja visus 565 atsevišķos failus, kurus sākotnējā kokā rādīja `git status -uall`. Pārbaudītajā kokā 272 jau bija identiski, 40 atšķīrās un deviņi bija saglabāti pēc to dzēšanas sākotnējā kokā. Vēl 244 nebija iekļauti pārbaudītajā kokā. No tiem 190 bija zem `results/` un 35 zem `geo-lm/`. Saglabājamo rezultātu un Windows palaidēja failu pārbaude jāveic pirms pārcelšanas. Skenera un vietnes eksporta atšķirīgos failus salīdzina ar to pārbaudītajiem ekvivalentiem pirms vienotas publicēšanas.
+
 ## 23 stundu darba dalījums
 
 | Posms | Galvenais rezultāts |
