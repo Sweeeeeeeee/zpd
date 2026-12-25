@@ -26,7 +26,7 @@ Pirmie desmit slaidi paredzēti priekšaizstāvēšanas mutiskajam ziņojumam. P
 
 `best.7z` satur četrus vienādi nosauktus `best.pt` un datni `SEND-RESULTS.zip` ar 15 skrējienu iestatījumiem un žurnāliem. Pabeigti visi četri 1000 soļu izmēģinājumi un 10 no 11 uzsāktajiem 10 000 soļu skrējieniem. Rindas reģistrā ir 5 h 38 min 22 s aktīva laika no paredzētajām 12 stundām. Pēdējās rindas ieraksts ziņo par pārtraukumu. `medium` trešās sēklas pēdējais dokumentētais validācijas mērījums ir 5750. solī.
 
-Visās apmācībās izmantots tas pats ģenerēto GenesisGeo piemēru dalījums pa normalizētām sākuma figūrām. Apmācībā bija 94 091 rinda, validācijā 1934 un atliktajā testkopā 1983. Apmācība izmantoja AdamW un BF16 uz NVIDIA GeForce RTX 5060 Ti. Garajiem skrējieniem pirmie 300 soļi palielināja mācīšanās ātrumu līdz 0,0003, pēc tam kosinusa grafiks to samazināja līdz 0,00003. Svaru izvēlei validācijas zudumu mērīja ik pēc 250 soļiem. [Sadalījuma un apmācības kods](../geo-lm/scripts/palaist.py) · [Arhīva žurnāli pēc importa](../geo-lm/runs/best-import/SEND-RESULTS.zip)
+Visās apmācībās izmantots tas pats ģenerēto GenesisGeo piemēru dalījums pa normalizētām sākuma figūrām. Apmācībā bija 94 091 rinda, validācijā 1934 un atliktajā testkopā 1983. Apmācība izmantoja AdamW un BF16 uz NVIDIA GeForce RTX 5060 Ti. Garajiem skrējieniem pirmie 300 soļi palielināja mācīšanās ātrumu līdz 0,0003, pēc tam kosinusa grafiks to samazināja līdz 0,00003. Svaru izvēlei validācijas zudumu mērīja ik pēc 250 soļiem. [Sadalījuma un apmācības kods](../geo-lm/scripts/palaist.py) · Pēc importa oriģinālos žurnālus glabā privātajā arhīvā.
 
 Sameklētajiem svariem profilu un sēklu noteicu, salīdzinot modeļa uzbūvi, kontrolpunkta soli un precīzo zudumu ar žurnālu. Faila nosaukums arhīvā visiem četriem ir vienāds.
 
@@ -45,7 +45,7 @@ Pabeigtajiem otrās sēklas skrējieniem, kas salīdzināti prezentācijas diagr
 - `full-medium-gated-seed2/attempt-001/run/best.pt`
 - `full-small-seed2/attempt-001/run/best.pt`
 
-Ja mērķis ir salīdzināt visas arhitektūras ar vienādu otro sēklu uz sākotnējās RTX 5060 Ti, papildus vajadzīgs `full-medium-seed2/attempt-001/run/best.pt` pirmās sēklas svaru vietā. Lai turpinātu pārtraukto apmācību, uz sākotnējā datora palaiž to pašu `ZPD-OVERNIGHT.cmd` tajā pašā darba mapē. Atsākšanai vajadzīgs tur saglabātais pilnais `last.pt` ar optimizatora stāvokli. [Palaišana un atsākšana](apmacibas-palaisana.md) · [Saņemto svaru SHA-256 un atbilstība](../geo-lm/runs/best-import/import.json)
+Ja mērķis ir salīdzināt visas arhitektūras ar vienādu otro sēklu uz sākotnējās RTX 5060 Ti, papildus vajadzīgs `full-medium-seed2/attempt-001/run/best.pt` pirmās sēklas svaru vietā. Lai turpinātu pārtraukto apmācību, uz sākotnējā datora palaiž to pašu `ZPD-OVERNIGHT.cmd` tajā pašā darba mapē. Atsākšanai vajadzīgs tur saglabātais pilnais `last.pt` ar optimizatora stāvokli. [Palaišana un atsākšana](apmacibas-palaisana.md) · Saņemto svaru kontrolsummas glabā privātajā importa reģistrā.
 
 
 ## Atlikušās pārbaudes

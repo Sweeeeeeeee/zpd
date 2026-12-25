@@ -1,0 +1,426 @@
+{
+  "context": {
+    "id": "latvia/open/1988-89_16/grade08/p4",
+    "input": "o a b1 = triangle o a b1; w1 = on_tline w1 a o a, on_bline w1 a b1; c1 = intersection_lc c1 o w1 b1; i1 = incenter i1 a b1 c1; b2 = between_bound b2 o b1; w2 = on_tline w2 a o a, on_bline w2 a b2; c2 = intersection_lc c2 o w2 b2; i2 = incenter i2 a b2 c2; b3 = between_bound b3 o b1; w3 = on_tline w3 a o a, on_bline w3 a b3; c3 = intersection_lc c3 o w3 b3; i3 = incenter i3 a b3 c3 ? coll i1 i2 i3",
+    "runtime": {
+      "software": {
+        "python": "3.12.1",
+        "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
+        "newclid": "3.0.1",
+        "torch": "2.15.0+cpu"
+      },
+      "source_sha256": {
+        "geo-lm/scripts/archive_batch.py": "0a1a49965a99bf42401acb1cffbc5da4b9ac586dac94b1f604bca9659291aa46",
+        "ddar/configs/domains/circles.json": "be3c10e3677e5514faba62ac532473b3a9dfb906e6a13b1a3ea23d8c2abaec39",
+        "ddar/__init__.py": "54a273116089d1dd4e474f94217262e16c8c99a6d649ecc723b85a82228f7910",
+        "ddar/compare_rules.py": "07f3e4f428101056e2062ef7ad9c60a1570e7b6d96e2ab144319d76c69e485b7",
+        "ddar/domains.py": "87b0b2ca0ce1f40916fed6d31ee5daf60494fde8c6338c24d9e04c94262ee101",
+        "ddar/engine.py": "325fcfe19a0466eb24e46ecee3d59aabc31a9ba26cf3a8f88cd5ae93cd58ec51",
+        "ddar/incidence.py": "f93f6f8a39b824a0c4e54e590dc0a9284c20a8d056cd37e353fd324213c5fdfa",
+        "ddar/list_rules.py": "32f46c486c8b7a550a1c758ba0b0743b2f65204a51774649d8afee82a898a524",
+        "ddar/rule_config.py": "d91587c07b3265a37e51ef4f4037ff7886b2a4a72aec217d05e201a6b204a092",
+        "ddar/run_examples.py": "3312931931e78c8decc6e1980952d0346598ebd5b4f131b0fe28be5cb5b98456",
+        "ddar/runner.py": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988",
+        "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pipeline/ag1_server.py": "bcd2a126e1399d1f07b33cd7b7f4a6a5109d50b8682ccfabd0dcf70b1d59ef1d",
+        "pipeline/ag1_slim_ckpt.py": "7e367a7552c9d63952b233ba09e195afcbd48791c839655077809e9454912a99",
+        "pipeline/ag1_tool.py": "8ef2238575a6327842d6fc1f54fee07b831a25c5b6ae35f32adb3119201036bf",
+        "pipeline/check_figure.py": "4420581652295f8651e84fc6b0d01ff62b1be6e80458c55c65a690d1d2ee622b",
+        "pipeline/dof.py": "093308cdbe8a3c5801f0ce09ab00296db2a26010eda8a745cefe53a4ccf21464",
+        "pipeline/hf_tool.py": "07f2e637659e40ad3b587b39ab43a714ce7212e8a107717f7363f3b5dc47f63b",
+        "pipeline/run_folder.py": "28ba5c9c070a0a404f28294c3c826291e58d5fad1f1b3dbedbe071404f9fb78e",
+        "pipeline/search.py": "4dbbad9e1dd82b78019726426b41cf5a593d335fbd0d2550341303670abfb746",
+        "pipeline/solve.py": "284a37f38bac8f80a59f568244fd63770a3bf90b145900edc503412c43415862",
+        "pipeline/tools.py": "cd959ee62ad223e3eb26947c5f92ac659c7d5d05e952908dd8dbdd23cb67fcd1",
+        "pipeline/transformer_tool.py": "d9bdde886bde5987a5117a07158afa3d056143c15e10268d1bf269c434b15dd6",
+        "pipeline/translate.py": "605ebf540a536d4a275ef3e49f2ab571eedcd83def99fafb62b1cdad3efd95f4",
+        "geo-lm/geo_lm/__init__.py": "176f7972e13085ccadb2d3d00c9b417e9022562f31aad82f007c2efdf1828f2a",
+        "geo-lm/geo_lm/checkpoint.py": "d6c4c820059f05b87b31ed800ec33981565cea0e57b98c787b701f3dda598ed3",
+        "geo-lm/geo_lm/config.py": "6ed4f4710bef50eade261662e6510c23c9368d1856d05e66c77112b15e650691",
+        "geo-lm/geo_lm/model.py": "8b7f240f8a929a103b3b253bf35144f04e605e7f28900902b27539ac137d83d6",
+        "geo-lm/geo_lm/tokenizer.py": "f5406077389356667e2dbfb8a2747c9420024e1cc7711f84bec1aa141d9e1c72",
+        "geo-lm/geo_lm/train.py": "1dc68cef63a9e5a448ad1873e47651059b2e0aa00bbc9eb34404c3c4697ea371"
+      },
+      "inputs_sha256": "4e212ef5a992dfc97a9440f5d7ec2e941d897e4e81205d3164156cc54fae82ea"
+    },
+    "checkpoint_sha256": "98a91b064d741756a8db5e25a1b37db6c531c3f8572aa15213adc9ced838192f",
+    "budget": {
+      "time_s": 15,
+      "memory_mb": 2048,
+      "cpu_s": 0,
+      "load_s": 120.0
+    },
+    "settings": {
+      "control": {
+        "tools": [
+          "ddar",
+          "heuristics"
+        ],
+        "proposer_order": [
+          "heuristics"
+        ],
+        "ddar": {
+          "config": "circles",
+          "engine": "python",
+          "ar": true,
+          "n_rules": 29,
+          "rules": "r03 r04 r13 r14 r15 r16 r17 r18 r19 r20 r21 r24 r28 r49 r50 r51 r54 r55 r56 r58 r59 r72 r73 r74 r80 r81 r82 r91 r92"
+        },
+        "heuristics": {
+          "kinds": [
+            "midpoint",
+            "circumcenter",
+            "foot"
+          ],
+          "max_candidates": 8
+        },
+        "search": {
+          "max_depth": 1,
+          "branching": 8,
+          "max_frontier": 8,
+          "max_ddar_calls": 20,
+          "time_limit": 0
+        },
+        "budget": {
+          "time_s": 60,
+          "memory_mb": 2048,
+          "cpu_s": 0
+        }
+      },
+      "model": {
+        "tools": [
+          "ddar",
+          "transformer",
+          "heuristics"
+        ],
+        "proposer_order": [
+          "transformer",
+          "heuristics"
+        ],
+        "ddar": {
+          "config": "circles",
+          "engine": "python",
+          "ar": true,
+          "n_rules": 29,
+          "rules": "r03 r04 r13 r14 r15 r16 r17 r18 r19 r20 r21 r24 r28 r49 r50 r51 r54 r55 r56 r58 r59 r72 r73 r74 r80 r81 r82 r91 r92"
+        },
+        "transformer": {
+          "checkpoint": "<local-checkpoint>/best.pt",
+          "beam_size": 4,
+          "max_candidates": 4,
+          "max_new_tokens": 64,
+          "device": "cpu",
+          "kv_cache": true
+        },
+        "heuristics": {
+          "kinds": [
+            "midpoint",
+            "circumcenter",
+            "foot"
+          ],
+          "max_candidates": 8
+        },
+        "search": {
+          "max_depth": 1,
+          "branching": 8,
+          "max_frontier": 8,
+          "max_ddar_calls": 20,
+          "time_limit": 0
+        },
+        "budget": {
+          "time_s": 60,
+          "memory_mb": 2048,
+          "cpu_s": 0
+        }
+      }
+    }
+  },
+  "order": [
+    "model",
+    "control"
+  ],
+  "attempts": {
+    "model": {
+      "config": "model",
+      "settings": {
+        "tools": [
+          "ddar",
+          "transformer",
+          "heuristics"
+        ],
+        "proposer_order": [
+          "transformer",
+          "heuristics"
+        ],
+        "ddar": {
+          "config": "circles",
+          "engine": "python",
+          "ar": true,
+          "n_rules": 29,
+          "rules": "r03 r04 r13 r14 r15 r16 r17 r18 r19 r20 r21 r24 r28 r49 r50 r51 r54 r55 r56 r58 r59 r72 r73 r74 r80 r81 r82 r91 r92"
+        },
+        "transformer": {
+          "checkpoint": "<local-checkpoint>/best.pt",
+          "beam_size": 4,
+          "max_candidates": 4,
+          "max_new_tokens": 64,
+          "device": "cpu",
+          "kv_cache": true
+        },
+        "heuristics": {
+          "kinds": [
+            "midpoint",
+            "circumcenter",
+            "foot"
+          ],
+          "max_candidates": 8
+        },
+        "search": {
+          "max_depth": 1,
+          "branching": 8,
+          "max_frontier": 8,
+          "max_ddar_calls": 20,
+          "time_limit": 0
+        },
+        "budget": {
+          "time_s": 60,
+          "memory_mb": 2048,
+          "cpu_s": 0
+        }
+      },
+      "resources": {
+        "available": {
+          "time_s": 15,
+          "memory_mb": 2048,
+          "cpu_s": 0,
+          "load_s": 120.0
+        },
+        "used": {
+          "wall_time_s": 18.215,
+          "peak_memory_mb": 620.7,
+          "cpu_time_s": 18.06,
+          "ddar_calls": 0
+        }
+      },
+      "solved": false,
+      "failure_reason": "time limit (15s)",
+      "depth": 0,
+      "aux": [],
+      "tools_used": [],
+      "rules_in_proof": {},
+      "rules_fired": {},
+      "proof": null,
+      "tool_calls": {},
+      "observations": {
+        "original_figure": [
+          [
+            "a",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "o",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b1",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "c1",
+            0.4759816050890774,
+            0.8852963231519851
+          ],
+          [
+            "i1",
+            0.6080837673830225,
+            0.9517350539928133
+          ],
+          [
+            "w1",
+            0.8243255406179777,
+            1.0279656121028047
+          ],
+          [
+            "b2",
+            0.4855773880434736,
+            0.9390983914735513
+          ],
+          [
+            "c2",
+            0.529130681527845,
+            1.1832949601966734
+          ],
+          [
+            "i2",
+            0.5777545812940823,
+            0.9797034532968202
+          ],
+          [
+            "w2",
+            0.8307629061821779,
+            1.003515597165441
+          ],
+          [
+            "b3",
+            0.5380746743254365,
+            1.23344254209286
+          ],
+          [
+            "c3",
+            0.4803776004285612,
+            0.9099439879355906
+          ],
+          [
+            "i3",
+            0.5947084851942496,
+            0.9640692205597089
+          ],
+          [
+            "w3",
+            0.8277708829858003,
+            1.0148797198200872
+          ]
+        ]
+      }
+    },
+    "control": {
+      "config": "control",
+      "settings": {
+        "tools": [
+          "ddar",
+          "heuristics"
+        ],
+        "proposer_order": [
+          "heuristics"
+        ],
+        "ddar": {
+          "config": "circles",
+          "engine": "python",
+          "ar": true,
+          "n_rules": 29,
+          "rules": "r03 r04 r13 r14 r15 r16 r17 r18 r19 r20 r21 r24 r28 r49 r50 r51 r54 r55 r56 r58 r59 r72 r73 r74 r80 r81 r82 r91 r92"
+        },
+        "heuristics": {
+          "kinds": [
+            "midpoint",
+            "circumcenter",
+            "foot"
+          ],
+          "max_candidates": 8
+        },
+        "search": {
+          "max_depth": 1,
+          "branching": 8,
+          "max_frontier": 8,
+          "max_ddar_calls": 20,
+          "time_limit": 0
+        },
+        "budget": {
+          "time_s": 60,
+          "memory_mb": 2048,
+          "cpu_s": 0
+        }
+      },
+      "resources": {
+        "available": {
+          "time_s": 15,
+          "memory_mb": 2048,
+          "cpu_s": 0,
+          "load_s": 120.0
+        },
+        "used": {
+          "wall_time_s": 16.446,
+          "peak_memory_mb": 196.9,
+          "cpu_time_s": 16.3,
+          "ddar_calls": 0
+        }
+      },
+      "solved": false,
+      "failure_reason": "time limit (15s)",
+      "depth": 0,
+      "aux": [],
+      "tools_used": [],
+      "rules_in_proof": {},
+      "rules_fired": {},
+      "proof": null,
+      "tool_calls": {},
+      "observations": {
+        "original_figure": [
+          [
+            "a",
+            0.9201678147586083,
+            0.6639432475191882
+          ],
+          [
+            "o",
+            0.4126714639001544,
+            0.5303261703377309
+          ],
+          [
+            "b1",
+            0.5467821565428718,
+            1.2822640458094112
+          ],
+          [
+            "c1",
+            0.4759816050890774,
+            0.8852963231519851
+          ],
+          [
+            "i1",
+            0.6080837673830225,
+            0.9517350539928133
+          ],
+          [
+            "w1",
+            0.8243255406179777,
+            1.0279656121028047
+          ],
+          [
+            "b2",
+            0.4855773880434736,
+            0.9390983914735513
+          ],
+          [
+            "c2",
+            0.529130681527845,
+            1.1832949601966734
+          ],
+          [
+            "i2",
+            0.5777545812940823,
+            0.9797034532968202
+          ],
+          [
+            "w2",
+            0.8307629061821779,
+            1.003515597165441
+          ],
+          [
+            "b3",
+            0.5380746743254365,
+            1.23344254209286
+          ],
+          [
+            "c3",
+            0.4803776004285612,
+            0.9099439879355906
+          ],
+          [
+            "i3",
+            0.5947084851942496,
+            0.9640692205597089
+          ],
+          [
+            "w3",
+            0.8277708829858003,
+            1.0148797198200872
+          ]
+        ]
+      }
+    }
+  }
+}

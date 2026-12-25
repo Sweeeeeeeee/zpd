@@ -1,0 +1,68 @@
+{
+  "source_data_sha256": "2d420de1cb7796222ef8a4338eb54a3bba90118fb902d56b4092f2ecd6b3b40d",
+  "points_per_reference": {
+    "1": 1479,
+    "2": 389,
+    "3": 91,
+    "4+": 24
+  },
+  "criteria": "any of four completed ranked suggestions exactly matches the full reference",
+  "models": [
+    {
+      "model": "Small",
+      "run": "full-small-seed3",
+      "step": 9750,
+      "complete_run": true,
+      "exact_at_4_by_reference_points": {
+        "1": 1232,
+        "2": 102,
+        "3": 14,
+        "4+": 0
+      },
+      "eval_source": "geo-lm/runs/best-import/full-small-seed3/attempt-001/run/test-predictions.jsonl.gz",
+      "checkpoint_sha256": "f778e2776eeb9b109a60c5d8a8a7314b42d6dcce6585288192b0cdfd90238388"
+    },
+    {
+      "model": "Medium",
+      "run": "kaggle-dec09-t4-medium-seed2",
+      "step": 9750,
+      "complete_run": true,
+      "exact_at_4_by_reference_points": {
+        "1": 1229,
+        "2": 132,
+        "3": 16,
+        "4+": 1
+      },
+      "eval_source": "results/compare-cloud/dec09-t4-training/medium/test-predictions.jsonl.gz",
+      "checkpoint_sha256": "98a91b064d741756a8db5e25a1b37db6c531c3f8572aa15213adc9ced838192f"
+    },
+    {
+      "model": "Medium SwiGLU",
+      "run": "kaggle-dec09-t4-medium-gated-seed2",
+      "step": 9500,
+      "complete_run": true,
+      "exact_at_4_by_reference_points": {
+        "1": 1224,
+        "2": 134,
+        "3": 16,
+        "4+": 1
+      },
+      "eval_source": "results/compare-cloud/dec09-t4-training/medium-gated/test-predictions.jsonl.gz",
+      "checkpoint_sha256": "03b3e3becffcf19473d0407e9edd4f84f036d4c15e76d7fb59a9ad7f0ea58004"
+    },
+    {
+      "model": "Large",
+      "run": "full-large-seed2",
+      "step": 10000,
+      "complete_run": true,
+      "exact_at_4_by_reference_points": {
+        "1": 1239,
+        "2": 163,
+        "3": 13,
+        "4+": 0
+      },
+      "eval_source": "geo-lm/runs/best-import/full-large-seed2/attempt-001/run/test-predictions.jsonl.gz",
+      "checkpoint_sha256": "ac38c652e16ff0408d05baee76465bfe5cae90cb75d39b337c68cb13ada950cb"
+    }
+  ]
+}

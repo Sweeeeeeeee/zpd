@@ -46,7 +46,11 @@ def load_cases(source):
 
 
 def attempt(problem, policy):
-    result = scan_problem(problem, policy, budget=BUDGET, **(SLICES if policy == "one_point" else {}))
+    options = SLICES if policy == "one_point" else {}
+    if policy == "recovery":
+        options = {"traceback_recovery_s": 3}
+        policy = "deduction"
+    result = scan_problem(problem, policy, budget=BUDGET, **options)
     original = result["original_figure"]
     proof = result["proof"]
     return {
@@ -57,17 +61,20 @@ def attempt(problem, policy):
         "proof_uses_auxiliary": result["proof_uses_auxiliary"], "wall_s": result["wall_time"],
         "cpu_s": result["cpu_time"], "place_and_load_s": result["load_time"],
         "deductions_started": len(result["deduction_starts_s"]),
+        "traceback_recovered": result["traceback_recovered"],
+        "independently_verified": result["independently_verified"],
+        "proof": proof if result["independently_verified"] else None,
     }
 
 
-def summarize(rows):
+def summarize(rows, policies=POLICIES):
     paired = [row for row in rows if "measurements" in row]
     comparable = [row for row in paired if row["same_figure"]]
     summary = {"eligible_rows": len(paired), "same_figure_rows": len(comparable),
                "excluded_rows": len(rows) - len(paired),
                "upstream_reported_runnable": sum(row["upstream_runnable"] for row in rows),
                "helper_stripped_rows": sum(row["removed_reference_helpers"] for row in rows), "policies": {}}
-    for policy in POLICIES:
+    for policy in policies:
         values = [row["measurements"][policy] for row in paired]
         summary["policies"][policy] = {
             "outcomes": dict(Counter(item["status"] for item in values)),
@@ -77,17 +84,18 @@ def summarize(rows):
                                                  for item in values),
         }
     summary["paired_matching_figures"] = dict(Counter(
-        "".join("1" if row["measurements"][policy]["verified_in_budget"] else "0" for policy in POLICIES)
+        "".join("1" if row["measurements"][policy]["verified_in_budget"] else "0" for policy in policies)
         for row in comparable
     ))
     return summary
 
 
-def run(source, output):
+def run(source, output, *, recovery=False):
     require_single_thread()
     if len(os.sched_getaffinity(0)) != 1:
         raise ValueError("Run the scanner with one logical CPU")
     cases = load_cases(source)
+    policies = ("deduction", "recovery") if recovery else POLICIES
     paths = ("bench/scanner_jgexdiv.py", "bench/scanner_solver.py", "bench/scanner_replay.py",
              "bench/scanner_certificate.py", "bench/scanner_auxiliary.py", "bench/latvia/construction.py",
              "bench/latvia/exact_coordinates.py", "pipeline/solve.py",
@@ -97,23 +105,39 @@ def run(source, output):
         "source_sha256": {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in paths},
         "budget": vars(BUDGET), "one_point_slices": SLICES, "logical_cpu": next(iter(os.sched_getaffinity(0))),
     }
+    if recovery:
+        from importlib.metadata import version
+        import platform
+        from ddar.domains import domain_config
+
+        provenance.pop("one_point_slices")
+        provenance.update({
+            "policies": policies, "recovery_seconds": 3, "seed": 0, "rule_set": "full", "ar_mode": "all",
+            "enabled_rules": domain_config("full", "all")["enabled_rules"],
+            "architecture": platform.machine(), "python": platform.python_version(),
+            "packages": {name: version(name) for name in ("newclid", "numpy", "scipy", "sympy", "symengine")},
+        })
+        for path in ("ddar/domains.py", "ddar/incidence.py", "bench/latvia/circular_traceback.py",
+                     "pipeline/configs/domains/full.json", "ddar/configs/domains/full.json"):
+            provenance["source_sha256"][path] = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
     records = []
     with measurements(output, provenance) as get:
         for item, problem in cases:
             if problem is None:
                 records.append(item)
                 continue
-            order = POLICIES if item["row"] % 2 else tuple(reversed(POLICIES))
+            order = policies if item["row"] % 2 else tuple(reversed(policies))
             results = {policy: get(item["row"], policy, lambda: attempt(problem, policy)) for policy in order}
-            a, b = (results[policy]["figure_sha256"] for policy in POLICIES)
+            a, b = (results[policy]["figure_sha256"] for policy in policies)
             records.append(item | {"measurements": results, "same_figure": a is not None and a == b})
-            print(item["row"], item["id"], *(results[policy]["status"] for policy in POLICIES), flush=True)
-        write_json(output, {**provenance, "summary": summarize(records), "records": records})
+            print(item["row"], item["id"], *(results[policy]["status"] for policy in policies), flush=True)
+        write_json(output, {**provenance, "summary": summarize(records, policies), "records": records})
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--recovery", action="store_true", help="Compare deduction with and without 3 s of recovery.")
     args = parser.parse_args()
-    run(args.source, args.output)
+    run(args.source, args.output, recovery=args.recovery)

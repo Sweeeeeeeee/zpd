@@ -1,6 +1,7 @@
 """Build the research papers' charts and TeX tables from verified study output."""
 
 import argparse
+from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -72,6 +73,28 @@ def construction_chart(holdout, output, *, latvian=False):
     axis.legend(loc="upper right", fontsize=8, frameon=False, ncol=1)
     title = "Sakritība pēc etalona punktu skaita" if latvian else "Exact construction matching by reference point count"
     fig.savefig(output, metadata={"Title": title})
+    plt.close(fig)
+
+
+def chord_methods_chart(output):
+    source = ROOT / "results/latvia-domains/completed/circles-combined.jsonl"
+    record, = (r for r in map(json.loads, source.read_text().splitlines())
+               if r["name"] == "latvia/school/1999-00_50/grade10/p4")
+    proof = record["proof"].split("# Proof:", 1)[1].split("# Appendix:", 1)[0]
+    rules = Counter(re.findall(r"^\d+\.\s*\|.*?=\((r\d+|AR)\b", proof, re.M))
+    if sum(rules.values()) != 16:
+        raise ValueError("Unexpected chord midpoint proof length")
+    labels = ["Equal radii", "Isosceles triangle base angles", "Angle algebra", "Other geometric rules"]
+    values = [rules.pop(code) for code in ("r72", "r13", "AR")] + [sum(rules.values())]
+    fig, axis = plt.subplots(figsize=(6.3, 1.65), layout="constrained")
+    bars = axis.barh(labels, values, height=0.56, color=[NAVY, NAVY, AMBER, GREY])
+    axis.invert_yaxis()
+    axis.set(xlim=(0, 7), xticks=range(7), xlabel="Number of steps")
+    axis.bar_label(bars, padding=4)
+    axis.grid(axis="x", color="#E0E6EA")
+    axis.spines["left"].set_visible(False)
+    axis.tick_params(axis="both", length=0)
+    fig.savefig(output, metadata={"Title": "Methods in the 16-step chord midpoint route"})
     plt.close(fig)
 
 
@@ -330,6 +353,7 @@ def build(analysis, output, proposal_budget=PROPOSAL_BUDGET):
     construction_chart(holdout, output / "construction-difficulty.pdf")
     scores_chart(data["scores"]["cohorts"], output / "human-difficulty.pdf")
     midpoint_chart(output / "midpoint-example.pdf")
+    chord_methods_chart(output / "chord-methods.pdf")
     batch = analysis.parent.parent / "dec17" / "windows-batch.json"
     if batch.is_file():
         windows_batch = json.loads(batch.read_text(encoding="utf-8"))

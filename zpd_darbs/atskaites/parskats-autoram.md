@@ -8,12 +8,18 @@ Izstrādātais skeneris palīdz atrast olimpiāžu uzdevumus pēc iespējamiem r
 
 ## Ko var pamatot ar skaitļiem
 
+- Riņķa līniju hipotēzei atlasīja 32 ierakstus. Abas likumu kopas deva piecas atbilstošas izdrukas. Specializētā kopa deva vēl divas. Nevienu pilnu virkni neatkarīgi neapstiprināja. Skolotājam šīs izdrukas var noderēt kā ideja, kuru pārbaudīt ar roku. [Pāru salīdzinājums](../../results/difficulty/dec09-low-resource/)
+
 - Pārskatītajā Latvijas un USAMO salīdzinājumā skeneris pieņēma 16 no 20 Latvijas uzdevumu kopumiem un 8 no 10 ASV kopumiem. No viena sākuma zīmējuma un ar vienādu 15 sekunžu budžetu abi režīmi pierādīja tos pašus trīs Latvijas uzdevumu kopumus. ASV uzdevumu kopumus nepierādīja neviens režīms. Pierādījumos pietika ar dotajiem punktiem. [Latvijas dati](../../results/difficulty/dec19/latvian-policy-final-summary.json) · [USAMO dati](../../results/difficulty/dec19/usamo-policy-final-summary.json)
 - Visi 63 kontrolpunkti palaida garām 49 no 1479 viena punkta paraugiem, 78 no 389 divu punktu paraugiem un 54 no 115 paraugiem ar vismaz trim punktiem. Tas dod 3,3%, 20,1% un 47,0%. Izmērīts, vai starp četriem priekšlikumiem ir zināms etalons. Cita derīga konstrukcija var palīdzēt pierādīt uzdevumu. [Mērījumi](../../results/difficulty/dec17/windows-batch.json)
 - Ilgāka Small apmācība 32 pāros deva par 8,36 procentpunktiem vairāk vairāku punktu paraugu sakritību. Tajos 186 paraugos, kuriem visi 16 izvēlētie Medium kontrolpunkti aizgāja garām, starpības intervāls ietvēra nulli. Arī skenera meklēšana 30 sekunžu budžetā apstiprināja tos pašus uzdevumus kā 15 sekundēs. [Apmācības rezultāti](../../results/difficulty/dec23/README.md#small-gains-by-reference-difficulty) · [Skenera laika pārbaude](../../results/difficulty/dec23/scanner-budget-analysis.md)
 - Grūtībai dalībniekam izmanto vērtējuma datus. Vienā 2008. gada piemēru pārī pilni punkti bija 321 un 12 no tiem pašiem 535 dalībniekiem. Ierobežota skenera meklēšana šādu atšķirību nespēja noteikt. Uzdevuma vieta atbilda punktu secībai visos 18 aprakstītajos pāros. Tā kā pāri aptver atlasītus uzdevumus un daži dala uzdevumus, secinājumu attiecina uz šo izlasi. [IMO 2008. gada dati](https://www.imo-official.org/results/individual/year/2008/) · [Darba 3.5. apakšnodaļa](../darbs/zpd-review.pdf)
 
+- Soļu atgūšana ar tiem pašiem dotajiem punktiem palielināja pārbaudīto Latvijas kopumu skaitu no trim līdz pieciem. Ārējā JGEXDiv pārbaudē ar 83 pierakstiem ieguvums bija viens pieraksts. Pārliecinies, ka vari izskaidrot, kāpēc jauna izdruka vēl var palikt bez apstiprinājuma. [Latvijas un USAMO pārbaude](../../results/difficulty/dec23/scanner-budget-analysis.md) · [JGEXDiv salīdzinājums](../../results/difficulty/dec25/)
+
 ## Aizstāvēšanas mēģinājums
+
+Izmanto [12 lappušu lasīšanas ceļvedi](../literatura/lasitajs.pdf) un [astoņus slaidus ar piezīmēm](../prezentacija/zpd-aizstavesana-lv.pptx). Ja nav pieejams PowerPoint, [atver slaidus pārlūkā](../../docs/results/prezentacija/index.html).
 
 1. Izstāsti, kāpēc skolotājam noder meklēt uzdevumus pēc paņēmieniem, kurus uzdevuma teksts pats neatklāj.
 2. Uzzīmē pārbaudīto sešstūri no atmiņas, noformulē pieņēmumus un pamato abas prasītās vienādības.
@@ -22,3 +28,14 @@ Izstrādātais skeneris palīdz atrast olimpiāžu uzdevumus pēc iespējamiem r
 5. Savā formulējumā apraksti paša ieguldījumu, MI lietojumu, rezultātu robežas un secinājumus. Atzīmē, kuras pārbaudes veici vai atkārtoji klātienē. [VIAA vadlīnijas](../vadlinijas/vadlinijas_zpd_2026_2027.pdf)
 
 Skolas un reģiona runas mēģinājumam paredzēti līdz septiņām minūtēm. Valsts posmā vajadzīga īsāka stenda saruna un atbildes uz jautājumiem. Par laiku un formātu lemj posma organizators. [Nodošanas pārbaude](nodosanas-parbaude.md)
+
+## Četru minūšu stenda saruna
+
+| Laiks | Ko parādīt |
+| --- | --- |
+| 0:00–0:35 | Izvēlies piemēru skolotājam, kas vēlas izmantot vienu zināmu tēmu. Parādi, kāpēc ar uzdevuma nosaukumu vien nepietiek. |
+| 0:35–1:20 | Izseko sešstūra malu vektoriem un ar pirkstu norādi abus paralelograma nogriežņus. Paskaidro, kurš ceļš ir programmas izdruka. |
+| 1:20–2:10 | Salīdzini septiņas un piecas izdrukas. Parādi, ko nozīmē 3/20 un atsevišķajā pārbaudē 5/20. |
+| 2:10–2:55 | Izskaidro 49/1479 un 54/115. Nosauc iemeslu, kāpēc parauga neatrašana vēl nenozīmē, ka uzdevums nav atrisināms. |
+| 2:55–3:35 | Paskaidro kopīgo dalībnieku grupu un 18 pāru rezultātu. Parādi, kad skeneris atturas. |
+| 3:35–4:00 | Nosauc savu konkrēto ieguldījumu un vienu paša pārbaudītu secinājumu. Atstāj vietu jautājumiem. |

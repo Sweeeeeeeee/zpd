@@ -44,7 +44,7 @@ paper-english: english-figures
 paper-latvian: latvian-figures
 	$(call compile_tex,arhivs,zpd-lv,-lualatex)
 
-paper-school-english: figures
+paper-school-english: figures english-figures
 	$(call compile_tex,darbs,zpd-school-en,-lualatex)
 
 draft: figures

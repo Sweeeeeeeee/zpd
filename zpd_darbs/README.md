@@ -12,7 +12,7 @@ Darbs **Vieglu ģeometrijas risinājumu skeneris** ir pieejams latviešu un ang�
 - [Pārskats autoram](atskaites/parskats-autoram.md) un [tehniskais pārskats](atskaites/tehniskais-parskats.md)
 - [Aizstāvēšanas jautājumi un pamatojumi](atskaites/aizstavesanas-jautajumi.md)
 - [Konferences un nosacījumi tā paša darba iesniegšanai](atskaites/konferences.md)
-- [Literatūra](literatura/) un [pierādījumu karte](atskaites/petijuma-pieradijumu-karte.md)
+- [Lasīšanas ceļvedis](literatura/lasitajs.pdf) · [Literatūra līdz 100 lappusēm](literatura/) un [pierādījumu karte](atskaites/petijuma-pieradijumu-karte.md)
 
 <details>
 <summary>Izstrādes arhīvs</summary>
@@ -20,6 +20,12 @@ Darbs **Vieglu ģeometrijas risinājumu skeneris** ir pieejams latviešu un ang�
 [Garākais pētījuma raksts latviski](arhivs/zpd-lv.pdf) un [angliski](arhivs/zpd-en.pdf) dokumentē plašākos decembra eksperimentus. [Sākotnējais ZPD PDF](arhivs/zpd.pdf), [melnraksts](arhivs/melnraksti/darbs.pdf), [priekšaizstāvēšanas materiāli](arhivs/prieksaizstavesana.md) un [agrākais plakāts](arhivs/plakats.pdf) paliek pieejami vēsturiskām atsaucēm. [Mērījumu dati](../results/difficulty/dec19/)
 
 </details>
+
+## Aizstāvēšana
+
+[Skatīt slaidus pārlūkā](../docs/results/prezentacija/index.html) · [Priekšaizstāvēšanas demonstrācija](../docs/results/prezentacija/demo.html)
+
+Aktuālajā prezentācijā ir astoņi slaidi. Runas laika plāns ir 6 minūtes un 15 sekundes. Stenda sarunai paredzēts [četru minūšu plāns](atskaites/parskats-autoram.md#četru-minūšu-stenda-saruna). Izmēģini abas runas savā tempā.
 
 ## Paraugi un vadlīnijas
 
@@ -41,13 +47,13 @@ make -C zpd_darbs check-defense
 
 Pārbaudes mērķi nolasa saliktos failus ar Poppler un Python. Tie pārbauda A4 formātu, darba apjomu, abas anotācijas otrajā lapā, iegultos titullapas un anotāciju fontus, PowerPoint piezīmes, rediģējamos diagrammas datus un A0 plakātus.
 
-Lai atjaunotu aizstāvēšanas failus, izmanto [slaidu ģeneratoru](scripts/build_defense.mjs) ar Node.js un Artifact Tool un [plakātu ģeneratoru](scripts/build_poster.py) ar Python un librsvg. Slaidu ģeneratoram norādi izvades mapi, kā arī `ZPD_NODE_MODULES` un `ZPD_PRESENTATION_SKILL` instalācijas mapes. PDF kopijas iegūst no PPTX ar Impress. Komanda `make check` pārbauda gan aktuālos, gan arhīva materiālus.
+Lai atjaunotu aizstāvēšanas failus, izmanto [slaidu ģeneratoru](scripts/build_defense.mjs) ar Node.js, Artifact Tool un JSZip un [plakātu ģeneratoru](scripts/build_poster.py) ar Python un librsvg. Slaidu ģeneratoram norādi izvades mapi, kā arī `ZPD_NODE_MODULES` un `ZPD_PRESENTATION_SKILL` instalācijas mapes. Komanda `make presentation` ar Impress pārveido abas PPTX datnes uz PDF un ar Poppler un Pillow atjauno pārlūka slaidus. Komanda `make check` pārbauda gan aktuālos, gan arhīva materiālus.
 
 Ar `make -C zpd_darbs figures` atjauno apmācības līknes, IMO dalībnieku punktu diagrammu un darbā izmantotos skaitļus no saglabātajiem mērījumiem. Ja mainās paši mērījumi, vispirms atjauno attiecīgo eksperimenta kopsavilkumu. `python -m bench.publish` repozitorija saknē pārrēķina vietējo CPU rezultātu kopsavilkumu un skenera lapu. [Apmācības datu izcelsme](../docs/apmaciba.md) · [Rezultātu atkārtošana](../docs/README.md)
 
 Rakstiskā darba pamatteksts salikts ar Times New Roman. Saliekot lasīšanas eksemplāru bez šī fonta, veidne izmanto TeX Gyre Termes vai Liberation Serif. Iesniegšanai vadlīnijās prasīts Times New Roman. Privātam eksemplāram ar skolas tituldatiem paredzēts `make submission` mapē `zpd_darbs/`. Tam vajag lokālo `preliminary/tituldati.local.tex`, četrus licencētus Times New Roman fonta variantus un Poppler. Tituldatu laukus var skatīt [paraugā](preliminary/tituldati.example.tex). Privātais PDF top mapē `preliminary/submission-build/`.
 
-Abos aktuālajos lasīšanas PDF ir 15 pamatlappuses un viena pielikuma lappuse. Titullapā un anotācijās iegults Times New Roman fonts. [Noformējuma pārbaude](atskaites/nodosanas-parbaude.md)
+Abos aktuālajos lasīšanas PDF ir 16 pamatlappuses un viena pielikuma lappuse. Titullapā un anotācijās iegults Times New Roman fonts. [Noformējuma pārbaude](atskaites/nodosanas-parbaude.md)
 
 <details>
 <summary>Rakstiskā darba salikšana datorā ar Docker bez vietējā TeX</summary>

@@ -1,0 +1,379 @@
+{
+  "context": {
+    "id": "latvia/national/1982-83_33/grade11/p5",
+    "input": "p = free p; o = free o; w = on_line w p o; a = on_circle a w p; b = on_tline b a w a, on_circle b o p; c = intersection_lc c a o b ? eqangle p b p a p a p c",
+    "runtime": {
+      "software": {
+        "python": "3.12.1",
+        "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
+        "newclid": "3.0.1",
+        "torch": "2.15.0+cpu"
+      },
+      "source_sha256": {
+        "geo-lm/scripts/archive_batch.py": "0a1a49965a99bf42401acb1cffbc5da4b9ac586dac94b1f604bca9659291aa46",
+        "ddar/configs/domains/circles.json": "be3c10e3677e5514faba62ac532473b3a9dfb906e6a13b1a3ea23d8c2abaec39",
+        "ddar/__init__.py": "54a273116089d1dd4e474f94217262e16c8c99a6d649ecc723b85a82228f7910",
+        "ddar/compare_rules.py": "07f3e4f428101056e2062ef7ad9c60a1570e7b6d96e2ab144319d76c69e485b7",
+        "ddar/domains.py": "87b0b2ca0ce1f40916fed6d31ee5daf60494fde8c6338c24d9e04c94262ee101",
+        "ddar/engine.py": "325fcfe19a0466eb24e46ecee3d59aabc31a9ba26cf3a8f88cd5ae93cd58ec51",
+        "ddar/incidence.py": "f93f6f8a39b824a0c4e54e590dc0a9284c20a8d056cd37e353fd324213c5fdfa",
+        "ddar/list_rules.py": "32f46c486c8b7a550a1c758ba0b0743b2f65204a51774649d8afee82a898a524",
+        "ddar/rule_config.py": "d91587c07b3265a37e51ef4f4037ff7886b2a4a72aec217d05e201a6b204a092",
+        "ddar/run_examples.py": "3312931931e78c8decc6e1980952d0346598ebd5b4f131b0fe28be5cb5b98456",
+        "ddar/runner.py": "0f6b598bb3d3862ebd63c8f65e1bbe27b9ea532a643090570675f17f99da7988",
+        "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pipeline/ag1_server.py": "bcd2a126e1399d1f07b33cd7b7f4a6a5109d50b8682ccfabd0dcf70b1d59ef1d",
+        "pipeline/ag1_slim_ckpt.py": "7e367a7552c9d63952b233ba09e195afcbd48791c839655077809e9454912a99",
+        "pipeline/ag1_tool.py": "8ef2238575a6327842d6fc1f54fee07b831a25c5b6ae35f32adb3119201036bf",
+        "pipeline/check_figure.py": "4420581652295f8651e84fc6b0d01ff62b1be6e80458c55c65a690d1d2ee622b",
+        "pipeline/dof.py": "093308cdbe8a3c5801f0ce09ab00296db2a26010eda8a745cefe53a4ccf21464",
+        "pipeline/hf_tool.py": "07f2e637659e40ad3b587b39ab43a714ce7212e8a107717f7363f3b5dc47f63b",
+        "pipeline/run_folder.py": "28ba5c9c070a0a404f28294c3c826291e58d5fad1f1b3dbedbe071404f9fb78e",
+        "pipeline/search.py": "4dbbad9e1dd82b78019726426b41cf5a593d335fbd0d2550341303670abfb746",
+        "pipeline/solve.py": "284a37f38bac8f80a59f568244fd63770a3bf90b145900edc503412c43415862",
+        "pipeline/tools.py": "cd959ee62ad223e3eb26947c5f92ac659c7d5d05e952908dd8dbdd23cb67fcd1",
+        "pipeline/transformer_tool.py": "d9bdde886bde5987a5117a07158afa3d056143c15e10268d1bf269c434b15dd6",
+        "pipeline/translate.py": "605ebf540a536d4a275ef3e49f2ab571eedcd83def99fafb62b1cdad3efd95f4",
+        "geo-lm/geo_lm/__init__.py": "176f7972e13085ccadb2d3d00c9b417e9022562f31aad82f007c2efdf1828f2a",
+        "geo-lm/geo_lm/checkpoint.py": "d6c4c820059f05b87b31ed800ec33981565cea0e57b98c787b701f3dda598ed3",
+        "geo-lm/geo_lm/config.py": "6ed4f4710bef50eade261662e6510c23c9368d1856d05e66c77112b15e650691",
+        "geo-lm/geo_lm/model.py": "8b7f240f8a929a103b3b253bf35144f04e605e7f28900902b27539ac137d83d6",
+        "geo-lm/geo_lm/tokenizer.py": "f5406077389356667e2dbfb8a2747c9420024e1cc7711f84bec1aa141d9e1c72",
+        "geo-lm/geo_lm/train.py": "1dc68cef63a9e5a448ad1873e47651059b2e0aa00bbc9eb34404c3c4697ea371"
+      },
+      "inputs_sha256": "4e212ef5a992dfc97a9440f5d7ec2e941d897e4e81205d3164156cc54fae82ea"
+    },
+    "checkpoint_sha256": "03b3e3becffcf19473d0407e9edd4f84f036d4c15e76d7fb59a9ad7f0ea58004",
+    "budget": {
+      "time_s": 15,
+      "memory_mb": 2048,
+      "cpu_s": 0,
+      "load_s": 120.0
+    },
+    "settings": {
+      "control": {
+        "tools": [
+          "ddar",
+          "heuristics"
+        ],
+        "proposer_order": [
+          "heuristics"
+        ],
+        "ddar": {
+          "config": "circles",
+          "engine": "python",
+          "ar": true,
+          "n_rules": 29,
+          "rules": "r03 r04 r13 r14 r15 r16 r17 r18 r19 r20 r21 r24 r28 r49 r50 r51 r54 r55 r56 r58 r59 r72 r73 r74 r80 r81 r82 r91 r92"
+        },
+        "heuristics": {
+          "kinds": [
+            "midpoint",
+            "circumcenter",
+            "foot"
+          ],
+          "max_candidates": 8
+        },
+        "search": {
+          "max_depth": 1,
+          "branching": 8,
+          "max_frontier": 8,
+          "max_ddar_calls": 20,
+          "time_limit": 0
+        },
+        "budget": {
+          "time_s": 60,
+          "memory_mb": 2048,
+          "cpu_s": 0
+        }
+      },
+      "model": {
+        "tools": [
+          "ddar",
+          "transformer",
+          "heuristics"
+        ],
+        "proposer_order": [
+          "transformer",
+          "heuristics"
+        ],
+        "ddar": {
+          "config": "circles",
+          "engine": "python",
+          "ar": true,
+          "n_rules": 29,
+          "rules": "r03 r04 r13 r14 r15 r16 r17 r18 r19 r20 r21 r24 r28 r49 r50 r51 r54 r55 r56 r58 r59 r72 r73 r74 r80 r81 r82 r91 r92"
+        },
+        "transformer": {
+          "checkpoint": "<local-checkpoint>/best.pt",
+          "beam_size": 4,
+          "max_candidates": 4,
+          "max_new_tokens": 64,
+          "device": "cpu",
+          "kv_cache": true
+        },
+        "heuristics": {
+          "kinds": [
+            "midpoint",
+            "circumcenter",
+            "foot"
+          ],
+          "max_candidates": 8
+        },
+        "search": {
+          "max_depth": 1,
+          "branching": 8,
+          "max_frontier": 8,
+          "max_ddar_calls": 20,
+          "time_limit": 0
+        },
+        "budget": {
+          "time_s": 60,
+          "memory_mb": 2048,
+          "cpu_s": 0
+        }
+      }
+    }
+  },
+  "order": [
+    "control",
+    "model"
+  ],
+  "attempts": {
+    "control": {
+      "config": "control",
+      "settings": {
+        "tools": [
+          "ddar",
+          "heuristics"
+        ],
+        "proposer_order": [
+          "heuristics"
+        ],
+        "ddar": {
+          "config": "circles",
+          "engine": "python",
+          "ar": true,
+          "n_rules": 29,
+          "rules": "r03 r04 r13 r14 r15 r16 r17 r18 r19 r20 r21 r24 r28 r49 r50 r51 r54 r55 r56 r58 r59 r72 r73 r74 r80 r81 r82 r91 r92"
+        },
+        "heuristics": {
+          "kinds": [
+            "midpoint",
+            "circumcenter",
+            "foot"
+          ],
+          "max_candidates": 8
+        },
+        "search": {
+          "max_depth": 1,
+          "branching": 8,
+          "max_frontier": 8,
+          "max_ddar_calls": 20,
+          "time_limit": 0
+        },
+        "budget": {
+          "time_s": 60,
+          "memory_mb": 2048,
+          "cpu_s": 0
+        }
+      },
+      "resources": {
+        "available": {
+          "time_s": 15,
+          "memory_mb": 2048,
+          "cpu_s": 0,
+          "load_s": 120.0
+        },
+        "used": {
+          "wall_time_s": 1.969,
+          "peak_memory_mb": 188.4,
+          "cpu_time_s": 1.94,
+          "ddar_calls": 1
+        }
+      },
+      "solved": true,
+      "failure_reason": null,
+      "depth": 0,
+      "aux": [],
+      "tools_used": [
+        "ddar"
+      ],
+      "rules_in_proof": {
+        "r13": 2,
+        "AR:ratio": 1,
+        "r82": 1,
+        "AR:angle": 1
+      },
+      "rules_fired": {
+        "AR:angle": 38,
+        "AR:ratio": 26,
+        "r13": 4,
+        "r73": 1,
+        "r82": 3
+      },
+      "proof": "# Problem setup:\n\n## Points\n\n- A(0.2725, -0.9261)\n- B(0.3558, -0.7333)\n- C(-0.2154, -2.0549)\n- O(-0.9181, -0.9669)\n- P(0.2739, -0.4604)\n- W(-0.2701, -0.6916)\n\n## Assumptions:\n\n[C0] : AW = PW\n[C1] : CO = BO\n[C2] : OP = BO\n[C3] : O, P, W are collinear\n\n## Numerical checks\n\n[N0] : A, P, W are not collinear\n[N1] : C, O, P are not collinear\n\n\n# Goals\n\n∠(AP,BP) = ∠(CP,AP) : Proved [4]\n\n\n# Proof:\n\n000. | AW = PW [C0], A, P, W are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(AP,AW) = ∠(PW,AP) [0]\n001. | CO = BO [C1], OP = BO [C2] =(AR Deduction)> CO = OP [1]\n002. | CO = OP [1], C, O, P are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(CO,CP) = ∠(CP,OP) [2]\n003. | O, P, W are collinear [C3] =(r82 Parallel from collinear)> OW ∥ PW [3]\n004. | ∠(AP,AW) = ∠(PW,AP) [0], ∠(CO,CP) = ∠(CP,OP) [2], OW ∥ PW [3] =(AR Deduction)> ∠(AP,BP) = ∠(CP,AP) [4]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Ratio Chasing to prove CO = OP:\n| Premise CO = BO gives a linear equation with coefficients {}\n| Premise OP = BO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CO = OP\n\n\n\n004. | Angle Chasing to prove ∠(AP,BP) = ∠(CP,AP):\n| Premise ∠(AP,AW) = ∠(PW,AP) gives a linear equation with coefficients {}\n| Premise ∠(CO,CP) = ∠(CP,OP) gives a linear equation with coefficients {}\n| Premise OW ∥ PW gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AP,BP) = ∠(CP,AP)\n\nEnd of proof.",
+      "tool_calls": {
+        "ddar": 1,
+        "heuristics": 0
+      },
+      "observations": {
+        "original_figure": [
+          [
+            "a",
+            0.2724955862670553,
+            -0.9260825895858432
+          ],
+          [
+            "b",
+            0.35582596501159913,
+            -0.7332767788855303
+          ],
+          [
+            "c",
+            -0.215369005496348,
+            -2.05488014870025
+          ],
+          [
+            "o",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "p",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "w",
+            -0.27006483166000117,
+            -0.6915888004544855
+          ]
+        ]
+      }
+    },
+    "model": {
+      "config": "model",
+      "settings": {
+        "tools": [
+          "ddar",
+          "transformer",
+          "heuristics"
+        ],
+        "proposer_order": [
+          "transformer",
+          "heuristics"
+        ],
+        "ddar": {
+          "config": "circles",
+          "engine": "python",
+          "ar": true,
+          "n_rules": 29,
+          "rules": "r03 r04 r13 r14 r15 r16 r17 r18 r19 r20 r21 r24 r28 r49 r50 r51 r54 r55 r56 r58 r59 r72 r73 r74 r80 r81 r82 r91 r92"
+        },
+        "transformer": {
+          "checkpoint": "<local-checkpoint>/best.pt",
+          "beam_size": 4,
+          "max_candidates": 4,
+          "max_new_tokens": 64,
+          "device": "cpu",
+          "kv_cache": true
+        },
+        "heuristics": {
+          "kinds": [
+            "midpoint",
+            "circumcenter",
+            "foot"
+          ],
+          "max_candidates": 8
+        },
+        "search": {
+          "max_depth": 1,
+          "branching": 8,
+          "max_frontier": 8,
+          "max_ddar_calls": 20,
+          "time_limit": 0
+        },
+        "budget": {
+          "time_s": 60,
+          "memory_mb": 2048,
+          "cpu_s": 0
+        }
+      },
+      "resources": {
+        "available": {
+          "time_s": 15,
+          "memory_mb": 2048,
+          "cpu_s": 0,
+          "load_s": 120.0
+        },
+        "used": {
+          "wall_time_s": 3.992,
+          "peak_memory_mb": 620.7,
+          "cpu_time_s": 3.92,
+          "ddar_calls": 1
+        }
+      },
+      "solved": true,
+      "failure_reason": null,
+      "depth": 0,
+      "aux": [],
+      "tools_used": [
+        "ddar"
+      ],
+      "rules_in_proof": {
+        "r13": 2,
+        "AR:ratio": 1,
+        "r82": 1,
+        "AR:angle": 1
+      },
+      "rules_fired": {
+        "AR:angle": 38,
+        "AR:ratio": 26,
+        "r13": 4,
+        "r73": 1,
+        "r82": 3
+      },
+      "proof": "# Problem setup:\n\n## Points\n\n- A(0.2725, -0.9261)\n- B(0.3558, -0.7333)\n- C(-0.2154, -2.0549)\n- O(-0.9181, -0.9669)\n- P(0.2739, -0.4604)\n- W(-0.2701, -0.6916)\n\n## Assumptions:\n\n[C0] : AW = PW\n[C1] : CO = BO\n[C2] : OP = BO\n[C3] : O, P, W are collinear\n\n## Numerical checks\n\n[N0] : A, P, W are not collinear\n[N1] : C, O, P are not collinear\n\n\n# Goals\n\n∠(AP,BP) = ∠(CP,AP) : Proved [4]\n\n\n# Proof:\n\n000. | AW = PW [C0], A, P, W are not collinear [N0] =(r13 Isosceles triangle equal angles)> ∠(AP,AW) = ∠(PW,AP) [0]\n001. | CO = BO [C1], OP = BO [C2] =(AR Deduction)> CO = OP [1]\n002. | CO = OP [1], C, O, P are not collinear [N1] =(r13 Isosceles triangle equal angles)> ∠(CO,CP) = ∠(CP,OP) [2]\n003. | O, P, W are collinear [C3] =(r82 Parallel from collinear)> OW ∥ PW [3]\n004. | ∠(AP,AW) = ∠(PW,AP) [0], ∠(CO,CP) = ∠(CP,OP) [2], OW ∥ PW [3] =(AR Deduction)> ∠(AP,BP) = ∠(CP,AP) [4]\n\n\n# Appendix: AR deductions:\n\n\n\n001. | Ratio Chasing to prove CO = OP:\n| Premise CO = BO gives a linear equation with coefficients {}\n| Premise OP = BO gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives CO = OP\n\n\n\n004. | Angle Chasing to prove ∠(AP,BP) = ∠(CP,AP):\n| Premise ∠(AP,AW) = ∠(PW,AP) gives a linear equation with coefficients {}\n| Premise ∠(CO,CP) = ∠(CP,OP) gives a linear equation with coefficients {}\n| Premise OW ∥ PW gives a linear equation with coefficients {}\nWe are left with a linear equation with coefficients {} that gives ∠(AP,BP) = ∠(CP,AP)\n\nEnd of proof.",
+      "tool_calls": {
+        "ddar": 1,
+        "transformer": 0,
+        "heuristics": 0
+      },
+      "observations": {
+        "original_figure": [
+          [
+            "a",
+            0.2724955862670553,
+            -0.9260825895858432
+          ],
+          [
+            "b",
+            0.35582596501159913,
+            -0.7332767788855303
+          ],
+          [
+            "c",
+            -0.215369005496348,
+            -2.05488014870025
+          ],
+          [
+            "o",
+            -0.9180529521276106,
+            -0.9669447289429418
+          ],
+          [
+            "p",
+            0.2739233746429086,
+            -0.4604265724722594
+          ],
+          [
+            "w",
+            -0.27006483166000117,
+            -0.6915888004544855
+          ]
+        ]
+      }
+    }
+  }
+}

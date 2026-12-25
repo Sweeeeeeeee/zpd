@@ -1,0 +1,5 @@
+# JGEX salīdzinājuma starprezultāts uz T4
+
+Kaggle versijas 1 arhīvs satur 132 pārbaudītus mērījumus. Pirmais piegājiens apstājās pie laika robežas. Tajā saglabātas 22 dedukcijas kontroles un 110 ieteicēju mēģinājumi. No šiem 110 mēģinājumiem 97 sasniedza meklēšanas laika robežu. Nevienā ieteicēja mēģinājumā pēc pievienota palīgpunkta neieguva soļu virkni līdz mērķim. Katru ieteicēju izmēģināja pēc nesekmīgas kontroles tajā pašā likumu kopā un uzdevumā. Tā kā abi likumu režīmi vēl bija procesā, atsevišķiem ieteicējiem saglabāto mēģinājumu skaits atšķiras.
+
+Katram mēģinājumam paredzētas līdz 30 sekundēm meklēšanai pēc ielādes. Ieteicēju procesu koka atmiņas robeža ir 8 GiB, kamēr dedukcijai saglabāta tās sākotnējā robeža. Plāns fiksē 36 uzdevumus no 60 JGEX etalona gadījumiem. Pārliecinājāmies par arhīva kontrolsummu, fiksēto uzdevumu identitāti un mēģinājumu skaitu. [Manifestu un paņēmienu kopsavilkums](summary.json) · [Kaggle palaišana un turpināšana](../../../kaggle/README.md#9-december-private-gpu-experiments)

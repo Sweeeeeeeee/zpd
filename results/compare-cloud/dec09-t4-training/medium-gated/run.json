@@ -1,0 +1,59 @@
+{
+  "profile": "medium-gated",
+  "model": {
+    "vocab_size": 1024,
+    "context_length": 512,
+    "n_layer": 8,
+    "n_head": 9,
+    "n_embd": 576,
+    "dropout": 0.1,
+    "bias": false,
+    "tie_weights": true,
+    "feed_forward": "swiglu"
+  },
+  "train": {
+    "lr": 0.0003,
+    "min_lr": 3e-05,
+    "warmup_steps": 300,
+    "max_steps": 10000,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "log_every": 50,
+    "eval_every": 250,
+    "ckpt_every": 250,
+    "eval_generate": 0,
+    "inference_only_best": true,
+    "token_weighted_accum": true,
+    "precision": "fp32",
+    "seed": 2,
+    "batch_size": 4,
+    "grad_accum": 16,
+    "device": "cuda",
+    "num_threads": 2
+  },
+  "split": {
+    "version": "genesisgeo-figure-v1",
+    "source_sha256": "5bbcb8261b411012c157f57e2c3edaabb75085a8ff1ac4352aeee92579a8845c",
+    "rows": {
+      "train": 94091,
+      "val": 1934,
+      "test": 1983
+    },
+    "sha256": {
+      "train": "8d73b2f4fcc457f7ee3d1b49d7cdb8ceb9426a61d5e1b7bbc9745801e0b56501",
+      "val": "8a3e18a4f5a959cf032e3efd50722af59c0464e4d5879581818f8a57bfe1b6b9",
+      "test": "2d420de1cb7796222ef8a4338eb54a3bba90118fb902d56b4092f2ecd6b3b40d"
+    }
+  },
+  "sources": {
+    "geo-lm/geo_lm/config.py": "6ed4f4710bef50eade261662e6510c23c9368d1856d05e66c77112b15e650691",
+    "geo-lm/geo_lm/model.py": "329cd906c89669a346829097156bb1889c26410b1c24dfddf5793fb6c5c04c07",
+    "geo-lm/geo_lm/checkpoint.py": "d6c4c820059f05b87b31ed800ec33981565cea0e57b98c787b701f3dda598ed3",
+    "geo-lm/geo_lm/train.py": "1dc68cef63a9e5a448ad1873e47651059b2e0aa00bbc9eb34404c3c4697ea371",
+    "geo-lm/geo_lm/tokenizer.py": "f5406077389356667e2dbfb8a2747c9420024e1cc7711f84bec1aa141d9e1c72",
+    "datagen/audit_genesisgeo_split.py": "b226c63ba28023650e575e8c004e9928cb42c298a118681fd7096a6068c03f85",
+    "geo-lm/scripts/palaist.py": "91e9e2b1c0211dbec3318b78e5ec698efe1193c97648c3b210f2bf80db4e9c5d"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "paired_replay": {
+    "medium": {
+      "outcomes": {
+        "both": 2,
+        "gained": 0,
+        "lost": 0,
+        "neither": 6
+      },
+      "checkpoint_sha256": "98a91b064d741756a8db5e25a1b37db6c531c3f8572aa15213adc9ced838192f",
+      "jgex_outcome": "time limit (60s)"
+    },
+    "medium-gated": {
+      "outcomes": {
+        "both": 2,
+        "gained": 0,
+        "lost": 0,
+        "neither": 6
+      },
+      "checkpoint_sha256": "03b3e3becffcf19473d0407e9edd4f84f036d4c15e76d7fb59a9ad7f0ea58004",
+      "jgex_outcome": "time limit (60s)"
+    }
+  },
+  "design": {
+    "rule": "first eight single-goal entries from the fixed ARM sample in SHA-256 order with t4-medium-replay-v1/ prefix",
+    "entries": [
+      "latvia/tst/2022_imo/day4/p4",
+      "latvia/national/1993-94_44/grade09/p2",
+      "latvia/national/2022-23_73/grade11/p3",
+      "latvia/national/1985-86_36/extra/grade08-09/p2",
+      "latvia/national/1982-83_33/grade11/p5",
+      "latvia/tst/2021_bw/p10",
+      "latvia/tst/2023_imo/day3/p3",
+      "latvia/open/1988-89_16/grade08/p4"
+    ],
+    "inputs_sha256": "4e212ef5a992dfc97a9440f5d7ec2e941d897e4e81205d3164156cc54fae82ea",
+    "domain": "circles",
+    "criterion": "returned proof transcript",
+    "search_seconds": 15,
+    "controls": "same rules and budget with heuristics only, ordered alternately from the experimental arm"
+  }
+}

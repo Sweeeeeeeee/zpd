@@ -1,6 +1,6 @@
 # ZPD review guide
 
-One school manuscript is available in two languages. Each A4 copy has 15 main pages and one appendix page. Both put the Latvian and English abstracts on page 2. [Latvian paper](../zpd_darbs/darbs/zpd-review.pdf) · [English paper](../zpd_darbs/darbs/zpd-school-en.pdf)
+One school manuscript is available in two languages. Each A4 copy has 16 main pages and one appendix page. Both put the Latvian and English abstracts on page 2. [Latvian paper](../zpd_darbs/darbs/zpd-review.pdf) · [English paper](../zpd_darbs/darbs/zpd-school-en.pdf)
 
 The [defense materials index](../zpd_darbs/README.md) contains the slides, posters, literature and reports. The [December 23 receipt audit](../results/difficulty/dec23/README.md) and [technical report](../zpd_darbs/atskaites/tehniskais-parskats.md) contain the extended model measurements.
 
@@ -10,6 +10,7 @@ The [defense materials index](../zpd_darbs/README.md) contains the slides, poste
 |---|---|
 | Scanner | The deployed service reported ready on 17 December 2026. A short example returned a transcript and a more complex reviewed problem returned a bounded timeout. A six-step Latvian school proof remains a verified demonstration case. [Public scanner](https://zpd.aniwe.me/#atlase) · [Verified example](../results/difficulty/dec14/scanner-positive-control.json) |
 | Scanner validation | The paired holdout covered 16 of 20 Latvian groups and eight of ten USAMO groups. With the revised checker, both policies verified three Latvian groups and zero USAMO groups. An end-to-end JGEXDiv rerun verified the same 27 of 83 accepted encodings with both policies. A later fixed-transcript check verified 29 of 37 saved deduction transcripts. [Cohort and outcomes](../results/scanner-evaluation/dec17-reviewed/) · [JGEXDiv follow-up](../results/difficulty/dec19/#independent-proof-verification) |
+| Recovery on external encodings | Of 83 admitted JGEXDiv inputs, 29 verified in both arms, one only with recovery and 53 in neither. [Matched comparison](../results/difficulty/dec25/) |
 | Auxiliary-construction difficulty | All 63 Windows evaluations missed 49 of 1,479 one-point references and 132 of 504 multi-point references. Training-set lookup improved normalized multi-point matching from 30.02% to 44.75% across the 63 checkpoints. None of the 14 translatable recovered cases yielded a verified proof in the solver comparison. [Difficulty evidence](../results/difficulty/dec17-evening/) |
 | Human difficulty | Problem position agreed with official score order in all 18 scored comparisons and six later within-day IMO comparisons. The scanner had insufficient verified coverage to rank the 18 scored geometry pairs. Across the 2020–2026 IMO editions, the last item had the weakest median association with other-day performance. [2026 score audit](../results/difficulty/dec15/imo-order-2026.json) · [Other-day correlation chart](../zpd_darbs/darbs/english-figures/imo-other-day-correlation.pdf) |
 

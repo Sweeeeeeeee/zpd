@@ -1,0 +1,123 @@
+{
+  "source_archive_sha256": "0d546ff4364573158b05f0eab23f1e76a954b7a6c8ac9947e3aeef4b7cc11c34",
+  "notebook": {
+    "version": 2,
+    "accelerator": "NvidiaTeslaT4",
+    "notebook_sha256": "83cd226ff0ee1e2375ad7e045dc55d91900fd70537857acaad494e79b4fa03a6"
+  },
+  "manifest": {
+    "states": [
+      {
+        "profile": "medium",
+        "device": "Tesla T4",
+        "run": "complete",
+        "test": "complete"
+      },
+      {
+        "profile": "medium-gated",
+        "device": "Tesla T4",
+        "run": "complete",
+        "test": "complete"
+      }
+    ],
+    "seed": 2,
+    "profiles": [
+      "medium",
+      "medium-gated"
+    ]
+  },
+  "profiles": {
+    "medium": {
+      "last_validation": {
+        "event": "eval",
+        "step": 10000,
+        "val_loss": 0.13165503963305347,
+        "best_val_loss": 0.12903746437805544,
+        "session_seconds": 5424.834648802,
+        "session_cpu_s": 5412.751349972,
+        "process_peak_rss_mib": 1282.234375,
+        "peak_cuda_allocated_mib": 834.05517578125,
+        "peak_cuda_reserved_mib": 932.0
+      },
+      "max_step": 10000,
+      "test": {
+        "checkpoint": "/kaggle/working/geo-lm-dec09/medium/best.pt",
+        "step": 9750,
+        "checkpoint_sha256": "98a91b064d741756a8db5e25a1b37db6c531c3f8572aa15213adc9ced838192f",
+        "data": "/kaggle/working/geo-lm-dec09/data/genesisgeo-figure-v1/test.txt",
+        "data_sha256": "2d420de1cb7796222ef8a4338eb54a3bba90118fb902d56b4092f2ecd6b3b40d",
+        "device": "cuda",
+        "threads": 2,
+        "problems": 1983,
+        "beam": 4,
+        "max_new_tokens": 64,
+        "prompt_too_long": 0,
+        "hypotheses": 7932,
+        "finished_rate": 0.999,
+        "translatable_rate": 0.901,
+        "problems_with_translatable": 0.983,
+        "exact_at_1": 0.581,
+        "exact_at_4": 0.695,
+        "top1_hits": 1153,
+        "beam_hits": 1378,
+        "with_translatable": 1950,
+        "rejected": {
+          "no predicates": 517,
+          "no construction for": 146,
+          "expected one new point": 68,
+          "unknown point": 38,
+          "unfinished": 10,
+          "already exists": 3
+        },
+        "seconds": 311.3,
+        "predictions_sha256": "d75580d1860ecec70ac73298785f39497bee94b134d0167a1fed46a255f9793a"
+      }
+    },
+    "medium-gated": {
+      "last_validation": {
+        "event": "eval",
+        "step": 10000,
+        "val_loss": 0.12941834357363446,
+        "best_val_loss": 0.12845262326252815,
+        "session_seconds": 5562.390769606,
+        "session_cpu_s": 5550.307465713,
+        "process_peak_rss_mib": 1282.984375,
+        "peak_cuda_allocated_mib": 878.22265625,
+        "peak_cuda_reserved_mib": 952.0
+      },
+      "max_step": 10000,
+      "test": {
+        "checkpoint": "/kaggle/working/geo-lm-dec09/medium-gated/best.pt",
+        "step": 9500,
+        "checkpoint_sha256": "03b3e3becffcf19473d0407e9edd4f84f036d4c15e76d7fb59a9ad7f0ea58004",
+        "data": "/kaggle/working/geo-lm-dec09/data/genesisgeo-figure-v1/test.txt",
+        "data_sha256": "2d420de1cb7796222ef8a4338eb54a3bba90118fb902d56b4092f2ecd6b3b40d",
+        "device": "cuda",
+        "threads": 2,
+        "problems": 1983,
+        "beam": 4,
+        "max_new_tokens": 64,
+        "prompt_too_long": 0,
+        "hypotheses": 7932,
+        "finished_rate": 1.0,
+        "translatable_rate": 0.875,
+        "problems_with_translatable": 0.987,
+        "exact_at_1": 0.578,
+        "exact_at_4": 0.693,
+        "top1_hits": 1147,
+        "beam_hits": 1375,
+        "with_translatable": 1957,
+        "rejected": {
+          "no predicates": 618,
+          "no construction for": 138,
+          "expected one new point": 119,
+          "unknown point": 96,
+          "empty construction": 14,
+          "does not involve": 9
+        },
+        "seconds": 307.4,
+        "predictions_sha256": "1029264cae201de42c81a8906d5c6dd25a34d38bd9f7035989cdb6f05aa73d08"
+      }
+    }
+  }
+}

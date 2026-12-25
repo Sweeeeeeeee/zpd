@@ -1,5 +1,9 @@
 # Skenera pārbaudes stāvoklis
 
+**Soļu atgūšana.** Atsevišķā 15 sekunžu dedukcijas pārbaudē apstiprināja piecus Latvijas kopumus, ASV izlasē nevienu. Ārējā JGEXDiv izlasē viena kodola salīdzinājums deva 29/83 bez soļu atgūšanas un 30/83 ar to. [Pārskatītie uzdevumi](../results/difficulty/dec23/scanner-budget-analysis.md) · [JGEXDiv](../results/difficulty/dec25/)
+
+## Sākotnējais politiku salīdzinājums
+
 Avotos pārskatītajā izlasē abām meklēšanas politikām ir vienādi rezultāti. Pārbaudīti trīs no 20 Latvijas uzdevumu kopumiem un neviens no desmit ASV kopumiem. No sākotnēji atlasītajiem 30 kopumiem 24 atbilda ievades kritērijiem un kopā deva 26 formālos mērķus. [Nosacījumi, izslēgšanas iemesli un pāru mērījumi](../results/scanner-evaluation/dec17-reviewed/)
 
 - Pārbaudot izdrukas vēlreiz, saglabā tās pašas ievades un pierādījumu tekstu. Meklēšanas atkārtojums atbild uz citu jautājumu. [Pierādījumu pārbaudes rezultāti](../results/difficulty/dec19/#independent-proof-verification)
