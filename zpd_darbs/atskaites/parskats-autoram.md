@@ -18,6 +18,10 @@ Izstrādātais skeneris palīdz atrast olimpiāžu uzdevumus pēc iespējamiem r
 
 - Soļu atgūšana ar tiem pašiem dotajiem punktiem palielināja pārbaudīto Latvijas kopumu skaitu no trim līdz pieciem. Ārējā JGEXDiv pārbaudē ar 83 pierakstiem ieguvums bija viens pieraksts. Pārliecinies, ka vari izskaidrot, kāpēc jauna izdruka vēl var palikt bez apstiprinājuma. [Latvijas un USAMO pārbaude](../../results/difficulty/dec23/scanner-budget-analysis.md) · [JGEXDiv salīdzinājums](../../results/difficulty/dec25/)
 
+## Ko mainīja pārbaudītāja atjauninājums?
+
+No 492 sākotnējiem mēģinājumiem saglabāja 77 soļu virknes. Kad tās pārbaudīja ar jaunāku pārbaudītāju, tas apstiprināja 12 virknes. Tās atkārtoja četrus dažādus mērķus divos uzdevumos. Viens ir sešstūra piemērs, otrs ir 1988. gada uzdevums par viduspunktiem. Neviens neietilpa 32 riņķa līniju uzdevumu izlasē. [Atkārtotā pārbaude](../../results/difficulty/dec25/archive-replay.md)
+
 ## Aizstāvēšanas mēģinājums
 
 Izmanto [12 lappušu lasīšanas ceļvedi](../literatura/lasitajs.pdf) un [astoņus slaidus ar piezīmēm](../prezentacija/zpd-aizstavesana-lv.pptx). Ja nav pieejams PowerPoint, [atver slaidus pārlūkā](../../docs/results/prezentacija/index.html).

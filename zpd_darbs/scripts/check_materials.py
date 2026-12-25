@@ -185,7 +185,7 @@ def check_defense():
         poster = ROOT / f"plakats/zpd-plakats-{language}.svg"
         slides = slide_count(deck)
         if slides != 8 or page_count(deck.with_suffix(".pdf")) != slides:
-            raise ValueError(f"{deck.name}: vajag 7 slaidus gan PPTX, gan PDF")
+            raise ValueError(f"{deck.name}: vajag 8 slaidus gan PPTX, gan PDF")
         check_speaker_notes(deck, slides)
         with ZipFile(deck) as package:
             charts = [name for name in package.namelist()

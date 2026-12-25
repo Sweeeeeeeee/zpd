@@ -19,6 +19,10 @@ Treat these transitions as separate outcomes when reproducing a result.
 
 For the source-reviewed contest comparison, admission excluded four Latvian groups and two USAMO groups before search. Two policies ran on 26 formal goals. A group counts as verified only when all required goals pass; verification covered the same three Latvian groups in both policies. An end-to-end rerun on JGEXDiv checked the same 27 of 83 admitted encodings in both arms. A different experiment rechecked 37 frozen deduction transcripts and obtained 29 checks, including 11 with checked deduction steps and 18 direct construction certificates. Use the end-to-end denominators for coverage and the frozen denominator for verifier reach. [Contest comparison](../../results/difficulty/dec19/latvian-policy-final-summary.json) · [End-to-end JGEXDiv](../../results/difficulty/dec19/scanner-jgexdiv-paired.json) · [Frozen replay](../../results/difficulty/dec19/scanner-trace-audit-expanded.json)
 
+### Rechecking the original development archive
+
+The 492 archived attempts yielded 77 transcripts. Replaying those with the current verifier certified the formal goal in 47 cases and the entire printed derivation in 12. Those 12 represent four distinct goals from two entries. Neither entry belonged to the 32-problem circle subset. No search was repeated. This separates the effects of verifier revisions from the effects of changing a search policy. [Recheck and examples](../../results/difficulty/dec25/archive-replay.md)
+
 ## Proof step recovery
 
 The 15-second paired contest comparison verified three Latvian groups with either policy. Doubling the search budget left that result unchanged. A separate deduction run reserved up to three of the original 15 seconds to recover steps after a cyclic dependency. It verified three more goals in two groups. That yielded five of 20 Latvian groups and none of ten USAMO groups. [Contest comparison](../../results/difficulty/dec23/scanner-budget-analysis.md)
