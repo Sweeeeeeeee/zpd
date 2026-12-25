@@ -18,6 +18,10 @@ Izstrādātais skeneris palīdz atrast olimpiāžu uzdevumus pēc iespējamiem r
 
 - Soļu atgūšana ar tiem pašiem dotajiem punktiem palielināja pārbaudīto Latvijas kopumu skaitu no trim līdz pieciem. Ārējā JGEXDiv pārbaudē ar 83 pierakstiem ieguvums bija viens pieraksts. Pārliecinies, ka vari izskaidrot, kāpēc jauna izdruka vēl var palikt bez apstiprinājuma. [Latvijas un USAMO pārbaude](../../results/difficulty/dec23/scanner-budget-analysis.md) · [JGEXDiv salīdzinājums](../../results/difficulty/dec25/)
 
+## Ko parāda sacensību punktu prognoze?
+
+Ja zināma dalībnieku grupa pēc otras dienas punktiem, tās vidējo vērtējumu var prognozēt precīzāk. Visos 42 uzdevumos, izmantojot uzdevuma vietu un grupu, kļūda saruka no 1,21 līdz 0,51 punktam. Deviņos uzdevumos par fiksētām plaknes figūrām tā saruka no 1,31 līdz 0,54. Abos gadījumos konkrētā gada prognozei izmantoja pārējo sešu gadu datus visās tēmās. [Uzdevumu atlase un aprēķini](../../results/difficulty/dec25/imo-geometry.md)
+
 ## Ko mainīja pārbaudītāja atjauninājums?
 
 No 492 sākotnējiem mēģinājumiem saglabāja 77 soļu virknes. Kad tās pārbaudīja ar jaunāku pārbaudītāju, tas apstiprināja 12 virknes. Tās atkārtoja četrus dažādus mērķus divos uzdevumos. Viens ir sešstūra piemērs, otrs ir 1988. gada uzdevums par viduspunktiem. Neviens neietilpa 32 riņķa līniju uzdevumu izlasē. [Atkārtotā pārbaude](../../results/difficulty/dec25/archive-replay.md)

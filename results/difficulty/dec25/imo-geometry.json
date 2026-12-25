@@ -1,0 +1,669 @@
+{
+  "source_sha256": "bdcac6c48449192165c24975356f6eff71e28a674f9bf12f0e5b00ab105a1e8d",
+  "selection": {
+    "static_figures": {
+      "2020": [
+        1
+      ],
+      "2021": [
+        3,
+        4
+      ],
+      "2022": [
+        4
+      ],
+      "2023": [
+        2,
+        6
+      ],
+      "2024": [
+        4
+      ],
+      "2025": [
+        2
+      ],
+      "2026": [
+        2
+      ]
+    },
+    "expanded": {
+      "2020": [
+        1
+      ],
+      "2021": [
+        3,
+        4
+      ],
+      "2022": [
+        4
+      ],
+      "2023": [
+        2,
+        6
+      ],
+      "2024": [
+        4
+      ],
+      "2025": [
+        1,
+        2
+      ],
+      "2026": [
+        2,
+        4
+      ]
+    }
+  },
+  "training_scope": "All topics in the other editions, or all earlier editions for the chronological check.",
+  "target": "Mean mark out of seven conditional on the other-day score band.",
+  "results": {
+    "static_figures": {
+      "leave_one_year_out": {
+        "folds": [
+          {
+            "year": 2020,
+            "target_problems": [
+              1
+            ],
+            "target_cells": 3,
+            "training_editions": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.132285,
+                "equal_cell_mae": 1.32016
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.470286,
+                "equal_cell_mae": 0.333392
+              }
+            }
+          },
+          {
+            "year": 2021,
+            "target_problems": [
+              3,
+              4
+            ],
+            "target_cells": 6,
+            "training_editions": [
+              2020,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.215889,
+                "equal_cell_mae": 1.07195
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.332851,
+                "equal_cell_mae": 0.262734
+              }
+            }
+          },
+          {
+            "year": 2022,
+            "target_problems": [
+              4
+            ],
+            "target_cells": 3,
+            "training_editions": [
+              2020,
+              2021,
+              2023,
+              2024,
+              2025,
+              2026
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.20814,
+                "equal_cell_mae": 1.262143
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.237882,
+                "equal_cell_mae": 0.221323
+              }
+            }
+          },
+          {
+            "year": 2023,
+            "target_problems": [
+              2,
+              6
+            ],
+            "target_cells": 6,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2024,
+              2025,
+              2026
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.081109,
+                "equal_cell_mae": 1.414673
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.606619,
+                "equal_cell_mae": 0.708175
+              }
+            }
+          },
+          {
+            "year": 2024,
+            "target_problems": [
+              4
+            ],
+            "target_cells": 3,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2025,
+              2026
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.435281,
+                "equal_cell_mae": 1.481948
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.258472,
+                "equal_cell_mae": 0.243838
+              }
+            }
+          },
+          {
+            "year": 2025,
+            "target_problems": [
+              2
+            ],
+            "target_cells": 3,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2026
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.849679,
+                "equal_cell_mae": 2.390719
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.880392,
+                "equal_cell_mae": 0.970575
+              }
+            }
+          },
+          {
+            "year": 2026,
+            "target_problems": [
+              2
+            ],
+            "target_cells": 3,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.2765,
+                "equal_cell_mae": 1.341383
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 1.020306,
+                "equal_cell_mae": 1.046822
+              }
+            }
+          }
+        ],
+        "summary": {
+          "position": {
+            "contestant_weighted_mae": 1.314126,
+            "equal_cell_mae": 1.468997
+          },
+          "position_and_band": {
+            "contestant_weighted_mae": 0.54383,
+            "equal_cell_mae": 0.54098
+          }
+        }
+      },
+      "earlier_years_only": {
+        "folds": [
+          {
+            "year": 2023,
+            "target_problems": [
+              2,
+              6
+            ],
+            "target_cells": 6,
+            "training_editions": [
+              2020,
+              2021,
+              2022
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.081624,
+                "equal_cell_mae": 1.420589
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.595612,
+                "equal_cell_mae": 0.697094
+              }
+            }
+          },
+          {
+            "year": 2024,
+            "target_problems": [
+              4
+            ],
+            "target_cells": 3,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2023
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.4544,
+                "equal_cell_mae": 1.521153
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.180519,
+                "equal_cell_mae": 0.175196
+              }
+            }
+          },
+          {
+            "year": 2025,
+            "target_problems": [
+              2
+            ],
+            "target_cells": 3,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.847742,
+                "equal_cell_mae": 2.377162
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.830197,
+                "equal_cell_mae": 0.925742
+              }
+            }
+          },
+          {
+            "year": 2026,
+            "target_problems": [
+              2
+            ],
+            "target_cells": 3,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.2765,
+                "equal_cell_mae": 1.341383
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 1.020306,
+                "equal_cell_mae": 1.046822
+              }
+            }
+          }
+        ],
+        "summary": {
+          "position": {
+            "contestant_weighted_mae": 1.415067,
+            "equal_cell_mae": 1.665072
+          },
+          "position_and_band": {
+            "contestant_weighted_mae": 0.656659,
+            "equal_cell_mae": 0.711213
+          }
+        }
+      }
+    },
+    "expanded": {
+      "leave_one_year_out": {
+        "folds": [
+          {
+            "year": 2020,
+            "target_problems": [
+              1
+            ],
+            "target_cells": 3,
+            "training_editions": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.132285,
+                "equal_cell_mae": 1.32016
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.470286,
+                "equal_cell_mae": 0.333392
+              }
+            }
+          },
+          {
+            "year": 2021,
+            "target_problems": [
+              3,
+              4
+            ],
+            "target_cells": 6,
+            "training_editions": [
+              2020,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.215889,
+                "equal_cell_mae": 1.07195
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.332851,
+                "equal_cell_mae": 0.262734
+              }
+            }
+          },
+          {
+            "year": 2022,
+            "target_problems": [
+              4
+            ],
+            "target_cells": 3,
+            "training_editions": [
+              2020,
+              2021,
+              2023,
+              2024,
+              2025,
+              2026
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.20814,
+                "equal_cell_mae": 1.262143
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.237882,
+                "equal_cell_mae": 0.221323
+              }
+            }
+          },
+          {
+            "year": 2023,
+            "target_problems": [
+              2,
+              6
+            ],
+            "target_cells": 6,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2024,
+              2025,
+              2026
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.081109,
+                "equal_cell_mae": 1.414673
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.606619,
+                "equal_cell_mae": 0.708175
+              }
+            }
+          },
+          {
+            "year": 2024,
+            "target_problems": [
+              4
+            ],
+            "target_cells": 3,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2025,
+              2026
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.435281,
+                "equal_cell_mae": 1.481948
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.258472,
+                "equal_cell_mae": 0.243838
+              }
+            }
+          },
+          {
+            "year": 2025,
+            "target_problems": [
+              1,
+              2
+            ],
+            "target_cells": 6,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2026
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.696291,
+                "equal_cell_mae": 2.010945
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.568357,
+                "equal_cell_mae": 0.593847
+              }
+            }
+          },
+          {
+            "year": 2026,
+            "target_problems": [
+              2,
+              4
+            ],
+            "target_cells": 6,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.224572,
+                "equal_cell_mae": 1.349961
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.595032,
+                "equal_cell_mae": 0.593773
+              }
+            }
+          }
+        ],
+        "summary": {
+          "position": {
+            "contestant_weighted_mae": 1.284795,
+            "equal_cell_mae": 1.415969
+          },
+          "position_and_band": {
+            "contestant_weighted_mae": 0.4385,
+            "equal_cell_mae": 0.42244
+          }
+        }
+      },
+      "earlier_years_only": {
+        "folds": [
+          {
+            "year": 2023,
+            "target_problems": [
+              2,
+              6
+            ],
+            "target_cells": 6,
+            "training_editions": [
+              2020,
+              2021,
+              2022
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.081624,
+                "equal_cell_mae": 1.420589
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.595612,
+                "equal_cell_mae": 0.697094
+              }
+            }
+          },
+          {
+            "year": 2024,
+            "target_problems": [
+              4
+            ],
+            "target_cells": 3,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2023
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.4544,
+                "equal_cell_mae": 1.521153
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.180519,
+                "equal_cell_mae": 0.175196
+              }
+            }
+          },
+          {
+            "year": 2025,
+            "target_problems": [
+              1,
+              2
+            ],
+            "target_cells": 6,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.696743,
+                "equal_cell_mae": 2.014115
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.565885,
+                "equal_cell_mae": 0.590426
+              }
+            }
+          },
+          {
+            "year": 2026,
+            "target_problems": [
+              2,
+              4
+            ],
+            "target_cells": 6,
+            "training_editions": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "errors": {
+              "position": {
+                "contestant_weighted_mae": 1.224572,
+                "equal_cell_mae": 1.349961
+              },
+              "position_and_band": {
+                "contestant_weighted_mae": 0.595032,
+                "equal_cell_mae": 0.593773
+              }
+            }
+          }
+        ],
+        "summary": {
+          "position": {
+            "contestant_weighted_mae": 1.364335,
+            "equal_cell_mae": 1.576455
+          },
+          "position_and_band": {
+            "contestant_weighted_mae": 0.484262,
+            "equal_cell_mae": 0.514122
+          }
+        }
+      }
+    }
+  }
+}

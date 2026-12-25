@@ -35,6 +35,10 @@ cmp "$work/replay.json" results/difficulty/dec25/jgexdiv-replay.json
 
 For a new search run, use `taskset -c 1 python -m bench.scanner_jgexdiv "$work/dataset" "$work/repeat.json" --recovery` with an available logical CPU. Compare the paired outcomes separately from wall and CPU time. The program resumes partial measurements only if the configuration and the recorded software fingerprint match.
 
+## Geometry and contestant marks
+
+The [geometry-only evaluation](imo-geometry.md) tests the two IMO baselines on nine fixed-figure problems, with separate chronological and broader-topic checks. The score bands come from the other day.
+
 ## Rechecking development transcripts
 
 The [development archive replay](archive-replay.md) checked 12 of 77 saved transcripts, representing four distinct goals. It retains the original search records and reports the coverage of the newer verifier separately.

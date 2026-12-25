@@ -140,12 +140,16 @@ def check_school_papers():
     tier = small["bands"]["multiple/zero"]
     multi = small["bands"]["multiple"]
     score = json.loads((studies / "imo-score-prediction.json").read_text())["summary"]
+    transfer = json.loads((studies.parent / "dec25/imo-geometry.json").read_text())
+    geometry = transfer["results"]["static_figures"]["leave_one_year_out"]["summary"]
     difficulty_markers = (
         "63", "132", "504", "3,3%", "26,2%", "47,0%", str(tier["rows"]),
         str(small["pairs"]), f"{100 * multi['delta']:.2f}",
         f"{100 * tier['left']:.2f}%", f"{100 * tier['right']:.2f}%",
         f"{score['position']['contestant_weighted_mae']:.2f}",
         f"{score['position_and_band']['contestant_weighted_mae']:.2f}",
+        f"{geometry['position']['contestant_weighted_mae']:.2f}",
+        f"{geometry['position_and_band']['contestant_weighted_mae']:.2f}",
     )
     for name, recovery_phrase in (
         ("zpd-review.pdf", "piecus Latvijas kopumus"),

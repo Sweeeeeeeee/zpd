@@ -61,6 +61,8 @@ An optional threshold audit shows the score distribution hidden by the order bas
 
 On seven held-out-edition folds, the group mean was predicted with 1.21 points of weighted absolute error using position alone. The error fell to 0.51 points when position was combined with the other-day score band. Each held-out prediction used only marks from other editions. This predicts means conditionally on a known band and uses all contest topics. [Score baseline transfer](../../results/difficulty/dec23/imo-score-prediction.md)
 
+Restricting evaluation to nine static plane-geometry problems, with training still on all topics, reduced the weighted error from 1.31 to 0.54 points when the other-day band was included. The strictly chronological check used only earlier years to predict each year from 2023 to 2026. Across its five geometry problems the change was from 1.42 to 0.66 points. The sensitivity check includes a line-covering question and a triangle game. [Selection and fold results](../../results/difficulty/dec25/imo-geometry.md)
+
 ## Highest-value remaining evidence
 
 1. Confirm a fixed shortlist of harder inputs by jointly checking the original statements, formal encodings, drawings, verifier outcomes and archives. Keep failure examples public when their inputs can be shared.
