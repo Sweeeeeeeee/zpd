@@ -21,7 +21,7 @@ In problem 9.3 of the 2022 Latvian Open, a convex hexagon has opposite sides par
 
 The scanner used the parallel directions and equal diagonals `AE` and `BD` to relate triangles `AEF` and `DBC`. It verified both goals from the same convex drawing, using only the six given points. This is a development example. [Checked proof records](../results/difficulty/dec17-evening/convex-hexagon-demo.json)
 
-The seven-slide defense deck shows the verified hexagon, paired scanner comparison, construction difficulty chart and separate score result. The notes provide source links and a speaking time of 5 minutes 50 seconds before discussion. [Latvian deck](../zpd_darbs/prezentacija/zpd-aizstavesana-lv.pptx) · [English deck](../zpd_darbs/prezentacija/zpd-aizstavesana-en.pptx)
+The eight-slide defense deck covers the hexagon, circle hypothesis, proof recovery, construction difficulty and contestant scores. The notes provide source links and a speaking time of 6 minutes 15 seconds before discussion. [Latvian deck](../zpd_darbs/prezentacija/zpd-aizstavesana-lv.pptx) · [English deck](../zpd_darbs/prezentacija/zpd-aizstavesana-en.pptx)
 
 Prepare to answer three questions in your own words.
 

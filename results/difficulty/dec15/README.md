@@ -1,6 +1,6 @@
 # ZPD difficulty follow-up, 15 December 2026
 
-[English paper](../../../zpd_darbs/darbs/zpd-en.pdf) · [LaTeX source](../../../zpd_darbs/darbs/zpd-en.tex)
+[English paper](../../../zpd_darbs/arhivs/zpd-en.pdf) · [LaTeX source](../../../zpd_darbs/arhivs/zpd-en.tex)
 
 | Question | Finding |
 | --- | --- |

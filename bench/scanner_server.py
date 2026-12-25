@@ -122,7 +122,7 @@ class ScannerHandler(BaseHTTPRequestHandler):
             filename = path.removeprefix("/prezentacija").strip("/") or "index.html"
             asset = PAGE.parent / "prezentacija" / filename
             if (not filename or Path(filename).name != filename or asset.is_symlink() or
-                    asset.suffix not in (".html", ".js", ".css", ".jpg", ".png", ".svg") or not asset.is_file()):
+                    asset.suffix not in (".html", ".js", ".css", ".jpg", ".png", ".svg", ".webp") or not asset.is_file()):
                 self.json_reply(HTTPStatus.NOT_FOUND, {"error": "Šāda adrese nav atrasta."})
             elif path == "/prezentacija":
                 self.send_response(HTTPStatus.MOVED_PERMANENTLY)

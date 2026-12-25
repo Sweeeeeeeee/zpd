@@ -17,7 +17,7 @@ Darbs **Vieglu ģeometrijas risinājumu skeneris** ir pieejams latviešu un ang�
 <details>
 <summary>Izstrādes arhīvs</summary>
 
-[Garākais pētījuma raksts latviski](darbs/zpd-lv.pdf) un [angliski](darbs/zpd-en.pdf) dokumentē plašākos decembra eksperimentus. [Sākotnējais ZPD PDF](darbs/zpd.pdf), [melnraksts](melnraksti/darbs.pdf), [priekšaizstāvēšanas materiāli](prezentacija/README.md) un [agrākais plakāts](plakats/plakats.pdf) paliek pieejami vēsturiskām atsaucēm. [Mērījumu dati](../results/difficulty/dec19/)
+[Garākais pētījuma raksts latviski](arhivs/zpd-lv.pdf) un [angliski](arhivs/zpd-en.pdf) dokumentē plašākos decembra eksperimentus. [Sākotnējais ZPD PDF](arhivs/zpd.pdf), [melnraksts](arhivs/melnraksti/darbs.pdf), [priekšaizstāvēšanas materiāli](arhivs/prieksaizstavesana.md) un [agrākais plakāts](arhivs/plakats.pdf) paliek pieejami vēsturiskām atsaucēm. [Mērījumu dati](../results/difficulty/dec19/)
 
 </details>
 
@@ -41,7 +41,7 @@ make -C zpd_darbs check-defense
 
 Pārbaudes mērķi nolasa saliktos failus ar Poppler un Python. Tie pārbauda A4 formātu, darba apjomu, abas anotācijas otrajā lapā, iegultos titullapas un anotāciju fontus, PowerPoint piezīmes, rediģējamos diagrammas datus un A0 plakātus.
 
-Lai atjaunotu aizstāvēšanas failus, izmanto [slaidu ģeneratoru](scripts/build_defense.mjs) ar Node.js un Artifact Tool un [plakātu ģeneratoru](scripts/build_poster.py) ar Python un librsvg. Slaidu ģeneratoram norādi izvades mapi, kā arī `ZPD_NODE_MODULES` un `ZPD_PRESENTATION_SKILL` instalācijas mapes. PDF kopijas iegūst no PPTX ar Impress. Izstrādes arhīva materiālu pārbaudei paredzēts agrākais mērķis `make check`.
+Lai atjaunotu aizstāvēšanas failus, izmanto [slaidu ģeneratoru](scripts/build_defense.mjs) ar Node.js un Artifact Tool un [plakātu ģeneratoru](scripts/build_poster.py) ar Python un librsvg. Slaidu ģeneratoram norādi izvades mapi, kā arī `ZPD_NODE_MODULES` un `ZPD_PRESENTATION_SKILL` instalācijas mapes. PDF kopijas iegūst no PPTX ar Impress. Komanda `make check` pārbauda gan aktuālos, gan arhīva materiālus.
 
 Ar `make -C zpd_darbs figures` atjauno apmācības līknes, IMO dalībnieku punktu diagrammu un darbā izmantotos skaitļus no saglabātajiem mērījumiem. Ja mainās paši mērījumi, vispirms atjauno attiecīgo eksperimenta kopsavilkumu. `python -m bench.publish` repozitorija saknē pārrēķina vietējo CPU rezultātu kopsavilkumu un skenera lapu. [Apmācības datu izcelsme](../docs/apmaciba.md) · [Rezultātu atkārtošana](../docs/README.md)
 
@@ -63,6 +63,6 @@ docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
    cp /tmp/buve/zpd-school-en.pdf zpd-school-en.pdf'
 ```
 
-Melnrakstam darba mape ir `/paper/melnraksti`, avots ir `darbs.tex`, rezultāts ir `darbs.pdf`. Aizsargāto iesnieguma eksemplāru veido ar iepriekš aprakstīto `submission` mērķi vidē, kur ir pieejami privātie tituldati un licencētie fonti.
+Melnrakstam darba mape ir `/paper/arhivs/melnraksti`, avots ir `darbs.tex`, rezultāts ir `darbs.pdf`. Aizsargāto iesnieguma eksemplāru veido ar iepriekš aprakstīto `submission` mērķi vidē, kur ir pieejami privātie tituldati un licencētie fonti.
 
 </details>

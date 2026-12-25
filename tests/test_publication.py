@@ -141,6 +141,12 @@ def test_site_exports_the_same_review_materials_as_local_scanner(tmp_path):
     export(tmp_path)
     for route, artifact in MATERIAL_ROUTES.items():
         assert (tmp_path / "site" / route.removeprefix("/")).read_bytes() == artifact.read_bytes()
+    slides = tmp_path / "site/prezentacija"
+    assert (slides / "demo.html").is_file()
+    for language in ("lv", "en"):
+        for page in range(1, 9):
+            image = slides / f"{language}-{page}.webp"
+            assert image.read_bytes() == (PAGE.parent / "prezentacija" / image.name).read_bytes()
     for route, local in re.findall(r'href="(/[^"]+\.(?:pdf|pptx))" data-local="([^"]+)"', PAGE.read_text()):
         assert (PAGE.parent / local).resolve() == MATERIAL_ROUTES[route]
 

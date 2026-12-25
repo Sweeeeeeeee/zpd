@@ -1,6 +1,6 @@
 # Aizstāvēšana ar skenera demonstrāciju
 
-[Prezentācija pārlūkā](../../docs/results/prezentacija/index.html) · [Rediģējamie slaidi](prezentacija.pptx) · [Slaidu PDF](prezentacija.pdf) · [Nākamā posma melnraksts](../melnraksti/prezentacija.pptx)
+[Priekšaizstāvēšana pārlūkā](../../docs/results/prezentacija/demo.html) · [Rediģējamie slaidi](prezentacija.pptx) · [Slaidu PDF](prezentacija.pdf) · [Nākamā posma melnraksts](../melnraksti/prezentacija.pptx)
 
 Pārlūka prezentācijā ar bulttaustiņiem pāršķir sešus slaidus. Trešajā slaidā atveras pats skeneris. Poga **Ekrānattēls** ieslēdz statisko skatu ar tēmu nosaukumiem. Slaidu bultas zem skenera paliek pieejamas arī pēc atlases maiņas. Ceturtajā var izcelt dažādu paņēmienu vietas saglabātā risinājuma soļu secībā. Bez interneta var lietot lokālo prezentāciju kopā ar tai blakus esošo skenera lapu vai parādīt ekrānattēlus PowerPoint failā.
 

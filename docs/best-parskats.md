@@ -1,6 +1,6 @@
 # ZPD rezultāti un turpinājums
 
-[PowerPoint ar 21 slaidu](../zpd_darbs/prezentacija/prezentacija.pptx) · [Darba LaTeX avots](../zpd_darbs/darbs/zpd.tex)
+[Priekšaizstāvēšanas slaidi](../zpd_darbs/arhivs/prezentacija.pptx) · [Darba LaTeX avots](../zpd_darbs/darbs/zpd.tex)
 
 Pirmie desmit slaidi paredzēti priekšaizstāvēšanas mutiskajam ziņojumam. Pārējie vienpadsmit ir pierādījumu un mērījumu pielikums.
 

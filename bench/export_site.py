@@ -52,7 +52,7 @@ def export(service):
     sources = {"index.html": pages / "index.html",
                **{route.lstrip("/"): artifact for route, artifact in MATERIAL_ROUTES.items()}}
     for path in (pages / "prezentacija").iterdir():
-        if path.is_file() and not path.is_symlink() and path.suffix in (".html", ".js", ".css", ".jpg", ".png", ".svg"):
+        if path.is_file() and not path.is_symlink() and path.suffix in (".html", ".js", ".css", ".jpg", ".png", ".svg", ".webp"):
             sources["prezentacija/" + path.name] = path
     if "prezentacija/index.html" not in sources:
         raise ValueError("Trūkst tiešsaistes prezentācijas.")

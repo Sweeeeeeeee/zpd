@@ -26,6 +26,11 @@ WORDS = {
         "aim_text": ("Izstrādāt skeneri olimpiāžu uzdevumu atlasei",
                      "pēc risinājuma paņēmieniem un pārbaudīt,",
                      "ko ierobežota meklēšana atklāj par grūtību."),
+        "hypothesis": "Hipotēze par riņķa līnijām",
+        "hypothesis_text": ("Ar specializētiem likumiem biežāk pietiek ar vienu tēmu.",
+                            "No 32 ierakstiem pilnu soļu virkni ar ne vairāk kā vienu",
+                            "tēmu ieguva septiņos, ar pilno likumu kopu piecos.",
+                            "Nevienu no šīm virknēm pārbaudītājs neapstiprināja."),
         "method": "Meklēšana un pārbaude",
         "steps": (
             ("Ievade", "Formāls zīmējums un mērķis."),
@@ -34,19 +39,20 @@ WORDS = {
         ),
         "proof": "Pārbaudīts piemērs",
         "proof_text": ("AB = DE, pretējās malas ir paralēlas.",
-                       "Abus mērķus skeneris pārbaudīja ar dotajiem punktiem."),
+                       "Skeneris izmantoja trijstūru AEF un DBC līdzību."),
         "reference": "Neatrastās konstrukcijas",
         "reference_text": ("Paraugi, kas neparādījās starp četriem priekšlikumiem",
                            "nevienā no 63 modeļu pārbaudēm."),
         "reference_rows": ("1 punkts", "2 punkti", "3 vai vairāk"),
-        "paired": "Pārbaudītās uzdevumu grupas",
+        "paired": "Pārbaudītie uzdevumu kopumi",
         "paired_text": ("Vienāds zīmējums un 15 sekundes vienam mērķim.",
-                        "Abi režīmi pierādīja tās pašas uzdevumu grupas."),
-        "table_heads": ("Izlase", "Pieņemti", "Doti punkti", "+ palīgpunkts"),
+                        "Atgūšanai atvēlēja līdz 3 no 15 sekundēm dedukcijā."),
+        "table_heads": ("Izlase", "Pieņemti", "Doti punkti", "+ punkts", "Atgūšana"),
         "table_rows": ("Latvija", "USAMO"),
         "human": "Dalībnieku grūtība",
-        "human_text": ("18 no 18 pāriem uzdevuma vieta atbilda punktu secībai.",
-                       "Skenerim nepietika pārbaudītu pierādījumu, lai pārus sakārtotu."),
+        "human_text": ("Visos 18 pāros uzdevuma vieta atbilda punktu secībai.",
+                       "Skenerim nepietika pierādījumu, lai pārus sakārtotu.",
+                       "Pāriem bija kopīgi uzdevumi."),
         "conclusions": "Secinājumi",
         "summary": ("Skeneris palīdz salīdzināt konkrētus risinājumus pēc to paņēmieniem.",
                     "Vairāku punktu konstrukcijas modeļos retāk sakrita ar paraugu.",
@@ -65,6 +71,11 @@ WORDS = {
         "aim_text": ("Build an olympiad problem scanner that filters",
                      "by solution method. What can bounded search",
                      "establish about difficulty?"),
+        "hypothesis": "Circle rule hypothesis",
+        "hypothesis_text": ("Specialized rules should find more single-topic routes.",
+                            "Across 32 entries, circle rules yielded seven complete",
+                            "transcripts using at most one topic. The full set gave five.",
+                            "None passed independent verification."),
         "method": "Search and verification",
         "steps": (
             ("Input", "Formal figure and goal."),
@@ -73,19 +84,20 @@ WORDS = {
         ),
         "proof": "A verified example",
         "proof_text": ("AB = DE, and opposite sides are parallel.",
-                       "The scanner verified both goals using the given points."),
+                       "The scanner used similar triangles AEF and DBC."),
         "reference": "Missed reference constructions",
         "reference_text": ("References absent from the four suggestions",
                            "in every one of 63 model evaluations."),
         "reference_rows": ("1 point", "2 points", "3 or more"),
         "paired": "Verified problem groups",
         "paired_text": ("Same figure and 15 seconds per goal for each policy.",
-                        "Both policies verified the same problem groups."),
-        "table_heads": ("Cohort", "Admitted", "Given points", "+ auxiliary"),
+                        "Recovery used up to 3 of the 15 seconds in deduction."),
+        "table_heads": ("Cohort", "Admitted", "Given points", "+ one point", "Recovery"),
         "table_rows": ("Latvia", "USAMO"),
         "human": "Difficulty for contestants",
         "human_text": ("Position agreed with score order in all 18 pairs.",
-                       "Verified coverage was too low for the scanner to rank the pairs."),
+                       "The scanner had too few verified proofs to rank the pairs.",
+                       "The comparisons shared problems."),
         "conclusions": "Conclusions",
         "summary": ("The scanner compares specific proof routes by the methods they use.",
                     "The models matched multi-point references less often.",
@@ -162,12 +174,14 @@ def render(code, word):
 
     p.title(45, 259, word["aim"])
     p.lines(45, 285, word["aim_text"])
-    p.title(45, 360, word["method"])
+    p.title(45, 346, word["hypothesis"])
+    p.lines(45, 368, word["hypothesis_text"])
+    p.title(45, 441, word["method"])
     for i, (label, explanation) in enumerate(word["steps"]):
-        y = 394 + i * 48
-        p.line(45, y - 17, 394, y - 17)
-        p.text(45, y, label, size=9, bold=True, color=TEAL)
-        p.text(45, y + 15, explanation)
+        y = 472 + i * 27
+        p.line(45, y - 15, 394, y - 15)
+        p.text(45, y, label, size=8.2, bold=True, color=TEAL)
+        p.text(148, y, explanation)
     p.title(445, 259, word["proof"])
     p.lines(445, 286, word["proof_text"])
     hexagon(p)
@@ -197,7 +211,8 @@ def render(code, word):
 
     p.title(445, 592, word["paired"])
     p.lines(445, 618, word["paired_text"])
-    columns = (445, 555, 651, 795)
+    columns = (445, 545, 642, 716, 795)
+    recovery = load("results/difficulty/dec23/scanner-budget-analysis.json")["traceback_recovery"]["deduction"]
     for j, (x, head) in enumerate(zip(columns, word["table_heads"], strict=True)):
         p.text(x, 670, head, size=8, bold=True, color=TEAL, align="end" if j else "start")
     p.line(445, 679, 796, 679)
@@ -205,7 +220,8 @@ def render(code, word):
         row = load(f"results/difficulty/dec19/{name}-policy-final-summary.json")
         n, c = row["groups"], row["counts"]
         values = [word["table_rows"][i], f'{n-c["excluded"]}/{n}',
-                  f'{c["both"]+c["loss"]}/{n}', f'{c["both"]+c["gain"]}/{n}']
+                  f'{c["both"]+c["loss"]}/{n}', f'{c["both"]+c["gain"]}/{n}',
+                  f'{len(recovery[name]["recovery_groups"])}/{n}']
         y = 701 + i * 26
         for j, (x, value) in enumerate(zip(columns, values, strict=True)):
             p.text(x, y, value, size=10, align="end" if j else "start", bold=bool(j))
@@ -215,7 +231,7 @@ def render(code, word):
     p.line(45, 890, 796, 890)
 
     p.title(45, 931, word["conclusions"])
-    p.lines(45, 962, word["summary"], step=21, size=10.4)
+    p.lines(45, 962, word["summary"], step=21, size=8.5)
     p.line(45, 1040, 796, 1040)
     p.text(45, 1075, word["source"], size=9, bold=True, color=NAVY)
     p.lines(45, 1098, word["references"], step=14, size=7.8, color=GRAY)

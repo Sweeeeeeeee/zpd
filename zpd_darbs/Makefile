@@ -3,10 +3,10 @@ PY ?= $(shell if test -x ../.venv-newclid/bin/python; then echo ../.venv-newclid
 LATEXMK ?= latexmk
 
 .PHONY: all figures english-figures latvian-figures paper paper-review paper-english paper-latvian paper-school-english preliminary draft presentation poster template publication submission submission-preview check check-school-papers check-defense clean
-all: paper presentation poster draft
+all: paper check-defense
 
 # Ātra gatavo failu pārbaude bez apmācības vai jaunas PDF salikšanas.
-check:
+check: check-school-papers check-defense
 	$(PY) scripts/check_materials.py
 
 check-school-papers:
@@ -33,23 +33,22 @@ endef
 
 preliminary: paper
 
-paper: figures
-	$(call compile_tex,darbs,zpd,-lualatex)
+paper: paper-review paper-school-english
 
-paper-review:
+paper-review: figures
 	$(call compile_tex,darbs,zpd,-lualatex,zpd-review.pdf)
 
 paper-english: english-figures
-	$(call compile_tex,darbs,zpd-en,-lualatex)
+	$(call compile_tex,arhivs,zpd-en,-lualatex)
 
 paper-latvian: latvian-figures
-	$(call compile_tex,darbs,zpd-lv,-lualatex)
+	$(call compile_tex,arhivs,zpd-lv,-lualatex)
 
-paper-school-english:
+paper-school-english: figures
 	$(call compile_tex,darbs,zpd-school-en,-lualatex)
 
 draft: figures
-	$(call compile_tex,melnraksti,darbs,-lualatex)
+	$(call compile_tex,arhivs/melnraksti,darbs,-lualatex)
 
 template:
 	$(call compile_tex,template,template,-pdf)
@@ -57,11 +56,12 @@ template:
 presentation:
 	@set -eu; work=$$(mktemp -d); trap 'rm -rf -- "$$work"' EXIT; \
 	libreoffice "-env:UserInstallation=file://$$work/profils" --headless --convert-to pdf \
-	  --outdir "$$work" prezentacija/prezentacija.pptx; \
-	cp "$$work/prezentacija.pdf" prezentacija/prezentacija.pdf
+	  --outdir "$$work" prezentacija/zpd-aizstavesana-*.pptx; \
+	cp "$$work"/zpd-aizstavesana-*.pdf prezentacija/
+	$(PY) scripts/build_web_slides.py
 
 poster:
-	rsvg-convert -f pdf -o plakats/plakats.pdf plakats/plakats.svg
+	$(PY) scripts/build_poster.py plakats
 
 publication:
 	PYTHONPATH=.. $(PY) -m bench.publish
@@ -74,5 +74,5 @@ submission-preview:
 
 clean:
 	@for ext in aux log out toc fls fdb_latexmk synctex.gz; do \
-	  rm -f -- template/template.$$ext darbs/zpd.$$ext melnraksti/darbs.$$ext; \
+	  rm -f -- template/template.$$ext darbs/zpd.$$ext arhivs/melnraksti/darbs.$$ext; \
 	done

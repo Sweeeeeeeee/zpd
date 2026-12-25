@@ -1,4 +1,6 @@
-# Darba turpinājums
+# Izstrādes pieraksti līdz 23. decembrim
+
+Šis ir agrāko mērījumu un failu atrašanās vietu pieraksts. Aktuālie materiāli ir [ZPD rādītājā](../README.md).
 
 ## Darba mape
 
