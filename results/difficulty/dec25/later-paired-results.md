@@ -35,13 +35,18 @@ The Medium SwiGLU budget comparison showed a small positive difference in the ze
 
 ## Reproduction
 
+The [paired outcomes](paired-outcomes.csv.gz) contain no problem text, private training logs or weights. Each row represents one of 1,983 test examples. The first four columns give its zero-based row number, starting-figure group, point band and the number of matches among the 16 reference models. Each other column is a seed. Its value is 0 for neither recipe matching, 1 for the first only, 2 for the second only and 3 for both. The [JSON report](later-paired-results.json) maps seeds to recipes.
+
+Download those two files and [the recount script](check-pairs.py) to one directory. Run `python3 check-pairs.py` with standard Python. This checks every reported rate, gain, loss, seed direction and row and figure count. The raw-receipt audit below also checks provenance and recomputes intervals.
+
 The coordinator cutoff was 25 December 2026 at 22:00 Riga time. The snapshot includes every complete d23q pair whose two tests finished after 23 December at 20:45 and by that cutoff. All eligible pairs had complete receipts. Unfinished runs were outside the snapshot. Session logs, test receipts and compressed predictions were checked against the frozen figure split, checkpoint selection, training configurations and hashes. The earlier and later seed sets were disjoint. The intervals use 3,000 paired resamples of seeds and starting figures, retaining all rows of a sampled figure together. A figure can occur in more than one band.
 
 For the owner, extract the private archives under `geo-lm/runs/evidence/2026-12-23/fresh-paired-receipts.tar.gz` and `geo-lm/runs/evidence/2026-12-25/later-paired-receipts.tar.gz` into separate directories. The archived results contain predictions and run logs. The public JSON contains aggregate counts and prediction hashes for each pair.
 
 ```sh
-python -m bench.difficulty_later_pairs "$EARLIER" "$LATER" "$FIGURE_SPLIT" /tmp/later.json
+python -m bench.difficulty_later_pairs "$EARLIER" "$LATER" "$FIGURE_SPLIT" /tmp/later.json --outcomes /tmp/paired.csv.gz
 cmp /tmp/later.json results/difficulty/dec25/later-paired-results.json
+cmp <(gzip -dc /tmp/paired.csv.gz) <(gzip -dc results/difficulty/dec25/paired-outcomes.csv.gz)
 ```
 
 [Audit code](../../../bench/difficulty_later_pairs.py) · [Figure-split checks](../../../bench/difficulty_analysis.py) · [Paired uncertainty calculation](../../../bench/difficulty_fleet_replication.py)

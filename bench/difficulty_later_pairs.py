@@ -1,6 +1,9 @@
 """Recheck later paired training receipts against the frozen December difficulty bands."""
 import argparse
+import csv
+import gzip
 from hashlib import sha256
+import io
 import json
 from pathlib import Path
 from statistics import median
@@ -37,7 +40,21 @@ def measure(pairs, figures, selected):
     }
 
 
-def audit(earlier, later, split_path):
+def export_outcomes(path, figures, masks, reference_hits, studies):
+    """Release paired outcomes without private logs, task text or model checkpoints."""
+    pairs = {seed: pair for study in studies.values() for seed, pair in study.items()}
+    seeds = sorted(pairs)
+    outcomes = np.stack([pairs[seed][0][2][:, 1] + 2 * pairs[seed][1][2][:, 1] for seed in seeds], axis=1)
+    point_bands = np.where(masks["one"], "1", np.where(masks["two"], "2", "3+"))
+    stream = io.StringIO(newline="")
+    writer = csv.writer(stream, lineterminator="\n")
+    writer.writerow(["test_row", "figure", "points", "medium_hits", *seeds])
+    for i, row in enumerate(outcomes):
+        writer.writerow([i, figures[i], point_bands[i], reference_hits[i], *row])
+    path.write_bytes(gzip.compress(stream.getvalue().encode(), mtime=0))
+
+
+def audit(earlier, later, split_path, *, outcomes=None):
     test, split = split_evidence(split_path)
     figures, _, masks = strata(test)
     _, old_hash, old = read_snapshot(earlier, test, split)
@@ -56,8 +73,8 @@ def audit(earlier, later, split_path):
     if sum(counts) != len(new_seeds) or any(row["selected_pairs"] != row["eligible_pairs"]
                                             for row in manifest["studies"]):
         raise ValueError("Incomplete coverage of the eligible pairs")
-    frequency = np.mean([a[2][:, 1] for a in reference_models], axis=0)
-    tiers = frequency_tiers(frequency)
+    reference_hits = np.sum([a[2][:, 1] for a in reference_models], axis=0)
+    tiers = frequency_tiers(reference_hits / len(reference_models))
     for name, tier in tiers.items():
         if int((masks["multiple"] & tier).sum()) != prior["difficulty_bands"][f"multiple/{name}"]["rows"]:
             raise ValueError(f"Changed reference band: {name}")
@@ -75,6 +92,8 @@ def audit(earlier, later, split_path):
             "bands": bands,
             "predictions": {seed: [arm[1]["predictions_sha256"] for arm in pair] for seed, pair in pairs.items()},
         })
+    if outcomes is not None:
+        export_outcomes(outcomes, figures, masks, reference_hits, new)
     return {
         "window": [manifest["cutoff"], manifest["collected"]], "phase": manifest["phase"],
         "sampling": manifest["sampling"], "reference_plan_sha256": old_hash, "later_plan_sha256": new_hash,
@@ -87,8 +106,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("earlier", "later", "split", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--outcomes", type=Path, help="write the paired outcomes as a gzipped CSV")
     args = parser.parse_args()
-    result = audit(args.earlier, args.later, args.split)
+    result = audit(args.earlier, args.later, args.split, outcomes=args.outcomes)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
 
 
