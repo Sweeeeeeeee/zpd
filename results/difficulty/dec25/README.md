@@ -34,3 +34,7 @@ cmp "$work/replay.json" results/difficulty/dec25/jgexdiv-replay.json
 ```
 
 For a new search run, use `taskset -c 1 python -m bench.scanner_jgexdiv "$work/dataset" "$work/repeat.json" --recovery` with an available logical CPU. Compare the paired outcomes separately from wall and CPU time. The program resumes partial measurements only if the configuration and the recorded software fingerprint match.
+
+## Separate training replication
+
+[The later paired study](later-paired-results.md) covers 374 complete pairs and the same frozen difficulty bands. It measures reference matching across training seeds.

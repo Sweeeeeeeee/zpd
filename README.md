@@ -30,4 +30,4 @@ Abu izdevumu pamatdaļa ir 16 lappuses. Vienā pielikumā apkopoti modeļu iesta
 
 [problems](problems/) glabā uzdevumu avotus un formālos pierakstus. [ddar](ddar/) nosaka ģeometrijas likumus, [pipeline](pipeline/) vada meklēšanu, bet [bench](bench/) veido skenera saskarni un eksperimentus. [datagen](datagen/) sagatavo apmācības datus, un [geo-lm](geo-lm/) satur palīgkonstrukciju modeli. Oriģinālo Latvijas mērījumu pilnais komplekts ir [results/latvia-domains/completed](results/latvia-domains/completed/).
 
-Apmācības palaidēji un atjaunošana aprakstīti [Windows rokasgrāmatā](docs/apmacibas-palaisana.md). [Pārbaudes stāvoklis](docs/tasks.md) un [decembra mērījumu arhīvs](results/difficulty/dec23/) palīdz turpināt pētījumu.
+Apmācības palaidēji un atjaunošana aprakstīti [Windows rokasgrāmatā](docs/apmacibas-palaisana.md). [Pārbaudes stāvoklis](docs/tasks.md) un [decembra mērījumu arhīvs](results/difficulty/dec23/) un [374 jaunu pāru pārbaude](results/difficulty/dec25/later-paired-results.md) palīdz turpināt pētījumu.

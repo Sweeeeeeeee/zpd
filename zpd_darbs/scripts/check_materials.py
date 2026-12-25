@@ -135,11 +135,15 @@ def reference_counts():
 
 def check_school_papers():
     studies = ROOT.parent / "results/difficulty/dec23"
-    tier = json.loads((studies / "small-budget-difficulty.json").read_text())["difficulty_bands"]["multiple/zero"]
+    later = json.loads((studies.parent / "dec25/later-paired-results.json").read_text())
+    small = next(row for row in later["comparisons"] if row["arms"] == ["small-m8-k6", "small-m8-k10"])
+    tier = small["bands"]["multiple/zero"]
+    multi = small["bands"]["multiple"]
     score = json.loads((studies / "imo-score-prediction.json").read_text())["summary"]
     difficulty_markers = (
         "63", "132", "504", "3,3%", "26,2%", "47,0%", str(tier["rows"]),
-        f"{100 * tier['left_match']:.2f}%", f"{100 * tier['right_match']:.2f}%",
+        str(small["pairs"]), f"{100 * multi['delta']:.2f}",
+        f"{100 * tier['left']:.2f}%", f"{100 * tier['right']:.2f}%",
         f"{score['position']['contestant_weighted_mae']:.2f}",
         f"{score['position_and_band']['contestant_weighted_mae']:.2f}",
     )
