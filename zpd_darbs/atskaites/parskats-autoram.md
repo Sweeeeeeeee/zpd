@@ -26,6 +26,23 @@ Ja zināma dalībnieku grupa pēc otras dienas punktiem, tās vidējo vērtējum
 
 No 492 sākotnējiem mēģinājumiem saglabāja 77 soļu virknes. Kad tās pārbaudīja ar jaunāku pārbaudītāju, tas apstiprināja 12 virknes. Tās atkārtoja četrus dažādus mērķus divos uzdevumos. Viens ir sešstūra piemērs, otrs ir 1988. gada uzdevums par viduspunktiem. Neviens neietilpa 32 riņķa līniju uzdevumu izlasē. [Atkārtotā pārbaude](../../results/difficulty/dec25/archive-replay.md)
 
+## Pārbaudi vienu rezultātu pats
+
+Šīs pārbaudes var veikt arī bezsaistē. Pieraksti datumu, datnes nosaukumu, ko pārbaudīji un ko secināji. Salīdzini savu rezultātu ar pētījumā rakstīto. Ja atšķiras, pirms iesniegšanas noskaidro iemeslu.
+
+1. **Pierādījums.** Izvēlies [sešstūra uzdevumu](../../problems/latvia/all/open/2021-22_47/grade09/p3.md). Vispirms pamato abas vienādības ar vektoriem. Tad pārbaudi [skenera soļus](../../results/difficulty/dec17-evening/convex-hexagon-demo.json). Norādi, kurā brīdī izmanto vienādību AB = DE un kāpēc pietiek ar diviem neparalēliem virzieniem.
+2. **Apmācība.** Atver [pāru rezultātus](../../results/difficulty/dec25/later-paired-results.md). Vairāku punktu paraugiem atņem 4858 zaudētās sakritības no 11 432 iegūtajām. Dali ar 162 × 504 un reizini ar 100. Pārbaudi, kāpēc iznākums ir 8,05 procentpunkti. Atkārto aprēķinu 186 paraugu grupai un paskaidro, kā mainījās secinājums.
+3. **Dalībnieku punkti.** Izvēlies vienu gadu [ģeometrijas uzdevumu pārbaudē](../../results/difficulty/dec25/imo-geometry.md). No [punktu summām un grupu lielumiem](../../results/difficulty/dec17-evening/imo-other-day-correlation.json) aprēķini vienas grupas vidējo. Paskaidro, cik punktu ieguva grupa un kāpēc prognozē atstāja ārpus aprēķina visu šo gadu.
+
+Ja datorā jau ir Python 3, atver termināli izpakotajā `ZPD` mapē. Pirmā komanda pārskaita 374 pāru iznākumus no saglabātās tabulas. Otrā no grupu summām atkārto ģeometrijas prognozes pārbaudi un saglabā rezultātu jaunā failā. Izvēlies brīvu faila nosaukumu. Windows vidē `python3` vietā var lietot `py -3`.
+
+```sh
+python3 results/difficulty/dec25/check-pairs.py
+python3 -m bench.imo_geometry_transfer results/difficulty/dec17-evening/imo-other-day-correlation.json mana-parbaude.json
+```
+
+Salīdzini savu failu ar [saglabāto aprēķinu](../../results/difficulty/dec25/imo-geometry.json). Izskaidro, ko nozīmē `contestant_weighted_mae` un kāpēc nevajag šo skaitli interpretēt kā kļūdu viena skolēna vērtējuma prognozē.
+
 ## Aizstāvēšanas mēģinājums
 
 Izmanto [12 lappušu lasīšanas ceļvedi](../literatura/lasitajs.pdf) un [astoņus slaidus ar piezīmēm](../prezentacija/zpd-aizstavesana-lv.pptx). Ja nav pieejams PowerPoint, [atver slaidus pārlūkā](../../docs/results/prezentacija/index.html).
