@@ -1,4 +1,5 @@
 """Recount the released paired outcomes with the Python standard library."""
+import argparse
 import csv
 import gzip
 from hashlib import sha256
@@ -7,10 +8,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CSV_SHA256 = "a15fa73f4395c9a90fb33969fe4ad17ae0d76f93f9b2b5abb201b8d499943fa2"
+OVERNIGHT_SHA256 = "28687cb2544955adfd0d601075427000952dbadea246fdc16c7570ec182f7003"
 
 
-def read_rows(path, seeds):
-    if sha256(gzip.decompress(path.read_bytes())).hexdigest() != CSV_SHA256:
+def read_rows(path, seeds, expected_hash):
+    if sha256(gzip.decompress(path.read_bytes())).hexdigest() != expected_hash:
         raise ValueError("The outcome table differs from the published version")
     with gzip.open(path, "rt", newline="") as stream:
         reader = csv.reader(stream)
@@ -57,12 +59,12 @@ def recount(rows, columns):
     }
 
 
-def check(report, outcome_path):
+def check(report, outcome_path, expected_hash=CSV_SHA256):
     studies = report["comparisons"]
     seeds = sorted((s for study in studies for s in study["predictions"]), key=int)
     if len(set(seeds)) != len(seeds) or len(seeds) != report["complete_pairs"]:
         raise ValueError("Incorrect number of paired seeds")
-    rows = list(read_rows(outcome_path, seeds))
+    rows = list(read_rows(outcome_path, seeds, expected_hash))
     if len(rows) != 1983 or len({row[0] for row in rows}) != 1241:
         raise ValueError("Incorrect test or figure count")
     for study in studies:
@@ -80,4 +82,17 @@ def check(report, outcome_path):
 
 
 if __name__ == "__main__":
-    check(json.loads((HERE / "later-paired-results.json").read_text()), HERE / "paired-outcomes.csv.gz")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--overnight", action="store_true", help="also check the December 26 follow-up")
+    args = parser.parse_args()
+    earlier = json.loads((HERE / "later-paired-results.json").read_text())
+    check(earlier, HERE / "paired-outcomes.csv.gz")
+    if args.overnight:
+        folder = HERE.parent / "dec26"
+        overnight = json.loads((folder / "overnight-pairs.json").read_text())
+        if any(earlier[k] != overnight[k] for k in ("test_sha256", "reference_plan_sha256")):
+            raise ValueError("The follow-up used a different test or reference set")
+        first_seeds = {seed for row in earlier["comparisons"] for seed in row["predictions"]}
+        if any(first_seeds.intersection(row["predictions"]) for row in overnight["comparisons"]):
+            raise ValueError("Shared seeds between studies")
+        check(overnight, folder / "overnight-outcomes.csv.gz", OVERNIGHT_SHA256)

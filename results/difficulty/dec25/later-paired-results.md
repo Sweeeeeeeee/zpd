@@ -35,6 +35,8 @@ The Medium SwiGLU budget comparison showed a small positive difference in the ze
 
 ## Reproduction
 
+A [separate overnight check](../dec26/README.md) repeated all four comparisons on 81 additional pairs. The command `python3 results/difficulty/dec25/check-pairs.py --overnight` checks both snapshots in the complete repository or offline bundle.
+
 The [paired outcomes](paired-outcomes.csv.gz) contain no problem text, private training logs or weights. Each row represents one of 1,983 test examples. The first four columns give its zero-based row number, starting-figure group, point band and the number of matches among the 16 reference models. Each other column is a seed. Its value is 0 for neither recipe matching, 1 for the first only, 2 for the second only and 3 for both. The [JSON report](later-paired-results.json) maps seeds to recipes.
 
 Download those two files and [the recount script](check-pairs.py) to one directory. Run `python3 check-pairs.py` with standard Python. This checks every reported rate, gain, loss, seed direction and row and figure count. The raw-receipt audit below also checks provenance and recomputes intervals.
