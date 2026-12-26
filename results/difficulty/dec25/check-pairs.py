@@ -9,6 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CSV_SHA256 = "a15fa73f4395c9a90fb33969fe4ad17ae0d76f93f9b2b5abb201b8d499943fa2"
 OVERNIGHT_SHA256 = "28687cb2544955adfd0d601075427000952dbadea246fdc16c7570ec182f7003"
+FINAL_SHA256 = "9fc6876c3b5d700845e518f9dcae1f3b06352829e346632a0dd8d82aa1f2e646"
 
 
 def read_rows(path, seeds, expected_hash):
@@ -59,7 +60,7 @@ def recount(rows, columns):
     }
 
 
-def check(report, outcome_path, expected_hash=CSV_SHA256):
+def check(report, outcome_path, expected_hash=CSV_SHA256, *, final=False):
     studies = report["comparisons"]
     seeds = sorted((s for study in studies for s in study["predictions"]), key=int)
     if len(set(seeds)) != len(seeds) or len(seeds) != report["complete_pairs"]:
@@ -71,7 +72,12 @@ def check(report, outcome_path, expected_hash=CSV_SHA256):
         columns = [seeds.index(seed) for seed in study["predictions"]]
         if len(columns) != study["pairs"]:
             raise ValueError("Incorrect study size")
-        for name, selected in band_rows(rows):
+        bands = dict(band_rows(rows))
+        required = {"multiple", "multiple/zero"} if final else set(bands)
+        if set(study["bands"]) != required:
+            raise ValueError("Missing or unexpected difficulty bands")
+        for name in study["bands"]:
+            selected = bands[name]
             expected = study["bands"][name]
             for field, value in recount(selected, columns).items():
                 if value != expected[field]:
@@ -79,20 +85,26 @@ def check(report, outcome_path, expected_hash=CSV_SHA256):
         change = study["bands"]["multiple"]["delta"] * 100
         print(" → ".join(study["arms"]), f"({len(columns)} pairs): {change:+.2f} percentage points")
     print(f"Verified {len(rows)} test rows across {len(seeds)} pairs.")
+    return set(seeds)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--overnight", action="store_true", help="also check the December 26 follow-up")
+    parser.add_argument("--all", action="store_true", help="include both December 26 follow-ups")
     args = parser.parse_args()
     earlier = json.loads((HERE / "later-paired-results.json").read_text())
-    check(earlier, HERE / "paired-outcomes.csv.gz")
-    if args.overnight:
-        folder = HERE.parent / "dec26"
-        overnight = json.loads((folder / "overnight-pairs.json").read_text())
-        if any(earlier[k] != overnight[k] for k in ("test_sha256", "reference_plan_sha256")):
+    seen = check(earlier, HERE / "paired-outcomes.csv.gz")
+    folder = HERE.parent / "dec26"
+    followups = []
+    if args.overnight or args.all:
+        followups.append(("overnight", OVERNIGHT_SHA256))
+    if args.all:
+        followups.append(("final", FINAL_SHA256))
+    for label, digest in followups:
+        report = json.loads((folder / f"{label}-pairs.json").read_text())
+        if any(earlier[k] != report[k] for k in ("test_sha256", "reference_plan_sha256")):
             raise ValueError("The follow-up used a different test or reference set")
-        first_seeds = {seed for row in earlier["comparisons"] for seed in row["predictions"]}
-        if any(first_seeds.intersection(row["predictions"]) for row in overnight["comparisons"]):
+        if any(seen.intersection(row["predictions"]) for row in report["comparisons"]):
             raise ValueError("Shared seeds between studies")
-        check(overnight, folder / "overnight-outcomes.csv.gz", OVERNIGHT_SHA256)
+        seen.update(check(report, folder / f"{label}-outcomes.csv.gz", digest, final=label == "final"))

@@ -24,6 +24,8 @@ Vēl 35 Small apmācības pāros ar citām sēklām ilgākā apmācība palielin
 
 Kad 162 un 35 pāru iznākumus apvieno, var jautāt, cik dažādus paraugus kaut reizi atrada. No 186 grūtākās grupas paraugiem īsākā apmācība atrada 35, ilgākā 51. Abos režīmos kopā neatrada 129. Tātad viena modeļa vidējais rezultāts un visu modeļu kopā atrasto paraugu skaits atbild uz atšķirīgiem jautājumiem. [Aprēķins no 197 pāriem](../../results/difficulty/dec26/README.md#how-much-does-another-checkpoint-add)
 
+Pēdējā pārbaudē ar 27 jaunām Small sēklām sakritība 504 vairāku punktu paraugos pieauga visos pāros. Vidējais pieaugums bija 8,16 procentpunkti. Sarežģītāko 186 paraugu grupā starpības intervāls atkal ietvēra nulli. [Pēdējā pārbaude](../../results/difficulty/dec26/README.md#final-follow-up-on-63-additional-pairs)
+
 ## Ko parāda sacensību punktu prognoze?
 
 Ja zināma dalībnieku grupa pēc otras dienas punktiem, tās vidējo vērtējumu var prognozēt precīzāk. Visos 42 uzdevumos, izmantojot uzdevuma vietu un grupu, kļūda saruka no 1,21 līdz 0,51 punktam. Deviņos uzdevumos par fiksētām plaknes figūrām tā saruka no 1,31 līdz 0,54. Abos gadījumos konkrētā gada prognozei izmantoja pārējo sešu gadu datus visās tēmās. [Uzdevumu atlase un aprēķini](../../results/difficulty/dec25/imo-geometry.md)
@@ -40,10 +42,10 @@ No 492 sākotnējiem mēģinājumiem saglabāja 77 soļu virknes. Kad tās pārb
 2. **Apmācība.** Atver [pāru rezultātus](../../results/difficulty/dec25/later-paired-results.md). Vairāku punktu paraugiem atņem 4858 zaudētās sakritības no 11 432 iegūtajām. Dali ar 162 × 504 un reizini ar 100. Pārbaudi, kāpēc iznākums ir 8,05 procentpunkti. Atkārto aprēķinu 186 paraugu grupai un paskaidro, kā mainījās secinājums.
 3. **Dalībnieku punkti.** Izvēlies vienu gadu [ģeometrijas uzdevumu pārbaudē](../../results/difficulty/dec25/imo-geometry.md). No [punktu summām un grupu lielumiem](../../results/difficulty/dec17-evening/imo-other-day-correlation.json) aprēķini vienas grupas vidējo. Paskaidro, cik punktu ieguva grupa un kāpēc prognozē atstāja ārpus aprēķina visu šo gadu.
 
-Ja datorā jau ir Python 3, atver termināli izpakotajā `ZPD` mapē. Pirmā komanda pārskaita 374 pāru iznākumus un 81 papildu pāri no nakts mērījuma. Otrā no grupu summām atkārto ģeometrijas prognozes pārbaudi un saglabā rezultātu jaunā failā. Izvēlies brīvu faila nosaukumu. Windows vidē `python3` vietā var lietot `py -3`.
+Ja datorā jau ir Python 3, atver termināli izpakotajā `ZPD` mapē. Pirmā komanda pārskaita 518 pāru iznākumus trīs mērījumu kopās. Otrā no grupu summām atkārto ģeometrijas prognozes pārbaudi un saglabā rezultātu jaunā failā. Izvēlies brīvu faila nosaukumu. Windows vidē `python3` vietā var lietot `py -3`.
 
 ```sh
-python3 results/difficulty/dec25/check-pairs.py --overnight
+python3 results/difficulty/dec25/check-pairs.py --all
 python3 -m bench.imo_geometry_transfer results/difficulty/dec17-evening/imo-other-day-correlation.json mana-parbaude.json
 ```
 

@@ -168,7 +168,7 @@ Aleksandrs Adrians Bičkovs · RTU Inženierzinātņu vidusskola · 2026
 
 - [Lasīšanas ceļvedis latviski](zpd_darbs/literatura/lasitajs.pdf) · [Literatūras saraksts līdz 100 lapām](zpd_darbs/literatura/README.html) · [AlphaGeometry2 izlase](zpd_darbs/literatura/AlphaGeometry2-izlase.pdf)
 - [Tehniskais pārskats angliski](zpd_darbs/atskaites/tehniskais-parskats.html) · [Pierādījumu karte](zpd_darbs/atskaites/petijuma-pieradijumu-karte.html)
-- [81 papildu pāra pārbaude](results/difficulty/dec26/README.html) · [77 izdruku atkārtota pārbaude](results/difficulty/dec25/archive-replay.html) · [Apmācības ilgums un grūtības grupas](results/difficulty/dec25/later-paired-results.html) · [Soļu atgūšana un atkārtošana](results/difficulty/dec25/README.html) · [Ģeometrijas uzdevumu punktu analīze](results/difficulty/dec25/imo-geometry.html)
+- [81 un 63 papildu pāru pārbaudes](results/difficulty/dec26/README.html) · [77 izdruku atkārtota pārbaude](results/difficulty/dec25/archive-replay.html) · [Apmācības ilgums un grūtības grupas](results/difficulty/dec25/later-paired-results.html) · [Soļu atgūšana un atkārtošana](results/difficulty/dec25/README.html) · [Ģeometrijas uzdevumu punktu analīze](results/difficulty/dec25/imo-geometry.html)
 
 Skenera krājums, materiāli un pārskati ir lasāmi arī bezsaistē. Jauna uzdevuma risināšanai vajadzīga [vietējā Python vide](docs/README.html). Ārējo publikāciju un pilno datu arhīvu saitēm vajadzīgs internets.
 

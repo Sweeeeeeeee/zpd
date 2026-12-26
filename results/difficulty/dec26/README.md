@@ -19,6 +19,21 @@ The earlier 57 Medium SwiGLU pairs showed an exploratory gain of +0.72 points in
 
 The Small-to-Medium comparison also changes model size and the feed-forward layer. The GELU-to-SwiGLU comparison holds parameter count fixed. Each training budget has its own learning-rate schedule. The results address reference matching. They do not establish that the models find more proofs or that students find the corresponding problems harder.
 
+## Final follow-up on 63 additional pairs
+
+The last audit covered complete pairs whose two tests ended after 08:45 and by 17:15 Riga time on 26 December. It used the same reference bands and test split. All 63 seeds were distinct from the 455 in the two previous snapshots. The SS2 check validated the prediction hashes, test targets, beam settings and match counts. The public table records each paired outcome. [Final summary](final-pairs.json) · [Outcomes](final-outcomes.csv.gz)
+
+| Matched change | Pairs | Change on 504 rows | Change on 186 zero-band rows |
+| --- | ---: | ---: | ---: |
+| Small, 6,000 → 10,000 updates | 27 | +8.16 points | +0.34 points |
+| Medium SwiGLU, 8,000 → 10,000 updates | 9 | +1.46 points | +0.54 points |
+| Small → Medium SwiGLU at 8,000 updates | 13 | +5.42 points | −0.08 points |
+| Medium GELU → Medium SwiGLU at 8,000 updates | 14 | −0.28 points | +0.42 points |
+
+All 27 Small pairs improved on the 504 rows. The 95% interval was +5.77 to +10.70 points. For the zero band it was −0.36 to +1.08. The Medium SwiGLU budget comparison had an interval of −0.45 to +1.73 for the same band. These intervals use 3,000 joint resamples of paired seeds and figures. The last two comparisons are descriptive. A change of sign in the Small zero band across snapshots is consistent with the uncertainty of each estimate.
+
+Run `python3 results/difficulty/dec25/check-pairs.py --all` to verify all 518 pairs. This check recounts the rates from the published tables, including the two bands reported for the last snapshot. The separate coverage analysis below deliberately uses the first two snapshots.
+
 ## How much does another checkpoint add?
 
 The two snapshots contain 197 distinct Small pairs at microbatch eight. A different question is how many **distinct** references appeared at least once. At 6,000 updates, the union covered 320 of 504 multi-point rows. At 10,000 it covered 363. Both sets covered 314 rows, with six found only by the shorter schedule and 49 only by the longer schedule. The remaining 135 had no match in either. Of the 186 zero-band rows, 129 remained unmatched at both budgets. [Coverage calculation](coverage.json)

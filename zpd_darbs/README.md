@@ -61,7 +61,7 @@ Lai nodotu pārskatīšanai visu komplektu, izmanto apstiprinātu Git redakciju 
 
 ```sh
 node zpd_darbs/scripts/build_offline.mjs ../ZPD-jauns
-python3 ../ZPD-jauns/results/difficulty/dec25/check-pairs.py --overnight
+python3 ../ZPD-jauns/results/difficulty/dec25/check-pairs.py --all
 ```
 
 Izvēlies jaunu izvades nosaukumu. Atver `../ZPD-jauns/index.html` vai izpako `../ZPD-jauns.zip` un atver `ZPD/index.html`. Skenera krājums un slaidi darbojas bezsaistē. Jauna uzdevuma risināšanai vajadzīga [vietējā risinātāja vide](../docs/README.md).
