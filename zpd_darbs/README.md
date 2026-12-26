@@ -55,6 +55,17 @@ Rakstiskā darba pamatteksts salikts ar Times New Roman. Saliekot lasīšanas ek
 
 Abos aktuālajos lasīšanas PDF ir 16 pamatlappuses un viena pielikuma lappuse. Titullapā un anotācijās iegults Times New Roman fonts. [Noformējuma pārbaude](atskaites/nodosanas-parbaude.md)
 
+### Bezsaistes komplekts
+
+Lai nodotu pārskatīšanai visu komplektu, izmanto apstiprinātu Git redakciju ar saglabātiem PDF, slaidiem un plakātiem. Vajadzīgs Node.js 24 ar `marked` 17.0.5 un `jszip` 3.10.1. Ja pakotnes glabājas citā mapē, norādi tās ceļu mainīgajā `ZPD_NODE_MODULES`. Skripts sagatavo tikai atlasītās, Git reģistrētās datnes. Iesnieguma privātā titullapa, žurnāli un modeļu svari paliek ārpus arhīva.
+
+```sh
+node zpd_darbs/scripts/build_offline.mjs ../ZPD-jauns
+python3 ../ZPD-jauns/results/difficulty/dec25/check-pairs.py --overnight
+```
+
+Izvēlies jaunu izvades nosaukumu. Atver `../ZPD-jauns/index.html` vai izpako `../ZPD-jauns.zip` un atver `ZPD/index.html`. Skenera krājums un slaidi darbojas bezsaistē. Jauna uzdevuma risināšanai vajadzīga [vietējā risinātāja vide](../docs/README.md).
+
 <details>
 <summary>Rakstiskā darba salikšana datorā ar Docker bez vietējā TeX</summary>
 
