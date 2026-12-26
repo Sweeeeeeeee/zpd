@@ -22,6 +22,8 @@ Izstrādātais skeneris palīdz atrast olimpiāžu uzdevumus pēc iespējamiem r
 
 Vēl 35 Small apmācības pāros ar citām sēklām ilgākā apmācība palielināja sakritību par 8,77 procentpunktiem. Visi 35 pāri uzrādīja pieaugumu 504 vairāku punktu paraugos. Sarežģītāko 186 paraugu grupā bija 44 jaunas un 51 zaudēta sakritība. Arī 12 jaunajos Medium SwiGLU pāros šai grupai rezultāts palika neskaidrs. Abos gadījumos starpības intervāls ietvēra nulli. Šis papildmērījums atkārto pārbaudi ar jaunām sēklām uz tām pašām figūrām. [Nakts mērījums](../../results/difficulty/dec26/README.md)
 
+Kad 162 un 35 pāru iznākumus apvieno, var jautāt, cik dažādus paraugus kaut reizi atrada. No 186 grūtākās grupas paraugiem īsākā apmācība atrada 35, ilgākā 51. Abos režīmos kopā neatrada 129. Tātad viena modeļa vidējais rezultāts un visu modeļu kopā atrasto paraugu skaits atbild uz atšķirīgiem jautājumiem. [Aprēķins no 197 pāriem](../../results/difficulty/dec26/README.md#how-much-does-another-checkpoint-add)
+
 ## Ko parāda sacensību punktu prognoze?
 
 Ja zināma dalībnieku grupa pēc otras dienas punktiem, tās vidējo vērtējumu var prognozēt precīzāk. Visos 42 uzdevumos, izmantojot uzdevuma vietu un grupu, kļūda saruka no 1,21 līdz 0,51 punktam. Deviņos uzdevumos par fiksētām plaknes figūrām tā saruka no 1,31 līdz 0,54. Abos gadījumos konkrētā gada prognozei izmantoja pārējo sešu gadu datus visās tēmās. [Uzdevumu atlase un aprēķini](../../results/difficulty/dec25/imo-geometry.md)

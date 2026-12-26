@@ -19,6 +19,23 @@ The earlier 57 Medium SwiGLU pairs showed an exploratory gain of +0.72 points in
 
 The Small-to-Medium comparison also changes model size and the feed-forward layer. The GELU-to-SwiGLU comparison holds parameter count fixed. Each training budget has its own learning-rate schedule. The results address reference matching. They do not establish that the models find more proofs or that students find the corresponding problems harder.
 
+## How much does another checkpoint add?
+
+The two snapshots contain 197 distinct Small pairs at microbatch eight. A different question is how many **distinct** references appeared at least once. At 6,000 updates, the union covered 320 of 504 multi-point rows. At 10,000 it covered 363. Both sets covered 314 rows, with six found only by the shorter schedule and 49 only by the longer schedule. The remaining 135 had no match in either. Of the 186 zero-band rows, 129 remained unmatched at both budgets. [Coverage calculation](coverage.json)
+
+| Checkpoints per budget | Expected distinct matches out of 504, short / long | Expected distinct matches out of 186, short / long |
+| ---: | ---: | ---: |
+| 1 | 83.3 / 124.5 | 1.5 / 1.3 |
+| 4 | 168.0 / 220.5 | 5.2 / 5.0 |
+| 16 | 244.0 / 293.1 | 13.6 / 15.9 |
+| 64 | 293.8 / 339.4 | 25.4 / 35.8 |
+| 128 | 310.8 / 354.8 | 31.5 / 45.8 |
+| 197 | 320 / 363 | 35 / 51 |
+
+For a row matched by h of the 197 checkpoints, a uniformly selected set of k distinct checkpoints misses it with probability C(197 − h, k) / C(197, k). Here C is the binomial coefficient. Summing one minus that probability over the rows gives the expected distinct count. The table uses exact counts over the observed checkpoints. It makes no prediction about future seeds. The union can grow even when the average match rate per checkpoint is unchanged. For example, among the 186 rows the longer budget covered 16 more distinct rows across all 197 checkpoints, despite a slightly lower average per checkpoint. This is a retrospective upper bound for a pool with known references. A practical search would still need to choose which proposals to test.
+
+The full table can be regenerated with `python3 results/difficulty/dec26/coverage.py`. [Source code](coverage.py)
+
 ## Checking the evidence
 
 The window includes every complete d23q pair whose two tests finished after 22:00 on 25 December and by 08:45 on 26 December 2026, Riga time. All 81 eligible pairs had complete receipts. The 162 prediction hashes and all 321,246 binary arm outcomes agreed with the independent SS2 audit. The 374 earlier pairs and the new 81 use disjoint seeds and identical row, figure and reference-band assignments. The intervals in the table are from 3,000 joint resamples of seed pairs and starting figures, with rows from the same figure kept together. The separate SS2 check used a different random generator and reached the same qualitative conclusions for both budget comparisons.
